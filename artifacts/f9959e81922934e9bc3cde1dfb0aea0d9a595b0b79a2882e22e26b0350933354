@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-9bd15976ab3a",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/7e935e7d-5d83-407c-b8ea-557db6077bd0",
+    "turnId": "f5343b2f-0e0d-4af5-af09-196dab1676f1",
+    "gateId": "toolu_01VbSa9TGRv8rP5RR8zgbfLs",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git add tools/traceview-e2e && git -c commit.gpgsign=false commit -q -F - <<'EOF'\ntraceview-e2e: data-independence pass for hosted mode\n\n- Gate the fixture-content checks A1, T2 CAPPED, T2 WAITING-GATE and T3 on\n  PRIMARY_IS_FIXTURE (as the GAP-1 describe in api.spec already does). In\n  hosted mode they skip with a reason; fixture mode runs them unchanged.\n- entityRow anchors strictly on [data-entity=\"<name>\"]; the tr/[role=row]\n  hasText substring fallback is removed (it resolved T2 WORKING to ",
+  "escalated_at": "2026-12-15T19:45:03.248Z",
+  "due": "2026-12-15T19:50:03.248Z",
+  "fired_at": "2026-12-15T19:50:03.249Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01VbSa9TGRv8rP5RR8zgbfLs (tool-confirmation) on ahp-session:/7e935e7d-5d83-407c-b8ea-557db6077bd0 turn f5343b2f-0e0d-4af5-af09-196dab1676f1. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-9bd15976ab3a --by <hand>. command: git add tools/traceview-e2e && git -c commit.gpgsign=false commit -q -F - <<'EOF'\ntraceview-e2e: data-independence pass for hosted mode\n\n- Gate the fixture-content checks A1, T2 CAPPED, T2 WAITING-GAT",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
