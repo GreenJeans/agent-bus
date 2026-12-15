@@ -1,0 +1,36 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_01VZ2FDFN4FkVrZQ2kGwZjB8 (tool-confirmation) on ahp-session:/7e935e7d-5d83-407c-b8ea-557db6077bd0 turn 7306ee5d-e090-4fe1-ba14-9841649a287e. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-d0b92aa54e50 --by <hand>. command: git rev-parse --short origin/main && git checkout -b build/trace-view-e2e-data-independence origin/main 2>&1 | tail -1 && git status -sb | head -1",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gx-d0b92aa54e50",
+  "effect": "card",
+  "exception_type": "gate",
+  "escalated_at": "2026-12-15T21:00:14.520Z",
+  "due": "2026-12-15T21:30:14.520Z",
+  "fired_at": "2026-12-15T21:30:14.522Z",
+  "ack": null,
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/7e935e7d-5d83-407c-b8ea-557db6077bd0",
+    "turnId": "7306ee5d-e090-4fe1-ba14-9841649a287e",
+    "gateId": "toolu_01VZ2FDFN4FkVrZQ2kGwZjB8",
+    "kind": "tool-confirmation"
+  },
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-d0b92aa54e50 --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/7e935e7d-5d83-407c-b8ea-557db6077bd0"
+    }
+  ]
+}
