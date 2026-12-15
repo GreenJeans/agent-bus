@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-f06dfb0f6b58",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/cd189802-ac7b-49aa-a505-b589275d124e",
+    "turnId": "1e4b7b8b-f07f-437e-89e5-06b696537518",
+    "gateId": "toolu_01Ax7BzLD2JSbGbecrhvwgV4",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/merge-lane/agent-mesh/mcp-servers/agent-mesh && (npm ci && npm test) > ~/ahpd-spike/work/merge-lane/suite-logs/merge4-server.log 2>&1; echo EXIT $?; tail -12 ~/ahpd-spike/work/merge-lane/suite-logs/merge4-server.log",
+  "escalated_at": "2026-12-15T20:46:08.151Z",
+  "due": "2026-12-15T20:51:08.151Z",
+  "fired_at": "2026-12-15T20:51:08.153Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01Ax7BzLD2JSbGbecrhvwgV4 (tool-confirmation) on ahp-session:/cd189802-ac7b-49aa-a505-b589275d124e turn 1e4b7b8b-f07f-437e-89e5-06b696537518. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-f06dfb0f6b58 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/merge-lane/agent-mesh/mcp-servers/agent-mesh && (npm ci && npm test) > ~/ahpd-spike/work/merge-lane/suite-logs/merge4-server.log 2>&1; echo EX",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
