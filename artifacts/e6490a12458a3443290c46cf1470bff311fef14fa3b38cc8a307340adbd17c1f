@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-e8fb68145d95",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/cd189802-ac7b-49aa-a505-b589275d124e",
+    "turnId": "1e4b7b8b-f07f-437e-89e5-06b696537518",
+    "gateId": "toolu_01JsycPNmiBdZhq1XxBWoRYd",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/merge-lane/agent-mesh; S=~/ahpd-spike/work/tv-merge4-scratch; ls -d $S 2>/dev/null && echo EXISTS; mkdir -p $S && git archive ec41bbf tools/traceview-e2e | tar -x -C $S && ln -s ~/ahpd-spike/work/merge-lane/agent-mesh/traceview $S/traceview && diff -r $S/tools/traceview-e2e tools/traceview-e2e && echo IDENTICAL; lsof -nP -iTCP:8740-8743 -sTCP:LISTEN; env | grep TRACE_VIEW; mkdir -p ../suite-logs; cd $S/tools/traceview-e2e && npm ci 2>&1 |",
+  "escalated_at": "2026-12-15T20:45:06.188Z",
+  "due": "2026-12-15T20:45:06.188Z",
+  "fired_at": "2026-12-15T20:45:06.205Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01JsycPNmiBdZhq1XxBWoRYd (tool-confirmation) on ahp-session:/cd189802-ac7b-49aa-a505-b589275d124e turn 1e4b7b8b-f07f-437e-89e5-06b696537518. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-e8fb68145d95 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/merge-lane/agent-mesh; S=~/ahpd-spike/work/tv-merge4-scratch; ls -d $S 2>/dev/null && echo EXISTS; mkdir -p $S && git archive ec41bbf tools/tr",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
