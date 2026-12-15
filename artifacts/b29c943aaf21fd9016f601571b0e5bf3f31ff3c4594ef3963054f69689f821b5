@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-6184eb4deae6",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/cd189802-ac7b-49aa-a505-b589275d124e",
+    "turnId": "1e4b7b8b-f07f-437e-89e5-06b696537518",
+    "gateId": "toolu_01NSJSSJjzq3jfPk7qivXriJ",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/merge-lane/agent-mesh && git status --short | head; git branch --show-current; export GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git fetch github 2>&1 | tail -3; git rev-parse github/main HEAD main github/build/trace-view-e2e-data-independence; git diff --stat 2e18574 d560111; head -1 /Users/tylermorita/ahpd-spike/work/traceview-e2e/DONE.md; ls ~/workspace/agent-mesh/MERGE-LANE.md DONE-MERGE*.md 2>&1",
+  "escalated_at": "2026-12-15T20:12:13.984Z",
+  "due": "2026-12-15T20:12:13.984Z",
+  "fired_at": "2026-12-15T20:12:13.998Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01NSJSSJjzq3jfPk7qivXriJ (tool-confirmation) on ahp-session:/cd189802-ac7b-49aa-a505-b589275d124e turn 1e4b7b8b-f07f-437e-89e5-06b696537518. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-6184eb4deae6 --by <hand>. command: cd ~/ahpd-spike/work/merge-lane/agent-mesh && git status --short | head; git branch --show-current; export GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
