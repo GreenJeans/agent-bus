@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-11385bf261e0",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/7e935e7d-5d83-407c-b8ea-557db6077bd0",
+    "turnId": "7306ee5d-e090-4fe1-ba14-9841649a287e",
+    "gateId": "toolu_01UPhF5Q3UZ6tgdP9jogjcMb",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git fetch -q origin && git checkout -b build/trace-view-e2e-data-independence 2e18574 && git cherry-pick 9d1c780 2>&1 | tail -2 && git log --oneline -3 && git diff --stat HEAD~1",
+  "escalated_at": "2026-12-15T20:31:05.785Z",
+  "due": "2026-12-15T20:36:05.785Z",
+  "fired_at": "2026-12-15T20:36:05.787Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01UPhF5Q3UZ6tgdP9jogjcMb (tool-confirmation) on ahp-session:/7e935e7d-5d83-407c-b8ea-557db6077bd0 turn 7306ee5d-e090-4fe1-ba14-9841649a287e. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-11385bf261e0 --by <hand>. command: export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git fetch -q origin && git checkout -b build/trace-view-e2e-data-independence 2e18574 && git cherry-pick 9",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
