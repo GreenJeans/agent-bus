@@ -1,0 +1,54 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gx-c6dd704190f2",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/grant-live-proof-FIXTURE-not-a-real-session",
+    "turnId": "turn-grant-live-proof",
+    "gateId": "g-grant-live-proof",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:not-in-policy",
+  "command_shape": "[GRANT FLIP LIVE PROOF FIXTURE - not a real gate, no action needed; it closes itself]",
+  "escalated_at": "2026-12-15T12:20:30.585Z",
+  "due": "2026-12-15T12:50:30.585Z",
+  "fired_at": "2026-12-15T12:51:30.910Z",
+  "age_s": 1860,
+  "title": "Gate unacked +30m",
+  "text": "escalated gate g-grant-live-proof (tool-confirmation) on ahp-session:/grant-live-proof-FIXTURE-not-a-real-session turn turn-grant-live-proof. why: escalated:not-in-policy. 1860s since escalation. ack: gate-router ack --exception gx-c6dd704190f2 --by <hand>. command: [GRANT FLIP LIVE PROOF FIXTURE - not a real gate, no action needed; it closes itself]",
+  "ack": null,
+  "surface": "MAIN CHAT",
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-c6dd704190f2 --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/grant-live-proof-FIXTURE-not-a-real-session"
+    }
+  ]
+}
