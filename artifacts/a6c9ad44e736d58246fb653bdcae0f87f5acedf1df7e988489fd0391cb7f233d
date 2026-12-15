@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-4903a9a2086d",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/8f8e9a3c-11fb-4300-bf30-e82fac4ebb0b",
+    "turnId": "c937cfbd-5f7a-4590-a3aa-b49f109e7cee",
+    "gateId": "toolu_018S3Yi4zmMyzFM4jFTPc3ue",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/traceview-skin11/repo/tools/traceview-e2e; python3 - <<'EOF'\np='tests/skin.spec.ts'; s=open(p).read()\ns=s.replace(\"visible: (e as HTMLElement).offsetParent !== null }\",\"visible: e.checkVisibility() }\")\nold=\"\"\"        // Native disclosure: opening it shows the rows, no script involved.\n        await history.locator('summary').click();\"\"\"\nnew=\"\"\"        // Native disclosure: collapsed until opened, no script involved.\n        await expect(page.locator(`[data-e",
+  "escalated_at": "2026-12-15T23:26:47.268Z",
+  "due": "2026-12-15T23:31:47.268Z",
+  "fired_at": "2026-12-15T23:31:47.270Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_018S3Yi4zmMyzFM4jFTPc3ue (tool-confirmation) on ahp-session:/8f8e9a3c-11fb-4300-bf30-e82fac4ebb0b turn c937cfbd-5f7a-4590-a3aa-b49f109e7cee. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-4903a9a2086d --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/traceview-skin11/repo/tools/traceview-e2e; python3 - <<'EOF'\np='tests/skin.spec.ts'; s=open(p).read()\ns=s.replace(\"visible: (e as HTMLElement).offsetParent !== nu",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
