@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-f2573422d3a6",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/8f8e9a3c-11fb-4300-bf30-e82fac4ebb0b",
+    "turnId": "c937cfbd-5f7a-4590-a3aa-b49f109e7cee",
+    "gateId": "toolu_01L7dD49eisQgzcTV3irmgAk",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/traceview-skin11/repo; python3 - <<'EOF'\np='traceview/collectors.py'\ns=open(p).read()\ns=s.replace(\")\\nfrom datetime import datetime, timezone\\n\",\")\\n\",1)\ns=s.replace(\"import os\\n\\nfrom . import yamlmini\",\"import os\\nfrom datetime import datetime, timezone\\n\\nfrom . import yamlmini\",1)\nopen(p,'w').write(s)\nEOF\nsed -n 12,30p traceview/collectors.py",
+  "escalated_at": "2026-12-15T21:15:02.668Z",
+  "due": "2026-12-15T21:15:02.668Z",
+  "fired_at": "2026-12-15T21:15:02.680Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01L7dD49eisQgzcTV3irmgAk (tool-confirmation) on ahp-session:/8f8e9a3c-11fb-4300-bf30-e82fac4ebb0b turn c937cfbd-5f7a-4590-a3aa-b49f109e7cee. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-f2573422d3a6 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/traceview-skin11/repo; python3 - <<'EOF'\np='traceview/collectors.py'\ns=open(p).read()\ns=s.replace(\")\\nfrom datetime import datetime, timezone\\n\",\")\\n\",1)\ns=s.repl",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
