@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-0389a0ba43c2",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/8f8e9a3c-11fb-4300-bf30-e82fac4ebb0b",
+    "turnId": "c937cfbd-5f7a-4590-a3aa-b49f109e7cee",
+    "gateId": "toolu_01EBD6DA3ypfmZxyGFM8Mhfa",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/traceview-skin11/repo; export PATH=/opt/homebrew/bin:$PATH; mkdir -p ../closure-evidence /tmp/tv11-shot\npython3 -m traceview.cli serve --config traceview/tests/fixtures/config.json --port 8760 >/dev/null 2>&1 & A=$!\npython3 -m traceview.cli serve --config traceview/tests/fixtures/config-step1.json --port 8761 >/dev/null 2>&1 & B=$!\nsleep 1\ncat > /tmp/tv11-shot/shot.cjs <<'EOF'\nconst { chromium } = require(process.argv[2]);\nconst out = process.argv[3];\n(async",
+  "escalated_at": "2026-12-15T23:45:04.406Z",
+  "due": "2026-12-15T23:45:04.406Z",
+  "fired_at": "2026-12-15T23:45:04.420Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01EBD6DA3ypfmZxyGFM8Mhfa (tool-confirmation) on ahp-session:/8f8e9a3c-11fb-4300-bf30-e82fac4ebb0b turn c937cfbd-5f7a-4590-a3aa-b49f109e7cee. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-0389a0ba43c2 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/traceview-skin11/repo; export PATH=/opt/homebrew/bin:$PATH; mkdir -p ../closure-evidence /tmp/tv11-shot\npython3 -m traceview.cli serve --config traceview/tests/fi",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
