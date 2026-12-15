@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-92d59af7a49a",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/8f8e9a3c-11fb-4300-bf30-e82fac4ebb0b",
+    "turnId": "c937cfbd-5f7a-4590-a3aa-b49f109e7cee",
+    "gateId": "toolu_01CuyLTPnXg88Z7hFj1JjAkV",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/traceview-skin11/repo; python3 - <<'EOF'\nimport re\np='traceview/collectors.py'\ns=open(p).read()\ns=s.replace(\"\"\"    Observation,\n    parse_ts,\n)\"\"\",\"\"\"    Observation,\n    iso,\n    parse_ts,\n)\nfrom datetime import datetime, timezone\"\"\",1)\nold=\"\"\"    return obs, [r.d for r in reports]\"\"\"\nnew=\"\"\"    for r in reports:\n        # Additive to schema 1: when the newest file behind this source was\n        # written (origin mtimes survive the guest's tar sync, so this",
+  "escalated_at": "2026-12-15T20:52:19.779Z",
+  "due": "2026-12-15T20:57:19.779Z",
+  "fired_at": "2026-12-15T20:57:19.780Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01CuyLTPnXg88Z7hFj1JjAkV (tool-confirmation) on ahp-session:/8f8e9a3c-11fb-4300-bf30-e82fac4ebb0b turn c937cfbd-5f7a-4590-a3aa-b49f109e7cee. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-92d59af7a49a --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/traceview-skin11/repo; python3 - <<'EOF'\nimport re\np='traceview/collectors.py'\ns=open(p).read()\ns=s.replace(\"\"\"    Observation,\n    parse_ts,\n)\"\"\",\"\"\"    Observat",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
