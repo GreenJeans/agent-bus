@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-f431bc442614",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/7e935e7d-5d83-407c-b8ea-557db6077bd0",
+    "turnId": "f5343b2f-0e0d-4af5-af09-196dab1676f1",
+    "gateId": "toolu_01EGqpu7nURm67PgutXsEMwF",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; TRACE_VIEW_URL=https://pve.tail2ad562.ts.net:8443/ npx playwright test 2>&1 | grep -vE '^\\s*$' | tail -40",
+  "escalated_at": "2026-12-15T18:45:15.407Z",
+  "due": "2026-12-15T18:50:15.407Z",
+  "fired_at": "2026-12-15T18:50:15.407Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01EGqpu7nURm67PgutXsEMwF (tool-confirmation) on ahp-session:/7e935e7d-5d83-407c-b8ea-557db6077bd0 turn f5343b2f-0e0d-4af5-af09-196dab1676f1. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-f431bc442614 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; TRACE_VIEW_URL=https://pve.tail2ad562.ts.net:8443/ npx playwright test 2>&1 | grep -vE '^\\s*$' | tail -40",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
