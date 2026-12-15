@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-a5f2498e04c5",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/8f8e9a3c-11fb-4300-bf30-e82fac4ebb0b",
+    "turnId": "c937cfbd-5f7a-4590-a3aa-b49f109e7cee",
+    "gateId": "toolu_01BxeM7Z2mDKNZEPm1pDAYxC",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/traceview-skin11/repo; git status --short; cat traceview/tests/fixtures/config.json; for c in traceview/tests/fixtures/config.json tools/traceview-e2e/scenarios/*.json; do echo \"== $c\"; python3 -m traceview.cli render --config $c --json | python3 -c 'import json,sys; d=json.load(sys.stdin); [print(r[\"kind\"],r[\"entity\"],r[\"state\"]) for r in d[\"entities\"]]; [print(\"SRC\",s[\"name\"],s[\"status\"],s[\"paths\"]) for s in d[\"sources\"]]'; done",
+  "escalated_at": "2026-12-15T20:40:58.267Z",
+  "due": "2026-12-15T20:40:58.267Z",
+  "fired_at": "2026-12-15T20:40:58.281Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01BxeM7Z2mDKNZEPm1pDAYxC (tool-confirmation) on ahp-session:/8f8e9a3c-11fb-4300-bf30-e82fac4ebb0b turn c937cfbd-5f7a-4590-a3aa-b49f109e7cee. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-a5f2498e04c5 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/traceview-skin11/repo; git status --short; cat traceview/tests/fixtures/config.json; for c in traceview/tests/fixtures/config.json tools/traceview-e2e/scenarios/*",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
