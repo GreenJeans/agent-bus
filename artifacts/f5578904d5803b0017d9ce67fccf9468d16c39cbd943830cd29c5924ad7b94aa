@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-eb2908391e5d",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/8f8e9a3c-11fb-4300-bf30-e82fac4ebb0b",
+    "turnId": "c937cfbd-5f7a-4590-a3aa-b49f109e7cee",
+    "gateId": "toolu_012WfEdVKJzPsTt7PNPQnr6B",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/traceview-skin11/repo/tools/traceview-e2e; export PATH=/opt/homebrew/bin:$PATH; npx tsc --noEmit -p . 2>/dev/null | head -5; npx playwright test --reporter=line 2>&1 | grep -v \"^\\[\" | tail -40",
+  "escalated_at": "2026-12-15T22:28:48.001Z",
+  "due": "2026-12-15T22:33:48.001Z",
+  "fired_at": "2026-12-15T22:33:48.002Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_012WfEdVKJzPsTt7PNPQnr6B (tool-confirmation) on ahp-session:/8f8e9a3c-11fb-4300-bf30-e82fac4ebb0b turn c937cfbd-5f7a-4590-a3aa-b49f109e7cee. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-eb2908391e5d --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/traceview-skin11/repo/tools/traceview-e2e; export PATH=/opt/homebrew/bin:$PATH; npx tsc --noEmit -p . 2>/dev/null | head -5; npx playwright test --reporter=line 2",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
