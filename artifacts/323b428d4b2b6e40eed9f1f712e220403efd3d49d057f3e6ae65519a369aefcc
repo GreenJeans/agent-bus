@@ -1,0 +1,36 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_01TmhawFBAqP4CXtv3HFDz8v (tool-confirmation) on ahp-session:/8f8e9a3c-11fb-4300-bf30-e82fac4ebb0b turn c937cfbd-5f7a-4590-a3aa-b49f109e7cee. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-3e6af621b548 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/traceview-skin11/repo; export PATH=/opt/homebrew/bin:$PATH\ncp traceview/cli.py /tmp/tv11-cli.bak\nsed -i '' 's/^_HISTORY_STATES = (\"IDLE\",)/_HISTORY_STATES = (\"IDL",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gx-3e6af621b548",
+  "effect": "card",
+  "exception_type": "gate",
+  "escalated_at": "2026-12-15T22:45:21.658Z",
+  "due": "2026-12-15T23:15:21.658Z",
+  "fired_at": "2026-12-15T23:15:21.660Z",
+  "ack": null,
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/8f8e9a3c-11fb-4300-bf30-e82fac4ebb0b",
+    "turnId": "c937cfbd-5f7a-4590-a3aa-b49f109e7cee",
+    "gateId": "toolu_01TmhawFBAqP4CXtv3HFDz8v",
+    "kind": "tool-confirmation"
+  },
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-3e6af621b548 --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/8f8e9a3c-11fb-4300-bf30-e82fac4ebb0b"
+    }
+  ]
+}
