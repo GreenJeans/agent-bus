@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-d4da2344bdcf",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/7e935e7d-5d83-407c-b8ea-557db6077bd0",
+    "turnId": "f5343b2f-0e0d-4af5-af09-196dab1676f1",
+    "gateId": "toolu_01L8LPVLRMjxqueo9eTE1zKU",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='tests/api.spec.ts'; s=open(p).read()\nold=\"\"\"  test('A1 the fixture set serves every state in the closed vocabulary, with decoration data', async ({ request }) => {\n\"\"\"\nnew=\"\"\"  test('A1 the fixture set serves every state in the closed vocabulary, with decoration data', async ({ request }) => {\n    test.skip(!PRIMARY_IS_FIXTURE, 'TRACE_VIEW_URL points at a real deployment; a live fleet serves only the states that currently hold, so the all-nine-states fixture-content check ap",
+  "escalated_at": "2026-12-15T17:59:54.703Z",
+  "due": "2026-12-15T18:04:54.703Z",
+  "fired_at": "2026-12-15T18:04:54.705Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01L8LPVLRMjxqueo9eTE1zKU (tool-confirmation) on ahp-session:/7e935e7d-5d83-407c-b8ea-557db6077bd0 turn f5343b2f-0e0d-4af5-af09-196dab1676f1. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-d4da2344bdcf --by <hand>. command: python3 - <<'EOF'\np='tests/api.spec.ts'; s=open(p).read()\nold=\"\"\"  test('A1 the fixture set serves every state in the closed vocabulary, with decoration data', async ({ request }) => {\n\"\"\"\nnew=\"\"\"  te",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
