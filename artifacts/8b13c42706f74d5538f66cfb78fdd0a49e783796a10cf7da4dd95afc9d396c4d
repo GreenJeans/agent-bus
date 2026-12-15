@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-9e7b633b1c26",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/7e935e7d-5d83-407c-b8ea-557db6077bd0",
+    "turnId": "f5343b2f-0e0d-4af5-af09-196dab1676f1",
+    "gateId": "toolu_01Mdh5ebbph3dUpqQkrNmhe2",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd tools/traceview-e2e && python3 - <<'EOF'\nimport re,io\np='tests/fixtures.ts'; s=open(p).read()\nold='''/**\n * The rendered row for an entity. Skin contract (documented in README): a row\n * is a table row, an ARIA row, or any element carrying data-entity=\"<name>\".\n * The assertion is on the row's VISIBLE TEXT, never on attributes alone.\n */\nexport function entityRow(page: Page, entity: string): Locator {\n  return page\n    .locator(`[data-entity=\"${entity}\"], tr, [role=\"row\"]`)\n    .filter({ hasT",
+  "escalated_at": "2026-12-15T17:45:07.999Z",
+  "due": "2026-12-15T17:50:07.999Z",
+  "fired_at": "2026-12-15T17:50:08.001Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01Mdh5ebbph3dUpqQkrNmhe2 (tool-confirmation) on ahp-session:/7e935e7d-5d83-407c-b8ea-557db6077bd0 turn f5343b2f-0e0d-4af5-af09-196dab1676f1. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-9e7b633b1c26 --by <hand>. command: cd tools/traceview-e2e && python3 - <<'EOF'\nimport re,io\np='tests/fixtures.ts'; s=open(p).read()\nold='''/**\n * The rendered row for an entity. Skin contract (documented in README): a row\n * is a table",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
