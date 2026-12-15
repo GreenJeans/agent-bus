@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-4399aacbca13",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/8f8e9a3c-11fb-4300-bf30-e82fac4ebb0b",
+    "turnId": "c937cfbd-5f7a-4590-a3aa-b49f109e7cee",
+    "gateId": "toolu_01BgPwfUbRgk9hQuUFwq6aEM",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/traceview-skin11/repo; python3 - <<'EOF'\np='traceview/cli.py'\ns=open(p).read()\nstart=s.index(\"def render_html(doc):\")\nend=s.index(\"    dwell = sorted(\")\nnew='''# Sections, in page order. The roster is the point, so agents lead; hosts are\n# a compact roll-up at the end. \"source\" rows (a source that could not be\n# read at all) get their own section so a dead source is never buried.\n_SECTIONS = (\n    (\"agent\", \"agents\", \"Agents\"),\n    (\"session\", \"sessions\", \"S",
+  "escalated_at": "2026-12-15T21:27:33.385Z",
+  "due": "2026-12-15T21:32:33.385Z",
+  "fired_at": "2026-12-15T21:32:33.385Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01BgPwfUbRgk9hQuUFwq6aEM (tool-confirmation) on ahp-session:/8f8e9a3c-11fb-4300-bf30-e82fac4ebb0b turn c937cfbd-5f7a-4590-a3aa-b49f109e7cee. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-4399aacbca13 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/traceview-skin11/repo; python3 - <<'EOF'\np='traceview/cli.py'\ns=open(p).read()\nstart=s.index(\"def render_html(doc):\")\nend=s.index(\"    dwell = sorted(\")\nnew='''# ",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
