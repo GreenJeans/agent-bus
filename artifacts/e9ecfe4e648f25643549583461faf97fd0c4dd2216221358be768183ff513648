@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-7cc255cfbc37",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/7e935e7d-5d83-407c-b8ea-557db6077bd0",
+    "turnId": "f5343b2f-0e0d-4af5-af09-196dab1676f1",
+    "gateId": "toolu_013QAncrahLrcYXg9Zz9uxjU",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git checkout -- tools/traceview-e2e/evidence && git status --short && grep -rn -iE \"unittest|pytest\" traceview/README.md README.md 2>/dev/null | head -5; ls traceview traceview/tests | head -30",
+  "escalated_at": "2026-12-15T19:14:48.272Z",
+  "due": "2026-12-15T19:19:48.272Z",
+  "fired_at": "2026-12-15T19:19:48.274Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_013QAncrahLrcYXg9Zz9uxjU (tool-confirmation) on ahp-session:/7e935e7d-5d83-407c-b8ea-557db6077bd0 turn f5343b2f-0e0d-4af5-af09-196dab1676f1. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-7cc255cfbc37 --by <hand>. command: git checkout -- tools/traceview-e2e/evidence && git status --short && grep -rn -iE \"unittest|pytest\" traceview/README.md README.md 2>/dev/null | head -5; ls traceview traceview/tests | head -30",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
