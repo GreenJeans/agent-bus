@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-99574792f103",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+    "turnId": "e4a32c27-52d2-4314-b7c1-6da241636699",
+    "gateId": "toolu_01TNPbPKHn5qzoySDV1ikWqu",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv15-render/repo && export PATH=/opt/homebrew/bin:$PATH && E=../evidence && (cd mcp-servers/agent-mesh && npx tsc -b > ../../$E/tsc.log 2>&1; echo \"tsc exit $?\" >> ../../$E/tsc.log; npx eslint src > ../../$E/eslint.log 2>&1; echo \"eslint exit $?\" >> ../../$E/eslint.log); (cd tools/traceview-e2e && npx -y -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck --typeRoots $PWD/../../mcp-servers/agent-mesh/node_modules",
+  "escalated_at": "2026-12-16T20:45:28.436Z",
+  "due": "2026-12-16T20:45:28.436Z",
+  "fired_at": "2026-12-16T20:45:28.511Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01TNPbPKHn5qzoySDV1ikWqu (tool-confirmation) on ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 turn e4a32c27-52d2-4314-b7c1-6da241636699. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-99574792f103 --by <hand>. command: cd ~/ahpd-spike/work/tv15-render/repo && export PATH=/opt/homebrew/bin:$PATH && E=../evidence && (cd mcp-servers/agent-mesh && npx tsc -b > ../../$E/tsc.log 2>&1; echo \"tsc exit $?\" >> ../../$E/tsc.lo",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
