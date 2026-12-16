@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-7465ebd2f1bf",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_0132oCfETpg6TjMLNzzEfUSc",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: _,",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'\np='traceview/library_catalog.py'; s=open(p).read()\nold='''        _, date, _ = _verdict_date(text)\n        return recorded(file=rel, fields=fields, date=date,'''\nassert old in s\ns=s.replace(old,'''        _, date, _ = _verdict_date(text)\n        date = _provenance_date(fields) or date\n        return recorded(file=rel, fields=fields, date=date,''')\nold='''        if fields:\n            return recorded(file=name, fields=fields, date=None, summary=\"\", basis=\"provenance keys in %s\" % name)'''\nassert old in s\ns=s.replace(old,'''        if fields:\n            return recorded(file=name, fields=fields, date=_provenance_date(fields), summary=\"\",\n                            basis=\"provenance keys in %s\" % name)''')\ns=s.replace('''def provenance_of(pkg, files, pcfg):''','''def _provenance_date(fields):\n    for k in (\"converted_at\", \"date\"):\n        m = _ISO_DATE_RE.search(str(fields.get(k) or \"\"))\n        if m:\n            return m.group(1)\n    return None\n\n\ndef provenance_of(pkg, files, pcfg):''')\nopen(p,'w').write(s)\np='traceview/tests/test_library.py'; s=open(p).read()\nold='''        self.assertFalse(self.src(doc, \"thinking-in-bets\")[\"calibration\"][\"recorded\"])'''\ns=s.replace(old,'''        self.assertEqual(self.src(doc, \"decisive\")[\"calibration\"][\"date\"], \"2026-12-01\")  # converted_at\n        self.assertFalse(self.src(doc, \"thinking-in-bets\")[\"calibration\"][\"recorded\"])''')\nopen(p,'w').write(s)\nEOF\npython3 /tmp/tv18_regen.py $PWD && python3 -m unittest discover -s traceview/tests 2>&1 | tail -2",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'\np='traceview/library_catalog.py'; s=open(p).read()\nold='''        _, date, _ = _verdict_date(text)\n        return recorded(file=rel, fields=fields, date=date,'''\nassert old in s\ns=s.replace(old,'''        _, date, _ = _verdict_date(text)\n        date = _provenance_date(fields) or date\n        return recorded(file=rel, fields=fields, date=date,''')\nold='''        if fields:\n            return recorded(file=name, fields=fields, date=None, summary=\"\", basis=\"provenance keys in %s\" % name)'''\nassert old in s\ns=s.replace(old,'''        if fields:\n            return recorded(file=name, fields=fields, date=_provenance_date(fields), summary=\"\",\n                            basis=\"provenance keys in %s\" % name)''')\ns=s.replace('''def provenance_of(pkg, files, pcfg):''','''def _provenance_date(fields):\n    for k in (\"converted_at\", \"date\"):\n        m = _ISO_DATE_RE.search(str(fields.get(k) or \"\"))\n        if m:\n            return m.group(1)\n    return None\n\n\ndef provenance_of(pkg, files, pcfg):''')\nopen(p,'w').write(s)\np='traceview/tests/test_library.py'; s=open(p).read()\nold='''        self.assertFalse(self.src(doc, \"thinking-in-bets\")[\"calibration\"][\"recorded\"])'''\ns=s.replace(old,'''        self.assertEqual(self.src(doc, \"decisive\")[\"calibration\"][\"date\"], \"2026-12-01\")  # converted_at\n        self.assertFalse(self.src(doc, \"thinking-in-bets\")[\"calibration\"][\"recorded\"])''')\nopen(p,'w').write(s)\nEOF\npython3 /tmp/tv18_regen.py $PWD && python3 -m unittest discover -s traceview/tests 2>&1 | tail -2",
+  "escalated_at": "2026-12-16T20:07:59.391Z",
+  "due": "2026-12-16T20:08:03.546Z",
+  "fired_at": "2026-12-16T20:08:03.547Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_0132oCfETpg6TjMLNzzEfUSc (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T20:07:59.391Z (4s ago). why uncovered: command not in envelope: _,. exact gate text:\ncd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'\np='traceview/library_catalog.py'; s=open(p).read()\nold='''        _, date, _ = _verdict_date(text)\n        return recorded(file=rel, fields=fields, date=date,'''\nassert old in s\ns=s.replace(old,'''        _, date, _ = _verdict_date(text)\n        date = _provenance_date(fields) or date\n        return recorded(file=rel, fields=fields, date=date,''')\nold='''        if fields:\n            return recorded(file=name, fields=fields, date=None, summary=\"\", basis=\"provenance keys in %s\" % name)'''\nassert old in s\ns=s.replace(old,'''        if fields:\n            return recorded(file=name, fields=fields, date=_provenance_date(fields), summary=\"\",\n                            basis=\"provenance keys in %s\" % name)''')\ns=s.replace('''def provenance_of(pkg, files, pcfg):''','''def _provenance_date(fields):\n    for k in (\"converted_at\", \"date\"):\n        m = _ISO_DATE_RE.search(str(fields.get(k) or \"\"))\n        if m:\n            return m.group(1)\n    return None\n\n\ndef provenance_of(pkg, files, pcfg):''')\nopen(p,'w').write(s)\np='traceview/tests/test_library.py'; s=open(p).read()\nold='''        self.assertFalse(self.src(doc, \"thinking-in-bets\")[\"calibration\"][\"recorded\"])'''\ns=s.replace(old,'''        self.assertEqual(self.src(doc, \"decisive\")[\"calibration\"][\"date\"], \"2026-12-01\")  # converted_at\n        self.assertFalse(self.src(doc, \"thinking-in-bets\")[\"calibration\"][\"recorded\"])''')\nopen(p,'w').write(s)\nEOF\npython3 /tmp/tv18_regen.py $PWD && python3 -m unittest discover -s traceview/tests 2>&1 | tail -2\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_0132oCfETpg6TjMLNzzEfUSc (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}

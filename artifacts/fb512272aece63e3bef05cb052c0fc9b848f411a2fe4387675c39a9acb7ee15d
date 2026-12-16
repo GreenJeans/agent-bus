@@ -1,0 +1,33 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_0132oCfETpg6TjMLNzzEfUSc (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T20:07:59.391Z (4s ago). why uncovered: command not in envelope: _,. exact gate text:
+cd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'
+p='traceview/library_catalog.py'; s=open(p).read()
+old='''        _, date, _ = _verdict_date(text)
+        return recorded(file=rel, fields=fields, date=date,'''
+assert old in s
+s=s.replace(old,'''        _, date, _ = _verdict_date(text)
+        date = _provenance_date(fields) or date
+        return recorded(file=rel, fields=fields, date=date,''')
+old='''        if fields:
+            return recorded(file=name, fields=fields, date=None, summary="", basis="provenance keys in %s" % name)'''
+assert old in s
+s=s.replace(old,'''        if fields:
+            return recorded(file=name, fields=fields, date=_provenance_date(fields), summary="",
+                            basis="provenance keys in %s" % name)''')
+s=s.replace('''def provenance_of(pkg, files, pcfg):''','''def _provenance_date(fields):
+    for k in ("converted_at", "date"):
+        m = _ISO_DATE_RE.search(str(fields.get(k) or ""))
+        if m:
+            return m.group(1)
+    return None
+
+
+def provenance_of(pkg, files, pcfg):''')
+open(p,'w').write(s)
+p='traceview/tests/test_library.py'; s=open(p).read()
+old='''        self.assertFalse(self.src(doc, "thinking-in-bets")["calibration"]["recorded"])'''
+s=s.replace(old,'''        self.assertEqual(self.src(doc, "decisive")["calibration"]["date"], "2026-12-01")  # converted_at
+        self.assertFalse(self.src(doc, "thinking-in-bets")["calibration"]["recorded"])''')
+open(p,'w').write(s)
+EOF
+python3 /tmp/tv18_regen.py $PWD && python3 -m unittest discover -s traceview/tests 2>&1 | tail -2
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_0132oCfETpg6TjMLNzzEfUSc (keyed ticket)
