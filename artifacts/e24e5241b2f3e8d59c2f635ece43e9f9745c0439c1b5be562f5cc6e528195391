@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-22d72e9746fd",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5",
+    "turnId": "387b5a7e-ca0a-4fa7-ab50-df7809f090c8",
+    "gateId": "toolu_01KYNEonf14PTLkGkCDZzWZs",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv11-ahpclient/capture && python3 -c \"\nimport json;m=json.load(open('$HOME/workspace/gate-router/routing-map.json'));print({k:v for k,v in m.items() if k!='sessions'}, len(m['sessions']))\nwant=['c0302f88','14781cae','38d25443','5b56deaa','4da51eeb','c885f9ab','8a3aacc4','c5f738fd']\nfor e in m['sessions']:\n  if any(w in e['match'] for w in want): print(e)\nprint(set(type(e['match']) for e in m['sessions']), [e['match'] for e in m['sessions'] if '*' in e['match']])\"",
+  "escalated_at": "2026-12-16T14:57:05.866Z",
+  "due": "2026-12-16T14:57:05.866Z",
+  "fired_at": "2026-12-16T14:57:05.910Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01KYNEonf14PTLkGkCDZzWZs (tool-confirmation) on ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5 turn 387b5a7e-ca0a-4fa7-ab50-df7809f090c8. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-22d72e9746fd --by <hand>. command: cd ~/ahpd-spike/work/tv11-ahpclient/capture && python3 -c \"\nimport json;m=json.load(open('$HOME/workspace/gate-router/routing-map.json'));print({k:v for k,v in m.items() if k!='sessions'}, len(m['sess",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
