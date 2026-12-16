@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-fef2c8dc7b73",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01JYbxuRQERKsYG95xrpx1wx",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "1998ddbc-b115-471d-8e9c-7057f31e8252"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: curl",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "W=~/ahpd-spike/work/tv11-reconcile/live; (python3 -m traceview.cli serve --config $W/live-config.json --port 8799 >/tmp/tv11r-serve.log 2>&1 &) ; sleep 2; curl -s http://127.0.0.1:8799/ > $W/live-page.html; pkill -f \"traceview.cli serve --config $W/live-config.json\"; python3 - <<EOF\nimport re,html\ns=open(\"$W/live-page.html\").read()\nfor corr in [\"room-20261216-proving-01\",\"room-20261216-rubric-01\"]:\n    m=re.search(r'<tr class=\"sub\" data-room-for=\"%s\">.*?</details></td></tr>'%corr, s, re.S)\n    b=m.group(0)\n    print(\"==\",corr, \"| th:\", re.findall(r'<th>(.*?)</th>', b))\n    print(\"   wake caveat:\", bool(re.search('data-wake-caveat',b)), \"| outcome line:\", bool(re.search('data-outcome',b)))\n    for seat,cell in re.findall(r'<tr data-participant=\"([^\"]+)\".*?<td data-participant-session>(.*?)</td>', b, re.S):\n        print(\"   %-26s %s\" % (seat, re.sub(r'<[^>]+>','',html.unescape(cell))))\nEOF",
+  "gate_text_truncated": false,
+  "command_shape": "W=~/ahpd-spike/work/tv11-reconcile/live; (python3 -m traceview.cli serve --config $W/live-config.json --port 8799 >/tmp/tv11r-serve.log 2>&1 &) ; sleep 2; curl -s http://127.0.0.1:8799/ > $W/live-page.html; pkill -f \"traceview.cli serve --config $W/live-config.json\"; python3 - <<EOF\nimport re,html\ns=open(\"$W/live-page.html\").read()\nfor corr in [\"room-20261216-proving-01\",\"room-20261216-rubric-01\"]:\n    m=re.search(r'<tr class=\"sub\" data-room-for=\"%s\">.*?</details></td></tr>'%corr, s, re.S)\n    b=m.group(0)\n    print(\"==\",corr, \"| th:\", re.findall(r'<th>(.*?)</th>', b))\n    print(\"   wake caveat:\", bool(re.search('data-wake-caveat',b)), \"| outcome line:\", bool(re.search('data-outcome',b)))\n    for seat,cell in re.findall(r'<tr data-participant=\"([^\"]+)\".*?<td data-participant-session>(.*?)</td>', b, re.S):\n        print(\"   %-26s %s\" % (seat, re.sub(r'<[^>]+>','',html.unescape(cell))))\nEOF",
+  "escalated_at": "2026-12-16T19:17:12.455Z",
+  "due": "2026-12-16T19:17:14.225Z",
+  "fired_at": "2026-12-16T19:17:14.228Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 gate toolu_01JYbxuRQERKsYG95xrpx1wx (tool-confirmation) turn 1998ddbc-b115-471d-8e9c-7057f31e8252. opened 2026-12-16T19:17:12.455Z (1s ago). why uncovered: forbidden: curl. exact gate text:\nW=~/ahpd-spike/work/tv11-reconcile/live; (python3 -m traceview.cli serve --config $W/live-config.json --port 8799 >/tmp/tv11r-serve.log 2>&1 &) ; sleep 2; curl -s http://127.0.0.1:8799/ > $W/live-page.html; pkill -f \"traceview.cli serve --config $W/live-config.json\"; python3 - <<EOF\nimport re,html\ns=open(\"$W/live-page.html\").read()\nfor corr in [\"room-20261216-proving-01\",\"room-20261216-rubric-01\"]:\n    m=re.search(r'<tr class=\"sub\" data-room-for=\"%s\">.*?</details></td></tr>'%corr, s, re.S)\n    b=m.group(0)\n    print(\"==\",corr, \"| th:\", re.findall(r'<th>(.*?)</th>', b))\n    print(\"   wake caveat:\", bool(re.search('data-wake-caveat',b)), \"| outcome line:\", bool(re.search('data-outcome',b)))\n    for seat,cell in re.findall(r'<tr data-participant=\"([^\"]+)\".*?<td data-participant-session>(.*?)</td>', b, re.S):\n        print(\"   %-26s %s\" % (seat, re.sub(r'<[^>]+>','',html.unescape(cell))))\nEOF\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_01JYbxuRQERKsYG95xrpx1wx (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
