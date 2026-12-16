@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-7465ebd2f1bf",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd",
+    "gateId": "toolu_0132oCfETpg6TjMLNzzEfUSc",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'\np='traceview/library_catalog.py'; s=open(p).read()\nold='''        _, date, _ = _verdict_date(text)\n        return recorded(file=rel, fields=fields, date=date,'''\nassert old in s\ns=s.replace(old,'''        _, date, _ = _verdict_date(text)\n        date = _provenance_date(fields) or date\n        return recorded(file=rel, fields=fields, date=date,''')\nold='''        if fields:\n            return recorded(file=name, fields=fields, date",
+  "escalated_at": "2026-12-16T20:07:59.391Z",
+  "due": "2026-12-16T20:07:59.391Z",
+  "fired_at": "2026-12-16T20:07:59.472Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_0132oCfETpg6TjMLNzzEfUSc (tool-confirmation) on ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-7465ebd2f1bf --by <hand>. command: cd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'\np='traceview/library_catalog.py'; s=open(p).read()\nold='''        _, date, _ = _verdict_date(text)\n        return recorded(file=rel, f",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
