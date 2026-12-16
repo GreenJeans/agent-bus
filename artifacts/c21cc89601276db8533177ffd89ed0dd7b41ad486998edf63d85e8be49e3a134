@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-569e2228592d",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_012drYnA4fHPQF6jqmfKbbEo",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/49030d9b-ab82-40d2-97b3-e84d50fc9ae4",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "98dfb8e4-74de-4827-923f-38bbe3f7f950"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-docs/agent-mesh && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git status --porcelain | head; git ls-remote github refs/heads/main",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-docs/agent-mesh && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git status --porcelain | head; git ls-remote github refs/heads/main",
+  "escalated_at": "2026-12-16T17:41:08.282Z",
+  "due": "2026-12-16T17:41:10.194Z",
+  "fired_at": "2026-12-16T17:41:10.198Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/49030d9b-ab82-40d2-97b3-e84d50fc9ae4",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/49030d9b-ab82-40d2-97b3-e84d50fc9ae4 gate toolu_012drYnA4fHPQF6jqmfKbbEo (tool-confirmation) turn 98dfb8e4-74de-4827-923f-38bbe3f7f950. opened 2026-12-16T17:41:08.282Z (1s ago). why uncovered: forbidden: ssh. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/merge-lane-docs/agent-mesh && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git status --porcelain | head; git ls-remote github refs/heads/main\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/49030d9b-ab82-40d2-97b3-e84d50fc9ae4 --gate toolu_012drYnA4fHPQF6jqmfKbbEo (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
