@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-da22c00695d3",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01K9iyYj1Lpw9DFD4Lt4hCHW",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0c8972f7-a324-4cd8-9702-b7084c063868"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && git add traceview && git -c user.name=\"$(git log -1 --format=%an)\" -c user.email=\"$(git log -1 --format=%ae)\" commit -q -F - <<'EOF'\nF-TV-18 fix: sync-generated snapshot files are not drift (in sync reachable)\n\nThe first live producer run (Trace View room) showed every creator DRIFTED\nforever: only_snapshot was exactly [SKILL.md, skill.yaml], the two files\nthe package sync itself writes. package_state() excluded only the home side.\n\nAdd the snapshot-side counterpart of snapshot_excludes:\n`snapshot_generated` (producer config, default [\"SKILL.md\", \"skill.yaml\"]),\nexcluded from only_snapshot and listed as `generated` (+ count) on the\npackage block. Test LP8b: the generated pair alone computes \"in sync\"; a real\nextra snapshot file still computes \"drifted\"; changing the config changes\nthe result; package_state names no filename itself.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" push -q origin build/tv18-library-section 2>&1 | tail -2; git -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" ls-remote origin build/tv18-library-section; git log --oneline -3",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && git add traceview && git -c user.name=\"$(git log -1 --format=%an)\" -c user.email=\"$(git log -1 --format=%ae)\" commit -q -F - <<'EOF'\nF-TV-18 fix: sync-generated snapshot files are not drift (in sync reachable)\n\nThe first live producer run (Trace View room) showed every creator DRIFTED\nforever: only_snapshot was exactly [SKILL.md, skill.yaml], the two files\nthe package sync itself writes. package_state() excluded only the home side.\n\nAdd the snapshot-side counterpart of snapshot_excludes:\n`snapshot_generated` (producer config, default [\"SKILL.md\", \"skill.yaml\"]),\nexcluded from only_snapshot and listed as `generated` (+ count) on the\npackage block. Test LP8b: the generated pair alone computes \"in sync\"; a real\nextra snapshot file still computes \"drifted\"; changing the config changes\nthe result; package_state names no filename itself.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" push -q origin build/tv18-library-section 2>&1 | tail -2; git -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" ls-remote origin build/tv18-library-section; git log --oneline -3",
+  "escalated_at": "2026-12-16T20:43:00.669Z",
+  "due": "2026-12-16T20:43:06.916Z",
+  "fired_at": "2026-12-16T20:43:06.917Z",
+  "age_s": 6,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_01K9iyYj1Lpw9DFD4Lt4hCHW (tool-confirmation) turn 0c8972f7-a324-4cd8-9702-b7084c063868. opened 2026-12-16T20:43:00.669Z (6s ago). why uncovered: command substitution. exact gate text:\ncd ~/ahpd-spike/work/tv18-library/agent-mesh && git add traceview && git -c user.name=\"$(git log -1 --format=%an)\" -c user.email=\"$(git log -1 --format=%ae)\" commit -q -F - <<'EOF'\nF-TV-18 fix: sync-generated snapshot files are not drift (in sync reachable)\n\nThe first live producer run (Trace View room) showed every creator DRIFTED\nforever: only_snapshot was exactly [SKILL.md, skill.yaml], the two files\nthe package sync itself writes. package_state() excluded only the home side.\n\nAdd the snapshot-side counterpart of snapshot_excludes:\n`snapshot_generated` (producer config, default [\"SKILL.md\", \"skill.yaml\"]),\nexcluded from only_snapshot and listed as `generated` (+ count) on the\npackage block. Test LP8b: the generated pair alone computes \"in sync\"; a real\nextra snapshot file still computes \"drifted\"; changing the config changes\nthe result; package_state names no filename itself.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" push -q origin build/tv18-library-section 2>&1 | tail -2; git -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" ls-remote origin build/tv18-library-section; git log --oneline -3\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01K9iyYj1Lpw9DFD4Lt4hCHW (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
