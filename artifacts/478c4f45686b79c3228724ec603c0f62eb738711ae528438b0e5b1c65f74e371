@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-31aca0d5fdea",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5",
+    "turnId": "387b5a7e-ca0a-4fa7-ab50-df7809f090c8",
+    "gateId": "toolu_01G2R6op7euTM5afuFiz1rgz",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv11-ahpclient/capture && export PATH=/opt/homebrew/bin:$PATH && FX=~/ahpd-spike/work/tv11-ahpclient/agent-mesh/traceview/tests/fixtures/ahp && cat > producer-config.json <<EOF\n{\"deployment\": \"tv11-capture\",\n \"sources\": {\n  \"builds\": {\"enabled\": true, \"dir\": \"$FX/builds\"},\n  \"seat_host\": {\"enabled\": true, \"paths\": [\"$FX/seat-registry.json\"], \"host_map\": {\"mac-spike\": \"ahpd\"}},\n  \"rooms\": {\"enabled\": true, \"dir\": \"$FX/rooms\"},\n  \"ahp\": {\"enabled\": true, \"snapshot\": \"$PWD/ahp-",
+  "escalated_at": "2026-12-16T15:28:38.962Z",
+  "due": "2026-12-16T15:28:38.962Z",
+  "fired_at": "2026-12-16T15:28:39.014Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01G2R6op7euTM5afuFiz1rgz (tool-confirmation) on ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5 turn 387b5a7e-ca0a-4fa7-ab50-df7809f090c8. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-31aca0d5fdea --by <hand>. command: cd ~/ahpd-spike/work/tv11-ahpclient/capture && export PATH=/opt/homebrew/bin:$PATH && FX=~/ahpd-spike/work/tv11-ahpclient/agent-mesh/traceview/tests/fixtures/ahp && cat > producer-config.json <<EOF\n{\"",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
