@@ -1,0 +1,27 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 gate toolu_01ETeBzSBgrCuAmBMsMjHvtU (tool-confirmation) turn 1998ddbc-b115-471d-8e9c-7057f31e8252. opened 2026-12-16T19:25:38.745Z (1s ago). why uncovered: git subcommand not in envelope: cherry-pick. exact gate text:
+git status --short | grep -v "^[AMRD] " ; git -c core.editor=true cherry-pick --continue >/dev/null 2>&1 || true; git log -1 --format=%H; git commit --amend -q -F - <<'EOF'
+F-TV-11 x F-TV-12 reconcile: AHP read client on the convene-record/0 rooms model (+ F-TV-16)
+
+Cherry-pick of 9d030f1 (build/tv11-ahp-client), resolved onto main's
+F-TV-12 rooms model (convene-record/0):
+
+- collectors: tv12's rooms collector kept (roster_as_opened by seat,
+  turns[] fold via turn_made(), roster_events as a count). tv11's
+  follow-set join ported onto it: owned_sessions built from each seat's
+  session_uri (F-TV-16). _session_of reads session_uri first, then
+  session/sessionUri/ahpd_session for the other owner sources. tv11's
+  events fold is not restored.
+- cli: tv12's _room_panel kept; tv11's "session (AHP)" column added
+  (participant -> owned session -> activity via _participant_session).
+- model: tv12's link_room_participants and tv11's resolve_ahp/_age_of
+  are both kept.
+- README: both texts kept; the follow-set line names session_uri.
+- fixtures: the synthetic room-record/0 panel-w0001.json is replaced by
+  the real proving-room convene-record/0 (same four sessions);
+  test_ahp_client AH6/AH21 now target it.
+- e2e evidence regenerated from the Playwright run on this tree.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+EOF
+git log --oneline -3; git show --stat HEAD | head -5
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_01ETeBzSBgrCuAmBMsMjHvtU (keyed ticket)

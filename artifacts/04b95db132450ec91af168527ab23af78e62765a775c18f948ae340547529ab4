@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-7344cebf20c3",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01ETeBzSBgrCuAmBMsMjHvtU",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "1998ddbc-b115-471d-8e9c-7057f31e8252"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "git subcommand not in envelope: cherry-pick",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "git status --short | grep -v \"^[AMRD] \" ; git -c core.editor=true cherry-pick --continue >/dev/null 2>&1 || true; git log -1 --format=%H; git commit --amend -q -F - <<'EOF'\nF-TV-11 x F-TV-12 reconcile: AHP read client on the convene-record/0 rooms model (+ F-TV-16)\n\nCherry-pick of 9d030f1 (build/tv11-ahp-client), resolved onto main's\nF-TV-12 rooms model (convene-record/0):\n\n- collectors: tv12's rooms collector kept (roster_as_opened by seat,\n  turns[] fold via turn_made(), roster_events as a count). tv11's\n  follow-set join ported onto it: owned_sessions built from each seat's\n  session_uri (F-TV-16). _session_of reads session_uri first, then\n  session/sessionUri/ahpd_session for the other owner sources. tv11's\n  events fold is not restored.\n- cli: tv12's _room_panel kept; tv11's \"session (AHP)\" column added\n  (participant -> owned session -> activity via _participant_session).\n- model: tv12's link_room_participants and tv11's resolve_ahp/_age_of\n  are both kept.\n- README: both texts kept; the follow-set line names session_uri.\n- fixtures: the synthetic room-record/0 panel-w0001.json is replaced by\n  the real proving-room convene-record/0 (same four sessions);\n  test_ahp_client AH6/AH21 now target it.\n- e2e evidence regenerated from the Playwright run on this tree.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -3; git show --stat HEAD | head -5",
+  "gate_text_truncated": false,
+  "command_shape": "git status --short | grep -v \"^[AMRD] \" ; git -c core.editor=true cherry-pick --continue >/dev/null 2>&1 || true; git log -1 --format=%H; git commit --amend -q -F - <<'EOF'\nF-TV-11 x F-TV-12 reconcile: AHP read client on the convene-record/0 rooms model (+ F-TV-16)\n\nCherry-pick of 9d030f1 (build/tv11-ahp-client), resolved onto main's\nF-TV-12 rooms model (convene-record/0):\n\n- collectors: tv12's rooms collector kept (roster_as_opened by seat,\n  turns[] fold via turn_made(), roster_events as a count). tv11's\n  follow-set join ported onto it: owned_sessions built from each seat's\n  session_uri (F-TV-16). _session_of reads session_uri first, then\n  session/sessionUri/ahpd_session for the other owner sources. tv11's\n  events fold is not restored.\n- cli: tv12's _room_panel kept; tv11's \"session (AHP)\" column added\n  (participant -> owned session -> activity via _participant_session).\n- model: tv12's link_room_participants and tv11's resolve_ahp/_age_of\n  are both kept.\n- README: both texts kept; the follow-set line names session_uri.\n- fixtures: the synthetic room-record/0 panel-w0001.json is replaced by\n  the real proving-room convene-record/0 (same four sessions);\n  test_ahp_client AH6/AH21 now target it.\n- e2e evidence regenerated from the Playwright run on this tree.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -3; git show --stat HEAD | head -5",
+  "escalated_at": "2026-12-16T19:25:38.745Z",
+  "due": "2026-12-16T19:25:40.200Z",
+  "fired_at": "2026-12-16T19:25:40.206Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 gate toolu_01ETeBzSBgrCuAmBMsMjHvtU (tool-confirmation) turn 1998ddbc-b115-471d-8e9c-7057f31e8252. opened 2026-12-16T19:25:38.745Z (1s ago). why uncovered: git subcommand not in envelope: cherry-pick. exact gate text:\ngit status --short | grep -v \"^[AMRD] \" ; git -c core.editor=true cherry-pick --continue >/dev/null 2>&1 || true; git log -1 --format=%H; git commit --amend -q -F - <<'EOF'\nF-TV-11 x F-TV-12 reconcile: AHP read client on the convene-record/0 rooms model (+ F-TV-16)\n\nCherry-pick of 9d030f1 (build/tv11-ahp-client), resolved onto main's\nF-TV-12 rooms model (convene-record/0):\n\n- collectors: tv12's rooms collector kept (roster_as_opened by seat,\n  turns[] fold via turn_made(), roster_events as a count). tv11's\n  follow-set join ported onto it: owned_sessions built from each seat's\n  session_uri (F-TV-16). _session_of reads session_uri first, then\n  session/sessionUri/ahpd_session for the other owner sources. tv11's\n  events fold is not restored.\n- cli: tv12's _room_panel kept; tv11's \"session (AHP)\" column added\n  (participant -> owned session -> activity via _participant_session).\n- model: tv12's link_room_participants and tv11's resolve_ahp/_age_of\n  are both kept.\n- README: both texts kept; the follow-set line names session_uri.\n- fixtures: the synthetic room-record/0 panel-w0001.json is replaced by\n  the real proving-room convene-record/0 (same four sessions);\n  test_ahp_client AH6/AH21 now target it.\n- e2e evidence regenerated from the Playwright run on this tree.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -3; git show --stat HEAD | head -5\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_01ETeBzSBgrCuAmBMsMjHvtU (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
