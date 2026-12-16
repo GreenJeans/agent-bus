@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 gate toolu_0178pq5n9XW4LfCDYWS3ZcXB (tool-confirmation) turn e4a32c27-52d2-4314-b7c1-6da241636699. opened 2026-12-16T20:01:14.910Z (2s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/work && ls -la convene-records/ && for d in convene-records/*/; do echo \"== $d\"; python3 -c \"\nimport json,sys; r=json.load(open('$d/convene-record.json')); print(r.get('state'), r.get('mode'), r.get('convened_at'), r.get('motion_window'), len(r.get('roster_as_opened') or []), len(r.get('turns') or []), r.get('outcome')); print(r.get('question'))\" 2>&1; done; sed -n '/## Live proof/,/^## [^L]/p' tv11-reconcile/DONE-TV11-RECONCILE.md | head -40\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_0178pq5n9XW4LfCDYWS3ZcXB (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-b71510453b6d",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T20:01:14.910Z",
+  "due": "2026-12-16T20:01:17.817Z",
+  "fired_at": "2026-12-16T20:01:17.819Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_0178pq5n9XW4LfCDYWS3ZcXB",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4a32c27-52d2-4314-b7c1-6da241636699"
+  },
+  "question": "Answer this uncovered gate? toolu_0178pq5n9XW4LfCDYWS3ZcXB",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_0178pq5n9XW4LfCDYWS3ZcXB"
+    }
+  ]
+}
