@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-5cc4805b2a25",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_011ZsZSG5DGPqBLS9PBD1hBk",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: cur[\"note\"]",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'\np='traceview/library_catalog.py'; s=open(p).read()\nold='''        cur[\"note\"] = \"\\\\n\\\\n\".join(paras) or None'''\nassert old in s\ns=s.replace(old,'''        cur[\"note\"] = \"\\\\n\\\\n\".join(p.replace(\"**\", \"\") for p in paras) or None''')\nopen(p,'w').write(s)\nEOF\nsed -n 40,80p traceview/tests/tv_fixtures.py; grep -n \"def \\|class \" traceview/tests/test_api_cli.py | head -30",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'\np='traceview/library_catalog.py'; s=open(p).read()\nold='''        cur[\"note\"] = \"\\\\n\\\\n\".join(paras) or None'''\nassert old in s\ns=s.replace(old,'''        cur[\"note\"] = \"\\\\n\\\\n\".join(p.replace(\"**\", \"\") for p in paras) or None''')\nopen(p,'w').write(s)\nEOF\nsed -n 40,80p traceview/tests/tv_fixtures.py; grep -n \"def \\|class \" traceview/tests/test_api_cli.py | head -30",
+  "escalated_at": "2026-12-16T19:45:44.858Z",
+  "due": "2026-12-16T19:45:46.870Z",
+  "fired_at": "2026-12-16T19:45:46.873Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_011ZsZSG5DGPqBLS9PBD1hBk (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T19:45:44.858Z (2s ago). why uncovered: command not in envelope: cur[\"note\"]. exact gate text:\ncd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'\np='traceview/library_catalog.py'; s=open(p).read()\nold='''        cur[\"note\"] = \"\\\\n\\\\n\".join(paras) or None'''\nassert old in s\ns=s.replace(old,'''        cur[\"note\"] = \"\\\\n\\\\n\".join(p.replace(\"**\", \"\") for p in paras) or None''')\nopen(p,'w').write(s)\nEOF\nsed -n 40,80p traceview/tests/tv_fixtures.py; grep -n \"def \\|class \" traceview/tests/test_api_cli.py | head -30\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_011ZsZSG5DGPqBLS9PBD1hBk (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
