@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_01RL6WdZEy7VV1ZgMta6N13P (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T20:11:30.912Z (1s ago). why uncovered: redirect outside workdir: /tmp/tv18-npmci.log. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/tv18-library/agent-mesh && npm ci --prefix mcp-servers/agent-mesh > /tmp/tv18-npmci.log 2>&1; npm test > /tmp/tv18-npmtest.log 2>&1; echo \"npm test exit $?\" >> /tmp/tv18-npmtest.log; grep -E \"^\u2139 (tests|pass|fail|skipped)|exit\" /tmp/tv18-npmtest.log\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01RL6WdZEy7VV1ZgMta6N13P (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-e5cf5c37af50",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T20:11:30.912Z",
+  "due": "2026-12-16T20:11:32.794Z",
+  "fired_at": "2026-12-16T20:11:32.797Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01RL6WdZEy7VV1ZgMta6N13P",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd"
+  },
+  "question": "Answer this uncovered gate? toolu_01RL6WdZEy7VV1ZgMta6N13P",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01RL6WdZEy7VV1ZgMta6N13P"
+    }
+  ]
+}

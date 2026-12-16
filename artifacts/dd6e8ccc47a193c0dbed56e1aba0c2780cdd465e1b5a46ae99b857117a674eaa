@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-e5cf5c37af50",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01RL6WdZEy7VV1ZgMta6N13P",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "redirect outside workdir: /tmp/tv18-npmci.log",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/tv18-library/agent-mesh && npm ci --prefix mcp-servers/agent-mesh > /tmp/tv18-npmci.log 2>&1; npm test > /tmp/tv18-npmtest.log 2>&1; echo \"npm test exit $?\" >> /tmp/tv18-npmtest.log; grep -E \"^\u2139 (tests|pass|fail|skipped)|exit\" /tmp/tv18-npmtest.log",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/tv18-library/agent-mesh && npm ci --prefix mcp-servers/agent-mesh > /tmp/tv18-npmci.log 2>&1; npm test > /tmp/tv18-npmtest.log 2>&1; echo \"npm test exit $?\" >> /tmp/tv18-npmtest.log; grep -E \"^\u2139 (tests|pass|fail|skipped)|exit\" /tmp/tv18-npmtest.log",
+  "escalated_at": "2026-12-16T20:11:30.912Z",
+  "due": "2026-12-16T20:11:32.794Z",
+  "fired_at": "2026-12-16T20:11:32.797Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_01RL6WdZEy7VV1ZgMta6N13P (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T20:11:30.912Z (1s ago). why uncovered: redirect outside workdir: /tmp/tv18-npmci.log. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/tv18-library/agent-mesh && npm ci --prefix mcp-servers/agent-mesh > /tmp/tv18-npmci.log 2>&1; npm test > /tmp/tv18-npmtest.log 2>&1; echo \"npm test exit $?\" >> /tmp/tv18-npmtest.log; grep -E \"^\u2139 (tests|pass|fail|skipped)|exit\" /tmp/tv18-npmtest.log\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01RL6WdZEy7VV1ZgMta6N13P (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01RL6WdZEy7VV1ZgMta6N13P",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01RL6WdZEy7VV1ZgMta6N13P"
+    }
+  ]
+}
