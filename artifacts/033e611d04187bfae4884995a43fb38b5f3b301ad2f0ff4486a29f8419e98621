@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-ebfd4b8b7b95",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Dp8mmW9MLLZHY12owYiLsY",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 -c \"\nfrom traceview import library_catalog as LC\nt=open('/Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/seats/wren-keel/repos/shared-knowledge/platforms/BOOK-INDEX-AND-LOCUM-ROUTING-2026-12-13.md').read()\nr=LC.parse_book_index(t, LC.DEFAULTS['guard_class_pattern'])\nfor c in r['classes']: print(c['entries'], c['guarded'], c['label'], '|', (c['note'] or '')[:70])\nprint(len(r['entries']))\nprint([ (e['title'],e['slug']) for e in r['entries'] if e['class_id'].startswith('medical')])\nprint(sum(1 for e in r['entries'] if e['slug_basis']!='index row'))\n\"",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 -c \"\nfrom traceview import library_catalog as LC\nt=open('/Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/seats/wren-keel/repos/shared-knowledge/platforms/BOOK-INDEX-AND-LOCUM-ROUTING-2026-12-13.md').read()\nr=LC.parse_book_index(t, LC.DEFAULTS['guard_class_pattern'])\nfor c in r['classes']: print(c['entries'], c['guarded'], c['label'], '|', (c['note'] or '')[:70])\nprint(len(r['entries']))\nprint([ (e['title'],e['slug']) for e in r['entries'] if e['class_id'].startswith('medical')])\nprint(sum(1 for e in r['entries'] if e['slug_basis']!='index row'))\n\"",
+  "escalated_at": "2026-12-16T20:01:36.001Z",
+  "due": "2026-12-16T20:01:37.815Z",
+  "fired_at": "2026-12-16T20:01:37.817Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_01Dp8mmW9MLLZHY12owYiLsY (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T20:01:36.001Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 -c \"\nfrom traceview import library_catalog as LC\nt=open('/Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/seats/wren-keel/repos/shared-knowledge/platforms/BOOK-INDEX-AND-LOCUM-ROUTING-2026-12-13.md').read()\nr=LC.parse_book_index(t, LC.DEFAULTS['guard_class_pattern'])\nfor c in r['classes']: print(c['entries'], c['guarded'], c['label'], '|', (c['note'] or '')[:70])\nprint(len(r['entries']))\nprint([ (e['title'],e['slug']) for e in r['entries'] if e['class_id'].startswith('medical')])\nprint(sum(1 for e in r['entries'] if e['slug_basis']!='index row'))\n\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01Dp8mmW9MLLZHY12owYiLsY (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
