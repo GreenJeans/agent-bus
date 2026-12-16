@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/49030d9b-ab82-40d2-97b3-e84d50fc9ae4",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/49030d9b-ab82-40d2-97b3-e84d50fc9ae4 gate toolu_01UHfLArReMtBJdD1SHCsmAL (tool-confirmation) turn 98dfb8e4-74de-4827-923f-38bbe3f7f950. opened 2026-12-16T17:01:16.109Z (3s ago). why uncovered: redirect outside workdir: ../test-docs.log. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; npm run test:docs > ../test-docs.log 2>&1; echo docs_rc=$?; grep -E '^# (tests|pass|fail|skipped|todo|cancelled)' ../test-docs.log\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/49030d9b-ab82-40d2-97b3-e84d50fc9ae4 --gate toolu_01UHfLArReMtBJdD1SHCsmAL (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-cf57e2662bf6",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T17:01:16.109Z",
+  "due": "2026-12-16T17:01:19.896Z",
+  "fired_at": "2026-12-16T17:01:19.897Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01UHfLArReMtBJdD1SHCsmAL",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/49030d9b-ab82-40d2-97b3-e84d50fc9ae4",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "98dfb8e4-74de-4827-923f-38bbe3f7f950"
+  },
+  "question": "Answer this uncovered gate? toolu_01UHfLArReMtBJdD1SHCsmAL",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/49030d9b-ab82-40d2-97b3-e84d50fc9ae4"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/49030d9b-ab82-40d2-97b3-e84d50fc9ae4 --gate toolu_01UHfLArReMtBJdD1SHCsmAL"
+    }
+  ]
+}
