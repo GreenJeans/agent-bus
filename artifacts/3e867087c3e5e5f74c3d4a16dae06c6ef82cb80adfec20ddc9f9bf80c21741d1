@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-39b79299a7ef",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01XxzRy5ymsMxoDwTizeXTZ4",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "redirect outside workdir: /tmp/tv18_regen.py",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && cat > /tmp/tv18_regen.py <<'EOF'\nimport os, shutil, sys, tempfile\nsys.path.insert(0, os.path.join(sys.argv[1], \"traceview\", \"tests\"))\nimport test_library as T\nfrom traceview import api, library_catalog as LC\ntmp = tempfile.mkdtemp(); root = os.path.join(tmp, \"lib\"); shutil.copytree(T.LIB_FIX, root)\ncat = os.path.join(root, \"library-catalog.json\")\nif os.path.exists(cat): os.remove(cat)\nT.stamp(root)\ndoc = LC.produce(api.load_config(os.path.join(root, \"config.json\")), now=T.NOW)\nLC.write_atomic(os.path.join(T.LIB_FIX, \"library-catalog.json\"), doc)\nshutil.rmtree(tmp)\nprint(doc[\"counts\"], doc[\"errors\"])\nEOF\npython3 /tmp/tv18_regen.py $PWD && python3 -m unittest discover -s traceview/tests -p \"test_library.py\" 2>&1 | grep -E \"^(FAIL|ERROR|Ran|OK|FAILED)|Error:\" | cut -c1-400",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && cat > /tmp/tv18_regen.py <<'EOF'\nimport os, shutil, sys, tempfile\nsys.path.insert(0, os.path.join(sys.argv[1], \"traceview\", \"tests\"))\nimport test_library as T\nfrom traceview import api, library_catalog as LC\ntmp = tempfile.mkdtemp(); root = os.path.join(tmp, \"lib\"); shutil.copytree(T.LIB_FIX, root)\ncat = os.path.join(root, \"library-catalog.json\")\nif os.path.exists(cat): os.remove(cat)\nT.stamp(root)\ndoc = LC.produce(api.load_config(os.path.join(root, \"config.json\")), now=T.NOW)\nLC.write_atomic(os.path.join(T.LIB_FIX, \"library-catalog.json\"), doc)\nshutil.rmtree(tmp)\nprint(doc[\"counts\"], doc[\"errors\"])\nEOF\npython3 /tmp/tv18_regen.py $PWD && python3 -m unittest discover -s traceview/tests -p \"test_library.py\" 2>&1 | grep -E \"^(FAIL|ERROR|Ran|OK|FAILED)|Error:\" | cut -c1-400",
+  "escalated_at": "2026-12-16T19:57:42.710Z",
+  "due": "2026-12-16T19:57:46.177Z",
+  "fired_at": "2026-12-16T19:57:46.185Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_01XxzRy5ymsMxoDwTizeXTZ4 (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T19:57:42.710Z (3s ago). why uncovered: redirect outside workdir: /tmp/tv18_regen.py. exact gate text:\ncd ~/ahpd-spike/work/tv18-library/agent-mesh && cat > /tmp/tv18_regen.py <<'EOF'\nimport os, shutil, sys, tempfile\nsys.path.insert(0, os.path.join(sys.argv[1], \"traceview\", \"tests\"))\nimport test_library as T\nfrom traceview import api, library_catalog as LC\ntmp = tempfile.mkdtemp(); root = os.path.join(tmp, \"lib\"); shutil.copytree(T.LIB_FIX, root)\ncat = os.path.join(root, \"library-catalog.json\")\nif os.path.exists(cat): os.remove(cat)\nT.stamp(root)\ndoc = LC.produce(api.load_config(os.path.join(root, \"config.json\")), now=T.NOW)\nLC.write_atomic(os.path.join(T.LIB_FIX, \"library-catalog.json\"), doc)\nshutil.rmtree(tmp)\nprint(doc[\"counts\"], doc[\"errors\"])\nEOF\npython3 /tmp/tv18_regen.py $PWD && python3 -m unittest discover -s traceview/tests -p \"test_library.py\" 2>&1 | grep -E \"^(FAIL|ERROR|Ran|OK|FAILED)|Error:\" | cut -c1-400\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01XxzRy5ymsMxoDwTizeXTZ4 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01XxzRy5ymsMxoDwTizeXTZ4",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01XxzRy5ymsMxoDwTizeXTZ4"
+    }
+  ]
+}
