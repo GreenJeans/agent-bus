@@ -1,0 +1,91 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_017Ezrm129w4MusxXc5K5EH3 (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T19:36:55.451Z (1s ago). why uncovered: command not in envelope: =. exact gate text:
+cd ~/ahpd-spike/work/tv18-library/agent-mesh/traceview && python3 - <<'EOF'
+p='collectors.py'; s=open(p).read()
+s=s.replace('''CONTEXT = ("descriptors",)
+SOURCE_NAMES = ENUMERATING + OVERLAYS + CONTEXT
+''','''CONTEXT = ("descriptors",)
+# Definitions-tier sources reported only when the config names them (F-TV-18):
+# a deployment without a library catalog keeps its source list unchanged.
+OPTIONAL = ("library",)
+SOURCE_NAMES = ENUMERATING + OVERLAYS + CONTEXT + OPTIONAL
+''')
+s=s.replace('''Context sources (data the model reads, no entities): descriptors.
+''','''Context sources (data the model reads, no entities): descriptors.
+Optional definitions sources (reported only when configured): library (F-TV-18).
+''')
+s=s.replace('''# ---------------------------------------------------------------- all
+''','''# ---------------------------------------------------------------- library (F-TV-18)
+
+
+def collect_library(cfg, base_dir, report, extras):
+    """The staged library-catalog/1 file -> the Library section model (definitions).
+
+    Absent or unreadable catalog: the source goes DARK (a ``kind: source``
+    row naming the file) and the section renders with a coverage line --
+    never a crash, never an empty shelf passed off as the real one.
+    """
+    from . import library, library_catalog
+
+    path = _resolve(cfg, base_dir, "catalog") or os.path.normpath(
+        os.path.join(base_dir, library_catalog.DEFAULT_CATALOG))
+    report.path(path)
+    if not os.path.exists(path):
+        msg = "%s: staged catalog not present" % path
+        report.error(msg)
+        extras["library"] = {"status": "dark", "path": path, "error": msg}
+        return [_dark_source_row("library", "library catalog", msg)]
+    try:
+        doc = _read_json(path)
+        model_ = library.build_section(doc, path)
+    except (SourceError, library.CatalogError) as e:
+        report.error(str(e))
+        extras["library"] = {"status": "dark", "path": path, "error": str(e)}
+        return [_dark_source_row("library", "library catalog", e)]
+    _doc_content(report, path, doc, role="definitions")
+    for err in model_["errors"]:
+        report.note("producer: %s" % err)
+    model_["status"] = "ok"
+    extras["library"] = model_
+    return []
+
+
+# ---------------------------------------------------------------- all
+''')
+s=s.replace('''    for name in unknown:
+        rep = Report(name, True)''','''    for name in OPTIONAL:
+        if name not in sources:
+            continue
+        scfg = sources.get(name) or {}
+        rep = Report(name, bool(scfg.get("enabled")))
+        reports.append(rep)
+        if not rep.d["enabled"]:
+            continue
+        try:
+            obs.extend(collect_library(scfg, base_dir, rep, extras))
+        except Exception as e:
+            rep.error("collector error: %s: %s" % (e.__class__.__name__, e))
+            extras["library"] = {"status": "dark", "path": None, "error": "collector error: %s" % e}
+            obs.append(_dark_source_row(name, name, "collector error: %s" % e))
+    for name in unknown:
+        rep = Report(name, True)''')
+s=s.replace('''    if not bu["enabled"]:
+        add("builds", "builds", "builds source disabled - no build coverage")
+    elif zero(bu):
+        add("builds", "builds", "builds source reports 0 - coverage unverified")
+    return out''','''    if not bu["enabled"]:
+        add("builds", "builds", "builds source disabled - no build coverage")
+    elif zero(bu):
+        add("builds", "builds", "builds source reports 0 - coverage unverified")
+    lb = rep.get("library")
+    if lb is not None and not lb["enabled"]:
+        add("library", "library", "library source disabled - the shelves are not shown")
+    elif lb is not None and lb["status"] != "ok":
+        add("library", "library", "library catalog unreadable or not staged - the shelves are DARK, not empty")
+    elif lb is not None and lb["notes"]:
+        add("library", "library", "the producer could not read every shelf root - the catalog is partial "
+                                  "(see Sources)")
+    return out''')
+open(p,'w').write(s)
+EOF
+grep -n "OPTIONAL\|collect_library\|lb = " collectors.py
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_017Ezrm129w4MusxXc5K5EH3 (keyed ticket)
