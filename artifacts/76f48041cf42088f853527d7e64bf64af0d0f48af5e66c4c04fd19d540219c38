@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-cfec2d5070f5",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01SZBN2eWED6bWCDpUKXGMfv",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2c3f7c68-0032-42a5-9c3b-30e0eade0138"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: branch",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv18-library && python3 - <<'EOF'\np='DONE-TV18-FIX.md'; s=open(p).read()\ns=s.replace(\"**New branch head: `ae07a0b`** (one more commit on top of `4651e94`; `ls-remote` confirms it). The merge lane should merge at this head.\\n\\n\",\"\",1)\nopen(p,'w').write(s)\nEOF\ngrep -n \"ae07a0b\" DONE-TV18-FIX.md; grep -c \"\" DONE-TV18-FIX.md",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv18-library && python3 - <<'EOF'\np='DONE-TV18-FIX.md'; s=open(p).read()\ns=s.replace(\"**New branch head: `ae07a0b`** (one more commit on top of `4651e94`; `ls-remote` confirms it). The merge lane should merge at this head.\\n\\n\",\"\",1)\nopen(p,'w').write(s)\nEOF\ngrep -n \"ae07a0b\" DONE-TV18-FIX.md; grep -c \"\" DONE-TV18-FIX.md",
+  "escalated_at": "2026-12-16T20:50:04.520Z",
+  "due": "2026-12-16T20:50:05.888Z",
+  "fired_at": "2026-12-16T20:50:05.891Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_01SZBN2eWED6bWCDpUKXGMfv (tool-confirmation) turn 2c3f7c68-0032-42a5-9c3b-30e0eade0138. opened 2026-12-16T20:50:04.520Z (1s ago). why uncovered: command not in envelope: branch. exact gate text:\ncd ~/ahpd-spike/work/tv18-library && python3 - <<'EOF'\np='DONE-TV18-FIX.md'; s=open(p).read()\ns=s.replace(\"**New branch head: `ae07a0b`** (one more commit on top of `4651e94`; `ls-remote` confirms it). The merge lane should merge at this head.\\n\\n\",\"\",1)\nopen(p,'w').write(s)\nEOF\ngrep -n \"ae07a0b\" DONE-TV18-FIX.md; grep -c \"\" DONE-TV18-FIX.md\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01SZBN2eWED6bWCDpUKXGMfv (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
