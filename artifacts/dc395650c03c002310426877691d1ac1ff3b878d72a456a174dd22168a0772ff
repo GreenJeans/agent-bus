@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-32b55ae7bcf4",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd",
+    "gateId": "toolu_01UQq5Nt5myF3knCLdjLkZ57",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'\np='traceview/tests/test_library.py'; s=open(p).read()\nold='''        self.assertEqual((u[\"at\"], u[\"file\"]), (\"2026-12-15T12:00:00Z\", \"PROVENANCE.md\"))'''\nassert old in s\ns=s.replace(old,'''        self.assertEqual((u[\"at\"], u[\"file\"]), (\"2026-12-15T12:00:00Z\", \"chapters/02.md\"))  # tie: highest relpath''')\nold='''        doc = self.produce()\n        self.assertEqual([s[\"slug\"] for s in doc[\"sources\"] if s[\"guarded\"]], [\"ai-enginee",
+  "escalated_at": "2026-12-16T19:59:50.210Z",
+  "due": "2026-12-16T19:59:50.210Z",
+  "fired_at": "2026-12-16T19:59:50.281Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01UQq5Nt5myF3knCLdjLkZ57 (tool-confirmation) on ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-32b55ae7bcf4 --by <hand>. command: cd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'\np='traceview/tests/test_library.py'; s=open(p).read()\nold='''        self.assertEqual((u[\"at\"], u[\"file\"]), (\"2026-12-15T12:00:00Z\", \"",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
