@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-c05184d20b45",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/d823644c-5d67-445e-ae81-59cb072c9990",
+    "turnId": "79677a86-9998-482f-97c2-ff2415d7cde1",
+    "gateId": "toolu_014ajijJDkLXciQEpE9YymBo",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/rb1-gemini-adapter/agent-mesh/mcp-servers/agent-mesh && node --test tests/seat-*.test.mjs > ../../../part1-seat.log 2>&1; grep -E \"^\u2139 (tests|pass|fail)\" ../../../part1-seat.log; npx eslint src/seat-family.ts src/seat-confine.ts src/seat-host.ts && echo LINT-OK",
+  "escalated_at": "2026-12-16T08:27:19.578Z",
+  "due": "2026-12-16T08:27:19.578Z",
+  "fired_at": "2026-12-16T08:27:19.610Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_014ajijJDkLXciQEpE9YymBo (tool-confirmation) on ahp-session:/d823644c-5d67-445e-ae81-59cb072c9990 turn 79677a86-9998-482f-97c2-ff2415d7cde1. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-c05184d20b45 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/rb1-gemini-adapter/agent-mesh/mcp-servers/agent-mesh && node --test tests/seat-*.test.mjs > ../../../part1-seat.log 2>&1; grep -E \"^\u2139 (tests|p",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
