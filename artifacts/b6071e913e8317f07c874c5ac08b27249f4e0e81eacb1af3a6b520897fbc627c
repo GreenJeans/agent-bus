@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-67a2d2effac3",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b635a66d-61e4-45e5-ab26-34f4d8c3edae",
+    "turnId": "eb229c30-7bb2-436a-8d76-fcaf8c8886a5",
+    "gateId": "toolu_01GwkjENa3rDUeYZXBXXhzb5",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/room-instantiator/agent-mesh/mcp-servers/agent-mesh && python3 - <<'EOF'\nf='src/room-descriptor.ts'; s=open(f).read()\ns=s.replace(\"const tail = reg.axes.filter((a) => !done.has(a.key) && t[a.key] && !t[a.key]!.default).map((a) => `${a.key}: ${str(t[a.key]!.value)}`);\",\n\"const tail = reg.axes.flatMap((a) => {\\n    const e = t[a.key];\\n    return !done.has(a.key) && e && !e.default ? [`${a.key}: ${str(e.value)}`] : [];\\n  });\")\nopen(f,'w').write(s)\nf='src/room-registry.ts'; s=",
+  "escalated_at": "2026-12-16T08:39:26.804Z",
+  "due": "2026-12-16T08:39:26.804Z",
+  "fired_at": "2026-12-16T08:39:26.836Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01GwkjENa3rDUeYZXBXXhzb5 (tool-confirmation) on ahp-session:/b635a66d-61e4-45e5-ab26-34f4d8c3edae turn eb229c30-7bb2-436a-8d76-fcaf8c8886a5. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-67a2d2effac3 --by <hand>. command: cd ~/ahpd-spike/work/room-instantiator/agent-mesh/mcp-servers/agent-mesh && python3 - <<'EOF'\nf='src/room-descriptor.ts'; s=open(f).read()\ns=s.replace(\"const tail = reg.axes.filter((a) => !done.has(a.",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
