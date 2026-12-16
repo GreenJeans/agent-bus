@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-73e762752b21",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b635a66d-61e4-45e5-ab26-34f4d8c3edae",
+    "turnId": "194bd03f-0588-44ab-b5e6-c43a1f1d1a0d",
+    "gateId": "toolu_01FZK8tZmRWZ2KyPganP8cX6",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/room-instantiator && export PATH=/opt/homebrew/bin:$PATH COPYFILE_DISABLE=1; M=agent-mesh/mcp-servers/agent-mesh; mkdir -p ~/ahpd-spike/work/convene-records; F=(--spec proof/room-spec.json --descriptor proof/descriptors/chair.json --descriptor proof/descriptors/deliberate.json --descriptor proof/descriptors/verify.json --descriptor proof/descriptors/compile.json --sets-root proof/sets --host-profile $M/rooms/hosts/keel.json); node $M/dist/room-cli.js instantiate $F --wake-pr",
+  "escalated_at": "2026-12-16T09:03:21.140Z",
+  "due": "2026-12-16T09:03:21.140Z",
+  "fired_at": "2026-12-16T09:03:21.184Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01FZK8tZmRWZ2KyPganP8cX6 (tool-confirmation) on ahp-session:/b635a66d-61e4-45e5-ab26-34f4d8c3edae turn 194bd03f-0588-44ab-b5e6-c43a1f1d1a0d. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-73e762752b21 --by <hand>. command: cd ~/ahpd-spike/work/room-instantiator && export PATH=/opt/homebrew/bin:$PATH COPYFILE_DISABLE=1; M=agent-mesh/mcp-servers/agent-mesh; mkdir -p ~/ahpd-spike/work/convene-records; F=(--spec proof/room-",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
