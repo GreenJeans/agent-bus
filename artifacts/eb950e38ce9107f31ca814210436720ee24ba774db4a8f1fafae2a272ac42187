@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-53eaeead7521",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_019DFqQ8gN9AJwwUxfsjYVH1",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv14-panel/repo && cat > /tmp/tv14-parity.py <<'EOF'\nimport os, sys, types, json\nsys.path.insert(0, \".\")\nfrom traceview import gateclass as G\nsrc = open(\"traceview/tests/fixtures/control/gate-answer.py\").read()\nassert src.count(\"_NPX = _find_npx()\") == 1\nsrc = src.replace(\"_NPX = _find_npx()\", \"_NPX = 'npx'\")\nm = types.ModuleType(\"ga\"); exec(compile(src, \"ga\", \"exec\"), m.__dict__)\nhome = os.path.expanduser(\"~\"); wd = home + \"/ahpd-spike/work/fx-build\"\ncmds = [\"ls -la\", \"cd repo && git status\", \"cat ../DONE.md\", \"cat ~/ahpd-spike/work/other/DONE.md\",\n \"echo $(git rev-parse HEAD)\", \"{ ls; pwd; }\", \"cd .. && ls\", \"git cat-file -p HEAD\", \"npm test 2>&1 | tail -5\",\n \"ssh host ls\", \"gh pr list\", \"kill 123\", \"sed -i s/a/b/ f\", \"echo x > /tmp/x\", \"python3\", \"git push\", \"git reset --hard\",\n \"sleep 5 && tail log\", \"rm -rf /\", \"echo hi > out.txt\", \"x=$(python3 -c 1)\", \"git commit -m x\", \"stat f && date\",\n \"export A=1\", \"node -e 1\", \"cd ~/ahpd-spike/work && ls\", \"ls ~/.ssh\", \"cat /etc/passwd\", \"git -C /tmp status\"]\nbad = 0\nfor c in cmds:\n    o = m.classify(c, wd); p = G.Envelope(home).classify(c, wd); cl = G.classify_command(c, wd, home)\n    if o != p: bad += 1\n    print(\"%-5s %-5s %-40s %r\" % (o[0], o==p, c[:40], cl[0]))\nprint(\"mismatches\", bad)\nEOF\npython3 /tmp/tv14-parity.py",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv14-panel/repo && cat > /tmp/tv14-parity.py <<'EOF'\nimport os, sys, types, json\nsys.path.insert(0, \".\")\nfrom traceview import gateclass as G\nsrc = open(\"traceview/tests/fixtures/control/gate-answer.py\").read()\nassert src.count(\"_NPX = _find_npx()\") == 1\nsrc = src.replace(\"_NPX = _find_npx()\", \"_NPX = 'npx'\")\nm = types.ModuleType(\"ga\"); exec(compile(src, \"ga\", \"exec\"), m.__dict__)\nhome = os.path.expanduser(\"~\"); wd = home + \"/ahpd-spike/work/fx-build\"\ncmds = [\"ls -la\", \"cd repo && git status\", \"cat ../DONE.md\", \"cat ~/ahpd-spike/work/other/DONE.md\",\n \"echo $(git rev-parse HEAD)\", \"{ ls; pwd; }\", \"cd .. && ls\", \"git cat-file -p HEAD\", \"npm test 2>&1 | tail -5\",\n \"ssh host ls\", \"gh pr list\", \"kill 123\", \"sed -i s/a/b/ f\", \"echo x > /tmp/x\", \"python3\", \"git push\", \"git reset --hard\",\n \"sleep 5 && tail log\", \"rm -rf /\", \"echo hi > out.txt\", \"x=$(python3 -c 1)\", \"git commit -m x\", \"stat f && date\",\n \"export A=1\", \"node -e 1\", \"cd ~/ahpd-spike/work && ls\", \"ls ~/.ssh\", \"cat /etc/passwd\", \"git -C /tmp status\"]\nbad = 0\nfor c in cmds:\n    o = m.classify(c, wd); p = G.Envelope(home).classify(c, wd); cl = G.classify_command(c, wd, home)\n    if o != p: bad += 1\n    print(\"%-5s %-5s %-40s %r\" % (o[0], o==p, c[:40], cl[0]))\nprint(\"mismatches\", bad)\nEOF\npython3 /tmp/tv14-parity.py",
+  "escalated_at": "2026-12-16T20:19:21.041Z",
+  "due": "2026-12-16T20:19:22.855Z",
+  "fired_at": "2026-12-16T20:19:22.857Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_019DFqQ8gN9AJwwUxfsjYVH1 (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T20:19:21.041Z (1s ago). why uncovered: forbidden: ssh. exact gate text:\ncd ~/ahpd-spike/work/tv14-panel/repo && cat > /tmp/tv14-parity.py <<'EOF'\nimport os, sys, types, json\nsys.path.insert(0, \".\")\nfrom traceview import gateclass as G\nsrc = open(\"traceview/tests/fixtures/control/gate-answer.py\").read()\nassert src.count(\"_NPX = _find_npx()\") == 1\nsrc = src.replace(\"_NPX = _find_npx()\", \"_NPX = 'npx'\")\nm = types.ModuleType(\"ga\"); exec(compile(src, \"ga\", \"exec\"), m.__dict__)\nhome = os.path.expanduser(\"~\"); wd = home + \"/ahpd-spike/work/fx-build\"\ncmds = [\"ls -la\", \"cd repo && git status\", \"cat ../DONE.md\", \"cat ~/ahpd-spike/work/other/DONE.md\",\n \"echo $(git rev-parse HEAD)\", \"{ ls; pwd; }\", \"cd .. && ls\", \"git cat-file -p HEAD\", \"npm test 2>&1 | tail -5\",\n \"ssh host ls\", \"gh pr list\", \"kill 123\", \"sed -i s/a/b/ f\", \"echo x > /tmp/x\", \"python3\", \"git push\", \"git reset --hard\",\n \"sleep 5 && tail log\", \"rm -rf /\", \"echo hi > out.txt\", \"x=$(python3 -c 1)\", \"git commit -m x\", \"stat f && date\",\n \"export A=1\", \"node -e 1\", \"cd ~/ahpd-spike/work && ls\", \"ls ~/.ssh\", \"cat /etc/passwd\", \"git -C /tmp status\"]\nbad = 0\nfor c in cmds:\n    o = m.classify(c, wd); p = G.Envelope(home).classify(c, wd); cl = G.classify_command(c, wd, home)\n    if o != p: bad += 1\n    print(\"%-5s %-5s %-40s %r\" % (o[0], o==p, c[:40], cl[0]))\nprint(\"mismatches\", bad)\nEOF\npython3 /tmp/tv14-parity.py\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_019DFqQ8gN9AJwwUxfsjYVH1 (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}

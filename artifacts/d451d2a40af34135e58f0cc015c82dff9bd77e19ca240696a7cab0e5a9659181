@@ -1,0 +1,24 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_019DFqQ8gN9AJwwUxfsjYVH1 (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T20:19:21.041Z (1s ago). why uncovered: forbidden: ssh. exact gate text:
+cd ~/ahpd-spike/work/tv14-panel/repo && cat > /tmp/tv14-parity.py <<'EOF'
+import os, sys, types, json
+sys.path.insert(0, ".")
+from traceview import gateclass as G
+src = open("traceview/tests/fixtures/control/gate-answer.py").read()
+assert src.count("_NPX = _find_npx()") == 1
+src = src.replace("_NPX = _find_npx()", "_NPX = 'npx'")
+m = types.ModuleType("ga"); exec(compile(src, "ga", "exec"), m.__dict__)
+home = os.path.expanduser("~"); wd = home + "/ahpd-spike/work/fx-build"
+cmds = ["ls -la", "cd repo && git status", "cat ../DONE.md", "cat ~/ahpd-spike/work/other/DONE.md",
+ "echo $(git rev-parse HEAD)", "{ ls; pwd; }", "cd .. && ls", "git cat-file -p HEAD", "npm test 2>&1 | tail -5",
+ "ssh host ls", "gh pr list", "kill 123", "sed -i s/a/b/ f", "echo x > /tmp/x", "python3", "git push", "git reset --hard",
+ "sleep 5 && tail log", "rm -rf /", "echo hi > out.txt", "x=$(python3 -c 1)", "git commit -m x", "stat f && date",
+ "export A=1", "node -e 1", "cd ~/ahpd-spike/work && ls", "ls ~/.ssh", "cat /etc/passwd", "git -C /tmp status"]
+bad = 0
+for c in cmds:
+    o = m.classify(c, wd); p = G.Envelope(home).classify(c, wd); cl = G.classify_command(c, wd, home)
+    if o != p: bad += 1
+    print("%-5s %-5s %-40s %r" % (o[0], o==p, c[:40], cl[0]))
+print("mismatches", bad)
+EOF
+python3 /tmp/tv14-parity.py
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_019DFqQ8gN9AJwwUxfsjYVH1 (keyed ticket)
