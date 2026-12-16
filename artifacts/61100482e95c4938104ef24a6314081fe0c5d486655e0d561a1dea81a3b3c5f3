@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-bb44118ae9c3",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_016SHmsfki9AtrEPHUytittc",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "3d53c4b6-8cde-492e-b627-bd3cc1909b2f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /tmp/v3",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /tmp/v3 && python3 -I - <<'EOF'\nimport hashlib,subprocess\nb=open('r2base.md',encoding='utf-8').read()\nold='Ticket ID: not available to the chair; the coordinator writes it before landing.'\nnew='Ticket ID: D-0123 (Convening #1 dispatch record; coordinator-written at the F-1 re-hash, 2026-12-16).'\nassert b.count(old)==1\ns=b.replace(old,new)\nopen('s263.md','w',encoding='utf-8').write(s)\nprint('263 candidate',hashlib.sha256(s.encode()).hexdigest(),len(s.encode()))\nEOF\ncp s263.md out.md; patch -p0 out.md < d.diff | tail -3; shasum -a 256 out.md\npython3 -I - <<'EOF'\nt=open('/tmp/v3/out.md',encoding='utf-8').read()\ni=t.index('\\n**Flags (where')\nprint(repr(t[i-60:i+30]))\nopen('/tmp/v3/out2.md','w',encoding='utf-8').write(t[:i].rstrip('\\n'))\nEOF\nshasum -a 256 out2.md; cmp out2.md final.md && echo IDENT",
+  "gate_text_truncated": false,
+  "command_shape": "cd /tmp/v3 && python3 -I - <<'EOF'\nimport hashlib,subprocess\nb=open('r2base.md',encoding='utf-8').read()\nold='Ticket ID: not available to the chair; the coordinator writes it before landing.'\nnew='Ticket ID: D-0123 (Convening #1 dispatch record; coordinator-written at the F-1 re-hash, 2026-12-16).'\nassert b.count(old)==1\ns=b.replace(old,new)\nopen('s263.md','w',encoding='utf-8').write(s)\nprint('263 candidate',hashlib.sha256(s.encode()).hexdigest(),len(s.encode()))\nEOF\ncp s263.md out.md; patch -p0 out.md < d.diff | tail -3; shasum -a 256 out.md\npython3 -I - <<'EOF'\nt=open('/tmp/v3/out.md',encoding='utf-8').read()\ni=t.index('\\n**Flags (where')\nprint(repr(t[i-60:i+30]))\nopen('/tmp/v3/out2.md','w',encoding='utf-8').write(t[:i].rstrip('\\n'))\nEOF\nshasum -a 256 out2.md; cmp out2.md final.md && echo IDENT",
+  "escalated_at": "2026-12-16T19:08:25.434Z",
+  "due": "2026-12-16T19:08:27.692Z",
+  "fired_at": "2026-12-16T19:08:27.694Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 gate toolu_016SHmsfki9AtrEPHUytittc (tool-confirmation) turn 3d53c4b6-8cde-492e-b627-bd3cc1909b2f. opened 2026-12-16T19:08:25.434Z (2s ago). why uncovered: path outside workdir: /tmp/v3. exact gate text:\ncd /tmp/v3 && python3 -I - <<'EOF'\nimport hashlib,subprocess\nb=open('r2base.md',encoding='utf-8').read()\nold='Ticket ID: not available to the chair; the coordinator writes it before landing.'\nnew='Ticket ID: D-0123 (Convening #1 dispatch record; coordinator-written at the F-1 re-hash, 2026-12-16).'\nassert b.count(old)==1\ns=b.replace(old,new)\nopen('s263.md','w',encoding='utf-8').write(s)\nprint('263 candidate',hashlib.sha256(s.encode()).hexdigest(),len(s.encode()))\nEOF\ncp s263.md out.md; patch -p0 out.md < d.diff | tail -3; shasum -a 256 out.md\npython3 -I - <<'EOF'\nt=open('/tmp/v3/out.md',encoding='utf-8').read()\ni=t.index('\\n**Flags (where')\nprint(repr(t[i-60:i+30]))\nopen('/tmp/v3/out2.md','w',encoding='utf-8').write(t[:i].rstrip('\\n'))\nEOF\nshasum -a 256 out2.md; cmp out2.md final.md && echo IDENT\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 --gate toolu_016SHmsfki9AtrEPHUytittc (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_016SHmsfki9AtrEPHUytittc",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 --gate toolu_016SHmsfki9AtrEPHUytittc"
+    }
+  ]
+}
