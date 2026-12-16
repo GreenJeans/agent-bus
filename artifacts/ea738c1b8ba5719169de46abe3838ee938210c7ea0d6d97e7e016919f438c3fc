@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-1170c6b4cb68",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/d823644c-5d67-445e-ae81-59cb072c9990",
+    "turnId": "f5b2a964-7081-498b-8775-4332d212c151",
+    "gateId": "toolu_01Hf5ath91bm9jvyfTkWc8z5",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/rb1-gemini-adapter/smoke && C=~/.npm/_npx/de04e8928be4bbb0/node_modules/ahp-devtunnel-cli/dist/cli.js; export PATH=/opt/homebrew/bin:$PATH; node $C watch --url ws://127.0.0.1:9191 --token-file ~/ahpd-spike/token.txt --session ahp-session:/8a3aacc4-c4a1-4a11-9324-c1baf422dfc0 --until any --timeout 5 --jsonl > watch.jsonl 2>&1; wc -c watch.jsonl; python3 -I -c '\nimport sys,re\nt=open(\"watch.jsonl\").read()\nfor m in re.finditer(r\"(ANTIGRAVITY|agentapi|sendFailed|errorType)\", t):\n",
+  "escalated_at": "2026-12-16T09:41:21.451Z",
+  "due": "2026-12-16T09:41:21.451Z",
+  "fired_at": "2026-12-16T09:41:21.489Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Hf5ath91bm9jvyfTkWc8z5 (tool-confirmation) on ahp-session:/d823644c-5d67-445e-ae81-59cb072c9990 turn f5b2a964-7081-498b-8775-4332d212c151. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-1170c6b4cb68 --by <hand>. command: cd ~/ahpd-spike/work/rb1-gemini-adapter/smoke && C=~/.npm/_npx/de04e8928be4bbb0/node_modules/ahp-devtunnel-cli/dist/cli.js; export PATH=/opt/homebrew/bin:$PATH; node $C watch --url ws://127.0.0.1:9191",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
