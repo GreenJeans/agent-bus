@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-0a6cd8ed0ed7",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b635a66d-61e4-45e5-ab26-34f4d8c3edae",
+    "turnId": "194bd03f-0588-44ab-b5e6-c43a1f1d1a0d",
+    "gateId": "toolu_01MfYmVcmvLGjKa2ucZZiFqZ",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/room-instantiator; grep -E \"^\u2139 (tests|pass|fail|skipped)|^exit\" evidence/final-server-suite.log; grep -c \"^\u2714 RI-\" evidence/final-server-suite.log; export PATH=/opt/homebrew/bin:$PATH; cd agent-mesh && (npm run test:docs > ../evidence/final-root-doc-tests.log 2>&1; echo exit $? >> ../evidence/final-root-doc-tests.log); grep -E \"^\u2139 (tests|pass|fail)|^exit\" ../evidence/final-root-doc-tests.log; cd mcp-servers/agent-mesh && npx eslint src > ../../../evidence/final-lint.log 2>&1;",
+  "escalated_at": "2026-12-16T09:11:10.275Z",
+  "due": "2026-12-16T09:11:10.275Z",
+  "fired_at": "2026-12-16T09:11:10.310Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01MfYmVcmvLGjKa2ucZZiFqZ (tool-confirmation) on ahp-session:/b635a66d-61e4-45e5-ab26-34f4d8c3edae turn 194bd03f-0588-44ab-b5e6-c43a1f1d1a0d. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-0a6cd8ed0ed7 --by <hand>. command: cd ~/ahpd-spike/work/room-instantiator; grep -E \"^\u2139 (tests|pass|fail|skipped)|^exit\" evidence/final-server-suite.log; grep -c \"^\u2714 RI-\" evidence/final-server-suite.log; export PATH=/opt/homebrew/bin:$P",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
