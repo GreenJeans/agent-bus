@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-f5ee57a809ef",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Wmsofc7eWgvnj1t7JyhntT",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4a32c27-52d2-4314-b7c1-6da241636699"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: claim_html(r):",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'\np='traceview/skin.py'\ns=open(p).read()\nold='''def claim_html(r):\n    claim, word, evidence = activity_claim(r)'''\nnew='''def claim_html(r, brief=False):\n    \"\"\"The claim line. ``brief`` (entity rows): the state detail is printed\n    right under the badge, so the line carries the age/gate evidence only.\"\"\"\n    claim, word, evidence = activity_claim(r)\n    if brief and r.get(\"state_detail\") and claim in (\"working\", \"idle\", \"held\", \"waiting\"):\n        age = r.get(\"age_s\")\n        evidence = (\"motion %s ago\" % fmt_age(age)) if age is not None else \"last motion not on record\"\n        run = _running_panel(r) if claim == \"working\" else None\n        if run and run.get(\"status_age_s\") is not None:\n            evidence = \"turn running %s \u00b7 %s\" % (fmt_age(run[\"status_age_s\"]), evidence)'''\nassert old in s; s=s.replace(old,new)\ns=s.replace('''        state = claim_html(r) + state''','''        state = claim_html(r, brief=True) + state''')\ns=s.replace('''def room_sig_claim''','''def room_sig_claim''')\n# room signifier: aged rooms read dark\ns=s.replace('''        sig(CLAIM_OF_STATE.get(r[\"state\"], \"idle\")), state_badge(r[\"state\"]), _h(room.get(\"derivation\") or NR))''','''        sig(room_claim(r)), state_badge(r[\"state\"]), _h(room.get(\"derivation\") or NR))''')\ns=s.replace('''                              _h(r[\"entity\"]), sig(CLAIM_OF_STATE.get(r[\"state\"], \"idle\")), _link(r),''','''                              _h(r[\"entity\"]), sig(room_claim(r)), _link(r),''')\ns=s.replace('''def _first_open_gate(r):''','''def room_claim(r):\n    \"\"\"A room's signifier: its lifecycle claim, decayed to dark past its window.\"\"\"\n    if r[\"state\"] not in HISTORY_STATES and r.get(\"aged\"):\n        return \"dark\"\n    return CLAIM_OF_STATE.get(r[\"state\"], \"idle\")\n\n\ndef _first_open_gate(r):''')\ns=s.replace('''    claim = activity_claim(r)[0] if r[\"kind\"] != \"room\" else CLAIM_OF_STATE.get(r[\"state\"], \"idle\")''','''    claim = activity_claim(r)[0] if r[\"kind\"] != \"room\" else room_claim(r)''')\nopen(p,'w').write(s)\nEOF\ngrep -n \"HISTORY_STATES = \" traceview/skin.py; python3 -m unittest discover -s traceview/tests 2>&1 | tail -2",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'\np='traceview/skin.py'\ns=open(p).read()\nold='''def claim_html(r):\n    claim, word, evidence = activity_claim(r)'''\nnew='''def claim_html(r, brief=False):\n    \"\"\"The claim line. ``brief`` (entity rows): the state detail is printed\n    right under the badge, so the line carries the age/gate evidence only.\"\"\"\n    claim, word, evidence = activity_claim(r)\n    if brief and r.get(\"state_detail\") and claim in (\"working\", \"idle\", \"held\", \"waiting\"):\n        age = r.get(\"age_s\")\n        evidence = (\"motion %s ago\" % fmt_age(age)) if age is not None else \"last motion not on record\"\n        run = _running_panel(r) if claim == \"working\" else None\n        if run and run.get(\"status_age_s\") is not None:\n            evidence = \"turn running %s \u00b7 %s\" % (fmt_age(run[\"status_age_s\"]), evidence)'''\nassert old in s; s=s.replace(old,new)\ns=s.replace('''        state = claim_html(r) + state''','''        state = claim_html(r, brief=True) + state''')\ns=s.replace('''def room_sig_claim''','''def room_sig_claim''')\n# room signifier: aged rooms read dark\ns=s.replace('''        sig(CLAIM_OF_STATE.get(r[\"state\"], \"idle\")), state_badge(r[\"state\"]), _h(room.get(\"derivation\") or NR))''','''        sig(room_claim(r)), state_badge(r[\"state\"]), _h(room.get(\"derivation\") or NR))''')\ns=s.replace('''                              _h(r[\"entity\"]), sig(CLAIM_OF_STATE.get(r[\"state\"], \"idle\")), _link(r),''','''                              _h(r[\"entity\"]), sig(room_claim(r)), _link(r),''')\ns=s.replace('''def _first_open_gate(r):''','''def room_claim(r):\n    \"\"\"A room's signifier: its lifecycle claim, decayed to dark past its window.\"\"\"\n    if r[\"state\"] not in HISTORY_STATES and r.get(\"aged\"):\n        return \"dark\"\n    return CLAIM_OF_STATE.get(r[\"state\"], \"idle\")\n\n\ndef _first_open_gate(r):''')\ns=s.replace('''    claim = activity_claim(r)[0] if r[\"kind\"] != \"room\" else CLAIM_OF_STATE.get(r[\"state\"], \"idle\")''','''    claim = activity_claim(r)[0] if r[\"kind\"] != \"room\" else room_claim(r)''')\nopen(p,'w').write(s)\nEOF\ngrep -n \"HISTORY_STATES = \" traceview/skin.py; python3 -m unittest discover -s traceview/tests 2>&1 | tail -2",
+  "escalated_at": "2026-12-16T20:29:34.661Z",
+  "due": "2026-12-16T20:29:35.895Z",
+  "fired_at": "2026-12-16T20:29:35.897Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 gate toolu_01Wmsofc7eWgvnj1t7JyhntT (tool-confirmation) turn e4a32c27-52d2-4314-b7c1-6da241636699. opened 2026-12-16T20:29:34.661Z (1s ago). why uncovered: command not in envelope: claim_html(r):. exact gate text:\ncd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'\np='traceview/skin.py'\ns=open(p).read()\nold='''def claim_html(r):\n    claim, word, evidence = activity_claim(r)'''\nnew='''def claim_html(r, brief=False):\n    \"\"\"The claim line. ``brief`` (entity rows): the state detail is printed\n    right under the badge, so the line carries the age/gate evidence only.\"\"\"\n    claim, word, evidence = activity_claim(r)\n    if brief and r.get(\"state_detail\") and claim in (\"working\", \"idle\", \"held\", \"waiting\"):\n        age = r.get(\"age_s\")\n        evidence = (\"motion %s ago\" % fmt_age(age)) if age is not None else \"last motion not on record\"\n        run = _running_panel(r) if claim == \"working\" else None\n        if run and run.get(\"status_age_s\") is not None:\n            evidence = \"turn running %s \u00b7 %s\" % (fmt_age(run[\"status_age_s\"]), evidence)'''\nassert old in s; s=s.replace(old,new)\ns=s.replace('''        state = claim_html(r) + state''','''        state = claim_html(r, brief=True) + state''')\ns=s.replace('''def room_sig_claim''','''def room_sig_claim''')\n# room signifier: aged rooms read dark\ns=s.replace('''        sig(CLAIM_OF_STATE.get(r[\"state\"], \"idle\")), state_badge(r[\"state\"]), _h(room.get(\"derivation\") or NR))''','''        sig(room_claim(r)), state_badge(r[\"state\"]), _h(room.get(\"derivation\") or NR))''')\ns=s.replace('''                              _h(r[\"entity\"]), sig(CLAIM_OF_STATE.get(r[\"state\"], \"idle\")), _link(r),''','''                              _h(r[\"entity\"]), sig(room_claim(r)), _link(r),''')\ns=s.replace('''def _first_open_gate(r):''','''def room_claim(r):\n    \"\"\"A room's signifier: its lifecycle claim, decayed to dark past its window.\"\"\"\n    if r[\"state\"] not in HISTORY_STATES and r.get(\"aged\"):\n        return \"dark\"\n    return CLAIM_OF_STATE.get(r[\"state\"], \"idle\")\n\n\ndef _first_open_gate(r):''')\ns=s.replace('''    claim = activity_claim(r)[0] if r[\"kind\"] != \"room\" else CLAIM_OF_STATE.get(r[\"state\"], \"idle\")''','''    claim = activity_claim(r)[0] if r[\"kind\"] != \"room\" else room_claim(r)''')\nopen(p,'w').write(s)\nEOF\ngrep -n \"HISTORY_STATES = \" traceview/skin.py; python3 -m unittest discover -s traceview/tests 2>&1 | tail -2\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_01Wmsofc7eWgvnj1t7JyhntT (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
