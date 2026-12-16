@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-1be7e057f038",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01UvZLZRi3jZa1YNZhRbWCaX",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: (mdfind",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "(mdfind \"kMDItemFSName == '*simon-willison*'\" ; mdfind -name \"BRAIN.md\"; mdfind -name \"CHANGELOG.md\" | grep -i -E \"creator|simon\" ; find ~/.claude ~/ahpd-spike/claude-config -maxdepth 4 -type d \\( -name \"creator*\" -o -name \"custom-skills\" -o -name \"decisive\" \\) ) 2>/dev/null | head -20; ls /Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/seats/folio-keel/panels/locum-shelf/packet/ | head -30",
+  "gate_text_truncated": false,
+  "command_shape": "(mdfind \"kMDItemFSName == '*simon-willison*'\" ; mdfind -name \"BRAIN.md\"; mdfind -name \"CHANGELOG.md\" | grep -i -E \"creator|simon\" ; find ~/.claude ~/ahpd-spike/claude-config -maxdepth 4 -type d \\( -name \"creator*\" -o -name \"custom-skills\" -o -name \"decisive\" \\) ) 2>/dev/null | head -20; ls /Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/seats/folio-keel/panels/locum-shelf/packet/ | head -30",
+  "escalated_at": "2026-12-16T19:21:46.641Z",
+  "due": "2026-12-16T19:21:48.856Z",
+  "fired_at": "2026-12-16T19:21:48.858Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_01UvZLZRi3jZa1YNZhRbWCaX (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T19:21:46.641Z (2s ago). why uncovered: command not in envelope: (mdfind. exact gate text:\n(mdfind \"kMDItemFSName == '*simon-willison*'\" ; mdfind -name \"BRAIN.md\"; mdfind -name \"CHANGELOG.md\" | grep -i -E \"creator|simon\" ; find ~/.claude ~/ahpd-spike/claude-config -maxdepth 4 -type d \\( -name \"creator*\" -o -name \"custom-skills\" -o -name \"decisive\" \\) ) 2>/dev/null | head -20; ls /Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/seats/folio-keel/panels/locum-shelf/packet/ | head -30\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01UvZLZRi3jZa1YNZhRbWCaX (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01UvZLZRi3jZa1YNZhRbWCaX",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01UvZLZRi3jZa1YNZhRbWCaX"
+    }
+  ]
+}
