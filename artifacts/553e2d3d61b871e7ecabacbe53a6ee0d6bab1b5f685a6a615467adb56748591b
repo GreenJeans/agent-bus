@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01FbRQM4GNWmkGBuzo7W4rCt (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T19:38:20.804Z (1s ago). why uncovered: command substitution. exact gate text:\ncd ~/ahpd-spike/g0/probe && cat > join.mjs <<'EOF'\nimport { connect } from './ahp.mjs';\nimport { readFileSync, readdirSync, existsSync } from 'node:fs';\nconst X = '/Users/tylermorita/ahpd-spike/g0/xdg/ahpd';\nconst map = {};\nfor (const slug of readdirSync(`${X}/bots`)) for (const sub of ['private', 'fronts']) {\n  const d = `${X}/bots/${slug}/${sub}`; if (!existsSync(d)) continue;\n  for (const f of readdirSync(d)) { const t = readFileSync(`${d}/${f}`, 'utf8'); const m = /session: (ahp-session:\\/[0-9a-f-]+)/.exec(t); if (m) map[m[1]] = `${slug} (${sub}/${f})`; }\n}\nconst c = await connect('root', { log: null });\nconst meta = {};\nfor (const s of Object.keys(map)) { try { const r = await c.call('subscribe', { channel: s }); meta[s] = { botId: r.snapshot.state._meta?.['ahpd.bot']?.id, owner: r.snapshot.state._meta?.['ahpd.owner'] }; } catch (e) { meta[s] = { err: e.message }; } }\nconsole.log('| task | stamp | by | in | seat via file map | session _meta ahpd.bot.id | ahpd.owner |\\n|---|---|---|---|---|---|---|');\nfor (const f of readdirSync(`${X}/tasks`).sort()) {\n  const t = readFileSync(`${X}/tasks/${f}`, 'utf8');\n  for (const st of ['created', 'approved', 'started', 'finished', 'reviewed']) {\n    const m = new RegExp(`\\\\n${st}:\\\\n  at: (\\\\S+)\\\\n  by: (\\\\S+)\\\\n  in: (\\\\S+)`).exec(t);\n    if (m) console.log(`| ${f.replace('.md','')} | ${st} | ${m[2]} | ${m[3].slice(0, 22)}\u2026 | ${map[m[3]] ?? 'UNMAPPED'} | ${meta[m[3]]?.botId ?? '-'} | ${meta[m[3]]?.owner ?? '-'} |`);\n  }\n}\nprocess.exit(0);\nEOF\n/opt/homebrew/bin/node join.mjs | tee ~/ahpd-spike/g0/evidence/q-s2-1-join.md; ls ~/ahpd-spike/g0/xdg/ahpd/bots/alpha/\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01FbRQM4GNWmkGBuzo7W4rCt (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-252725d0020f",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T19:38:20.804Z",
+  "due": "2026-12-16T19:38:22.190Z",
+  "fired_at": "2026-12-16T19:38:22.192Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01FbRQM4GNWmkGBuzo7W4rCt",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "question": "Answer this uncovered gate? toolu_01FbRQM4GNWmkGBuzo7W4rCt",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01FbRQM4GNWmkGBuzo7W4rCt"
+    }
+  ]
+}
