@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-45199f5f2143",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/467ebbce-57e0-435f-8e80-cab6591b5546",
+    "turnId": "d71ac58d-1bad-4bcd-9ad7-de2c07d7029c",
+    "gateId": "toolu_014oKxuBzc11Xf3yHKspxEkG",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/merge-lane-ri/agent-mesh && git diff --name-status origin/main...origin/build/room-instantiator | awk '{print $1}' | sort | uniq -c && git checkout -q main && git merge --no-ff origin/build/room-instantiator -m \"Merge branch 'build/room-instantiator' (room instantiator v1)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" 2>&1 | tail -2 && git log --oneline -1 && cat mcp-servers/agent-mesh/package.json | grep -A15 '\"scripts\"'",
+  "escalated_at": "2026-12-16T10:29:59.236Z",
+  "due": "2026-12-16T10:34:59.236Z",
+  "fired_at": "2026-12-16T10:34:59.238Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_014oKxuBzc11Xf3yHKspxEkG (tool-confirmation) on ahp-session:/467ebbce-57e0-435f-8e80-cab6591b5546 turn d71ac58d-1bad-4bcd-9ad7-de2c07d7029c. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-45199f5f2143 --by <hand>. command: cd ~/ahpd-spike/work/merge-lane-ri/agent-mesh && git diff --name-status origin/main...origin/build/room-instantiator | awk '{print $1}' | sort | uniq -c && git checkout -q main && git merge --no-ff or",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
