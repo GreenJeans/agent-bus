@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-b7d6d8dd235d",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5",
+    "turnId": "387b5a7e-ca0a-4fa7-ab50-df7809f090c8",
+    "gateId": "toolu_01JXvXiBa6eQtAkFafWp5cVy",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv11-ahpclient/agent-mesh && python3 - <<'EOF'\np='traceview/collectors.py'; s=open(p).read()\na='''            last = parse_ts(s.get(\"lastTurnAt\"))\n            recent_gate = any((parse_ts(g.get(\"closed_at\") or g.get(\"opened_at\")) or last or ref) and ref and (\n                ref - (parse_ts(g.get(\"closed_at\") or g.get(\"opened_at\")) or ref)).total_seconds() <= window\n                for g in sg)\n            active = bool(live_gates) or s.get(\"status\") in (\"in_progress\", \"input",
+  "escalated_at": "2026-12-16T15:08:18.367Z",
+  "due": "2026-12-16T15:08:18.367Z",
+  "fired_at": "2026-12-16T15:08:18.410Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01JXvXiBa6eQtAkFafWp5cVy (tool-confirmation) on ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5 turn 387b5a7e-ca0a-4fa7-ab50-df7809f090c8. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-b7d6d8dd235d --by <hand>. command: cd ~/ahpd-spike/work/tv11-ahpclient/agent-mesh && python3 - <<'EOF'\np='traceview/collectors.py'; s=open(p).read()\na='''            last = parse_ts(s.get(\"lastTurnAt\"))\n            recent_gate = any((p",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
