@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-d3e4b8911bcf",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01YLZnoFE1q8mCp4e9aDKJQH",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/37c630f3-3f82-4413-9b11-d0fff6b592ae",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "948677c1-da8f-4bc6-b39f-a1734980598a"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv12/agent-mesh && git checkout -- tools/traceview-e2e/evidence && git status --short | head -3; git rev-parse HEAD; git log --format='%H %P' -1; export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git fetch github 2>&1 | tail -2; git rev-parse github/main; git push github main 2>&1 | tail -3; git ls-remote github refs/heads/main refs/heads/build/tv12-convene-reconcile",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv12/agent-mesh && git checkout -- tools/traceview-e2e/evidence && git status --short | head -3; git rev-parse HEAD; git log --format='%H %P' -1; export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git fetch github 2>&1 | tail -2; git rev-parse github/main; git push github main 2>&1 | tail -3; git ls-remote github refs/heads/main refs/heads/build/tv12-convene-reconcile",
+  "escalated_at": "2026-12-16T17:36:54.945Z",
+  "due": "2026-12-16T17:37:00.101Z",
+  "fired_at": "2026-12-16T17:37:00.103Z",
+  "age_s": 5,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/37c630f3-3f82-4413-9b11-d0fff6b592ae",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/37c630f3-3f82-4413-9b11-d0fff6b592ae gate toolu_01YLZnoFE1q8mCp4e9aDKJQH (tool-confirmation) turn 948677c1-da8f-4bc6-b39f-a1734980598a. opened 2026-12-16T17:36:54.945Z (5s ago). why uncovered: forbidden: ssh. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/merge-lane-tv12/agent-mesh && git checkout -- tools/traceview-e2e/evidence && git status --short | head -3; git rev-parse HEAD; git log --format='%H %P' -1; export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git fetch github 2>&1 | tail -2; git rev-parse github/main; git push github main 2>&1 | tail -3; git ls-remote github refs/heads/main refs/heads/build/tv12-convene-reconcile\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/37c630f3-3f82-4413-9b11-d0fff6b592ae --gate toolu_01YLZnoFE1q8mCp4e9aDKJQH (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01YLZnoFE1q8mCp4e9aDKJQH",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/37c630f3-3f82-4413-9b11-d0fff6b592ae"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/37c630f3-3f82-4413-9b11-d0fff6b592ae --gate toolu_01YLZnoFE1q8mCp4e9aDKJQH"
+    }
+  ]
+}
