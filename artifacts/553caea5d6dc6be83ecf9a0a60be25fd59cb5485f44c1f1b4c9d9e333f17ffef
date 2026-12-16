@@ -1,0 +1,6 @@
+escalated gate toolu_01JGAG16ovW5kwYFmTQjShww (tool-confirmation) on ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 turn 3d47feed-0d62-494e-ae21-672d68f1eb5d. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-aecb6a08a2be --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/rubric-verify-r2/inputs
+python3 -I - <<'EOF'
+import re,json
+t=open('RUBRIC-V1.md',encoding='utf-8').read()
+L=t.split('\n')
+ids=[f"SEL-{n}"+s for n in range(1,55) 
