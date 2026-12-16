@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-eddae8d08552",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887",
+    "turnId": "83419901-6efd-447d-8bc9-fd79797b3ee4",
+    "gateId": "toolu_014ka1gjWXimieNV75gKAwNC",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/gate-event-leg/agent-mesh && git add gate-router && git -c user.name=\"$(git log -1 --format=%an)\" -c user.email=\"$(git log -1 --format=%ae)\" commit -q -m \"gate-router: gate event leg (F-GATE-DWELL-AHPD-LEG)\n\nMac-lane ahpd gate-open events drive answers and surfaces at open time.\n- gate_answer_leg.py (separate process, the answerer): follows attend's\n  gate_opened; covered classes (gate-answer.py classify + caps, unchanged)\n  execute via answer_gate.sh (uncha",
+  "escalated_at": "2026-12-16T09:13:36.066Z",
+  "due": "2026-12-16T09:13:36.066Z",
+  "fired_at": "2026-12-16T09:13:36.104Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_014ka1gjWXimieNV75gKAwNC (tool-confirmation) on ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887 turn 83419901-6efd-447d-8bc9-fd79797b3ee4. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-eddae8d08552 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/gate-event-leg/agent-mesh && git add gate-router && git -c user.name=\"$(git log -1 --format=%an)\" -c user.email=\"$(git log -1 --format=%ae)\" commit -q -m \"gate-ro",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
