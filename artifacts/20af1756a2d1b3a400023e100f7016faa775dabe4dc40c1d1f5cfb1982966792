@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-1c608c2e4931",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_013jLTYwozM3wvxT6zoFnHza",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "3a7c9b90-68f8-4eab-8ea3-46a63e8964b6"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ../baseline",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH && mkdir -p ../baseline && (npm ci --prefix mcp-servers/agent-mesh >../baseline/npm-ci-server.log 2>&1; npm ci >../baseline/npm-ci-root.log 2>&1; cd mcp-servers/agent-mesh && npm test >../../../baseline/server-main.log 2>&1; cd ../.. && npm run test:docs >../baseline/docs-main.log 2>&1); for f in server-main docs-main; do echo \"== $f\"; grep -E '^# (tests|pass|fail|skip)' ../baseline/$f.log; done",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && mkdir -p ../baseline && (npm ci --prefix mcp-servers/agent-mesh >../baseline/npm-ci-server.log 2>&1; npm ci >../baseline/npm-ci-root.log 2>&1; cd mcp-servers/agent-mesh && npm test >../../../baseline/server-main.log 2>&1; cd ../.. && npm run test:docs >../baseline/docs-main.log 2>&1); for f in server-main docs-main; do echo \"== $f\"; grep -E '^# (tests|pass|fail|skip)' ../baseline/$f.log; done",
+  "escalated_at": "2026-12-16T20:36:15.785Z",
+  "due": "2026-12-16T20:36:17.303Z",
+  "fired_at": "2026-12-16T20:36:17.306Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 gate toolu_013jLTYwozM3wvxT6zoFnHza (tool-confirmation) turn 3a7c9b90-68f8-4eab-8ea3-46a63e8964b6. opened 2026-12-16T20:36:15.785Z (1s ago). why uncovered: path outside workdir: ../baseline. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH && mkdir -p ../baseline && (npm ci --prefix mcp-servers/agent-mesh >../baseline/npm-ci-server.log 2>&1; npm ci >../baseline/npm-ci-root.log 2>&1; cd mcp-servers/agent-mesh && npm test >../../../baseline/server-main.log 2>&1; cd ../.. && npm run test:docs >../baseline/docs-main.log 2>&1); for f in server-main docs-main; do echo \"== $f\"; grep -E '^# (tests|pass|fail|skip)' ../baseline/$f.log; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 --gate toolu_013jLTYwozM3wvxT6zoFnHza (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
