@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-f48f2618271a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01KNwZJi5nFYtPHS4t4Brdh3",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/b3176104-c664-4387-8adb-a9250b6b48f7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "7407e656-f133-48d4-bd71-5ff3d0703e1c"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: node -e",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/codex-proof && export PATH=/opt/homebrew/bin:$PATH && node -e '\nconst s=require(\"./tools/session-state-final.json\"); console.log(\"config.values:\",JSON.stringify(s.config.values)); console.log(\"schema keys:\",Object.keys(s.config.schema.properties).join(\",\")); const m=s.config.schema.properties; for (const k of Object.keys(m)) if(/model/i.test(k)) console.log(k, JSON.stringify(m[k]).slice(0,600));'; node tools/root-read.mjs | node -e 'let d=\"\";process.stdin.on(\"data\",c=>d+=c).on(\"end\",()=>{const i=d.indexOf(\"{\");const a=JSON.parse(d.slice(i));console.log(\"root codex models:\",JSON.stringify(a.models))})'",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/codex-proof && export PATH=/opt/homebrew/bin:$PATH && node -e '\nconst s=require(\"./tools/session-state-final.json\"); console.log(\"config.values:\",JSON.stringify(s.config.values)); console.log(\"schema keys:\",Object.keys(s.config.schema.properties).join(\",\")); const m=s.config.schema.properties; for (const k of Object.keys(m)) if(/model/i.test(k)) console.log(k, JSON.stringify(m[k]).slice(0,600));'; node tools/root-read.mjs | node -e 'let d=\"\";process.stdin.on(\"data\",c=>d+=c).on(\"end\",()=>{const i=d.indexOf(\"{\");const a=JSON.parse(d.slice(i));console.log(\"root codex models:\",JSON.stringify(a.models))})'",
+  "escalated_at": "2026-12-16T19:17:54.796Z",
+  "due": "2026-12-16T19:17:57.889Z",
+  "fired_at": "2026-12-16T19:17:57.892Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/b3176104-c664-4387-8adb-a9250b6b48f7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/b3176104-c664-4387-8adb-a9250b6b48f7 gate toolu_01KNwZJi5nFYtPHS4t4Brdh3 (tool-confirmation) turn 7407e656-f133-48d4-bd71-5ff3d0703e1c. opened 2026-12-16T19:17:54.796Z (3s ago). why uncovered: forbidden: node -e. exact gate text:\ncd ~/ahpd-spike/work/codex-proof && export PATH=/opt/homebrew/bin:$PATH && node -e '\nconst s=require(\"./tools/session-state-final.json\"); console.log(\"config.values:\",JSON.stringify(s.config.values)); console.log(\"schema keys:\",Object.keys(s.config.schema.properties).join(\",\")); const m=s.config.schema.properties; for (const k of Object.keys(m)) if(/model/i.test(k)) console.log(k, JSON.stringify(m[k]).slice(0,600));'; node tools/root-read.mjs | node -e 'let d=\"\";process.stdin.on(\"data\",c=>d+=c).on(\"end\",()=>{const i=d.indexOf(\"{\");const a=JSON.parse(d.slice(i));console.log(\"root codex models:\",JSON.stringify(a.models))})'\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b3176104-c664-4387-8adb-a9250b6b48f7 --gate toolu_01KNwZJi5nFYtPHS4t4Brdh3 (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
