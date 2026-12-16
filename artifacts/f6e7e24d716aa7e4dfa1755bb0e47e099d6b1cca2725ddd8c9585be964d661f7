@@ -1,0 +1,20 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 gate toolu_016SHmsfki9AtrEPHUytittc (tool-confirmation) turn 3d53c4b6-8cde-492e-b627-bd3cc1909b2f. opened 2026-12-16T19:08:25.434Z (2s ago). why uncovered: path outside workdir: /tmp/v3. exact gate text:
+cd /tmp/v3 && python3 -I - <<'EOF'
+import hashlib,subprocess
+b=open('r2base.md',encoding='utf-8').read()
+old='Ticket ID: not available to the chair; the coordinator writes it before landing.'
+new='Ticket ID: D-0123 (Convening #1 dispatch record; coordinator-written at the F-1 re-hash, 2026-12-16).'
+assert b.count(old)==1
+s=b.replace(old,new)
+open('s263.md','w',encoding='utf-8').write(s)
+print('263 candidate',hashlib.sha256(s.encode()).hexdigest(),len(s.encode()))
+EOF
+cp s263.md out.md; patch -p0 out.md < d.diff | tail -3; shasum -a 256 out.md
+python3 -I - <<'EOF'
+t=open('/tmp/v3/out.md',encoding='utf-8').read()
+i=t.index('\n**Flags (where')
+print(repr(t[i-60:i+30]))
+open('/tmp/v3/out2.md','w',encoding='utf-8').write(t[:i].rstrip('\n'))
+EOF
+shasum -a 256 out2.md; cmp out2.md final.md && echo IDENT
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 --gate toolu_016SHmsfki9AtrEPHUytittc (keyed ticket)
