@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-3e887e0dfee4",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/2356b20d-6528-45ae-97ec-f408d11d3cbe",
+    "turnId": "64d540a8-cae8-4ea6-a7d1-ee2be7debe8c",
+    "gateId": "toolu_01Q7FDSFicj1J778sdeLmTgv",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; S=~/ahpd-spike/work/tv-merge5-scratch; R=~/ahpd-spike/work/merge-lane/agent-mesh; test -e $S && { echo exists; exit 1; }; mkdir -p $S && cd $R && git archive 7d6b1f0 tools/traceview-e2e | tar -x -C $S && ln -s $R/traceview $S/traceview && diff -r $S/tools/traceview-e2e $R/tools/traceview-e2e && echo IDENTICAL; cd $S/tools/traceview-e2e && env | grep -c '^TRACE_VIEW_'; npm ci > /dev/null 2>&1; echo npmci=$?; ls",
+  "escalated_at": "2026-12-16T03:06:41.115Z",
+  "due": "2026-12-16T03:11:41.115Z",
+  "fired_at": "2026-12-16T03:11:41.117Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01Q7FDSFicj1J778sdeLmTgv (tool-confirmation) on ahp-session:/2356b20d-6528-45ae-97ec-f408d11d3cbe turn 64d540a8-cae8-4ea6-a7d1-ee2be7debe8c. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-3e887e0dfee4 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; S=~/ahpd-spike/work/tv-merge5-scratch; R=~/ahpd-spike/work/merge-lane/agent-mesh; test -e $S && { echo exists; exit 1; }; mkdir -p $S && cd $R && git archive 7d6b1",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
