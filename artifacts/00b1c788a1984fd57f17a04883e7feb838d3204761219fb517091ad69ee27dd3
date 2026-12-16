@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-6d53cc794381",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/38d25443-c3e9-4372-ba09-9d199868068d",
+    "turnId": "85153b5f-82dc-42c0-8c66-d0363115311a",
+    "gateId": "toolu_012WUA4HivwjrhL6uAZxqD15",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/convene-records/room-20261216-proving-01/seat-data && wc -c registry.json && python3 -c \"\nimport json;d=json.load(open('registry.json'));print(d.get('kind'),list(d.keys()));s=d['seats'][0];print(sorted(s.keys()));print([ (x['id'],x.get('state'),x.get('sessionUri'),x.get('lane')) for x in d['seats']])\"",
+  "escalated_at": "2026-12-16T14:10:01.127Z",
+  "due": "2026-12-16T14:15:01.127Z",
+  "fired_at": "2026-12-16T14:15:01.130Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_012WUA4HivwjrhL6uAZxqD15 (tool-confirmation) on ahp-session:/38d25443-c3e9-4372-ba09-9d199868068d turn 85153b5f-82dc-42c0-8c66-d0363115311a. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-6d53cc794381 --by <hand>. command: cd ~/ahpd-spike/work/convene-records/room-20261216-proving-01/seat-data && wc -c registry.json && python3 -c \"\nimport json;d=json.load(open('registry.json'));print(d.get('kind'),list(d.keys()));s=d['s",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
