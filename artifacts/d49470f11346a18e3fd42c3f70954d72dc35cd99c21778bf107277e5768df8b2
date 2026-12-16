@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-8d2e3e20b6b9",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/010f3343-f05b-4432-a7bf-91a2b3aa51fc",
+    "turnId": "8e7e79a3-c31d-491e-bde0-4323721e7df7",
+    "gateId": "toolu_01MhDhoJAiwDYzUCnBjcCYaj",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; R=~/ahpd-spike/work/merge-lane-tv11r/agent-mesh; cd $R/tools/traceview-e2e && npx -y -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck --typeRoots $R/mcp-servers/agent-mesh/node_modules/@types --types node harness.config.ts playwright.config.ts tests/*.ts; echo \"e2etsc=$?\"; cd $R && git checkout -- tools/traceview-e2e/evidence && git status --short | head; export GIT_SSH_COMMAND=\"ssh -i $HOME/.s",
+  "escalated_at": "2026-12-16T19:46:05.942Z",
+  "due": "2026-12-16T19:46:05.942Z",
+  "fired_at": "2026-12-16T19:46:06.010Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01MhDhoJAiwDYzUCnBjcCYaj (tool-confirmation) on ahp-session:/010f3343-f05b-4432-a7bf-91a2b3aa51fc turn 8e7e79a3-c31d-491e-bde0-4323721e7df7. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-8d2e3e20b6b9 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; R=~/ahpd-spike/work/merge-lane-tv11r/agent-mesh; cd $R/tools/traceview-e2e && npx -y -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --modu",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
