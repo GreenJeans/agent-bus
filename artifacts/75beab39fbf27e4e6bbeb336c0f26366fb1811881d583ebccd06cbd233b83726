@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-43c4798f1547",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+    "turnId": "1998ddbc-b115-471d-8e9c-7057f31e8252",
+    "gateId": "toolu_017vv31UdoeueBjhQ8oDU1pn",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ../.. && python3 -m traceview.ahpclient snapshot --help 2>&1 | head -40; ls -la ~/.npm/_npx/303bee86304614f6/node_modules/.bin/ahp-devtunnel-cli ~/ahpd-spike/token.txt; curl -s -m 3 -o /dev/null -w \"%{http_code}\\n\" http://127.0.0.1:9191/ ",
+  "escalated_at": "2026-12-16T18:37:07.908Z",
+  "due": "2026-12-16T18:42:07.908Z",
+  "fired_at": "2026-12-16T18:42:07.909Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_017vv31UdoeueBjhQ8oDU1pn (tool-confirmation) on ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 turn 1998ddbc-b115-471d-8e9c-7057f31e8252. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-43c4798f1547 --by <hand>. command: cd ../.. && python3 -m traceview.ahpclient snapshot --help 2>&1 | head -40; ls -la ~/.npm/_npx/303bee86304614f6/node_modules/.bin/ahp-devtunnel-cli ~/ahpd-spike/token.txt; curl -s -m 3 -o /dev/null -w",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
