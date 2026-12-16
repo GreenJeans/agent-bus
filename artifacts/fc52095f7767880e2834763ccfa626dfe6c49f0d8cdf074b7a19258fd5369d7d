@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-4c3210b777a4",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b",
+    "gateId": "toolu_01XW2kNuo479yK7bZC1ZC26H",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/g0/probe && cat > p7-b2.mjs <<'EOF'\nimport { connect, out, uuid } from './ahp.mjs';\nconst TALK_ALPHA = 'ahp-session:/f28b3d09-541f-4bb2-a78e-f4740a3c05cd';\nconst ALPHA_PRIV = 'ahp-session:/cc273017-ea28-46a3-9465-77224c56fb73';\nconst GROUP = 'ahp-session:/52e0ca2b-2cbd-471d-8591-209747d73899';\nconst who = process.argv.slice(2);\nfor (const w of who) {\n  const c = await connect(w, { log: null });\n  const ls = await c.call('listSessions', {});\n  const rows = (ls.items ?? ls.sessions",
+  "escalated_at": "2026-12-16T19:46:27.032Z",
+  "due": "2026-12-16T19:46:27.032Z",
+  "fired_at": "2026-12-16T19:46:27.107Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01XW2kNuo479yK7bZC1ZC26H (tool-confirmation) on ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-4c3210b777a4 --by <hand>. command: cd ~/ahpd-spike/g0/probe && cat > p7-b2.mjs <<'EOF'\nimport { connect, out, uuid } from './ahp.mjs';\nconst TALK_ALPHA = 'ahp-session:/f28b3d09-541f-4bb2-a78e-f4740a3c05cd';\nconst ALPHA_PRIV = 'ahp-sess",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
