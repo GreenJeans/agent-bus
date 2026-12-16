@@ -1,0 +1,14 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 gate toolu_01WpZWdgurmTxKw4RqZSpjjE (tool-confirmation) turn 1998ddbc-b115-471d-8e9c-7057f31e8252. opened 2026-12-16T19:20:01.281Z (4s ago). why uncovered: forbidden: python3 -c. exact gate text:
+python3 - <<'EOF'
+p='traceview/README.md'; s=open(p).read()
+s=s.replace("a convene record roster slot's `session`/`sessionUri`/`ahpd_session` (read forward-compatibly);",
+ "a convene record seat's `session_uri` (`convene-record/0` `roster_as_opened`, F-TV-16);")
+open(p,'w').write(s)
+p='traceview/ahpclient.py'; s=open(p).read()
+s=s.replace("manifest's session, or a convene record's roster slot (a convened room).",
+ "manifest's session, or a convene record seat's ``session_uri`` (a convened room).")
+open(p,'w').write(s)
+EOF
+git diff --stat -- tools/traceview-e2e/evidence/run-results.json; git status --short tools/traceview-e2e/evidence; python3 -c "
+import json;d=json.load(open('tools/traceview-e2e/evidence/run-results.json'));print(d.get('stats'))"
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_01WpZWdgurmTxKw4RqZSpjjE (keyed ticket)
