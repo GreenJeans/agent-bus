@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-25c56a6450df",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105",
+    "turnId": "b1b32a26-c22d-4610-bcc0-5961c0de7476",
+    "gateId": "toolu_01TXPFHpAkJbzDVrQ5j1i7Sa",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cat > /tmp/gel-check.py <<'EOF'\nimport json, sys, collections\neff, log = sys.argv[1], sys.argv[2]\nsince = \"2026-12-16T16:14\"\nrows = [json.loads(l) for l in open(eff) if l.strip()]\ngu = [r for r in rows if str(r.get(\"xid\",\"\")).startswith(\"gu-\")]\nprint(\"effects gu- rows:\", len(gu))\nprint(\"keys:\", sorted(gu[0].keys()) if gu else None)\nfor r in gu[-4:]:\n    print({k: (v if not isinstance(v, str) or len(v) < 120 else v[:120]+\"\u2026\") for k, v in r.items() if k not in (\"command_shape\",\"gate_text\",\"text\",\"",
+  "escalated_at": "2026-12-16T17:36:12.355Z",
+  "due": "2026-12-16T17:36:12.355Z",
+  "fired_at": "2026-12-16T17:36:12.424Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01TXPFHpAkJbzDVrQ5j1i7Sa (tool-confirmation) on ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105 turn b1b32a26-c22d-4610-bcc0-5961c0de7476. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-25c56a6450df --by <hand>. command: cat > /tmp/gel-check.py <<'EOF'\nimport json, sys, collections\neff, log = sys.argv[1], sys.argv[2]\nsince = \"2026-12-16T16:14\"\nrows = [json.loads(l) for l in open(eff) if l.strip()]\ngu = [r for r in row",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
