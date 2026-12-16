@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_014kDMWKGXjC64r8gWimMhpC (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T19:49:15.706Z (2s ago). why uncovered: forbidden: sed -i. exact gate text:\ncd ~/ahpd-spike/work/tv18-library/agent-mesh/traceview && sed -i '' \"s/'curation-gate card for Tyler in main chat. It writes/'curation-gate card for main chat. It writes/\" cli.py && grep -n -i \"tyler\" cli.py library.py; grep -n \"home = \\\"%s/%s\\\"\" library.py\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_014kDMWKGXjC64r8gWimMhpC (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-9f7e1f887926",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T19:49:15.706Z",
+  "due": "2026-12-16T19:49:18.058Z",
+  "fired_at": "2026-12-16T19:49:18.060Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_014kDMWKGXjC64r8gWimMhpC",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd"
+  },
+  "question": "Answer this uncovered gate? toolu_014kDMWKGXjC64r8gWimMhpC",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_014kDMWKGXjC64r8gWimMhpC"
+    }
+  ]
+}
