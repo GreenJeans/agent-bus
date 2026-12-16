@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-d95e8f37dfee",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b3176104-c664-4387-8adb-a9250b6b48f7",
+    "turnId": "7407e656-f133-48d4-bd71-5ff3d0703e1c",
+    "gateId": "toolu_014gb7xmCa644jEdayee8M8p",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/codex-proof && export PATH=/opt/homebrew/bin:$PATH && node -e '\nconst s=require(\"./tools/session-state-final.json\"); console.log(JSON.stringify({config:s.config,customizations:s.customizations},null,0).slice(0,3000));\nconst c=require(\"./tools/chat-state-final.json\"); console.log(\"chat keys:\",Object.keys(c).join(\",\"), JSON.stringify(c.config??null).slice(0,800)); const t=c.turns[0]; console.log(\"turn keys:\",Object.keys(t).join(\",\"), JSON.stringify({model:t.model,usage:t.usage",
+  "escalated_at": "2026-12-16T19:16:08.955Z",
+  "due": "2026-12-16T19:16:08.955Z",
+  "fired_at": "2026-12-16T19:16:09.033Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_014gb7xmCa644jEdayee8M8p (tool-confirmation) on ahp-session:/b3176104-c664-4387-8adb-a9250b6b48f7 turn 7407e656-f133-48d4-bd71-5ff3d0703e1c. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-d95e8f37dfee --by <hand>. command: cd ~/ahpd-spike/work/codex-proof && export PATH=/opt/homebrew/bin:$PATH && node -e '\nconst s=require(\"./tools/session-state-final.json\"); console.log(JSON.stringify({config:s.config,customizations:s.c",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
