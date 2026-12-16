@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-950ea54ceeb6",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105",
+    "turnId": "b1b32a26-c22d-4610-bcc0-5961c0de7476",
+    "gateId": "toolu_016Q6dsnFKHKXRM5GkqhqwaW",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "SRC=/Users/tylermorita/ahpd-spike/work/merge-lane/agent-mesh/gate-router/launchd/com.greenjeans.gate-answer-leg.plist; P=~/Library/LaunchAgents/com.greenjeans.gate-answer-leg.plist; cp $SRC $P && cmp $SRC $P && plutil -lint $P && launchctl bootstrap gui/$(id -u) $P && echo bootstrapped; sleep 4; launchctl list | grep -i gate; ps -o pid,lstart,command -p $(pgrep -f gate_answer_leg.py | tr '\\n' ',' | sed 's/,$//'); L=~/workspace/gate-answer-leg; ls -la $L $L/out $L/state; tail -5 $L/leg.err.log $L",
+  "escalated_at": "2026-12-16T16:30:55.845Z",
+  "due": "2026-12-16T16:35:55.845Z",
+  "fired_at": "2026-12-16T16:35:55.847Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_016Q6dsnFKHKXRM5GkqhqwaW (tool-confirmation) on ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105 turn b1b32a26-c22d-4610-bcc0-5961c0de7476. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-950ea54ceeb6 --by <hand>. command: SRC=/Users/tylermorita/ahpd-spike/work/merge-lane/agent-mesh/gate-router/launchd/com.greenjeans.gate-answer-leg.plist; P=~/Library/LaunchAgents/com.greenjeans.gate-answer-leg.plist; cp $SRC $P && cmp ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
