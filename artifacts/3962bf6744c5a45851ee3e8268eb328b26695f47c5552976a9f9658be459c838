@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-873cf825ab28",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01LWpCrNZNrXA4zfPj2j7HDc",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: import",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv18-library/agent-mesh/traceview && python3 - <<'EOF'\nimport re\np='library_catalog.py'; s=open(p).read()\ns=s.replace(\"import fnmatch\\nimport hashlib\",\"import fnmatch\\nimport glob\\nimport hashlib\")\ns=s.replace(\"\"\"    for g in pcfg[\"scan_records\"]:\n        import glob as _glob\n        for p in sorted(_glob.glob(g)):\"\"\",\"\"\"    for g in pcfg[\"scan_records\"]:\n        for p in sorted(glob.glob(g)):\"\"\")\ns=s.replace(\"\"\"def corpus_of(root, files, item_dirs):\"\"\",\"\"\"def corpus_of(root, files, item_dirs, where):\"\"\")\ns=s.replace(\"\"\"        return not_recorded(\"files under %s\" % os.path.basename(root))\"\"\",\"\"\"        return not_recorded(\"files in the %s\" % where)\"\"\")\ns=s.replace(\"\"\"                    basis=\"walk of every file in the %s\" % (\"home\" if \"transcripts\" in (item_dirs or {}) else \"package\"))\"\"\",\"\"\"                    basis=\"walk of every file in the %s\" % where)\"\"\")\ns=s.replace(\"\"\"corpus_of(home, files, pcfg[\"item_dirs\"].get(CREATOR))\"\"\",\"\"\"corpus_of(home, files, pcfg[\"item_dirs\"].get(CREATOR), \"home\")\"\"\")\ns=s.replace(\"\"\"corpus_of(pkg, files, pcfg[\"item_dirs\"].get(BOOK))\"\"\",\"\"\"corpus_of(pkg, files, pcfg[\"item_dirs\"].get(BOOK), where)\"\"\")\nopen(p,'w').write(s)\nEOF\ngrep -n \"_glob\\|corpus_of(\" library_catalog.py",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv18-library/agent-mesh/traceview && python3 - <<'EOF'\nimport re\np='library_catalog.py'; s=open(p).read()\ns=s.replace(\"import fnmatch\\nimport hashlib\",\"import fnmatch\\nimport glob\\nimport hashlib\")\ns=s.replace(\"\"\"    for g in pcfg[\"scan_records\"]:\n        import glob as _glob\n        for p in sorted(_glob.glob(g)):\"\"\",\"\"\"    for g in pcfg[\"scan_records\"]:\n        for p in sorted(glob.glob(g)):\"\"\")\ns=s.replace(\"\"\"def corpus_of(root, files, item_dirs):\"\"\",\"\"\"def corpus_of(root, files, item_dirs, where):\"\"\")\ns=s.replace(\"\"\"        return not_recorded(\"files under %s\" % os.path.basename(root))\"\"\",\"\"\"        return not_recorded(\"files in the %s\" % where)\"\"\")\ns=s.replace(\"\"\"                    basis=\"walk of every file in the %s\" % (\"home\" if \"transcripts\" in (item_dirs or {}) else \"package\"))\"\"\",\"\"\"                    basis=\"walk of every file in the %s\" % where)\"\"\")\ns=s.replace(\"\"\"corpus_of(home, files, pcfg[\"item_dirs\"].get(CREATOR))\"\"\",\"\"\"corpus_of(home, files, pcfg[\"item_dirs\"].get(CREATOR), \"home\")\"\"\")\ns=s.replace(\"\"\"corpus_of(pkg, files, pcfg[\"item_dirs\"].get(BOOK))\"\"\",\"\"\"corpus_of(pkg, files, pcfg[\"item_dirs\"].get(BOOK), where)\"\"\")\nopen(p,'w').write(s)\nEOF\ngrep -n \"_glob\\|corpus_of(\" library_catalog.py",
+  "escalated_at": "2026-12-16T19:32:42.095Z",
+  "due": "2026-12-16T19:32:43.837Z",
+  "fired_at": "2026-12-16T19:32:43.837Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_01LWpCrNZNrXA4zfPj2j7HDc (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T19:32:42.095Z (1s ago). why uncovered: command not in envelope: import. exact gate text:\ncd ~/ahpd-spike/work/tv18-library/agent-mesh/traceview && python3 - <<'EOF'\nimport re\np='library_catalog.py'; s=open(p).read()\ns=s.replace(\"import fnmatch\\nimport hashlib\",\"import fnmatch\\nimport glob\\nimport hashlib\")\ns=s.replace(\"\"\"    for g in pcfg[\"scan_records\"]:\n        import glob as _glob\n        for p in sorted(_glob.glob(g)):\"\"\",\"\"\"    for g in pcfg[\"scan_records\"]:\n        for p in sorted(glob.glob(g)):\"\"\")\ns=s.replace(\"\"\"def corpus_of(root, files, item_dirs):\"\"\",\"\"\"def corpus_of(root, files, item_dirs, where):\"\"\")\ns=s.replace(\"\"\"        return not_recorded(\"files under %s\" % os.path.basename(root))\"\"\",\"\"\"        return not_recorded(\"files in the %s\" % where)\"\"\")\ns=s.replace(\"\"\"                    basis=\"walk of every file in the %s\" % (\"home\" if \"transcripts\" in (item_dirs or {}) else \"package\"))\"\"\",\"\"\"                    basis=\"walk of every file in the %s\" % where)\"\"\")\ns=s.replace(\"\"\"corpus_of(home, files, pcfg[\"item_dirs\"].get(CREATOR))\"\"\",\"\"\"corpus_of(home, files, pcfg[\"item_dirs\"].get(CREATOR), \"home\")\"\"\")\ns=s.replace(\"\"\"corpus_of(pkg, files, pcfg[\"item_dirs\"].get(BOOK))\"\"\",\"\"\"corpus_of(pkg, files, pcfg[\"item_dirs\"].get(BOOK), where)\"\"\")\nopen(p,'w').write(s)\nEOF\ngrep -n \"_glob\\|corpus_of(\" library_catalog.py\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01LWpCrNZNrXA4zfPj2j7HDc (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}

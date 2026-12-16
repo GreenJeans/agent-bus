@@ -1,0 +1,18 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_01LWpCrNZNrXA4zfPj2j7HDc (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T19:32:42.095Z (1s ago). why uncovered: command not in envelope: import. exact gate text:
+cd ~/ahpd-spike/work/tv18-library/agent-mesh/traceview && python3 - <<'EOF'
+import re
+p='library_catalog.py'; s=open(p).read()
+s=s.replace("import fnmatch\nimport hashlib","import fnmatch\nimport glob\nimport hashlib")
+s=s.replace("""    for g in pcfg["scan_records"]:
+        import glob as _glob
+        for p in sorted(_glob.glob(g)):""","""    for g in pcfg["scan_records"]:
+        for p in sorted(glob.glob(g)):""")
+s=s.replace("""def corpus_of(root, files, item_dirs):""","""def corpus_of(root, files, item_dirs, where):""")
+s=s.replace("""        return not_recorded("files under %s" % os.path.basename(root))""","""        return not_recorded("files in the %s" % where)""")
+s=s.replace("""                    basis="walk of every file in the %s" % ("home" if "transcripts" in (item_dirs or {}) else "package"))""","""                    basis="walk of every file in the %s" % where)""")
+s=s.replace("""corpus_of(home, files, pcfg["item_dirs"].get(CREATOR))""","""corpus_of(home, files, pcfg["item_dirs"].get(CREATOR), "home")""")
+s=s.replace("""corpus_of(pkg, files, pcfg["item_dirs"].get(BOOK))""","""corpus_of(pkg, files, pcfg["item_dirs"].get(BOOK), where)""")
+open(p,'w').write(s)
+EOF
+grep -n "_glob\|corpus_of(" library_catalog.py
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01LWpCrNZNrXA4zfPj2j7HDc (keyed ticket)
