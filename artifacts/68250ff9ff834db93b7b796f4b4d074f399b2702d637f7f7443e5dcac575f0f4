@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051 gate toolu_017b6YqsqzuKBQ8rtzQHDJue (tool-confirmation) turn 1eab64b8-d509-4e12-9745-1f00e2fdae83. opened 2026-12-16T18:22:29.184Z (2s ago). why uncovered: path outside workdir: /Users/tylermorita/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work/memory/. exact gate text:\ncat descriptor.json INPUT.md; shasum -a 256 descriptor.json INPUT.md; cat /Users/tylermorita/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work/memory/{ahp-cli-readonly-capture,ahpd-smoke-gotchas,node-path-homebrew}.md; ls ~/ahpd-spike/xdg/ahpd/agents/\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051 --gate toolu_017b6YqsqzuKBQ8rtzQHDJue (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-1501446ab0f0",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T18:22:29.184Z",
+  "due": "2026-12-16T18:22:31.311Z",
+  "fired_at": "2026-12-16T18:22:31.313Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_017b6YqsqzuKBQ8rtzQHDJue",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "1eab64b8-d509-4e12-9745-1f00e2fdae83"
+  },
+  "question": "Answer this uncovered gate? toolu_017b6YqsqzuKBQ8rtzQHDJue",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051 --gate toolu_017b6YqsqzuKBQ8rtzQHDJue"
+    }
+  ]
+}
