@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-068bf72e2780",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01NH4JMa3kmyYYrFPMoVg7qC",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "3a7c9b90-68f8-4eab-8ea3-46a63e8964b6"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: for",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "T=9bd15e84e7a9bd52cf51d4995227c08150e36072; for f in tools/traceview-e2e/harness.config.ts traceview/README.md; do echo \"=================== $f\"; git show $T:$f | awk '/^<<<<<<< /{p=1} p{print NR\": \"$0} /^>>>>>>> /{p=0; print \"\"}'; done",
+  "gate_text_truncated": false,
+  "command_shape": "T=9bd15e84e7a9bd52cf51d4995227c08150e36072; for f in tools/traceview-e2e/harness.config.ts traceview/README.md; do echo \"=================== $f\"; git show $T:$f | awk '/^<<<<<<< /{p=1} p{print NR\": \"$0} /^>>>>>>> /{p=0; print \"\"}'; done",
+  "escalated_at": "2026-12-16T20:40:11.065Z",
+  "due": "2026-12-16T20:40:13.777Z",
+  "fired_at": "2026-12-16T20:40:13.779Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 gate toolu_01NH4JMa3kmyYYrFPMoVg7qC (tool-confirmation) turn 3a7c9b90-68f8-4eab-8ea3-46a63e8964b6. opened 2026-12-16T20:40:11.065Z (2s ago). why uncovered: command not in envelope: for. exact gate text:\nT=9bd15e84e7a9bd52cf51d4995227c08150e36072; for f in tools/traceview-e2e/harness.config.ts traceview/README.md; do echo \"=================== $f\"; git show $T:$f | awk '/^<<<<<<< /{p=1} p{print NR\": \"$0} /^>>>>>>> /{p=0; print \"\"}'; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 --gate toolu_01NH4JMa3kmyYYrFPMoVg7qC (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
