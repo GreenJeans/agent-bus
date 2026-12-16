@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-4cf34d4381aa",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_015Vs41gYsohxNPEx767EWjJ",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6e2662d3-7385-4908-a225-9d910dcc880b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: kill",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "pkill -f \"gate_answer_leg.py run --config /Users/tylermorita/ahpd-spike/work/gate-event-leg/demo/leg.json\"; pkill -f \"gate-router run --config /Users/tylermorita/ahpd-spike/work/gate-event-leg/demo/router-demo.json\"; pkill -f \"gate-event-leg/demo/run-demo.sh\"; sleep 1; ps -axo pid,command | grep -E \"gate_answer_leg|router-demo|run-demo\" | grep -v grep; echo stopped; setopt nullglob; for x in gu-d0735daf1eb3 gu-82850457070b; do ls -d ~/workspace/outbox/*/*$x* ~/workspace/outbox/*/.collected/*$x*; done; grep -c . /Users/tylermorita/ahpd-spike/work/gate-event-leg/demo/router-state/effects.jsonl",
+  "gate_text_truncated": false,
+  "command_shape": "pkill -f \"gate_answer_leg.py run --config /Users/tylermorita/ahpd-spike/work/gate-event-leg/demo/leg.json\"; pkill -f \"gate-router run --config /Users/tylermorita/ahpd-spike/work/gate-event-leg/demo/router-demo.json\"; pkill -f \"gate-event-leg/demo/run-demo.sh\"; sleep 1; ps -axo pid,command | grep -E \"gate_answer_leg|router-demo|run-demo\" | grep -v grep; echo stopped; setopt nullglob; for x in gu-d0735daf1eb3 gu-82850457070b; do ls -d ~/workspace/outbox/*/*$x* ~/workspace/outbox/*/.collected/*$x*; done; grep -c . /Users/tylermorita/ahpd-spike/work/gate-event-leg/demo/router-state/effects.jsonl",
+  "escalated_at": "2026-12-16T08:45:19.666Z",
+  "due": "2026-12-16T08:45:20.928Z",
+  "fired_at": "2026-12-16T08:45:20.930Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887 gate toolu_015Vs41gYsohxNPEx767EWjJ (tool-confirmation) turn 6e2662d3-7385-4908-a225-9d910dcc880b. opened 2026-12-16T08:45:19.666Z (1s ago). why uncovered: forbidden: kill. exact gate text:\npkill -f \"gate_answer_leg.py run --config /Users/tylermorita/ahpd-spike/work/gate-event-leg/demo/leg.json\"; pkill -f \"gate-router run --config /Users/tylermorita/ahpd-spike/work/gate-event-leg/demo/router-demo.json\"; pkill -f \"gate-event-leg/demo/run-demo.sh\"; sleep 1; ps -axo pid,command | grep -E \"gate_answer_leg|router-demo|run-demo\" | grep -v grep; echo stopped; setopt nullglob; for x in gu-d0735daf1eb3 gu-82850457070b; do ls -d ~/workspace/outbox/*/*$x* ~/workspace/outbox/*/.collected/*$x*; done; grep -c . /Users/tylermorita/ahpd-spike/work/gate-event-leg/demo/router-state/effects.jsonl\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887 --gate toolu_015Vs41gYsohxNPEx767EWjJ (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
