@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-6544b833dd6c",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+    "turnId": "1998ddbc-b115-471d-8e9c-7057f31e8252",
+    "gateId": "toolu_01Sej19s1ciQTpFmQwNtXZ26",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\nimport re\np='traceview/cli.py'\ns=open(p).read()\npat=re.compile(r'<<<<<<< HEAD\\n(.*?)=======\\n(.*?)>>>>>>> [^\\n]*\\n', re.S)\nbl=pat.findall(s); assert len(bl)==2\ni=[0]\ndef fn(m):\n    i[0]+=1\n    h=m.group(1)\n    if i[0]==1:\n        return h.replace(\"def _room_panel(r):\", \"def _room_panel(r, agents=None):\").rstrip(\"\\n\")+\"\\n\" + \\\n          \"    The session (AHP) column is the observed activity of each seat's session\\n    (F-TV-11), joined on the seat's session_uri (F-TV-16).\\\"\\\"\\\"\\",
+  "escalated_at": "2026-12-16T18:07:29.829Z",
+  "due": "2026-12-16T18:07:29.829Z",
+  "fired_at": "2026-12-16T18:07:29.894Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Sej19s1ciQTpFmQwNtXZ26 (tool-confirmation) on ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 turn 1998ddbc-b115-471d-8e9c-7057f31e8252. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-6544b833dd6c --by <hand>. command: python3 - <<'EOF'\nimport re\np='traceview/cli.py'\ns=open(p).read()\npat=re.compile(r'<<<<<<< HEAD\\n(.*?)=======\\n(.*?)>>>>>>> [^\\n]*\\n', re.S)\nbl=pat.findall(s); assert len(bl)==2\ni=[0]\ndef fn(m):\n    i",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
