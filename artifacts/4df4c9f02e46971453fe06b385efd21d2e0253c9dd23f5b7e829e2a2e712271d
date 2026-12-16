@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-56c393d458b7",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b",
+    "gateId": "toolu_011iFRq1vZ53jHdD5xGFGUeB",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; mkdir -p ~/ahpd-spike/g0/xdg ~/ahpd-spike/g0/evidence && cd ~/ahpd-spike/g0 && echo '{\"private\":true}' > package.json && npm install --no-fund --no-audit @ahpd/server@0.17.0 @ahpd/agent-claude@0.17.0 @ahpd/bot@0.17.0 @ahpd/tasks@0.17.0 @ahpd/push@0.17.0 @ahpd/computer@0.17.0 2>&1 | tail -5; ls node_modules/@ahpd; for d in node_modules/@ahpd/*; do echo \"$d $(node -p \"require('./$d/package.json').version\")\"; done",
+  "escalated_at": "2026-12-16T18:02:56.370Z",
+  "due": "2026-12-16T18:02:56.370Z",
+  "fired_at": "2026-12-16T18:02:56.432Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_011iFRq1vZ53jHdD5xGFGUeB (tool-confirmation) on ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-56c393d458b7 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; mkdir -p ~/ahpd-spike/g0/xdg ~/ahpd-spike/g0/evidence && cd ~/ahpd-spike/g0 && echo '{\"private\":true}' > package.json && npm install --no-fund --no-audit @ahpd/ser",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
