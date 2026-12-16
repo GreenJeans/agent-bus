@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-1fac71006aa5",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01XYiPdZkUmnwym3aoXRT13W",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: ps",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "ps -axo pid,command | grep \"g0/node_modules/@anthropic-ai\" | grep -v grep | sed -E 's/--plugin-dir-no-mcp=[^ ]+//' | cut -c1-600",
+  "gate_text_truncated": false,
+  "command_shape": "ps -axo pid,command | grep \"g0/node_modules/@anthropic-ai\" | grep -v grep | sed -E 's/--plugin-dir-no-mcp=[^ ]+//' | cut -c1-600",
+  "escalated_at": "2026-12-16T20:22:09.716Z",
+  "due": "2026-12-16T20:22:12.050Z",
+  "fired_at": "2026-12-16T20:22:12.053Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01XYiPdZkUmnwym3aoXRT13W (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T20:22:09.716Z (2s ago). why uncovered: command not in envelope: ps. exact gate text:\nps -axo pid,command | grep \"g0/node_modules/@anthropic-ai\" | grep -v grep | sed -E 's/--plugin-dir-no-mcp=[^ ]+//' | cut -c1-600\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01XYiPdZkUmnwym3aoXRT13W (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
