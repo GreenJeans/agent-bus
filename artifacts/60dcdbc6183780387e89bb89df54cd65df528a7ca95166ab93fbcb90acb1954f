@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-bc7f66d022de",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/8f8e9a3c-11fb-4300-bf30-e82fac4ebb0b",
+    "turnId": "c937cfbd-5f7a-4590-a3aa-b49f109e7cee",
+    "gateId": "toolu_01TZob44dyZ8X25xyQhAe6sE",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/traceview-skin11/repo; git add -A traceview tools/traceview-e2e; git status --short; git commit -q -F - <<'EOF'\nTrace view skin v1.1: sections by kind, freshness line, auto-refresh\n\nSkin layer only; same API document, schema 1.\n\n- Dashboard groups rows into sections: Agents, Sessions, Builds,\n  Unreadable sources (when present), Hosts (compact). Each header shows\n  the count and per-state chips. IDLE builds (closed history) collapse\n  into a native <details>",
+  "escalated_at": "2026-12-16T00:44:45.940Z",
+  "due": "2026-12-16T00:49:45.940Z",
+  "fired_at": "2026-12-16T00:49:45.942Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01TZob44dyZ8X25xyQhAe6sE (tool-confirmation) on ahp-session:/8f8e9a3c-11fb-4300-bf30-e82fac4ebb0b turn c937cfbd-5f7a-4590-a3aa-b49f109e7cee. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-bc7f66d022de --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/traceview-skin11/repo; git add -A traceview tools/traceview-e2e; git status --short; git commit -q -F - <<'EOF'\nTrace view skin v1.1: sections by kind, freshness ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
