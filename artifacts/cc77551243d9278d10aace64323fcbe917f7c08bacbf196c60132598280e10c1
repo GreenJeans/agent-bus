@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-1b084006ab80",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887",
+    "turnId": "6e2662d3-7385-4908-a225-9d910dcc880b",
+    "gateId": "toolu_01VAKH1QDeXb5RCG8W8v37gD",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/workspace; ls builds | tail -5; ls -t builds | head -3; f=$(ls -t builds/*.json | head -1); cat \"$f\" | head -60; echo; grep -rl \"orch-buzz\" ~/workspace ~/ahpd-spike/work --include=*.md --include=*.json --include=*.py --include=*.sh 2>/dev/null | grep -v node_modules | head -15; grep -n \"4da51eeb\" ~/workspace/gate-router/routing-map.json | head -3; grep -l 4da51eeb builds/*.json; cat ~/ahpd-spike/work/build-driver/answer.json",
+  "escalated_at": "2026-12-16T08:21:46.352Z",
+  "due": "2026-12-16T08:21:46.352Z",
+  "fired_at": "2026-12-16T08:21:46.382Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01VAKH1QDeXb5RCG8W8v37gD (tool-confirmation) on ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887 turn 6e2662d3-7385-4908-a225-9d910dcc880b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-1b084006ab80 --by <hand>. command: cd ~/workspace; ls builds | tail -5; ls -t builds | head -3; f=$(ls -t builds/*.json | head -1); cat \"$f\" | head -60; echo; grep -rl \"orch-buzz\" ~/workspace ~/ahpd-spike/work --include=*.md --include=",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
