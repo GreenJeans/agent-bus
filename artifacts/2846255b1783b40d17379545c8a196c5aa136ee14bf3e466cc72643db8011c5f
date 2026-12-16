@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-5e91f71bd33d",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01SkqMuHs6BT2LCUeTvcxTMo",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv18-library/agent-mesh/traceview && wc -l library_catalog.py && grep -c \"^def \" library_catalog.py && grep -n \"^def produce\\|^def main\" library_catalog.py && python3 -c \"import ast,sys;ast.parse(open('library_catalog.py').read())\" && echo ok",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv18-library/agent-mesh/traceview && wc -l library_catalog.py && grep -c \"^def \" library_catalog.py && grep -n \"^def produce\\|^def main\" library_catalog.py && python3 -c \"import ast,sys;ast.parse(open('library_catalog.py').read())\" && echo ok",
+  "escalated_at": "2026-12-16T19:33:24.460Z",
+  "due": "2026-12-16T19:33:26.479Z",
+  "fired_at": "2026-12-16T19:33:26.481Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_01SkqMuHs6BT2LCUeTvcxTMo (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T19:33:24.460Z (2s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/work/tv18-library/agent-mesh/traceview && wc -l library_catalog.py && grep -c \"^def \" library_catalog.py && grep -n \"^def produce\\|^def main\" library_catalog.py && python3 -c \"import ast,sys;ast.parse(open('library_catalog.py').read())\" && echo ok\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01SkqMuHs6BT2LCUeTvcxTMo (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01SkqMuHs6BT2LCUeTvcxTMo",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01SkqMuHs6BT2LCUeTvcxTMo"
+    }
+  ]
+}
