@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-417f0e0e6a82",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/2356b20d-6528-45ae-97ec-f408d11d3cbe",
+    "turnId": "64d540a8-cae8-4ea6-a7d1-ee2be7debe8c",
+    "gateId": "toolu_011F6Xop929cRzzmmwCjobeX",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "ls -la ~/ahpd-spike/work/tv-merge4-scratch 2>&1 | head; lsof -iTCP:8740-8743 -sTCP:LISTEN 2>&1 | head",
+  "escalated_at": "2026-12-16T03:00:48.999Z",
+  "due": "2026-12-16T03:05:48.999Z",
+  "fired_at": "2026-12-16T03:05:49.001Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_011F6Xop929cRzzmmwCjobeX (tool-confirmation) on ahp-session:/2356b20d-6528-45ae-97ec-f408d11d3cbe turn 64d540a8-cae8-4ea6-a7d1-ee2be7debe8c. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-417f0e0e6a82 --by <hand>. command: ls -la ~/ahpd-spike/work/tv-merge4-scratch 2>&1 | head; lsof -iTCP:8740-8743 -sTCP:LISTEN 2>&1 | head",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
