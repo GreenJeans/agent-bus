@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-db50190b79d1",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01R1W9TyKnnRge6zmVRXJisr",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/g0/probe",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g0/probe && cat > p3-root.mjs <<'EOF'\nimport { connect, out } from './ahp.mjs';\nconst c = await connect('root');\nconst r = await c.call('subscribe', { channel: 'ahp-root://' });\nconst st = r.snapshot.state;\nout('root keys', Object.keys(st));\nfor (const a of st.agents ?? []) out(a.provider, { name: a.displayName, models: (a.models ?? []).map(m => m.id) });\nc.close(); process.exit(0);\nEOF\n/opt/homebrew/bin/node p3-root.mjs 2>&1 | head -80",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g0/probe && cat > p3-root.mjs <<'EOF'\nimport { connect, out } from './ahp.mjs';\nconst c = await connect('root');\nconst r = await c.call('subscribe', { channel: 'ahp-root://' });\nconst st = r.snapshot.state;\nout('root keys', Object.keys(st));\nfor (const a of st.agents ?? []) out(a.provider, { name: a.displayName, models: (a.models ?? []).map(m => m.id) });\nc.close(); process.exit(0);\nEOF\n/opt/homebrew/bin/node p3-root.mjs 2>&1 | head -80",
+  "escalated_at": "2026-12-16T18:52:13.104Z",
+  "due": "2026-12-16T18:52:14.884Z",
+  "fired_at": "2026-12-16T18:52:14.886Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01R1W9TyKnnRge6zmVRXJisr (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T18:52:13.104Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/g0/probe. exact gate text:\ncd ~/ahpd-spike/g0/probe && cat > p3-root.mjs <<'EOF'\nimport { connect, out } from './ahp.mjs';\nconst c = await connect('root');\nconst r = await c.call('subscribe', { channel: 'ahp-root://' });\nconst st = r.snapshot.state;\nout('root keys', Object.keys(st));\nfor (const a of st.agents ?? []) out(a.provider, { name: a.displayName, models: (a.models ?? []).map(m => m.id) });\nc.close(); process.exit(0);\nEOF\n/opt/homebrew/bin/node p3-root.mjs 2>&1 | head -80\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01R1W9TyKnnRge6zmVRXJisr (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01R1W9TyKnnRge6zmVRXJisr",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01R1W9TyKnnRge6zmVRXJisr"
+    }
+  ]
+}
