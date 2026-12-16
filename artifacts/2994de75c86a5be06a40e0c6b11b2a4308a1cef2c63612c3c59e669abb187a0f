@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-186037b2db16",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_014yrH5SH1pkS7v4eb2YCjGA",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/g0/probe",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g0/probe && cat > p5-explore.mjs <<'EOF'\nimport { connect, out, uuid } from './ahp.mjs';\nconst c = await connect('tyler');\nconst ch = `ahp-session:/${uuid()}`;\ntry { out('create', await c.call('createSession', { channel: ch, provider: 'bot-chat', config: { bot: 'alpha' } })); } catch (e) { out('create ERR', e.message); }\nconst s = await c.call('subscribe', { channel: ch });\nout('session snapshot', s);\nc.close(); process.exit(0);\nEOF\n/opt/homebrew/bin/node p5-explore.mjs 2>&1 | head -150",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g0/probe && cat > p5-explore.mjs <<'EOF'\nimport { connect, out, uuid } from './ahp.mjs';\nconst c = await connect('tyler');\nconst ch = `ahp-session:/${uuid()}`;\ntry { out('create', await c.call('createSession', { channel: ch, provider: 'bot-chat', config: { bot: 'alpha' } })); } catch (e) { out('create ERR', e.message); }\nconst s = await c.call('subscribe', { channel: ch });\nout('session snapshot', s);\nc.close(); process.exit(0);\nEOF\n/opt/homebrew/bin/node p5-explore.mjs 2>&1 | head -150",
+  "escalated_at": "2026-12-16T18:58:10.466Z",
+  "due": "2026-12-16T18:58:13.014Z",
+  "fired_at": "2026-12-16T18:58:13.015Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_014yrH5SH1pkS7v4eb2YCjGA (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T18:58:10.466Z (2s ago). why uncovered: path outside workdir: ~/ahpd-spike/g0/probe. exact gate text:\ncd ~/ahpd-spike/g0/probe && cat > p5-explore.mjs <<'EOF'\nimport { connect, out, uuid } from './ahp.mjs';\nconst c = await connect('tyler');\nconst ch = `ahp-session:/${uuid()}`;\ntry { out('create', await c.call('createSession', { channel: ch, provider: 'bot-chat', config: { bot: 'alpha' } })); } catch (e) { out('create ERR', e.message); }\nconst s = await c.call('subscribe', { channel: ch });\nout('session snapshot', s);\nc.close(); process.exit(0);\nEOF\n/opt/homebrew/bin/node p5-explore.mjs 2>&1 | head -150\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_014yrH5SH1pkS7v4eb2YCjGA (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
