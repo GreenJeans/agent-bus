@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-cd5639d5bab7",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01FeDzt9jGYY2Dnh1ZEimmEV",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: node -e",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g0/probe && /opt/homebrew/bin/node -e \"import('./ahp.mjs').then(async ({connect}) => { const c = await connect('tyler',{log:null}); for (const s of ['ahp-session:/46a76477-6840-472b-984c-80d948542fb3','ahp-session:/eae56f33-0fb4-4217-a6f9-e3130c4ce74b']) { const r = await c.call('subscribe',{channel:s}); const st=r.snapshot.state; console.log(s.slice(-8), JSON.stringify({provider:st.provider, title: st.title, meta: Object.fromEntries(Object.entries(st._meta||{}).filter(([k])=>!k.startsWith('vscode.sandbox')))}).slice(0,700)); } process.exit(0); })\"; grep -n \"46a76477\\|1f7973d4\" ~/ahpd-spike/g0/evidence/daemon.out | cut -c1-300 | head",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g0/probe && /opt/homebrew/bin/node -e \"import('./ahp.mjs').then(async ({connect}) => { const c = await connect('tyler',{log:null}); for (const s of ['ahp-session:/46a76477-6840-472b-984c-80d948542fb3','ahp-session:/eae56f33-0fb4-4217-a6f9-e3130c4ce74b']) { const r = await c.call('subscribe',{channel:s}); const st=r.snapshot.state; console.log(s.slice(-8), JSON.stringify({provider:st.provider, title: st.title, meta: Object.fromEntries(Object.entries(st._meta||{}).filter(([k])=>!k.startsWith('vscode.sandbox')))}).slice(0,700)); } process.exit(0); })\"; grep -n \"46a76477\\|1f7973d4\" ~/ahpd-spike/g0/evidence/daemon.out | cut -c1-300 | head",
+  "escalated_at": "2026-12-16T20:20:03.253Z",
+  "due": "2026-12-16T20:20:05.450Z",
+  "fired_at": "2026-12-16T20:20:05.453Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01FeDzt9jGYY2Dnh1ZEimmEV (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T20:20:03.253Z (2s ago). why uncovered: forbidden: node -e. exact gate text:\ncd ~/ahpd-spike/g0/probe && /opt/homebrew/bin/node -e \"import('./ahp.mjs').then(async ({connect}) => { const c = await connect('tyler',{log:null}); for (const s of ['ahp-session:/46a76477-6840-472b-984c-80d948542fb3','ahp-session:/eae56f33-0fb4-4217-a6f9-e3130c4ce74b']) { const r = await c.call('subscribe',{channel:s}); const st=r.snapshot.state; console.log(s.slice(-8), JSON.stringify({provider:st.provider, title: st.title, meta: Object.fromEntries(Object.entries(st._meta||{}).filter(([k])=>!k.startsWith('vscode.sandbox')))}).slice(0,700)); } process.exit(0); })\"; grep -n \"46a76477\\|1f7973d4\" ~/ahpd-spike/g0/evidence/daemon.out | cut -c1-300 | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01FeDzt9jGYY2Dnh1ZEimmEV (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01FeDzt9jGYY2Dnh1ZEimmEV",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01FeDzt9jGYY2Dnh1ZEimmEV"
+    }
+  ]
+}
