@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-c38a56fbbf3f",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01B7YTSfm8as8pqkkFH9ckGF",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4a32c27-52d2-4314-b7c1-6da241636699"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: import",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "mkdir -p ~/ahpd-spike/work/tv15-render/scratch && cd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'\nimport sys; sys.path.insert(0,'traceview/tests')\nimport tv_fixtures as F\nfrom traceview import api, skin\nout='/Users/tylermorita/ahpd-spike/work/tv15-render/scratch/'\nfor name,cfg,now in ((\"primary\",F.fixture_config(),F.NOW),(\"ahp\",\"traceview/tests/fixtures/ahp/config.json\",None)):\n    d=api.build_snapshot(cfg, now=now)\n    open(out+name+'.html','w').write(skin.render_html(d))\nprint('ok')\nEOF\ncat > ../scratch/shot.mjs <<'EOF'\nimport { chromium } from '@playwright/test';\nconst [,, file, outp, width] = process.argv;\nconst b = await chromium.launch();\nconst p = await b.newPage({ viewport: { width: Number(width||1280), height: 900 } });\nconst errs=[]; p.on('console', m => { if (m.type()==='error') errs.push(m.text()); });\nawait p.goto('file://' + file);\nawait p.screenshot({ path: outp, fullPage: true });\nconst ov = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);\nconsole.log('overflow', ov, 'errors', errs.length);\nawait b.close();\nEOF\ncd tools/traceview-e2e && export PATH=/opt/homebrew/bin:$PATH && cp ../../../scratch/shot.mjs ./.shot.mjs && node .shot.mjs ~/ahpd-spike/work/tv15-render/scratch/ahp.html ~/ahpd-spike/work/tv15-render/scratch/ahp-1280.png 1280 && node .shot.mjs ~/ahpd-spike/work/tv15-render/scratch/primary.html ~/ahpd-spike/work/tv15-render/scratch/primary-1280.png 1280 && node .shot.mjs ~/ahpd-spike/work/tv15-render/scratch/ahp.html ~/ahpd-spike/work/tv15-render/scratch/ahp-390.png 390",
+  "gate_text_truncated": false,
+  "command_shape": "mkdir -p ~/ahpd-spike/work/tv15-render/scratch && cd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'\nimport sys; sys.path.insert(0,'traceview/tests')\nimport tv_fixtures as F\nfrom traceview import api, skin\nout='/Users/tylermorita/ahpd-spike/work/tv15-render/scratch/'\nfor name,cfg,now in ((\"primary\",F.fixture_config(),F.NOW),(\"ahp\",\"traceview/tests/fixtures/ahp/config.json\",None)):\n    d=api.build_snapshot(cfg, now=now)\n    open(out+name+'.html','w').write(skin.render_html(d))\nprint('ok')\nEOF\ncat > ../scratch/shot.mjs <<'EOF'\nimport { chromium } from '@playwright/test';\nconst [,, file, outp, width] = process.argv;\nconst b = await chromium.launch();\nconst p = await b.newPage({ viewport: { width: Number(width||1280), height: 900 } });\nconst errs=[]; p.on('console', m => { if (m.type()==='error') errs.push(m.text()); });\nawait p.goto('file://' + file);\nawait p.screenshot({ path: outp, fullPage: true });\nconst ov = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);\nconsole.log('overflow', ov, 'errors', errs.length);\nawait b.close();\nEOF\ncd tools/traceview-e2e && export PATH=/opt/homebrew/bin:$PATH && cp ../../../scratch/shot.mjs ./.shot.mjs && node .shot.mjs ~/ahpd-spike/work/tv15-render/scratch/ahp.html ~/ahpd-spike/work/tv15-render/scratch/ahp-1280.png 1280 && node .shot.mjs ~/ahpd-spike/work/tv15-render/scratch/primary.html ~/ahpd-spike/work/tv15-render/scratch/primary-1280.png 1280 && node .shot.mjs ~/ahpd-spike/work/tv15-render/scratch/ahp.html ~/ahpd-spike/work/tv15-render/scratch/ahp-390.png 390",
+  "escalated_at": "2026-12-16T20:25:20.317Z",
+  "due": "2026-12-16T20:25:24.856Z",
+  "fired_at": "2026-12-16T20:25:24.859Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 gate toolu_01B7YTSfm8as8pqkkFH9ckGF (tool-confirmation) turn e4a32c27-52d2-4314-b7c1-6da241636699. opened 2026-12-16T20:25:20.317Z (4s ago). why uncovered: command not in envelope: import. exact gate text:\nmkdir -p ~/ahpd-spike/work/tv15-render/scratch && cd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'\nimport sys; sys.path.insert(0,'traceview/tests')\nimport tv_fixtures as F\nfrom traceview import api, skin\nout='/Users/tylermorita/ahpd-spike/work/tv15-render/scratch/'\nfor name,cfg,now in ((\"primary\",F.fixture_config(),F.NOW),(\"ahp\",\"traceview/tests/fixtures/ahp/config.json\",None)):\n    d=api.build_snapshot(cfg, now=now)\n    open(out+name+'.html','w').write(skin.render_html(d))\nprint('ok')\nEOF\ncat > ../scratch/shot.mjs <<'EOF'\nimport { chromium } from '@playwright/test';\nconst [,, file, outp, width] = process.argv;\nconst b = await chromium.launch();\nconst p = await b.newPage({ viewport: { width: Number(width||1280), height: 900 } });\nconst errs=[]; p.on('console', m => { if (m.type()==='error') errs.push(m.text()); });\nawait p.goto('file://' + file);\nawait p.screenshot({ path: outp, fullPage: true });\nconst ov = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);\nconsole.log('overflow', ov, 'errors', errs.length);\nawait b.close();\nEOF\ncd tools/traceview-e2e && export PATH=/opt/homebrew/bin:$PATH && cp ../../../scratch/shot.mjs ./.shot.mjs && node .shot.mjs ~/ahpd-spike/work/tv15-render/scratch/ahp.html ~/ahpd-spike/work/tv15-render/scratch/ahp-1280.png 1280 && node .shot.mjs ~/ahpd-spike/work/tv15-render/scratch/primary.html ~/ahpd-spike/work/tv15-render/scratch/primary-1280.png 1280 && node .shot.mjs ~/ahpd-spike/work/tv15-render/scratch/ahp.html ~/ahpd-spike/work/tv15-render/scratch/ahp-390.png 390\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_01B7YTSfm8as8pqkkFH9ckGF (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01B7YTSfm8as8pqkkFH9ckGF",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_01B7YTSfm8as8pqkkFH9ckGF"
+    }
+  ]
+}
