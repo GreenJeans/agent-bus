@@ -1,0 +1,54 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "dt-d670e2d89ce5",
+  "exception_type": "dead-turn",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/49030d9b-ab82-40d2-97b3-e84d50fc9ae4",
+    "turnId": "98dfb8e4-74de-4827-923f-38bbe3f7f950",
+    "gateId": null,
+    "kind": null
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "shape-a:escalated-attend-saw-no-answer-turn-ended",
+  "command_shape": null,
+  "escalated_at": "2026-12-16T17:41:08.282Z",
+  "due": "2026-12-16T18:11:08.282Z",
+  "fired_at": "2026-12-16T18:11:08.283Z",
+  "age_s": 1800,
+  "title": "DEAD-TURN unacked +30m",
+  "text": "DEAD-TURN ahp-session:/49030d9b-ab82-40d2-97b3-e84d50fc9ae4 turn 98dfb8e4-74de-4827-923f-38bbe3f7f950. why: shape-a:escalated-attend-saw-no-answer-turn-ended. 1800s since escalation. ack: gate-router ack --exception dt-d670e2d89ce5 --by <hand>",
+  "ack": null,
+  "surface": "MAIN CHAT",
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception dt-d670e2d89ce5 --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/49030d9b-ab82-40d2-97b3-e84d50fc9ae4"
+    }
+  ]
+}
