@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-de6a77aa086f",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/d823644c-5d67-445e-ae81-59cb072c9990",
+    "turnId": "79677a86-9998-482f-97c2-ff2415d7cde1",
+    "gateId": "toolu_01CKPvz8VbLqjC3bLruXbLDq",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/rb1-gemini-adapter/agent-mesh/mcp-servers/agent-mesh && python3 -I - <<'EOF'\np='src/seat-confine.ts'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert s.count(a)==1, a[:60]\n    s=s.replace(a,b)\nrep(\"import { canonicalHash } from './canonical.js';\\n\",\n\"import { canonicalHash } from './canonical.js';\\nimport { SEAT_FAMILIES, type SeatFamily } from './seat-family.js';\\n\")\nrep(\"\"\"export interface SeatBoundary {\n  agentId: string;\"\"\",\"\"\"export interface SeatBoundary {\n  agen",
+  "escalated_at": "2026-12-16T07:49:36.150Z",
+  "due": "2026-12-16T07:54:36.150Z",
+  "fired_at": "2026-12-16T07:54:36.150Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01CKPvz8VbLqjC3bLruXbLDq (tool-confirmation) on ahp-session:/d823644c-5d67-445e-ae81-59cb072c9990 turn 79677a86-9998-482f-97c2-ff2415d7cde1. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-de6a77aa086f --by <hand>. command: cd ~/ahpd-spike/work/rb1-gemini-adapter/agent-mesh/mcp-servers/agent-mesh && python3 -I - <<'EOF'\np='src/seat-confine.ts'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert s.count(a)==1, a[:60]\n ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
