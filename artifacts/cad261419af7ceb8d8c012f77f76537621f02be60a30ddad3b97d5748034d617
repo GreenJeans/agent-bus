@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-f824c89d5097",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01LGjZ6aMkc8EKzbrbqAYHeG",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "1eab64b8-d509-4e12-9745-1f00e2fdae83"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: node -e",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/codex-proof/tools && /opt/homebrew/bin/node -e '\nfor (const f of [\"session-state-open.json\",\"session-state-final.json\"]) { const s=require(\"./\"+f); const o={}; for (const [k,v] of Object.entries(s)) if (k!==\"config\") o[k]=v; console.log(f, JSON.stringify(o).slice(0,1500)); console.log(\"config.values:\", JSON.stringify(s.config?.values ?? null)); }'; cat proof-session.log | head -3; ls ../OUTPUT.md 2>&1; shasum -a 256 *.json proof-session.log",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/codex-proof/tools && /opt/homebrew/bin/node -e '\nfor (const f of [\"session-state-open.json\",\"session-state-final.json\"]) { const s=require(\"./\"+f); const o={}; for (const [k,v] of Object.entries(s)) if (k!==\"config\") o[k]=v; console.log(f, JSON.stringify(o).slice(0,1500)); console.log(\"config.values:\", JSON.stringify(s.config?.values ?? null)); }'; cat proof-session.log | head -3; ls ../OUTPUT.md 2>&1; shasum -a 256 *.json proof-session.log",
+  "escalated_at": "2026-12-16T18:34:18.945Z",
+  "due": "2026-12-16T18:34:20.347Z",
+  "fired_at": "2026-12-16T18:34:20.348Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051 gate toolu_01LGjZ6aMkc8EKzbrbqAYHeG (tool-confirmation) turn 1eab64b8-d509-4e12-9745-1f00e2fdae83. opened 2026-12-16T18:34:18.945Z (1s ago). why uncovered: forbidden: node -e. exact gate text:\ncd ~/ahpd-spike/work/codex-proof/tools && /opt/homebrew/bin/node -e '\nfor (const f of [\"session-state-open.json\",\"session-state-final.json\"]) { const s=require(\"./\"+f); const o={}; for (const [k,v] of Object.entries(s)) if (k!==\"config\") o[k]=v; console.log(f, JSON.stringify(o).slice(0,1500)); console.log(\"config.values:\", JSON.stringify(s.config?.values ?? null)); }'; cat proof-session.log | head -3; ls ../OUTPUT.md 2>&1; shasum -a 256 *.json proof-session.log\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051 --gate toolu_01LGjZ6aMkc8EKzbrbqAYHeG (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
