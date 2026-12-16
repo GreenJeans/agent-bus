@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-e767ca2a4143",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_0116LtjE6paMmaKgqdq2i4Hb",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "1eab64b8-d509-4e12-9745-1f00e2fdae83"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: node -e",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/codex-proof/tools && /opt/homebrew/bin/node -e '\nconst c=require(\"./chat-state-final.json\"); for (const t of c.turns) console.log(t.id,t.state,JSON.stringify(t.responseParts,null,1).slice(0,3000), JSON.stringify(t.error??null));\nconst s=require(\"./session-state-final.json\"); const {chats,...rest}=s; console.log(JSON.stringify(rest,null,1).slice(0,3000));'; ls ..; grep -n \"codex\\|11879c71\" ~/ahpd-spike/daemon-launchd.log | tail -20",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/codex-proof/tools && /opt/homebrew/bin/node -e '\nconst c=require(\"./chat-state-final.json\"); for (const t of c.turns) console.log(t.id,t.state,JSON.stringify(t.responseParts,null,1).slice(0,3000), JSON.stringify(t.error??null));\nconst s=require(\"./session-state-final.json\"); const {chats,...rest}=s; console.log(JSON.stringify(rest,null,1).slice(0,3000));'; ls ..; grep -n \"codex\\|11879c71\" ~/ahpd-spike/daemon-launchd.log | tail -20",
+  "escalated_at": "2026-12-16T18:30:20.832Z",
+  "due": "2026-12-16T18:30:22.709Z",
+  "fired_at": "2026-12-16T18:30:22.710Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051 gate toolu_0116LtjE6paMmaKgqdq2i4Hb (tool-confirmation) turn 1eab64b8-d509-4e12-9745-1f00e2fdae83. opened 2026-12-16T18:30:20.832Z (1s ago). why uncovered: forbidden: node -e. exact gate text:\ncd ~/ahpd-spike/work/codex-proof/tools && /opt/homebrew/bin/node -e '\nconst c=require(\"./chat-state-final.json\"); for (const t of c.turns) console.log(t.id,t.state,JSON.stringify(t.responseParts,null,1).slice(0,3000), JSON.stringify(t.error??null));\nconst s=require(\"./session-state-final.json\"); const {chats,...rest}=s; console.log(JSON.stringify(rest,null,1).slice(0,3000));'; ls ..; grep -n \"codex\\|11879c71\" ~/ahpd-spike/daemon-launchd.log | tail -20\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051 --gate toolu_0116LtjE6paMmaKgqdq2i4Hb (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
