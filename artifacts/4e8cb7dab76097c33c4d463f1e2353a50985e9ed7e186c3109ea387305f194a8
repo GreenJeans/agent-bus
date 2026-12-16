@@ -1,0 +1,13 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 gate toolu_017dKyjbiEfKRzkBSGNp7BUx (tool-confirmation) turn e4a32c27-52d2-4314-b7c1-6da241636699. opened 2026-12-16T20:07:15.606Z (3s ago). why uncovered: forbidden: python3 -c. exact gate text:
+cd ~/ahpd-spike/work/tv15-render/repo && python3 -c "
+import json
+from traceview import api
+d=api.build_snapshot('traceview/tests/fixtures/ahp/config.json')
+for r in d['entities']:
+    a=r.get('ahp') or {}
+    print(r['kind'],r['entity'][:40],r['state'],(r['state_detail'] or '')[:90],'| gates',a.get('open_gates'),'acts',len(r['activity']))
+g=[g for r in d['entities'] for p in (r.get('ahp') or {}).get('sessions',[]) for g in p['open_gates']]
+print(json.dumps(g[:1],indent=1))
+print([k for k in d])
+"
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_017dKyjbiEfKRzkBSGNp7BUx (keyed ticket)
