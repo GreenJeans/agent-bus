@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-607b02040d2b",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+    "turnId": "1998ddbc-b115-471d-8e9c-7057f31e8252",
+    "gateId": "toolu_01GNRYnKQim3UFq8eTLkwYj3",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv11-reconcile/agent-mesh; sed -n '/^def collect_rooms/,/^def /p' traceview/collectors.py | head -60; for f in traceview/tests/fixtures/rooms/*/convene-record.json; do cmp -s $f ~/ahpd-spike/work/convene-records/room-20261216-proving-01/convene-record.json && echo \"SAME $f\"; done; ls traceview/tests/fixtures/rooms/",
+  "escalated_at": "2026-12-16T18:03:17.437Z",
+  "due": "2026-12-16T18:03:17.437Z",
+  "fired_at": "2026-12-16T18:03:17.498Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01GNRYnKQim3UFq8eTLkwYj3 (tool-confirmation) on ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 turn 1998ddbc-b115-471d-8e9c-7057f31e8252. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-607b02040d2b --by <hand>. command: cd ~/ahpd-spike/work/tv11-reconcile/agent-mesh; sed -n '/^def collect_rooms/,/^def /p' traceview/collectors.py | head -60; for f in traceview/tests/fixtures/rooms/*/convene-record.json; do cmp -s $f ~",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
