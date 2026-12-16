@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-1ceddc80fac0",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d",
+    "turnId": "986da93e-54b6-4291-a35f-95bf4d1643ea",
+    "gateId": "toolu_01T3AC8s9E5K4NJoDELtExxR",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git config user.name >/dev/null || echo NO-USER; git config user.email; git add traceview && git commit -q -F - <<'EOF'\ntraceview: truth fix F-TV-01..10 (audit F-TV-2026-1215)\n\nEvery rendered value now traces to a named source or renders as unknown,\n\"not on record\", or a coverage warning.\n\n- F-TV-01: delete the manufactured IDLE; no availability entry, no claim, no row.\n- F-TV-02: the roster is the shape library (doc.shapes, \"Defined shapes\"),\n  never agent rows; agent rows need a named existenc",
+  "escalated_at": "2026-12-16T09:42:03.213Z",
+  "due": "2026-12-16T09:42:03.213Z",
+  "fired_at": "2026-12-16T09:42:03.252Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01T3AC8s9E5K4NJoDELtExxR (tool-confirmation) on ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d turn 986da93e-54b6-4291-a35f-95bf4d1643ea. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-1ceddc80fac0 --by <hand>. command: git config user.name >/dev/null || echo NO-USER; git config user.email; git add traceview && git commit -q -F - <<'EOF'\ntraceview: truth fix F-TV-01..10 (audit F-TV-2026-1215)\n\nEvery rendered value no",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
