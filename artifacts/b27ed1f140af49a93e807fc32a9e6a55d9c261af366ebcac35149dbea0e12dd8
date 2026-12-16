@@ -1,0 +1,6 @@
+escalated gate toolu_011C1QQyPYBbyQ6NFbnSky6e (tool-confirmation) on ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-01bbc40f2356 --by <hand>. command: cd ~/ahpd-spike/g0/probe && cat > p0-init.mjs <<'EOF'
+import { connect, out } from './ahp.mjs';
+const c = await connect('root');
+const r = c.init;
+out('init keys', Object.keys(r));
+out('meta keys', Ob
