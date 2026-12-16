@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-82850457070b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_0184pxuQVFdMgLLKSeDHWG1h",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6e2662d3-7385-4908-a225-9d910dcc880b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/workspace/outbox/",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "echo \"== leg log\"; tail -n +4 leg-state/leg-log.jsonl; echo \"== leg out (uncovered)\"; grep gate_uncovered leg-out/leg-events.jsonl; echo \"== router-log\"; grep -v standing-answer-receipt router-state/router-log.jsonl; echo \"== effects\"; cat router-state/effects.jsonl; echo \"== gate-effect-send drops\"; G=$(grep -o '\"gu-[0-9a-f]*\"' router-state/router-log.jsonl | head -1 | tr -d '\"'); echo xid=$G; ls -d ~/workspace/outbox/*/*$G* ~/workspace/outbox/*/.collected/*$G* 2>/dev/null; echo \"== attend feed + live router for this gate\"; GID=$(grep -o '\"gateId\": \"toolu_[A-Za-z0-9]*\"' router-state/router-log.jsonl | tail -1 | cut -d'\"' -f4); echo gid=$GID; grep -h $GID \"$HOME/Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl\" | cut -c1-330; grep -h $GID ~/workspace/gate-router/state/router-log.jsonl",
+  "gate_text_truncated": false,
+  "command_shape": "echo \"== leg log\"; tail -n +4 leg-state/leg-log.jsonl; echo \"== leg out (uncovered)\"; grep gate_uncovered leg-out/leg-events.jsonl; echo \"== router-log\"; grep -v standing-answer-receipt router-state/router-log.jsonl; echo \"== effects\"; cat router-state/effects.jsonl; echo \"== gate-effect-send drops\"; G=$(grep -o '\"gu-[0-9a-f]*\"' router-state/router-log.jsonl | head -1 | tr -d '\"'); echo xid=$G; ls -d ~/workspace/outbox/*/*$G* ~/workspace/outbox/*/.collected/*$G* 2>/dev/null; echo \"== attend feed + live router for this gate\"; GID=$(grep -o '\"gateId\": \"toolu_[A-Za-z0-9]*\"' router-state/router-log.jsonl | tail -1 | cut -d'\"' -f4); echo gid=$GID; grep -h $GID \"$HOME/Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl\" | cut -c1-330; grep -h $GID ~/workspace/gate-router/state/router-log.jsonl",
+  "escalated_at": "2026-12-16T08:43:56.718Z",
+  "due": "2026-12-16T08:43:58.646Z",
+  "fired_at": "2026-12-16T08:43:58.648Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887 gate toolu_0184pxuQVFdMgLLKSeDHWG1h (tool-confirmation) turn 6e2662d3-7385-4908-a225-9d910dcc880b. opened 2026-12-16T08:43:56.718Z (1s ago). why uncovered: path outside workdir: ~/workspace/outbox/. exact gate text:\necho \"== leg log\"; tail -n +4 leg-state/leg-log.jsonl; echo \"== leg out (uncovered)\"; grep gate_uncovered leg-out/leg-events.jsonl; echo \"== router-log\"; grep -v standing-answer-receipt router-state/router-log.jsonl; echo \"== effects\"; cat router-state/effects.jsonl; echo \"== gate-effect-send drops\"; G=$(grep -o '\"gu-[0-9a-f]*\"' router-state/router-log.jsonl | head -1 | tr -d '\"'); echo xid=$G; ls -d ~/workspace/outbox/*/*$G* ~/workspace/outbox/*/.collected/*$G* 2>/dev/null; echo \"== attend feed + live router for this gate\"; GID=$(grep -o '\"gateId\": \"toolu_[A-Za-z0-9]*\"' router-state/router-log.jsonl | tail -1 | cut -d'\"' -f4); echo gid=$GID; grep -h $GID \"$HOME/Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl\" | cut -c1-330; grep -h $GID ~/workspace/gate-router/state/router-log.jsonl\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887 --gate toolu_0184pxuQVFdMgLLKSeDHWG1h (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
