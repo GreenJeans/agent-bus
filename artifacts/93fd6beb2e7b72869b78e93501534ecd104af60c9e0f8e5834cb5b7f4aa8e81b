@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-ee481c0e2aba",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5",
+    "turnId": "387b5a7e-ca0a-4fa7-ab50-df7809f090c8",
+    "gateId": "toolu_01SrfyrWykogxmw9bqny7Xqs",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv11-ahpclient/agent-mesh && python3 - <<'EOF'\np='traceview/collectors.py'; s=open(p).read()\na='''            ob.claim(\"WAITING-GATE\", \"gate %s (%s) open since %s on %s \u00b7 answerer %s\" % (\n                g[\"gate_id\"], g[\"kind\"] or \"?\", g[\"opened_at\"] or \"time not on record\", uri,\n                g[\"answerer\"] or \"not on record\"), since=g[\"opened_at\"])'''\nb='''            ob.claim(\"WAITING-GATE\", \"gate %s since %s (%s, %s) on %s \u00b7 answerer %s\" % (\n                g[\"gate_id\"]",
+  "escalated_at": "2026-12-16T15:52:47.515Z",
+  "due": "2026-12-16T15:52:47.515Z",
+  "fired_at": "2026-12-16T15:52:47.558Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01SrfyrWykogxmw9bqny7Xqs (tool-confirmation) on ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5 turn 387b5a7e-ca0a-4fa7-ab50-df7809f090c8. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-ee481c0e2aba --by <hand>. command: cd ~/ahpd-spike/work/tv11-ahpclient/agent-mesh && python3 - <<'EOF'\np='traceview/collectors.py'; s=open(p).read()\na='''            ob.claim(\"WAITING-GATE\", \"gate %s (%s) open since %s on %s \u00b7 answerer",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
