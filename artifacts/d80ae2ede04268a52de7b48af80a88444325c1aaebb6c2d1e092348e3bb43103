@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-cd7b0433adf0",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01FQoafoxFPzJ8Qrn67AY8hV",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "3a7c9b90-68f8-4eab-8ea3-46a63e8964b6"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "git worktree: only list is read-only",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH && S=../scratch-preview && git worktree add -q --detach $S c5476d2 && cd $S && git merge --no-ff --no-commit 4651e94 >/dev/null 2>&1; git diff --name-only --diff-filter=U; for f in tools/traceview-e2e/harness.config.ts traceview/README.md; do /usr/bin/perl -0pi -e 's/^<<<<<<< .*\\n//mg; s/^=======\\n//mg; s/^>>>>>>> .*\\n//mg' $f; done; /usr/bin/perl -ni -e 'print unless /TRACE_VIEW_TRUTH_URL.*scenarios\\/truth.json/' tools/traceview-e2e/harness.config.ts; grep -c '<<<<<<<' tools/traceview-e2e/harness.config.ts traceview/README.md; ln -s ../../../agent-mesh/tools/traceview-e2e/node_modules tools/traceview-e2e/node_modules; cd tools/traceview-e2e && npx playwright test > ../../../baseline/e2e-scratch-union.log 2>&1; echo \"exit=$?\"; grep -iE 'port|already|EADDRINUSE|passed|failed|Error' ../../../baseline/e2e-scratch-union.log | head -15",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && S=../scratch-preview && git worktree add -q --detach $S c5476d2 && cd $S && git merge --no-ff --no-commit 4651e94 >/dev/null 2>&1; git diff --name-only --diff-filter=U; for f in tools/traceview-e2e/harness.config.ts traceview/README.md; do /usr/bin/perl -0pi -e 's/^<<<<<<< .*\\n//mg; s/^=======\\n//mg; s/^>>>>>>> .*\\n//mg' $f; done; /usr/bin/perl -ni -e 'print unless /TRACE_VIEW_TRUTH_URL.*scenarios\\/truth.json/' tools/traceview-e2e/harness.config.ts; grep -c '<<<<<<<' tools/traceview-e2e/harness.config.ts traceview/README.md; ln -s ../../../agent-mesh/tools/traceview-e2e/node_modules tools/traceview-e2e/node_modules; cd tools/traceview-e2e && npx playwright test > ../../../baseline/e2e-scratch-union.log 2>&1; echo \"exit=$?\"; grep -iE 'port|already|EADDRINUSE|passed|failed|Error' ../../../baseline/e2e-scratch-union.log | head -15",
+  "escalated_at": "2026-12-16T20:46:31.729Z",
+  "due": "2026-12-16T20:46:34.542Z",
+  "fired_at": "2026-12-16T20:46:34.544Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 gate toolu_01FQoafoxFPzJ8Qrn67AY8hV (tool-confirmation) turn 3a7c9b90-68f8-4eab-8ea3-46a63e8964b6. opened 2026-12-16T20:46:31.729Z (2s ago). why uncovered: git worktree: only list is read-only. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH && S=../scratch-preview && git worktree add -q --detach $S c5476d2 && cd $S && git merge --no-ff --no-commit 4651e94 >/dev/null 2>&1; git diff --name-only --diff-filter=U; for f in tools/traceview-e2e/harness.config.ts traceview/README.md; do /usr/bin/perl -0pi -e 's/^<<<<<<< .*\\n//mg; s/^=======\\n//mg; s/^>>>>>>> .*\\n//mg' $f; done; /usr/bin/perl -ni -e 'print unless /TRACE_VIEW_TRUTH_URL.*scenarios\\/truth.json/' tools/traceview-e2e/harness.config.ts; grep -c '<<<<<<<' tools/traceview-e2e/harness.config.ts traceview/README.md; ln -s ../../../agent-mesh/tools/traceview-e2e/node_modules tools/traceview-e2e/node_modules; cd tools/traceview-e2e && npx playwright test > ../../../baseline/e2e-scratch-union.log 2>&1; echo \"exit=$?\"; grep -iE 'port|already|EADDRINUSE|passed|failed|Error' ../../../baseline/e2e-scratch-union.log | head -15\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 --gate toolu_01FQoafoxFPzJ8Qrn67AY8hV (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
