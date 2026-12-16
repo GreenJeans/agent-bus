@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-7964e9bbd5dc",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105",
+    "turnId": "b1b32a26-c22d-4610-bcc0-5961c0de7476",
+    "gateId": "toolu_01XCxDdvYgEG2AJBgYUaTeMM",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git reset --keep github/main && git rev-parse HEAD && cmp <(git show 7d6b1f0:DONE.md) <(git show HEAD:DONE.md) && echo DONE.md-unchanged-on-main; git merge --no-ff --no-commit 5d2e0b3 2>&1 | tail -3; git show 5d2e0b3:DONE.md > DONE-B2B5-LIVE-WIRING.md && git checkout --ours DONE.md && git add DONE.md DONE-B2B5-LIVE-WIRING.md && git diff --cached --name-only --diff-filter=U; git commit -q -F - <<'EOF'\nMerge branch 'build/gate-event-leg' (F-GATE-DWELL-AHPD-LEG)\n\nBrings gate-event-leg @ 5d2e0b3, wh",
+  "escalated_at": "2026-12-16T13:00:35.852Z",
+  "due": "2026-12-16T13:00:35.852Z",
+  "fired_at": "2026-12-16T13:00:35.902Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01XCxDdvYgEG2AJBgYUaTeMM (tool-confirmation) on ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105 turn b1b32a26-c22d-4610-bcc0-5961c0de7476. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-7964e9bbd5dc --by <hand>. command: git reset --keep github/main && git rev-parse HEAD && cmp <(git show 7d6b1f0:DONE.md) <(git show HEAD:DONE.md) && echo DONE.md-unchanged-on-main; git merge --no-ff --no-commit 5d2e0b3 2>&1 | tail -3; ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
