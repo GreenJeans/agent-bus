@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-844ad2d35fbf",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/5b56deaa-0f0e-4e0a-8f4b-a22704dd8e21",
+    "turnId": "a57a10d0-288a-43fd-9066-6d5c854d94e4",
+    "gateId": "toolu_01CvfhZZc5ys5ax3YKukKM28",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git merge --ff-only b03f44e1255ba34eee6c441ee4479e79e3d1c1c2 2>&1 | tail -3 && git rev-parse HEAD && git diff --stat 7d6b1f0 HEAD | tail -30 && ls && ls traceview* 2>/dev/null; find . -path ./node_modules -prune -o -iname '*playwright.config*' -print -o -iname 'traceview*' -maxdepth 3 -print",
+  "escalated_at": "2026-12-16T10:29:59.240Z",
+  "due": "2026-12-16T10:34:59.240Z",
+  "fired_at": "2026-12-16T10:34:59.708Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01CvfhZZc5ys5ax3YKukKM28 (tool-confirmation) on ahp-session:/5b56deaa-0f0e-4e0a-8f4b-a22704dd8e21 turn a57a10d0-288a-43fd-9066-6d5c854d94e4. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-844ad2d35fbf --by <hand>. command: git merge --ff-only b03f44e1255ba34eee6c441ee4479e79e3d1c1c2 2>&1 | tail -3 && git rev-parse HEAD && git diff --stat 7d6b1f0 HEAD | tail -30 && ls && ls traceview* 2>/dev/null; find . -path ./node_mod",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
