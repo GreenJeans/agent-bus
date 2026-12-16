@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-df9b022fab86",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/d823644c-5d67-445e-ae81-59cb072c9990",
+    "turnId": "79677a86-9998-482f-97c2-ff2415d7cde1",
+    "gateId": "toolu_01Ex1HBYwxKrpPNt7WisLJW2",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/xdg/ahpd && for f in package.json package-lock.json config.json; do cp -p $f $f.bak-rb1-20261216; done && npm install --save \"file:/Users/tylermorita/ahpd-spike/work/rb1-gemini-adapter/agent-mesh/mcp-servers/agent-antigravity\" > /Users/tylermorita/ahpd-spike/work/rb1-gemini-adapter/install.log 2>&1; echo \"npm exit $?\"; tail -3 /Users/tylermorita/ahpd-spike/work/rb1-gemini-adapter/install.log; cat package.json; ls -la node_modules/agent-antigra",
+  "escalated_at": "2026-12-16T08:45:19.668Z",
+  "due": "2026-12-16T08:45:19.668Z",
+  "fired_at": "2026-12-16T08:45:19.705Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Ex1HBYwxKrpPNt7WisLJW2 (tool-confirmation) on ahp-session:/d823644c-5d67-445e-ae81-59cb072c9990 turn 79677a86-9998-482f-97c2-ff2415d7cde1. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-df9b022fab86 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/xdg/ahpd && for f in package.json package-lock.json config.json; do cp -p $f $f.bak-rb1-20261216; done && npm install --save \"file:/Users/tylermori",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
