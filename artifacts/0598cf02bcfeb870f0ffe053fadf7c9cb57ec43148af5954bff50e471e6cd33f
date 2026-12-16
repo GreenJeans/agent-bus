@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-d95fe09e98a8",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_017LqQpvaauaRQWoPjMEGpGu",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b1b32a26-c22d-4610-bcc0-5961c0de7476"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/workspace/gate-answer-leg/out/leg-events.jsonl",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "/usr/bin/python3 -I -c \"\nimport json,sys,collections\nc=collections.Counter()\nfor l in open(sys.argv[1]):\n    r=json.loads(l); c[(r.get('type') or r.get('event') or r.get('leg'), r.get('classification','')[:40])]+=1\nfor k,v in sorted(c.items()): print(v,k)\n\" ~/workspace/gate-answer-leg/out/leg-events.jsonl",
+  "gate_text_truncated": false,
+  "command_shape": "/usr/bin/python3 -I -c \"\nimport json,sys,collections\nc=collections.Counter()\nfor l in open(sys.argv[1]):\n    r=json.loads(l); c[(r.get('type') or r.get('event') or r.get('leg'), r.get('classification','')[:40])]+=1\nfor k,v in sorted(c.items()): print(v,k)\n\" ~/workspace/gate-answer-leg/out/leg-events.jsonl",
+  "escalated_at": "2026-12-16T17:40:05.566Z",
+  "due": "2026-12-16T17:40:10.332Z",
+  "fired_at": "2026-12-16T17:40:10.335Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105 gate toolu_017LqQpvaauaRQWoPjMEGpGu (tool-confirmation) turn b1b32a26-c22d-4610-bcc0-5961c0de7476. opened 2026-12-16T17:40:05.566Z (4s ago). why uncovered: path outside workdir: ~/workspace/gate-answer-leg/out/leg-events.jsonl. exact gate text:\n/usr/bin/python3 -I -c \"\nimport json,sys,collections\nc=collections.Counter()\nfor l in open(sys.argv[1]):\n    r=json.loads(l); c[(r.get('type') or r.get('event') or r.get('leg'), r.get('classification','')[:40])]+=1\nfor k,v in sorted(c.items()): print(v,k)\n\" ~/workspace/gate-answer-leg/out/leg-events.jsonl\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105 --gate toolu_017LqQpvaauaRQWoPjMEGpGu (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
