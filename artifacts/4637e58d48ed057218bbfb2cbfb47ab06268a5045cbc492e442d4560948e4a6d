@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-18abb02a8768",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd",
+    "gateId": "toolu_017Ezrm129w4MusxXc5K5EH3",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv18-library/agent-mesh/traceview && python3 - <<'EOF'\np='collectors.py'; s=open(p).read()\ns=s.replace('''CONTEXT = (\"descriptors\",)\nSOURCE_NAMES = ENUMERATING + OVERLAYS + CONTEXT\n''','''CONTEXT = (\"descriptors\",)\n# Definitions-tier sources reported only when the config names them (F-TV-18):\n# a deployment without a library catalog keeps its source list unchanged.\nOPTIONAL = (\"library\",)\nSOURCE_NAMES = ENUMERATING + OVERLAYS + CONTEXT + OPTIONAL\n''')\ns=s.replace('''Context ",
+  "escalated_at": "2026-12-16T19:36:55.451Z",
+  "due": "2026-12-16T19:36:55.451Z",
+  "fired_at": "2026-12-16T19:36:55.525Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_017Ezrm129w4MusxXc5K5EH3 (tool-confirmation) on ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-18abb02a8768 --by <hand>. command: cd ~/ahpd-spike/work/tv18-library/agent-mesh/traceview && python3 - <<'EOF'\np='collectors.py'; s=open(p).read()\ns=s.replace('''CONTEXT = (\"descriptors\",)\nSOURCE_NAMES = ENUMERATING + OVERLAYS + CONTEX",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
