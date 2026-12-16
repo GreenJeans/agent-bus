@@ -1,0 +1,4 @@
+escalated gate toolu_01NkZfXGojBUJG3Zp8p9Mqbq (tool-confirmation) on ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d turn fb582399-a5e8-4498-9b5e-1a20cb702899. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-66b3eda40945 --by <hand>. command: python3 - <<'EOF'
+p='traceview/model.py'; s=open(p).read()
+s=s.replace('''        row["room"] = resolve_room(registry, room)''','''        row["room"] = resolve_room(registry, room, now)''')
+anchor=''
