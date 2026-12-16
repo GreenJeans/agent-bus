@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 gate toolu_01HLwqvUvHasK25uzB8HhcpQ (tool-confirmation) turn 1998ddbc-b115-471d-8e9c-7057f31e8252. opened 2026-12-16T18:15:38.031Z (1s ago). why uncovered: command not in envelope: for. exact gate text:\npython3 - <<'EOF'\np='traceview/tests/fixtures/ahp/README.md'\ns=open(p).read()\nold=[l for l in s.splitlines() if l.startswith('| `rooms/panel-w0001.json`')][0]\nnew=(\"| `rooms/room-20261216-proving-01/convene-record.json` | REAL `convene-record/0` (the proving room, byte-identical to \"\n     \"`../rooms/room-20261216-proving-01/`). Its four seats' `session_uri` are the REAL w0001 specialist sessions, so the \"\n     \"follow-set join reads them (F-TV-16). It replaced the synthetic `rooms/panel-w0001.json` in the F-TV-11 \u00d7 F-TV-12 \"\n     \"reconcile. `ahp-activity.json` is kept verbatim, so its producer-side `follow.owner` still names `panel-w0001`. \"\n     \"The collector re-derives the follow set from this record, so that stale name is never read. |\")\ns=s.replace(old,new)\nopen(p,'w').write(s)\nEOF\ngrep -n \"Real records first\" -A1 traceview/tests/fixtures/ahp/README.md; git diff --stat HEAD -- tools/traceview-e2e | tail -3; grep -n \"ahp\\|fixtures\" tools/traceview-e2e/harness.config.ts | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_01HLwqvUvHasK25uzB8HhcpQ (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-a977de2ce1d1",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T18:15:38.031Z",
+  "due": "2026-12-16T18:15:39.636Z",
+  "fired_at": "2026-12-16T18:15:39.637Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01HLwqvUvHasK25uzB8HhcpQ",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "1998ddbc-b115-471d-8e9c-7057f31e8252"
+  },
+  "question": "Answer this uncovered gate? toolu_01HLwqvUvHasK25uzB8HhcpQ",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_01HLwqvUvHasK25uzB8HhcpQ"
+    }
+  ]
+}
