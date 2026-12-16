@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-6ab6bacf7cfa",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01B6RS7TNSE1xv2LSu9e7KWZ",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: for",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; for p in @ahpd/server @ahpd/agent-claude @ahpd/sdk @ahpd/bot @ahpd/tasks @ahpd/computer @ahpd/push; do echo \"$p: $(npm view $p dist-tags --json 2>&1 | tr -d '\\n ')\"; done; npm view @ahpd/server@0.17.0 time --json 2>/dev/null | grep 0.17.0; npm view @ahpd/server@0.17.0 dependencies",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; for p in @ahpd/server @ahpd/agent-claude @ahpd/sdk @ahpd/bot @ahpd/tasks @ahpd/computer @ahpd/push; do echo \"$p: $(npm view $p dist-tags --json 2>&1 | tr -d '\\n ')\"; done; npm view @ahpd/server@0.17.0 time --json 2>/dev/null | grep 0.17.0; npm view @ahpd/server@0.17.0 dependencies",
+  "escalated_at": "2026-12-16T18:00:07.569Z",
+  "due": "2026-12-16T18:00:09.637Z",
+  "fired_at": "2026-12-16T18:00:09.639Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01B6RS7TNSE1xv2LSu9e7KWZ (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T18:00:07.569Z (2s ago). why uncovered: command not in envelope: for. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; for p in @ahpd/server @ahpd/agent-claude @ahpd/sdk @ahpd/bot @ahpd/tasks @ahpd/computer @ahpd/push; do echo \"$p: $(npm view $p dist-tags --json 2>&1 | tr -d '\\n ')\"; done; npm view @ahpd/server@0.17.0 time --json 2>/dev/null | grep 0.17.0; npm view @ahpd/server@0.17.0 dependencies\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01B6RS7TNSE1xv2LSu9e7KWZ (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01B6RS7TNSE1xv2LSu9e7KWZ",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01B6RS7TNSE1xv2LSu9e7KWZ"
+    }
+  ]
+}
