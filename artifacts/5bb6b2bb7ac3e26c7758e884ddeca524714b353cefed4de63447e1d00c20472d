@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 gate toolu_01MpQvGUqouAXNBMnDxg2tCb (tool-confirmation) turn e4a32c27-52d2-4314-b7c1-6da241636699. opened 2026-12-16T20:53:18.773Z (4s ago). why uncovered: command not in envelope: Live. exact gate text:\nmkdir -p ~/ahpd-spike/work/tv15-render/live && cat > ~/ahpd-spike/work/tv15-render/live/verify_live.py <<'EOF'\n\"\"\"Live proof: compare the served page's room claims to the convene-record files on disk.\"\"\"\nimport html, json, os, re, sys\nROOT = os.path.expanduser(\"~/ahpd-spike/work/convene-records\")\npage = open(sys.argv[1], encoding=\"utf-8\").read()\nfails, checks = [], 0\ndef ok(cond, msg):\n    global checks; checks += 1\n    if not cond: fails.append(msg)\nfor corr in sorted(os.listdir(ROOT)):\n    p = os.path.join(ROOT, corr, \"convene-record.json\")\n    if not os.path.isfile(p): continue\n    rec = json.load(open(p))\n    m = re.search(r'<tr class=\"sub\" data-room-for=\"%s\">(.*?)<details data-room>' % re.escape(corr), page, re.S)\n    ok(m is not None, \"%s: room card present\" % corr)\n    if not m: continue\n    card = m.group(1); txt = html.unescape(re.sub(r\"<[^>]+>\", \" \", card))\n    ok(html.escape(rec[\"question\"], quote=True) in card, \"%s question\" % corr)\n    ok(\"%s \u2192 %s\" % (rec[\"mode\"], rec.get(\"expected_outcome\") or {\"review\":\"Verdict\",\"decision\":\"Ruling\",\"advisory\":\"Brief\"}[rec[\"mode\"].lower()]) in txt, \"%s mode chip\" % corr)\n    turns = [t for t in rec[\"turns\"] if t.get(\"at\")]\n    ok(card.count(\"data-tick\") == len(turns), \"%s ticks %d vs turns %d\" % (corr, card.count(\"data-tick\"), len(turns)))\n    ok(\"convened %s\" % rec[\"convened_at\"] in txt, \"%s convened_at\" % corr)\n    ok(\"(record %s)\" % rec[\"motion_window\"] in txt, \"%s window\" % corr)\n    made = {t[\"seat\"] for t in rec[\"turns\"] if t.get(\"outcome\") == \"filed\" and t.get(\"verified\") is True}\n    n = len(rec[\"roster_as_opened\"])\n    ok(\"%d/%d turned\" % (len(made), n) in txt, \"%s progress\" % corr)\n    if rec[\"state\"] == \"CLOSED\":\n        o = rec[\"outcome\"]\n        ok('data-lifespan=\"closed\"' in card and \"data-close\" in card, \"%s closed lifespan\" % corr)\n        ok(\"closed %s after\" % o[\"closed_at\"] in txt, \"%s closed_at\" % corr)\n        ok(\"%s \u00b7 %s \u00b7 sha256 %s\" % (o[\"kind\"], o[\"ref\"], o[\"sha256\"][:12]) in txt, \"%s outcome chip\" % corr)\n        ok('data-tier=\"history\"' in card, \"%s in history stratum\" % corr)\n    for s in rec[\"roster_as_opened\"]:\n        li = re.search(r'<li data-specialist=\"%s\" data-participation=\"([^\"]+)\">(.*?)</li>' % re.escape(s[\"seat\"]), card, re.S)\n        ok(li is not None, \"%s seat %s\" % (corr, s[\"seat\"]))\n        if not li: continue\n        ok(li.group(1) == (\"turned\" if s[\"seat\"] in made else \"turn-owed\"), \"%s %s participation\" % (corr, s[\"seat\"]))\n        ok(html.escape(s[\"descriptor\"], quote=True) in li.group(2), \"%s %s descriptor tuple\" % (corr, s[\"seat\"]))\n        for role in s.get(\"roles\") or []:\n            ok('data-role=\"%s\"' % role in li.group(2), \"%s %s role %s\" % (corr, s[\"seat\"], role))\n        last = [t for t in rec[\"turns\"] if t[\"seat\"] == s[\"seat\"]][-1]\n        ok(\"receipt \u2713 %s\" % last[\"receipt_hash\"][:12] in li.group(2), \"%s %s receipt\" % (corr, s[\"seat\"]))\n    caveat = (rec.get(\"wake\") or {}).get(\"caveat\")\n    if caveat:\n        ok(html.escape(caveat, quote=True) in card, \"%s caveat in full\" % corr)\n    print(\"%s: state %s, %d seats, %d turns, %d ticks\" % (corr, rec[\"state\"], n, len(turns), card.count(\"data-tick\")))\nacts = re.findall(r'<li data-activity-type=\"[^\"]+\">([^<]*)<span class=\"kind\">\\(([^)]*) ago\\)</span>', page)\nprint(\"activity events rendered with an age:\", len(acts))\nprint(\"checks %d, failures %d\" % (checks, len(fails)))\nfor f in fails: print(\"FAIL\", f)\nsys.exit(1 if fails else 0)\nEOF\npython3 ~/ahpd-spike/work/tv15-render/live/verify_live.py ~/ahpd-spike/work/tv15-render/live/live-page.html\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_01MpQvGUqouAXNBMnDxg2tCb (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-1efa93dc7eda",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T20:53:18.773Z",
+  "due": "2026-12-16T20:53:23.542Z",
+  "fired_at": "2026-12-16T20:53:23.544Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01MpQvGUqouAXNBMnDxg2tCb",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4a32c27-52d2-4314-b7c1-6da241636699"
+  },
+  "question": "Answer this uncovered gate? toolu_01MpQvGUqouAXNBMnDxg2tCb",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_01MpQvGUqouAXNBMnDxg2tCb"
+    }
+  ]
+}
