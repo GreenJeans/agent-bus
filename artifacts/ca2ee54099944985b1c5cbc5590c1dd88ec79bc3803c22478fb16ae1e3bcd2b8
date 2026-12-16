@@ -1,0 +1,39 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_01Xd9KcpdYQLRmHmKsvyGHoF (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T19:55:35.703Z (1s ago). why uncovered: forbidden: open. exact gate text:
+cd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'
+p='traceview/library_catalog.py'; s=open(p).read()
+old='''_VERDICT_RE = re.compile(r"(?im)^[\\s>*_#-]*(verdict|result|outcome|calibration|scan(?: result)?|status)"'''
+assert old in s
+s=s.replace(old,'''_VERDICT_RE = re.compile(r"(?im)^(?!\\s*#)[\\s>*_-]*(verdict|result|outcome|scan result|status)"''')
+s=s.replace('''    pcfg["scan_records"] = [_abs(g, base) for g in pcfg.get("scan_records") or []]''','''    pcfg["scan_records"] = [(_abs(g, base), g) for g in pcfg.get("scan_records") or []]''')
+old='''    for g in pcfg["scan_records"]:
+        for p in sorted(glob.glob(g)):
+            t = _read_text(p)
+            if t is not None:
+                records_cache.append((p, t))'''
+assert old in s
+s=s.replace(old,'''    for g, written in pcfg["scan_records"]:
+        for p in sorted(glob.glob(g)):
+            t = _read_text(p)
+            if t is not None:  # labelled as the config wrote the glob, not the host's absolute path
+                records_cache.append((p, _join(os.path.dirname(written), os.path.basename(p)), t))''')
+old='''    for path, text in records_cache:
+        if slug in os.path.basename(path) or _mentions(text, slug):
+            return _verdict_record(path, os.path.basename(path))'''
+assert old in s
+s=s.replace(old,'''    for path, label, text in records_cache:
+        if slug in os.path.basename(path) or _mentions(text, slug):
+            return _verdict_record(path, label, label)''')
+open(p,'w').write(s)
+p='traceview/tests/test_library.py'; s=open(p).read()
+s=s.replace('''        self.assertEqual(sw["files"], 9)''','''        self.assertEqual(sw["files"], 8)''')
+s=s.replace('''        self.assertEqual(page.count("data-instantiate"), 4)  # decisive, thinking-in-bets, simple-path, unindexed''','''        # open sources with a loadable package do carry the (prepared-text) tasking line:
+        # decisive, thinking-in-bets, simple-path-to-wealth, unindexed-book, simon-willison (snapshot)
+        self.assertEqual(page.count("data-instantiate"), 5)''')
+s=s.replace('''        # open books with a package do carry the (prepared-text) tasking line
+''','')
+s=s.replace('''        self.assertGreaterEqual(row.count("data-not-recorded"), 6)''','''        self.assertEqual(row.count("data-not-recorded"), 5)  # purchase, boundaries, calibration, scan, changelog''')
+s=s.replace('''        self.assertTrue(sw["scan"]["file"].endswith("VETTING-CREATOR-DISTILL-2026-12-16.md"))''','''        self.assertEqual(sw["scan"]["file"], "eval/VETTING-CREATOR-DISTILL-2026-12-16.md")''')
+open(p,'w').write(s)
+EOF
+python3 -m unittest discover -s traceview/tests -p "test_library.py" 2>&1 | grep -E "^(FAIL|ERROR|Ran|OK|FAILED)|Error:" | head -40
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01Xd9KcpdYQLRmHmKsvyGHoF (keyed ticket)
