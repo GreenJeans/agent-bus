@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-040e6ef6f5bc",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d",
+    "turnId": "fb582399-a5e8-4498-9b5e-1a20cb702899",
+    "gateId": "toolu_01Kv11CP2je4h3Wpes2sFEZb",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/traceview-truth-fix/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && node --version && python3 --version && (npm ci --prefix mcp-servers/agent-mesh > /tmp/tvtf-npmci-server.log 2>&1; echo server-ci-exit=$? >> /tmp/tvtf-npmci-server.log; cd tools/traceview-e2e && npm ci > /tmp/tvtf-npmci-e2e.log 2>&1; echo e2e-ci-exit=$? >> /tmp/tvtf-npmci-e2e.log; ls ~/Library/Caches/ms-playwright >> /tmp/tvtf-npmci-e2e.log 2>&1)",
+  "escalated_at": "2026-12-16T07:50:38.336Z",
+  "due": "2026-12-16T07:55:38.336Z",
+  "fired_at": "2026-12-16T07:55:38.338Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01Kv11CP2je4h3Wpes2sFEZb (tool-confirmation) on ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d turn fb582399-a5e8-4498-9b5e-1a20cb702899. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-040e6ef6f5bc --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/traceview-truth-fix/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && node --version && python3 --version && (npm ci --prefix mcp-servers/agent-mesh > /tmp/tvt",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
