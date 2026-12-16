@@ -1,0 +1,17 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01ST9E66spkFYDbb46UrtE8c (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T19:14:23.607Z (6s ago). why uncovered: command substitution. exact gate text:
+cd ~/ahpd-spike/g0/probe && cat > planwatch.mjs <<'EOF'
+import { connect } from './ahp.mjs';
+import { appendFileSync } from 'node:fs';
+const [who, plan, outf] = process.argv.slice(2);
+const c = await connect(who, { log: null });
+try {
+  const r = await c.call('subscribe', { channel: `x-ahpd-plans://${plan}` });
+  appendFileSync(outf, JSON.stringify({ t: new Date().toISOString(), snapshot: { plan: r.snapshot?.state?.plan?.id, tasks: r.snapshot?.state?.tasks?.map(t => t.id) } }) + '\n');
+} catch (e) { appendFileSync(outf, JSON.stringify({ t: new Date().toISOString(), error: e.message }) + '\n'); process.exit(0); }
+c.on((m) => { if (m.params?.channel?.startsWith('x-ahpd-plans://')) appendFileSync(outf, JSON.stringify({ t: new Date().toISOString(), ...m.params }) + '\n'); });
+setInterval(() => {}, 1 << 30);
+EOF
+E=~/ahpd-spike/g0/evidence; nohup /opt/homebrew/bin/node planwatch.mjs root p1 $E/plan-watch-root.jsonl > /dev/null 2>&1 & echo $! > ~/ahpd-spike/g0/planwatch.pid
+for w in tyler peer; do /opt/homebrew/bin/node -e "
+import('./ahp.mjs').then(async ({connect}) => { const c = await connect('$w', {log:null}); try { const r = await c.call('subscribe', {channel:'x-ahpd-plans://p1'}); console.log('$w OK', JSON.stringify({plan:r.snapshot.state.plan.id, tasks:r.snapshot.state.tasks.map(t=>t.id)})); } catch(e) { console.log('$w ERR', e.message); } process.exit(0); });"; done; sleep 1; cat $E/plan-watch-root.jsonl
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01ST9E66spkFYDbb46UrtE8c (keyed ticket)
