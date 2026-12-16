@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-b5f540d12c34",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/49030d9b-ab82-40d2-97b3-e84d50fc9ae4",
+    "turnId": "98dfb8e4-74de-4827-923f-38bbe3f7f950",
+    "gateId": "toolu_01TTnSswoR9XpxSNRmzszSFL",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git push github main 2>&1 | tail -2; git ls-remote github refs/heads/main",
+  "escalated_at": "2026-12-16T17:50:14.602Z",
+  "due": "2026-12-16T17:50:14.602Z",
+  "fired_at": "2026-12-16T17:50:14.655Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01TTnSswoR9XpxSNRmzszSFL (tool-confirmation) on ahp-session:/49030d9b-ab82-40d2-97b3-e84d50fc9ae4 turn 98dfb8e4-74de-4827-923f-38bbe3f7f950. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-b5f540d12c34 --by <hand>. command: export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git push github main 2>&1 | tail -2; git ls-remote github refs/heads/main",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
