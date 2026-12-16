@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-3622daeaee70",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee",
+    "gateId": "toolu_01H3K6yFqyZ1KKCVsGPkxtUs",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'\np='ahpclient.py'; s=open(p).read()\nold='''READ_VERBS = frozenset({\"sessions\", \"read\"})'''\nnew='''READ_VERBS = frozenset({\"sessions\", \"read\", \"gates\"})  # gates: READ tier (CLI gates.js), F-TV-14'''\nassert s.count(old)==1; s=s.replace(old,new)\n\nold='''import argparse\nimport fnmatch\nimport json\nimport os\nimport subprocess\nimport sys\nfrom datetime import datetime, timezone\n\nfrom .model import iso, parse_ts\n'''\nnew='''import argpars",
+  "escalated_at": "2026-12-16T20:22:31.085Z",
+  "due": "2026-12-16T20:22:31.085Z",
+  "fired_at": "2026-12-16T20:22:31.179Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01H3K6yFqyZ1KKCVsGPkxtUs (tool-confirmation) on ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-3622daeaee70 --by <hand>. command: cd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'\np='ahpclient.py'; s=open(p).read()\nold='''READ_VERBS = frozenset({\"sessions\", \"read\"})'''\nnew='''READ_VERBS = frozenset({\"sessions\",",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
