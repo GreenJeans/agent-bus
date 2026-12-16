@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-d3e629809823",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887",
+    "turnId": "83419901-6efd-447d-8bc9-fd79797b3ee4",
+    "gateId": "toolu_017bnEpDCq4UhrVGRwA4NYDJ",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/gate-event-leg/agent-mesh && git status --short; git log --oneline -3; git rev-parse HEAD; GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git ls-remote github build/gate-event-leg; git diff --stat github/build/gate-router-hardening..HEAD | tail -3; cd gate-router && /usr/bin/python3 -m unittest discover -s tests 2>&1 | tail -2",
+  "escalated_at": "2026-12-16T09:10:05.742Z",
+  "due": "2026-12-16T09:10:05.742Z",
+  "fired_at": "2026-12-16T09:10:05.780Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_017bnEpDCq4UhrVGRwA4NYDJ (tool-confirmation) on ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887 turn 83419901-6efd-447d-8bc9-fd79797b3ee4. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-d3e629809823 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/gate-event-leg/agent-mesh && git status --short; git log --oneline -3; git rev-parse HEAD; GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o Ident",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
