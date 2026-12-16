@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-13a6254c575b",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+    "turnId": "3a7c9b90-68f8-4eab-8ea3-46a63e8964b6",
+    "gateId": "toolu_01P7DLrSnLdQFrEMzusoETnS",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git clone -q git@github.com:GreenJeans/agent-mesh.git agent-mesh && cd agent-mesh && git fetch -q origin build/tv18-library-section && git ls-remote origin refs/heads/main refs/heads/build/tv18-library-section && git log --oneline -3 origin/main && git log --oneline -3 FETCH_HEAD && git merge-base origin/main FETCH_HEAD",
+  "escalated_at": "2026-12-16T20:32:02.534Z",
+  "due": "2026-12-16T20:32:02.534Z",
+  "fired_at": "2026-12-16T20:32:02.636Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01P7DLrSnLdQFrEMzusoETnS (tool-confirmation) on ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 turn 3a7c9b90-68f8-4eab-8ea3-46a63e8964b6. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-13a6254c575b --by <hand>. command: export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git clone -q git@github.com:GreenJeans/agent-mesh.git agent-mesh && cd agent-mesh && git fetch -q origin",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
