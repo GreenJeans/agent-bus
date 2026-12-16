@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-c54c7bcafa99",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01WgKAictd4jHx6qJe81UK3B",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: for",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'\np='panelcontrol.py'; s=open(p).read()\nold='''        for row in doc.get(\"entities\") or []:\n            for p in row.get(\"ahp\") or []:\n                if p.get(\"session\") == session:\n                    return row, p'''\nnew='''        for row in doc.get(\"entities\") or []:\n            block = row.get(\"ahp\") if isinstance(row.get(\"ahp\"), dict) else {}\n            for p in block.get(\"sessions\") or []:\n                if isinstance(p, dict) and p.get(\"session\") == session:\n                    return row, p'''\nassert s.count(old)==1; s=s.replace(old,new); open(p,'w').write(s)\np='tests/test_panel_control.py'; s=open(p).read()\nold='''    return {g[\"gate_id\"]: g for g in row[\"ahp\"][0][\"open_gates\"]}, row'''\nnew='''    return {g[\"gate_id\"]: g for g in row[\"ahp\"][\"sessions\"][0][\"open_gates\"]}, row'''\nassert s.count(old)==1; s=s.replace(old,new)\nold='''        g = {\"kind\": \"tool-confirmation\", \"id\": \"x\", \"toolInput\": \"cat ~/ahpd-spike/work/x/DONE.md\"}\n        self.assertEqual(G.classify_gate(g, WD, HOME)[\"class\"], G.PARENT_PATHS)\n        self.assertIsNone(G.classify_gate(g, \"/home/vm/ahpd-spike/work/b\", \"/home/vm2\")[\"class\"])'''\nnew='''        g = {\"kind\": \"tool-confirmation\", \"id\": \"x\", \"toolInput\": \"cat /Users/lane/ahpd-spike/work/x/DONE.md\"}\n        deep = \"/Users/lane/ahpd-spike/work/deep/b\"  # its parent is not the fleet work tree\n        self.assertEqual(G.classify_gate(g, deep, HOME)[\"class\"], G.PARENT_PATHS)\n        self.assertIsNone(G.classify_gate(g, deep, \"/home/vm\")[\"class\"])  # the VM's own $HOME would refuse it'''\nassert s.count(old)==1; s=s.replace(old,new)\nopen(p,'w').write(s)\nEOF\ncd .. && python3 -m unittest discover -s traceview/tests -p \"test_panel_control.py\" 2>&1 | tail -40",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'\np='panelcontrol.py'; s=open(p).read()\nold='''        for row in doc.get(\"entities\") or []:\n            for p in row.get(\"ahp\") or []:\n                if p.get(\"session\") == session:\n                    return row, p'''\nnew='''        for row in doc.get(\"entities\") or []:\n            block = row.get(\"ahp\") if isinstance(row.get(\"ahp\"), dict) else {}\n            for p in block.get(\"sessions\") or []:\n                if isinstance(p, dict) and p.get(\"session\") == session:\n                    return row, p'''\nassert s.count(old)==1; s=s.replace(old,new); open(p,'w').write(s)\np='tests/test_panel_control.py'; s=open(p).read()\nold='''    return {g[\"gate_id\"]: g for g in row[\"ahp\"][0][\"open_gates\"]}, row'''\nnew='''    return {g[\"gate_id\"]: g for g in row[\"ahp\"][\"sessions\"][0][\"open_gates\"]}, row'''\nassert s.count(old)==1; s=s.replace(old,new)\nold='''        g = {\"kind\": \"tool-confirmation\", \"id\": \"x\", \"toolInput\": \"cat ~/ahpd-spike/work/x/DONE.md\"}\n        self.assertEqual(G.classify_gate(g, WD, HOME)[\"class\"], G.PARENT_PATHS)\n        self.assertIsNone(G.classify_gate(g, \"/home/vm/ahpd-spike/work/b\", \"/home/vm2\")[\"class\"])'''\nnew='''        g = {\"kind\": \"tool-confirmation\", \"id\": \"x\", \"toolInput\": \"cat /Users/lane/ahpd-spike/work/x/DONE.md\"}\n        deep = \"/Users/lane/ahpd-spike/work/deep/b\"  # its parent is not the fleet work tree\n        self.assertEqual(G.classify_gate(g, deep, HOME)[\"class\"], G.PARENT_PATHS)\n        self.assertIsNone(G.classify_gate(g, deep, \"/home/vm\")[\"class\"])  # the VM's own $HOME would refuse it'''\nassert s.count(old)==1; s=s.replace(old,new)\nopen(p,'w').write(s)\nEOF\ncd .. && python3 -m unittest discover -s traceview/tests -p \"test_panel_control.py\" 2>&1 | tail -40",
+  "escalated_at": "2026-12-16T20:39:49.919Z",
+  "due": "2026-12-16T20:39:52.068Z",
+  "fired_at": "2026-12-16T20:39:52.069Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01WgKAictd4jHx6qJe81UK3B (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T20:39:49.919Z (2s ago). why uncovered: command not in envelope: for. exact gate text:\ncd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'\np='panelcontrol.py'; s=open(p).read()\nold='''        for row in doc.get(\"entities\") or []:\n            for p in row.get(\"ahp\") or []:\n                if p.get(\"session\") == session:\n                    return row, p'''\nnew='''        for row in doc.get(\"entities\") or []:\n            block = row.get(\"ahp\") if isinstance(row.get(\"ahp\"), dict) else {}\n            for p in block.get(\"sessions\") or []:\n                if isinstance(p, dict) and p.get(\"session\") == session:\n                    return row, p'''\nassert s.count(old)==1; s=s.replace(old,new); open(p,'w').write(s)\np='tests/test_panel_control.py'; s=open(p).read()\nold='''    return {g[\"gate_id\"]: g for g in row[\"ahp\"][0][\"open_gates\"]}, row'''\nnew='''    return {g[\"gate_id\"]: g for g in row[\"ahp\"][\"sessions\"][0][\"open_gates\"]}, row'''\nassert s.count(old)==1; s=s.replace(old,new)\nold='''        g = {\"kind\": \"tool-confirmation\", \"id\": \"x\", \"toolInput\": \"cat ~/ahpd-spike/work/x/DONE.md\"}\n        self.assertEqual(G.classify_gate(g, WD, HOME)[\"class\"], G.PARENT_PATHS)\n        self.assertIsNone(G.classify_gate(g, \"/home/vm/ahpd-spike/work/b\", \"/home/vm2\")[\"class\"])'''\nnew='''        g = {\"kind\": \"tool-confirmation\", \"id\": \"x\", \"toolInput\": \"cat /Users/lane/ahpd-spike/work/x/DONE.md\"}\n        deep = \"/Users/lane/ahpd-spike/work/deep/b\"  # its parent is not the fleet work tree\n        self.assertEqual(G.classify_gate(g, deep, HOME)[\"class\"], G.PARENT_PATHS)\n        self.assertIsNone(G.classify_gate(g, deep, \"/home/vm\")[\"class\"])  # the VM's own $HOME would refuse it'''\nassert s.count(old)==1; s=s.replace(old,new)\nopen(p,'w').write(s)\nEOF\ncd .. && python3 -m unittest discover -s traceview/tests -p \"test_panel_control.py\" 2>&1 | tail -40\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01WgKAictd4jHx6qJe81UK3B (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}

@@ -1,0 +1,29 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01WgKAictd4jHx6qJe81UK3B (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T20:39:49.919Z (2s ago). why uncovered: command not in envelope: for. exact gate text:
+cd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'
+p='panelcontrol.py'; s=open(p).read()
+old='''        for row in doc.get("entities") or []:
+            for p in row.get("ahp") or []:
+                if p.get("session") == session:
+                    return row, p'''
+new='''        for row in doc.get("entities") or []:
+            block = row.get("ahp") if isinstance(row.get("ahp"), dict) else {}
+            for p in block.get("sessions") or []:
+                if isinstance(p, dict) and p.get("session") == session:
+                    return row, p'''
+assert s.count(old)==1; s=s.replace(old,new); open(p,'w').write(s)
+p='tests/test_panel_control.py'; s=open(p).read()
+old='''    return {g["gate_id"]: g for g in row["ahp"][0]["open_gates"]}, row'''
+new='''    return {g["gate_id"]: g for g in row["ahp"]["sessions"][0]["open_gates"]}, row'''
+assert s.count(old)==1; s=s.replace(old,new)
+old='''        g = {"kind": "tool-confirmation", "id": "x", "toolInput": "cat ~/ahpd-spike/work/x/DONE.md"}
+        self.assertEqual(G.classify_gate(g, WD, HOME)["class"], G.PARENT_PATHS)
+        self.assertIsNone(G.classify_gate(g, "/home/vm/ahpd-spike/work/b", "/home/vm2")["class"])'''
+new='''        g = {"kind": "tool-confirmation", "id": "x", "toolInput": "cat /Users/lane/ahpd-spike/work/x/DONE.md"}
+        deep = "/Users/lane/ahpd-spike/work/deep/b"  # its parent is not the fleet work tree
+        self.assertEqual(G.classify_gate(g, deep, HOME)["class"], G.PARENT_PATHS)
+        self.assertIsNone(G.classify_gate(g, deep, "/home/vm")["class"])  # the VM's own $HOME would refuse it'''
+assert s.count(old)==1; s=s.replace(old,new)
+open(p,'w').write(s)
+EOF
+cd .. && python3 -m unittest discover -s traceview/tests -p "test_panel_control.py" 2>&1 | tail -40
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01WgKAictd4jHx6qJe81UK3B (keyed ticket)
