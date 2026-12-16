@@ -1,0 +1,19 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 gate toolu_01E4CKxTW7B1gLK5KeqbNkxc (tool-confirmation) turn 1998ddbc-b115-471d-8e9c-7057f31e8252. opened 2026-12-16T18:13:30.925Z (1s ago). why uncovered: path outside workdir: /c5f738fd-1be5-47ce-acf8-d589fd7dcbb7. exact gate text:
+python3 - <<'EOF'
+p='traceview/tests/test_ahp_client.py'
+s=open(p).read()
+s=s.replace('''KEEL_NOW = "ahp-session:/c5f738fd-1be5-47ce-acf8-d589fd7dcbb7"''','''KEEL_NOW = "ahp-session:/c5f738fd-1be5-47ce-acf8-d589fd7dcbb7"
+# F-TV-12/16: the real proving room's convene-record/0; its seats name the
+# w0001 specialist sessions by session_uri.
+PROVING = "room-20261216-proving-01"''',1)
+s=s.replace('''        room = F.rows_by(doc, "room")["panel-w0001"]
+        self.assertEqual(sorted(p["slot"] for p in room["ahp"]["sessions"]),
+                         ["compile", "coordinate", "deliberate", "verify"])''','''        room = F.rows_by(doc, "room")[PROVING]
+        self.assertEqual(sorted(p["slot"] for p in room["ahp"]["sessions"]),
+                         ["compile-claude-sonnet", "coordinate-claude-haiku", "deliberate-claude-opus",
+                          "verify-claude-sonnet"])''')
+s=s.replace('''self.sub("data-room-for", "panel-w0001")''','''self.sub("data-room-for", PROVING)''')
+open(p,'w').write(s)
+EOF
+cd traceview/.. && python3 -m unittest discover -s traceview/tests -t . 2>&1 | tail -30
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_01E4CKxTW7B1gLK5KeqbNkxc (keyed ticket)
