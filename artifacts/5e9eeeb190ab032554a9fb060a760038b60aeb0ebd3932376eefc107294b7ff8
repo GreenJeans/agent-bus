@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-b1750285fbe9",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01CoHSqtWXGZVmasUvF3ekFq",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "3d53c4b6-8cde-492e-b627-bd3cc1909b2f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /tmp/v3",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "mkdir -p /tmp/v3 && cd /tmp/v3 && cp /Users/tylermorita/ahpd-spike/work/rubric-verify-r2/r3/RUBRIC-V1.1-FINAL.md final.md && cp /Users/tylermorita/ahpd-spike/work/rubric-verify-r2/r3/FIX-R3-DIFF.diff d.diff && head -8 d.diff && tail -n +2 /Users/tylermorita/ahpd-spike/work/rubric-verify-r2/inputs/RUBRIC-V1.md > r2base.md && shasum -a 256 r2base.md\n# the flag block\ntail -c 700 final.md; echo ----; \ncp final.md rev.md; patch -R -p0 rev.md < d.diff 2>&1 | tail -5; shasum -a 256 rev.md; diff r2base.md rev.md",
+  "gate_text_truncated": false,
+  "command_shape": "mkdir -p /tmp/v3 && cd /tmp/v3 && cp /Users/tylermorita/ahpd-spike/work/rubric-verify-r2/r3/RUBRIC-V1.1-FINAL.md final.md && cp /Users/tylermorita/ahpd-spike/work/rubric-verify-r2/r3/FIX-R3-DIFF.diff d.diff && head -8 d.diff && tail -n +2 /Users/tylermorita/ahpd-spike/work/rubric-verify-r2/inputs/RUBRIC-V1.md > r2base.md && shasum -a 256 r2base.md\n# the flag block\ntail -c 700 final.md; echo ----; \ncp final.md rev.md; patch -R -p0 rev.md < d.diff 2>&1 | tail -5; shasum -a 256 rev.md; diff r2base.md rev.md",
+  "escalated_at": "2026-12-16T19:06:40.111Z",
+  "due": "2026-12-16T19:06:43.895Z",
+  "fired_at": "2026-12-16T19:06:43.898Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 gate toolu_01CoHSqtWXGZVmasUvF3ekFq (tool-confirmation) turn 3d53c4b6-8cde-492e-b627-bd3cc1909b2f. opened 2026-12-16T19:06:40.111Z (3s ago). why uncovered: path outside workdir: /tmp/v3. exact gate text:\nmkdir -p /tmp/v3 && cd /tmp/v3 && cp /Users/tylermorita/ahpd-spike/work/rubric-verify-r2/r3/RUBRIC-V1.1-FINAL.md final.md && cp /Users/tylermorita/ahpd-spike/work/rubric-verify-r2/r3/FIX-R3-DIFF.diff d.diff && head -8 d.diff && tail -n +2 /Users/tylermorita/ahpd-spike/work/rubric-verify-r2/inputs/RUBRIC-V1.md > r2base.md && shasum -a 256 r2base.md\n# the flag block\ntail -c 700 final.md; echo ----; \ncp final.md rev.md; patch -R -p0 rev.md < d.diff 2>&1 | tail -5; shasum -a 256 rev.md; diff r2base.md rev.md\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 --gate toolu_01CoHSqtWXGZVmasUvF3ekFq (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
