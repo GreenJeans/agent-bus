@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417 gate toolu_01H4xo5wMasxxbTD2SWf8N4y (tool-confirmation) turn a6a27689-dee3-4c1e-b5cf-9707ea66decf. opened 2026-12-16T17:44:16.682Z (1s ago). why uncovered: forbidden: git reset. exact gate text:\ngit checkout -- tools/traceview-e2e/evidence && git log --oneline 1f534ab..github/main && git diff --stat 1f534ab github/main | tail -3 && git reset -q --hard github/main && git merge --no-ff github/build/tv11-ahp-client -m \"Merge branch 'build/tv11-ahp-client' (F-TV-11 AHP read client + F-TV-13)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" 2>&1 | grep -iE 'conflict|Automatic|Merge made' ; git status --short | head; git log --oneline -1\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417 --gate toolu_01H4xo5wMasxxbTD2SWf8N4y (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-a440011d5a3b",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T17:44:16.682Z",
+  "due": "2026-12-16T17:44:18.189Z",
+  "fired_at": "2026-12-16T17:44:18.193Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01H4xo5wMasxxbTD2SWf8N4y",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "a6a27689-dee3-4c1e-b5cf-9707ea66decf"
+  },
+  "question": "Answer this uncovered gate? toolu_01H4xo5wMasxxbTD2SWf8N4y",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417 --gate toolu_01H4xo5wMasxxbTD2SWf8N4y"
+    }
+  ]
+}
