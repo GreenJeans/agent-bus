@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-07fe5a5fe4ae",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01GW6635P7wGmpeH3YFN8WPp",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: node -e",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g0/home/.claude/projects/-Users-tylermorita-ahpd-spike-g0-bots-beta && /opt/homebrew/bin/node -e '\nconst fs=require(\"fs\"); const ids={}; for (const f of fs.readdirSync(\".\").filter(f=>f.endsWith(\".jsonl\"))) for (const l of fs.readFileSync(f,\"utf8\").split(\"\\n\")) { if(!l) continue; const j=JSON.parse(l); if (j.timestamp && j.timestamp < \"2026-12-16T19:50\") continue; const c=j.message?.content; if (typeof c===\"string\") { console.log(j.timestamp, j.type, \"TEXT\", c.slice(0,200)); continue; } if(!Array.isArray(c)) continue; for (const x of c) { if (x.type===\"text\") console.log(j.timestamp, j.type, \"TEXT\", x.text.slice(0,400)); if (x.type===\"tool_use\") { ids[x.id]=x.name; console.log(j.timestamp, \"USE\", x.name, JSON.stringify(x.input).slice(0,200)); } if (x.type===\"tool_result\") console.log(j.timestamp, \"RESULT\", ids[x.tool_use_id], JSON.stringify(x.content).slice(0,700)); } }'",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g0/home/.claude/projects/-Users-tylermorita-ahpd-spike-g0-bots-beta && /opt/homebrew/bin/node -e '\nconst fs=require(\"fs\"); const ids={}; for (const f of fs.readdirSync(\".\").filter(f=>f.endsWith(\".jsonl\"))) for (const l of fs.readFileSync(f,\"utf8\").split(\"\\n\")) { if(!l) continue; const j=JSON.parse(l); if (j.timestamp && j.timestamp < \"2026-12-16T19:50\") continue; const c=j.message?.content; if (typeof c===\"string\") { console.log(j.timestamp, j.type, \"TEXT\", c.slice(0,200)); continue; } if(!Array.isArray(c)) continue; for (const x of c) { if (x.type===\"text\") console.log(j.timestamp, j.type, \"TEXT\", x.text.slice(0,400)); if (x.type===\"tool_use\") { ids[x.id]=x.name; console.log(j.timestamp, \"USE\", x.name, JSON.stringify(x.input).slice(0,200)); } if (x.type===\"tool_result\") console.log(j.timestamp, \"RESULT\", ids[x.tool_use_id], JSON.stringify(x.content).slice(0,700)); } }'",
+  "escalated_at": "2026-12-16T19:56:39.150Z",
+  "due": "2026-12-16T19:56:41.145Z",
+  "fired_at": "2026-12-16T19:56:41.146Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01GW6635P7wGmpeH3YFN8WPp (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T19:56:39.150Z (1s ago). why uncovered: forbidden: node -e. exact gate text:\ncd ~/ahpd-spike/g0/home/.claude/projects/-Users-tylermorita-ahpd-spike-g0-bots-beta && /opt/homebrew/bin/node -e '\nconst fs=require(\"fs\"); const ids={}; for (const f of fs.readdirSync(\".\").filter(f=>f.endsWith(\".jsonl\"))) for (const l of fs.readFileSync(f,\"utf8\").split(\"\\n\")) { if(!l) continue; const j=JSON.parse(l); if (j.timestamp && j.timestamp < \"2026-12-16T19:50\") continue; const c=j.message?.content; if (typeof c===\"string\") { console.log(j.timestamp, j.type, \"TEXT\", c.slice(0,200)); continue; } if(!Array.isArray(c)) continue; for (const x of c) { if (x.type===\"text\") console.log(j.timestamp, j.type, \"TEXT\", x.text.slice(0,400)); if (x.type===\"tool_use\") { ids[x.id]=x.name; console.log(j.timestamp, \"USE\", x.name, JSON.stringify(x.input).slice(0,200)); } if (x.type===\"tool_result\") console.log(j.timestamp, \"RESULT\", ids[x.tool_use_id], JSON.stringify(x.content).slice(0,700)); } }'\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01GW6635P7wGmpeH3YFN8WPp (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
