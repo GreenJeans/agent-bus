@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-cb7f54720282",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b635a66d-61e4-45e5-ab26-34f4d8c3edae",
+    "turnId": "194bd03f-0588-44ab-b5e6-c43a1f1d1a0d",
+    "gateId": "toolu_01UYye2u3ZCbzBSKrcn3HvKZ",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "R=~/ahpd-spike/work/convene-records/room-20261216-proving-01; shasum -a 256 $R/instantiation-manifest.json $R/convene-record.json; python3 -c \"\nimport json;m=json.load(open('$R/instantiation-manifest.json'));print(m['status'],m['wake']['packet_repo']['commit'],m['wake']['runner_config'])\nfor p in m['participants']: print(p['seat'],p['agent_id'],p['opening_turn']['wakeId'],p['opening_turn']['receiptHash'][:16],sum(1 for v in p['axes'].values() if v['default']),'defaults of',len(p['axes']))\nimport",
+  "escalated_at": "2026-12-16T09:17:45.846Z",
+  "due": "2026-12-16T09:17:45.846Z",
+  "fired_at": "2026-12-16T09:17:45.883Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01UYye2u3ZCbzBSKrcn3HvKZ (tool-confirmation) on ahp-session:/b635a66d-61e4-45e5-ab26-34f4d8c3edae turn 194bd03f-0588-44ab-b5e6-c43a1f1d1a0d. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-cb7f54720282 --by <hand>. command: R=~/ahpd-spike/work/convene-records/room-20261216-proving-01; shasum -a 256 $R/instantiation-manifest.json $R/convene-record.json; python3 -c \"\nimport json;m=json.load(open('$R/instantiation-manifest.",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
