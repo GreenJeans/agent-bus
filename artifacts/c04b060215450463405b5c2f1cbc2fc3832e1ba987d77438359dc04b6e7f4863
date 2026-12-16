@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-cbf3433d00d5",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887",
+    "turnId": "6e2662d3-7385-4908-a225-9d910dcc880b",
+    "gateId": "toolu_01PuGqh9haFL88s6uEJrCx6x",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "ps -axo pid,lstart,command | grep -E \"gate-answer|gate_router|gate-router|attend|census\" | grep -v grep | cut -c1-250; date; cd /Users/tylermorita/ahpd-spike/work/gate-event-leg && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git clone -q -o github git@github.com:GreenJeans/agent-mesh.git agent-mesh 2>&1 | tail -3; cd agent-mesh && git fetch -q github build/gate-router-hardening build/gate-router-live-wiring 2>&1|tail -2; git branch -r | grep -i",
+  "escalated_at": "2026-12-16T07:47:10.774Z",
+  "due": "2026-12-16T07:47:10.774Z",
+  "fired_at": "2026-12-16T07:47:10.807Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01PuGqh9haFL88s6uEJrCx6x (tool-confirmation) on ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887 turn 6e2662d3-7385-4908-a225-9d910dcc880b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-cbf3433d00d5 --by <hand>. command: ps -axo pid,lstart,command | grep -E \"gate-answer|gate_router|gate-router|attend|census\" | grep -v grep | cut -c1-250; date; cd /Users/tylermorita/ahpd-spike/work/gate-event-leg && export GIT_SSH_COMM",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
