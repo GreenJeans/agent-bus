@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-2784558197a1",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "turnId": "0c8972f7-a324-4cd8-9702-b7084c063868",
+    "gateId": "toolu_01KHSRKM6bR5wc1pfRvCgFAD",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv18-library && cat >> DONE-TV18-LIBRARY.md <<'EOF'\n\n## Addendum: pre-merge fix, \"in sync\" was unreachable (coordinator, after the first live run)\n\n**New branch head: `ae07a0b`** (one more commit on top of `4651e94`; `ls-remote` confirms it). The merge lane should merge at this head.\n\n**Defect.** In the Trace View room's live producer run, every creator's `only_snapshot` was exactly `[SKILL.md, skill.yaml]`: the two files the package sync writes itself. `package_state()` onl",
+  "escalated_at": "2026-12-16T20:44:25.138Z",
+  "due": "2026-12-16T20:44:25.138Z",
+  "fired_at": "2026-12-16T20:44:25.254Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01KHSRKM6bR5wc1pfRvCgFAD (tool-confirmation) on ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 turn 0c8972f7-a324-4cd8-9702-b7084c063868. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-2784558197a1 --by <hand>. command: cd ~/ahpd-spike/work/tv18-library && cat >> DONE-TV18-LIBRARY.md <<'EOF'\n\n## Addendum: pre-merge fix, \"in sync\" was unreachable (coordinator, after the first live run)\n\n**New branch head: `ae07a0b`** ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
