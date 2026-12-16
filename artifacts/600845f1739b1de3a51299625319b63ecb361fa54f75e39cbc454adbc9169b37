@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-2adb49d5279b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01L2dcuZuSJVCgkbijeQyw8F",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4a32c27-52d2-4314-b7c1-6da241636699"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: (cd",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv15-render/repo && export PATH=/opt/homebrew/bin:$PATH && mkdir -p ../evidence && npm ci --prefix mcp-servers/agent-mesh > ../evidence/npm-ci.log 2>&1 && echo ci-ok && (cd tools/traceview-e2e && npm ci >> ../../../evidence/npm-ci.log 2>&1 && npx playwright install chromium >> ../../../evidence/npm-ci.log 2>&1 && echo pw-ok)",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv15-render/repo && export PATH=/opt/homebrew/bin:$PATH && mkdir -p ../evidence && npm ci --prefix mcp-servers/agent-mesh > ../evidence/npm-ci.log 2>&1 && echo ci-ok && (cd tools/traceview-e2e && npm ci >> ../../../evidence/npm-ci.log 2>&1 && npx playwright install chromium >> ../../../evidence/npm-ci.log 2>&1 && echo pw-ok)",
+  "escalated_at": "2026-12-16T20:03:21.680Z",
+  "due": "2026-12-16T20:03:25.916Z",
+  "fired_at": "2026-12-16T20:03:25.918Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 gate toolu_01L2dcuZuSJVCgkbijeQyw8F (tool-confirmation) turn e4a32c27-52d2-4314-b7c1-6da241636699. opened 2026-12-16T20:03:21.680Z (4s ago). why uncovered: command not in envelope: (cd. exact gate text:\ncd ~/ahpd-spike/work/tv15-render/repo && export PATH=/opt/homebrew/bin:$PATH && mkdir -p ../evidence && npm ci --prefix mcp-servers/agent-mesh > ../evidence/npm-ci.log 2>&1 && echo ci-ok && (cd tools/traceview-e2e && npm ci >> ../../../evidence/npm-ci.log 2>&1 && npx playwright install chromium >> ../../../evidence/npm-ci.log 2>&1 && echo pw-ok)\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_01L2dcuZuSJVCgkbijeQyw8F (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
