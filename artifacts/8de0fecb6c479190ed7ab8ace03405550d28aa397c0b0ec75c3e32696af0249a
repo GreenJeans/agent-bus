@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-1e02f92c6000",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887",
+    "turnId": "6e2662d3-7385-4908-a225-9d910dcc880b",
+    "gateId": "toolu_0153UzynSVpHqc2166vCejSe",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/workspace/gate-router && cat bin/gate-effect-surfaces.json; echo; sed -n 1,400p bin/gate-effect-send; echo ====; tail -1 state/effects.jsonl; echo; tail -3 state/router-log.jsonl; echo; python3 -c \"\nimport json\nrows=[json.loads(l) for l in open('state/effects.jsonl')]\nimport collections\nprint(collections.Counter((r.get('effect'),r.get('result',{}).get('ok') if isinstance(r.get('result'),dict) else r.get('delivered')) for r in rows[-60:]))\nprint(sorted(rows[-1].keys()))\"",
+  "escalated_at": "2026-12-16T08:19:41.411Z",
+  "due": "2026-12-16T08:19:41.411Z",
+  "fired_at": "2026-12-16T08:19:41.416Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_0153UzynSVpHqc2166vCejSe (tool-confirmation) on ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887 turn 6e2662d3-7385-4908-a225-9d910dcc880b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-1e02f92c6000 --by <hand>. command: cd ~/workspace/gate-router && cat bin/gate-effect-surfaces.json; echo; sed -n 1,400p bin/gate-effect-send; echo ====; tail -1 state/effects.jsonl; echo; tail -3 state/router-log.jsonl; echo; python3 -",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
