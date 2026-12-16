@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-ec45363578fa",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01VyFBeVb34jV7y8m3B9rXdV",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: if",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'\np='traceview/cli.py'; s=open(p).read()\nold='''    if not ok:\n        out.append('<p class=\"meta\" data-library-dark>Library catalog DARK: %s. The shelves are not shown; this is '\n                   'not an empty library.</p>' % _h(lib.get(\"error\")))'''\nassert old in s\ns=s.replace(old,'''    if lib.get(\"status\") == \"disabled\":\n        out.append('<p class=\"meta\">Library source disabled: the shelves are not shown.</p>')\n    elif not ok:\n        out.append('<p class=\"meta\" data-library-dark>Library catalog DARK: %s. The shelves are not shown; this is '\n                   'not an empty library.</p>' % _h(lib.get(\"error\")))\n    if not ok:''')\nopen(p,'w').write(s)\nEOF\nsed -n \"/^def _library_section/,/^    gen = /p\" traceview/cli.py; python3 -m unittest discover -s traceview/tests 2>&1 | tail -1",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'\np='traceview/cli.py'; s=open(p).read()\nold='''    if not ok:\n        out.append('<p class=\"meta\" data-library-dark>Library catalog DARK: %s. The shelves are not shown; this is '\n                   'not an empty library.</p>' % _h(lib.get(\"error\")))'''\nassert old in s\ns=s.replace(old,'''    if lib.get(\"status\") == \"disabled\":\n        out.append('<p class=\"meta\">Library source disabled: the shelves are not shown.</p>')\n    elif not ok:\n        out.append('<p class=\"meta\" data-library-dark>Library catalog DARK: %s. The shelves are not shown; this is '\n                   'not an empty library.</p>' % _h(lib.get(\"error\")))\n    if not ok:''')\nopen(p,'w').write(s)\nEOF\nsed -n \"/^def _library_section/,/^    gen = /p\" traceview/cli.py; python3 -m unittest discover -s traceview/tests 2>&1 | tail -1",
+  "escalated_at": "2026-12-16T20:15:49.270Z",
+  "due": "2026-12-16T20:15:51.918Z",
+  "fired_at": "2026-12-16T20:15:51.919Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_01VyFBeVb34jV7y8m3B9rXdV (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T20:15:49.270Z (2s ago). why uncovered: command not in envelope: if. exact gate text:\ncd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'\np='traceview/cli.py'; s=open(p).read()\nold='''    if not ok:\n        out.append('<p class=\"meta\" data-library-dark>Library catalog DARK: %s. The shelves are not shown; this is '\n                   'not an empty library.</p>' % _h(lib.get(\"error\")))'''\nassert old in s\ns=s.replace(old,'''    if lib.get(\"status\") == \"disabled\":\n        out.append('<p class=\"meta\">Library source disabled: the shelves are not shown.</p>')\n    elif not ok:\n        out.append('<p class=\"meta\" data-library-dark>Library catalog DARK: %s. The shelves are not shown; this is '\n                   'not an empty library.</p>' % _h(lib.get(\"error\")))\n    if not ok:''')\nopen(p,'w').write(s)\nEOF\nsed -n \"/^def _library_section/,/^    gen = /p\" traceview/cli.py; python3 -m unittest discover -s traceview/tests 2>&1 | tail -1\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01VyFBeVb34jV7y8m3B9rXdV (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01VyFBeVb34jV7y8m3B9rXdV",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01VyFBeVb34jV7y8m3B9rXdV"
+    }
+  ]
+}
