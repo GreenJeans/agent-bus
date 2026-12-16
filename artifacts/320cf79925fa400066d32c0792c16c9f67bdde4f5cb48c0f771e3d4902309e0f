@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-990091efbe93",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_011iEqomEcr3nfYwofe8zQLV",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "a6a27689-dee3-4c1e-b5cf-9707ea66decf"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "redirect outside workdir: /tmp/tv11m-ci1.log",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 -m unittest discover -s traceview/tests 2>&1 | tail -4; export PATH=/opt/homebrew/bin:$PATH; (npm ci --prefix mcp-servers/agent-mesh >/tmp/tv11m-ci1.log 2>&1; echo srv-ci $?) ; (cd tools/traceview-e2e && npm ci >/tmp/tv11m-ci2.log 2>&1; echo e2e-ci $?); cat mcp-servers/agent-mesh/package.json | grep -E '\"(test|lint|build|typecheck)\"'; cat tools/traceview-e2e/package.json | grep -A8 scripts",
+  "gate_text_truncated": false,
+  "command_shape": "python3 -m unittest discover -s traceview/tests 2>&1 | tail -4; export PATH=/opt/homebrew/bin:$PATH; (npm ci --prefix mcp-servers/agent-mesh >/tmp/tv11m-ci1.log 2>&1; echo srv-ci $?) ; (cd tools/traceview-e2e && npm ci >/tmp/tv11m-ci2.log 2>&1; echo e2e-ci $?); cat mcp-servers/agent-mesh/package.json | grep -E '\"(test|lint|build|typecheck)\"'; cat tools/traceview-e2e/package.json | grep -A8 scripts",
+  "escalated_at": "2026-12-16T17:01:16.107Z",
+  "due": "2026-12-16T17:01:17.830Z",
+  "fired_at": "2026-12-16T17:01:17.831Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417 gate toolu_011iEqomEcr3nfYwofe8zQLV (tool-confirmation) turn a6a27689-dee3-4c1e-b5cf-9707ea66decf. opened 2026-12-16T17:01:16.107Z (1s ago). why uncovered: redirect outside workdir: /tmp/tv11m-ci1.log. exact gate text:\npython3 -m unittest discover -s traceview/tests 2>&1 | tail -4; export PATH=/opt/homebrew/bin:$PATH; (npm ci --prefix mcp-servers/agent-mesh >/tmp/tv11m-ci1.log 2>&1; echo srv-ci $?) ; (cd tools/traceview-e2e && npm ci >/tmp/tv11m-ci2.log 2>&1; echo e2e-ci $?); cat mcp-servers/agent-mesh/package.json | grep -E '\"(test|lint|build|typecheck)\"'; cat tools/traceview-e2e/package.json | grep -A8 scripts\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417 --gate toolu_011iEqomEcr3nfYwofe8zQLV (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
