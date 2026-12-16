@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-fef2c8dc7b73",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+    "turnId": "1998ddbc-b115-471d-8e9c-7057f31e8252",
+    "gateId": "toolu_01JYbxuRQERKsYG95xrpx1wx",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "W=~/ahpd-spike/work/tv11-reconcile/live; (python3 -m traceview.cli serve --config $W/live-config.json --port 8799 >/tmp/tv11r-serve.log 2>&1 &) ; sleep 2; curl -s http://127.0.0.1:8799/ > $W/live-page.html; pkill -f \"traceview.cli serve --config $W/live-config.json\"; python3 - <<EOF\nimport re,html\ns=open(\"$W/live-page.html\").read()\nfor corr in [\"room-20261216-proving-01\",\"room-20261216-rubric-01\"]:\n    m=re.search(r'<tr class=\"sub\" data-room-for=\"%s\">.*?</details></td></tr>'%corr, s, re.S)\n    b",
+  "escalated_at": "2026-12-16T19:17:12.455Z",
+  "due": "2026-12-16T19:17:12.455Z",
+  "fired_at": "2026-12-16T19:17:12.528Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01JYbxuRQERKsYG95xrpx1wx (tool-confirmation) on ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 turn 1998ddbc-b115-471d-8e9c-7057f31e8252. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-fef2c8dc7b73 --by <hand>. command: W=~/ahpd-spike/work/tv11-reconcile/live; (python3 -m traceview.cli serve --config $W/live-config.json --port 8799 >/tmp/tv11r-serve.log 2>&1 &) ; sleep 2; curl -s http://127.0.0.1:8799/ > $W/live-page",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
