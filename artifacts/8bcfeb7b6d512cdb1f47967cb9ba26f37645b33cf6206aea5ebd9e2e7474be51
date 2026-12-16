@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-e3e520096593",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_014i9ypSu2Tenc7VmvgvT5WD",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b1b32a26-c22d-4610-bcc0-5961c0de7476"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /workspace/gate-answer-leg/state",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "L=~/workspace/gate-answer-leg/state; cat $L/heartbeat.json; echo; cat $L/leg-state.json; echo; pgrep -fl \"gate-answer.py\" || echo \"no gate-answer.py loop running\"; tail -c 1500 \"$HOME/Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl\" | tail -3 | cut -c1-300",
+  "gate_text_truncated": false,
+  "command_shape": "L=~/workspace/gate-answer-leg/state; cat $L/heartbeat.json; echo; cat $L/leg-state.json; echo; pgrep -fl \"gate-answer.py\" || echo \"no gate-answer.py loop running\"; tail -c 1500 \"$HOME/Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl\" | tail -3 | cut -c1-300",
+  "escalated_at": "2026-12-16T16:45:34.563Z",
+  "due": "2026-12-16T16:45:43.259Z",
+  "fired_at": "2026-12-16T16:45:43.261Z",
+  "age_s": 8,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105 gate toolu_014i9ypSu2Tenc7VmvgvT5WD (tool-confirmation) turn b1b32a26-c22d-4610-bcc0-5961c0de7476. opened 2026-12-16T16:45:34.563Z (8s ago). why uncovered: path outside workdir: /workspace/gate-answer-leg/state. exact gate text:\nL=~/workspace/gate-answer-leg/state; cat $L/heartbeat.json; echo; cat $L/leg-state.json; echo; pgrep -fl \"gate-answer.py\" || echo \"no gate-answer.py loop running\"; tail -c 1500 \"$HOME/Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl\" | tail -3 | cut -c1-300\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105 --gate toolu_014i9ypSu2Tenc7VmvgvT5WD (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_014i9ypSu2Tenc7VmvgvT5WD",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105 --gate toolu_014i9ypSu2Tenc7VmvgvT5WD"
+    }
+  ]
+}
