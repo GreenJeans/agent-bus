@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_01M2syQwTiehrxzVroqokZ3G (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T20:23:34.462Z (1s ago). why uncovered: command substitution: interpreter. exact gate text:\ncd ~/ahpd-spike/work/tv18-library/agent-mesh && git add -A traceview tools/traceview-e2e/harness.config.ts tools/traceview-e2e/playwright.config.ts tools/traceview-e2e/scenarios/library.json tools/traceview-e2e/tests/library.spec.ts && git status --short | head -60 && git -c user.name=\"$(git log -1 --format=%an)\" -c user.email=\"$(git log -1 --format=%ae)\" commit -q -F - <<'EOF'\nF-TV-18: Library section (producer + collector + section, prepare/card only)\n\nProducer (traceview/library_catalog.py): `python3 -m traceview.library_catalog\nsnapshot --config <cfg>` walks the shelves named by sources.library.producer\n(creators root, creators index, book index, custom-skills root; all config\nvalues) and writes library-catalog/1 (default library-catalog.json). Exit 0\nok / 1 partial / 2 usage. Book index parsed as data (### domain classes,\nTitle (`slug`) | Purchase rows, guarded prose class); guarded derived from\nthe index class (or a package's own guard marker), never a slug list.\nFields with no artifact are emitted not-recorded. Creator package state from\nhome vs snapshot file sets (in sync / drifted / no snapshot).\n\nGuest (traceview/library.py + collectors `library` source + cli skin):\nabsent/unreadable catalog = DARK source row + coverage, never a crash.\nLibrary section in definitions-tier grammar: books by index class, creators\nas living sources with changelog head, one guarded group with no\ninstantiation affordance. Management is prepare + #364 card only over GET:\nadd-creator (Phase 1 dispatch), update (diff basis stated), re-sync (only\nwhen calibration PASS + scan pass on record + snapshot drifted). No new\ncontrol verb; non-GET stays 405.\n\nTests: traceview/tests/test_library.py (34, incl. the fixture-discovery\nproof) on fixture shelves; tools/traceview-e2e library surface + spec (6).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2 && git -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" push -u origin build/tv18-library-section 2>&1 | tail -3; git -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" ls-remote origin build/tv18-library-section; git rev-parse HEAD\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01M2syQwTiehrxzVroqokZ3G (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-f2cd7abda879",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T20:23:34.462Z",
+  "due": "2026-12-16T20:23:35.876Z",
+  "fired_at": "2026-12-16T20:23:35.878Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01M2syQwTiehrxzVroqokZ3G",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd"
+  },
+  "question": "Answer this uncovered gate? toolu_01M2syQwTiehrxzVroqokZ3G",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01M2syQwTiehrxzVroqokZ3G"
+    }
+  ]
+}
