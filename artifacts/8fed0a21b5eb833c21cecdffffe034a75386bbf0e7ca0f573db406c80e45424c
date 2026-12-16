@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01UeSkqnULmvvf33BU1cxBoK (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T20:53:39.946Z (2s ago). why uncovered: path outside workdir: /ahpd-spike/work/tv14-panel/proof. exact gate text:\nP=~/ahpd-spike/work/tv14-panel/proof; mkdir -p $P/lane $P/builds $P/evidence && printf '%s' '{\"approve\":true,\"option\":\"allow-once\"}' > $P/answer.json && printf 'Ring from the trace view panel: continue.\\n' > $P/ring.txt && shasum -a 256 $P/answer.json $P/ring.txt && openssl rand -hex 24 > $P/executor-token && chmod 600 $P/executor-token && ls -la $P\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01UeSkqnULmvvf33BU1cxBoK (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-b1773d322bf7",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T20:53:39.946Z",
+  "due": "2026-12-16T20:53:42.072Z",
+  "fired_at": "2026-12-16T20:53:42.074Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01UeSkqnULmvvf33BU1cxBoK",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee"
+  },
+  "question": "Answer this uncovered gate? toolu_01UeSkqnULmvvf33BU1cxBoK",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01UeSkqnULmvvf33BU1cxBoK"
+    }
+  ]
+}
