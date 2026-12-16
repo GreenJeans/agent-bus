@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 gate toolu_01GZhMWL8dv8u8bwTV7EZ4Ut (tool-confirmation) turn 3a7c9b90-68f8-4eab-8ea3-46a63e8964b6. opened 2026-12-16T20:34:09.146Z (3s ago). why uncovered: git subcommand not in envelope: checkout. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH && git checkout -q main && git status -sb | head -2 && python3 -m unittest discover -s traceview/tests 2>&1 | tail -4; grep -n '\"test' package.json mcp-servers/agent-mesh/package.json | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 --gate toolu_01GZhMWL8dv8u8bwTV7EZ4Ut (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-77e493a3ef7b",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T20:34:09.146Z",
+  "due": "2026-12-16T20:34:12.249Z",
+  "fired_at": "2026-12-16T20:34:12.251Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01GZhMWL8dv8u8bwTV7EZ4Ut",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "3a7c9b90-68f8-4eab-8ea3-46a63e8964b6"
+  },
+  "question": "Answer this uncovered gate? toolu_01GZhMWL8dv8u8bwTV7EZ4Ut",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 --gate toolu_01GZhMWL8dv8u8bwTV7EZ4Ut"
+    }
+  ]
+}
