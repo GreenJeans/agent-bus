@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-ffd8ff007aa5",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b",
+    "gateId": "toolu_019ttWSWRKS66GJJVMNf8gqm",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/g0/probe && P=\"Owner tyler, isolation test. Use ToolSearch to load the host session tools list_sessions and get_session_context. Then (1) call list_sessions with no arguments; (2) call get_session_context for session ahp-session:/e4816106-e41b-4851-87e2-5fe3cc3bd099. Report both raw outputs or errors verbatim, first 500 chars each, via post_message.\"\n/opt/homebrew/bin/node say.mjs tyler ahp-session:/f28b3d09-541f-4bb2-a78e-f4740a3c05cd \"$P\" 300 2>&1 | sed -n '/### end/,/### tools",
+  "escalated_at": "2026-12-16T20:08:20.517Z",
+  "due": "2026-12-16T20:08:20.517Z",
+  "fired_at": "2026-12-16T20:08:20.600Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_019ttWSWRKS66GJJVMNf8gqm (tool-confirmation) on ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-ffd8ff007aa5 --by <hand>. command: cd ~/ahpd-spike/g0/probe && P=\"Owner tyler, isolation test. Use ToolSearch to load the host session tools list_sessions and get_session_context. Then (1) call list_sessions with no arguments; (2) call",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
