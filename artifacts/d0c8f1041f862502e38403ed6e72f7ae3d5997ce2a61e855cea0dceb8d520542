@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-373e76b52855",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b",
+    "gateId": "toolu_01LSn3eRhEHbK2R55uy9KJZH",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/g0/probe && /opt/homebrew/bin/node - <<'EOF'\nconst fs = require('fs'); let s = fs.readFileSync('say.mjs','utf8');\ns = s.replace(\"const s = await c.call('subscribe', { channel: session });\\nconst chat = s.snapshot.state.defaultChat;\",\n\"let chat;\\nif (session.startsWith('ahp-chat:')) { chat = session; } else { const s = await c.call('subscribe', { channel: session }); chat = s.snapshot.state.defaultChat; }\");\nfs.writeFileSync('say.mjs', s);\nEOF\ngrep -n \"ahp-chat:'\" say.mjs\nBETABACK",
+  "escalated_at": "2026-12-16T19:22:07.711Z",
+  "due": "2026-12-16T19:22:07.711Z",
+  "fired_at": "2026-12-16T19:22:07.773Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01LSn3eRhEHbK2R55uy9KJZH (tool-confirmation) on ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-373e76b52855 --by <hand>. command: cd ~/ahpd-spike/g0/probe && /opt/homebrew/bin/node - <<'EOF'\nconst fs = require('fs'); let s = fs.readFileSync('say.mjs','utf8');\ns = s.replace(\"const s = await c.call('subscribe', { channel: session ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
