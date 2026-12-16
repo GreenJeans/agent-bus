@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-528617a4a6cf",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/c4d862cb-2167-47b5-ab40-6ce5cd4850f5",
+    "turnId": "1d5138d0-5344-45f9-9b3d-3d2cb616fd71",
+    "gateId": "toolu_01CMf1FJmNjPFJXEAMdtXQqJ",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\nimport re,glob\nsubs = [\n ('kb/ahp-protocol-notes.md', '../reference/architecture.md#remote-hosts', '../reference/broker-architecture.md#remote-hosts'),\n ('reference/broker-architecture.md', '../README.md#remote-machines-v3-opt-in', 'broker.md#remote-machines-v3-opt-in'),\n ('reference/broker.md', '(architecture.md#the-hook-snapshot)', '(broker-architecture.md#the-hook-snapshot)'),\n ('reference/workflows.md', '(architecture.md#tests)', '(broker-architecture.md#tests)'),\n]\nlog=[]\n",
+  "escalated_at": "2026-12-16T15:43:43.738Z",
+  "due": "2026-12-16T15:43:43.738Z",
+  "fired_at": "2026-12-16T15:43:43.784Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01CMf1FJmNjPFJXEAMdtXQqJ (tool-confirmation) on ahp-session:/c4d862cb-2167-47b5-ab40-6ce5cd4850f5 turn 1d5138d0-5344-45f9-9b3d-3d2cb616fd71. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-528617a4a6cf --by <hand>. command: python3 - <<'EOF'\nimport re,glob\nsubs = [\n ('kb/ahp-protocol-notes.md', '../reference/architecture.md#remote-hosts', '../reference/broker-architecture.md#remote-hosts'),\n ('reference/broker-architectu",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
