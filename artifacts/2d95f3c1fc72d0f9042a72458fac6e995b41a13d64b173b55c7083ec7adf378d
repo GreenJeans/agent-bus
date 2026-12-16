@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-e2d6ba41730b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01KHHF5pyuDmtMFvSdm2LeHy",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: sed -i",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g0/probe && sed -i '' \"s/c.call('x-ahpd\\/agents\\/put', { id: r.id, record: r })/c.call('x-ahpd\\/agents\\/put', r)/\" p2-putagents.mjs && /opt/homebrew/bin/node p2-putagents.mjs 2>&1 | head -80; ls ~/ahpd-spike/g0/xdg/ahpd/agents",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g0/probe && sed -i '' \"s/c.call('x-ahpd\\/agents\\/put', { id: r.id, record: r })/c.call('x-ahpd\\/agents\\/put', r)/\" p2-putagents.mjs && /opt/homebrew/bin/node p2-putagents.mjs 2>&1 | head -80; ls ~/ahpd-spike/g0/xdg/ahpd/agents",
+  "escalated_at": "2026-12-16T18:50:06.855Z",
+  "due": "2026-12-16T18:50:08.977Z",
+  "fired_at": "2026-12-16T18:50:08.984Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01KHHF5pyuDmtMFvSdm2LeHy (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T18:50:06.855Z (2s ago). why uncovered: forbidden: sed -i. exact gate text:\ncd ~/ahpd-spike/g0/probe && sed -i '' \"s/c.call('x-ahpd\\/agents\\/put', { id: r.id, record: r })/c.call('x-ahpd\\/agents\\/put', r)/\" p2-putagents.mjs && /opt/homebrew/bin/node p2-putagents.mjs 2>&1 | head -80; ls ~/ahpd-spike/g0/xdg/ahpd/agents\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01KHHF5pyuDmtMFvSdm2LeHy (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01KHHF5pyuDmtMFvSdm2LeHy",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01KHHF5pyuDmtMFvSdm2LeHy"
+    }
+  ]
+}
