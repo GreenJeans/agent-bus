@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-019b6fb1c258",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105",
+    "turnId": "b1b32a26-c22d-4610-bcc0-5961c0de7476",
+    "gateId": "toolu_01YUmmEw41aEj8QWWb9SwWkV",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "grep -n -i \"unittest\\|python3 -m\\|pytest\" README.md GATE-EVENT-LEG.md | head; for py in /usr/bin/python3 /opt/homebrew/bin/python3; do echo \"== $py\"; $py -m unittest discover -s tests 2>&1 | tail -4; done",
+  "escalated_at": "2026-12-16T11:45:16.787Z",
+  "due": "2026-12-16T11:45:16.787Z",
+  "fired_at": "2026-12-16T11:45:16.838Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01YUmmEw41aEj8QWWb9SwWkV (tool-confirmation) on ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105 turn b1b32a26-c22d-4610-bcc0-5961c0de7476. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-019b6fb1c258 --by <hand>. command: grep -n -i \"unittest\\|python3 -m\\|pytest\" README.md GATE-EVENT-LEG.md | head; for py in /usr/bin/python3 /opt/homebrew/bin/python3; do echo \"== $py\"; $py -m unittest discover -s tests 2>&1 | tail -4; ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
