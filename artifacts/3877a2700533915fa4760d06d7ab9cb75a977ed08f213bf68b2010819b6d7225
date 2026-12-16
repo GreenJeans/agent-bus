@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-3d881a9ed725",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b635a66d-61e4-45e5-ab26-34f4d8c3edae",
+    "turnId": "194bd03f-0588-44ab-b5e6-c43a1f1d1a0d",
+    "gateId": "toolu_01BPgUm7m5QDZbCpXqRsLiN6",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/room-instantiator && export PATH=/opt/homebrew/bin:$PATH; M=agent-mesh/mcp-servers/agent-mesh; F=(--spec proof/room-spec.json --descriptor proof/descriptors/chair.json --descriptor proof/descriptors/deliberate.json --descriptor proof/descriptors/verify.json --descriptor proof/descriptors/compile.json --sets-root proof/sets --host-profile $M/rooms/hosts/keel.json); node $M/dist/room-cli.js plan $F > evidence/proof-plan.json; echo exit $?; python3 -c \"\nimport json;d=json.load(",
+  "escalated_at": "2026-12-16T09:01:16.756Z",
+  "due": "2026-12-16T09:01:16.756Z",
+  "fired_at": "2026-12-16T09:01:16.799Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01BPgUm7m5QDZbCpXqRsLiN6 (tool-confirmation) on ahp-session:/b635a66d-61e4-45e5-ab26-34f4d8c3edae turn 194bd03f-0588-44ab-b5e6-c43a1f1d1a0d. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-3d881a9ed725 --by <hand>. command: cd ~/ahpd-spike/work/room-instantiator && export PATH=/opt/homebrew/bin:$PATH; M=agent-mesh/mcp-servers/agent-mesh; F=(--spec proof/room-spec.json --descriptor proof/descriptors/chair.json --descripto",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
