@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-f418c881a5e4",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5",
+    "turnId": "387b5a7e-ca0a-4fa7-ab50-df7809f090c8",
+    "gateId": "toolu_014n6zHkuciSCz8cpCBSgiBc",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv11-ahpclient/agent-mesh && git add -A && git status --short && git -c user.email=1087709+GreenJeans@users.noreply.github.com -c user.name=GreenJeans commit -q -F - <<'EOF'\nF-TV-11: AHP read client for traceview (+ F-TV-13 package-local truth fixture)\n\nREAD-only AHP collector filling Observation.activity (\u00a717, AHP-CLIENT-SPEC-2026-12-15).\n\n- traceview/ahpclient.py: VM-side producer (python3 -m traceview.ahpclient\n  snapshot) over ahp-devtunnel-cli READ verbs only (sessions ",
+  "escalated_at": "2026-12-16T16:06:26.363Z",
+  "due": "2026-12-16T16:06:26.363Z",
+  "fired_at": "2026-12-16T16:06:26.415Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_014n6zHkuciSCz8cpCBSgiBc (tool-confirmation) on ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5 turn 387b5a7e-ca0a-4fa7-ab50-df7809f090c8. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-f418c881a5e4 --by <hand>. command: cd ~/ahpd-spike/work/tv11-ahpclient/agent-mesh && git add -A && git status --short && git -c user.email=1087709+GreenJeans@users.noreply.github.com -c user.name=GreenJeans commit -q -F - <<'EOF'\nF-TV-",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
