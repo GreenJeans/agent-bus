@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-3b67e99a38d9",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Sgvr6mew9gRHEK1UzxpezG",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4a32c27-52d2-4314-b7c1-6da241636699"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: open",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'\np='tools/traceview-e2e/README.md'\ns=open(p).read()\nold=\"| T18 | F-TV-12: the real proving-room convene record reads end to end (roster as opened, verified turns, record state CONVENED), and its wake caveat is visible outside the fold | browser |\\n\"\nnew=old+\"\"\"| V1 | F-TV-15: on every surface the Now lead is the first section, holds no entity row, counts every open gate and live room, and its links land on rows | browser |\n| V2 | F-TV-15: working / gated / idle signifiers differ in computed shape and colour, and each claim carries evidence with an age | browser |\n| V3 | F-TV-15: the proving room's card: question, mode \u2192 outcome, one lifespan tick per turn, window text, progress, roster with role badges, tuples and inline output tails (`evidence/render-room-card-1280.png`) | browser |\n| V4 | F-TV-15: closed rooms are history: collapsed, closed lifespan with outcome, folded output; live / history / definitions registers differ visibly | browser |\n| V5 | F-TV-15: no surface carries `capabilities.gate_answer`, so no surface renders a form, a button or an answer control | browser |\n| V6 | F-TV-15: the conjunctive rule on saved documents (`render --doc --html`): class + flag gives one disclosure-guarded control bound to gate id and command hash; a missing flag or a null class gives the identical plain gate row (`evidence/render-gate-control-1280.png`) | browser |\n| V7 | F-TV-15: the Panel actions section follows Now and lists action records newest first with results as recorded | browser |\n| V8 | F-TV-15: screenshots `evidence/render-now-{390,1280}.png`; no horizontal overflow on the served page or the contract page | browser |\n\"\"\"\nassert old in s; s=s.replace(old,new)\nold=\"- The dwell section has\"\nnew=\"- The Now lead is `section[data-section=\\\"now\\\"]` and comes first; it carries `[data-now-item]` links, never `[data-entity]` rows (F-TV-15, tested in `tests/render.spec.ts`).\\n\"+old\ns=s.replace(old,new,1)\nopen(p,'w').write(s)\nEOF\ngit checkout -- tools/traceview-e2e/evidence && rm -f tools/traceview-e2e/evidence/render-*.png && git status --short",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'\np='tools/traceview-e2e/README.md'\ns=open(p).read()\nold=\"| T18 | F-TV-12: the real proving-room convene record reads end to end (roster as opened, verified turns, record state CONVENED), and its wake caveat is visible outside the fold | browser |\\n\"\nnew=old+\"\"\"| V1 | F-TV-15: on every surface the Now lead is the first section, holds no entity row, counts every open gate and live room, and its links land on rows | browser |\n| V2 | F-TV-15: working / gated / idle signifiers differ in computed shape and colour, and each claim carries evidence with an age | browser |\n| V3 | F-TV-15: the proving room's card: question, mode \u2192 outcome, one lifespan tick per turn, window text, progress, roster with role badges, tuples and inline output tails (`evidence/render-room-card-1280.png`) | browser |\n| V4 | F-TV-15: closed rooms are history: collapsed, closed lifespan with outcome, folded output; live / history / definitions registers differ visibly | browser |\n| V5 | F-TV-15: no surface carries `capabilities.gate_answer`, so no surface renders a form, a button or an answer control | browser |\n| V6 | F-TV-15: the conjunctive rule on saved documents (`render --doc --html`): class + flag gives one disclosure-guarded control bound to gate id and command hash; a missing flag or a null class gives the identical plain gate row (`evidence/render-gate-control-1280.png`) | browser |\n| V7 | F-TV-15: the Panel actions section follows Now and lists action records newest first with results as recorded | browser |\n| V8 | F-TV-15: screenshots `evidence/render-now-{390,1280}.png`; no horizontal overflow on the served page or the contract page | browser |\n\"\"\"\nassert old in s; s=s.replace(old,new)\nold=\"- The dwell section has\"\nnew=\"- The Now lead is `section[data-section=\\\"now\\\"]` and comes first; it carries `[data-now-item]` links, never `[data-entity]` rows (F-TV-15, tested in `tests/render.spec.ts`).\\n\"+old\ns=s.replace(old,new,1)\nopen(p,'w').write(s)\nEOF\ngit checkout -- tools/traceview-e2e/evidence && rm -f tools/traceview-e2e/evidence/render-*.png && git status --short",
+  "escalated_at": "2026-12-16T20:43:21.810Z",
+  "due": "2026-12-16T20:43:27.213Z",
+  "fired_at": "2026-12-16T20:43:27.214Z",
+  "age_s": 5,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 gate toolu_01Sgvr6mew9gRHEK1UzxpezG (tool-confirmation) turn e4a32c27-52d2-4314-b7c1-6da241636699. opened 2026-12-16T20:43:21.810Z (5s ago). why uncovered: forbidden: open. exact gate text:\ncd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'\np='tools/traceview-e2e/README.md'\ns=open(p).read()\nold=\"| T18 | F-TV-12: the real proving-room convene record reads end to end (roster as opened, verified turns, record state CONVENED), and its wake caveat is visible outside the fold | browser |\\n\"\nnew=old+\"\"\"| V1 | F-TV-15: on every surface the Now lead is the first section, holds no entity row, counts every open gate and live room, and its links land on rows | browser |\n| V2 | F-TV-15: working / gated / idle signifiers differ in computed shape and colour, and each claim carries evidence with an age | browser |\n| V3 | F-TV-15: the proving room's card: question, mode \u2192 outcome, one lifespan tick per turn, window text, progress, roster with role badges, tuples and inline output tails (`evidence/render-room-card-1280.png`) | browser |\n| V4 | F-TV-15: closed rooms are history: collapsed, closed lifespan with outcome, folded output; live / history / definitions registers differ visibly | browser |\n| V5 | F-TV-15: no surface carries `capabilities.gate_answer`, so no surface renders a form, a button or an answer control | browser |\n| V6 | F-TV-15: the conjunctive rule on saved documents (`render --doc --html`): class + flag gives one disclosure-guarded control bound to gate id and command hash; a missing flag or a null class gives the identical plain gate row (`evidence/render-gate-control-1280.png`) | browser |\n| V7 | F-TV-15: the Panel actions section follows Now and lists action records newest first with results as recorded | browser |\n| V8 | F-TV-15: screenshots `evidence/render-now-{390,1280}.png`; no horizontal overflow on the served page or the contract page | browser |\n\"\"\"\nassert old in s; s=s.replace(old,new)\nold=\"- The dwell section has\"\nnew=\"- The Now lead is `section[data-section=\\\"now\\\"]` and comes first; it carries `[data-now-item]` links, never `[data-entity]` rows (F-TV-15, tested in `tests/render.spec.ts`).\\n\"+old\ns=s.replace(old,new,1)\nopen(p,'w').write(s)\nEOF\ngit checkout -- tools/traceview-e2e/evidence && rm -f tools/traceview-e2e/evidence/render-*.png && git status --short\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_01Sgvr6mew9gRHEK1UzxpezG (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
