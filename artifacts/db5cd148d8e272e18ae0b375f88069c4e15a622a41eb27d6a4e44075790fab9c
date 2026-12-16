@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-231c10c240f1",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_012RsLbXBwPs4V7Za5MUgNxv",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/g0",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g0; export PATH=/opt/homebrew/bin:$PATH; node node_modules/@ahpd/server/dist/main.js --help 2>&1 | sed -n '80,200p'; [ -n \"$CLAUDE_CODE_OAUTH_TOKEN\" ] && echo TOKEN_PRESENT",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g0; export PATH=/opt/homebrew/bin:$PATH; node node_modules/@ahpd/server/dist/main.js --help 2>&1 | sed -n '80,200p'; [ -n \"$CLAUDE_CODE_OAUTH_TOKEN\" ] && echo TOKEN_PRESENT",
+  "escalated_at": "2026-12-16T18:08:11.762Z",
+  "due": "2026-12-16T18:08:13.594Z",
+  "fired_at": "2026-12-16T18:08:13.595Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_012RsLbXBwPs4V7Za5MUgNxv (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T18:08:11.762Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/g0. exact gate text:\ncd ~/ahpd-spike/g0; export PATH=/opt/homebrew/bin:$PATH; node node_modules/@ahpd/server/dist/main.js --help 2>&1 | sed -n '80,200p'; [ -n \"$CLAUDE_CODE_OAUTH_TOKEN\" ] && echo TOKEN_PRESENT\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_012RsLbXBwPs4V7Za5MUgNxv (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
