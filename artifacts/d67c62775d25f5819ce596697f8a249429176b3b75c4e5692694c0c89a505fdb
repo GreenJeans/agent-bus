@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-0fdbdcc5626f",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/d823644c-5d67-445e-ae81-59cb072c9990",
+    "turnId": "79677a86-9998-482f-97c2-ff2415d7cde1",
+    "gateId": "toolu_01SeYX589UmQvW4ngEZ16zX3",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "L=/Applications/Antigravity.app/Contents/Resources/bin/language_server; ( $L --help 2>&1 & p=$!; sleep 8; kill $p 2>/dev/null ) | head -120 | cut -c1-200",
+  "escalated_at": "2026-12-16T06:49:26.341Z",
+  "due": "2026-12-16T06:54:26.341Z",
+  "fired_at": "2026-12-16T06:54:26.343Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01SeYX589UmQvW4ngEZ16zX3 (tool-confirmation) on ahp-session:/d823644c-5d67-445e-ae81-59cb072c9990 turn 79677a86-9998-482f-97c2-ff2415d7cde1. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-0fdbdcc5626f --by <hand>. command: L=/Applications/Antigravity.app/Contents/Resources/bin/language_server; ( $L --help 2>&1 & p=$!; sleep 8; kill $p 2>/dev/null ) | head -120 | cut -c1-200",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
