@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-51f3462b2d80",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01YaRm48PEBE7oyd7H4MRa3S",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: for",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && git branch -r | head -50; for b in $(git branch -r | grep -v HEAD); do git ls-tree -r --name-only $b 2>/dev/null | grep -i ahpclient | sed \"s|^|$b: |\" | head -5; done",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && git branch -r | head -50; for b in $(git branch -r | grep -v HEAD); do git ls-tree -r --name-only $b 2>/dev/null | grep -i ahpclient | sed \"s|^|$b: |\" | head -5; done",
+  "escalated_at": "2026-12-16T19:15:26.731Z",
+  "due": "2026-12-16T19:15:28.645Z",
+  "fired_at": "2026-12-16T19:15:28.648Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_01YaRm48PEBE7oyd7H4MRa3S (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T19:15:26.731Z (1s ago). why uncovered: command not in envelope: for. exact gate text:\ncd ~/ahpd-spike/work/tv18-library/agent-mesh && git branch -r | head -50; for b in $(git branch -r | grep -v HEAD); do git ls-tree -r --name-only $b 2>/dev/null | grep -i ahpclient | sed \"s|^|$b: |\" | head -5; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01YaRm48PEBE7oyd7H4MRa3S (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01YaRm48PEBE7oyd7H4MRa3S",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01YaRm48PEBE7oyd7H4MRa3S"
+    }
+  ]
+}
