@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-84ecceed649e",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01AUKFi3JeqNc7GwWac1YEsj",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: file_path\":",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "{\n  \"file_path\": \"/Users/tylermorita/ahpd-spike/g0/probe/gsay.mjs\",\n  \"content\": \"// usage: node gsay.mjs <who> <groupSessionUri> <botSlugToWaitFor|-> <text> [timeoutSec]\\nimport { connect, out, uuid } from './ahp.mjs';\\nconst [who, group, bot, text, tsec = '300'] = process.argv.slice(2);\\nconst c = await connect(who);\\nconst s = await c.call('subscribe', { channel: group });\\nconst chat = s.snapshot.state.defaultChat;\\nawait c.call('subscribe', { channel: chat });\\nconst turnId = uuid();\\nconst t0 = new Date().toISOString();\\nc.dispatch(chat, { type: 'chat/turnStarted', turnId, startedAt: t0, message: { text, origin: { kind: 'user' } } });\\nconsole.log(`posted ${t0} turn=${turnId}`);\\nif (bot === '-') { await new Promise(r => setTimeout(r, 1500)); c.close(); process.exit(0); }\\nconst hit = await Promise.race([\\n  c.waitFor((m) => {\\n    const a = m.params?.action; if (!a || m.params.channel !== chat) return false;\\n    const who = a._meta?.['ahpd.participant'] ?? a.message?._meta?.['ahpd.participant'];\\n    return a.type === 'chat/turnStarted' && a.turnId !== turnId && JSON.stringify(who ?? '').includes(`bot:${bot}`);\\n  }, Number(tsec) * 1000).catch(() => null),\\n]);\\nout('bot post', hit ? { at: new Date().toISOString(), text: hit.params.action.message?.text, meta: hit.params.action._meta } : 'TIMEOUT');\\nc.close(); process.exit(0);\\n\"\n}",
+  "gate_text_truncated": false,
+  "command_shape": "{\n  \"file_path\": \"/Users/tylermorita/ahpd-spike/g0/probe/gsay.mjs\",\n  \"content\": \"// usage: node gsay.mjs <who> <groupSessionUri> <botSlugToWaitFor|-> <text> [timeoutSec]\\nimport { connect, out, uuid } from './ahp.mjs';\\nconst [who, group, bot, text, tsec = '300'] = process.argv.slice(2);\\nconst c = await connect(who);\\nconst s = await c.call('subscribe', { channel: group });\\nconst chat = s.snapshot.state.defaultChat;\\nawait c.call('subscribe', { channel: chat });\\nconst turnId = uuid();\\nconst t0 = new Date().toISOString();\\nc.dispatch(chat, { type: 'chat/turnStarted', turnId, startedAt: t0, message: { text, origin: { kind: 'user' } } });\\nconsole.log(`posted ${t0} turn=${turnId}`);\\nif (bot === '-') { await new Promise(r => setTimeout(r, 1500)); c.close(); process.exit(0); }\\nconst hit = await Promise.race([\\n  c.waitFor((m) => {\\n    const a = m.params?.action; if (!a || m.params.channel !== chat) return false;\\n    const who = a._meta?.['ahpd.participant'] ?? a.message?._meta?.['ahpd.participant'];\\n    return a.type === 'chat/turnStarted' && a.turnId !== turnId && JSON.stringify(who ?? '').includes(`bot:${bot}`);\\n  }, Number(tsec) * 1000).catch(() => null),\\n]);\\nout('bot post', hit ? { at: new Date().toISOString(), text: hit.params.action.message?.text, meta: hit.params.action._meta } : 'TIMEOUT');\\nc.close(); process.exit(0);\\n\"\n}",
+  "escalated_at": "2026-12-16T19:08:04.368Z",
+  "due": "2026-12-16T19:08:08.377Z",
+  "fired_at": "2026-12-16T19:08:08.379Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01AUKFi3JeqNc7GwWac1YEsj (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T19:08:04.368Z (4s ago). why uncovered: command not in envelope: file_path\":. exact gate text:\n{\n  \"file_path\": \"/Users/tylermorita/ahpd-spike/g0/probe/gsay.mjs\",\n  \"content\": \"// usage: node gsay.mjs <who> <groupSessionUri> <botSlugToWaitFor|-> <text> [timeoutSec]\\nimport { connect, out, uuid } from './ahp.mjs';\\nconst [who, group, bot, text, tsec = '300'] = process.argv.slice(2);\\nconst c = await connect(who);\\nconst s = await c.call('subscribe', { channel: group });\\nconst chat = s.snapshot.state.defaultChat;\\nawait c.call('subscribe', { channel: chat });\\nconst turnId = uuid();\\nconst t0 = new Date().toISOString();\\nc.dispatch(chat, { type: 'chat/turnStarted', turnId, startedAt: t0, message: { text, origin: { kind: 'user' } } });\\nconsole.log(`posted ${t0} turn=${turnId}`);\\nif (bot === '-') { await new Promise(r => setTimeout(r, 1500)); c.close(); process.exit(0); }\\nconst hit = await Promise.race([\\n  c.waitFor((m) => {\\n    const a = m.params?.action; if (!a || m.params.channel !== chat) return false;\\n    const who = a._meta?.['ahpd.participant'] ?? a.message?._meta?.['ahpd.participant'];\\n    return a.type === 'chat/turnStarted' && a.turnId !== turnId && JSON.stringify(who ?? '').includes(`bot:${bot}`);\\n  }, Number(tsec) * 1000).catch(() => null),\\n]);\\nout('bot post', hit ? { at: new Date().toISOString(), text: hit.params.action.message?.text, meta: hit.params.action._meta } : 'TIMEOUT');\\nc.close(); process.exit(0);\\n\"\n}\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01AUKFi3JeqNc7GwWac1YEsj (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
