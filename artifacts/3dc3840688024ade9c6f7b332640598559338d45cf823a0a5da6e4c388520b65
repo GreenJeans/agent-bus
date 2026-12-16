@@ -1,0 +1,10 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 gate toolu_01B2ct8rCLUTaEyhw2N5BLqL (tool-confirmation) turn 1998ddbc-b115-471d-8e9c-7057f31e8252. opened 2026-12-16T18:09:18.152Z (1s ago). why uncovered: path outside workdir: /th. exact gate text:
+python3 - <<'EOF'
+p='traceview/cli.py'
+s=open(p).read()
+s=s.replace("""            '<th>participation (from turns)</th><th>session (AHP)</th><th>seat record</th></tr></thead><tbody>%s</tbody></table>'""","""            '<th>participation (from turns)</th><th>session (AHP)</th><th>seat record</th></tr></thead>'
+            '<tbody>%s</tbody></table>'""")
+open(p,'w').write(s)
+EOF
+mkdir -p traceview/tests/fixtures/ahp/rooms/room-20261216-proving-01 && cp traceview/tests/fixtures/rooms/room-20261216-proving-01/convene-record.json traceview/tests/fixtures/ahp/rooms/room-20261216-proving-01/ && git rm -q traceview/tests/fixtures/ahp/rooms/panel-w0001.json && ls -R traceview/tests/fixtures/ahp/rooms; cat traceview/tests/fixtures/ahp/config.json
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_01B2ct8rCLUTaEyhw2N5BLqL (keyed ticket)
