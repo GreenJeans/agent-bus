@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-f391d8ff9882",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "turnId": "0c8972f7-a324-4cd8-9702-b7084c063868",
+    "gateId": "toolu_016frpBZtngfoWE5TdChN81J",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'\np='traceview/library_catalog.py'; s=open(p).read()\nold='''    \"snapshot_excludes\": [],\n'''\ns=s.replace(old,'''    \"snapshot_excludes\": [],\n    # Files the package sync itself writes into the snapshot (not copied from the home):\n    # never counted as snapshot-only drift.\n    \"snapshot_generated\": [\"SKILL.md\", \"skill.yaml\"],\n''')\nold='''    excl = pcfg[\"snapshot_excludes\"]\n    hf = {r for r in home_files if not any(fnmatch.fnmatch(",
+  "escalated_at": "2026-12-16T20:34:30.380Z",
+  "due": "2026-12-16T20:34:30.380Z",
+  "fired_at": "2026-12-16T20:34:30.472Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_016frpBZtngfoWE5TdChN81J (tool-confirmation) on ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 turn 0c8972f7-a324-4cd8-9702-b7084c063868. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-f391d8ff9882 --by <hand>. command: cd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'\np='traceview/library_catalog.py'; s=open(p).read()\nold='''    \"snapshot_excludes\": [],\n'''\ns=s.replace(old,'''    \"snapshot_excludes\":",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
