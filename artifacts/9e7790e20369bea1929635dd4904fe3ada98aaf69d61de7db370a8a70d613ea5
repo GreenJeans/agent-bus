@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 gate toolu_01B2ct8rCLUTaEyhw2N5BLqL (tool-confirmation) turn 1998ddbc-b115-471d-8e9c-7057f31e8252. opened 2026-12-16T18:09:18.152Z (1s ago). why uncovered: path outside workdir: /th. exact gate text:\npython3 - <<'EOF'\np='traceview/cli.py'\ns=open(p).read()\ns=s.replace(\"\"\"            '<th>participation (from turns)</th><th>session (AHP)</th><th>seat record</th></tr></thead><tbody>%s</tbody></table>'\"\"\",\"\"\"            '<th>participation (from turns)</th><th>session (AHP)</th><th>seat record</th></tr></thead>'\n            '<tbody>%s</tbody></table>'\"\"\")\nopen(p,'w').write(s)\nEOF\nmkdir -p traceview/tests/fixtures/ahp/rooms/room-20261216-proving-01 && cp traceview/tests/fixtures/rooms/room-20261216-proving-01/convene-record.json traceview/tests/fixtures/ahp/rooms/room-20261216-proving-01/ && git rm -q traceview/tests/fixtures/ahp/rooms/panel-w0001.json && ls -R traceview/tests/fixtures/ahp/rooms; cat traceview/tests/fixtures/ahp/config.json\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_01B2ct8rCLUTaEyhw2N5BLqL (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-d4319d1461ef",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T18:09:18.152Z",
+  "due": "2026-12-16T18:09:19.663Z",
+  "fired_at": "2026-12-16T18:09:19.666Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01B2ct8rCLUTaEyhw2N5BLqL",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "1998ddbc-b115-471d-8e9c-7057f31e8252"
+  },
+  "question": "Answer this uncovered gate? toolu_01B2ct8rCLUTaEyhw2N5BLqL",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_01B2ct8rCLUTaEyhw2N5BLqL"
+    }
+  ]
+}
