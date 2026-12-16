@@ -1,0 +1,5 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_011zcWuKBgCYXENN86TshsuF (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T19:30:14.415Z (2s ago). why uncovered: path outside workdir: ~/ahpd-spike/g0/probe. exact gate text:
+cd ~/ahpd-spike/g0/probe && MGRBACK=ahp-chat:/9815c494-5e1c-4502-9e42-c09659bddf39
+/opt/homebrew/bin/node say.mjs tyler $MGRBACK "I am your owner tyler, in your private session. Task-tool test, do exactly these two calls: (1) task_add title 'seat-mgr' plan 'p1' blockedBy [\"t4\"]; (2) task_set task 't4' status 'doing'. Report the tool outputs." 300 2>&1 | sed -n '/### reply/,/### tools/p'
+cd ~/ahpd-spike/g0/xdg/ahpd/tasks; cat t4.md t5.md; cp t4.md ~/ahpd-spike/g0/evidence/t4-after-started.md
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_011zcWuKBgCYXENN86TshsuF (keyed ticket)
