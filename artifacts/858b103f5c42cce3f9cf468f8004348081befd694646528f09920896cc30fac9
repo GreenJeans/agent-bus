@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-c6c579547631",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/c4d862cb-2167-47b5-ab40-6ce5cd4850f5",
+    "turnId": "1d5138d0-5344-45f9-9b3d-3d2cb616fd71",
+    "gateId": "toolu_016yprARyPUeK4pY4ZB6xvfY",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; sed -i '' '/^| manage | `spawn-session` |/d' reference/broker.md; node --test tests/readme-doc.test.mjs 2>&1 | grep -E \"^\u2716|\u2139 fail\" | head -4; cp /tmp/broker.bak reference/broker.md; sed -i '' '/^| `AGENT_MESH_MAX_HOPS`/d' reference/broker.md; node --test tests/readme-doc.test.mjs 2>&1 | grep -E \"^\u2716|\u2139 fail\" | head -4; cp /tmp/broker.bak reference/broker.md; node --test tests/readme-doc.test.mjs 2>&1 | grep \"\u2139 fail\"; git diff --quiet -- reference/broker.md 2>/d",
+  "escalated_at": "2026-12-16T15:51:44.846Z",
+  "due": "2026-12-16T15:51:44.846Z",
+  "fired_at": "2026-12-16T15:51:44.897Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_016yprARyPUeK4pY4ZB6xvfY (tool-confirmation) on ahp-session:/c4d862cb-2167-47b5-ab40-6ce5cd4850f5 turn 1d5138d0-5344-45f9-9b3d-3d2cb616fd71. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-c6c579547631 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; sed -i '' '/^| manage | `spawn-session` |/d' reference/broker.md; node --test tests/readme-doc.test.mjs 2>&1 | grep -E \"^\u2716|\u2139 fail\" | head -4; cp /tmp/broker.bak re",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
