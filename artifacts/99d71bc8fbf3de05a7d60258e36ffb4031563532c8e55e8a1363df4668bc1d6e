@@ -1,0 +1,15 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_011C1QQyPYBbyQ6NFbnSky6e (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T18:36:04.733Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/g0/probe. exact gate text:
+cd ~/ahpd-spike/g0/probe && cat > p0-init.mjs <<'EOF'
+import { connect, out } from './ahp.mjs';
+const c = await connect('root');
+const r = c.init;
+out('init keys', Object.keys(r));
+out('meta keys', Object.keys(r._meta ?? {}));
+out('methods', r._meta?.['ahpd.methods']?.map?.(m => m.method ?? m) ?? r._meta?.['ahpd.methods']);
+out('channels', r._meta?.['ahpd.channels']);
+const s = await c.call('listSessions', {});
+out('listSessions', s);
+c.close(); process.exit(0);
+EOF
+/opt/homebrew/bin/node p0-init.mjs 2>&1 | head -150
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_011C1QQyPYBbyQ6NFbnSky6e (keyed ticket)
