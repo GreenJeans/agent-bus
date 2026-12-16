@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-69e4294b635d",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_0111etwQ3i7yTqTioeRzVR6K",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /ahpd-spike/g0",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "G=~/ahpd-spike/g0; grep -n \"11:33:4[89]\\|11:33:5\" $G/evidence/daemon.out | cut -c1-400 | head -20; echo ----; $G/ahpd-g0 audit --since 30m 2>&1 | grep -iE \"task|plan\" | head -10; echo; $G/ahpd-g0 audit --since 30m 2>&1 | tail -5 | cut -c1-300",
+  "gate_text_truncated": false,
+  "command_shape": "G=~/ahpd-spike/g0; grep -n \"11:33:4[89]\\|11:33:5\" $G/evidence/daemon.out | cut -c1-400 | head -20; echo ----; $G/ahpd-g0 audit --since 30m 2>&1 | grep -iE \"task|plan\" | head -10; echo; $G/ahpd-g0 audit --since 30m 2>&1 | tail -5 | cut -c1-300",
+  "escalated_at": "2026-12-16T19:34:06.646Z",
+  "due": "2026-12-16T19:34:10.175Z",
+  "fired_at": "2026-12-16T19:34:10.177Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_0111etwQ3i7yTqTioeRzVR6K (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T19:34:06.646Z (3s ago). why uncovered: path outside workdir: /ahpd-spike/g0. exact gate text:\nG=~/ahpd-spike/g0; grep -n \"11:33:4[89]\\|11:33:5\" $G/evidence/daemon.out | cut -c1-400 | head -20; echo ----; $G/ahpd-g0 audit --since 30m 2>&1 | grep -iE \"task|plan\" | head -10; echo; $G/ahpd-g0 audit --since 30m 2>&1 | tail -5 | cut -c1-300\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_0111etwQ3i7yTqTioeRzVR6K (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_0111etwQ3i7yTqTioeRzVR6K",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_0111etwQ3i7yTqTioeRzVR6K"
+    }
+  ]
+}
