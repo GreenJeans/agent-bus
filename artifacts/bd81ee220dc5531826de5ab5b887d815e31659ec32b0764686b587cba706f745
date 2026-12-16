@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-d77cdd22e076",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01ScqkcUgk8x6zB6C9FkgpMy",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4a32c27-52d2-4314-b7c1-6da241636699"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: import",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv15-render/repo/tools/traceview-e2e && export PATH=/opt/homebrew/bin:$PATH && cat > .clip.mjs <<'EOF'\nimport { chromium } from '@playwright/test';\nconst [,, file, outp, y, h, sel] = process.argv;\nconst b = await chromium.launch();\nconst p = await b.newPage({ viewport: { width: 1280, height: 900 } });\nawait p.goto('file://' + file);\nlet top = Number(y);\nif (sel) top = await p.evaluate((s) => document.querySelector(s).getBoundingClientRect().top + scrollY, sel);\nawait p.screenshot({ path: outp, fullPage: true, clip: { x: 0, y: top, width: 1280, height: Number(h) } });\nawait b.close();\nEOF\nnode .clip.mjs ~/ahpd-spike/work/tv15-render/scratch/ahp.html ~/ahpd-spike/work/tv15-render/scratch/c1.png 0 900",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv15-render/repo/tools/traceview-e2e && export PATH=/opt/homebrew/bin:$PATH && cat > .clip.mjs <<'EOF'\nimport { chromium } from '@playwright/test';\nconst [,, file, outp, y, h, sel] = process.argv;\nconst b = await chromium.launch();\nconst p = await b.newPage({ viewport: { width: 1280, height: 900 } });\nawait p.goto('file://' + file);\nlet top = Number(y);\nif (sel) top = await p.evaluate((s) => document.querySelector(s).getBoundingClientRect().top + scrollY, sel);\nawait p.screenshot({ path: outp, fullPage: true, clip: { x: 0, y: top, width: 1280, height: Number(h) } });\nawait b.close();\nEOF\nnode .clip.mjs ~/ahpd-spike/work/tv15-render/scratch/ahp.html ~/ahpd-spike/work/tv15-render/scratch/c1.png 0 900",
+  "escalated_at": "2026-12-16T20:27:05.881Z",
+  "due": "2026-12-16T20:27:10.063Z",
+  "fired_at": "2026-12-16T20:27:10.068Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 gate toolu_01ScqkcUgk8x6zB6C9FkgpMy (tool-confirmation) turn e4a32c27-52d2-4314-b7c1-6da241636699. opened 2026-12-16T20:27:05.881Z (4s ago). why uncovered: command not in envelope: import. exact gate text:\ncd ~/ahpd-spike/work/tv15-render/repo/tools/traceview-e2e && export PATH=/opt/homebrew/bin:$PATH && cat > .clip.mjs <<'EOF'\nimport { chromium } from '@playwright/test';\nconst [,, file, outp, y, h, sel] = process.argv;\nconst b = await chromium.launch();\nconst p = await b.newPage({ viewport: { width: 1280, height: 900 } });\nawait p.goto('file://' + file);\nlet top = Number(y);\nif (sel) top = await p.evaluate((s) => document.querySelector(s).getBoundingClientRect().top + scrollY, sel);\nawait p.screenshot({ path: outp, fullPage: true, clip: { x: 0, y: top, width: 1280, height: Number(h) } });\nawait b.close();\nEOF\nnode .clip.mjs ~/ahpd-spike/work/tv15-render/scratch/ahp.html ~/ahpd-spike/work/tv15-render/scratch/c1.png 0 900\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_01ScqkcUgk8x6zB6C9FkgpMy (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
