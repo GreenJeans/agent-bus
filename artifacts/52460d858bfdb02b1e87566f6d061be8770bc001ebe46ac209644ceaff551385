@@ -1,0 +1,175 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_01EJYfYGDRsyfD8b4wBdKRBV (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T19:41:51.928Z (3s ago). why uncovered: forbidden: kill. exact gate text:
+cd ~/ahpd-spike/work/tv18-library/agent-mesh/traceview/tests/fixtures && mkdir -p library && cd library && python3 - <<'EOF'
+import os
+F = {}
+F["README.md"] = """# Library fixture shelves (F-TV-18)
+
+Fixture roots for the library-catalog producer and the Library section.
+Layout mirrors the VM shelves (roots are config values in `config.json`):
+
+- `knowledge/BOOK-INDEX-AND-LOCUM-ROUTING-2026-12-13.md` - the book index, in the real
+  index's format (`###` domain classes, `| Title (`slug`) | Purchase |` rows, the medical
+  class as prose). Trimmed: a handful of rows, not the 77.
+- `library/INDEX.md` - the library INDEX.md (the creators table's Purchase / Boundaries columns).
+- `library/creators/<slug>/` - creator homes.
+- `custom-skills/<slug>/` - book packages (SKILL.md + chapters/), creator snapshots, and one
+  non-book skill (no chapters/) that the walk must not shelve.
+- `eval/` - a configured scan record outside the homes.
+
+Package text here is placeholder prose; nothing in it is loadable. Tests copy these roots to
+a temp dir, stamp mtimes (`tests/test_library.py`), and drop new sources in to prove discovery.
+`library-catalog.json` is the producer's output over these roots at the stamped mtimes (the
+e2e `library` surface reads it); `test_library` checks it is current.
+"""
+F["config.json"] = """{
+ "_note": "Library fixture deployment (F-TV-18): producer roots + the staged catalog the guest reads.",
+ "deployment": "library-fixture",
+ "sources": {
+  "library": {
+   "enabled": true,
+   "catalog": "library-catalog.json",
+   "producer": {
+    "creators_root": "library/creators",
+    "creators_index": "library/INDEX.md",
+    "book_index": "knowledge/BOOK-INDEX-AND-LOCUM-ROUTING-2026-12-13.md",
+    "custom_skills_root": "custom-skills",
+    "scan_records": ["eval/VETTING-*.md"]
+   }
+  }
+ }
+}
+"""
+F["knowledge/BOOK-INDEX-AND-LOCUM-ROUTING-2026-12-13.md"] = """# Book index + Locum routing rule
+
+Fixture copy in the index's format (trimmed).
+
+## Part 1 — The book index
+
+Every book converted through the book-to-skill pipeline, mapped to the
+work it has purchase on.
+
+### Decisions & judgment
+| Book (skill) | Purchase |
+|---|---|
+| Decisive (`decisive`) | A live choice with options on the table — widen, reality-test, tripwires |
+| Thinking in Bets (`thinking-in-bets`) | Reviewing a past decision; calibrating confidence; learning from outcomes |
+
+### Money & retirement — the finance shelf
+| Book (skill) | Purchase |
+|---|---|
+| The Simple Path to Wealth (`simple-path-to-wealth`) | Debt, saving, index investing, FI targets |
+
+**Shelf rule:** finance books disagree with each other by
+design. A finance tasking names the governing book.
+
+### Agents & AI engineering
+| Book (skill) | Purchase |
+|---|---|
+| AI Engineering (`ai-engineering`) | Foundation-model application design — evals, RAG vs finetune, inference |
+
+### Medical — GUARDED, not on the open shelf
+Andrews' Diseases of the Skin, StatPearls Dermatology. These live under
+the Medical Pro Kit's discipline (drafts validated by the clinician).
+Locum does NOT take medical taskings under this rule.
+
+## Part 2 — The routing rule
+
+**Trigger.** A panel is being convened over an artifact.
+
+### Not a class
+Prose under Part 2 headings is not an index entry.
+"""
+F["library/INDEX.md"] = """# The Source Library — combined catalog, separate collections
+
+## Creator collection
+
+| Source (package) | Purchase | Boundaries |
+|---|---|---|
+| Simon Willison (`simon-willison`) | LLM coding agents in daily practice; prompt-injection security | Declines as not-covered: model training/ML theory. Corpus: 3 fixture videos |
+| Index Only (`index-only-creator`) | A row with no home | none |
+
+## Book collection
+
+See the book index.
+"""
+sw = "library/creators/simon-willison/"
+F[sw + "BRAIN.md"] = """# Simon Willison — BRAIN
+
+Placeholder distilled positions (fixture).
+
+## Boundaries
+
+Declines as not-covered: model training and ML theory; stacks outside Python/JavaScript/SQL.
+
+## Positions
+
+- Verification stacks before trust.
+"""
+F[sw + "calibration.md"] = """# Calibration — simon-willison
+
+Verdict: PASS
+Date: 2026-12-16
+
+Fixture calibration record.
+"""
+F[sw + "CHANGELOG.md"] = """# Changelog — simon-willison
+
+## 2026-12-17 — two new talks catalogued
+## 2026-12-16 — initial distill (22 + 3 videos)
+## 2026-12-10 — Phase 1 catalog
+"""
+F[sw + "sources.md"] = """# Sources index
+
+| # | Video |
+|---|---|
+| 1 | https://www.youtube.com/watch?v=AAAAAAAAAA1 |
+| 2 | https://youtu.be/BBBBBBBBBB2 |
+| 3 | https://www.youtube.com/watch?v=CCCCCCCCCC3 |
+| 3b | https://www.youtube.com/watch?v=CCCCCCCCCC3 (duplicate link) |
+"""
+for i in (1, 2, 3):
+    F[sw + "transcripts/t%d.txt" % i] = "fixture transcript %d\n" % i
+F[sw + "playbooks/verification-stack.md"] = "# Verification stack\n\nPlaceholder.\n"
+# snapshot: same as home except BRAIN differs and one transcript missing
+snap = "custom-skills/simon-willison/"
+for k, v in list(F.items()):
+    if k.startswith(sw) and not k.endswith("t3.txt"):
+        F[snap + k[len(sw):]] = v
+F[snap + "BRAIN.md"] = F[sw + "BRAIN.md"].replace("Verification stacks before trust.", "Older position (pre-update).")
+# a bare creator home: nothing on record
+F["library/creators/ada-example/notes.md"] = "# Ada Example\n\nA home with no calibration, changelog, scan or snapshot.\n"
+F["eval/VETTING-CREATOR-DISTILL-2026-12-16.md"] = """# Vetting — creator-distill output
+
+Subject: `simon-willison` home and package.
+
+Verdict: PASS with advisories accepted on record
+Date: 2026-12-16
+"""
+def book(slug, title, boundary=None, yaml=None, chapters=2, prov=None, extra=""):
+    b = "custom-skills/%s/" % slug
+    body = "---\nname: %s\ndescription: placeholder fixture description\n---\n\n# %s\n\n%s\n" % (slug, title, extra)
+    if boundary:
+        body += "\n## Not for\n\n%s\n" % boundary
+    F[b + "SKILL.md"] = body
+    if yaml:
+        F[b + "skill.yaml"] = yaml
+    for i in range(1, chapters + 1):
+        F[b + "chapters/%02d.md" % i] = "# Chapter %d\n\nplaceholder\n" % i
+    if prov:
+        F[b + "PROVENANCE.md"] = prov
+book("decisive", "Decisive", boundary="Decisions already made and being reviewed (use thinking-in-bets).",
+     chapters=3, prov="---\nconverted_at: 2026-12-01\npipeline: book-to-skill v2\nedition: 2013 hardcover\n---\n\nConverted once per edition.\n")
+book("thinking-in-bets", "Thinking in Bets", yaml="name: thinking-in-bets\nnot_for: forward-looking forecasts (use superforecasting)\ninclude_in_prompt: true\n", chapters=2)
+book("simple-path-to-wealth", "The Simple Path to Wealth", chapters=1)
+book("andrews-diseases-of-the-skin", "Andrews' Diseases of the Skin", boundary="Clinical use outside the Medical Pro Kit discipline.", chapters=2)
+book("statpearls-dermatology-2024", "StatPearls Dermatology", chapters=1)
+book("unindexed-book", "Unindexed Book", boundary="Fixture: a converted package the index has not listed yet.", chapters=1)
+F["custom-skills/fleet-environment-core/SKILL.md"] = "---\nname: fleet-environment-core\nclass: guardrail\n---\n\n# Fleet environment core\n\nNot a book: no chapters/.\n"
+for k, v in F.items():
+    os.makedirs(os.path.dirname(k) or ".", exist_ok=True)
+    with open(k, "w", encoding="utf-8") as fh:
+        fh.write(v)
+print(len(F), "files")
+EOF
+find . -type f | sort
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01EJYfYGDRsyfD8b4wBdKRBV (keyed ticket)
