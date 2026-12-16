@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-2fc529562da5",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950",
+    "turnId": "3d47feed-0d62-494e-ae21-672d68f1eb5d",
+    "gateId": "toolu_01BnJcRjqiMwcviYX4K7n6rj",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/rubric-verify-r2/inputs\npython3 -I - <<'EOF'\nimport json\nm=json.load(open('instantiation-manifest.json'))\nfor k in ['kind','corr','corr_source','status','planned_at','room','wake','opened_at']:\n    print(k, json.dumps(m[k])[:300])\nprint('inputs',json.dumps(m['inputs'])[:600])\np=m['participants']; print(type(p),len(p))\nitems=p if isinstance(p,list) else list(p.values())\nfor x in items:\n    print({k:(str(v)[:90]) for k,v in x.items() if k in('seat','participan",
+  "escalated_at": "2026-12-16T18:18:05.729Z",
+  "due": "2026-12-16T18:18:05.729Z",
+  "fired_at": "2026-12-16T18:18:05.783Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01BnJcRjqiMwcviYX4K7n6rj (tool-confirmation) on ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 turn 3d47feed-0d62-494e-ae21-672d68f1eb5d. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-2fc529562da5 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/rubric-verify-r2/inputs\npython3 -I - <<'EOF'\nimport json\nm=json.load(open('instantiation-manifest.json'))\nfor k in ['kind','corr','corr_source','status','planned_",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
