@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-b8c3e084b344",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Hs5vRbjXRyEikJJQPcK7BY",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: self.assertEqual(A.READ_VERBS,",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'\np='tests/test_ahp_client.py'; s=open(p).read()\nold='''        self.assertEqual(A.READ_VERBS, frozenset({\"sessions\", \"read\"}))'''\nnew='''        # F-TV-14 adds `gates` (READ tier in the CLI's own safety model, gates.js): the exact gate to classify.\n        self.assertEqual(A.READ_VERBS, frozenset({\"sessions\", \"read\", \"gates\"}))'''\nassert s.count(old)==1; s=s.replace(old,new)\nold='''        self.assertEqual(doc[\"producer\"][\"verbs\"], [\"read\", \"sessions\"])'''\nnew='''        self.assertEqual(doc[\"producer\"][\"verbs\"], [\"gates\", \"read\", \"sessions\"])'''\nassert s.count(old)==1; s=s.replace(old,new)\nopen(p,'w').write(s)\nEOF\ncd .. && python3 -m unittest discover -s traceview/tests 2>&1 | tail -3",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'\np='tests/test_ahp_client.py'; s=open(p).read()\nold='''        self.assertEqual(A.READ_VERBS, frozenset({\"sessions\", \"read\"}))'''\nnew='''        # F-TV-14 adds `gates` (READ tier in the CLI's own safety model, gates.js): the exact gate to classify.\n        self.assertEqual(A.READ_VERBS, frozenset({\"sessions\", \"read\", \"gates\"}))'''\nassert s.count(old)==1; s=s.replace(old,new)\nold='''        self.assertEqual(doc[\"producer\"][\"verbs\"], [\"read\", \"sessions\"])'''\nnew='''        self.assertEqual(doc[\"producer\"][\"verbs\"], [\"gates\", \"read\", \"sessions\"])'''\nassert s.count(old)==1; s=s.replace(old,new)\nopen(p,'w').write(s)\nEOF\ncd .. && python3 -m unittest discover -s traceview/tests 2>&1 | tail -3",
+  "escalated_at": "2026-12-16T20:27:05.879Z",
+  "due": "2026-12-16T20:27:08.675Z",
+  "fired_at": "2026-12-16T20:27:08.677Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01Hs5vRbjXRyEikJJQPcK7BY (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T20:27:05.879Z (2s ago). why uncovered: command not in envelope: self.assertEqual(A.READ_VERBS,. exact gate text:\ncd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'\np='tests/test_ahp_client.py'; s=open(p).read()\nold='''        self.assertEqual(A.READ_VERBS, frozenset({\"sessions\", \"read\"}))'''\nnew='''        # F-TV-14 adds `gates` (READ tier in the CLI's own safety model, gates.js): the exact gate to classify.\n        self.assertEqual(A.READ_VERBS, frozenset({\"sessions\", \"read\", \"gates\"}))'''\nassert s.count(old)==1; s=s.replace(old,new)\nold='''        self.assertEqual(doc[\"producer\"][\"verbs\"], [\"read\", \"sessions\"])'''\nnew='''        self.assertEqual(doc[\"producer\"][\"verbs\"], [\"gates\", \"read\", \"sessions\"])'''\nassert s.count(old)==1; s=s.replace(old,new)\nopen(p,'w').write(s)\nEOF\ncd .. && python3 -m unittest discover -s traceview/tests 2>&1 | tail -3\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01Hs5vRbjXRyEikJJQPcK7BY (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
