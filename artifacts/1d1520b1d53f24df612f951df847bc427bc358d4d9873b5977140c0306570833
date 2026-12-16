@@ -1,0 +1,32 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 gate toolu_01V9rj6PXSKShbYHH919QitH (tool-confirmation) turn 1998ddbc-b115-471d-8e9c-7057f31e8252. opened 2026-12-16T18:49:24.623Z (2s ago). why uncovered: command substitution. exact gate text:
+set -e; export PATH=/opt/homebrew/bin:$PATH
+W=~/ahpd-spike/work/tv11-reconcile/live; mkdir -p $W
+CLIHOME=$(mktemp -d /tmp/ahp-home.XXXXXX); chmod 700 $CLIHOME
+SRC=~/Library/Application\ Support/ahp-devtunnel-cli
+ls -la "$SRC" | head -20
+cp "$SRC/.spawn-ledger.jsonl" "$SRC/attend-policy.json" $CLIHOME/ 2>/dev/null || true
+cat > $W/live-config.json <<EOF
+{
+ "_note": "F-TV-11 x F-TV-12 reconcile live proof: the REAL convene-records root + a live read-only AHP snapshot.",
+ "deployment": "tv11-reconcile-live",
+ "hosts": [{"name": "ahpd", "charter": "mac-spike ahpd (ws://127.0.0.1:9191)"}],
+ "sources": {
+  "rooms": {"enabled": true, "dir": "$HOME/ahpd-spike/work/convene-records"},
+  "descriptors": {"enabled": true, "path": "$HOME/ahpd-spike/work/tv11-reconcile/agent-mesh/traceview/descriptor-registry.json"},
+  "ahp": {
+   "enabled": true,
+   "snapshot": "$W/ahp-activity-live.json",
+   "gate_events": "$SRC/gate-events.jsonl",
+   "host_map": {"mac-spike": "ahpd"},
+   "activity_window_s": 86400,
+   "producer": {
+    "cli": ["$HOME/.npm/_npx/303bee86304614f6/node_modules/.bin/ahp-devtunnel-cli"],
+    "targets": [{"name": "mac-spike", "flags": ["--url", "ws://127.0.0.1:9191", "--token-file", "$HOME/ahpd-spike/token.txt"]}],
+    "turns": 2, "max_reads": 20
+   }
+  }
+ }
+}
+EOF
+echo $CLIHOME > $W/.clihome
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_01V9rj6PXSKShbYHH919QitH (keyed ticket)
