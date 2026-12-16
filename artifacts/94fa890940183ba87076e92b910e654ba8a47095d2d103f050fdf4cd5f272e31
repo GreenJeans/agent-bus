@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-22146d64154a",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d",
+    "turnId": "fb582399-a5e8-4498-9b5e-1a20cb702899",
+    "gateId": "toolu_015W1PCqVKrk2VQe7SzTacML",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cat > /tmp/tvtf-skin.py <<'PYEOF'\n_STATE_TONE = {\n    \"CREDENTIAL-FAULT\": \"bad\", \"CAPPED\": \"bad\", \"BLOCKED\": \"bad\", \"DARK\": \"dim\",\n    \"DONE-UNCLOSED\": \"warn\", \"WAITING-RULING\": \"warn\", \"WAITING-GATE\": \"warn\", \"WAITING\": \"warn\",\n    \"WORKING\": \"ok\", \"ACTIVE\": \"ok\", \"COMPILING\": \"ok\", \"CONVENED\": \"dim\", \"IDLE\": \"dim\", \"CLOSED\": \"dim\",\n}\n\n_CSS = \"\"\"\n:root{color-scheme:light;--fg:#1b1f23;--mut:#5c6670;--line:#e2e5e9;--bg:#fff;--alt:#f7f8fa;\n--bad:#a3201b;--bad-bg:#fdecea;--warn:#7a4b00;--warn-bg:#f",
+  "escalated_at": "2026-12-16T08:47:24.126Z",
+  "due": "2026-12-16T08:47:24.126Z",
+  "fired_at": "2026-12-16T08:47:24.178Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_015W1PCqVKrk2VQe7SzTacML (tool-confirmation) on ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d turn fb582399-a5e8-4498-9b5e-1a20cb702899. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-22146d64154a --by <hand>. command: cat > /tmp/tvtf-skin.py <<'PYEOF'\n_STATE_TONE = {\n    \"CREDENTIAL-FAULT\": \"bad\", \"CAPPED\": \"bad\", \"BLOCKED\": \"bad\", \"DARK\": \"dim\",\n    \"DONE-UNCLOSED\": \"warn\", \"WAITING-RULING\": \"warn\", \"WAITING-GATE\"",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
