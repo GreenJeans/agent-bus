@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01S1pz4xYr4gQD5oQnusCi85 (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T19:24:14.365Z (2s ago). why uncovered: path outside workdir: ~/ahpd-spike/g0/probe. exact gate text:\ncd ~/ahpd-spike/g0/probe && TALK=ahp-session:/f28b3d09-541f-4bb2-a78e-f4740a3c05cd; /opt/homebrew/bin/node say.mjs tyler $TALK \"Read-only check, change nothing: call task_list with {\\\"ready\\\": true} and then task_list with no filters. post_message both raw tool outputs verbatim, each under a heading READY and ALL.\" 240 2>&1 | sed -n '/### reply/,/### tools/p'\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01S1pz4xYr4gQD5oQnusCi85 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-cb6bf057246e",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T19:24:14.365Z",
+  "due": "2026-12-16T19:24:17.201Z",
+  "fired_at": "2026-12-16T19:24:17.202Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01S1pz4xYr4gQD5oQnusCi85",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "question": "Answer this uncovered gate? toolu_01S1pz4xYr4gQD5oQnusCi85",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01S1pz4xYr4gQD5oQnusCi85"
+    }
+  ]
+}
