@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01122uZrn9mhVWNjoYZhV1iL (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T18:30:20.835Z (3s ago). why uncovered: forbidden: kill. exact gate text:\nG=~/ahpd-spike/g0; E=$G/evidence; mkdir -p $E\necho \"{\\\"plugins\\\":[\\\"$G/node_modules/@ahpd/agent-claude\\\"],\\\"updateCheck\\\":false,\\\"pluginMarketplaces\\\":[]}\" > $E/nocred-config.json\ncd $G; export XDG_CONFIG_HOME=$G/xdg HOME=$G/home CLAUDE_CONFIG_DIR=$G/claude-config\n( /opt/homebrew/bin/timeout 2>/dev/null; true )\n/opt/homebrew/bin/node $G/node_modules/@ahpd/server/dist/main.js --host 127.0.0.1 --port 9192 --config-file $E/nocred-config.json --path $G/work --no-update-check > $E/A0-nocred-start.out 2>&1 &\nP=$!; for i in {1..20}; do kill -0 $P 2>/dev/null || break; sleep 0.5; done\nif kill -0 $P 2>/dev/null; then echo \"STILL RUNNING pid $P\"; kill $P; else wait $P; echo \"exit=$?\"; fi\ncat $E/A0-nocred-start.out; lsof -nP -iTCP:9192 -sTCP:LISTEN\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01122uZrn9mhVWNjoYZhV1iL (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-1eea2f13ab6a",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T18:30:20.835Z",
+  "due": "2026-12-16T18:30:24.304Z",
+  "fired_at": "2026-12-16T18:30:24.305Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01122uZrn9mhVWNjoYZhV1iL",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "question": "Answer this uncovered gate? toolu_01122uZrn9mhVWNjoYZhV1iL",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01122uZrn9mhVWNjoYZhV1iL"
+    }
+  ]
+}
