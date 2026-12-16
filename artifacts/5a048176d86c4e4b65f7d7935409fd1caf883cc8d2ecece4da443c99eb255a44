@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-86c7a077f88a",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/010f3343-f05b-4432-a7bf-91a2b3aa51fc",
+    "turnId": "8e7e79a3-c31d-491e-bde0-4323721e7df7",
+    "gateId": "toolu_01SQAQsT7XXNLyaHZ6KUAZje",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/merge-lane-tv11r && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git clone git@github.com:GreenJeans/agent-mesh.git agent-mesh 2>&1 | tail -2 && cd agent-mesh && git fetch origin build/tv11-reconcile 2>&1|tail -1 && git rev-parse origin/main origin/build/tv11-reconcile && git log --oneline origin/main..origin/build/tv11-reconcile && git merge-base origin/main origin/build/tv11-reconcile",
+  "escalated_at": "2026-12-16T19:33:03.378Z",
+  "due": "2026-12-16T19:33:03.378Z",
+  "fired_at": "2026-12-16T19:33:03.442Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01SQAQsT7XXNLyaHZ6KUAZje (tool-confirmation) on ahp-session:/010f3343-f05b-4432-a7bf-91a2b3aa51fc turn 8e7e79a3-c31d-491e-bde0-4323721e7df7. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-86c7a077f88a --by <hand>. command: cd ~/ahpd-spike/work/merge-lane-tv11r && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git clone git@github.com:GreenJeans/agent-mesh.git agent-mesh 2",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
