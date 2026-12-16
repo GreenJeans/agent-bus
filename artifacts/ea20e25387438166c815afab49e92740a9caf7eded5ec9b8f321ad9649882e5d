@@ -1,0 +1,17 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 gate toolu_01HeWUDaj4CarCss4ywwRqis (tool-confirmation) turn 3d47feed-0d62-494e-ae21-672d68f1eb5d. opened 2026-12-16T18:10:00.108Z (1s ago). why uncovered: command not in envelope: import. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/rubric-verify-r2/inputs
+echo "--- head of draft/rubric"; head -c 120 r2-chair-draft.md | head -2; echo; head -1 RUBRIC-V1.md
+echo "--- line1 bytes: $(head -1 RUBRIC-V1.md | wc -c)"
+echo "--- chars without line1: $(tail -n +2 RUBRIC-V1.md | python3 -I -c 'import sys;print(len(sys.stdin.read()))')"
+echo "--- chars whole: $(python3 -I -c 'import sys;print(len(open(sys.argv[1],encoding="utf-8").read()))' RUBRIC-V1.md)"
+echo "--- final byte:"; tail -c 3 RUBRIC-V1.md | xxd | head -2
+echo "--- draft-minus-final-newline hash (should be c4ed17ac...):"; head -c -1 r2-chair-draft.md 2>/dev/null | shasum -a 256 || true
+python3 -I - <<'EOF'
+import hashlib
+d=open('r2-chair-draft.md','rb').read()
+print('draft[:-1] sha', hashlib.sha256(d[:-1]).hexdigest())
+EOF
+echo "--- live outcome ref hash (cross-check only)"; shasum -a 256 /Users/tylermorita/ahpd-spike/work/convening/RUBRIC-V1.md
+echo "--- grep stale terms in rubric"
+for t in 'same-family' 'cross-family' 'host refuses' 'verdict files excepted' 'Both deliberators' 'routed but not assigned' 'SEL-2.2' '1 when R' 'carries Q8' 'secondary function' 'in-room verifier' 'Ticket ID' '9258341c' 'timestamps' 'load-bearing'; do printf '%-26s ' "$t"; grep -n -- "$t" RUBRIC-V1.md | cut -c1-90 | tr '\n' '|'; echo; done
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 --gate toolu_01HeWUDaj4CarCss4ywwRqis (keyed ticket)
