@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-b7087e75f6f2",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/c4d862cb-2167-47b5-ab40-6ce5cd4850f5",
+    "turnId": "1d5138d0-5344-45f9-9b3d-3d2cb616fd71",
+    "gateId": "toolu_01BBK3zQqerCdDEETpnkMyMm",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cat > ../scripts/banner.py <<'EOF'\nimport re, os, sys, glob\nos.chdir(sys.argv[1])\nD = \"2026-12-16\"\ndef kb(what, extra=\"\"):\n    return (f\"> **Status ({D}): component doc, the broker (sessions source).** {what} It is accurate for the agent-mesh broker. \"\n            f\"It predates the seat host, rooms, gate machinery and trace view, and does not describe them.{extra} \"\n            \"The repo as a whole: [README](../README.md) \u00b7 [docs map](../DOCS.md).\")\nKB = {\n \"kb/agent-host-debugging.md\": kb(\"Agen",
+  "escalated_at": "2026-12-16T15:39:11.276Z",
+  "due": "2026-12-16T15:39:11.276Z",
+  "fired_at": "2026-12-16T15:39:11.325Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01BBK3zQqerCdDEETpnkMyMm (tool-confirmation) on ahp-session:/c4d862cb-2167-47b5-ab40-6ce5cd4850f5 turn 1d5138d0-5344-45f9-9b3d-3d2cb616fd71. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-b7087e75f6f2 --by <hand>. command: cat > ../scripts/banner.py <<'EOF'\nimport re, os, sys, glob\nos.chdir(sys.argv[1])\nD = \"2026-12-16\"\ndef kb(what, extra=\"\"):\n    return (f\"> **Status ({D}): component doc, the broker (sessions source).*",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
