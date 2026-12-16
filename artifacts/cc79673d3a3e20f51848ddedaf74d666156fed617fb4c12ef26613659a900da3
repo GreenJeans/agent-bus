@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-a97608f633d1",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5",
+    "turnId": "387b5a7e-ca0a-4fa7-ab50-df7809f090c8",
+    "gateId": "toolu_01GeLsqHZr9sEVx66UmegcFf",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "F=~/repos/coordinator-board/tests/fixtures/soak-heartbeat/attend-gates-state.json; ls -la $F; python3 -c \"\nimport json;d=json.load(open('$F'));print(list(d.keys()))\nfor k,v in d.items():\n  if isinstance(v,list): print(k,len(v), json.dumps(v[:2])[:800])\n  elif isinstance(v,dict): print(k,len(v), json.dumps(dict(list(v.items())[:2]))[:800])\n  else: print(k,v)\n\"; cd ~/repos/coordinator-board && git log -1 --format='%h %ci' -- tests/fixtures/soak-heartbeat/attend-gates-state.json; grep -rn \"attend-g",
+  "escalated_at": "2026-12-16T13:30:47.083Z",
+  "due": "2026-12-16T13:35:47.083Z",
+  "fired_at": "2026-12-16T13:35:47.085Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01GeLsqHZr9sEVx66UmegcFf (tool-confirmation) on ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5 turn 387b5a7e-ca0a-4fa7-ab50-df7809f090c8. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-a97608f633d1 --by <hand>. command: F=~/repos/coordinator-board/tests/fixtures/soak-heartbeat/attend-gates-state.json; ls -la $F; python3 -c \"\nimport json;d=json.load(open('$F'));print(list(d.keys()))\nfor k,v in d.items():\n  if isinstan",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
