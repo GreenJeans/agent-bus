@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-e5c46dea9f2f",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_018YteGqmegKLb8a485FUA9Z",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "multi-arg cd",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "ls \"$HOME/Library/Application Support/ahp-devtunnel-cli/\" | grep -v bak; cd \"$HOME/Library/Application Support/ahp-devtunnel-cli/\" && grep -o '\"command\":\"[a-z-]*\"' .action-log.jsonl | sort | uniq -c",
+  "gate_text_truncated": false,
+  "command_shape": "ls \"$HOME/Library/Application Support/ahp-devtunnel-cli/\" | grep -v bak; cd \"$HOME/Library/Application Support/ahp-devtunnel-cli/\" && grep -o '\"command\":\"[a-z-]*\"' .action-log.jsonl | sort | uniq -c",
+  "escalated_at": "2026-12-16T20:07:59.386Z",
+  "due": "2026-12-16T20:08:02.101Z",
+  "fired_at": "2026-12-16T20:08:02.101Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_018YteGqmegKLb8a485FUA9Z (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T20:07:59.386Z (2s ago). why uncovered: multi-arg cd. exact gate text:\nls \"$HOME/Library/Application Support/ahp-devtunnel-cli/\" | grep -v bak; cd \"$HOME/Library/Application Support/ahp-devtunnel-cli/\" && grep -o '\"command\":\"[a-z-]*\"' .action-log.jsonl | sort | uniq -c\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_018YteGqmegKLb8a485FUA9Z (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_018YteGqmegKLb8a485FUA9Z",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_018YteGqmegKLb8a485FUA9Z"
+    }
+  ]
+}
