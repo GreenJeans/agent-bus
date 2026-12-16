@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-86c7a077f88a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01SQAQsT7XXNLyaHZ6KUAZje",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/010f3343-f05b-4432-a7bf-91a2b3aa51fc",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8e7e79a3-c31d-491e-bde0-4323721e7df7"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/merge-lane-tv11r && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git clone git@github.com:GreenJeans/agent-mesh.git agent-mesh 2>&1 | tail -2 && cd agent-mesh && git fetch origin build/tv11-reconcile 2>&1|tail -1 && git rev-parse origin/main origin/build/tv11-reconcile && git log --oneline origin/main..origin/build/tv11-reconcile && git merge-base origin/main origin/build/tv11-reconcile",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/merge-lane-tv11r && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git clone git@github.com:GreenJeans/agent-mesh.git agent-mesh 2>&1 | tail -2 && cd agent-mesh && git fetch origin build/tv11-reconcile 2>&1|tail -1 && git rev-parse origin/main origin/build/tv11-reconcile && git log --oneline origin/main..origin/build/tv11-reconcile && git merge-base origin/main origin/build/tv11-reconcile",
+  "escalated_at": "2026-12-16T19:33:03.378Z",
+  "due": "2026-12-16T19:33:06.525Z",
+  "fired_at": "2026-12-16T19:33:06.528Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/010f3343-f05b-4432-a7bf-91a2b3aa51fc",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/010f3343-f05b-4432-a7bf-91a2b3aa51fc gate toolu_01SQAQsT7XXNLyaHZ6KUAZje (tool-confirmation) turn 8e7e79a3-c31d-491e-bde0-4323721e7df7. opened 2026-12-16T19:33:03.378Z (3s ago). why uncovered: forbidden: ssh. exact gate text:\ncd ~/ahpd-spike/work/merge-lane-tv11r && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git clone git@github.com:GreenJeans/agent-mesh.git agent-mesh 2>&1 | tail -2 && cd agent-mesh && git fetch origin build/tv11-reconcile 2>&1|tail -1 && git rev-parse origin/main origin/build/tv11-reconcile && git log --oneline origin/main..origin/build/tv11-reconcile && git merge-base origin/main origin/build/tv11-reconcile\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/010f3343-f05b-4432-a7bf-91a2b3aa51fc --gate toolu_01SQAQsT7XXNLyaHZ6KUAZje (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
