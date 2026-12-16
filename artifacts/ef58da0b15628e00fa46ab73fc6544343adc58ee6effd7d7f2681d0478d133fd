@@ -1,0 +1,14 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_019aj9g4nxnvAPUza1WRTqvC (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T19:05:57.968Z (2s ago). why uncovered: path outside workdir: ~/ahpd-spike/g0/probe. exact gate text:
+cd ~/ahpd-spike/g0/probe && cat > p6-group.mjs <<'EOF'
+import { connect, out, uuid } from './ahp.mjs';
+const c = await connect('tyler');
+const ch = `ahp-session:/${uuid()}`;
+const participants = [{ id: 'user:tyler' }, { id: 'bot:alpha' }, { id: 'bot:beta' }, { id: 'bot:mgr' }];
+try { out('create', await c.call('createSession', { channel: ch, provider: 'group', config: { title: 'G0 council', participants } })); }
+catch (e) { out('create ERR', e.message); }
+const s = await c.call('subscribe', { channel: ch });
+out('group', { uri: ch, title: s.snapshot.state.title, chat: s.snapshot.state.defaultChat, meta: s.snapshot.state._meta, cfg: s.snapshot.state.config?.values });
+c.close(); process.exit(0);
+EOF
+/opt/homebrew/bin/node p6-group.mjs 2>&1 | head -60; ls ~/ahpd-spike/g0/xdg/ahpd/groups/ && cat ~/ahpd-spike/g0/xdg/ahpd/groups/* | head -40
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_019aj9g4nxnvAPUza1WRTqvC (keyed ticket)
