@@ -1,0 +1,31 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 gate toolu_01LJMAmvX1gFc1DDWUc88nvf (tool-confirmation) turn 1998ddbc-b115-471d-8e9c-7057f31e8252. opened 2026-12-16T18:05:23.850Z (1s ago). why uncovered: command not in envelope: import. exact gate text:
+python3 - <<'EOF'
+import re
+p='traceview/collectors.py'
+s=open(p).read()
+pat=re.compile(r'<<<<<<< HEAD\n(.*?)=======\n(.*?)>>>>>>> [^\n]*\n', re.S)
+blocks=pat.findall(s); assert len(blocks)==1, len(blocks)
+def fn(m):
+    head=m.group(1)
+    return head+('''    # Follow-set joins (F-TV-11, F-TV-16): a convened room follows the ahpd
+    # session each seat's roster entry names (session_uri); closing the room
+    # moves them to history.
+    ob.refs["owned_sessions"] = [{"session": _session_of(q), "basis": "convene record", "slot": q["seat"],
+                                  "current": True, "detail": "convene record seat %s session_uri" % q["seat"]}
+                                 for q in participants if _session_of(q)]
+''')
+s=pat.sub(fn,s)
+s=s.replace('''def _session_of(rec):
+    """A roster slot's / manifest's ahpd session, read forward-compatibly."""
+    if not isinstance(rec, dict):
+        return None
+    for k in ("session", "sessionUri", "ahpd_session"):''','''def _session_of(rec):
+    """A seat's / manifest's ahpd session. convene-record/0 seats carry
+    ``session_uri`` (F-TV-16); the other owner sources' keys are read after it."""
+    if not isinstance(rec, dict):
+        return None
+    for k in ("session_uri", "session", "sessionUri", "ahpd_session"):''')
+open(p,'w').write(s)
+EOF
+grep -c "<<<<<<<\|>>>>>>>" traceview/collectors.py; git show 9d030f1 -- traceview/cli.py | grep -n "_room_panel\|_participant_session" ; grep -n "_room_panel\|def _participant_session" traceview/cli.py
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_01LJMAmvX1gFc1DDWUc88nvf (keyed ticket)
