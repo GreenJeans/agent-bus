@@ -1,0 +1,18 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 gate toolu_01WRc1jHDB6NH4cZWpfNemDB (tool-confirmation) turn 1998ddbc-b115-471d-8e9c-7057f31e8252. opened 2026-12-16T19:15:47.765Z (1s ago). why uncovered: path outside workdir: /ahpd-spike/work/tv11-reconcile/live. exact gate text:
+W=~/ahpd-spike/work/tv11-reconcile/live; python3 -m traceview.cli render --help | head; python3 -m traceview.cli render --config $W/live-config.json --json > $W/live-doc.json; echo EXIT=$?; python3 - <<EOF
+import json
+d=json.load(open("$W/live-doc.json"))
+for r in d["entities"]:
+    if r["kind"]!="room": continue
+    rm=r["room"]
+    print("ROOM", r["entity"], "| state", r["state"], "|", r.get("reason") or r.get("detail") or "")
+    print("  record_state", rm["record_state"], "| turns", rm["turns"], "| roster_events", rm["roster_events"], "| outcome", (rm.get("outcome") or {}).get("kind"))
+    ah={p["slot"]:p for p in (r.get("ahp") or {}).get("sessions") or []}
+    for q in rm["participants"]:
+        p=ah.get(q["seat"]) or {}
+        print("  seat %-26s roles=%s state=%s turns=%d session_uri=%s | AHP: follow=%s owner=%s/%s turn_state=%s last_turn_at=%s" % (
+            q["seat"], ",".join(q["roles"]), q["state"], len(q["turns"]), q["session_uri"],
+            p.get("follow"), (p.get("owner") or {}).get("basis"), (p.get("owner") or {}).get("detail"), p.get("turn_state"), p.get("last_turn_at")))
+    print("  ahp: open_gates", (r.get("ahp") or {}).get("open_gates"), "history", (r.get("ahp") or {}).get("history"), "| activity events", len(r.get("activity") or []))
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_01WRc1jHDB6NH4cZWpfNemDB (keyed ticket)
