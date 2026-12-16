@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-b6daffe221b9",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/c4d862cb-2167-47b5-ab40-6ce5cd4850f5",
+    "turnId": "1d5138d0-5344-45f9-9b3d-3d2cb616fd71",
+    "gateId": "toolu_01XBkz7AXDxWbyu9mKMNNfrs",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "mkdir -p ../scripts && cat > ../scripts/relocate.py <<'EOF'\nimport re, os, sys, subprocess\nroot = sys.argv[1]\nos.chdir(root)\nreadme = open('README.md').read()\nlines = readme.split('\\n')\n# moved: from \"## Commands\" to end\nstart = next(i for i,l in enumerate(lines) if l == '## Commands')\nbody = '\\n'.join(lines[start:])\n\ndef retarget(text, from_dir, to_dir):\n    def fix(m):\n        target = m.group(1)\n        if re.match(r'^[a-z]+:', target, re.I) or target.startswith('#'):\n            return m.gro",
+  "escalated_at": "2026-12-16T15:29:42.934Z",
+  "due": "2026-12-16T15:29:42.934Z",
+  "fired_at": "2026-12-16T15:29:42.980Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01XBkz7AXDxWbyu9mKMNNfrs (tool-confirmation) on ahp-session:/c4d862cb-2167-47b5-ab40-6ce5cd4850f5 turn 1d5138d0-5344-45f9-9b3d-3d2cb616fd71. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-b6daffe221b9 --by <hand>. command: mkdir -p ../scripts && cat > ../scripts/relocate.py <<'EOF'\nimport re, os, sys, subprocess\nroot = sys.argv[1]\nos.chdir(root)\nreadme = open('README.md').read()\nlines = readme.split('\\n')\n# moved: from ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
