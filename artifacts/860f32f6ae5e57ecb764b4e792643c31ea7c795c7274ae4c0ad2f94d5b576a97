@@ -1,0 +1,20 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_01X3bCexz39W5iw1erT6dFxd (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T19:53:07.734Z (1s ago). why uncovered: path outside workdir: /workspace. exact gate text:
+cd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'
+p='traceview/tests/test_library.py'; s=open(p).read()
+s=s.replace('''        for literal in ("~/workspace", "custom-skills/", "library/creators", "dermatology", "andrews", "statpearls"):''','''        for literal in ("~/workspace", "/workspace/", "dermatology", "andrews", "statpearls", "simon-willison"):''')
+open(p,'w').write(s)
+EOF
+cd traceview/tests && python3 - <<'EOF'
+import os, shutil, tempfile, sys
+sys.argv=['x']
+import test_library as T
+from traceview import api, library_catalog as LC
+tmp=tempfile.mkdtemp(); root=os.path.join(tmp,'lib'); shutil.copytree(T.LIB_FIX, root)
+if os.path.exists(os.path.join(root,'library-catalog.json')): os.remove(os.path.join(root,'library-catalog.json'))
+T.stamp(root)
+doc=LC.produce(api.load_config(os.path.join(root,'config.json')), now=T.NOW)
+LC.write_atomic(os.path.join(T.LIB_FIX,'library-catalog.json'), doc)
+print(doc['counts'])
+EOF
+cd ../.. && python3 -m unittest discover -s traceview/tests -p "test_library.py" 2>&1 | tail -40
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01X3bCexz39W5iw1erT6dFxd (keyed ticket)
