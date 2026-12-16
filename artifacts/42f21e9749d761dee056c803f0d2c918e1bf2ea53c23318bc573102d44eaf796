@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-9945eec8e049",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/d823644c-5d67-445e-ae81-59cb072c9990",
+    "turnId": "6c9dc553-96f7-4c73-ba84-de8aab052733",
+    "gateId": "toolu_01C1kv3GFQmABAnfCiUtLspn",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike && for p in node_modules/@ahpd/agent-claude xdg/ahpd/node_modules/@ahpd/agent-claude node_modules/@ahpd/sdk xdg/ahpd/node_modules/@ahpd/sdk node_modules/@ahpd/server; do echo \"== $p\"; grep -E '\"(version|main|module|types|bin)\"' $p/package.json; done; echo; find node_modules/@ahpd/agent-claude -type f -not -name '*.map' | head -80; echo; find xdg/ahpd -maxdepth 3 -not -path '*/node_modules/*' | head -50; cat package.json run-daemon.sh",
+  "escalated_at": "2026-12-16T01:32:02.293Z",
+  "due": "2026-12-16T01:37:02.293Z",
+  "fired_at": "2026-12-16T01:37:02.295Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01C1kv3GFQmABAnfCiUtLspn (tool-confirmation) on ahp-session:/d823644c-5d67-445e-ae81-59cb072c9990 turn 6c9dc553-96f7-4c73-ba84-de8aab052733. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-9945eec8e049 --by <hand>. command: cd /Users/tylermorita/ahpd-spike && for p in node_modules/@ahpd/agent-claude xdg/ahpd/node_modules/@ahpd/agent-claude node_modules/@ahpd/sdk xdg/ahpd/node_modules/@ahpd/sdk node_modules/@ahpd/server; ",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
