@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-4c8891e549f1",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01TcpKSdNbWz6C4BnfPcwh25",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: text",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv18-library/agent-mesh/traceview && python3 - <<'EOF'\np='library.py'; s=open(p).read()\ns=s.replace('''return text + a curation-gate card payload (#364) for Tyler in main chat.''','''return text + a curation-gate card payload (#364), carded to main chat.''')\ns=s.replace('''    \"\"\"A curation-gate card payload (#364): carded to Tyler in main chat, never executed here.\"\"\"\n    return {\"card\": \"curation-gate\", \"ref\": CARD_REF, \"to\": \"Tyler\", \"surface\": \"main chat\",''','''    \"\"\"A curation-gate card payload (#364): carded to the curator in main chat, never executed here.\"\"\"\n    return {\"card\": \"curation-gate\", \"ref\": CARD_REF, \"to\": \"curator (main chat)\", \"surface\": \"main chat\",''')\ns=s.replace('''    creators_root = roots.get(\"creators_root\") or \"~/workspace/library/creators\"\n''','''    creators_root = roots.get(\"creators_root\")\n    if not creators_root:\n        errors.append(\"the catalog records no creators root: the new home cannot be named\")\n''')\ns=s.replace('''        \"Gate: this dispatch runs only after Tyler approves the curation-gate card (%s) in main chat; \"''','''        \"Gate: this dispatch runs only after the curation-gate card (%s) is approved in main chat; \"''')\ns=s.replace('''        \"Gate: runs only after Tyler approves the curation-gate card (%s); the creator-distill lane executes. \"''','''        \"Gate: runs only after the curation-gate card (%s) is approved in main chat; the creator-distill lane executes. \"''')\nopen(p,'w').write(s)\nEOF\ngrep -n -i -w \"tyler\\|flint\\|sage\\|milton\\|keel\\|openbot\\|bart\\|vera\\|rook\" library.py library_catalog.py collectors.py cli.py api.py | head; grep -n \"/users/\\|/home/\" -i library.py library_catalog.py cli.py",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv18-library/agent-mesh/traceview && python3 - <<'EOF'\np='library.py'; s=open(p).read()\ns=s.replace('''return text + a curation-gate card payload (#364) for Tyler in main chat.''','''return text + a curation-gate card payload (#364), carded to main chat.''')\ns=s.replace('''    \"\"\"A curation-gate card payload (#364): carded to Tyler in main chat, never executed here.\"\"\"\n    return {\"card\": \"curation-gate\", \"ref\": CARD_REF, \"to\": \"Tyler\", \"surface\": \"main chat\",''','''    \"\"\"A curation-gate card payload (#364): carded to the curator in main chat, never executed here.\"\"\"\n    return {\"card\": \"curation-gate\", \"ref\": CARD_REF, \"to\": \"curator (main chat)\", \"surface\": \"main chat\",''')\ns=s.replace('''    creators_root = roots.get(\"creators_root\") or \"~/workspace/library/creators\"\n''','''    creators_root = roots.get(\"creators_root\")\n    if not creators_root:\n        errors.append(\"the catalog records no creators root: the new home cannot be named\")\n''')\ns=s.replace('''        \"Gate: this dispatch runs only after Tyler approves the curation-gate card (%s) in main chat; \"''','''        \"Gate: this dispatch runs only after the curation-gate card (%s) is approved in main chat; \"''')\ns=s.replace('''        \"Gate: runs only after Tyler approves the curation-gate card (%s); the creator-distill lane executes. \"''','''        \"Gate: runs only after the curation-gate card (%s) is approved in main chat; the creator-distill lane executes. \"''')\nopen(p,'w').write(s)\nEOF\ngrep -n -i -w \"tyler\\|flint\\|sage\\|milton\\|keel\\|openbot\\|bart\\|vera\\|rook\" library.py library_catalog.py collectors.py cli.py api.py | head; grep -n \"/users/\\|/home/\" -i library.py library_catalog.py cli.py",
+  "escalated_at": "2026-12-16T19:47:30.210Z",
+  "due": "2026-12-16T19:47:32.286Z",
+  "fired_at": "2026-12-16T19:47:32.287Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_01TcpKSdNbWz6C4BnfPcwh25 (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T19:47:30.210Z (2s ago). why uncovered: command not in envelope: text. exact gate text:\ncd ~/ahpd-spike/work/tv18-library/agent-mesh/traceview && python3 - <<'EOF'\np='library.py'; s=open(p).read()\ns=s.replace('''return text + a curation-gate card payload (#364) for Tyler in main chat.''','''return text + a curation-gate card payload (#364), carded to main chat.''')\ns=s.replace('''    \"\"\"A curation-gate card payload (#364): carded to Tyler in main chat, never executed here.\"\"\"\n    return {\"card\": \"curation-gate\", \"ref\": CARD_REF, \"to\": \"Tyler\", \"surface\": \"main chat\",''','''    \"\"\"A curation-gate card payload (#364): carded to the curator in main chat, never executed here.\"\"\"\n    return {\"card\": \"curation-gate\", \"ref\": CARD_REF, \"to\": \"curator (main chat)\", \"surface\": \"main chat\",''')\ns=s.replace('''    creators_root = roots.get(\"creators_root\") or \"~/workspace/library/creators\"\n''','''    creators_root = roots.get(\"creators_root\")\n    if not creators_root:\n        errors.append(\"the catalog records no creators root: the new home cannot be named\")\n''')\ns=s.replace('''        \"Gate: this dispatch runs only after Tyler approves the curation-gate card (%s) in main chat; \"''','''        \"Gate: this dispatch runs only after the curation-gate card (%s) is approved in main chat; \"''')\ns=s.replace('''        \"Gate: runs only after Tyler approves the curation-gate card (%s); the creator-distill lane executes. \"''','''        \"Gate: runs only after the curation-gate card (%s) is approved in main chat; the creator-distill lane executes. \"''')\nopen(p,'w').write(s)\nEOF\ngrep -n -i -w \"tyler\\|flint\\|sage\\|milton\\|keel\\|openbot\\|bart\\|vera\\|rook\" library.py library_catalog.py collectors.py cli.py api.py | head; grep -n \"/users/\\|/home/\" -i library.py library_catalog.py cli.py\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01TcpKSdNbWz6C4BnfPcwh25 (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
