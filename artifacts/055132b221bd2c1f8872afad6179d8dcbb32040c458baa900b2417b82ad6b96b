@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-62d695be822a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_012Grnopq7g65DnhkNTyG14w",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/010f3343-f05b-4432-a7bf-91a2b3aa51fc",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8e7e79a3-c31d-491e-bde0-4323721e7df7"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "redirect outside workdir: /tmp/tv11r-pw.log",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/merge-lane-tv11r/agent-mesh/tools/traceview-e2e && npm ci >/dev/null 2>&1 && npx playwright install chromium >/dev/null 2>&1; npx playwright test > /tmp/tv11r-pw.log 2>&1; echo \"pw=$?\"; tail -6 /tmp/tv11r-pw.log; ls evidence | grep -i console; cat evidence/console-errors.json 2>/dev/null",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/merge-lane-tv11r/agent-mesh/tools/traceview-e2e && npm ci >/dev/null 2>&1 && npx playwright install chromium >/dev/null 2>&1; npx playwright test > /tmp/tv11r-pw.log 2>&1; echo \"pw=$?\"; tail -6 /tmp/tv11r-pw.log; ls evidence | grep -i console; cat evidence/console-errors.json 2>/dev/null",
+  "escalated_at": "2026-12-16T19:43:58.726Z",
+  "due": "2026-12-16T19:44:00.995Z",
+  "fired_at": "2026-12-16T19:44:00.998Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/010f3343-f05b-4432-a7bf-91a2b3aa51fc",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/010f3343-f05b-4432-a7bf-91a2b3aa51fc gate toolu_012Grnopq7g65DnhkNTyG14w (tool-confirmation) turn 8e7e79a3-c31d-491e-bde0-4323721e7df7. opened 2026-12-16T19:43:58.726Z (2s ago). why uncovered: redirect outside workdir: /tmp/tv11r-pw.log. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/merge-lane-tv11r/agent-mesh/tools/traceview-e2e && npm ci >/dev/null 2>&1 && npx playwright install chromium >/dev/null 2>&1; npx playwright test > /tmp/tv11r-pw.log 2>&1; echo \"pw=$?\"; tail -6 /tmp/tv11r-pw.log; ls evidence | grep -i console; cat evidence/console-errors.json 2>/dev/null\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/010f3343-f05b-4432-a7bf-91a2b3aa51fc --gate toolu_012Grnopq7g65DnhkNTyG14w (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_012Grnopq7g65DnhkNTyG14w",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/010f3343-f05b-4432-a7bf-91a2b3aa51fc"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/010f3343-f05b-4432-a7bf-91a2b3aa51fc --gate toolu_012Grnopq7g65DnhkNTyG14w"
+    }
+  ]
+}
