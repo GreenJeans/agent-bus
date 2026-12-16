@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/010f3343-f05b-4432-a7bf-91a2b3aa51fc",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/010f3343-f05b-4432-a7bf-91a2b3aa51fc gate toolu_014DQp48ii6t2P71WoAkHQu6 (tool-confirmation) turn 8e7e79a3-c31d-491e-bde0-4323721e7df7. opened 2026-12-16T19:36:34.380Z (1s ago). why uncovered: redirect outside workdir: /tmp/tv11r-server.log. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/merge-lane-tv11r/agent-mesh/mcp-servers/agent-mesh && npx tsc -b; echo \"tsc=$?\"; npm test > /tmp/tv11r-server.log 2>&1; echo \"test=$?\"; grep -E '^# (tests|pass|fail|skipped|cancelled|todo)' /tmp/tv11r-server.log\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/010f3343-f05b-4432-a7bf-91a2b3aa51fc --gate toolu_014DQp48ii6t2P71WoAkHQu6 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-7bf2534eda0f",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T19:36:34.380Z",
+  "due": "2026-12-16T19:36:36.204Z",
+  "fired_at": "2026-12-16T19:36:36.206Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_014DQp48ii6t2P71WoAkHQu6",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/010f3343-f05b-4432-a7bf-91a2b3aa51fc",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8e7e79a3-c31d-491e-bde0-4323721e7df7"
+  },
+  "question": "Answer this uncovered gate? toolu_014DQp48ii6t2P71WoAkHQu6",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/010f3343-f05b-4432-a7bf-91a2b3aa51fc"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/010f3343-f05b-4432-a7bf-91a2b3aa51fc --gate toolu_014DQp48ii6t2P71WoAkHQu6"
+    }
+  ]
+}
