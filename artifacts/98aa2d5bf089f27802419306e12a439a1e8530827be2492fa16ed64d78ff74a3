@@ -1,0 +1,4 @@
+escalated gate toolu_01C4kiU5rVjpddaLGkukdVqe (tool-confirmation) on ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887 turn 6e2662d3-7385-4908-a225-9d910dcc880b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-1ab35f07ec67 --by <hand>. command: /usr/bin/python3 - <<'EOF'
+p='tests/test_gate_event_leg.py'; s=open(p).read()
+a=s.index('    def test_LEG2_'); b=s.index('    def test_LEG3_')
+s=s[:a]+'''    def test_LEG2_restart_never_answers_twice_

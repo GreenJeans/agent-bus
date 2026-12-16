@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-1ab35f07ec67",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887",
+    "turnId": "6e2662d3-7385-4908-a225-9d910dcc880b",
+    "gateId": "toolu_01C4kiU5rVjpddaLGkukdVqe",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "/usr/bin/python3 - <<'EOF'\np='tests/test_gate_event_leg.py'; s=open(p).read()\na=s.index('    def test_LEG2_'); b=s.index('    def test_LEG3_')\ns=s[:a]+'''    def test_LEG2_restart_never_answers_twice_and_a_fresh_leg_attaches_at_the_feed_end(self):\n        h = LegHarness()\n        h.open_gate(0, gate(gid=\"g-old\"), \"ls\")\n        os.remove(h.leg.state_path)\n        h.leg = h.make_leg()  # no state: attaches at the end, so the gate opened before it is history\n        h.poll(1)\n        self.assertEqu",
+  "escalated_at": "2026-12-16T08:30:26.752Z",
+  "due": "2026-12-16T08:30:26.752Z",
+  "fired_at": "2026-12-16T08:30:26.785Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01C4kiU5rVjpddaLGkukdVqe (tool-confirmation) on ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887 turn 6e2662d3-7385-4908-a225-9d910dcc880b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-1ab35f07ec67 --by <hand>. command: /usr/bin/python3 - <<'EOF'\np='tests/test_gate_event_leg.py'; s=open(p).read()\na=s.index('    def test_LEG2_'); b=s.index('    def test_LEG3_')\ns=s[:a]+'''    def test_LEG2_restart_never_answers_twice_",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
