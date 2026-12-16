@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-d5d930f43b46",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887",
+    "turnId": "6e2662d3-7385-4908-a225-9d910dcc880b",
+    "gateId": "toolu_01BLHUBBN5r1q1thuHpV8JTv",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "F=\"$HOME/Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl\"; for g in toolu_01QgVYRVppeEdvSeoJjjTEvp toolu_01BCdQ2fyv8nrvDxqprskT7s; do echo \"== $g attend\"; grep -h $g \"$F\" | /usr/bin/python3 -c \"\nimport sys,json\nfor l in sys.stdin:\n    d=json.loads(l); print(d['ts'],d['type'],d['classification'],d.get('answerer'),d.get('wait_ms'),d.get('how'))\"; echo \"== $g live router\"; grep -h $g ~/workspace/gate-router/state/router-log.jsonl | cut -c1-400; X=$(grep -h $g ~/workspace/gate-router",
+  "escalated_at": "2026-12-16T08:47:24.122Z",
+  "due": "2026-12-16T08:47:24.122Z",
+  "fired_at": "2026-12-16T08:47:24.178Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01BLHUBBN5r1q1thuHpV8JTv (tool-confirmation) on ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887 turn 6e2662d3-7385-4908-a225-9d910dcc880b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-d5d930f43b46 --by <hand>. command: F=\"$HOME/Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl\"; for g in toolu_01QgVYRVppeEdvSeoJjjTEvp toolu_01BCdQ2fyv8nrvDxqprskT7s; do echo \"== $g attend\"; grep -h $g \"$F\" | /usr/bin/py",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
