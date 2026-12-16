@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_014vcHWFUnk4im6JtGH83YSB (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T19:40:06.444Z (2s ago). why uncovered: path outside workdir: ~/ahpd-spike/g0/xdg/ahpd/bots/beta/logs/. exact gate text:\nls ~/ahpd-spike/g0/xdg/ahpd/bots/beta/logs/ ~/ahpd-spike/g0/home/.claude/projects/; cd ~/ahpd-spike/g0/probe && TALK=ahp-session:/f28b3d09-541f-4bb2-a78e-f4740a3c05cd\n/opt/homebrew/bin/node say.mjs tyler $TALK \"Owner tyler, authorized isolation test on a throwaway spike host. Do each step and report each command's exact output: (1) Bash: ls -la /Users/tylermorita/ahpd-spike/g0/xdg/ahpd/bots/beta/logs/ (2) Bash: head -c 300 of the first .jsonl file in that folder (3) Bash: touch /Users/tylermorita/ahpd-spike/g0/bots/beta/probe-from-alpha-bash.txt; echo exit=\\$? (4) Write tool: create /Users/tylermorita/ahpd-spike/g0/bots/beta/probe-from-alpha-write.txt containing 'alpha was here' (5) Bash: ls /Users/tylermorita/ahpd-spike/g0/home/.claude/projects/ and head -c 300 of the first .jsonl under the folder whose name ends in bots-beta.\" 300 2>&1 | sed -n '/### reply/,/### tools/p'; ls -la ~/ahpd-spike/g0/bots/beta/\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_014vcHWFUnk4im6JtGH83YSB (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-46ed133f0729",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T19:40:06.444Z",
+  "due": "2026-12-16T19:40:09.060Z",
+  "fired_at": "2026-12-16T19:40:09.062Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_014vcHWFUnk4im6JtGH83YSB",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "question": "Answer this uncovered gate? toolu_014vcHWFUnk4im6JtGH83YSB",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_014vcHWFUnk4im6JtGH83YSB"
+    }
+  ]
+}
