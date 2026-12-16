@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-e7053697747b",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b635a66d-61e4-45e5-ab26-34f4d8c3edae",
+    "turnId": "194bd03f-0588-44ab-b5e6-c43a1f1d1a0d",
+    "gateId": "toolu_01R2VknnW7Ug546cjstDhTno",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "P=~/ahpd-spike/work/room-instantiator/proof; mkdir -p $P/descriptors $P/sets && cd $P && python3 - <<'EOF'\nimport json,hashlib,os\nP=os.path.expanduser('~/ahpd-spike/work/room-instantiator/proof')\ndef w(p,o): open(p,'w').write(json.dumps(o,indent=2)+'\\n')\nD={\n 'chair':{'function':'coordinate','model-family-tier':'claude-haiku@low','memory-sets':'none','charter':'chairs the panel; read-only; no sends','family-lock':'on','persistence':'convened-per-question','output-retention':'scratch'},\n 'deliber",
+  "escalated_at": "2026-12-16T08:57:28.512Z",
+  "due": "2026-12-16T08:57:28.512Z",
+  "fired_at": "2026-12-16T08:57:28.560Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01R2VknnW7Ug546cjstDhTno (tool-confirmation) on ahp-session:/b635a66d-61e4-45e5-ab26-34f4d8c3edae turn 194bd03f-0588-44ab-b5e6-c43a1f1d1a0d. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-e7053697747b --by <hand>. command: P=~/ahpd-spike/work/room-instantiator/proof; mkdir -p $P/descriptors $P/sets && cd $P && python3 - <<'EOF'\nimport json,hashlib,os\nP=os.path.expanduser('~/ahpd-spike/work/room-instantiator/proof')\ndef ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
