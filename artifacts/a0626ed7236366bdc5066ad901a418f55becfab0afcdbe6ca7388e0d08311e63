@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-a318348d76fe",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5",
+    "turnId": "387b5a7e-ca0a-4fa7-ab50-df7809f090c8",
+    "gateId": "toolu_016ZQmDqgQvHNYr1C1DwpHxC",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv11-ahpclient/capture && cat > /tmp/tv11-gen-ags.py <<'EOF'\nimport importlib.util, json, subprocess, sys, datetime, os\nCB = os.path.expanduser(\"~/repos/coordinator-board\")\nspec = importlib.util.spec_from_file_location(\"agc\", os.path.join(CB, \"attend-gate-collector.py\"))\nagc = importlib.util.module_from_spec(spec); spec.loader.exec_module(agc)\nsd = os.path.expanduser(\"~/Library/Application Support/ahp-devtunnel-cli\")\nhb = os.path.expanduser(\"~/ahpd-spike/work/attend-heartbea",
+  "escalated_at": "2026-12-16T14:42:45.552Z",
+  "due": "2026-12-16T14:42:45.552Z",
+  "fired_at": "2026-12-16T14:42:45.609Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_016ZQmDqgQvHNYr1C1DwpHxC (tool-confirmation) on ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5 turn 387b5a7e-ca0a-4fa7-ab50-df7809f090c8. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-a318348d76fe --by <hand>. command: cd ~/ahpd-spike/work/tv11-ahpclient/capture && cat > /tmp/tv11-gen-ags.py <<'EOF'\nimport importlib.util, json, subprocess, sys, datetime, os\nCB = os.path.expanduser(\"~/repos/coordinator-board\")\nspec =",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
