@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-98c0fd2449cd",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/c4d862cb-2167-47b5-ab40-6ce5cd4850f5",
+    "turnId": "1d5138d0-5344-45f9-9b3d-3d2cb616fd71",
+    "gateId": "toolu_01LP9E9wuWnhBB4XTghfvWSM",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='reference/architecture.md';t=open(p).read()\nold=\"provision  seat-def -> routeClass check -> workspace -> agent record (x-ahpd/agents/put) -> attend entry -> spawn -> registry record\"\nnew=\"provision  seat-def -> routeClass + grants checks -> workspace -> agent record (x-ahpd/agents/put) -> spawn on it (provider checked)\\n           -> allowlist + attend entry -> registry record (state provisioned)\"\nassert old in t; t=t.replace(old,new); open(p,'w').write(t)\nEOF",
+  "escalated_at": "2026-12-16T15:37:05.469Z",
+  "due": "2026-12-16T15:37:05.469Z",
+  "fired_at": "2026-12-16T15:37:05.518Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01LP9E9wuWnhBB4XTghfvWSM (tool-confirmation) on ahp-session:/c4d862cb-2167-47b5-ab40-6ce5cd4850f5 turn 1d5138d0-5344-45f9-9b3d-3d2cb616fd71. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-98c0fd2449cd --by <hand>. command: python3 - <<'EOF'\np='reference/architecture.md';t=open(p).read()\nold=\"provision  seat-def -> routeClass check -> workspace -> agent record (x-ahpd/agents/put) -> attend entry -> spawn -> registry reco",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
