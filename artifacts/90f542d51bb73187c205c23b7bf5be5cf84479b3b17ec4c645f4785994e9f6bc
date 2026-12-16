@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-dd0d61a3c7bc",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_019aNxN5EURa5SkVF82J3opj",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "1eab64b8-d509-4e12-9745-1f00e2fdae83"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/xdg/ahpd/node_modules/@ahpd/sdk/dist/host && sed -n 1285,1300p spawn.js; grep -n \"workspaceTrust\" ~/ahpd-spike/xdg/ahpd/config.json ~/ahpd-spike/xdg/ahpd/*.json 2>/dev/null | head; cat > ~/ahpd-spike/work/codex-proof/tools/root-config-read.mjs <<'EOF'\n// Read-only: print root config keys and workspaceTrust value (no secrets live here).\nimport { readFileSync } from 'node:fs';\nimport { randomUUID } from 'node:crypto';\nconst token = readFileSync('/Users/tylermorita/ahpd-spike/token.txt', 'utf8').trim();\nconst ws = new WebSocket(`ws://127.0.0.1:9191/?tkn=${encodeURIComponent(token)}`);\nlet id = 1; const pending = new Map();\nconst req = (method, params) => new Promise((r) => { const i = id++; pending.set(i, r); ws.send(JSON.stringify({ jsonrpc: '2.0', id: i, method, params })); });\nws.addEventListener('message', (ev) => { const m = JSON.parse(ev.data); if (m.id !== undefined && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } });\nawait new Promise((r, j) => { ws.addEventListener('open', r); ws.addEventListener('error', j); });\nawait req('initialize', { channel: 'ahp-root://', clientId: `codex-proof-read-${randomUUID()}`, protocolVersions: ['1.1.0'], clientInfo: { name: 'codex-proof-read', version: '0.1.0' }, initialSubscriptions: [] });\nconst st = (await req('subscribe', { channel: 'ahp-root://' })).result.snapshot.state;\nconsole.log('root keys:', Object.keys(st).join(', '));\nconst cfg = st.config ?? {};\nconsole.log('config value keys:', Object.keys(cfg.values ?? cfg).join(', '));\nconsole.log('workspaceTrust:', JSON.stringify((cfg.values ?? cfg).workspaceTrust ?? null));\nws.close(); process.exit(0);\nEOF\n/opt/homebrew/bin/node ~/ahpd-spike/work/codex-proof/tools/root-config-read.mjs",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/xdg/ahpd/node_modules/@ahpd/sdk/dist/host && sed -n 1285,1300p spawn.js; grep -n \"workspaceTrust\" ~/ahpd-spike/xdg/ahpd/config.json ~/ahpd-spike/xdg/ahpd/*.json 2>/dev/null | head; cat > ~/ahpd-spike/work/codex-proof/tools/root-config-read.mjs <<'EOF'\n// Read-only: print root config keys and workspaceTrust value (no secrets live here).\nimport { readFileSync } from 'node:fs';\nimport { randomUUID } from 'node:crypto';\nconst token = readFileSync('/Users/tylermorita/ahpd-spike/token.txt', 'utf8').trim();\nconst ws = new WebSocket(`ws://127.0.0.1:9191/?tkn=${encodeURIComponent(token)}`);\nlet id = 1; const pending = new Map();\nconst req = (method, params) => new Promise((r) => { const i = id++; pending.set(i, r); ws.send(JSON.stringify({ jsonrpc: '2.0', id: i, method, params })); });\nws.addEventListener('message', (ev) => { const m = JSON.parse(ev.data); if (m.id !== undefined && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } });\nawait new Promise((r, j) => { ws.addEventListener('open', r); ws.addEventListener('error', j); });\nawait req('initialize', { channel: 'ahp-root://', clientId: `codex-proof-read-${randomUUID()}`, protocolVersions: ['1.1.0'], clientInfo: { name: 'codex-proof-read', version: '0.1.0' }, initialSubscriptions: [] });\nconst st = (await req('subscribe', { channel: 'ahp-root://' })).result.snapshot.state;\nconsole.log('root keys:', Object.keys(st).join(', '));\nconst cfg = st.config ?? {};\nconsole.log('config value keys:', Object.keys(cfg.values ?? cfg).join(', '));\nconsole.log('workspaceTrust:', JSON.stringify((cfg.values ?? cfg).workspaceTrust ?? null));\nws.close(); process.exit(0);\nEOF\n/opt/homebrew/bin/node ~/ahpd-spike/work/codex-proof/tools/root-config-read.mjs",
+  "escalated_at": "2026-12-16T18:32:54.714Z",
+  "due": "2026-12-16T18:32:56.517Z",
+  "fired_at": "2026-12-16T18:32:56.518Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051 gate toolu_019aNxN5EURa5SkVF82J3opj (tool-confirmation) turn 1eab64b8-d509-4e12-9745-1f00e2fdae83. opened 2026-12-16T18:32:54.714Z (1s ago). why uncovered: command substitution. exact gate text:\ncd ~/ahpd-spike/xdg/ahpd/node_modules/@ahpd/sdk/dist/host && sed -n 1285,1300p spawn.js; grep -n \"workspaceTrust\" ~/ahpd-spike/xdg/ahpd/config.json ~/ahpd-spike/xdg/ahpd/*.json 2>/dev/null | head; cat > ~/ahpd-spike/work/codex-proof/tools/root-config-read.mjs <<'EOF'\n// Read-only: print root config keys and workspaceTrust value (no secrets live here).\nimport { readFileSync } from 'node:fs';\nimport { randomUUID } from 'node:crypto';\nconst token = readFileSync('/Users/tylermorita/ahpd-spike/token.txt', 'utf8').trim();\nconst ws = new WebSocket(`ws://127.0.0.1:9191/?tkn=${encodeURIComponent(token)}`);\nlet id = 1; const pending = new Map();\nconst req = (method, params) => new Promise((r) => { const i = id++; pending.set(i, r); ws.send(JSON.stringify({ jsonrpc: '2.0', id: i, method, params })); });\nws.addEventListener('message', (ev) => { const m = JSON.parse(ev.data); if (m.id !== undefined && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } });\nawait new Promise((r, j) => { ws.addEventListener('open', r); ws.addEventListener('error', j); });\nawait req('initialize', { channel: 'ahp-root://', clientId: `codex-proof-read-${randomUUID()}`, protocolVersions: ['1.1.0'], clientInfo: { name: 'codex-proof-read', version: '0.1.0' }, initialSubscriptions: [] });\nconst st = (await req('subscribe', { channel: 'ahp-root://' })).result.snapshot.state;\nconsole.log('root keys:', Object.keys(st).join(', '));\nconst cfg = st.config ?? {};\nconsole.log('config value keys:', Object.keys(cfg.values ?? cfg).join(', '));\nconsole.log('workspaceTrust:', JSON.stringify((cfg.values ?? cfg).workspaceTrust ?? null));\nws.close(); process.exit(0);\nEOF\n/opt/homebrew/bin/node ~/ahpd-spike/work/codex-proof/tools/root-config-read.mjs\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051 --gate toolu_019aNxN5EURa5SkVF82J3opj (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
