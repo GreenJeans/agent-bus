@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-4bd88867eb0f",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_014nBa6hTahDRXMQL2ykjUNo",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "1998ddbc-b115-471d-8e9c-7057f31e8252"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/convene-records; ls -la room-*; python3 -c \"\nimport json\nfor r in ['room-20261216-proving-01','room-20261216-rubric-01']:\n  d=json.load(open(r+'/convene-record.json'))\n  print(r, d.get('kind'), d.get('state'), list(d.keys()))\n  for p in d['roster_as_opened']: print('  ', p.get('seat'), p.get('session_uri'), p.get('participation'))\n  print('  turns', [(t.get('seat'),t.get('outcome'),t.get('verified')) for t in d.get('turns') or []])\n\"",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/convene-records; ls -la room-*; python3 -c \"\nimport json\nfor r in ['room-20261216-proving-01','room-20261216-rubric-01']:\n  d=json.load(open(r+'/convene-record.json'))\n  print(r, d.get('kind'), d.get('state'), list(d.keys()))\n  for p in d['roster_as_opened']: print('  ', p.get('seat'), p.get('session_uri'), p.get('participation'))\n  print('  turns', [(t.get('seat'),t.get('outcome'),t.get('verified')) for t in d.get('turns') or []])\n\"",
+  "escalated_at": "2026-12-16T18:01:32.178Z",
+  "due": "2026-12-16T18:01:33.770Z",
+  "fired_at": "2026-12-16T18:01:33.772Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 gate toolu_014nBa6hTahDRXMQL2ykjUNo (tool-confirmation) turn 1998ddbc-b115-471d-8e9c-7057f31e8252. opened 2026-12-16T18:01:32.178Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/work/convene-records; ls -la room-*; python3 -c \"\nimport json\nfor r in ['room-20261216-proving-01','room-20261216-rubric-01']:\n  d=json.load(open(r+'/convene-record.json'))\n  print(r, d.get('kind'), d.get('state'), list(d.keys()))\n  for p in d['roster_as_opened']: print('  ', p.get('seat'), p.get('session_uri'), p.get('participation'))\n  print('  turns', [(t.get('seat'),t.get('outcome'),t.get('verified')) for t in d.get('turns') or []])\n\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_014nBa6hTahDRXMQL2ykjUNo (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_014nBa6hTahDRXMQL2ykjUNo",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_014nBa6hTahDRXMQL2ykjUNo"
+    }
+  ]
+}
