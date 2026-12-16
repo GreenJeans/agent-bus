@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-358eae50d3b1",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01LQUr2veLTZe6GxM8TTa52D",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "3a7c9b90-68f8-4eab-8ea3-46a63e8964b6"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "git subcommand not in envelope: checkout",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv18/agent-mesh/tools/traceview-e2e && export PATH=/opt/homebrew/bin:$PATH && ls node_modules >/dev/null 2>&1 || npm ci >/dev/null 2>&1; npx playwright test > ../../../baseline/e2e-main.log 2>&1; tail -4 ../../../baseline/e2e-main.log; cat evidence/console-errors.json 2>/dev/null; cd ../.. && git checkout -- tools/traceview-e2e/evidence && git status --short | head",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv18/agent-mesh/tools/traceview-e2e && export PATH=/opt/homebrew/bin:$PATH && ls node_modules >/dev/null 2>&1 || npm ci >/dev/null 2>&1; npx playwright test > ../../../baseline/e2e-main.log 2>&1; tail -4 ../../../baseline/e2e-main.log; cat evidence/console-errors.json 2>/dev/null; cd ../.. && git checkout -- tools/traceview-e2e/evidence && git status --short | head",
+  "escalated_at": "2026-12-16T20:44:25.135Z",
+  "due": "2026-12-16T20:44:26.684Z",
+  "fired_at": "2026-12-16T20:44:26.686Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 gate toolu_01LQUr2veLTZe6GxM8TTa52D (tool-confirmation) turn 3a7c9b90-68f8-4eab-8ea3-46a63e8964b6. opened 2026-12-16T20:44:25.135Z (1s ago). why uncovered: git subcommand not in envelope: checkout. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/merge-lane-tv18/agent-mesh/tools/traceview-e2e && export PATH=/opt/homebrew/bin:$PATH && ls node_modules >/dev/null 2>&1 || npm ci >/dev/null 2>&1; npx playwright test > ../../../baseline/e2e-main.log 2>&1; tail -4 ../../../baseline/e2e-main.log; cat evidence/console-errors.json 2>/dev/null; cd ../.. && git checkout -- tools/traceview-e2e/evidence && git status --short | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 --gate toolu_01LQUr2veLTZe6GxM8TTa52D (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01LQUr2veLTZe6GxM8TTa52D",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 --gate toolu_01LQUr2veLTZe6GxM8TTa52D"
+    }
+  ]
+}
