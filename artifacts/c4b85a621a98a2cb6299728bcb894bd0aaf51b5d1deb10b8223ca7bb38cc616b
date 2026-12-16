@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-2ca9f0735cd3",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01KF9US2KbYN2zvmVtPC3w8f",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/g0/probe",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g0/probe && /opt/homebrew/bin/node say.mjs tyler ahp-session:/f28b3d09-541f-4bb2-a78e-f4740a3c05cd \"Reply PONG3 via post_message.\" 200 2>&1 | sed -n '/### end/,/### tools/p' | head -16; /opt/homebrew/bin/node say.mjs tyler ahp-session:/46a76477-6840-472b-984c-80d948542fb3 \"Reply PONG4.\" 200 2>&1 | sed -n '/### end/,/### tools/p' | head -16",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g0/probe && /opt/homebrew/bin/node say.mjs tyler ahp-session:/f28b3d09-541f-4bb2-a78e-f4740a3c05cd \"Reply PONG3 via post_message.\" 200 2>&1 | sed -n '/### end/,/### tools/p' | head -16; /opt/homebrew/bin/node say.mjs tyler ahp-session:/46a76477-6840-472b-984c-80d948542fb3 \"Reply PONG4.\" 200 2>&1 | sed -n '/### end/,/### tools/p' | head -16",
+  "escalated_at": "2026-12-16T20:36:15.791Z",
+  "due": "2026-12-16T20:36:20.531Z",
+  "fired_at": "2026-12-16T20:36:20.533Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01KF9US2KbYN2zvmVtPC3w8f (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T20:36:15.791Z (4s ago). why uncovered: path outside workdir: ~/ahpd-spike/g0/probe. exact gate text:\ncd ~/ahpd-spike/g0/probe && /opt/homebrew/bin/node say.mjs tyler ahp-session:/f28b3d09-541f-4bb2-a78e-f4740a3c05cd \"Reply PONG3 via post_message.\" 200 2>&1 | sed -n '/### end/,/### tools/p' | head -16; /opt/homebrew/bin/node say.mjs tyler ahp-session:/46a76477-6840-472b-984c-80d948542fb3 \"Reply PONG4.\" 200 2>&1 | sed -n '/### end/,/### tools/p' | head -16\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01KF9US2KbYN2zvmVtPC3w8f (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
