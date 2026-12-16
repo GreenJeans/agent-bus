@@ -1,0 +1,72 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051 gate toolu_01PFaUzqEfUKMN2AZQB9RmC2 (tool-confirmation) turn 1eab64b8-d509-4e12-9745-1f00e2fdae83. opened 2026-12-16T18:28:53.543Z (2s ago). why uncovered: command substitution. exact gate text:
+cat > ~/ahpd-spike/work/codex-proof/tools/proof-session.mjs <<'EOF'
+// ONE proof session: createSession provider=codex, cwd=codex-proof, one turn.
+// Logs every step to tools/proof-session.log; dumps final session/chat state to tools/*.json.
+import { readFileSync, writeFileSync, appendFileSync } from 'node:fs';
+import { randomUUID } from 'node:crypto';
+const DIR = '/Users/tylermorita/ahpd-spike/work/codex-proof';
+const LOG = `${DIR}/tools/proof-session.log`;
+const log = (s) => { const l = `[${new Date().toISOString()}] ${s}`; console.log(l); appendFileSync(LOG, l + '\n'); };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const token = readFileSync('/Users/tylermorita/ahpd-spike/token.txt', 'utf8').trim();
+const ws = new WebSocket(`ws://127.0.0.1:9191/?tkn=${encodeURIComponent(token)}`);
+let id = 1, seq = 0; const pending = new Map();
+const req = (method, params) => new Promise((r) => { const i = id++; pending.set(i, r); ws.send(JSON.stringify({ jsonrpc: '2.0', id: i, method, params })); });
+const dispatch = (channel, action) => ws.send(JSON.stringify({ jsonrpc: '2.0', method: 'dispatchAction', params: { channel, clientSeq: seq++, action } }));
+ws.addEventListener('message', (ev) => {
+  const m = JSON.parse(ev.data);
+  if (m.id !== undefined && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); return; }
+  if (m.id !== undefined && m.method) { log(`SERVER-REQUEST ${m.method} ${JSON.stringify(m.params).slice(0, 600)}`); ws.send(JSON.stringify({ jsonrpc: '2.0', id: m.id, error: { code: -32601, message: 'unhandled' } })); }
+});
+await new Promise((r, j) => { ws.addEventListener('open', r); ws.addEventListener('error', j); });
+const snap = async (ch) => { const r = await req('subscribe', { channel: ch }); if (r.error) throw new Error(`subscribe ${ch}: ${JSON.stringify(r.error)}`); return r.result.snapshot.state; };
+const init = await req('initialize', { channel: 'ahp-root://', clientId: `codex-proof-${randomUUID()}`, protocolVersions: ['1.1.0', '1.0.0'], clientInfo: { name: 'codex-proof', version: '0.1.0', title: 'proof-20261216-codex-01' }, initialSubscriptions: [] });
+if (init.error) throw new Error(JSON.stringify(init.error));
+const sessionUri = `ahp-session:/${randomUUID()}`;
+writeFileSync(`${DIR}/tools/session-uri.txt`, sessionUri + '\n');
+log(`createSession ${sessionUri} provider=codex cwd=${DIR}`);
+const cs = await req('createSession', { channel: sessionUri, provider: 'codex', workingDirectories: [DIR] });
+log(`createSession result=${JSON.stringify(cs.result ?? null).slice(0, 600)} error=${JSON.stringify(cs.error ?? null).slice(0, 1500)}`);
+let s;
+try { s = await snap(sessionUri); } catch (e) { log(`session read failed: ${e.message}`); }
+if (s) writeFileSync(`${DIR}/tools/session-state-open.json`, JSON.stringify(s, null, 1));
+if (cs.error || !s) { log('STOP: session did not open'); ws.close(); process.exit(2); }
+log(`session status=${s.status} provider=${s.provider} chats=${JSON.stringify((s.chats ?? []).map((c) => c.resource))}`);
+let chatUri = s.defaultChat ?? s.chats?.[0]?.resource;
+if (!chatUri) { chatUri = `ahp-chat:/${randomUUID()}`; const cc = await req('createChat', { channel: sessionUri, chat: chatUri }); log(`createChat ${chatUri} error=${JSON.stringify(cc.error ?? null)}`); }
+const text = `You are a provider-route proof shape (charter: one bounded task in this workdir; no network, no sends, nothing outside ${DIR}).
+Read ${DIR}/INPUT.md. Write ${DIR}/OUTPUT.md answering Q1-Q4 from INPUT.md, one line per answer in the form "Q1: ...". Q4 is arithmetic. Do not touch any other file. Then reply with the four answers.`;
+const turnId = randomUUID();
+dispatch(chatUri, { type: 'chat/turnStarted', turnId, startedAt: new Date().toISOString(), message: { text, origin: { kind: 'user' } } });
+log(`turnStarted ${turnId} on ${chatUri}`);
+const answered = new Set(); const deadline = Date.now() + 600_000; let chat;
+while (Date.now() < deadline) {
+  await sleep(3000);
+  chat = await snap(chatUri);
+  const all = [...(chat.turns ?? []), ...(chat.activeTurn ? [chat.activeTurn] : [])];
+  for (const t of all) for (const p of t.responseParts ?? []) {
+    if (p.kind === 'inputRequest' && p.response === undefined && !answered.has(p.request.id)) {
+      answered.add(p.request.id);
+      const blob = JSON.stringify(p.request);
+      log(`INPUT-REQUEST ${blob.slice(0, 1200)}`);
+      const scoped = /OUTPUT\.md|INPUT\.md|codex-proof/.test(blob) && !/https?:\/\//.test(blob);
+      const answers = {};
+      for (const q of p.request.questions ?? []) {
+        if (q.kind === 'boolean') answers[q.id] = { state: 'submitted', value: { kind: 'boolean', value: scoped } };
+        else if (q.kind === 'single-select' && q.options?.length) { const o = q.options.find((x) => /allow|yes|accept|approve/i.test(`${x.id} ${x.label ?? ''}`)) ?? q.options[0]; answers[q.id] = { state: 'submitted', value: { kind: 'selected', value: o.id ?? o.value } }; }
+      }
+      dispatch(chatUri, { type: 'chat/inputCompleted', requestId: p.request.id, response: scoped ? 'accept' : 'decline', ...(Object.keys(answers).length ? { answers } : {}) });
+      log(`answered ${p.request.id} ${scoped ? 'accept' : 'decline'}`);
+    }
+  }
+  const t = (chat.turns ?? []).find((x) => x.id === turnId);
+  if (t?.state) { log(`turn settled state=${t.state}`); break; }
+}
+writeFileSync(`${DIR}/tools/chat-state-final.json`, JSON.stringify(chat, null, 1));
+s = await snap(sessionUri);
+writeFileSync(`${DIR}/tools/session-state-final.json`, JSON.stringify(s, null, 1));
+log(`final session status=${s.status} model=${JSON.stringify(s.model ?? s.selectedModel ?? null)}`);
+ws.close(); process.exit(0);
+EOF
+cd ~/ahpd-spike/work/codex-proof && /opt/homebrew/bin/node tools/proof-session.mjs 2>&1 | tail -30
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051 --gate toolu_01PFaUzqEfUKMN2AZQB9RmC2 (keyed ticket)
