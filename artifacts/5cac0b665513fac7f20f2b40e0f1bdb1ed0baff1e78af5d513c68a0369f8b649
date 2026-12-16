@@ -1,0 +1,15 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01WufHcUQmBtzr8CQ2c5ss8R (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T18:28:09.451Z (2s ago). why uncovered: command not in envelope: set. exact gate text:
+set -e; G=~/ahpd-spike/g0
+cat > $G/ahpd-g0 <<'EOF'
+#!/bin/zsh
+# ahpd CLI pinned to the ISOLATED G0 config (never the production xdg)
+G=/Users/tylermorita/ahpd-spike/g0
+export XDG_CONFIG_HOME=$G/xdg HOME=$G/home PATH=/opt/homebrew/bin:$PATH NO_UPDATE_NOTIFIER=1
+exec /opt/homebrew/bin/node $G/node_modules/@ahpd/server/dist/main.js "$@"
+EOF
+chmod +x $G/ahpd-g0
+$G/ahpd-g0 config 2>&1 | head -20
+$G/ahpd-g0 user add tyler --role member 2>&1; $G/ahpd-g0 user add peer --role member 2>&1
+$G/ahpd-g0 user token tyler > $G/tyler.token; $G/ahpd-g0 user token peer > $G/peer.token; chmod 600 $G/*.token
+$G/ahpd-g0 user list 2>&1; ls -la $G/xdg/ahpd; wc -c $G/*.token
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01WufHcUQmBtzr8CQ2c5ss8R (keyed ticket)
