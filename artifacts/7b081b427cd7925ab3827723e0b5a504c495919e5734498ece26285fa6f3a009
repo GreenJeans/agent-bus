@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-69357bb6272b",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d",
+    "turnId": "fb582399-a5e8-4498-9b5e-1a20cb702899",
+    "gateId": "toolu_01LM9q4wX3hQCMBsqbKTR3Fo",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\nimport json\nd=json.load(open('snapshot-2026-12-15-2219.json'))\nfor r in d['entities']:\n    if r['kind']=='build' and r['state']!='IDLE': print(r['entity'],r['state'],r['state_detail'],r['host'],r['why'] and r['why']['charter'][:60])\nimport collections\nprint(collections.Counter(r['host'] for r in d['entities'] if r['kind']=='build'))\nprint(collections.Counter((r['state_detail'] or '').split(' (')[0] for r in d['entities'] if r['kind']=='build' and r['state']=='IDLE'))\nEOF\ncd age",
+  "escalated_at": "2026-12-16T07:00:09.399Z",
+  "due": "2026-12-16T07:05:09.399Z",
+  "fired_at": "2026-12-16T07:05:09.910Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01LM9q4wX3hQCMBsqbKTR3Fo (tool-confirmation) on ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d turn fb582399-a5e8-4498-9b5e-1a20cb702899. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-69357bb6272b --by <hand>. command: python3 - <<'EOF'\nimport json\nd=json.load(open('snapshot-2026-12-15-2219.json'))\nfor r in d['entities']:\n    if r['kind']=='build' and r['state']!='IDLE': print(r['entity'],r['state'],r['state_detail'",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
