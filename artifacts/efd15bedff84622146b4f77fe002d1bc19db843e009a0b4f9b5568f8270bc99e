@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-6a75396fb696",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950",
+    "turnId": "3d47feed-0d62-494e-ae21-672d68f1eb5d",
+    "gateId": "toolu_018jNNWq1F5PpMMKpMBBp9fK",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "ls -la . inputs 2>&1 | head -50; cd inputs 2>/dev/null && shasum -a 256 * && wc -c *",
+  "escalated_at": "2026-12-16T18:04:41.687Z",
+  "due": "2026-12-16T18:04:41.687Z",
+  "fired_at": "2026-12-16T18:04:41.744Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_018jNNWq1F5PpMMKpMBBp9fK (tool-confirmation) on ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 turn 3d47feed-0d62-494e-ae21-672d68f1eb5d. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-6a75396fb696 --by <hand>. command: ls -la . inputs 2>&1 | head -50; cd inputs 2>/dev/null && shasum -a 256 * && wc -c *",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
