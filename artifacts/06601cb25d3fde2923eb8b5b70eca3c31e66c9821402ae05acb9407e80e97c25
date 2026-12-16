@@ -1,0 +1,25 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01FbRQM4GNWmkGBuzo7W4rCt (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T19:38:20.804Z (1s ago). why uncovered: command substitution. exact gate text:
+cd ~/ahpd-spike/g0/probe && cat > join.mjs <<'EOF'
+import { connect } from './ahp.mjs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+const X = '/Users/tylermorita/ahpd-spike/g0/xdg/ahpd';
+const map = {};
+for (const slug of readdirSync(`${X}/bots`)) for (const sub of ['private', 'fronts']) {
+  const d = `${X}/bots/${slug}/${sub}`; if (!existsSync(d)) continue;
+  for (const f of readdirSync(d)) { const t = readFileSync(`${d}/${f}`, 'utf8'); const m = /session: (ahp-session:\/[0-9a-f-]+)/.exec(t); if (m) map[m[1]] = `${slug} (${sub}/${f})`; }
+}
+const c = await connect('root', { log: null });
+const meta = {};
+for (const s of Object.keys(map)) { try { const r = await c.call('subscribe', { channel: s }); meta[s] = { botId: r.snapshot.state._meta?.['ahpd.bot']?.id, owner: r.snapshot.state._meta?.['ahpd.owner'] }; } catch (e) { meta[s] = { err: e.message }; } }
+console.log('| task | stamp | by | in | seat via file map | session _meta ahpd.bot.id | ahpd.owner |\n|---|---|---|---|---|---|---|');
+for (const f of readdirSync(`${X}/tasks`).sort()) {
+  const t = readFileSync(`${X}/tasks/${f}`, 'utf8');
+  for (const st of ['created', 'approved', 'started', 'finished', 'reviewed']) {
+    const m = new RegExp(`\\n${st}:\\n  at: (\\S+)\\n  by: (\\S+)\\n  in: (\\S+)`).exec(t);
+    if (m) console.log(`| ${f.replace('.md','')} | ${st} | ${m[2]} | ${m[3].slice(0, 22)}… | ${map[m[3]] ?? 'UNMAPPED'} | ${meta[m[3]]?.botId ?? '-'} | ${meta[m[3]]?.owner ?? '-'} |`);
+  }
+}
+process.exit(0);
+EOF
+/opt/homebrew/bin/node join.mjs | tee ~/ahpd-spike/g0/evidence/q-s2-1-join.md; ls ~/ahpd-spike/g0/xdg/ahpd/bots/alpha/
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01FbRQM4GNWmkGBuzo7W4rCt (keyed ticket)
