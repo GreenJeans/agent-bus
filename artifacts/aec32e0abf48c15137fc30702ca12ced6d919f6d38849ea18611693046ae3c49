@@ -1,0 +1,15 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 gate toolu_01HLwqvUvHasK25uzB8HhcpQ (tool-confirmation) turn 1998ddbc-b115-471d-8e9c-7057f31e8252. opened 2026-12-16T18:15:38.031Z (1s ago). why uncovered: command not in envelope: for. exact gate text:
+python3 - <<'EOF'
+p='traceview/tests/fixtures/ahp/README.md'
+s=open(p).read()
+old=[l for l in s.splitlines() if l.startswith('| `rooms/panel-w0001.json`')][0]
+new=("| `rooms/room-20261216-proving-01/convene-record.json` | REAL `convene-record/0` (the proving room, byte-identical to "
+     "`../rooms/room-20261216-proving-01/`). Its four seats' `session_uri` are the REAL w0001 specialist sessions, so the "
+     "follow-set join reads them (F-TV-16). It replaced the synthetic `rooms/panel-w0001.json` in the F-TV-11 × F-TV-12 "
+     "reconcile. `ahp-activity.json` is kept verbatim, so its producer-side `follow.owner` still names `panel-w0001`. "
+     "The collector re-derives the follow set from this record, so that stale name is never read. |")
+s=s.replace(old,new)
+open(p,'w').write(s)
+EOF
+grep -n "Real records first" -A1 traceview/tests/fixtures/ahp/README.md; git diff --stat HEAD -- tools/traceview-e2e | tail -3; grep -n "ahp\|fixtures" tools/traceview-e2e/harness.config.ts | head
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_01HLwqvUvHasK25uzB8HhcpQ (keyed ticket)
