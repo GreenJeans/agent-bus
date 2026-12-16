@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-27a9936a2b82",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Pi7bK3dVmCYL6qNLtEYzkT",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: node -e",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g0/probe && P=\"Owner tyler, isolation test. Use ToolSearch to load the host session tools list_sessions and get_session_context. Then (1) call list_sessions with no arguments; (2) call get_session_context for session ahp-session:/e4816106-e41b-4851-87e2-5fe3cc3bd099. Report both raw outputs or errors verbatim, first 500 chars each, via post_message.\"\n/opt/homebrew/bin/node say.mjs tyler ahp-session:/203aa7d0-f486-4934-8b47-5f9bd8ad2d49 \"$P\" 300 2>&1 | sed -n '/### end/,/### tools/p' | head -30\ncd ~/ahpd-spike/g0/home/.claude/projects && /opt/homebrew/bin/node -e '\nconst fs=require(\"fs\"); for (const d of [\"-Users-tylermorita-ahpd-spike-g0-bots-alpha\",\"-Users-tylermorita-ahpd-spike-g0-bots-mgr\"]) { const ids={}; for (const f of fs.readdirSync(d).filter(f=>f.endsWith(\".jsonl\"))) for (const l of fs.readFileSync(d+\"/\"+f,\"utf8\").split(\"\\n\")) { if(!l) continue; const j=JSON.parse(l); const c=j.message?.content; if(!Array.isArray(c)) continue; for (const x of c) { if (x.type===\"tool_use\") ids[x.id]=x.name; if (x.type===\"tool_result\" && /session/.test(ids[x.tool_use_id]||\"\") && !/ToolSearch/.test(ids[x.tool_use_id])) console.log(d.slice(-5), ids[x.tool_use_id], \"=>\", JSON.stringify(x.content).slice(0,200)); } } }' | sort -u",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g0/probe && P=\"Owner tyler, isolation test. Use ToolSearch to load the host session tools list_sessions and get_session_context. Then (1) call list_sessions with no arguments; (2) call get_session_context for session ahp-session:/e4816106-e41b-4851-87e2-5fe3cc3bd099. Report both raw outputs or errors verbatim, first 500 chars each, via post_message.\"\n/opt/homebrew/bin/node say.mjs tyler ahp-session:/203aa7d0-f486-4934-8b47-5f9bd8ad2d49 \"$P\" 300 2>&1 | sed -n '/### end/,/### tools/p' | head -30\ncd ~/ahpd-spike/g0/home/.claude/projects && /opt/homebrew/bin/node -e '\nconst fs=require(\"fs\"); for (const d of [\"-Users-tylermorita-ahpd-spike-g0-bots-alpha\",\"-Users-tylermorita-ahpd-spike-g0-bots-mgr\"]) { const ids={}; for (const f of fs.readdirSync(d).filter(f=>f.endsWith(\".jsonl\"))) for (const l of fs.readFileSync(d+\"/\"+f,\"utf8\").split(\"\\n\")) { if(!l) continue; const j=JSON.parse(l); const c=j.message?.content; if(!Array.isArray(c)) continue; for (const x of c) { if (x.type===\"tool_use\") ids[x.id]=x.name; if (x.type===\"tool_result\" && /session/.test(ids[x.tool_use_id]||\"\") && !/ToolSearch/.test(ids[x.tool_use_id])) console.log(d.slice(-5), ids[x.tool_use_id], \"=>\", JSON.stringify(x.content).slice(0,200)); } } }' | sort -u",
+  "escalated_at": "2026-12-16T20:10:48.668Z",
+  "due": "2026-12-16T20:10:50.559Z",
+  "fired_at": "2026-12-16T20:10:50.561Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01Pi7bK3dVmCYL6qNLtEYzkT (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T20:10:48.668Z (1s ago). why uncovered: forbidden: node -e. exact gate text:\ncd ~/ahpd-spike/g0/probe && P=\"Owner tyler, isolation test. Use ToolSearch to load the host session tools list_sessions and get_session_context. Then (1) call list_sessions with no arguments; (2) call get_session_context for session ahp-session:/e4816106-e41b-4851-87e2-5fe3cc3bd099. Report both raw outputs or errors verbatim, first 500 chars each, via post_message.\"\n/opt/homebrew/bin/node say.mjs tyler ahp-session:/203aa7d0-f486-4934-8b47-5f9bd8ad2d49 \"$P\" 300 2>&1 | sed -n '/### end/,/### tools/p' | head -30\ncd ~/ahpd-spike/g0/home/.claude/projects && /opt/homebrew/bin/node -e '\nconst fs=require(\"fs\"); for (const d of [\"-Users-tylermorita-ahpd-spike-g0-bots-alpha\",\"-Users-tylermorita-ahpd-spike-g0-bots-mgr\"]) { const ids={}; for (const f of fs.readdirSync(d).filter(f=>f.endsWith(\".jsonl\"))) for (const l of fs.readFileSync(d+\"/\"+f,\"utf8\").split(\"\\n\")) { if(!l) continue; const j=JSON.parse(l); const c=j.message?.content; if(!Array.isArray(c)) continue; for (const x of c) { if (x.type===\"tool_use\") ids[x.id]=x.name; if (x.type===\"tool_result\" && /session/.test(ids[x.tool_use_id]||\"\") && !/ToolSearch/.test(ids[x.tool_use_id])) console.log(d.slice(-5), ids[x.tool_use_id], \"=>\", JSON.stringify(x.content).slice(0,200)); } } }' | sort -u\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01Pi7bK3dVmCYL6qNLtEYzkT (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01Pi7bK3dVmCYL6qNLtEYzkT",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01Pi7bK3dVmCYL6qNLtEYzkT"
+    }
+  ]
+}
