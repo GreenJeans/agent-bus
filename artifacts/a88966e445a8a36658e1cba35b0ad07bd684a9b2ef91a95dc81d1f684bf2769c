@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-a06604c597ae",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b635a66d-61e4-45e5-ab26-34f4d8c3edae",
+    "turnId": "eb229c30-7bb2-436a-8d76-fcaf8c8886a5",
+    "gateId": "toolu_01X8uf1XwaBcrS4vcCy5SoDn",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "grep -n \"export function ahpDevtunnelStateDir\\|export function attendPolicyPath\\|export function ahpdAgentsDir\" -A8 src/mesh-home.ts | head -40; launchctl list | grep -i -E \"attend|ahpd|seat|gate\"",
+  "escalated_at": "2026-12-16T07:18:28.484Z",
+  "due": "2026-12-16T07:23:28.484Z",
+  "fired_at": "2026-12-16T07:23:28.485Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01X8uf1XwaBcrS4vcCy5SoDn (tool-confirmation) on ahp-session:/b635a66d-61e4-45e5-ab26-34f4d8c3edae turn eb229c30-7bb2-436a-8d76-fcaf8c8886a5. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-a06604c597ae --by <hand>. command: grep -n \"export function ahpDevtunnelStateDir\\|export function attendPolicyPath\\|export function ahpdAgentsDir\" -A8 src/mesh-home.ts | head -40; launchctl list | grep -i -E \"attend|ahpd|seat|gate\"",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
