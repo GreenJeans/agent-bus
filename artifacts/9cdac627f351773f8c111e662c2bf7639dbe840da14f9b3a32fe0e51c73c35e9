@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-990bafd90262",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_015fCHNgDJNmMA2FNS5gS8M8",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0c8972f7-a324-4cd8-9702-b7084c063868"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "git subcommand not in envelope: fetch",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && git status --short && git diff --stat && git fetch -q origin && git log --oneline -1 origin/build/tv18-library-section && git rev-parse --short HEAD && grep -n \"snapshot_excludes\\|def package_state\" -A0 traceview/library_catalog.py",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && git status --short && git diff --stat && git fetch -q origin && git log --oneline -1 origin/build/tv18-library-section && git rev-parse --short HEAD && grep -n \"snapshot_excludes\\|def package_state\" -A0 traceview/library_catalog.py",
+  "escalated_at": "2026-12-16T20:30:59.275Z",
+  "due": "2026-12-16T20:31:00.646Z",
+  "fired_at": "2026-12-16T20:31:00.650Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_015fCHNgDJNmMA2FNS5gS8M8 (tool-confirmation) turn 0c8972f7-a324-4cd8-9702-b7084c063868. opened 2026-12-16T20:30:59.275Z (1s ago). why uncovered: git subcommand not in envelope: fetch. exact gate text:\ncd ~/ahpd-spike/work/tv18-library/agent-mesh && git status --short && git diff --stat && git fetch -q origin && git log --oneline -1 origin/build/tv18-library-section && git rev-parse --short HEAD && grep -n \"snapshot_excludes\\|def package_state\" -A0 traceview/library_catalog.py\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_015fCHNgDJNmMA2FNS5gS8M8 (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
