@@ -1,0 +1,75 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01T2VK6LRm6EBzo7ueci5CW4 (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T20:25:20.311Z (3s ago). why uncovered: command not in envelope: waiting. exact gate text:
+cd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'
+p='collectors.py'; s=open(p).read()
+old='''    waiting = s.get("waiting") if isinstance(s.get("waiting"), dict) else None
+    open_gates, closed = [], []
+    for g in sorted(sgates, key=lambda g: str(g.get("opened_at") or g.get("closed_at") or "")):
+        if g["state"] in _AHP_LIVE:
+            ans, basis = A.named_answerer(g, waiting, routing)
+            open_gates.append({"gate_id": g["gate_id"], "kind": g.get("kind"), "state": g["state"],
+                               "question": g.get("command_shape"), "opened_at": g.get("opened_at"),
+                               "opened_basis": g.get("opened_basis") or "gate_opened event ts (attend first observation)",
+                               "escalated_at": g.get("escalated_at"), "classification": g.get("classification"),
+                               "answerer": ans, "answerer_basis": basis, "turn_id": g.get("turn_id"),
+                               "source": g.get("source") or "gate-events"})'''
+new='''    waiting = s.get("waiting") if isinstance(s.get("waiting"), dict) else None
+    classified = _ahp_classified(s)
+    open_gates, closed = [], []
+    for g in sorted(sgates, key=lambda g: str(g.get("opened_at") or g.get("closed_at") or "")):
+        if g["state"] in _AHP_LIVE:
+            ans, basis = A.named_answerer(g, waiting, routing)
+            c = classified.get(g["gate_id"]) or {}
+            open_gates.append({"gate_id": g["gate_id"], "kind": g.get("kind"), "state": g["state"],
+                               "question": g.get("command_shape"), "opened_at": g.get("opened_at"),
+                               "opened_basis": g.get("opened_basis") or "gate_opened event ts (attend first observation)",
+                               "escalated_at": g.get("escalated_at"), "classification": g.get("classification"),
+                               "answerer": ans, "answerer_basis": basis, "turn_id": g.get("turn_id"),
+                               "source": g.get("source") or "gate-events",
+                               # F-TV-14 contract: classifier output, {class | null, command_hash}
+                               "class": c.get("class"), "command_hash": c.get("command_hash")})'''
+assert s.count(old)==1; s=s.replace(old,new)
+old='''    for g in open_gates:
+        events.append({"at": g["opened_at"], "type": "gate", "session": uri, "gate_id": g["gate_id"],
+                       "state": g["state"], "kind": g["kind"], "answerer": g["answerer"], "follow": fol["state"],'''
+new='''    for g in open_gates:
+        events.append({"at": g["opened_at"], "type": "gate", "session": uri, "gate_id": g["gate_id"],
+                       "state": g["state"], "kind": g["kind"], "answerer": g["answerer"], "follow": fol["state"],
+                       "class": g["class"], "command_hash": g["command_hash"],'''
+assert s.count(old)==1; s=s.replace(old,new)
+old='''    for g in closed:
+        events.append({"at": g["closed_at"], "type": "gate", "session": uri, "gate_id": g["gate_id"],
+                       "state": g["state"], "kind": g["kind"], "answerer": g["answerer"], "follow": fol["state"],'''
+new='''    for g in closed:
+        # A closed gate offers no control: its classifier output is null by construction.
+        events.append({"at": g["closed_at"], "type": "gate", "session": uri, "gate_id": g["gate_id"],
+                       "state": g["state"], "kind": g["kind"], "answerer": g["answerer"], "follow": fol["state"],
+                       "class": None, "command_hash": None,'''
+assert s.count(old)==1; s=s.replace(old,new)
+old='''def _ahp_panel(uri, s, fol, sgates, routing, tail_chars, window, ref):'''
+new='''def _ahp_classified(s):
+    """gate id -> {class, command_hash} from the snapshot's exact-gate read (F-TV-14).
+
+    A class rides only when the producer classified it AND it is one of the
+    standing classes; anything else is null (no control). A gate the
+    producer did not read has no command on record: both are null.
+    """
+    from . import gateclass
+
+    out = {}
+    gl = s.get("gates") if isinstance(s.get("gates"), dict) else {}
+    for g in gl.get("gates") or []:
+        if not isinstance(g, dict) or not g.get("gateId"):
+            continue
+        cls = g.get("class") if g.get("class") in gateclass.STANDING_CLASSES else None
+        h = g.get("command_hash")
+        h = h if isinstance(h, str) and len(h) == 64 else None
+        out[str(g["gateId"])] = {"class": cls if h else None, "command_hash": h}
+    return out
+
+
+def _ahp_panel(uri, s, fol, sgates, routing, tail_chars, window, ref):'''
+assert s.count(old)==1; s=s.replace(old,new)
+open(p,'w').write(s)
+EOF
+cd .. && python3 -m unittest discover -s traceview/tests 2>&1 | tail -15
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01T2VK6LRm6EBzo7ueci5CW4 (keyed ticket)
