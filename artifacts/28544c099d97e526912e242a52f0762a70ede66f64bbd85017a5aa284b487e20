@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-045e0ea165cb",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/9d9b7231-5210-4d5d-94c9-b1c995535875",
+    "turnId": "9b8b7567-b871-4025-9309-28c1cd525a5c",
+    "gateId": "toolu_01JrJJyHZrxKh6xF8ZCUPSgK",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 -I - RUBRIC-V1.1.md <<'EOF'\nimport sys\np=sys.argv[1]; s=open(p,encoding='utf-8').read()\na=\"- **Owner role conflict (SEL-29 vs SEL-4):** SEL-29 lists no chair + owner pair, but SEL-4 makes the chair the owner by default. Any panel left at that default is therefore invalid. Both worked examples name a non-chair owner, and Convening #1 carries the conflict as X-14.\\n\"\nb=\"\\n- **Formula undercount (item 14):** the ceiling formula adds 12.5 for a B1 verifier uplift. That does not cover the cha",
+  "escalated_at": "2026-12-16T18:36:25.803Z",
+  "due": "2026-12-16T18:36:25.803Z",
+  "fired_at": "2026-12-16T18:36:25.860Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01JrJJyHZrxKh6xF8ZCUPSgK (tool-confirmation) on ahp-session:/9d9b7231-5210-4d5d-94c9-b1c995535875 turn 9b8b7567-b871-4025-9309-28c1cd525a5c. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-045e0ea165cb --by <hand>. command: python3 -I - RUBRIC-V1.1.md <<'EOF'\nimport sys\np=sys.argv[1]; s=open(p,encoding='utf-8').read()\na=\"- **Owner role conflict (SEL-29 vs SEL-4):** SEL-29 lists no chair + owner pair, but SEL-4 makes the ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
