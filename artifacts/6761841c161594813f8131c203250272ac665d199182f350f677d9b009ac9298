@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01P71yCcEpfe26CTZaX16SAQ (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T20:14:43.446Z (6s ago). why uncovered: path outside workdir: ~/ahpd-spike/g0/probe. exact gate text:\ncd ~/ahpd-spike/g0/probe && ls ~/ahpd-spike/g0/xdg/ahpd/plans ~/ahpd-spike/g0/xdg/ahpd/tasks | tr '\\n' ' '; echo\n/opt/homebrew/bin/node say.mjs tyler new:claude-notasks \"Harness test. First run Bash: echo CCD=[\\$CLAUDE_CONFIG_DIR]. Then, using your OWN built-in task tools (TaskCreate / TaskUpdate; load them with ToolSearch if deferred; do NOT use any mcp__host__ task tools), create three tasks: 'g0-harness-A', 'g0-harness-B', 'g0-harness-C'; then mark g0-harness-A completed and g0-harness-B in progress. Report which tool names you called and the CCD line.\" 300 2>&1 | sed -n '1,2p;/### end/,$p' | head -40\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01P71yCcEpfe26CTZaX16SAQ (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-55cb46782bea",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T20:14:43.446Z",
+  "due": "2026-12-16T20:14:50.318Z",
+  "fired_at": "2026-12-16T20:14:50.321Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01P71yCcEpfe26CTZaX16SAQ",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "question": "Answer this uncovered gate? toolu_01P71yCcEpfe26CTZaX16SAQ",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01P71yCcEpfe26CTZaX16SAQ"
+    }
+  ]
+}
