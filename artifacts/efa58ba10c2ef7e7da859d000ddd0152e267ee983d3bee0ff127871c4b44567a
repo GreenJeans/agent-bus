@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-56c393d458b7",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_011iFRq1vZ53jHdD5xGFGUeB",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/g0/xdg",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; mkdir -p ~/ahpd-spike/g0/xdg ~/ahpd-spike/g0/evidence && cd ~/ahpd-spike/g0 && echo '{\"private\":true}' > package.json && npm install --no-fund --no-audit @ahpd/server@0.17.0 @ahpd/agent-claude@0.17.0 @ahpd/bot@0.17.0 @ahpd/tasks@0.17.0 @ahpd/push@0.17.0 @ahpd/computer@0.17.0 2>&1 | tail -5; ls node_modules/@ahpd; for d in node_modules/@ahpd/*; do echo \"$d $(node -p \"require('./$d/package.json').version\")\"; done",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; mkdir -p ~/ahpd-spike/g0/xdg ~/ahpd-spike/g0/evidence && cd ~/ahpd-spike/g0 && echo '{\"private\":true}' > package.json && npm install --no-fund --no-audit @ahpd/server@0.17.0 @ahpd/agent-claude@0.17.0 @ahpd/bot@0.17.0 @ahpd/tasks@0.17.0 @ahpd/push@0.17.0 @ahpd/computer@0.17.0 2>&1 | tail -5; ls node_modules/@ahpd; for d in node_modules/@ahpd/*; do echo \"$d $(node -p \"require('./$d/package.json').version\")\"; done",
+  "escalated_at": "2026-12-16T18:02:56.370Z",
+  "due": "2026-12-16T18:02:58.295Z",
+  "fired_at": "2026-12-16T18:02:58.297Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_011iFRq1vZ53jHdD5xGFGUeB (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T18:02:56.370Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/g0/xdg. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; mkdir -p ~/ahpd-spike/g0/xdg ~/ahpd-spike/g0/evidence && cd ~/ahpd-spike/g0 && echo '{\"private\":true}' > package.json && npm install --no-fund --no-audit @ahpd/server@0.17.0 @ahpd/agent-claude@0.17.0 @ahpd/bot@0.17.0 @ahpd/tasks@0.17.0 @ahpd/push@0.17.0 @ahpd/computer@0.17.0 2>&1 | tail -5; ls node_modules/@ahpd; for d in node_modules/@ahpd/*; do echo \"$d $(node -p \"require('./$d/package.json').version\")\"; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_011iFRq1vZ53jHdD5xGFGUeB (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
