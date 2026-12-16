@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-a3f8ad879ddd",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b",
+    "gateId": "toolu_01CdLPPctxStzDQtVgrh8k3g",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/g0/probe && cat > p1-agents.mjs <<'EOF'\nimport { connect, out } from './ahp.mjs';\nconst c = await connect('root');\nconst r = await c.call('subscribe', { channel: 'x-ahpd-agents://' });\nout('agents snapshot', r);\nc.close(); process.exit(0);\nEOF\n/opt/homebrew/bin/node p1-agents.mjs 2>&1 | head -120; ls ~/ahpd-spike/g0/xdg/ahpd/agents; cat ~/ahpd-spike/g0/xdg/ahpd/agents/*.json",
+  "escalated_at": "2026-12-16T18:38:11.356Z",
+  "due": "2026-12-16T18:43:11.356Z",
+  "fired_at": "2026-12-16T18:43:11.357Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01CdLPPctxStzDQtVgrh8k3g (tool-confirmation) on ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-a3f8ad879ddd --by <hand>. command: cd ~/ahpd-spike/g0/probe && cat > p1-agents.mjs <<'EOF'\nimport { connect, out } from './ahp.mjs';\nconst c = await connect('root');\nconst r = await c.call('subscribe', { channel: 'x-ahpd-agents://' });",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
