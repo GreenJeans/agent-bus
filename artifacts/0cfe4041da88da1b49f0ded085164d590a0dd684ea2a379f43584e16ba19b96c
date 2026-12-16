@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-65ce9f64621b",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b",
+    "gateId": "toolu_01392wiXWpveYu2ts4rtMWXo",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "{\n  \"file_path\": \"/Users/tylermorita/ahpd-spike/g0/probe/ahp.mjs\",\n  \"content\": \"// Minimal raw AHP JSON-RPC client for the G0 isolated instance (port 9192 ONLY).\\nimport { readFileSync, appendFileSync } from 'node:fs';\\nimport { randomUUID } from 'node:crypto';\\n\\nconst G = '/Users/tylermorita/ahpd-spike/g0';\\nexport const PORT = 9192;\\nif (PORT !== 9192) throw new Error('refusing: G0 driver only talks to 9192');\\n\\nexport function tokenOf(who) {\\n  const f = who === 'root' ? `${G}/token.txt` :",
+  "escalated_at": "2026-12-16T18:32:06.076Z",
+  "due": "2026-12-16T18:32:06.076Z",
+  "fired_at": "2026-12-16T18:32:06.153Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01392wiXWpveYu2ts4rtMWXo (tool-confirmation) on ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-65ce9f64621b --by <hand>. command: {\n  \"file_path\": \"/Users/tylermorita/ahpd-spike/g0/probe/ahp.mjs\",\n  \"content\": \"// Minimal raw AHP JSON-RPC client for the G0 isolated instance (port 9192 ONLY).\\nimport { readFileSync, appendFileSyn",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
