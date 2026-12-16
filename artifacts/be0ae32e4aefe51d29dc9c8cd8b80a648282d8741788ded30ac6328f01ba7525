@@ -1,0 +1,18 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01G9CYXf3XLDizX7TYAJKyAV (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T18:56:04.575Z (2s ago). why uncovered: command substitution. exact gate text:
+cd ~/ahpd-spike/g0/probe && cat > p4-bots.mjs <<'EOF'
+import { connect, out } from './ahp.mjs';
+const c = await connect('root');
+const base = { provider: 'claude', model: 'haiku', permissionMode: 'bypassPermissions', owner: 'user:tyler' };
+const bots = [
+  { id: 'alpha', record: { ...base, name: 'Alpha', instructions: 'You are a test seat in a spike. Do exactly what you are asked, briefly.' } },
+  { id: 'beta',  record: { ...base, name: 'Beta',  instructions: 'You are a test seat in a spike. Do exactly what you are asked, briefly.' } },
+  { id: 'mgr',   record: { ...base, name: 'Mgr', folderOnly: true, instructions: 'You are a test manager seat in a spike. Do exactly what you are asked, briefly.' } },
+];
+for (const b of bots) {
+  try { out(`put ${b.id}`, await c.call('x-ahpd/bots/put', { id: b.id, record: b.record, createOnly: true })); }
+  catch (e) { out(`put ${b.id} ERR`, e.message); }
+}
+c.close(); process.exit(0);
+EOF
+/opt/homebrew/bin/node p4-bots.mjs 2>&1; ls -R ~/ahpd-spike/g0/xdg/ahpd/bots | head; cat ~/ahpd-spike/g0/xdg/ahpd/bots/mgr/bot.md; ls ~/ahpd-spike/g0/bots
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01G9CYXf3XLDizX7TYAJKyAV (keyed ticket)
