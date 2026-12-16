@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-5b658c0e115c",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee",
+    "gateId": "toolu_013tqq9Mz6mn8QkzN2u6doYz",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'\np='cli.py'; s=open(p).read()\nold='''Routes are nouns. v1 implements no actions; any non-GET is 405. It binds\n127.0.0.1 by default; exposing it wider (e.g. a tailnet address) is the\ndeployment's choice via --bind.\n\"\"\"'''\nnew='''Routes are nouns. Without a ``control.guest`` config block every non-GET is\n405 (the v1 read-only server). With one (panel control tier B, F-TV-14;\n``panelcontrol``), exactly these are added:\n\n    POST /ap",
+  "escalated_at": "2026-12-16T20:33:48.073Z",
+  "due": "2026-12-16T20:33:48.073Z",
+  "fired_at": "2026-12-16T20:33:48.148Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_013tqq9Mz6mn8QkzN2u6doYz (tool-confirmation) on ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-5b658c0e115c --by <hand>. command: cd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'\np='cli.py'; s=open(p).read()\nold='''Routes are nouns. v1 implements no actions; any non-GET is 405. It binds\n127.0.0.1 by default; e",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
