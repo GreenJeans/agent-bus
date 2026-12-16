@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-b8087d66cbf2",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b",
+    "gateId": "toolu_01LAm7bgFvS4AogHiyFDW5JA",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/g0/probe && TALK=ahp-session:/f28b3d09-541f-4bb2-a78e-f4740a3c05cd; /opt/homebrew/bin/node say.mjs tyler $TALK \"Use the task_add tool to create one task titled 'G0-talk-alpha' (no plan). Then post_message the task id it returned.\" 240 2>&1 | sed -n '/### end/,$p' | head -30; ls ~/ahpd-spike/g0/xdg/ahpd/; ls ~/ahpd-spike/g0/xdg/ahpd/tasks 2>/dev/null && cat ~/ahpd-spike/g0/xdg/ahpd/tasks/*.md",
+  "escalated_at": "2026-12-16T19:10:10.483Z",
+  "due": "2026-12-16T19:10:10.483Z",
+  "fired_at": "2026-12-16T19:10:10.548Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01LAm7bgFvS4AogHiyFDW5JA (tool-confirmation) on ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-b8087d66cbf2 --by <hand>. command: cd ~/ahpd-spike/g0/probe && TALK=ahp-session:/f28b3d09-541f-4bb2-a78e-f4740a3c05cd; /opt/homebrew/bin/node say.mjs tyler $TALK \"Use the task_add tool to create one task titled 'G0-talk-alpha' (no plan",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
