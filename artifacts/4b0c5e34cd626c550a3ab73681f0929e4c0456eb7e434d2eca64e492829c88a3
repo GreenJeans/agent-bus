@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-84a1a0db1f7d",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Bhdc4jpfnHyV9irbjrpd7w",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/g0/probe",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g0/probe && GRP=ahp-session:/52e0ca2b-2cbd-471d-8591-209747d73899; /opt/homebrew/bin/node gsay.mjs tyler $GRP alpha \"@alpha say hello in this group with post_message (no other action).\" 120 2>&1 | tail -4; tail -6 ~/ahpd-spike/g0/evidence/daemon.out | cut -c1-260; tail -3 ~/ahpd-spike/g0/xdg/ahpd/bots/alpha/logs/cc273017*.jsonl | cut -c1-500",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g0/probe && GRP=ahp-session:/52e0ca2b-2cbd-471d-8591-209747d73899; /opt/homebrew/bin/node gsay.mjs tyler $GRP alpha \"@alpha say hello in this group with post_message (no other action).\" 120 2>&1 | tail -4; tail -6 ~/ahpd-spike/g0/evidence/daemon.out | cut -c1-260; tail -3 ~/ahpd-spike/g0/xdg/ahpd/bots/alpha/logs/cc273017*.jsonl | cut -c1-500",
+  "escalated_at": "2026-12-16T20:02:39.445Z",
+  "due": "2026-12-16T20:02:42.316Z",
+  "fired_at": "2026-12-16T20:02:42.318Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01Bhdc4jpfnHyV9irbjrpd7w (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T20:02:39.445Z (2s ago). why uncovered: path outside workdir: ~/ahpd-spike/g0/probe. exact gate text:\ncd ~/ahpd-spike/g0/probe && GRP=ahp-session:/52e0ca2b-2cbd-471d-8591-209747d73899; /opt/homebrew/bin/node gsay.mjs tyler $GRP alpha \"@alpha say hello in this group with post_message (no other action).\" 120 2>&1 | tail -4; tail -6 ~/ahpd-spike/g0/evidence/daemon.out | cut -c1-260; tail -3 ~/ahpd-spike/g0/xdg/ahpd/bots/alpha/logs/cc273017*.jsonl | cut -c1-500\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01Bhdc4jpfnHyV9irbjrpd7w (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
