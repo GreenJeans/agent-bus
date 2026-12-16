@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-c17968a74218",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01T2TozTVZTjAJGDWgESqXbE",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /ahpd-spike/xdg/ahpd",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "P=~/ahpd-spike/xdg/ahpd; /usr/bin/python3 -I -c \"import json,sys; c=json.load(open('$P/config.json')); print('prod plugins:', json.dumps(c.get('plugins'))[:800])\"; ls -d ~/.bots 2>&1; ls $P/bots 2>&1 | head; for r in ~/ahpd-spike/g0/bots ~/ahpd-spike/g0/xdg/ahpd ~/.bots ~/ahpd-spike/xdg ~/ahpd-spike/work; do echo \"== $r\"; git -C $r rev-parse --show-toplevel 2>&1; echo \"rc=$?\"; done",
+  "gate_text_truncated": false,
+  "command_shape": "P=~/ahpd-spike/xdg/ahpd; /usr/bin/python3 -I -c \"import json,sys; c=json.load(open('$P/config.json')); print('prod plugins:', json.dumps(c.get('plugins'))[:800])\"; ls -d ~/.bots 2>&1; ls $P/bots 2>&1 | head; for r in ~/ahpd-spike/g0/bots ~/ahpd-spike/g0/xdg/ahpd ~/.bots ~/ahpd-spike/xdg ~/ahpd-spike/work; do echo \"== $r\"; git -C $r rev-parse --show-toplevel 2>&1; echo \"rc=$?\"; done",
+  "escalated_at": "2026-12-16T20:30:16.876Z",
+  "due": "2026-12-16T20:30:19.864Z",
+  "fired_at": "2026-12-16T20:30:19.866Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01T2TozTVZTjAJGDWgESqXbE (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T20:30:16.876Z (2s ago). why uncovered: path outside workdir: /ahpd-spike/xdg/ahpd. exact gate text:\nP=~/ahpd-spike/xdg/ahpd; /usr/bin/python3 -I -c \"import json,sys; c=json.load(open('$P/config.json')); print('prod plugins:', json.dumps(c.get('plugins'))[:800])\"; ls -d ~/.bots 2>&1; ls $P/bots 2>&1 | head; for r in ~/ahpd-spike/g0/bots ~/ahpd-spike/g0/xdg/ahpd ~/.bots ~/ahpd-spike/xdg ~/ahpd-spike/work; do echo \"== $r\"; git -C $r rev-parse --show-toplevel 2>&1; echo \"rc=$?\"; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01T2TozTVZTjAJGDWgESqXbE (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01T2TozTVZTjAJGDWgESqXbE",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01T2TozTVZTjAJGDWgESqXbE"
+    }
+  ]
+}
