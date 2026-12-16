@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-38667578740b",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417",
+    "turnId": "a6a27689-dee3-4c1e-b5cf-9707ea66decf",
+    "gateId": "toolu_014t2kuNPSjKADU95BMzKM1L",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && npm run test:docs > /tmp/tv11m-docs.log 2>&1; echo docs $?; grep -E '^# (tests|pass|fail|skip)' /tmp/tv11m-docs.log; (cd mcp-servers/agent-mesh && npx tsc -b; echo tsc $?; npx eslint src; echo lint $?)",
+  "escalated_at": "2026-12-16T17:16:40.034Z",
+  "due": "2026-12-16T17:21:40.034Z",
+  "fired_at": "2026-12-16T17:21:40.035Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_014t2kuNPSjKADU95BMzKM1L (tool-confirmation) on ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417 turn a6a27689-dee3-4c1e-b5cf-9707ea66decf. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-38667578740b --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH && npm run test:docs > /tmp/tv11m-docs.log 2>&1; echo docs $?; grep -E '^# (tests|pass|fail|skip)' /tmp/tv11m-docs.log; (cd mcp-servers/agent-mesh && npx tsc -b; ec",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
