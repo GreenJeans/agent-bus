@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-c32bbf5faca8",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5",
+    "turnId": "387b5a7e-ca0a-4fa7-ab50-df7809f090c8",
+    "gateId": "toolu_01KirgT4i6UbdUTLc2DusrZ1",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv11-ahpclient/capture && export PATH=/opt/homebrew/bin:$PATH; CLI=/Users/tylermorita/.npm/_npx/303bee86304614f6/node_modules/.bin/ahp-devtunnel-cli; python3 -c \"\nimport json;d=json.load(open('sessions.json'))\nr=[s for s in d['sessions'] if s['status']=='idle']\nr.sort(key=[REDACTED] s:s.get('lastTurnAt') or '', reverse=True)\nfor s in r[:12]: print(s['uri'], s['lastTurnAt'], (s.get('ledger') or {}).get('build',{}) and s['ledger']['build']['name'] if s.get('ledger') and s['led",
+  "escalated_at": "2026-12-16T14:46:36.349Z",
+  "due": "2026-12-16T14:46:36.349Z",
+  "fired_at": "2026-12-16T14:46:36.419Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01KirgT4i6UbdUTLc2DusrZ1 (tool-confirmation) on ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5 turn 387b5a7e-ca0a-4fa7-ab50-df7809f090c8. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-c32bbf5faca8 --by <hand>. command: cd ~/ahpd-spike/work/tv11-ahpclient/capture && export PATH=/opt/homebrew/bin:$PATH; CLI=/Users/tylermorita/.npm/_npx/303bee86304614f6/node_modules/.bin/ahp-devtunnel-cli; python3 -c \"\nimport json;d=js",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
