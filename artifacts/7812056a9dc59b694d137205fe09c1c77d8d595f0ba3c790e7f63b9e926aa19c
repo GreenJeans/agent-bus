@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-2b93b25f67a9",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/d823644c-5d67-445e-ae81-59cb072c9990",
+    "turnId": "79677a86-9998-482f-97c2-ff2415d7cde1",
+    "gateId": "toolu_01GGBBHTpgGeBzCGvgthjDX3",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/xdg/ahpd && python3 -I -c '\nimport json\np=\"config.json\"; d=json.load(open(p))\nif \"agent-antigravity\" not in d[\"plugins\"]: d[\"plugins\"].append(\"agent-antigravity\")\nopen(p,\"w\").write(json.dumps(d,indent=1)+\"\\n\")'; cat config.json; L=$(wc -l < ~/ahpd-spike/daemon-launchd.log); echo \"log lines before: $L\"; launchctl kickstart -k gui/$(id -u)/com.greenjeans.ahpd-spike && echo kicked; date",
+  "escalated_at": "2026-12-16T08:51:12.566Z",
+  "due": "2026-12-16T08:51:12.566Z",
+  "fired_at": "2026-12-16T08:51:12.606Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01GGBBHTpgGeBzCGvgthjDX3 (tool-confirmation) on ahp-session:/d823644c-5d67-445e-ae81-59cb072c9990 turn 79677a86-9998-482f-97c2-ff2415d7cde1. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-2b93b25f67a9 --by <hand>. command: cd ~/ahpd-spike/xdg/ahpd && python3 -I -c '\nimport json\np=\"config.json\"; d=json.load(open(p))\nif \"agent-antigravity\" not in d[\"plugins\"]: d[\"plugins\"].append(\"agent-antigravity\")\nopen(p,\"w\").write(jso",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
