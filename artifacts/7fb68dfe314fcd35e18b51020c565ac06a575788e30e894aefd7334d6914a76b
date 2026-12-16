@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-4b4c7728fc7f",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/2356b20d-6528-45ae-97ec-f408d11d3cbe",
+    "turnId": "64d540a8-cae8-4ea6-a7d1-ee2be7debe8c",
+    "gateId": "toolu_011zTTRXybHTNpPqho76Sa1f",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; L=~/ahpd-spike/work/merge-lane/suite-logs; mkdir -p $L; cd mcp-servers/agent-mesh && (npm ci && npm test) > $L/merge5-server.log 2>&1; echo exit=$? >> $L/merge5-server.log; tail -15 $L/merge5-server.log",
+  "escalated_at": "2026-12-16T02:42:08.837Z",
+  "due": "2026-12-16T02:42:08.837Z",
+  "fired_at": "2026-12-16T02:42:08.859Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_011zTTRXybHTNpPqho76Sa1f (tool-confirmation) on ahp-session:/2356b20d-6528-45ae-97ec-f408d11d3cbe turn 64d540a8-cae8-4ea6-a7d1-ee2be7debe8c. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-4b4c7728fc7f --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; L=~/ahpd-spike/work/merge-lane/suite-logs; mkdir -p $L; cd mcp-servers/agent-mesh && (npm ci && npm test) > $L/merge5-server.log 2>&1; echo exit=$? >> $L/merge5-se",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
