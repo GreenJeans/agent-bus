@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-50e477c15619",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/d823644c-5d67-445e-ae81-59cb072c9990",
+    "turnId": "6c9dc553-96f7-4c73-ba84-de8aab052733",
+    "gateId": "toolu_01KnGv3YmDcB9uZRtn7pXsZL",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "for d in seat-host-spike/agent-mesh seat-host-w0/src seat-form-wiring/agent-mesh; do echo \"== $d\"; git -C $d log --oneline -2 2>&1 | head -2; git -C $d branch --show-current 2>&1; done; grep -n \"tpc/0\" seat-form-wiring/agent-mesh/mcp-servers/agent-mesh/src/seat-packet.ts | head; wc -l seat-form-wiring/agent-mesh/mcp-servers/agent-mesh/src/seat-*.ts; grep -n \"tpc/0\" -m3 adapter-w0/adapter-build/envelope-schema.json; head -40 adapter-w0/DONE.md",
+  "escalated_at": "2026-12-16T01:45:08.858Z",
+  "due": "2026-12-16T01:45:08.858Z",
+  "fired_at": "2026-12-16T01:45:08.885Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01KnGv3YmDcB9uZRtn7pXsZL (tool-confirmation) on ahp-session:/d823644c-5d67-445e-ae81-59cb072c9990 turn 6c9dc553-96f7-4c73-ba84-de8aab052733. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-50e477c15619 --by <hand>. command: for d in seat-host-spike/agent-mesh seat-host-w0/src seat-form-wiring/agent-mesh; do echo \"== $d\"; git -C $d log --oneline -2 2>&1 | head -2; git -C $d branch --show-current 2>&1; done; grep -n \"tpc/0",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
