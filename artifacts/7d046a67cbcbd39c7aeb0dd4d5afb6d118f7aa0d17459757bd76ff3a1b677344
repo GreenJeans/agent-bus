@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-8d2e3e20b6b9",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01MhDhoJAiwDYzUCnBjcCYaj",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/010f3343-f05b-4432-a7bf-91a2b3aa51fc",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8e7e79a3-c31d-491e-bde0-4323721e7df7"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; R=~/ahpd-spike/work/merge-lane-tv11r/agent-mesh; cd $R/tools/traceview-e2e && npx -y -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck --typeRoots $R/mcp-servers/agent-mesh/node_modules/@types --types node harness.config.ts playwright.config.ts tests/*.ts; echo \"e2etsc=$?\"; cd $R && git checkout -- tools/traceview-e2e/evidence && git status --short | head; export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git ls-remote origin refs/heads/main",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; R=~/ahpd-spike/work/merge-lane-tv11r/agent-mesh; cd $R/tools/traceview-e2e && npx -y -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck --typeRoots $R/mcp-servers/agent-mesh/node_modules/@types --types node harness.config.ts playwright.config.ts tests/*.ts; echo \"e2etsc=$?\"; cd $R && git checkout -- tools/traceview-e2e/evidence && git status --short | head; export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git ls-remote origin refs/heads/main",
+  "escalated_at": "2026-12-16T19:46:05.942Z",
+  "due": "2026-12-16T19:46:08.410Z",
+  "fired_at": "2026-12-16T19:46:08.411Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/010f3343-f05b-4432-a7bf-91a2b3aa51fc",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/010f3343-f05b-4432-a7bf-91a2b3aa51fc gate toolu_01MhDhoJAiwDYzUCnBjcCYaj (tool-confirmation) turn 8e7e79a3-c31d-491e-bde0-4323721e7df7. opened 2026-12-16T19:46:05.942Z (2s ago). why uncovered: forbidden: ssh. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; R=~/ahpd-spike/work/merge-lane-tv11r/agent-mesh; cd $R/tools/traceview-e2e && npx -y -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck --typeRoots $R/mcp-servers/agent-mesh/node_modules/@types --types node harness.config.ts playwright.config.ts tests/*.ts; echo \"e2etsc=$?\"; cd $R && git checkout -- tools/traceview-e2e/evidence && git status --short | head; export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git ls-remote origin refs/heads/main\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/010f3343-f05b-4432-a7bf-91a2b3aa51fc --gate toolu_01MhDhoJAiwDYzUCnBjcCYaj (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
