@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-8ea5c0e8d938",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d",
+    "turnId": "fb582399-a5e8-4498-9b5e-1a20cb702899",
+    "gateId": "toolu_01PGBSAqYrTdeDSYndEtU9x7",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/traceview-truth-fix && python3 - <<'EOF'\nimport json,collections\nd=json.load(open('snapshot-2026-12-15-2219.json'))\nprint({k:(v if not isinstance(v,list) else len(v)) for k,v in d.items()})\nfor s in d['sources']: print(json.dumps(s)[:600])\nc=collections.Counter((r['kind'],r['state']) for r in d['entities']); print(c)\nfor r in d['entities']:\n    if r['kind'] in('agent','host','source'): print(json.dumps(r)[:500])\nEOF",
+  "escalated_at": "2026-12-16T06:49:05.454Z",
+  "due": "2026-12-16T06:54:05.454Z",
+  "fired_at": "2026-12-16T06:54:05.456Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01PGBSAqYrTdeDSYndEtU9x7 (tool-confirmation) on ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d turn fb582399-a5e8-4498-9b5e-1a20cb702899. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-8ea5c0e8d938 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/traceview-truth-fix && python3 - <<'EOF'\nimport json,collections\nd=json.load(open('snapshot-2026-12-15-2219.json'))\nprint({k:(v if not isinstance(v,list) else len",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
