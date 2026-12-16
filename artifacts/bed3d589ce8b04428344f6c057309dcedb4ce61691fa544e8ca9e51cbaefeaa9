@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-aecb6a08a2be",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01JGAG16ovW5kwYFmTQjShww",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "3d47feed-0d62-494e-ae21-672d68f1eb5d"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: import",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/rubric-verify-r2/inputs\npython3 -I - <<'EOF'\nimport re,json\nt=open('RUBRIC-V1.md',encoding='utf-8').read()\nL=t.split('\\n')\nids=[f\"SEL-{n}\"+s for n in range(1,55) for s in ([''] + (['a'] if n in(1,11) else []))]\nfor name,(a,b) in {'6.3':(486,547),'7.3':(637,696)}.items():\n    sec='\\n'.join(L[a:b])\n    rows=set(re.findall(r'^\\| (SEL-\\d+a?) \\|',sec,re.M))\n    print(name,'rows',len(rows),'missing',[i for i in ids if i not in rows],'extra',sorted(rows-set(ids)))\ndefs=re.findall(r'\\*\\*(SEL-\\d+a?)\\b',t)\nprint('defined (bold):',sorted(set(defs),key=lambda x:(int(re.sub(r'\\D','',x)),x)))\nprint('missing definitions:',[i for i in ids if i not in set(defs)])\nfor m in re.finditer(r'`mesh:[\\w-]+@v1`, sha256 `([0-9a-f]+)`',t): print('hash len',len(m.group(1)))\nprint('amended markers:',sorted(set(re.findall(r'(SEL-\\d+a?)[^\\n]{0,30}amended',t))))\nd=open('r2-chair-draft.md',encoding='utf-8').read()\nprint('draft amended:',sorted(set(re.findall(r'(SEL-\\d+a?)[^\\n]{0,30}amended',d))))\nprint('draft gather raise row:',[l for l in d.split('\\n') if l.startswith('| Gather | low')])\nprint('draft D chair:',[l for l in d.split('\\n') if 'Chair, classes B1' in l])\nc=json.load(open('convene-record.json'))\nprint('record mentions correction:', 'CORRECTION' in json.dumps(c) or 'correct' in json.dumps(c).lower())\nprint('record turns:',[(x['seat'],x['turn']) for x in c['turns']])\nm=json.load(open('instantiation-manifest.json'))\nprint(type(m), list(m.keys())[:30] if isinstance(m,dict) else len(m))\nEOF",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/rubric-verify-r2/inputs\npython3 -I - <<'EOF'\nimport re,json\nt=open('RUBRIC-V1.md',encoding='utf-8').read()\nL=t.split('\\n')\nids=[f\"SEL-{n}\"+s for n in range(1,55) for s in ([''] + (['a'] if n in(1,11) else []))]\nfor name,(a,b) in {'6.3':(486,547),'7.3':(637,696)}.items():\n    sec='\\n'.join(L[a:b])\n    rows=set(re.findall(r'^\\| (SEL-\\d+a?) \\|',sec,re.M))\n    print(name,'rows',len(rows),'missing',[i for i in ids if i not in rows],'extra',sorted(rows-set(ids)))\ndefs=re.findall(r'\\*\\*(SEL-\\d+a?)\\b',t)\nprint('defined (bold):',sorted(set(defs),key=lambda x:(int(re.sub(r'\\D','',x)),x)))\nprint('missing definitions:',[i for i in ids if i not in set(defs)])\nfor m in re.finditer(r'`mesh:[\\w-]+@v1`, sha256 `([0-9a-f]+)`',t): print('hash len',len(m.group(1)))\nprint('amended markers:',sorted(set(re.findall(r'(SEL-\\d+a?)[^\\n]{0,30}amended',t))))\nd=open('r2-chair-draft.md',encoding='utf-8').read()\nprint('draft amended:',sorted(set(re.findall(r'(SEL-\\d+a?)[^\\n]{0,30}amended',d))))\nprint('draft gather raise row:',[l for l in d.split('\\n') if l.startswith('| Gather | low')])\nprint('draft D chair:',[l for l in d.split('\\n') if 'Chair, classes B1' in l])\nc=json.load(open('convene-record.json'))\nprint('record mentions correction:', 'CORRECTION' in json.dumps(c) or 'correct' in json.dumps(c).lower())\nprint('record turns:',[(x['seat'],x['turn']) for x in c['turns']])\nm=json.load(open('instantiation-manifest.json'))\nprint(type(m), list(m.keys())[:30] if isinstance(m,dict) else len(m))\nEOF",
+  "escalated_at": "2026-12-16T18:15:59.022Z",
+  "due": "2026-12-16T18:16:00.994Z",
+  "fired_at": "2026-12-16T18:16:00.995Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 gate toolu_01JGAG16ovW5kwYFmTQjShww (tool-confirmation) turn 3d47feed-0d62-494e-ae21-672d68f1eb5d. opened 2026-12-16T18:15:59.022Z (1s ago). why uncovered: command not in envelope: import. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/rubric-verify-r2/inputs\npython3 -I - <<'EOF'\nimport re,json\nt=open('RUBRIC-V1.md',encoding='utf-8').read()\nL=t.split('\\n')\nids=[f\"SEL-{n}\"+s for n in range(1,55) for s in ([''] + (['a'] if n in(1,11) else []))]\nfor name,(a,b) in {'6.3':(486,547),'7.3':(637,696)}.items():\n    sec='\\n'.join(L[a:b])\n    rows=set(re.findall(r'^\\| (SEL-\\d+a?) \\|',sec,re.M))\n    print(name,'rows',len(rows),'missing',[i for i in ids if i not in rows],'extra',sorted(rows-set(ids)))\ndefs=re.findall(r'\\*\\*(SEL-\\d+a?)\\b',t)\nprint('defined (bold):',sorted(set(defs),key=lambda x:(int(re.sub(r'\\D','',x)),x)))\nprint('missing definitions:',[i for i in ids if i not in set(defs)])\nfor m in re.finditer(r'`mesh:[\\w-]+@v1`, sha256 `([0-9a-f]+)`',t): print('hash len',len(m.group(1)))\nprint('amended markers:',sorted(set(re.findall(r'(SEL-\\d+a?)[^\\n]{0,30}amended',t))))\nd=open('r2-chair-draft.md',encoding='utf-8').read()\nprint('draft amended:',sorted(set(re.findall(r'(SEL-\\d+a?)[^\\n]{0,30}amended',d))))\nprint('draft gather raise row:',[l for l in d.split('\\n') if l.startswith('| Gather | low')])\nprint('draft D chair:',[l for l in d.split('\\n') if 'Chair, classes B1' in l])\nc=json.load(open('convene-record.json'))\nprint('record mentions correction:', 'CORRECTION' in json.dumps(c) or 'correct' in json.dumps(c).lower())\nprint('record turns:',[(x['seat'],x['turn']) for x in c['turns']])\nm=json.load(open('instantiation-manifest.json'))\nprint(type(m), list(m.keys())[:30] if isinstance(m,dict) else len(m))\nEOF\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 --gate toolu_01JGAG16ovW5kwYFmTQjShww (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01JGAG16ovW5kwYFmTQjShww",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 --gate toolu_01JGAG16ovW5kwYFmTQjShww"
+    }
+  ]
+}
