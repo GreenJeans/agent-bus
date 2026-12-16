@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-373e76b52855",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01LSn3eRhEHbK2R55uy9KJZH",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/g0/probe",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g0/probe && /opt/homebrew/bin/node - <<'EOF'\nconst fs = require('fs'); let s = fs.readFileSync('say.mjs','utf8');\ns = s.replace(\"const s = await c.call('subscribe', { channel: session });\\nconst chat = s.snapshot.state.defaultChat;\",\n\"let chat;\\nif (session.startsWith('ahp-chat:')) { chat = session; } else { const s = await c.call('subscribe', { channel: session }); chat = s.snapshot.state.defaultChat; }\");\nfs.writeFileSync('say.mjs', s);\nEOF\ngrep -n \"ahp-chat:'\" say.mjs\nBETABACK=ahp-chat:/96275f8a-b9d9-4a5c-9b54-f928f7b623b1\n/opt/homebrew/bin/node say.mjs tyler $BETABACK \"I am your owner tyler, talking in your private session. Task-tool test: task_set task 't3' status 'dropped', then task_review task 't3' verdict 'changes'. Report briefly what you did.\" 300 2>&1 | sed -n '/### end/,$p' | head -30; cat ~/ahpd-spike/g0/xdg/ahpd/tasks/t3.md",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g0/probe && /opt/homebrew/bin/node - <<'EOF'\nconst fs = require('fs'); let s = fs.readFileSync('say.mjs','utf8');\ns = s.replace(\"const s = await c.call('subscribe', { channel: session });\\nconst chat = s.snapshot.state.defaultChat;\",\n\"let chat;\\nif (session.startsWith('ahp-chat:')) { chat = session; } else { const s = await c.call('subscribe', { channel: session }); chat = s.snapshot.state.defaultChat; }\");\nfs.writeFileSync('say.mjs', s);\nEOF\ngrep -n \"ahp-chat:'\" say.mjs\nBETABACK=ahp-chat:/96275f8a-b9d9-4a5c-9b54-f928f7b623b1\n/opt/homebrew/bin/node say.mjs tyler $BETABACK \"I am your owner tyler, talking in your private session. Task-tool test: task_set task 't3' status 'dropped', then task_review task 't3' verdict 'changes'. Report briefly what you did.\" 300 2>&1 | sed -n '/### end/,$p' | head -30; cat ~/ahpd-spike/g0/xdg/ahpd/tasks/t3.md",
+  "escalated_at": "2026-12-16T19:22:07.711Z",
+  "due": "2026-12-16T19:22:10.998Z",
+  "fired_at": "2026-12-16T19:22:11.004Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01LSn3eRhEHbK2R55uy9KJZH (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T19:22:07.711Z (3s ago). why uncovered: path outside workdir: ~/ahpd-spike/g0/probe. exact gate text:\ncd ~/ahpd-spike/g0/probe && /opt/homebrew/bin/node - <<'EOF'\nconst fs = require('fs'); let s = fs.readFileSync('say.mjs','utf8');\ns = s.replace(\"const s = await c.call('subscribe', { channel: session });\\nconst chat = s.snapshot.state.defaultChat;\",\n\"let chat;\\nif (session.startsWith('ahp-chat:')) { chat = session; } else { const s = await c.call('subscribe', { channel: session }); chat = s.snapshot.state.defaultChat; }\");\nfs.writeFileSync('say.mjs', s);\nEOF\ngrep -n \"ahp-chat:'\" say.mjs\nBETABACK=ahp-chat:/96275f8a-b9d9-4a5c-9b54-f928f7b623b1\n/opt/homebrew/bin/node say.mjs tyler $BETABACK \"I am your owner tyler, talking in your private session. Task-tool test: task_set task 't3' status 'dropped', then task_review task 't3' verdict 'changes'. Report briefly what you did.\" 300 2>&1 | sed -n '/### end/,$p' | head -30; cat ~/ahpd-spike/g0/xdg/ahpd/tasks/t3.md\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01LSn3eRhEHbK2R55uy9KJZH (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01LSn3eRhEHbK2R55uy9KJZH",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01LSn3eRhEHbK2R55uy9KJZH"
+    }
+  ]
+}
