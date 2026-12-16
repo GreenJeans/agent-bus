@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-a2621293572e",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01MkR87zvt2quxSwV2mLt9R5",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c611a153-15c5-4d2f-b84e-f17c61b16577"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "git subcommand not in envelope: merge",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "git status -sb | head -1 && git merge --no-ff --no-commit ae07a0b; for f in tools/traceview-e2e/harness.config.ts traceview/README.md; do echo \"=== $f\"; awk '/^<<<<<<< /{p=1} p{print NR\": \"$0} /^>>>>>>> /{p=0}' $f; done",
+  "gate_text_truncated": false,
+  "command_shape": "git status -sb | head -1 && git merge --no-ff --no-commit ae07a0b; for f in tools/traceview-e2e/harness.config.ts traceview/README.md; do echo \"=== $f\"; awk '/^<<<<<<< /{p=1} p{print NR\": \"$0} /^>>>>>>> /{p=0}' $f; done",
+  "escalated_at": "2026-12-16T20:54:22.228Z",
+  "due": "2026-12-16T20:54:24.526Z",
+  "fired_at": "2026-12-16T20:54:24.529Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 gate toolu_01MkR87zvt2quxSwV2mLt9R5 (tool-confirmation) turn c611a153-15c5-4d2f-b84e-f17c61b16577. opened 2026-12-16T20:54:22.228Z (2s ago). why uncovered: git subcommand not in envelope: merge. exact gate text:\ngit status -sb | head -1 && git merge --no-ff --no-commit ae07a0b; for f in tools/traceview-e2e/harness.config.ts traceview/README.md; do echo \"=== $f\"; awk '/^<<<<<<< /{p=1} p{print NR\": \"$0} /^>>>>>>> /{p=0}' $f; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 --gate toolu_01MkR87zvt2quxSwV2mLt9R5 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01MkR87zvt2quxSwV2mLt9R5",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 --gate toolu_01MkR87zvt2quxSwV2mLt9R5"
+    }
+  ]
+}
