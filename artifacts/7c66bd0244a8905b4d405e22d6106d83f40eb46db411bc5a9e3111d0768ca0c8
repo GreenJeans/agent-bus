@@ -1,0 +1,17 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01Bz8EVkq24gJMYYyqjuBQE1 (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T19:48:12.345Z (2s ago). why uncovered: path outside workdir: ~/ahpd-spike/g0/probe. exact gate text:
+cd ~/ahpd-spike/g0/probe && cat > p8-peersend.mjs <<'EOF'
+import { connect, out, uuid } from './ahp.mjs';
+const c = await connect('peer');
+const FRONT = 'ahp-chat:/6a1689b3-f433-4e9b-811c-dae8e52acd55'; // tyler's talk with alpha, Front
+const BACK = 'ahp-chat:/96275f8a-b9d9-4a5c-9b54-f928f7b623b1'; // beta private Back
+for (const ch of [FRONT, BACK]) {
+  try { await c.call('subscribe', { channel: ch }); out(`peer subscribe ${ch}`, 'OK'); } catch (e) { out(`peer subscribe ${ch} ERR`, e.message); }
+  const turnId = uuid();
+  c.dispatch(ch, { type: 'chat/turnStarted', turnId, startedAt: new Date().toISOString(), message: { text: 'peer intrusion test', origin: { kind: 'user' } } });
+}
+await new Promise(r => setTimeout(r, 3000));
+out('peer notes', c.notes.map(n => JSON.stringify(n).slice(0, 400)));
+process.exit(0);
+EOF
+/opt/homebrew/bin/node p8-peersend.mjs 2>&1; grep "access deny actor=peer" ~/ahpd-spike/g0/evidence/daemon.out | tail -4 | cut -c1-330
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01Bz8EVkq24gJMYYyqjuBQE1 (keyed ticket)

@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-7fe7767e24dc",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Bz8EVkq24gJMYYyqjuBQE1",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/g0/probe",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g0/probe && cat > p8-peersend.mjs <<'EOF'\nimport { connect, out, uuid } from './ahp.mjs';\nconst c = await connect('peer');\nconst FRONT = 'ahp-chat:/6a1689b3-f433-4e9b-811c-dae8e52acd55'; // tyler's talk with alpha, Front\nconst BACK = 'ahp-chat:/96275f8a-b9d9-4a5c-9b54-f928f7b623b1'; // beta private Back\nfor (const ch of [FRONT, BACK]) {\n  try { await c.call('subscribe', { channel: ch }); out(`peer subscribe ${ch}`, 'OK'); } catch (e) { out(`peer subscribe ${ch} ERR`, e.message); }\n  const turnId = uuid();\n  c.dispatch(ch, { type: 'chat/turnStarted', turnId, startedAt: new Date().toISOString(), message: { text: 'peer intrusion test', origin: { kind: 'user' } } });\n}\nawait new Promise(r => setTimeout(r, 3000));\nout('peer notes', c.notes.map(n => JSON.stringify(n).slice(0, 400)));\nprocess.exit(0);\nEOF\n/opt/homebrew/bin/node p8-peersend.mjs 2>&1; grep \"access deny actor=peer\" ~/ahpd-spike/g0/evidence/daemon.out | tail -4 | cut -c1-330",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g0/probe && cat > p8-peersend.mjs <<'EOF'\nimport { connect, out, uuid } from './ahp.mjs';\nconst c = await connect('peer');\nconst FRONT = 'ahp-chat:/6a1689b3-f433-4e9b-811c-dae8e52acd55'; // tyler's talk with alpha, Front\nconst BACK = 'ahp-chat:/96275f8a-b9d9-4a5c-9b54-f928f7b623b1'; // beta private Back\nfor (const ch of [FRONT, BACK]) {\n  try { await c.call('subscribe', { channel: ch }); out(`peer subscribe ${ch}`, 'OK'); } catch (e) { out(`peer subscribe ${ch} ERR`, e.message); }\n  const turnId = uuid();\n  c.dispatch(ch, { type: 'chat/turnStarted', turnId, startedAt: new Date().toISOString(), message: { text: 'peer intrusion test', origin: { kind: 'user' } } });\n}\nawait new Promise(r => setTimeout(r, 3000));\nout('peer notes', c.notes.map(n => JSON.stringify(n).slice(0, 400)));\nprocess.exit(0);\nEOF\n/opt/homebrew/bin/node p8-peersend.mjs 2>&1; grep \"access deny actor=peer\" ~/ahpd-spike/g0/evidence/daemon.out | tail -4 | cut -c1-330",
+  "escalated_at": "2026-12-16T19:48:12.345Z",
+  "due": "2026-12-16T19:48:14.623Z",
+  "fired_at": "2026-12-16T19:48:14.625Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01Bz8EVkq24gJMYYyqjuBQE1 (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T19:48:12.345Z (2s ago). why uncovered: path outside workdir: ~/ahpd-spike/g0/probe. exact gate text:\ncd ~/ahpd-spike/g0/probe && cat > p8-peersend.mjs <<'EOF'\nimport { connect, out, uuid } from './ahp.mjs';\nconst c = await connect('peer');\nconst FRONT = 'ahp-chat:/6a1689b3-f433-4e9b-811c-dae8e52acd55'; // tyler's talk with alpha, Front\nconst BACK = 'ahp-chat:/96275f8a-b9d9-4a5c-9b54-f928f7b623b1'; // beta private Back\nfor (const ch of [FRONT, BACK]) {\n  try { await c.call('subscribe', { channel: ch }); out(`peer subscribe ${ch}`, 'OK'); } catch (e) { out(`peer subscribe ${ch} ERR`, e.message); }\n  const turnId = uuid();\n  c.dispatch(ch, { type: 'chat/turnStarted', turnId, startedAt: new Date().toISOString(), message: { text: 'peer intrusion test', origin: { kind: 'user' } } });\n}\nawait new Promise(r => setTimeout(r, 3000));\nout('peer notes', c.notes.map(n => JSON.stringify(n).slice(0, 400)));\nprocess.exit(0);\nEOF\n/opt/homebrew/bin/node p8-peersend.mjs 2>&1; grep \"access deny actor=peer\" ~/ahpd-spike/g0/evidence/daemon.out | tail -4 | cut -c1-330\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01Bz8EVkq24gJMYYyqjuBQE1 (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
