@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-b53251859adf",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee",
+    "gateId": "toolu_01WyHwdKPcCnSjF7gnJgBwJD",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 -c \"\nimport json;d=json.load(open('$HOME/Library/Application Support/ahp-devtunnel-cli/attend-policy.json'));print(json.dumps(d,indent=1)[:2500])\"",
+  "escalated_at": "2026-12-16T20:45:07.397Z",
+  "due": "2026-12-16T20:45:07.397Z",
+  "fired_at": "2026-12-16T20:45:07.480Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01WyHwdKPcCnSjF7gnJgBwJD (tool-confirmation) on ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-b53251859adf --by <hand>. command: python3 -c \"\nimport json;d=json.load(open('$HOME/Library/Application Support/ahp-devtunnel-cli/attend-policy.json'));print(json.dumps(d,indent=1)[:2500])\"",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
