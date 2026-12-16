@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-1283f5ecc95f",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b635a66d-61e4-45e5-ab26-34f4d8c3edae",
+    "turnId": "eb229c30-7bb2-436a-8d76-fcaf8c8886a5",
+    "gateId": "toolu_01G8QqWaibzpkg8wPQ5SmmFE",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; cd /tmp && timeout 90 npx -y ahp-devtunnel-cli@0.4.0 models --url ws://127.0.0.1:9191 --token-file ~/ahpd-spike/token.txt --json 2>&1 | python3 -c \"\nimport json,sys; d=json.load(sys.stdin); print(d.keys()); \nfor a in d.get('agents',[])[:12]: print(a.get('provider'), [m.get('id') for m in a.get('models',[])][:12] if isinstance(a.get('models'),list) else a.get('models'))\n\"",
+  "escalated_at": "2026-12-16T08:16:34.327Z",
+  "due": "2026-12-16T08:16:34.327Z",
+  "fired_at": "2026-12-16T08:16:34.362Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01G8QqWaibzpkg8wPQ5SmmFE (tool-confirmation) on ahp-session:/b635a66d-61e4-45e5-ab26-34f4d8c3edae turn eb229c30-7bb2-436a-8d76-fcaf8c8886a5. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-1283f5ecc95f --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; cd /tmp && timeout 90 npx -y ahp-devtunnel-cli@0.4.0 models --url ws://127.0.0.1:9191 --token-file ~/ahpd-spike/token.txt --json 2>&1 | python3 -c \"\nimport json,sy",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
