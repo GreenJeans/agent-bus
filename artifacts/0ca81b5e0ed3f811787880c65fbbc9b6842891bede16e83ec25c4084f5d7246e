@@ -1,0 +1,5 @@
+escalated gate toolu_01LM9q4wX3hQCMBsqbKTR3Fo (tool-confirmation) on ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d turn fb582399-a5e8-4498-9b5e-1a20cb702899. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-69357bb6272b --by <hand>. command: python3 - <<'EOF'
+import json
+d=json.load(open('snapshot-2026-12-15-2219.json'))
+for r in d['entities']:
+    if r['kind']=='build' and r['state']!='IDLE': print(r['entity'],r['state'],r['state_detail'
