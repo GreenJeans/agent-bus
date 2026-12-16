@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-1c46c0cac78e",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_019tC9LwsEnYHecTSghUtkay",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0c8972f7-a324-4cd8-9702-b7084c063868"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && git status --short; git diff --stat; git -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" fetch -q origin && git log --oneline -1 origin/build/tv18-library-section; git rev-parse --short HEAD; grep -n \"snapshot_excludes\" traceview/library_catalog.py",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && git status --short; git diff --stat; git -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" fetch -q origin && git log --oneline -1 origin/build/tv18-library-section; git rev-parse --short HEAD; grep -n \"snapshot_excludes\" traceview/library_catalog.py",
+  "escalated_at": "2026-12-16T20:32:02.537Z",
+  "due": "2026-12-16T20:32:07.251Z",
+  "fired_at": "2026-12-16T20:32:07.252Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_019tC9LwsEnYHecTSghUtkay (tool-confirmation) turn 0c8972f7-a324-4cd8-9702-b7084c063868. opened 2026-12-16T20:32:02.537Z (4s ago). why uncovered: forbidden: ssh. exact gate text:\ncd ~/ahpd-spike/work/tv18-library/agent-mesh && git status --short; git diff --stat; git -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" fetch -q origin && git log --oneline -1 origin/build/tv18-library-section; git rev-parse --short HEAD; grep -n \"snapshot_excludes\" traceview/library_catalog.py\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_019tC9LwsEnYHecTSghUtkay (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
