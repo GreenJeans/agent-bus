@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_014HeAwyn34zzozoHzn2oCZQ (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T20:03:42.851Z (2s ago). why uncovered: command not in envelope: True. exact gate text:\ncd ~/ahpd-spike/work/tv18-library/agent-mesh/tools/traceview-e2e && python3 - <<'EOF'\np='harness.config.ts'; s=open(p).read()\nold='''/** True when the primary surface is the local step-1 fixture deployment (pilot mode). */'''\nassert old in s\ns=s.replace(old,'''/**\n * F-TV-18 Library surface (TRACE_VIEW_LIBRARY_URL; default: local serve of scenarios/library.json, which\n * reads the committed fixture catalog). Kept out of SURFACES on purpose: the generic per-surface specs\n * run unchanged; tests/library.spec.ts drives this one.\n */\nexport const LIBRARY_SURFACE = (() => {\n  const env = process.env.TRACE_VIEW_LIBRARY_URL;\n  const d = { name: 'library', envVar: 'TRACE_VIEW_LIBRARY_URL', port: 8745, config: 'tools/traceview-e2e/scenarios/library.json' };\n  return { ...d, url: strip(env || `http://127.0.0.1:${d.port}`), local: !env };\n})();\n\n/** True when the primary surface is the local step-1 fixture deployment (pilot mode). */''')\ns=s.replace(''' *   TRACE_VIEW_TRUTH_URL    truth surface: the 2026-12-15 audit's failure modes (default: scenarios/truth.json)\n''',''' *   TRACE_VIEW_TRUTH_URL    truth surface: the 2026-12-15 audit's failure modes (default: scenarios/truth.json)\n *   TRACE_VIEW_LIBRARY_URL  Library section (F-TV-18; default: scenarios/library.json)\n''')\nopen(p,'w').write(s)\np='playwright.config.ts'; s=open(p).read()\nold='''import { EVIDENCE_DIR, PYTHON, REPO_ROOT, SURFACES } from './harness.config';\n\nconst webServer = Object.values(SURFACES)'''\nassert old in s\ns=s.replace(old,'''import { EVIDENCE_DIR, LIBRARY_SURFACE, PYTHON, REPO_ROOT, SURFACES } from './harness.config';\n\nconst webServer = [...Object.values(SURFACES), LIBRARY_SURFACE]''')\nopen(p,'w').write(s)\nEOF\ncat > scenarios/library.json <<'EOF'\n{\n \"_note\": \"F-TV-18 Library surface: the guest side only. Reads the committed fixture catalog (the producer's walk of traceview/tests/fixtures/library at stamped mtimes); no fixture data is authored here.\",\n \"deployment\": \"e2e-library\",\n \"sources\": {\n  \"library\": {\"enabled\": true, \"catalog\": \"../../../traceview/tests/fixtures/library/library-catalog.json\"}\n }\n}\nEOF\ngit diff --stat\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_014HeAwyn34zzozoHzn2oCZQ (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-63f76680537d",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T20:03:42.851Z",
+  "due": "2026-12-16T20:03:44.936Z",
+  "fired_at": "2026-12-16T20:03:44.938Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_014HeAwyn34zzozoHzn2oCZQ",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd"
+  },
+  "question": "Answer this uncovered gate? toolu_014HeAwyn34zzozoHzn2oCZQ",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_014HeAwyn34zzozoHzn2oCZQ"
+    }
+  ]
+}
