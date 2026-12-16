@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-bb44118ae9c3",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950",
+    "turnId": "3d53c4b6-8cde-492e-b627-bd3cc1909b2f",
+    "gateId": "toolu_016SHmsfki9AtrEPHUytittc",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /tmp/v3 && python3 -I - <<'EOF'\nimport hashlib,subprocess\nb=open('r2base.md',encoding='utf-8').read()\nold='Ticket ID: not available to the chair; the coordinator writes it before landing.'\nnew='Ticket ID: D-0123 (Convening #1 dispatch record; coordinator-written at the F-1 re-hash, 2026-12-16).'\nassert b.count(old)==1\ns=b.replace(old,new)\nopen('s263.md','w',encoding='utf-8').write(s)\nprint('263 candidate',hashlib.sha256(s.encode()).hexdigest(),len(s.encode()))\nEOF\ncp s263.md out.md; patch -p0",
+  "escalated_at": "2026-12-16T19:08:25.434Z",
+  "due": "2026-12-16T19:08:25.434Z",
+  "fired_at": "2026-12-16T19:08:25.494Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_016SHmsfki9AtrEPHUytittc (tool-confirmation) on ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 turn 3d53c4b6-8cde-492e-b627-bd3cc1909b2f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-bb44118ae9c3 --by <hand>. command: cd /tmp/v3 && python3 -I - <<'EOF'\nimport hashlib,subprocess\nb=open('r2base.md',encoding='utf-8').read()\nold='Ticket ID: not available to the chair; the coordinator writes it before landing.'\nnew='Tic",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
