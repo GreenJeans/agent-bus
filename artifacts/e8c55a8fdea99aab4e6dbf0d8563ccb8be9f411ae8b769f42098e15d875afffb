@@ -1,0 +1,141 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_013tqq9Mz6mn8QkzN2u6doYz (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T20:33:48.073Z (1s ago). why uncovered: forbidden: gh. exact gate text:
+cd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'
+p='cli.py'; s=open(p).read()
+old='''Routes are nouns. v1 implements no actions; any non-GET is 405. It binds
+127.0.0.1 by default; exposing it wider (e.g. a tailnet address) is the
+deployment's choice via --bind.
+"""'''
+new='''Routes are nouns. Without a ``control.guest`` config block every non-GET is
+405 (the v1 read-only server). With one (panel control tier B, F-TV-14;
+``panelcontrol``), exactly these are added:
+
+    POST /api/v1/actions                 -> the page's intent (JSON only), validated
+                                            against the model being served
+    GET  /api/v1/actions                 -> the action log as data
+    GET  /api/v1/control/pending         -> the VM executor's poll (bearer token)
+    POST /api/v1/control/results         -> the VM executor's action record (bearer token)
+
+Anything else stays 405. It binds 127.0.0.1 by default; exposing it wider
+(e.g. a tailnet address) is the deployment's choice via --bind.
+"""'''
+assert s.count(old)==1; s=s.replace(old,new)
+old='''from . import api, model
+'''
+new='''from . import api, model, panelcontrol
+'''
+assert s.count(old)==1; s=s.replace(old,new)
+old='''def make_handler(config):
+    class Handler(BaseHTTPRequestHandler):
+        server_version = "traceview/1"
+'''
+new='''def make_handler(config):
+    control = panelcontrol.guest_for(config)
+
+    class Handler(BaseHTTPRequestHandler):
+        server_version = "traceview/1"
+'''
+assert s.count(old)==1; s=s.replace(old,new)
+old='''            parts = path.split("/")
+            if len(parts) == 6 and parts[:4] == ["", "api", "v1", "entities"]:'''
+new='''            if control is not None and path == "/api/v1/actions":
+                return self._send(200, {"schema": api.SCHEMA, "capabilities": control.capabilities(),
+                                        "actions": control.actions()})
+            if control is not None and path == "/api/v1/control/pending":
+                if not control.authorized(self.headers.get("Authorization")):
+                    return self._send(401, {"error": "executor token required"})
+                q = dict(kv.split("=", 1) for kv in (self.path.split("?", 1) + [""])[1].split("&") if "=" in kv)
+                return self._send(*control.pending({"mode": unquote(q.get("mode", "")),
+                                                    "answering": q.get("answering") == "1",
+                                                    "ring": q.get("ring") == "1",
+                                                    "executor": unquote(q.get("executor", ""))}))
+            parts = path.split("/")
+            if len(parts) == 6 and parts[:4] == ["", "api", "v1", "entities"]:'''
+assert s.count(old)==1; s=s.replace(old,new)
+old='''        def _readonly(self):
+            self._send(405, {"error": "read-only API (v1 implements no actions)"})
+
+        do_POST = do_PUT = do_PATCH = do_DELETE = _readonly
+'''
+new='''        def _readonly(self):
+            self._send(405, {"error": "read-only API (v1 implements no actions)"})
+
+        def _body(self):
+            n = int(self.headers.get("Content-Length") or 0)
+            if n <= 0 or n > panelcontrol.MAX_BODY:
+                raise ValueError("body must be 1..%d bytes" % panelcontrol.MAX_BODY)
+            return json.loads(self.rfile.read(n).decode("utf-8"))
+
+        def do_POST(self):
+            path = self.path.split("?", 1)[0].rstrip("/") or "/"
+            if control is None or path not in ("/api/v1/actions", "/api/v1/control/results"):
+                return self._readonly()
+            try:
+                if path == "/api/v1/control/results" and not control.authorized(self.headers.get("Authorization")):
+                    return self._send(401, {"error": "executor token required"})
+                # JSON only: a cross-origin form post cannot reach the intake without a preflight.
+                if not (self.headers.get("Content-Type") or "").split(";")[0].strip() == "application/json":
+                    return self._send(415, {"error": "Content-Type must be application/json"})
+                try:
+                    body = self._body()
+                except ValueError as e:
+                    return self._send(400, {"error": "bad body: %s" % e})
+                if path == "/api/v1/control/results":
+                    return self._send(*control.deliver(body))
+                return self._send(*control.submit(body, api.build_snapshot(config)))
+            except Exception as e:  # a control bug is a 500 with a reason, never a dropped socket
+                self._send(500, {"error": "%s: %s" % (e.__class__.__name__, e)})
+
+        do_PUT = do_PATCH = do_DELETE = _readonly
+'''
+assert s.count(old)==1; s=s.replace(old,new)
+open(p,'w').write(s)
+
+p='api.py'; s=open(p).read()
+old='''shapes and coverage are additive (truth fix F-TV-2026-1215); schema stays 1.
+
+On-demand: each call reads the configured sources once. No cache, no
+polling, no state of its own. Read-only: there are no write/action calls.
+"""'''
+new='''        "capabilities": {"gate_answer": true, "ring": true} | {},
+        "actions": [action record, ...],
+        "control": {return-leg status} | null,
+    }
+
+shapes and coverage are additive (truth fix F-TV-2026-1215); schema stays 1.
+capabilities / actions / control are additive (F-TV-14, panel control tier
+B): ``capabilities.gate_answer`` is present only while the return leg is
+live and answering (``panelcontrol.Guest.capabilities``); ``actions`` is the
+action log as data, newest first, each record exactly ``{gate_id, session,
+command_hash, class, at, actor, result}``.
+
+On-demand: each call reads the configured sources once. No cache, no
+polling, no state of its own. This module never writes and never acts: the
+control intake lives in ``panelcontrol`` and is reached only through the
+server's control routes.
+"""'''
+assert s.count(old)==1; s=s.replace(old,new)
+old='''from . import collectors, model
+'''
+new='''from . import collectors, model, panelcontrol
+'''
+assert s.count(old)==1; s=s.replace(old,new)
+old='''    return {
+        "schema": SCHEMA,
+        "generated_at": model.iso(now),'''
+new='''    capabilities, actions, control = panelcontrol.model_blocks(config, now)
+    return {
+        "schema": SCHEMA,
+        "generated_at": model.iso(now),'''
+assert s.count(old)==1; s=s.replace(old,new)
+old='''        "coverage": cov,
+    }'''
+new='''        "coverage": cov,
+        "capabilities": capabilities,
+        "actions": actions,
+        "control": control,
+    }'''
+assert s.count(old)==1; s=s.replace(old,new)
+open(p,'w').write(s)
+EOF
+cd .. && python3 -m unittest discover -s traceview/tests 2>&1 | tail -3
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_013tqq9Mz6mn8QkzN2u6doYz (keyed ticket)
