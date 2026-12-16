@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-e5cf5c37af50",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd",
+    "gateId": "toolu_01RL6WdZEy7VV1ZgMta6N13P",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/tv18-library/agent-mesh && npm ci --prefix mcp-servers/agent-mesh > /tmp/tv18-npmci.log 2>&1; npm test > /tmp/tv18-npmtest.log 2>&1; echo \"npm test exit $?\" >> /tmp/tv18-npmtest.log; grep -E \"^\u2139 (tests|pass|fail|skipped)|exit\" /tmp/tv18-npmtest.log",
+  "escalated_at": "2026-12-16T20:11:30.912Z",
+  "due": "2026-12-16T20:11:30.912Z",
+  "fired_at": "2026-12-16T20:11:30.988Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01RL6WdZEy7VV1ZgMta6N13P (tool-confirmation) on ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-e5cf5c37af50 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/tv18-library/agent-mesh && npm ci --prefix mcp-servers/agent-mesh > /tmp/tv18-npmci.log 2>&1; npm test > /tmp/tv18-npmtest.log 2>&1; echo \"npm",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
