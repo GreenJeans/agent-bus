@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-0c855158074b",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+    "turnId": "1998ddbc-b115-471d-8e9c-7057f31e8252",
+    "gateId": "toolu_016kNXCW7K6uDD6cLGXvGXYD",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; cd ../../mcp-servers/agent-mesh && grep -n '\"test\\|\"lint\\|\"build\\|\"typecheck' package.json; npm ci --silent 2>&1 | tail -2; (npx tsc -b; echo TSC_EXIT=$?) 2>&1 | tail -3; (npm run -s lint; echo LINT_EXIT=$?) 2>&1 | tail -3",
+  "escalated_at": "2026-12-16T18:20:15.605Z",
+  "due": "2026-12-16T18:20:15.605Z",
+  "fired_at": "2026-12-16T18:20:15.667Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_016kNXCW7K6uDD6cLGXvGXYD (tool-confirmation) on ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 turn 1998ddbc-b115-471d-8e9c-7057f31e8252. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-0c855158074b --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; cd ../../mcp-servers/agent-mesh && grep -n '\"test\\|\"lint\\|\"build\\|\"typecheck' package.json; npm ci --silent 2>&1 | tail -2; (npx tsc -b; echo TSC_EXIT=$?) 2>&1 | t",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
