@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-744d64845616",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887",
+    "turnId": "6e2662d3-7385-4908-a225-9d910dcc880b",
+    "gateId": "toolu_01VBdMJaYLvAq9Rc9qNprdnc",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/gate-event-leg && cat agent-mesh/gate-router/bin/gate-router; /usr/bin/python3 -B agent-mesh/gate-router/gate_answer_leg.py check-config --config demo/leg.json; /usr/bin/python3 -B agent-mesh/gate-router/bin/gate-router check-config --config demo/router-demo.json; /usr/bin/python3 -B -c \"\nimport sys; sys.path.insert(0,'agent-mesh/gate-router')\nimport gate_answer_leg as L\ncfg=L.load_config('demo/leg.json'); m=L.load_classifier(cfg['classifier'])\nS='ahp-sessio",
+  "escalated_at": "2026-12-16T08:38:24.595Z",
+  "due": "2026-12-16T08:38:24.595Z",
+  "fired_at": "2026-12-16T08:38:24.631Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01VBdMJaYLvAq9Rc9qNprdnc (tool-confirmation) on ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887 turn 6e2662d3-7385-4908-a225-9d910dcc880b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-744d64845616 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/gate-event-leg && cat agent-mesh/gate-router/bin/gate-router; /usr/bin/python3 -B agent-mesh/gate-router/gate_answer_leg.py check-config --config demo/leg.json; /",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
