@@ -1,0 +1,30 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_01M2syQwTiehrxzVroqokZ3G (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T20:23:34.462Z (1s ago). why uncovered: command substitution: interpreter. exact gate text:
+cd ~/ahpd-spike/work/tv18-library/agent-mesh && git add -A traceview tools/traceview-e2e/harness.config.ts tools/traceview-e2e/playwright.config.ts tools/traceview-e2e/scenarios/library.json tools/traceview-e2e/tests/library.spec.ts && git status --short | head -60 && git -c user.name="$(git log -1 --format=%an)" -c user.email="$(git log -1 --format=%ae)" commit -q -F - <<'EOF'
+F-TV-18: Library section (producer + collector + section, prepare/card only)
+
+Producer (traceview/library_catalog.py): `python3 -m traceview.library_catalog
+snapshot --config <cfg>` walks the shelves named by sources.library.producer
+(creators root, creators index, book index, custom-skills root; all config
+values) and writes library-catalog/1 (default library-catalog.json). Exit 0
+ok / 1 partial / 2 usage. Book index parsed as data (### domain classes,
+Title (`slug`) | Purchase rows, guarded prose class); guarded derived from
+the index class (or a package's own guard marker), never a slug list.
+Fields with no artifact are emitted not-recorded. Creator package state from
+home vs snapshot file sets (in sync / drifted / no snapshot).
+
+Guest (traceview/library.py + collectors `library` source + cli skin):
+absent/unreadable catalog = DARK source row + coverage, never a crash.
+Library section in definitions-tier grammar: books by index class, creators
+as living sources with changelog head, one guarded group with no
+instantiation affordance. Management is prepare + #364 card only over GET:
+add-creator (Phase 1 dispatch), update (diff basis stated), re-sync (only
+when calibration PASS + scan pass on record + snapshot drifted). No new
+control verb; non-GET stays 405.
+
+Tests: traceview/tests/test_library.py (34, incl. the fixture-discovery
+proof) on fixture shelves; tools/traceview-e2e library surface + spec (6).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+EOF
+git log --oneline -2 && git -c core.sshCommand="ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes" push -u origin build/tv18-library-section 2>&1 | tail -3; git -c core.sshCommand="ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes" ls-remote origin build/tv18-library-section; git rev-parse HEAD
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01M2syQwTiehrxzVroqokZ3G (keyed ticket)
