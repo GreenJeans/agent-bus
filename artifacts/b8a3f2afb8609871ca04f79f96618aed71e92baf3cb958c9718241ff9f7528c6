@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-7581063ea19d",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5",
+    "turnId": "387b5a7e-ca0a-4fa7-ab50-df7809f090c8",
+    "gateId": "toolu_01Vk6gZErTTceqoLmuy1QVZr",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv11-ahpclient/capture && python3 /tmp/tv11-gen-ags.py >/dev/null && cp \"$HOME/Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl\" gate-events.full.jsonl && python3 - <<'EOF'\nimport json, os\nFX=os.path.expanduser('~/ahpd-spike/work/tv11-ahpclient/agent-mesh/traceview/tests/fixtures/ahp')\nd=json.load(open('ahp-activity.full.json'))\nby={s['uri']:s for s in d['sessions']}\nkeep=[u for u,s in by.items() if s['follow']['state']=='following']\nkeep+=[u for u in by if an",
+  "escalated_at": "2026-12-16T15:34:59.626Z",
+  "due": "2026-12-16T15:34:59.626Z",
+  "fired_at": "2026-12-16T15:34:59.677Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Vk6gZErTTceqoLmuy1QVZr (tool-confirmation) on ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5 turn 387b5a7e-ca0a-4fa7-ab50-df7809f090c8. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-7581063ea19d --by <hand>. command: cd ~/ahpd-spike/work/tv11-ahpclient/capture && python3 /tmp/tv11-gen-ags.py >/dev/null && cp \"$HOME/Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl\" gate-events.full.jsonl && python3 -",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
