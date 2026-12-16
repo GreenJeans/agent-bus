@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-764a984cca21",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_015FmgzmHQJGDJJN2A8ehfGy",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4a32c27-52d2-4314-b7c1-6da241636699"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'\np='traceview/skin.py'\ns=open(p).read()\na=s.index(\"def _ts(value):\"); b=s.index(\"def _since(\")\ns=s[:a]+'''def _ts(value):\n    return model.parse_ts(value) if isinstance(value, str) and value else None\n\n\n'''+s[b:]\nopen(p,'w').write(s)\nEOF\npython3 -c \"\nfrom traceview import api\nd=api.build_snapshot('traceview/tests/fixtures/ahp/config.json')\nfor r in d['entities']:\n  for p in (r.get('ahp') or {}).get('sessions',[]):\n    for g in p['closed_gates'][:2]: print(r['entity'],p['session'],g['gate_id'],g['state'],g['closed_at'])\n\"| head",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'\np='traceview/skin.py'\ns=open(p).read()\na=s.index(\"def _ts(value):\"); b=s.index(\"def _since(\")\ns=s[:a]+'''def _ts(value):\n    return model.parse_ts(value) if isinstance(value, str) and value else None\n\n\n'''+s[b:]\nopen(p,'w').write(s)\nEOF\npython3 -c \"\nfrom traceview import api\nd=api.build_snapshot('traceview/tests/fixtures/ahp/config.json')\nfor r in d['entities']:\n  for p in (r.get('ahp') or {}).get('sessions',[]):\n    for g in p['closed_gates'][:2]: print(r['entity'],p['session'],g['gate_id'],g['state'],g['closed_at'])\n\"| head",
+  "escalated_at": "2026-12-16T20:33:05.892Z",
+  "due": "2026-12-16T20:33:07.325Z",
+  "fired_at": "2026-12-16T20:33:07.330Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 gate toolu_015FmgzmHQJGDJJN2A8ehfGy (tool-confirmation) turn e4a32c27-52d2-4314-b7c1-6da241636699. opened 2026-12-16T20:33:05.892Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'\np='traceview/skin.py'\ns=open(p).read()\na=s.index(\"def _ts(value):\"); b=s.index(\"def _since(\")\ns=s[:a]+'''def _ts(value):\n    return model.parse_ts(value) if isinstance(value, str) and value else None\n\n\n'''+s[b:]\nopen(p,'w').write(s)\nEOF\npython3 -c \"\nfrom traceview import api\nd=api.build_snapshot('traceview/tests/fixtures/ahp/config.json')\nfor r in d['entities']:\n  for p in (r.get('ahp') or {}).get('sessions',[]):\n    for g in p['closed_gates'][:2]: print(r['entity'],p['session'],g['gate_id'],g['state'],g['closed_at'])\n\"| head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_015FmgzmHQJGDJJN2A8ehfGy (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
