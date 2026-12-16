@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-4e55764a9dd5",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/c4d862cb-2167-47b5-ab40-6ce5cd4850f5",
+    "turnId": "1d5138d0-5344-45f9-9b3d-3d2cb616fd71",
+    "gateId": "toolu_01TRbZQLLHhXkPzu744G6Nyg",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd mcp-servers/agent-mesh/src && for f in *.ts; do echo \"== $f ($(wc -l <$f))\"; awk 'NR<=4 && /^(\\/\\/|\\/\\*| \\*)/' $f | cut -c1-260; done 2>/dev/null | head -400",
+  "escalated_at": "2026-12-16T15:05:51.461Z",
+  "due": "2026-12-16T15:05:51.461Z",
+  "fired_at": "2026-12-16T15:05:51.511Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01TRbZQLLHhXkPzu744G6Nyg (tool-confirmation) on ahp-session:/c4d862cb-2167-47b5-ab40-6ce5cd4850f5 turn 1d5138d0-5344-45f9-9b3d-3d2cb616fd71. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-4e55764a9dd5 --by <hand>. command: cd mcp-servers/agent-mesh/src && for f in *.ts; do echo \"== $f ($(wc -l <$f))\"; awk 'NR<=4 && /^(\\/\\/|\\/\\*| \\*)/' $f | cut -c1-260; done 2>/dev/null | head -400",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
