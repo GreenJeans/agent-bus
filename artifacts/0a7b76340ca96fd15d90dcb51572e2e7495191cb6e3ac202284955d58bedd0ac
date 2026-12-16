@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-8a8f6dda85b1",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d",
+    "turnId": "fb582399-a5e8-4498-9b5e-1a20cb702899",
+    "gateId": "toolu_01NyjSyrwz5GukvjdW3vLgmM",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/traceview-truth-fix/agent-mesh && cat > traceview/tests/fixtures/config.json <<'EOF'\n{\n \"deployment\": \"fixture-fleet\",\n \"hosts\": [\n  {\"name\": \"openbot\", \"charter\": \"seat host (chat-app seats)\"},\n  {\"name\": \"keel\"},\n  {\"name\": \"ahpd\"}\n ],\n \"sources\": {\n  \"seats\": {\"enabled\": true, \"roster\": \"dispositions.yaml\", \"availability\": \"synthetic/seat-availability-flint.json\"},\n  \"seat_host\": {\"enabled\": true, \"paths\": [\"synthetic/seat-registry.json\"], \"host_map\": {\"m",
+  "escalated_at": "2026-12-16T08:38:24.597Z",
+  "due": "2026-12-16T08:38:24.597Z",
+  "fired_at": "2026-12-16T08:38:24.631Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01NyjSyrwz5GukvjdW3vLgmM (tool-confirmation) on ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d turn fb582399-a5e8-4498-9b5e-1a20cb702899. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-8a8f6dda85b1 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/traceview-truth-fix/agent-mesh && cat > traceview/tests/fixtures/config.json <<'EOF'\n{\n \"deployment\": \"fixture-fleet\",\n \"hosts\": [\n  {\"name\": \"openbot\", \"charter\"",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
