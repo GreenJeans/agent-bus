@@ -1,0 +1,93 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_016frpBZtngfoWE5TdChN81J (tool-confirmation) turn 0c8972f7-a324-4cd8-9702-b7084c063868. opened 2026-12-16T20:34:30.380Z (1s ago). why uncovered: command not in envelope: snapshot_excludes":. exact gate text:
+cd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'
+p='traceview/library_catalog.py'; s=open(p).read()
+old='''    "snapshot_excludes": [],
+'''
+s=s.replace(old,'''    "snapshot_excludes": [],
+    # Files the package sync itself writes into the snapshot (not copied from the home):
+    # never counted as snapshot-only drift.
+    "snapshot_generated": ["SKILL.md", "skill.yaml"],
+''')
+old='''    excl = pcfg["snapshot_excludes"]
+    hf = {r for r in home_files if not any(fnmatch.fnmatch(r, p) for p in excl)}
+    sf = set(walk_files(snap, pcfg["ignore"]))
+    differ = sorted(r for r in hf & sf if _sha(os.path.join(home, r)) != _sha(os.path.join(snap, r)))
+    cap = int(pcfg["max_listed_paths"])
+    only_h, only_s = sorted(hf - sf), sorted(sf - hf)
+    state = IN_SYNC if not (only_h or only_s or differ) else DRIFTED
+    return {"state": state, "compared": len(hf | sf),
+            "basis": "home vs snapshot file sets (relative path + sha256)%s" % (
+                ("; home excludes " + ", ".join(excl)) if excl else ""),
+            "only_home": only_h[:cap], "only_snapshot": only_s[:cap], "differ": differ[:cap],
+            "counts": {"only_home": len(only_h), "only_snapshot": len(only_s), "differ": len(differ)}}'''
+assert old in s
+s=s.replace(old,'''    excl = pcfg["snapshot_excludes"]
+    gen = pcfg.get("snapshot_generated") or []
+    hf = {r for r in home_files if not any(fnmatch.fnmatch(r, p) for p in excl)}
+    sf = set(walk_files(snap, pcfg["ignore"]))
+    differ = sorted(r for r in hf & sf if _sha(os.path.join(home, r)) != _sha(os.path.join(snap, r)))
+    cap = int(pcfg["max_listed_paths"])
+    only_h = sorted(hf - sf)
+    # Snapshot-side counterpart of snapshot_excludes: files the sync generates are not drift.
+    generated = sorted(r for r in sf - hf if any(fnmatch.fnmatch(r, p) for p in gen))
+    only_s = sorted(r for r in sf - hf if r not in generated)
+    state = IN_SYNC if not (only_h or only_s or differ) else DRIFTED
+    return {"state": state, "compared": len(hf | sf),
+            "basis": "home vs snapshot file sets (relative path + sha256)%s%s" % (
+                ("; home excludes " + ", ".join(excl)) if excl else "",
+                ("; sync-generated in snapshot " + ", ".join(gen)) if gen else ""),
+            "only_home": only_h[:cap], "only_snapshot": only_s[:cap], "differ": differ[:cap],
+            "generated": generated[:cap],
+            "counts": {"only_home": len(only_h), "only_snapshot": len(only_s), "differ": len(differ),
+                       "generated": len(generated)}}''')
+open(p,'w').write(s)
+
+p='traceview/tests/test_library.py'; s=open(p).read()
+anchor='''    def test_LP9_guarded_is_derived_from_the_index_class_not_a_slug_list(self):'''
+assert anchor in s
+s=s.replace(anchor,'''    def test_LP8b_sync_generated_snapshot_files_are_not_drift(self):
+        snap = self.p("custom-skills", "simon-willison")
+        shutil.rmtree(snap)
+        shutil.copytree(self.p("library", "creators", "simon-willison"), snap)
+        # the package sync writes exactly these two into the snapshot (not copied from the home)
+        self.write("custom-skills/simon-willison/SKILL.md", "---\\nname: simon-willison\\n---\\n")
+        self.write("custom-skills/simon-willison/skill.yaml", "name: simon-willison\\n")
+        pkg = self.src(self.produce(), "simon-willison")["package"]
+        self.assertEqual((pkg["state"], pkg["only_snapshot"], pkg["generated"]),
+                         ("in sync", [], ["SKILL.md", "skill.yaml"]))
+        self.assertEqual(pkg["counts"]["generated"], 2)
+        # a real extra snapshot file is still drift
+        self.write("custom-skills/simon-willison/stray.md", "edited in the snapshot\\n")
+        pkg = self.src(self.produce(), "simon-willison")["package"]
+        self.assertEqual((pkg["state"], pkg["only_snapshot"]), ("drifted", ["stray.md"]))
+        os.remove(self.p("custom-skills", "simon-willison", "stray.md"))
+        # config-driven: the exclusion set decides, not the code
+        cfg = self.cfg()
+        cfg["sources"]["library"]["producer"]["snapshot_generated"] = ["skill.yaml"]
+        pkg = self.src(LC.produce(cfg, now=NOW), "simon-willison")["package"]
+        self.assertEqual((pkg["state"], pkg["only_snapshot"], pkg["generated"]),
+                         ("drifted", ["SKILL.md"], ["skill.yaml"]))
+        cfg["sources"]["library"]["producer"]["snapshot_generated"] = []
+        pkg = self.src(LC.produce(cfg, now=NOW), "simon-willison")["package"]
+        self.assertEqual((pkg["state"], pkg["only_snapshot"]), ("drifted", ["SKILL.md", "skill.yaml"]))
+        # the state computation names no filename; the only one is the config default
+        src = open(LC.__file__, encoding="utf-8").read()
+        body = src.split("def package_state", 1)[1].split("\\ndef ", 1)[0]
+        self.assertNotIn("SKILL.md", body)
+        self.assertNotIn("skill.yaml", body)
+        self.assertEqual(LC.DEFAULTS["snapshot_generated"], ["SKILL.md", "skill.yaml"])
+
+''' + anchor)
+open(p,'w').write(s)
+
+p='traceview/README.md'; s=open(p).read()
+old="`ignore`, `snapshot_excludes`."
+assert old in s
+s=s.replace(old,"`ignore`, `snapshot_excludes` (home-side files left out of the package, e.g. distill working material), `snapshot_generated` (snapshot-side files the package sync writes itself, default `SKILL.md`, `skill.yaml`: never counted as snapshot-only drift).")
+old="package {state: in sync|drifted|no snapshot, basis, only_home, differ, only_snapshot, counts}"
+assert old in s
+s=s.replace(old,"package {state: in sync|drifted|no snapshot, basis, only_home, differ, only_snapshot, generated, counts}")
+open(p,'w').write(s)
+EOF
+python3 /tmp/tv18_regen.py $PWD && python3 -m unittest discover -s traceview/tests 2>&1 | tail -3; git diff --stat
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_016frpBZtngfoWE5TdChN81J (keyed ticket)
