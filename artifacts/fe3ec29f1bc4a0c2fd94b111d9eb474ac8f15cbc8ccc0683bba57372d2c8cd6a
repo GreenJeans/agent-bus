@@ -1,0 +1,5 @@
+escalated gate toolu_017jo5Bx831QikGy4Cccuq3z (tool-confirmation) on ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105 turn b1b32a26-c22d-4610-bcc0-5961c0de7476. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-8e49ea4a2198 --by <hand>. command: S=~/workspace/gate-router/state; /usr/bin/python3 -I -c "
+import json,sys
+for l in open(sys.argv[1]):
+    r=json.loads(l)
+    if r.get('event')=='standing-answer-receipt': print(json.dumps({k:v for k,

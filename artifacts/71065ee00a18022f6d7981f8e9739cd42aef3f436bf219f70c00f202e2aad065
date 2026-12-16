@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-8e49ea4a2198",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105",
+    "turnId": "b1b32a26-c22d-4610-bcc0-5961c0de7476",
+    "gateId": "toolu_017jo5Bx831QikGy4Cccuq3z",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "S=~/workspace/gate-router/state; /usr/bin/python3 -I -c \"\nimport json,sys\nfor l in open(sys.argv[1]):\n    r=json.loads(l)\n    if r.get('event')=='standing-answer-receipt': print(json.dumps({k:v for k,v in r.items() if k not in ('gate_text','command_shape')}))\n\" $S/router-log.jsonl; ls -la $S/standing-receipts.jsonl 2>&1; wc -l $S/standing-receipts.jsonl 2>/dev/null; grep -c gate_standing_answered ~/workspace/gate-answer-leg/out/leg-events.jsonl; launchctl list | grep gate",
+  "escalated_at": "2026-12-16T17:38:20.181Z",
+  "due": "2026-12-16T17:38:20.181Z",
+  "fired_at": "2026-12-16T17:38:20.231Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_017jo5Bx831QikGy4Cccuq3z (tool-confirmation) on ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105 turn b1b32a26-c22d-4610-bcc0-5961c0de7476. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-8e49ea4a2198 --by <hand>. command: S=~/workspace/gate-router/state; /usr/bin/python3 -I -c \"\nimport json,sys\nfor l in open(sys.argv[1]):\n    r=json.loads(l)\n    if r.get('event')=='standing-answer-receipt': print(json.dumps({k:v for k,",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
