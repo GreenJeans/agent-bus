@@ -1,0 +1,19 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_01K9iyYj1Lpw9DFD4Lt4hCHW (tool-confirmation) turn 0c8972f7-a324-4cd8-9702-b7084c063868. opened 2026-12-16T20:43:00.669Z (6s ago). why uncovered: command substitution. exact gate text:
+cd ~/ahpd-spike/work/tv18-library/agent-mesh && git add traceview && git -c user.name="$(git log -1 --format=%an)" -c user.email="$(git log -1 --format=%ae)" commit -q -F - <<'EOF'
+F-TV-18 fix: sync-generated snapshot files are not drift (in sync reachable)
+
+The first live producer run (Trace View room) showed every creator DRIFTED
+forever: only_snapshot was exactly [SKILL.md, skill.yaml], the two files
+the package sync itself writes. package_state() excluded only the home side.
+
+Add the snapshot-side counterpart of snapshot_excludes:
+`snapshot_generated` (producer config, default ["SKILL.md", "skill.yaml"]),
+excluded from only_snapshot and listed as `generated` (+ count) on the
+package block. Test LP8b: the generated pair alone computes "in sync"; a real
+extra snapshot file still computes "drifted"; changing the config changes
+the result; package_state names no filename itself.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+EOF
+git -c core.sshCommand="ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes" push -q origin build/tv18-library-section 2>&1 | tail -2; git -c core.sshCommand="ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes" ls-remote origin build/tv18-library-section; git log --oneline -3
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01K9iyYj1Lpw9DFD4Lt4hCHW (keyed ticket)
