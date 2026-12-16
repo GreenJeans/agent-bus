@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-2fc529562da5",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01BnJcRjqiMwcviYX4K7n6rj",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "3d47feed-0d62-494e-ae21-672d68f1eb5d"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: import",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/rubric-verify-r2/inputs\npython3 -I - <<'EOF'\nimport json\nm=json.load(open('instantiation-manifest.json'))\nfor k in ['kind','corr','corr_source','status','planned_at','room','wake','opened_at']:\n    print(k, json.dumps(m[k])[:300])\nprint('inputs',json.dumps(m['inputs'])[:600])\np=m['participants']; print(type(p),len(p))\nitems=p if isinstance(p,list) else list(p.values())\nfor x in items:\n    print({k:(str(v)[:90]) for k,v in x.items() if k in('seat','participant','family','tier','function','roles','memory_mode','budget-bucket','cap-behavior','output-retention','planned_wst','instantiation_id','session_uri','applied-book-skill')})\ns=json.dumps(m)\nfor t in ['planned_wst','WST','verify-claude-sonnet-2','instantiation_id','served_model','class_test','convening-spec']:\n    print(t, t in s)\nEOF",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/rubric-verify-r2/inputs\npython3 -I - <<'EOF'\nimport json\nm=json.load(open('instantiation-manifest.json'))\nfor k in ['kind','corr','corr_source','status','planned_at','room','wake','opened_at']:\n    print(k, json.dumps(m[k])[:300])\nprint('inputs',json.dumps(m['inputs'])[:600])\np=m['participants']; print(type(p),len(p))\nitems=p if isinstance(p,list) else list(p.values())\nfor x in items:\n    print({k:(str(v)[:90]) for k,v in x.items() if k in('seat','participant','family','tier','function','roles','memory_mode','budget-bucket','cap-behavior','output-retention','planned_wst','instantiation_id','session_uri','applied-book-skill')})\ns=json.dumps(m)\nfor t in ['planned_wst','WST','verify-claude-sonnet-2','instantiation_id','served_model','class_test','convening-spec']:\n    print(t, t in s)\nEOF",
+  "escalated_at": "2026-12-16T18:18:05.729Z",
+  "due": "2026-12-16T18:18:08.566Z",
+  "fired_at": "2026-12-16T18:18:08.568Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 gate toolu_01BnJcRjqiMwcviYX4K7n6rj (tool-confirmation) turn 3d47feed-0d62-494e-ae21-672d68f1eb5d. opened 2026-12-16T18:18:05.729Z (2s ago). why uncovered: command not in envelope: import. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/rubric-verify-r2/inputs\npython3 -I - <<'EOF'\nimport json\nm=json.load(open('instantiation-manifest.json'))\nfor k in ['kind','corr','corr_source','status','planned_at','room','wake','opened_at']:\n    print(k, json.dumps(m[k])[:300])\nprint('inputs',json.dumps(m['inputs'])[:600])\np=m['participants']; print(type(p),len(p))\nitems=p if isinstance(p,list) else list(p.values())\nfor x in items:\n    print({k:(str(v)[:90]) for k,v in x.items() if k in('seat','participant','family','tier','function','roles','memory_mode','budget-bucket','cap-behavior','output-retention','planned_wst','instantiation_id','session_uri','applied-book-skill')})\ns=json.dumps(m)\nfor t in ['planned_wst','WST','verify-claude-sonnet-2','instantiation_id','served_model','class_test','convening-spec']:\n    print(t, t in s)\nEOF\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 --gate toolu_01BnJcRjqiMwcviYX4K7n6rj (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}

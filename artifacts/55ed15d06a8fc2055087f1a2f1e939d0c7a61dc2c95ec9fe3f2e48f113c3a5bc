@@ -1,0 +1,17 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 gate toolu_01BnJcRjqiMwcviYX4K7n6rj (tool-confirmation) turn 3d47feed-0d62-494e-ae21-672d68f1eb5d. opened 2026-12-16T18:18:05.729Z (2s ago). why uncovered: command not in envelope: import. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/rubric-verify-r2/inputs
+python3 -I - <<'EOF'
+import json
+m=json.load(open('instantiation-manifest.json'))
+for k in ['kind','corr','corr_source','status','planned_at','room','wake','opened_at']:
+    print(k, json.dumps(m[k])[:300])
+print('inputs',json.dumps(m['inputs'])[:600])
+p=m['participants']; print(type(p),len(p))
+items=p if isinstance(p,list) else list(p.values())
+for x in items:
+    print({k:(str(v)[:90]) for k,v in x.items() if k in('seat','participant','family','tier','function','roles','memory_mode','budget-bucket','cap-behavior','output-retention','planned_wst','instantiation_id','session_uri','applied-book-skill')})
+s=json.dumps(m)
+for t in ['planned_wst','WST','verify-claude-sonnet-2','instantiation_id','served_model','class_test','convening-spec']:
+    print(t, t in s)
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 --gate toolu_01BnJcRjqiMwcviYX4K7n6rj (keyed ticket)
