@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-fe80074e3826",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01F1T49Vk38UKbgSNU6hf3XY",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/37c630f3-3f82-4413-9b11-d0fff6b592ae",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "948677c1-da8f-4bc6-b39f-a1734980598a"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: (cd",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv12/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && cp tools/traceview-e2e/evidence/{console-errors.json,run-results.json} ../evidence/ && git status --short | head; ls tools/traceview-e2e/tsconfig* 2>&1; (cd mcp-servers/agent-mesh && npm run lint > ../../../evidence/merged-lint.log 2>&1; echo lint=$?; npx tsc -b > ../../../evidence/merged-tsc.log 2>&1; echo tsc=$?); cd tools/traceview-e2e && ls node_modules/.bin | grep -x tsc; npx -y -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck harness.config.ts playwright.config.ts tests/*.ts > ../../../evidence/merged-e2e-tsc.log 2>&1; echo e2etsc=$?; head -20 ../../../evidence/merged-e2e-tsc.log",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv12/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && cp tools/traceview-e2e/evidence/{console-errors.json,run-results.json} ../evidence/ && git status --short | head; ls tools/traceview-e2e/tsconfig* 2>&1; (cd mcp-servers/agent-mesh && npm run lint > ../../../evidence/merged-lint.log 2>&1; echo lint=$?; npx tsc -b > ../../../evidence/merged-tsc.log 2>&1; echo tsc=$?); cd tools/traceview-e2e && ls node_modules/.bin | grep -x tsc; npx -y -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck harness.config.ts playwright.config.ts tests/*.ts > ../../../evidence/merged-e2e-tsc.log 2>&1; echo e2etsc=$?; head -20 ../../../evidence/merged-e2e-tsc.log",
+  "escalated_at": "2026-12-16T17:34:27.417Z",
+  "due": "2026-12-16T17:34:28.641Z",
+  "fired_at": "2026-12-16T17:34:28.642Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/37c630f3-3f82-4413-9b11-d0fff6b592ae",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/37c630f3-3f82-4413-9b11-d0fff6b592ae gate toolu_01F1T49Vk38UKbgSNU6hf3XY (tool-confirmation) turn 948677c1-da8f-4bc6-b39f-a1734980598a. opened 2026-12-16T17:34:27.417Z (1s ago). why uncovered: command not in envelope: (cd. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/merge-lane-tv12/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && cp tools/traceview-e2e/evidence/{console-errors.json,run-results.json} ../evidence/ && git status --short | head; ls tools/traceview-e2e/tsconfig* 2>&1; (cd mcp-servers/agent-mesh && npm run lint > ../../../evidence/merged-lint.log 2>&1; echo lint=$?; npx tsc -b > ../../../evidence/merged-tsc.log 2>&1; echo tsc=$?); cd tools/traceview-e2e && ls node_modules/.bin | grep -x tsc; npx -y -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck harness.config.ts playwright.config.ts tests/*.ts > ../../../evidence/merged-e2e-tsc.log 2>&1; echo e2etsc=$?; head -20 ../../../evidence/merged-e2e-tsc.log\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/37c630f3-3f82-4413-9b11-d0fff6b592ae --gate toolu_01F1T49Vk38UKbgSNU6hf3XY (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
