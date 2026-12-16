@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-1eea2f13ab6a",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b",
+    "gateId": "toolu_01122uZrn9mhVWNjoYZhV1iL",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "G=~/ahpd-spike/g0; E=$G/evidence; mkdir -p $E\necho \"{\\\"plugins\\\":[\\\"$G/node_modules/@ahpd/agent-claude\\\"],\\\"updateCheck\\\":false,\\\"pluginMarketplaces\\\":[]}\" > $E/nocred-config.json\ncd $G; export XDG_CONFIG_HOME=$G/xdg HOME=$G/home CLAUDE_CONFIG_DIR=$G/claude-config\n( /opt/homebrew/bin/timeout 2>/dev/null; true )\n/opt/homebrew/bin/node $G/node_modules/@ahpd/server/dist/main.js --host 127.0.0.1 --port 9192 --config-file $E/nocred-config.json --path $G/work --no-update-check > $E/A0-nocred-start.out",
+  "escalated_at": "2026-12-16T18:30:20.835Z",
+  "due": "2026-12-16T18:30:20.835Z",
+  "fired_at": "2026-12-16T18:30:20.905Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01122uZrn9mhVWNjoYZhV1iL (tool-confirmation) on ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-1eea2f13ab6a --by <hand>. command: G=~/ahpd-spike/g0; E=$G/evidence; mkdir -p $E\necho \"{\\\"plugins\\\":[\\\"$G/node_modules/@ahpd/agent-claude\\\"],\\\"updateCheck\\\":false,\\\"pluginMarketplaces\\\":[]}\" > $E/nocred-config.json\ncd $G; export XDG_CO",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
