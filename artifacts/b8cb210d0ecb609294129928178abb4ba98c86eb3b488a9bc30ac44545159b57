@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-ffa17f01eaf3",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_016DPRqfNNoxQCM2frtQuCDo",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/seats/folio-keel/panels/locum-shelf/packet/",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/seats/folio-keel/panels/locum-shelf/packet/; grep -n -i \"chapters\\|SKILL.md\\|provenance\\|convert\\|scan\\|vetting\\|custom-skills\" CENSUS-1.md CENSUS-2.md LOCUM-SHELF-PACKET@ea06e28.md | head -40; diff <(grep -c . BOOK-INDEX@f133ba3.md) <(echo)",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/seats/folio-keel/panels/locum-shelf/packet/; grep -n -i \"chapters\\|SKILL.md\\|provenance\\|convert\\|scan\\|vetting\\|custom-skills\" CENSUS-1.md CENSUS-2.md LOCUM-SHELF-PACKET@ea06e28.md | head -40; diff <(grep -c . BOOK-INDEX@f133ba3.md) <(echo)",
+  "escalated_at": "2026-12-16T19:23:32.070Z",
+  "due": "2026-12-16T19:23:33.566Z",
+  "fired_at": "2026-12-16T19:23:33.567Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_016DPRqfNNoxQCM2frtQuCDo (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T19:23:32.070Z (1s ago). why uncovered: path outside workdir: /Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/seats/folio-keel/panels/locum-shelf/packet/. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/seats/folio-keel/panels/locum-shelf/packet/; grep -n -i \"chapters\\|SKILL.md\\|provenance\\|convert\\|scan\\|vetting\\|custom-skills\" CENSUS-1.md CENSUS-2.md LOCUM-SHELF-PACKET@ea06e28.md | head -40; diff <(grep -c . BOOK-INDEX@f133ba3.md) <(echo)\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_016DPRqfNNoxQCM2frtQuCDo (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_016DPRqfNNoxQCM2frtQuCDo",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_016DPRqfNNoxQCM2frtQuCDo"
+    }
+  ]
+}
