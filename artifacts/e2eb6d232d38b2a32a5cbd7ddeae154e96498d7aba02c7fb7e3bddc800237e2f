@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-c5e1fd8b7de1",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01JL9ENxfRhE8GfGtcJj2BJz",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: if",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'\np='traceview/cli.py'; s=open(p).read()\nold='''        if kind == \"source\" and doc.get(\"library\"):\n            out.extend(_library_section(doc[\"library\"], [c for c in coverage if c.get(\"section\") == \"library\"]))'''\nassert old in s\ns=s.replace(old,'''        lib_cov = [c for c in coverage if c.get(\"section\") == \"library\"]\n        if kind == \"source\" and (doc.get(\"library\") or lib_cov):\n            out.extend(_library_section(doc.get(\"library\") or {\"status\": \"disabled\", \"error\": \"library source disabled\"},\n                                        lib_cov))''')\nopen(p,'w').write(s)\np='traceview/tests/test_library.py'; s=open(p).read()\nold='''    def test_LS4_groups_follow_the_index_and_guarded_is_one_group(self):'''\ns=s.replace(old,'''    def test_LS3b_disabled_library_says_so(self):\n        cfg = self.cfg()\n        cfg[\"sources\"][\"library\"][\"enabled\"] = False\n        doc = api.build_snapshot(cfg, now=NOW)\n        self.assertIsNone(doc[\"library\"])\n        self.assertEqual([c[\"message\"] for c in doc[\"coverage\"] if c[\"section\"] == \"library\"],\n                         [\"library source disabled - the shelves are not shown\"])\n        page = cli.render_html(doc)\n        self.assertIn('data-section=\"library\"', page)\n        self.assertIn(\"library source disabled - the shelves are not shown\", page)\n\n''' + old)\nopen(p,'w').write(s)\nEOF\npython3 -m unittest discover -s traceview/tests 2>&1 | tail -3",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'\np='traceview/cli.py'; s=open(p).read()\nold='''        if kind == \"source\" and doc.get(\"library\"):\n            out.extend(_library_section(doc[\"library\"], [c for c in coverage if c.get(\"section\") == \"library\"]))'''\nassert old in s\ns=s.replace(old,'''        lib_cov = [c for c in coverage if c.get(\"section\") == \"library\"]\n        if kind == \"source\" and (doc.get(\"library\") or lib_cov):\n            out.extend(_library_section(doc.get(\"library\") or {\"status\": \"disabled\", \"error\": \"library source disabled\"},\n                                        lib_cov))''')\nopen(p,'w').write(s)\np='traceview/tests/test_library.py'; s=open(p).read()\nold='''    def test_LS4_groups_follow_the_index_and_guarded_is_one_group(self):'''\ns=s.replace(old,'''    def test_LS3b_disabled_library_says_so(self):\n        cfg = self.cfg()\n        cfg[\"sources\"][\"library\"][\"enabled\"] = False\n        doc = api.build_snapshot(cfg, now=NOW)\n        self.assertIsNone(doc[\"library\"])\n        self.assertEqual([c[\"message\"] for c in doc[\"coverage\"] if c[\"section\"] == \"library\"],\n                         [\"library source disabled - the shelves are not shown\"])\n        page = cli.render_html(doc)\n        self.assertIn('data-section=\"library\"', page)\n        self.assertIn(\"library source disabled - the shelves are not shown\", page)\n\n''' + old)\nopen(p,'w').write(s)\nEOF\npython3 -m unittest discover -s traceview/tests 2>&1 | tail -3",
+  "escalated_at": "2026-12-16T20:13:16.944Z",
+  "due": "2026-12-16T20:13:21.218Z",
+  "fired_at": "2026-12-16T20:13:21.218Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_01JL9ENxfRhE8GfGtcJj2BJz (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T20:13:16.944Z (4s ago). why uncovered: command not in envelope: if. exact gate text:\ncd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'\np='traceview/cli.py'; s=open(p).read()\nold='''        if kind == \"source\" and doc.get(\"library\"):\n            out.extend(_library_section(doc[\"library\"], [c for c in coverage if c.get(\"section\") == \"library\"]))'''\nassert old in s\ns=s.replace(old,'''        lib_cov = [c for c in coverage if c.get(\"section\") == \"library\"]\n        if kind == \"source\" and (doc.get(\"library\") or lib_cov):\n            out.extend(_library_section(doc.get(\"library\") or {\"status\": \"disabled\", \"error\": \"library source disabled\"},\n                                        lib_cov))''')\nopen(p,'w').write(s)\np='traceview/tests/test_library.py'; s=open(p).read()\nold='''    def test_LS4_groups_follow_the_index_and_guarded_is_one_group(self):'''\ns=s.replace(old,'''    def test_LS3b_disabled_library_says_so(self):\n        cfg = self.cfg()\n        cfg[\"sources\"][\"library\"][\"enabled\"] = False\n        doc = api.build_snapshot(cfg, now=NOW)\n        self.assertIsNone(doc[\"library\"])\n        self.assertEqual([c[\"message\"] for c in doc[\"coverage\"] if c[\"section\"] == \"library\"],\n                         [\"library source disabled - the shelves are not shown\"])\n        page = cli.render_html(doc)\n        self.assertIn('data-section=\"library\"', page)\n        self.assertIn(\"library source disabled - the shelves are not shown\", page)\n\n''' + old)\nopen(p,'w').write(s)\nEOF\npython3 -m unittest discover -s traceview/tests 2>&1 | tail -3\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01JL9ENxfRhE8GfGtcJj2BJz (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
