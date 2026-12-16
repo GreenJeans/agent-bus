@@ -1,0 +1,108 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01H3K6yFqyZ1KKCVsGPkxtUs (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T20:22:31.085Z (1s ago). why uncovered: command substitution: empty. exact gate text:
+cd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'
+p='ahpclient.py'; s=open(p).read()
+old='''READ_VERBS = frozenset({"sessions", "read"})'''
+new='''READ_VERBS = frozenset({"sessions", "read", "gates"})  # gates: READ tier (CLI gates.js), F-TV-14'''
+assert s.count(old)==1; s=s.replace(old,new)
+
+old='''import argparse
+import fnmatch
+import json
+import os
+import subprocess
+import sys
+from datetime import datetime, timezone
+
+from .model import iso, parse_ts
+'''
+new='''import argparse
+import fnmatch
+import json
+import os
+import subprocess
+import sys
+from datetime import datetime, timezone
+
+from . import gateclass
+from .model import iso, parse_ts
+'''
+assert s.count(old)==1; s=s.replace(old,new)
+
+old='''        doc["reads"]["done"] += 1
+    counts = {}'''
+new='''        doc["reads"]["done"] += 1
+    _read_gates(doc, config, cli, int(pcfg.get("max_gate_reads") or 20), now, run, targets)
+    counts = {}'''
+assert s.count(old)==1; s=s.replace(old,new)
+
+old='''def write_atomic(path, doc):'''
+new='''def _registrations(config):
+    bcfg = (config.get("sources") or {}).get("builds") or {}
+    d = _cfg_path(bcfg, config.get("_base_dir") or ".", "dir") if bcfg.get("enabled", True) else None
+    return gateclass.read_registrations(d) if d else []
+
+
+def lane_classifier(target):
+    """(home, work_root) for a producer target, or (None, None): no lane home, no classification."""
+    home = target.get("home") if isinstance(target, dict) else None
+    if not isinstance(home, str) or not home.startswith("/"):
+        return None, None
+    wr = target.get("work_root") or os.path.join(home, "ahpd-spike", "work")
+    return home, wr
+
+
+def gate_classification(gate, session, registrations, home, work_root):
+    """F-TV-14: one open gate's classifier output (``gateclass.classify_gate``)."""
+    workdir, wsrc = gateclass.resolve_workdir(session, registrations, work_root) if home else (None, None)
+    return gateclass.classify_gate(gate, workdir, home, wsrc)
+
+
+def _read_gates(doc, config, cli, max_gate_reads, now, run, targets):
+    """F-TV-14: for each session with an open gate, read its exact gates
+    (``gates --json``, READ tier) and classify each one mechanically.
+
+    The snapshot keeps, per gate, the exact command, its sha256 and the
+    classifier output with its audit trail. Nothing here answers anything.
+    """
+    by_lane = {}
+    for t in targets:
+        if isinstance(t, dict):
+            by_lane[t.get("name")] = t
+    regs = _registrations(config)
+    done = 0
+    for entry in doc["sessions"]:
+        if not (entry.get("waiting") or entry.get("status") == "input_needed"):
+            continue
+        t = by_lane.get(entry.get("lane")) or {}
+        flags = t.get("flags") if isinstance(t, dict) else None
+        if done >= max_gate_reads:
+            entry["gates"] = {"read_at": None, "skipped": "gate read cap %d reached" % max_gate_reads, "gates": []}
+            continue
+        r = cli_read(cli, flags or [], "gates", ["--session", entry["uri"]], run=run)
+        done += 1
+        if "error" in r:
+            entry["gates"] = {"read_at": iso(now), "skipped": "gates read failed: %s: %s" % (
+                r.get("error"), r.get("message")), "gates": []}
+            continue
+        home, wr = lane_classifier(t)
+        gl = []
+        for g in r.get("gates") or []:
+            if not isinstance(g, dict) or not g.get("id"):
+                continue
+            c = gate_classification(g, entry["uri"], regs, home, wr)
+            gl.append({"gateId": g.get("id"), "kind": g.get("kind"), "turnId": g.get("turnId"),
+                       "toolName": g.get("toolName"), "command": g.get("toolInput"),
+                       "class": c["class"], "command_hash": c["command_hash"], "class_reason": c["reason"],
+                       "workdir": c["workdir"], "workdir_source": c["workdir_source"]})
+        entry["gates"] = {"read_at": iso(now), "skipped": None, "activeTurn": r.get("activeTurn"), "gates": gl}
+    doc["reads"]["gates"] = done
+    doc["classifier"] = {"module": "traceview.gateclass", "envelope_source_sha256": gateclass.ENVELOPE_SOURCE_SHA256,
+                         "classes": list(gateclass.STANDING_CLASSES)}
+
+
+def write_atomic(path, doc):'''
+assert s.count(old)==1; s=s.replace(old,new)
+open(p,'w').write(s)
+EOF
+grep -n "READ verbs only\|There is no spawn" ahpclient.py
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01H3K6yFqyZ1KKCVsGPkxtUs (keyed ticket)
