@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-087847aee327",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105",
+    "turnId": "b1b32a26-c22d-4610-bcc0-5961c0de7476",
+    "gateId": "toolu_01Q8d2YQfgsYjdAi1Zfdw453",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "set -e; SRC=/Users/tylermorita/ahpd-spike/work/merge-lane/agent-mesh/gate-router; L=~/workspace/gate-answer-leg; mkdir -p $L/out $L/state\ncp $SRC/answer-leg.example.json $L/leg.json\n/usr/bin/python3 -I -c \"import json,sys; c=json.load(open(sys.argv[1])); assert c['mode']=='live' and c['sessions_allow']==['*']; print('leg.json mode=%s sessions_allow=%s'%(c['mode'],c['sessions_allow']))\" $L/leg.json\nC=~/workspace/gate-router/config.json\n/usr/bin/python3 -I - \"$C\" <<'EOF'\nimport json,sys\np=sys.argv",
+  "escalated_at": "2026-12-16T15:14:58.833Z",
+  "due": "2026-12-16T15:14:58.833Z",
+  "fired_at": "2026-12-16T15:14:58.883Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Q8d2YQfgsYjdAi1Zfdw453 (tool-confirmation) on ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105 turn b1b32a26-c22d-4610-bcc0-5961c0de7476. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-087847aee327 --by <hand>. command: set -e; SRC=/Users/tylermorita/ahpd-spike/work/merge-lane/agent-mesh/gate-router; L=~/workspace/gate-answer-leg; mkdir -p $L/out $L/state\ncp $SRC/answer-leg.example.json $L/leg.json\n/usr/bin/python3 -",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
