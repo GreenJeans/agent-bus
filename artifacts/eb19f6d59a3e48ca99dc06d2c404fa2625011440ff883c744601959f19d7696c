@@ -1,0 +1,284 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_01RNjX8SQ9d1f4Cw1eyQXqXg (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T19:40:27.492Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text [TRUNCATED by the answer leg]:
+cd ~/ahpd-spike/work/tv18-library/agent-mesh/traceview && python3 - <<'EOF'
+p='cli.py'; s=open(p).read()
+s=s.replace('''    GET /api/v1/entities/<kind>/<name>   -> one row (404 if absent)
+
+Routes are nouns. v1 implements no actions; any non-GET is 405.''','''    GET /api/v1/entities/<kind>/<name>   -> one row (404 if absent)
+    GET /api/v1/library                  -> the Library section model (F-TV-18), 404 if not configured
+    GET /api/v1/library/prepare/add-creator?name=&channel=&scope=
+                                         -> a PREPARED payload (dispatch text + #364 card)
+    GET /api/v1/library/prepare/<update|re-sync>/<slug>
+                                         -> a PREPARED payload for one creator
+    GET /library/prepare/add-creator[?name=&channel=&scope=]
+                                         -> the add-creator form / its prepared payload (text/html)
+
+Routes are nouns. v1 implements no actions; any non-GET is 405. The
+library "prepare" routes compute a payload from the request and the
+catalog and return it: they write nothing, send nothing, run nothing
+(prepare + card only; #392 tier B unchanged).''')
+s=s.replace('''from urllib.parse import quote, unquote
+
+from . import api, model
+''','''from urllib.parse import parse_qs, quote, unquote
+
+from . import api, library, model
+''')
+# text render line
+s=s.replace('''    if degraded or unmatched or rejected or coverage or shapes:
+        out.append("")''','''    lib = doc.get("library")
+    if degraded or unmatched or rejected or coverage or shapes or lib:
+        out.append("")''')
+s=s.replace('''    for s in degraded:
+        out.append("source %s DEGRADED''','''    if lib:
+        out.append(library_text_line(lib))
+    for s in degraded:
+        out.append("source %s DEGRADED''')
+s=s.replace('''# ---------------------------------------------------------------- HTML skin
+''','''def library_text_line(lib):
+    if lib.get("status") != "ok":
+        return "library: DARK (%s)" % lib.get("error")
+    c = lib.get("counts") or {}
+    return ("library: %s books (%s guarded), %s creators from %s (generated %s); definitions, "
+            "prepare + card only" % (c.get("book", 0), c.get("guarded", 0), c.get("creator", 0),
+                                     lib.get("path"), lib.get("generated_at")))
+
+
+# ---------------------------------------------------------------- HTML skin
+''')
+s=s.replace('''ul.plain{margin:0;padding-left:16px;font-size:12px;word-break:break-word}''','''ul.plain{margin:0;padding-left:16px;font-size:12px;word-break:break-word}
+table.lib td{font-size:12px;word-break:break-word}
+table.lib td.c-entity{font-size:14px}
+.guard{font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--bad);background:var(--bad-bg);padding:0 6px;border-radius:3px}
+.tag{font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--dim);background:var(--dim-bg);padding:0 6px;border-radius:3px}
+div[data-library-group="guarded"]{border-left:3px solid var(--bad);padding-left:10px;margin-top:8px}
+pre.prep{white-space:pre-wrap;word-break:break-word;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--alt);padding:8px;margin:4px 0;border:1px solid var(--line)}
+form.prep label{display:block;margin:6px 0 2px;font-size:12px;color:var(--mut)}
+form.prep input,form.prep textarea{width:100%;max-width:640px;font:inherit;padding:4px 6px}''')
+# insert section render functions before render_html
+s=s.replace('''def render_html(doc):''','''# ---------------------------------------------------------------- Library (F-TV-18)
+#
+# Definitions tier: catalog entries are timeless; a status (calibration /
+# scan verdict, package state) is shown only with its dated record. A field
+# the catalog does not carry as recorded renders "not recorded" (_nr). The
+# guarded group has no instantiation affordance; management is prepare +
+# card only (no form posts, no control verb).
+
+
+def _nr(f):
+    """The skin half of the not-recorded rule: one rendering, naming what was looked for."""
+    return '<span class="nr" data-not-recorded title="looked for: %s">%s</span>' % (
+        _h(f.get("looked_for")), library.NOT_RECORDED)
+
+
+def _dated(text, date, basis=None):
+    """A status claim: shown with its date, or explicitly undated (never as current fact)."""
+    return "%s <span class=\\"kind\\">%s</span>" % (
+        _h(text), _h(("recorded %s" % date) if date else "undated: no status claimed")) + (
+        ' <span class="kind">(%s)</span>' % _h(basis) if basis else "")
+
+
+def _lib_cell(label, inner):
+    return '<td data-label="%s">%s</td>' % (_h(label), inner)
+
+
+def _lib_purchase(e):
+    p, d = e["purchase"], e["domain"]
+    out = (_h(p["text"]) if p["recorded"] else "purchase " + _nr(p))
+    if e["collection"] == "book":
+        out += '<div class="kind">domain: %s</div>' % (_h(d.get("label")) if d["recorded"] else _nr(d))
+    return out
+
+
+def _lib_boundaries(e):
+    b = e["boundaries"]
+    if not b["recorded"]:
+        out = _nr(b)
+    else:
+        qs = b.get("quotes") or []
+        out = "".join('<blockquote class="detail" data-boundary-quote>&ldquo;%s&rdquo; <span class="kind">%s%s</span>'
+                      '</blockquote>' % (_h(q.get("text")), _h(q.get("file")),
+                                         (" · " + _h(q["heading"])) if q.get("heading") else "") for q in qs[:2])
+        if len(qs) > 2:
+            out += '<div class="kind">+%d more quoted in the catalog</div>' % (len(qs) - 2)
+    ib = e.get("index_boundaries")
+    if ib and ib["recorded"]:
+        out += '<div class="kind" data-index-boundaries>index: %s</div>' % _h(ib.get("text"))
+    return out
+
+
+def _lib_corpus(e):
+    c = e["corpus"]
+    if not c["recorded"]:
+        return _nr(c)
+    items = "".join('<div class="kind" title="%s">%s %s</div>' % (_h(i.get("basis")), _h(i.get("count")), _h(i.get("kind")))
+                    for i in c.get("items") or [])
+    return "%s files · %s<div>%s</div>" % (_h(c.get("files")), _h(_bytes(c.get("bytes"))), items)
+
+
+def _bytes(n):
+    if not isinstance(n, int):
+        return library.NOT_RECORDED
+    for unit, k in (("MB", 1 << 20), ("KB", 1 << 10)):
+        if n >= k:
+            return "%.1f %s" % (n / k, unit)
+    return "%d B" % n
+
+
+def _lib_paperwork(e):
+    cal, scan = e["calibration"], e["scan"]
+    if e["collection"] == "creator":
+        c = ("calibration " + _dated(cal.get("verdict") or "verdict not recorded", cal.get("date"), cal.get("file"))
+             if cal["recorded"] else "calibration " + _nr(cal))
+    else:
+        c = ("provenance " + _dated(", ".join("%s %s" % kv for kv in sorted((cal.get("fields") or {}).items()))
+                                    or cal.get("summary") or "recorded", cal.get("date"), cal.get("file"))
+             if cal["recorded"] else "provenance " + _nr(cal))
+    sc = ("scan " + _dated(scan.get("verdict") or "verdict not recorded", scan.get("date"), scan.get("file"))
+          if scan["recorded"] else "scan " + _nr(scan))
+    return '<div data-paperwork="calibration">%s</div><div data-paperwork="scan">%s</div>' % (c, sc)
+
+
+def _lib_changed(e):
+    u = e["updated_at"]
+    out = ('%s <div class="kind">%s</div>' % (_h(u.get("at")), _h(u.get("basis"))) if u["recorded"]
+           else "updated " + _nr(u))
+    if e["collection"] == "creator":
+        cl = e["changelog"]
+        out += '<div data-changelog-head>changelog: %s</div>' % (
+            _dated(cl.get("title"), cl.get("date"), cl.get("file")) if cl["recorded"] else _nr(cl))
+    return out
+
+
+def _lib_package(e, generated_at):
+    pkg = e.get("package") or {}
+    if e["collection"] == "book":
+        flag = '<span class="tag" title="%s">pinned</span>' % _h((e.get("flags") or {}).get("pinned_basis"))
+        where = (_h(e.get("package_path")) if pkg.get("present") else
+                 "package " + _nr({"looked_for": pkg.get("basis") or "a package directory"}))
+        return "%s<div class=\\"kind\\">%s</div>" % (flag, where)
+    st = pkg.get("state")
+    flag = '<span class="tag" title="%s">living</span>' % _h((e.get("flags") or {}).get("living_basis"))
+    if not st:
+        return flag + " package state " + _nr({"looked_for": pkg.get("basis") or "a computed package state"})
+    counts = pkg.get("counts") or {}
+    diff = (" · %s new, %s changed, %s only in snapshot" % (counts.get("only_home", 0), counts.get("differ", 0),
+                                                           counts.get("only_snapshot", 0)) if st == "drifted" else "")
+    return ('%s <span data-package-state="%s">%s</span> <span class="kind">as of catalog %s%s</span>'
+            '<div class="kind">%s</div>' % (flag, _h(st), _h(st), _h(generated_at), _h(diff), _h(pkg.get("basis"))))
+
+
+def _lib_row(e, generated_at):
+    guard = ('<div><span class="guard" data-guard-mark>GUARDED</span> <span class="kind">%s</span></div>' % _h(e.get("guard_basis"))
+             if e["guarded"] else "")
+    src = '<div class="name">%s</div><div class="kind"><code>%s</code> · %s</div>%s' % (
+        _h(e.get("title")), _h(e["slug"]), _h(e["collection"]), guard)
+    cells = ['<td class="c-entity">%s</td>' % src,
+             _lib_cell("purchase", _lib_purchase(e)),
+             _lib_cell("boundaries", _lib_boundaries(e)),
+             _lib_cell("corpus", _lib_corpus(e)),
+             _lib_cell("paperwork", _lib_paperwork(e)),
+             _lib_cell("changed", _lib_changed(e)),
+             _lib_cell("package", _lib_package(e, generated_at))]
+    out = ['<tr data-library-entry="%s" data-collection="%s" data-guarded="%s">\\n%s\\n</tr>' % (
+        _h(e["slug"]), _h(e["collection"]), "true" if e["guarded"] else "false", "\\n".join(cells))]
+    sub = []
+    if e.get("instantiate") and not e["guarded"]:
+        sub.append('<details data-instantiate><summary>Tasking line (prepared text; nothing runs)</summary>'
+                   '<pre class="prep">%s</pre></details>' % _h(e["instantiate"]))
+    prep = e.get("prepare") if not e["guarded"] else None
+    if prep:
+        up = prep.get("update") or {}
+        sub.append('<details data-prepare="update"><summary>Prepare update (dispatch + %s card; nothing runs)</summary>'
+                   '<pre class="prep" data-dispatch>%s</pre><pre class="prep" data-card>%s</pre></details>' % (
+                       _h(library.CARD_REF), _h(up.get("dispatch")), _h(json.dumps(up.get("card"), indent=1))))
+        rs = prep.get("resync")
+        if rs:
+            sub.append('<details data-prepare="re-sync"><summary>Prepare re-sync (home &rarr; snapshot card; '
+                       'nothing runs)</summary><pre class="prep" data-card>%s</pre></details>' % _h(
+                           json.dumps(rs.get("card"), indent=1)))
+        else:
+            sub.append('<div class="kind" data-resync-withheld>re-sync not offered: %s</div>' % _h(
+                "; ".join(prep.get("resync_withheld") or [])))
+    if sub:
+        out.append('<tr class="sub"><td colspan="7">%s</td></tr>' % "".join(sub))
+    return "\\n".join(out)
+
+
+_LIB_THEAD = ('<table class="lib"><thead><tr><th>Source</th><th>Purchase</th><th>Boundaries</th><th>Corpus</th>'
+              '<th>Paperwork</th><th>Last changed</th><th>Package</th></tr></thead><tbody>')
+
+
+def _lib_table(entries, generated_at):
+    return [_LIB_THEAD] + [_lib_row(e, generated_at) for e in entries] + ["</tbody></table>"]
+
+
+def _library_section(lib, coverage):
+    """The Library section: books by index domain class, creators, ONE guarded group."""
+    ok = lib.get("status") == "ok"
+    c = lib.get("counts") or {}
+    n = (c.get("book", 0) + c.get("creator", 0)) if ok else 0
+    out = ['<section data-section="library" aria-labelledby="h-library">',
+           '<h2 id="h-library">Library <span class="n" data-count>%d</span></h2>' % n,
+           _coverage_block(coverage)]
+    if not ok:
+        out.append('<p class="meta" data-library-dark>Library catalog DARK: %s. The shelves are not shown; this is '
+                   'not an empty library.</p>' % _h(lib.get("error")))
+        out.append("</section>")
+        return out
+    gen = lib.get("generated_at")
+    out.append('<p class="meta" data-definitions>Catalog %s from %s, generated %s by the shelf walk: %s books (%s '
+               'guarded), %s creators. Entries are definitions (timeless); a status shows only with the dated record '
+               'behind it, and &ldquo;not recorded&rdquo; means no artifact is on the shelf. Management is prepare + '
+               'card only: nothing here runs.</p>' % (
+                   _h(lib.get("kind")), _h(lib.get("path")), _h(gen), _h(c.get("book", 0)), _h(c.get("guarded", 0)),
+                   _h(c.get("creator", 0))))
+    groups = lib.get("book_groups") or []
+    out.append('<h3>Books <span class="n">%d</span></h3>' % sum(len(g["entries"]) for g in groups))
+    for g in groups:
+        out.append('<details open data-library-group="%s" data-collection="book"><summary>%s <span class="n">%d</span>'
+                   '</summary>' % (_h(g["id"]), _h(g.get("label")), len(g["entries"])))
+        if g.get("note"):
+            out.append('<p class="meta" data-group-note>%s</p>' % _h(g["note"]))
+        out.extend(_lib_table(g["entries"], gen))
+        out.append("</details>")
+    cr = lib.get("creators") or {"entries": []}
+    out.append('<h3>Creators: living sources <span class="n">%d</span></h3>' % len(cr["entries"]))
+    out.append('<div data-library-group="creators" data-collection="creator">')
+    if cr["entries"]:
+        out.extend(_lib_table(cr["entries"], gen))
+    else:
+        out.append('<p class="meta">No creator homes under the creators root.</p>')
+    out.append('<p class="meta"><a href="/library/prepare/add-creator" data-prepare-link="add-creator">Prepare: add a '
+               'creator</a> (form &rarr; creator-distill Phase 1 dispatch + %s card; nothing runs)</p></div>' % _h(
+                   library.CARD_REF))
+    gd = lib.get("guarded") or {"entries": []}
+    if gd["entries"] or gd.get("classes"):
+        out.append('<h3>Guarded <span class="n">%d</span></h3>' % len(gd["entries"]))
+        out.append('<div data-library-group="guarded" data-guarded>')
+        out.append('<p class="meta" data-guard-rule>Listed and marked guarded (index class: %s). Not on the open shelf '
+                   'of either collection; no instantiation from the panel.%s</p>' % (
+                       _h(", ".join(gd.get("classes") or []) or library.NOT_RECORDED),
+                       "".join(" %s" % _h(n_) for n_ in gd.get("notes") or [])))
+        if gd["entries"]:
+            out.extend(_lib_table(gd["entries"], gen))
+        out.append("</div>")
+    out.append("</section>")
+    return out
+
+
+def render_add_creator_page(result, fields):
+    """The add-creator prepare page: a GET form, and (when filled) its prepared payload."""
+    out = ["<!doctype html>", '<html lang="en"><head><meta charset="utf-8">',
+           '<meta name="viewport" content="width=device-width,initial-scale=1">', '<link rel="icon" href="data:,">',
+           "<title>Library · prepare add-creator</title>", "<style>%s</style></head><body>" % _CSS,
+           '<main data-library-prepare="add-creator">', "<h1>Library · prepare: add a creator</h1>",
+           '<p class="meta">Prepare only: this page builds a creator-distill Phase 1 (catalog) dispatch and the %s '
+           'curation-gate card for Tyler in main chat. It writes nothing, sends nothing and runs nothing. '
+           '<a href="/">back to the trace view</a></p>' % _h(library.CARD_REF),
+           '<form class="prep" method="get" action="/library/prepare/add-creator" data-prepare-form="add-creator">',
+           '<label for="f-name">Name</label><input id="f-name" name="name" value="%s" required>' % _h(fields.get("name")),
+           '<label for="f-channel">Channel / URL</label><input id="f-channel" name="channel" type="url" value="%s" '
+           'required>' % _h(fields.get("channel")),
+           '<label for="f-scope">Scope note</label><textarea id="f-scope" name="scope" rows="3">%s</textarea>' % _h(
+             
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01RNjX8SQ9d1f4Cw1eyQXqXg (keyed ticket)
