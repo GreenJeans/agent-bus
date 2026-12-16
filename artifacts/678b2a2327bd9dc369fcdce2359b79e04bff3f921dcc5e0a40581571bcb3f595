@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-1c454ccd535e",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/c4d862cb-2167-47b5-ab40-6ce5cd4850f5",
+    "turnId": "1d5138d0-5344-45f9-9b3d-3d2cb616fd71",
+    "gateId": "toolu_01RLBSn1TAq2iFA4ZVv5Z95E",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git mv reference/architecture.md reference/broker-architecture.md && git mv reference/concepts.md reference/broker-concepts.md && python3 - <<'EOF'\nimport re\nfor f,title_old,banner in [\n ('reference/broker-architecture.md','# Agent Mesh \u2014 Architecture',\n  \"> **Status (2026-12-16): component doc, broker only.** This is the internal architecture of the broker (the agent-mesh MCP servers, the shared broker process, hooks and remote hosts: the fleet's *sessions source*). It was moved verbatim from `",
+  "escalated_at": "2026-12-16T15:31:50.791Z",
+  "due": "2026-12-16T15:31:50.791Z",
+  "fired_at": "2026-12-16T15:31:50.847Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01RLBSn1TAq2iFA4ZVv5Z95E (tool-confirmation) on ahp-session:/c4d862cb-2167-47b5-ab40-6ce5cd4850f5 turn 1d5138d0-5344-45f9-9b3d-3d2cb616fd71. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-1c454ccd535e --by <hand>. command: git mv reference/architecture.md reference/broker-architecture.md && git mv reference/concepts.md reference/broker-concepts.md && python3 - <<'EOF'\nimport re\nfor f,title_old,banner in [\n ('reference/b",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
