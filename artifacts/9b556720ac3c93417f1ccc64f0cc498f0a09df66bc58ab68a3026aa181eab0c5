@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-83a7da1a6730",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_016YBh1R3gcVTrFx29gCxsxk",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "a6a27689-dee3-4c1e-b5cf-9707ea66decf"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "git merge --abort && git reset -q --hard github/main && git status --short | wc -l && git log --oneline -1 && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git -c core.sshCommand= ls-remote github refs/heads/main refs/heads/build/tv11-ahp-client; grep -n 'session' traceview/collectors.py | grep -n -i -E 'roster|seat_entry|session_uri' | head",
+  "gate_text_truncated": false,
+  "command_shape": "git merge --abort && git reset -q --hard github/main && git status --short | wc -l && git log --oneline -1 && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git -c core.sshCommand= ls-remote github refs/heads/main refs/heads/build/tv11-ahp-client; grep -n 'session' traceview/collectors.py | grep -n -i -E 'roster|seat_entry|session_uri' | head",
+  "escalated_at": "2026-12-16T17:48:07.985Z",
+  "due": "2026-12-16T17:48:10.184Z",
+  "fired_at": "2026-12-16T17:48:10.185Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417 gate toolu_016YBh1R3gcVTrFx29gCxsxk (tool-confirmation) turn a6a27689-dee3-4c1e-b5cf-9707ea66decf. opened 2026-12-16T17:48:07.985Z (2s ago). why uncovered: forbidden: ssh. exact gate text:\ngit merge --abort && git reset -q --hard github/main && git status --short | wc -l && git log --oneline -1 && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git -c core.sshCommand= ls-remote github refs/heads/main refs/heads/build/tv11-ahp-client; grep -n 'session' traceview/collectors.py | grep -n -i -E 'roster|seat_entry|session_uri' | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417 --gate toolu_016YBh1R3gcVTrFx29gCxsxk (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_016YBh1R3gcVTrFx29gCxsxk",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417 --gate toolu_016YBh1R3gcVTrFx29gCxsxk"
+    }
+  ]
+}
