@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-484f2337ca1a",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105",
+    "turnId": "b1b32a26-c22d-4610-bcc0-5961c0de7476",
+    "gateId": "toolu_016aAYHtmH3NS51TqYxBeBFr",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git diff --quiet ce78358 1f534ab -- gate-router DONE.md DONE-GR3.md DONE-B2B5-LIVE-WIRING.md && echo gate-router-tree-identical-to-ce78358; for py in /usr/bin/python3 /opt/homebrew/bin/python3; do echo \"== $py $($py --version)\"; $py -m unittest discover -s gate-router/tests 2>&1 | tail -3; done",
+  "escalated_at": "2026-12-16T13:16:12.433Z",
+  "due": "2026-12-16T13:21:12.433Z",
+  "fired_at": "2026-12-16T13:21:12.435Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_016aAYHtmH3NS51TqYxBeBFr (tool-confirmation) on ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105 turn b1b32a26-c22d-4610-bcc0-5961c0de7476. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-484f2337ca1a --by <hand>. command: git diff --quiet ce78358 1f534ab -- gate-router DONE.md DONE-GR3.md DONE-B2B5-LIVE-WIRING.md && echo gate-router-tree-identical-to-ce78358; for py in /usr/bin/python3 /opt/homebrew/bin/python3; do ech",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
