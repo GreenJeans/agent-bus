@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-d0311e7c8986",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/c4d862cb-2167-47b5-ab40-6ce5cd4850f5",
+    "turnId": "1d5138d0-5344-45f9-9b3d-3d2cb616fd71",
+    "gateId": "toolu_01KvUGcJppTFbD4xvvX29cBe",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='DOCS-AUDIT.md'\nt=open(p).read()\nt=t.replace(\"| BANNER | 44 (14 `kb/`, 4 `reference/` top-level, 14 `reference/how-to/`, 12 `reference/two-machine-run/`) |\",\"| BANNER | 45 (14 `kb/`, 4 `reference/` top-level, 14 `reference/how-to/`, 13 `reference/two-machine-run/`) |\")\nt=t.replace(\"| KEEP | 42 |\",\"| KEEP | 41 |\")\nt=t.replace(\"### `reference/two-machine-run/` (12 files)\",\"### `reference/two-machine-run/` (13 files)\")\nopen(p,'w').write(t)\nEOF\ncp DOCS-AUDIT.md ../DOCS-AUDIT.md; ",
+  "escalated_at": "2026-12-16T15:28:38.959Z",
+  "due": "2026-12-16T15:28:38.959Z",
+  "fired_at": "2026-12-16T15:28:39.014Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01KvUGcJppTFbD4xvvX29cBe (tool-confirmation) on ahp-session:/c4d862cb-2167-47b5-ab40-6ce5cd4850f5 turn 1d5138d0-5344-45f9-9b3d-3d2cb616fd71. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-d0311e7c8986 --by <hand>. command: python3 - <<'EOF'\np='DOCS-AUDIT.md'\nt=open(p).read()\nt=t.replace(\"| BANNER | 44 (14 `kb/`, 4 `reference/` top-level, 14 `reference/how-to/`, 12 `reference/two-machine-run/`) |\",\"| BANNER | 45 (14 `kb/",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
