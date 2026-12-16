@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-981c944cc165",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01LUkaPcRz22vs3T6nfnPwEB",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9d9b7231-5210-4d5d-94c9-b1c995535875",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "9b8b7567-b871-4025-9309-28c1cd525a5c"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /tmp",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /tmp && rm -rf r3chk && mkdir r3chk && cp /Users/tylermorita/ahpd-spike/work/rubric-fix-r3/inputs/RUBRIC-V1.md r3chk/RUBRIC-V1.md && cd r3chk && patch -s RUBRIC-V1.md < /Users/tylermorita/ahpd-spike/work/rubric-fix-r3/FIX-R3-DIFF.diff && shasum -a 256 RUBRIC-V1.md && grep -c \"\" /Users/tylermorita/ahpd-spike/work/rubric-fix-r3/RUBRIC-V1.1.md",
+  "gate_text_truncated": false,
+  "command_shape": "cd /tmp && rm -rf r3chk && mkdir r3chk && cp /Users/tylermorita/ahpd-spike/work/rubric-fix-r3/inputs/RUBRIC-V1.md r3chk/RUBRIC-V1.md && cd r3chk && patch -s RUBRIC-V1.md < /Users/tylermorita/ahpd-spike/work/rubric-fix-r3/FIX-R3-DIFF.diff && shasum -a 256 RUBRIC-V1.md && grep -c \"\" /Users/tylermorita/ahpd-spike/work/rubric-fix-r3/RUBRIC-V1.1.md",
+  "escalated_at": "2026-12-16T18:48:42.523Z",
+  "due": "2026-12-16T18:48:44.114Z",
+  "fired_at": "2026-12-16T18:48:44.115Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/9d9b7231-5210-4d5d-94c9-b1c995535875",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9d9b7231-5210-4d5d-94c9-b1c995535875 gate toolu_01LUkaPcRz22vs3T6nfnPwEB (tool-confirmation) turn 9b8b7567-b871-4025-9309-28c1cd525a5c. opened 2026-12-16T18:48:42.523Z (1s ago). why uncovered: path outside workdir: /tmp. exact gate text:\ncd /tmp && rm -rf r3chk && mkdir r3chk && cp /Users/tylermorita/ahpd-spike/work/rubric-fix-r3/inputs/RUBRIC-V1.md r3chk/RUBRIC-V1.md && cd r3chk && patch -s RUBRIC-V1.md < /Users/tylermorita/ahpd-spike/work/rubric-fix-r3/FIX-R3-DIFF.diff && shasum -a 256 RUBRIC-V1.md && grep -c \"\" /Users/tylermorita/ahpd-spike/work/rubric-fix-r3/RUBRIC-V1.1.md\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9d9b7231-5210-4d5d-94c9-b1c995535875 --gate toolu_01LUkaPcRz22vs3T6nfnPwEB (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
