@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01T2VK6LRm6EBzo7ueci5CW4 (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T20:25:20.311Z (3s ago). why uncovered: command not in envelope: waiting. exact gate text:\ncd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'\np='collectors.py'; s=open(p).read()\nold='''    waiting = s.get(\"waiting\") if isinstance(s.get(\"waiting\"), dict) else None\n    open_gates, closed = [], []\n    for g in sorted(sgates, key=lambda g: str(g.get(\"opened_at\") or g.get(\"closed_at\") or \"\")):\n        if g[\"state\"] in _AHP_LIVE:\n            ans, basis = A.named_answerer(g, waiting, routing)\n            open_gates.append({\"gate_id\": g[\"gate_id\"], \"kind\": g.get(\"kind\"), \"state\": g[\"state\"],\n                               \"question\": g.get(\"command_shape\"), \"opened_at\": g.get(\"opened_at\"),\n                               \"opened_basis\": g.get(\"opened_basis\") or \"gate_opened event ts (attend first observation)\",\n                               \"escalated_at\": g.get(\"escalated_at\"), \"classification\": g.get(\"classification\"),\n                               \"answerer\": ans, \"answerer_basis\": basis, \"turn_id\": g.get(\"turn_id\"),\n                               \"source\": g.get(\"source\") or \"gate-events\"})'''\nnew='''    waiting = s.get(\"waiting\") if isinstance(s.get(\"waiting\"), dict) else None\n    classified = _ahp_classified(s)\n    open_gates, closed = [], []\n    for g in sorted(sgates, key=lambda g: str(g.get(\"opened_at\") or g.get(\"closed_at\") or \"\")):\n        if g[\"state\"] in _AHP_LIVE:\n            ans, basis = A.named_answerer(g, waiting, routing)\n            c = classified.get(g[\"gate_id\"]) or {}\n            open_gates.append({\"gate_id\": g[\"gate_id\"], \"kind\": g.get(\"kind\"), \"state\": g[\"state\"],\n                               \"question\": g.get(\"command_shape\"), \"opened_at\": g.get(\"opened_at\"),\n                               \"opened_basis\": g.get(\"opened_basis\") or \"gate_opened event ts (attend first observation)\",\n                               \"escalated_at\": g.get(\"escalated_at\"), \"classification\": g.get(\"classification\"),\n                               \"answerer\": ans, \"answerer_basis\": basis, \"turn_id\": g.get(\"turn_id\"),\n                               \"source\": g.get(\"source\") or \"gate-events\",\n                               # F-TV-14 contract: classifier output, {class | null, command_hash}\n                               \"class\": c.get(\"class\"), \"command_hash\": c.get(\"command_hash\")})'''\nassert s.count(old)==1; s=s.replace(old,new)\nold='''    for g in open_gates:\n        events.append({\"at\": g[\"opened_at\"], \"type\": \"gate\", \"session\": uri, \"gate_id\": g[\"gate_id\"],\n                       \"state\": g[\"state\"], \"kind\": g[\"kind\"], \"answerer\": g[\"answerer\"], \"follow\": fol[\"state\"],'''\nnew='''    for g in open_gates:\n        events.append({\"at\": g[\"opened_at\"], \"type\": \"gate\", \"session\": uri, \"gate_id\": g[\"gate_id\"],\n                       \"state\": g[\"state\"], \"kind\": g[\"kind\"], \"answerer\": g[\"answerer\"], \"follow\": fol[\"state\"],\n                       \"class\": g[\"class\"], \"command_hash\": g[\"command_hash\"],'''\nassert s.count(old)==1; s=s.replace(old,new)\nold='''    for g in closed:\n        events.append({\"at\": g[\"closed_at\"], \"type\": \"gate\", \"session\": uri, \"gate_id\": g[\"gate_id\"],\n                       \"state\": g[\"state\"], \"kind\": g[\"kind\"], \"answerer\": g[\"answerer\"], \"follow\": fol[\"state\"],'''\nnew='''    for g in closed:\n        # A closed gate offers no control: its classifier output is null by construction.\n        events.append({\"at\": g[\"closed_at\"], \"type\": \"gate\", \"session\": uri, \"gate_id\": g[\"gate_id\"],\n                       \"state\": g[\"state\"], \"kind\": g[\"kind\"], \"answerer\": g[\"answerer\"], \"follow\": fol[\"state\"],\n                       \"class\": None, \"command_hash\": None,'''\nassert s.count(old)==1; s=s.replace(old,new)\nold='''def _ahp_panel(uri, s, fol, sgates, routing, tail_chars, window, ref):'''\nnew='''def _ahp_classified(s):\n    \"\"\"gate id -> {class, command_hash} from the snapshot's exact-gate read (F-TV-14).\n\n    A class rides only when the producer classified it AND it is one of the\n    standing classes; anything else is null (no control). A gate the\n    producer did not read has no command on record: both are null.\n    \"\"\"\n    from . import gateclass\n\n    out = {}\n    gl = s.get(\"gates\") if isinstance(s.get(\"gates\"), dict) else {}\n    for g in gl.get(\"gates\") or []:\n        if not isinstance(g, dict) or not g.get(\"gateId\"):\n            continue\n        cls = g.get(\"class\") if g.get(\"class\") in gateclass.STANDING_CLASSES else None\n        h = g.get(\"command_hash\")\n        h = h if isinstance(h, str) and len(h) == 64 else None\n        out[str(g[\"gateId\"])] = {\"class\": cls if h else None, \"command_hash\": h}\n    return out\n\n\ndef _ahp_panel(uri, s, fol, sgates, routing, tail_chars, window, ref):'''\nassert s.count(old)==1; s=s.replace(old,new)\nopen(p,'w').write(s)\nEOF\ncd .. && python3 -m unittest discover -s traceview/tests 2>&1 | tail -15\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01T2VK6LRm6EBzo7ueci5CW4 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-9f0e589627ea",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T20:25:20.311Z",
+  "due": "2026-12-16T20:25:23.569Z",
+  "fired_at": "2026-12-16T20:25:23.573Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01T2VK6LRm6EBzo7ueci5CW4",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee"
+  },
+  "question": "Answer this uncovered gate? toolu_01T2VK6LRm6EBzo7ueci5CW4",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01T2VK6LRm6EBzo7ueci5CW4"
+    }
+  ]
+}
