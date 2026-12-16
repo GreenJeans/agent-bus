@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-0248a5f47a06",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051",
+    "turnId": "1eab64b8-d509-4e12-9745-1f00e2fdae83",
+    "gateId": "toolu_01UNeT9J1a8a4VegBX41Arde",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "ls ~/Library/LaunchAgents | grep -i ahp; for f in ~/Library/LaunchAgents/*ahpd*; do plutil -p \"$f\" | grep -iA6 \"EnvironmentVariables\\|ProgramArguments\"; done; ls -la /opt/homebrew/bin/codex-acp; ps eww -p 95858 | tr ' ' '\\n' | grep '^PATH=' ",
+  "escalated_at": "2026-12-16T18:24:59.049Z",
+  "due": "2026-12-16T18:24:59.049Z",
+  "fired_at": "2026-12-16T18:24:59.112Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01UNeT9J1a8a4VegBX41Arde (tool-confirmation) on ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051 turn 1eab64b8-d509-4e12-9745-1f00e2fdae83. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-0248a5f47a06 --by <hand>. command: ls ~/Library/LaunchAgents | grep -i ahp; for f in ~/Library/LaunchAgents/*ahpd*; do plutil -p \"$f\" | grep -iA6 \"EnvironmentVariables\\|ProgramArguments\"; done; ls -la /opt/homebrew/bin/codex-acp; ps ew",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
