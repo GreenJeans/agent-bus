@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-9ece3aa952a6",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/5b56deaa-0f0e-4e0a-8f4b-a22704dd8e21",
+    "turnId": "a57a10d0-288a-43fd-9066-6d5c854d94e4",
+    "gateId": "toolu_01XmswAKX76PxELYqjZRySXH",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv && ls -la && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git clone git@github.com:GreenJeans/agent-mesh.git agent-mesh 2>&1 | tail -3 && cd agent-mesh && git config core.sshCommand \"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git config user.email 1087709+GreenJeans@users.noreply.github.com && git config user.name GreenJeans && git fetch origin build/trace-view-trut",
+  "escalated_at": "2026-12-16T10:01:30.690Z",
+  "due": "2026-12-16T10:06:30.690Z",
+  "fired_at": "2026-12-16T10:06:30.692Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01XmswAKX76PxELYqjZRySXH (tool-confirmation) on ahp-session:/5b56deaa-0f0e-4e0a-8f4b-a22704dd8e21 turn a57a10d0-288a-43fd-9066-6d5c854d94e4. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-9ece3aa952a6 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv && ls -la && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git clone git@github.com:GreenJeans/age",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
