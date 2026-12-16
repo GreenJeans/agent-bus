@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-a98c553ad383",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/5b56deaa-0f0e-4e0a-8f4b-a22704dd8e21",
+    "turnId": "a57a10d0-288a-43fd-9066-6d5c854d94e4",
+    "gateId": "toolu_01Dd6FhDytxYH5VwjS9ABcr3",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv/agent-mesh && rm -rf ../merged-tree-evidence && mkdir ../merged-tree-evidence && cp tools/traceview-e2e/evidence/{run-results.json,console-errors.json,*.png} ../merged-tree-evidence/ && git checkout -- tools/traceview-e2e/evidence && git status --short && git push origin HEAD:main 2>&1 | tail -2 && git ls-remote origin refs/heads/main && git rev-parse HEAD",
+  "escalated_at": "2026-12-16T12:30:02.013Z",
+  "due": "2026-12-16T12:30:02.013Z",
+  "fired_at": "2026-12-16T12:30:02.063Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Dd6FhDytxYH5VwjS9ABcr3 (tool-confirmation) on ahp-session:/5b56deaa-0f0e-4e0a-8f4b-a22704dd8e21 turn a57a10d0-288a-43fd-9066-6d5c854d94e4. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-a98c553ad383 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv/agent-mesh && rm -rf ../merged-tree-evidence && mkdir ../merged-tree-evidence && cp tools/traceview-e2e/evidence/{run-results.json,console-errors.js",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
