@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-e69c3bd5304d",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d",
+    "turnId": "fb582399-a5e8-4498-9b5e-1a20cb702899",
+    "gateId": "toolu_0158oG5uyYbBBW327y1Wv3zQ",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/traceview-truth-fix/agent-mesh/traceview/tests/fixtures/synthetic && python3 - <<'EOF'\nimport json, os, copy\ndef w(path, obj):\n    os.makedirs(os.path.dirname(path) or \".\", exist_ok=True)\n    with open(path, \"w\") as fh: fh.write(json.dumps(obj, indent=1) + \"\\n\")\n\nkeel = json.load(open(\"../../../../mcp-servers/agent-mesh/tests/fixtures/seat-registry-keel-live.json\"))[\"seats\"][0]\ntern = {\n \"id\": \"tern\", \"name\": \"Tern\", \"charterPath\": \"/srv/seat-host/seat-data/",
+  "escalated_at": "2026-12-16T08:36:40.907Z",
+  "due": "2026-12-16T08:36:40.907Z",
+  "fired_at": "2026-12-16T08:36:40.944Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_0158oG5uyYbBBW327y1Wv3zQ (tool-confirmation) on ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d turn fb582399-a5e8-4498-9b5e-1a20cb702899. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-e69c3bd5304d --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/traceview-truth-fix/agent-mesh/traceview/tests/fixtures/synthetic && python3 - <<'EOF'\nimport json, os, copy\ndef w(path, obj):\n    os.makedirs(os.path.dirname(pat",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
