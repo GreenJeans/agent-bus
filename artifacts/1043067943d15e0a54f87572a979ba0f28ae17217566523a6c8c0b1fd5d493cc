@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-bf4074b1d100",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/38d25443-c3e9-4372-ba09-9d199868068d",
+    "turnId": "85153b5f-82dc-42c0-8c66-d0363115311a",
+    "gateId": "toolu_01TxuDVxDPqsszJB9VJf4CWE",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv12-reconcile/agent-mesh && python3 - <<'EOF'\np='traceview/model.py'\ns=open(p).read()\nstart=s.index('# ---------------------------------------------------------------- rooms')\nend=s.index('HOST_DECLARED = \"declared in config\"')\nnew='''# ---------------------------------------------------------------- rooms\n#\n# ROOM-ENTITY-SPEC-2026-12-15 (F-TV-09), read from convene-record/0 (F-TV-12).\n# A participant is shown as its descriptor -- the printed tuple the\n# instantiator record",
+  "escalated_at": "2026-12-16T14:32:36.389Z",
+  "due": "2026-12-16T14:32:36.389Z",
+  "fired_at": "2026-12-16T14:32:36.443Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01TxuDVxDPqsszJB9VJf4CWE (tool-confirmation) on ahp-session:/38d25443-c3e9-4372-ba09-9d199868068d turn 85153b5f-82dc-42c0-8c66-d0363115311a. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-bf4074b1d100 --by <hand>. command: cd ~/ahpd-spike/work/tv12-reconcile/agent-mesh && python3 - <<'EOF'\np='traceview/model.py'\ns=open(p).read()\nstart=s.index('# ---------------------------------------------------------------- rooms')\nen",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
