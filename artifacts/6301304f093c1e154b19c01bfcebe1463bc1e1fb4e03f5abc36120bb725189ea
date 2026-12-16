@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/9d9b7231-5210-4d5d-94c9-b1c995535875",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9d9b7231-5210-4d5d-94c9-b1c995535875 gate toolu_01JrJJyHZrxKh6xF8ZCUPSgK (tool-confirmation) turn 9b8b7567-b871-4025-9309-28c1cd525a5c. opened 2026-12-16T18:36:25.803Z (1s ago). why uncovered: forbidden: sed -i. exact gate text:\npython3 -I - RUBRIC-V1.1.md <<'EOF'\nimport sys\np=sys.argv[1]; s=open(p,encoding='utf-8').read()\na=\"- **Owner role conflict (SEL-29 vs SEL-4):** SEL-29 lists no chair + owner pair, but SEL-4 makes the chair the owner by default. Any panel left at that default is therefore invalid. Both worked examples name a non-chair owner, and Convening #1 carries the conflict as X-14.\\n\"\nb=\"\\n- **Formula undercount (item 14):** the ceiling formula adds 12.5 for a B1 verifier uplift. That does not cover the chair's matching rise (+33 WST at full turns), so an uplifted B1 panel at full turn caps exceeds its ceiling. Planned turns must be cut to fit.\"\nassert s.count(a)==1 and s.count(b)==1 and s.endswith(b)\ns=s.replace(a,\"\").replace(b,\"\")\nopen(p,'w',encoding='utf-8').write(s)\nEOF\ndiff -u inputs/RUBRIC-V1.md RUBRIC-V1.1.md > FIX-R3-DIFF.diff; echo rc=$?; sed -i '' '1s|.*|--- RUBRIC-V1.md|;2s|.*|+++ RUBRIC-V1.1.md|' FIX-R3-DIFF.diff; cat FIX-R3-DIFF.diff; shasum -a 256 RUBRIC-V1.1.md FIX-R3-DIFF.diff; wc -c RUBRIC-V1.1.md; grep -n \"12\\.5\\|84\\*\\*\\|X-14\\|flagged below\\|Rough Rubric v0 is in effect\" RUBRIC-V1.1.md\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9d9b7231-5210-4d5d-94c9-b1c995535875 --gate toolu_01JrJJyHZrxKh6xF8ZCUPSgK (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-045e0ea165cb",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T18:36:25.803Z",
+  "due": "2026-12-16T18:36:27.109Z",
+  "fired_at": "2026-12-16T18:36:27.112Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01JrJJyHZrxKh6xF8ZCUPSgK",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9d9b7231-5210-4d5d-94c9-b1c995535875",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "9b8b7567-b871-4025-9309-28c1cd525a5c"
+  },
+  "question": "Answer this uncovered gate? toolu_01JrJJyHZrxKh6xF8ZCUPSgK",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/9d9b7231-5210-4d5d-94c9-b1c995535875"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/9d9b7231-5210-4d5d-94c9-b1c995535875 --gate toolu_01JrJJyHZrxKh6xF8ZCUPSgK"
+    }
+  ]
+}
