@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-d25446f1b8a4",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417",
+    "turnId": "a6a27689-dee3-4c1e-b5cf-9707ea66decf",
+    "gateId": "toolu_01WET9fWZbDnqgrbUDEdMoz2",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv11 && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git clone -o github git@github.com:GreenJeans/agent-mesh.git agent-mesh 2>&1 | tail -2 && cd agent-mesh && git config user.email 1087709+GreenJeans@users.noreply.github.com && git config user.name GreenJeans && git fetch github 2>&1|tail -1; git rev-parse github/main github/build/tv11-ahp-client; git log --oneline -8 github/main; git merge-base ",
+  "escalated_at": "2026-12-16T16:30:34.902Z",
+  "due": "2026-12-16T16:35:34.902Z",
+  "fired_at": "2026-12-16T16:35:34.904Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01WET9fWZbDnqgrbUDEdMoz2 (tool-confirmation) on ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417 turn a6a27689-dee3-4c1e-b5cf-9707ea66decf. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-d25446f1b8a4 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv11 && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git clone -o github git@github.com:GreenJeans/a",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
