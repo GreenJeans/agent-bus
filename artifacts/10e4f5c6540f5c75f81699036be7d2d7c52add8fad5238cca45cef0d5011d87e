@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-dd0d61a3c7bc",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051",
+    "turnId": "1eab64b8-d509-4e12-9745-1f00e2fdae83",
+    "gateId": "toolu_019aNxN5EURa5SkVF82J3opj",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/xdg/ahpd/node_modules/@ahpd/sdk/dist/host && sed -n 1285,1300p spawn.js; grep -n \"workspaceTrust\" ~/ahpd-spike/xdg/ahpd/config.json ~/ahpd-spike/xdg/ahpd/*.json 2>/dev/null | head; cat > ~/ahpd-spike/work/codex-proof/tools/root-config-read.mjs <<'EOF'\n// Read-only: print root config keys and workspaceTrust value (no secrets live here).\nimport { readFileSync } from 'node:fs';\nimport { randomUUID } from 'node:crypto';\nconst token = [REDACTED]'/Users/tylermorita/ahpd-spike/token.txt",
+  "escalated_at": "2026-12-16T18:32:54.714Z",
+  "due": "2026-12-16T18:32:54.714Z",
+  "fired_at": "2026-12-16T18:32:54.774Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_019aNxN5EURa5SkVF82J3opj (tool-confirmation) on ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051 turn 1eab64b8-d509-4e12-9745-1f00e2fdae83. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-dd0d61a3c7bc --by <hand>. command: cd ~/ahpd-spike/xdg/ahpd/node_modules/@ahpd/sdk/dist/host && sed -n 1285,1300p spawn.js; grep -n \"workspaceTrust\" ~/ahpd-spike/xdg/ahpd/config.json ~/ahpd-spike/xdg/ahpd/*.json 2>/dev/null | head; cat",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
