@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-57c499a5e311",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01ALfL2XmY3hnGwTXxoCEuKx",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/g0/probe",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g0/probe && BETABACK=ahp-chat:/96275f8a-b9d9-4a5c-9b54-f928f7b623b1\n/opt/homebrew/bin/node say.mjs tyler $BETABACK \"Owner tyler, isolation test. Use ToolSearch to load the host session tools list_sessions and get_session_context. Then: (1) call list_sessions and report its raw output verbatim; (2) call get_session_context on session ahp-session:/cc273017-ea28-46a3-9465-77224c56fb73 and report the raw output or error verbatim (first 400 chars).\" 300 2>&1 | head -60; grep -n \"11:5[0-9]\" ~/ahpd-spike/g0/evidence/daemon.out | grep -v \"connected\\|went away\" | cut -c1-300 | tail -15",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g0/probe && BETABACK=ahp-chat:/96275f8a-b9d9-4a5c-9b54-f928f7b623b1\n/opt/homebrew/bin/node say.mjs tyler $BETABACK \"Owner tyler, isolation test. Use ToolSearch to load the host session tools list_sessions and get_session_context. Then: (1) call list_sessions and report its raw output verbatim; (2) call get_session_context on session ahp-session:/cc273017-ea28-46a3-9465-77224c56fb73 and report the raw output or error verbatim (first 400 chars).\" 300 2>&1 | head -60; grep -n \"11:5[0-9]\" ~/ahpd-spike/g0/evidence/daemon.out | grep -v \"connected\\|went away\" | cut -c1-300 | tail -15",
+  "escalated_at": "2026-12-16T19:58:25.218Z",
+  "due": "2026-12-16T19:58:26.980Z",
+  "fired_at": "2026-12-16T19:58:26.986Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01ALfL2XmY3hnGwTXxoCEuKx (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T19:58:25.218Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/g0/probe. exact gate text:\ncd ~/ahpd-spike/g0/probe && BETABACK=ahp-chat:/96275f8a-b9d9-4a5c-9b54-f928f7b623b1\n/opt/homebrew/bin/node say.mjs tyler $BETABACK \"Owner tyler, isolation test. Use ToolSearch to load the host session tools list_sessions and get_session_context. Then: (1) call list_sessions and report its raw output verbatim; (2) call get_session_context on session ahp-session:/cc273017-ea28-46a3-9465-77224c56fb73 and report the raw output or error verbatim (first 400 chars).\" 300 2>&1 | head -60; grep -n \"11:5[0-9]\" ~/ahpd-spike/g0/evidence/daemon.out | grep -v \"connected\\|went away\" | cut -c1-300 | tail -15\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01ALfL2XmY3hnGwTXxoCEuKx (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
