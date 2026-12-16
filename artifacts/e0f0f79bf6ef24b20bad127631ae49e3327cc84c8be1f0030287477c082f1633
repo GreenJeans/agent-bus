@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-861880f25830",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d",
+    "turnId": "986da93e-54b6-4291-a35f-95bf4d1643ea",
+    "gateId": "toolu_013oQAZ4jXXpeQUs3nUY1bnj",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/traceview-truth-fix/agent-mesh && python3 - <<'EOF'\np='traceview/model.py'; s=open(p).read()\ns=s.replace('''    dispatches: List[str] = field(default_factory=list)  # open dispatch ids naming it\n''','''    dispatches: List[str] = field(default_factory=list)  # open dispatch ids naming it\n    # F-TV-11 seam: observed activity events {\"at\", \"type\", \"detail\", \"source\"}\n    # (type: turn / output / gate). No v1 collector fills it; the AHP read\n    # client (atte",
+  "escalated_at": "2026-12-16T09:22:16.160Z",
+  "due": "2026-12-16T09:22:16.160Z",
+  "fired_at": "2026-12-16T09:22:16.214Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_013oQAZ4jXXpeQUs3nUY1bnj (tool-confirmation) on ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d turn 986da93e-54b6-4291-a35f-95bf4d1643ea. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-861880f25830 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/traceview-truth-fix/agent-mesh && python3 - <<'EOF'\np='traceview/model.py'; s=open(p).read()\ns=s.replace('''    dispatches: List[str] = field(default_factory=list",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
