@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-fd3cdc92a743",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/c4d862cb-2167-47b5-ab40-6ce5cd4850f5",
+    "turnId": "1d5138d0-5344-45f9-9b3d-3d2cb616fd71",
+    "gateId": "toolu_019HZtHCfytAHqGFjjyLkyzd",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='tests/readme-doc.test.mjs';t=open(p).read()\na='check(\"negative control: a new env var in the source with no row is caught\"'\nb='check(\"negative control: a README without the reference/broker.md link is caught\", !readme.split(`(${BROKER_REF})`).join(\"(reference/x.md)\").includes(`(${BROKER_REF})`) && readme.includes(`(${BROKER_REF})`));\\n'+a\nassert t.count(a)==1; t=t.replace(a,b,1); open(p,'w').write(t)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH; npm run test:docs > /tmp/dr-docs1.",
+  "escalated_at": "2026-12-16T15:47:33.843Z",
+  "due": "2026-12-16T15:47:33.843Z",
+  "fired_at": "2026-12-16T15:47:33.890Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_019HZtHCfytAHqGFjjyLkyzd (tool-confirmation) on ahp-session:/c4d862cb-2167-47b5-ab40-6ce5cd4850f5 turn 1d5138d0-5344-45f9-9b3d-3d2cb616fd71. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-fd3cdc92a743 --by <hand>. command: python3 - <<'EOF'\np='tests/readme-doc.test.mjs';t=open(p).read()\na='check(\"negative control: a new env var in the source with no row is caught\"'\nb='check(\"negative control: a README without the refere",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
