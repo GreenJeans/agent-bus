@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-437aa574b399",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01HeWUDaj4CarCss4ywwRqis",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "3d47feed-0d62-494e-ae21-672d68f1eb5d"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: import",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/rubric-verify-r2/inputs\necho \"--- head of draft/rubric\"; head -c 120 r2-chair-draft.md | head -2; echo; head -1 RUBRIC-V1.md\necho \"--- line1 bytes: $(head -1 RUBRIC-V1.md | wc -c)\"\necho \"--- chars without line1: $(tail -n +2 RUBRIC-V1.md | python3 -I -c 'import sys;print(len(sys.stdin.read()))')\"\necho \"--- chars whole: $(python3 -I -c 'import sys;print(len(open(sys.argv[1],encoding=\"utf-8\").read()))' RUBRIC-V1.md)\"\necho \"--- final byte:\"; tail -c 3 RUBRIC-V1.md | xxd | head -2\necho \"--- draft-minus-final-newline hash (should be c4ed17ac...):\"; head -c -1 r2-chair-draft.md 2>/dev/null | shasum -a 256 || true\npython3 -I - <<'EOF'\nimport hashlib\nd=open('r2-chair-draft.md','rb').read()\nprint('draft[:-1] sha', hashlib.sha256(d[:-1]).hexdigest())\nEOF\necho \"--- live outcome ref hash (cross-check only)\"; shasum -a 256 /Users/tylermorita/ahpd-spike/work/convening/RUBRIC-V1.md\necho \"--- grep stale terms in rubric\"\nfor t in 'same-family' 'cross-family' 'host refuses' 'verdict files excepted' 'Both deliberators' 'routed but not assigned' 'SEL-2.2' '1 when R' 'carries Q8' 'secondary function' 'in-room verifier' 'Ticket ID' '9258341c' 'timestamps' 'load-bearing'; do printf '%-26s ' \"$t\"; grep -n -- \"$t\" RUBRIC-V1.md | cut -c1-90 | tr '\\n' '|'; echo; done",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/rubric-verify-r2/inputs\necho \"--- head of draft/rubric\"; head -c 120 r2-chair-draft.md | head -2; echo; head -1 RUBRIC-V1.md\necho \"--- line1 bytes: $(head -1 RUBRIC-V1.md | wc -c)\"\necho \"--- chars without line1: $(tail -n +2 RUBRIC-V1.md | python3 -I -c 'import sys;print(len(sys.stdin.read()))')\"\necho \"--- chars whole: $(python3 -I -c 'import sys;print(len(open(sys.argv[1],encoding=\"utf-8\").read()))' RUBRIC-V1.md)\"\necho \"--- final byte:\"; tail -c 3 RUBRIC-V1.md | xxd | head -2\necho \"--- draft-minus-final-newline hash (should be c4ed17ac...):\"; head -c -1 r2-chair-draft.md 2>/dev/null | shasum -a 256 || true\npython3 -I - <<'EOF'\nimport hashlib\nd=open('r2-chair-draft.md','rb').read()\nprint('draft[:-1] sha', hashlib.sha256(d[:-1]).hexdigest())\nEOF\necho \"--- live outcome ref hash (cross-check only)\"; shasum -a 256 /Users/tylermorita/ahpd-spike/work/convening/RUBRIC-V1.md\necho \"--- grep stale terms in rubric\"\nfor t in 'same-family' 'cross-family' 'host refuses' 'verdict files excepted' 'Both deliberators' 'routed but not assigned' 'SEL-2.2' '1 when R' 'carries Q8' 'secondary function' 'in-room verifier' 'Ticket ID' '9258341c' 'timestamps' 'load-bearing'; do printf '%-26s ' \"$t\"; grep -n -- \"$t\" RUBRIC-V1.md | cut -c1-90 | tr '\\n' '|'; echo; done",
+  "escalated_at": "2026-12-16T18:10:00.108Z",
+  "due": "2026-12-16T18:10:01.666Z",
+  "fired_at": "2026-12-16T18:10:01.667Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 gate toolu_01HeWUDaj4CarCss4ywwRqis (tool-confirmation) turn 3d47feed-0d62-494e-ae21-672d68f1eb5d. opened 2026-12-16T18:10:00.108Z (1s ago). why uncovered: command not in envelope: import. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/rubric-verify-r2/inputs\necho \"--- head of draft/rubric\"; head -c 120 r2-chair-draft.md | head -2; echo; head -1 RUBRIC-V1.md\necho \"--- line1 bytes: $(head -1 RUBRIC-V1.md | wc -c)\"\necho \"--- chars without line1: $(tail -n +2 RUBRIC-V1.md | python3 -I -c 'import sys;print(len(sys.stdin.read()))')\"\necho \"--- chars whole: $(python3 -I -c 'import sys;print(len(open(sys.argv[1],encoding=\"utf-8\").read()))' RUBRIC-V1.md)\"\necho \"--- final byte:\"; tail -c 3 RUBRIC-V1.md | xxd | head -2\necho \"--- draft-minus-final-newline hash (should be c4ed17ac...):\"; head -c -1 r2-chair-draft.md 2>/dev/null | shasum -a 256 || true\npython3 -I - <<'EOF'\nimport hashlib\nd=open('r2-chair-draft.md','rb').read()\nprint('draft[:-1] sha', hashlib.sha256(d[:-1]).hexdigest())\nEOF\necho \"--- live outcome ref hash (cross-check only)\"; shasum -a 256 /Users/tylermorita/ahpd-spike/work/convening/RUBRIC-V1.md\necho \"--- grep stale terms in rubric\"\nfor t in 'same-family' 'cross-family' 'host refuses' 'verdict files excepted' 'Both deliberators' 'routed but not assigned' 'SEL-2.2' '1 when R' 'carries Q8' 'secondary function' 'in-room verifier' 'Ticket ID' '9258341c' 'timestamps' 'load-bearing'; do printf '%-26s ' \"$t\"; grep -n -- \"$t\" RUBRIC-V1.md | cut -c1-90 | tr '\\n' '|'; echo; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 --gate toolu_01HeWUDaj4CarCss4ywwRqis (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01HeWUDaj4CarCss4ywwRqis",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 --gate toolu_01HeWUDaj4CarCss4ywwRqis"
+    }
+  ]
+}
