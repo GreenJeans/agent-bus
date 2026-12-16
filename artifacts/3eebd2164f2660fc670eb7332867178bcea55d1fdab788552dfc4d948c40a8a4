@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-b6416fe38cb0",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01QdHXCmLmvzKv3Q1mTNpuSt",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: node -e",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g0/home/.claude/projects/-Users-tylermorita-ahpd-spike-g0-bots-alpha && /opt/homebrew/bin/node -e '\nconst fs=require(\"fs\"); const ids={}; for (const l of fs.readFileSync(\"a4a79259-6ad0-4077-8580-0fc962d10058.jsonl\",\"utf8\").split(\"\\n\")) { if(!l) continue; const j=JSON.parse(l); const c=j.message?.content; if(!Array.isArray(c)) continue; for (const x of c) { if (x.type===\"tool_use\" && /task_list/.test(x.name)) ids[x.id]=JSON.stringify(x.input); if (x.type===\"tool_result\" && ids[x.tool_use_id]) console.log(j.timestamp, \"input\", ids[x.tool_use_id], \"=>\", JSON.stringify(x.content)); } }' | sort -u",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g0/home/.claude/projects/-Users-tylermorita-ahpd-spike-g0-bots-alpha && /opt/homebrew/bin/node -e '\nconst fs=require(\"fs\"); const ids={}; for (const l of fs.readFileSync(\"a4a79259-6ad0-4077-8580-0fc962d10058.jsonl\",\"utf8\").split(\"\\n\")) { if(!l) continue; const j=JSON.parse(l); const c=j.message?.content; if(!Array.isArray(c)) continue; for (const x of c) { if (x.type===\"tool_use\" && /task_list/.test(x.name)) ids[x.id]=JSON.stringify(x.input); if (x.type===\"tool_result\" && ids[x.tool_use_id]) console.log(j.timestamp, \"input\", ids[x.tool_use_id], \"=>\", JSON.stringify(x.content)); } }' | sort -u",
+  "escalated_at": "2026-12-16T19:28:06.308Z",
+  "due": "2026-12-16T19:28:08.946Z",
+  "fired_at": "2026-12-16T19:28:08.948Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01QdHXCmLmvzKv3Q1mTNpuSt (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T19:28:06.308Z (2s ago). why uncovered: forbidden: node -e. exact gate text:\ncd ~/ahpd-spike/g0/home/.claude/projects/-Users-tylermorita-ahpd-spike-g0-bots-alpha && /opt/homebrew/bin/node -e '\nconst fs=require(\"fs\"); const ids={}; for (const l of fs.readFileSync(\"a4a79259-6ad0-4077-8580-0fc962d10058.jsonl\",\"utf8\").split(\"\\n\")) { if(!l) continue; const j=JSON.parse(l); const c=j.message?.content; if(!Array.isArray(c)) continue; for (const x of c) { if (x.type===\"tool_use\" && /task_list/.test(x.name)) ids[x.id]=JSON.stringify(x.input); if (x.type===\"tool_result\" && ids[x.tool_use_id]) console.log(j.timestamp, \"input\", ids[x.tool_use_id], \"=>\", JSON.stringify(x.content)); } }' | sort -u\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01QdHXCmLmvzKv3Q1mTNpuSt (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
