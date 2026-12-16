@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/37c630f3-3f82-4413-9b11-d0fff6b592ae",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/37c630f3-3f82-4413-9b11-d0fff6b592ae gate toolu_017uiuM2NPqXQ2UfK4ECExoX (tool-confirmation) turn 948677c1-da8f-4bc6-b39f-a1734980598a. opened 2026-12-16T17:16:40.038Z (4s ago). why uncovered: command not in envelope: for. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/merge-lane-tv12/agent-mesh/tools/traceview-e2e && export PATH=/opt/homebrew/bin:$PATH && for p in 8740 8741 8742 8743 8744; do lsof -nP -iTCP:$p -sTCP:LISTEN >/dev/null && echo \"port $p busy\"; done; npm ci > ../../../evidence/npm-ci-e2e.log 2>&1; echo ci=$?; npx playwright install chromium >> ../../../evidence/npm-ci-e2e.log 2>&1; echo inst=$?; npx playwright test > ../../../evidence/merged-e2e.log 2>&1; echo rc=$?; tail -6 ../../../evidence/merged-e2e.log; cat evidence/console-errors.json; echo; ls -la evidence/\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/37c630f3-3f82-4413-9b11-d0fff6b592ae --gate toolu_017uiuM2NPqXQ2UfK4ECExoX (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-11be5d6817b0",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T17:16:40.038Z",
+  "due": "2026-12-16T17:16:44.204Z",
+  "fired_at": "2026-12-16T17:16:44.206Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_017uiuM2NPqXQ2UfK4ECExoX",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/37c630f3-3f82-4413-9b11-d0fff6b592ae",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "948677c1-da8f-4bc6-b39f-a1734980598a"
+  },
+  "question": "Answer this uncovered gate? toolu_017uiuM2NPqXQ2UfK4ECExoX",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/37c630f3-3f82-4413-9b11-d0fff6b592ae"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/37c630f3-3f82-4413-9b11-d0fff6b592ae --gate toolu_017uiuM2NPqXQ2UfK4ECExoX"
+    }
+  ]
+}
