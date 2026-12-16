@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-7dff550d37ab",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01UmsKDGTPCihMgjS36eVDuL",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/49030d9b-ab82-40d2-97b3-e84d50fc9ae4",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "98dfb8e4-74de-4827-923f-38bbe3f7f950"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "redirect outside workdir: ../test-docs.log",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; npm ci --prefix mcp-servers/agent-mesh 2>&1 | tail -3; npm run test:docs > ../test-docs.log 2>&1; echo docs_rc=$?; grep -E '^\u2139 (tests|pass|fail|skipped|todo|cancelled)|^# (tests|pass|fail|skipped)' ../test-docs.log",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; npm ci --prefix mcp-servers/agent-mesh 2>&1 | tail -3; npm run test:docs > ../test-docs.log 2>&1; echo docs_rc=$?; grep -E '^\u2139 (tests|pass|fail|skipped|todo|cancelled)|^# (tests|pass|fail|skipped)' ../test-docs.log",
+  "escalated_at": "2026-12-16T17:16:40.036Z",
+  "due": "2026-12-16T17:16:43.019Z",
+  "fired_at": "2026-12-16T17:16:43.019Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/49030d9b-ab82-40d2-97b3-e84d50fc9ae4",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/49030d9b-ab82-40d2-97b3-e84d50fc9ae4 gate toolu_01UmsKDGTPCihMgjS36eVDuL (tool-confirmation) turn 98dfb8e4-74de-4827-923f-38bbe3f7f950. opened 2026-12-16T17:16:40.036Z (2s ago). why uncovered: redirect outside workdir: ../test-docs.log. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; npm ci --prefix mcp-servers/agent-mesh 2>&1 | tail -3; npm run test:docs > ../test-docs.log 2>&1; echo docs_rc=$?; grep -E '^\u2139 (tests|pass|fail|skipped|todo|cancelled)|^# (tests|pass|fail|skipped)' ../test-docs.log\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/49030d9b-ab82-40d2-97b3-e84d50fc9ae4 --gate toolu_01UmsKDGTPCihMgjS36eVDuL (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
