@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-b2f125a750de",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_0129Ndd3B7inbHQZMAQEce5h",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "1eab64b8-d509-4e12-9745-1f00e2fdae83"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "mkdir -p ~/ahpd-spike/work/codex-proof/tools && cat > ~/ahpd-spike/work/codex-proof/tools/root-read.mjs <<'EOF'\n// Read-only: initialize + subscribe ahp-root://, print the codex agent entry.\nimport { readFileSync } from 'node:fs';\nimport { randomUUID } from 'node:crypto';\nconst token = readFileSync('/Users/tylermorita/ahpd-spike/token.txt', 'utf8').trim();\nconst ws = new WebSocket(`ws://127.0.0.1:9191/?tkn=${encodeURIComponent(token)}`);\nlet id = 1; const pending = new Map();\nconst req = (method, params) => new Promise((r) => { const i = id++; pending.set(i, r); ws.send(JSON.stringify({ jsonrpc: '2.0', id: i, method, params })); });\nws.addEventListener('message', (ev) => { const m = JSON.parse(ev.data); if (m.id !== undefined && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } });\nawait new Promise((r, j) => { ws.addEventListener('open', r); ws.addEventListener('error', j); });\nconst init = await req('initialize', { channel: 'ahp-root://', clientId: `codex-proof-read-${randomUUID()}`, protocolVersions: ['1.1.0', '1.0.0'], clientInfo: { name: 'codex-proof-read', version: '0.1.0' }, initialSubscriptions: [] });\nif (init.error) { console.log('init error', JSON.stringify(init.error)); process.exit(1); }\nconst sub = await req('subscribe', { channel: 'ahp-root://' });\nconst agents = sub.result?.snapshot?.state?.agents ?? [];\nconsole.log('providers:', agents.map((a) => a.provider).join(', '));\nconsole.log(JSON.stringify(agents.find((a) => a.provider === 'codex'), null, 1));\nws.close(); process.exit(0);\nEOF\n/opt/homebrew/bin/node ~/ahpd-spike/work/codex-proof/tools/root-read.mjs",
+  "gate_text_truncated": false,
+  "command_shape": "mkdir -p ~/ahpd-spike/work/codex-proof/tools && cat > ~/ahpd-spike/work/codex-proof/tools/root-read.mjs <<'EOF'\n// Read-only: initialize + subscribe ahp-root://, print the codex agent entry.\nimport { readFileSync } from 'node:fs';\nimport { randomUUID } from 'node:crypto';\nconst token = readFileSync('/Users/tylermorita/ahpd-spike/token.txt', 'utf8').trim();\nconst ws = new WebSocket(`ws://127.0.0.1:9191/?tkn=${encodeURIComponent(token)}`);\nlet id = 1; const pending = new Map();\nconst req = (method, params) => new Promise((r) => { const i = id++; pending.set(i, r); ws.send(JSON.stringify({ jsonrpc: '2.0', id: i, method, params })); });\nws.addEventListener('message', (ev) => { const m = JSON.parse(ev.data); if (m.id !== undefined && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } });\nawait new Promise((r, j) => { ws.addEventListener('open', r); ws.addEventListener('error', j); });\nconst init = await req('initialize', { channel: 'ahp-root://', clientId: `codex-proof-read-${randomUUID()}`, protocolVersions: ['1.1.0', '1.0.0'], clientInfo: { name: 'codex-proof-read', version: '0.1.0' }, initialSubscriptions: [] });\nif (init.error) { console.log('init error', JSON.stringify(init.error)); process.exit(1); }\nconst sub = await req('subscribe', { channel: 'ahp-root://' });\nconst agents = sub.result?.snapshot?.state?.agents ?? [];\nconsole.log('providers:', agents.map((a) => a.provider).join(', '));\nconsole.log(JSON.stringify(agents.find((a) => a.provider === 'codex'), null, 1));\nws.close(); process.exit(0);\nEOF\n/opt/homebrew/bin/node ~/ahpd-spike/work/codex-proof/tools/root-read.mjs",
+  "escalated_at": "2026-12-16T18:26:45.036Z",
+  "due": "2026-12-16T18:26:46.524Z",
+  "fired_at": "2026-12-16T18:26:46.526Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051 gate toolu_0129Ndd3B7inbHQZMAQEce5h (tool-confirmation) turn 1eab64b8-d509-4e12-9745-1f00e2fdae83. opened 2026-12-16T18:26:45.036Z (1s ago). why uncovered: command substitution. exact gate text:\nmkdir -p ~/ahpd-spike/work/codex-proof/tools && cat > ~/ahpd-spike/work/codex-proof/tools/root-read.mjs <<'EOF'\n// Read-only: initialize + subscribe ahp-root://, print the codex agent entry.\nimport { readFileSync } from 'node:fs';\nimport { randomUUID } from 'node:crypto';\nconst token = readFileSync('/Users/tylermorita/ahpd-spike/token.txt', 'utf8').trim();\nconst ws = new WebSocket(`ws://127.0.0.1:9191/?tkn=${encodeURIComponent(token)}`);\nlet id = 1; const pending = new Map();\nconst req = (method, params) => new Promise((r) => { const i = id++; pending.set(i, r); ws.send(JSON.stringify({ jsonrpc: '2.0', id: i, method, params })); });\nws.addEventListener('message', (ev) => { const m = JSON.parse(ev.data); if (m.id !== undefined && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } });\nawait new Promise((r, j) => { ws.addEventListener('open', r); ws.addEventListener('error', j); });\nconst init = await req('initialize', { channel: 'ahp-root://', clientId: `codex-proof-read-${randomUUID()}`, protocolVersions: ['1.1.0', '1.0.0'], clientInfo: { name: 'codex-proof-read', version: '0.1.0' }, initialSubscriptions: [] });\nif (init.error) { console.log('init error', JSON.stringify(init.error)); process.exit(1); }\nconst sub = await req('subscribe', { channel: 'ahp-root://' });\nconst agents = sub.result?.snapshot?.state?.agents ?? [];\nconsole.log('providers:', agents.map((a) => a.provider).join(', '));\nconsole.log(JSON.stringify(agents.find((a) => a.provider === 'codex'), null, 1));\nws.close(); process.exit(0);\nEOF\n/opt/homebrew/bin/node ~/ahpd-spike/work/codex-proof/tools/root-read.mjs\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051 --gate toolu_0129Ndd3B7inbHQZMAQEce5h (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}

@@ -1,0 +1,21 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051 gate toolu_0129Ndd3B7inbHQZMAQEce5h (tool-confirmation) turn 1eab64b8-d509-4e12-9745-1f00e2fdae83. opened 2026-12-16T18:26:45.036Z (1s ago). why uncovered: command substitution. exact gate text:
+mkdir -p ~/ahpd-spike/work/codex-proof/tools && cat > ~/ahpd-spike/work/codex-proof/tools/root-read.mjs <<'EOF'
+// Read-only: initialize + subscribe ahp-root://, print the codex agent entry.
+import { readFileSync } from 'node:fs';
+import { randomUUID } from 'node:crypto';
+const token = readFileSync('/Users/tylermorita/ahpd-spike/token.txt', 'utf8').trim();
+const ws = new WebSocket(`ws://127.0.0.1:9191/?tkn=${encodeURIComponent(token)}`);
+let id = 1; const pending = new Map();
+const req = (method, params) => new Promise((r) => { const i = id++; pending.set(i, r); ws.send(JSON.stringify({ jsonrpc: '2.0', id: i, method, params })); });
+ws.addEventListener('message', (ev) => { const m = JSON.parse(ev.data); if (m.id !== undefined && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } });
+await new Promise((r, j) => { ws.addEventListener('open', r); ws.addEventListener('error', j); });
+const init = await req('initialize', { channel: 'ahp-root://', clientId: `codex-proof-read-${randomUUID()}`, protocolVersions: ['1.1.0', '1.0.0'], clientInfo: { name: 'codex-proof-read', version: '0.1.0' }, initialSubscriptions: [] });
+if (init.error) { console.log('init error', JSON.stringify(init.error)); process.exit(1); }
+const sub = await req('subscribe', { channel: 'ahp-root://' });
+const agents = sub.result?.snapshot?.state?.agents ?? [];
+console.log('providers:', agents.map((a) => a.provider).join(', '));
+console.log(JSON.stringify(agents.find((a) => a.provider === 'codex'), null, 1));
+ws.close(); process.exit(0);
+EOF
+/opt/homebrew/bin/node ~/ahpd-spike/work/codex-proof/tools/root-read.mjs
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051 --gate toolu_0129Ndd3B7inbHQZMAQEce5h (keyed ticket)
