@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-85324cbebc0b",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887",
+    "turnId": "6e2662d3-7385-4908-a225-9d910dcc880b",
+    "gateId": "toolu_01YHybBBLA4F3L1GnpYLbUp7",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "/usr/bin/python3 - <<'EOF'\nimport re\np='gate_router.py'; s=open(p).read()\ns=s.replace('for k in (\"answer\", \"executor\", \"receipt\"):','for k in (\"standing_answer\", \"executor\", \"receipt\"):')\ns=s.replace('\"class\": ev[\"classification\"], \"answer\": ev[\"answer\"],','\"class\": ev[\"classification\"], \"standing_answer\": ev[\"standing_answer\"],')\nopen(p,'w').write(s)\np='gate_answer_leg.py'; s=open(p).read()\ns=s.replace('\"bucket\": bucket, \"answer\": ANSWER,','\"bucket\": bucket, \"standing_answer\": ANSWER,')\nopen(p,",
+  "escalated_at": "2026-12-16T08:31:49.944Z",
+  "due": "2026-12-16T08:31:49.944Z",
+  "fired_at": "2026-12-16T08:31:49.983Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01YHybBBLA4F3L1GnpYLbUp7 (tool-confirmation) on ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887 turn 6e2662d3-7385-4908-a225-9d910dcc880b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-85324cbebc0b --by <hand>. command: /usr/bin/python3 - <<'EOF'\nimport re\np='gate_router.py'; s=open(p).read()\ns=s.replace('for k in (\"answer\", \"executor\", \"receipt\"):','for k in (\"standing_answer\", \"executor\", \"receipt\"):')\ns=s.replace(",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
