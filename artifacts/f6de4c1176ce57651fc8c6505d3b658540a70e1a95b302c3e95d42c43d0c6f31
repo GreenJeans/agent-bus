@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-d90e720bad9b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_012Bz13bqGe3Q8VjQ9S7FctD",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: file_path\":",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "{\n  \"file_path\": \"/Users/tylermorita/ahpd-spike/g0/src/ahpd/docs/sdk/SESSIONS.md\",\n  \"offset\": 221,\n  \"limit\": 20\n}",
+  "gate_text_truncated": false,
+  "command_shape": "{\n  \"file_path\": \"/Users/tylermorita/ahpd-spike/g0/src/ahpd/docs/sdk/SESSIONS.md\",\n  \"offset\": 221,\n  \"limit\": 20\n}",
+  "escalated_at": "2026-12-16T18:53:58.005Z",
+  "due": "2026-12-16T18:54:00.071Z",
+  "fired_at": "2026-12-16T18:54:00.073Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_012Bz13bqGe3Q8VjQ9S7FctD (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T18:53:58.005Z (2s ago). why uncovered: command not in envelope: file_path\":. exact gate text:\n{\n  \"file_path\": \"/Users/tylermorita/ahpd-spike/g0/src/ahpd/docs/sdk/SESSIONS.md\",\n  \"offset\": 221,\n  \"limit\": 20\n}\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_012Bz13bqGe3Q8VjQ9S7FctD (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_012Bz13bqGe3Q8VjQ9S7FctD",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_012Bz13bqGe3Q8VjQ9S7FctD"
+    }
+  ]
+}
