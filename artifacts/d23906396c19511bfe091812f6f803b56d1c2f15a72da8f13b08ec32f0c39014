@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-1334df187caa",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/38d25443-c3e9-4372-ba09-9d199868068d",
+    "turnId": "85153b5f-82dc-42c0-8c66-d0363115311a",
+    "gateId": "toolu_01PWW3mfTeEvkKhG5xjLKKYG",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv12-reconcile/agent-mesh && grep -n \"^\\.sub\\|tr.sub\\|\\.sub \" traceview/cli.py | head; git rm -q -r traceview/tests/fixtures/synthetic/rooms/panel-*.json && git mv traceview/tests/fixtures/synthetic/rooms/venue-state.json traceview/tests/fixtures/synthetic/venue-state.json 2>/dev/null; mkdir -p traceview/tests/fixtures/rooms/room-20261216-proving-01 && cp ~/ahpd-spike/work/convene-records/room-20261216-proving-01/convene-record.json traceview/tests/fixtures/rooms/room-202612",
+  "escalated_at": "2026-12-16T14:36:46.585Z",
+  "due": "2026-12-16T14:36:46.585Z",
+  "fired_at": "2026-12-16T14:36:46.678Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01PWW3mfTeEvkKhG5xjLKKYG (tool-confirmation) on ahp-session:/38d25443-c3e9-4372-ba09-9d199868068d turn 85153b5f-82dc-42c0-8c66-d0363115311a. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-1334df187caa --by <hand>. command: cd ~/ahpd-spike/work/tv12-reconcile/agent-mesh && grep -n \"^\\.sub\\|tr.sub\\|\\.sub \" traceview/cli.py | head; git rm -q -r traceview/tests/fixtures/synthetic/rooms/panel-*.json && git mv traceview/tests",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
