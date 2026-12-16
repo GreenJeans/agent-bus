@@ -1,0 +1,42 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 gate toolu_01WrcpQ1AYghs9MmRkwdnKFu (tool-confirmation) turn e4a32c27-52d2-4314-b7c1-6da241636699. opened 2026-12-16T20:31:20.356Z (6s ago). why uncovered: command not in envelope: r.add_argument("--config",. exact gate text:
+cd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'
+p='traceview/cli.py'
+s=open(p).read()
+s=s.replace('''    python3 -m traceview.cli render --config <cfg> [--json] [--now ISO]
+''','''    python3 -m traceview.cli render --config <cfg> [--json | --html] [--now ISO]
+    python3 -m traceview.cli render --doc <api-document.json> [--json | --html]
+''')
+old='''    r.add_argument("--config", required=True)
+    r.add_argument("--json", action="store_true", help="print the API document instead")
+    r.add_argument("--now", help="evaluate ages at this ISO time (reproducible renders)")'''
+new='''    src = r.add_mutually_exclusive_group(required=True)
+    src.add_argument("--config")
+    src.add_argument("--doc", help="render a saved API document (skins consume only the document)")
+    out = r.add_mutually_exclusive_group()
+    out.add_argument("--json", action="store_true", help="print the API document instead")
+    out.add_argument("--html", action="store_true", help="print the dashboard page (the served skin)")
+    r.add_argument("--now", help="evaluate ages at this ISO time (reproducible renders)")'''
+assert old in s; s=s.replace(old,new)
+old='''    a = p.parse_args(argv)
+    try:'''
+new='''    a = p.parse_args(argv)
+    if a.cmd == "render" and a.doc:
+        try:
+            with open(a.doc, "r", encoding="utf-8") as fh:
+                doc = json.load(fh)
+            page = json.dumps(doc, indent=1) + "\\n" if a.json else render_html(doc) if a.html else render_text(doc)
+        except (OSError, ValueError) as e:
+            print("traceview: cannot render %s: %s" % (a.doc, e), file=sys.stderr)
+            return 2
+        sys.stdout.write(page)
+        return 0
+    try:'''
+assert old in s; s=s.replace(old,new)
+old='''        sys.stdout.write(json.dumps(doc, indent=1) + "\\n" if a.json else render_text(doc))'''
+new='''        sys.stdout.write(json.dumps(doc, indent=1) + "\\n" if a.json else render_html(doc) if a.html
+                         else render_text(doc))'''
+assert old in s; s=s.replace(old,new)
+open(p,'w').write(s)
+EOF
+python3 -m traceview.cli render --config traceview/tests/fixtures/ahp/config.json --html | head -c 100; echo; python3 -m traceview.cli render --doc /nonexist --html; echo $?
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_01WrcpQ1AYghs9MmRkwdnKFu (keyed ticket)

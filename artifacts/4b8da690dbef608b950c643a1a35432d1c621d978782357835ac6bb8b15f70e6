@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-4755f48649ff",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01WrcpQ1AYghs9MmRkwdnKFu",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4a32c27-52d2-4314-b7c1-6da241636699"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: r.add_argument(\"--config\",",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'\np='traceview/cli.py'\ns=open(p).read()\ns=s.replace('''    python3 -m traceview.cli render --config <cfg> [--json] [--now ISO]\n''','''    python3 -m traceview.cli render --config <cfg> [--json | --html] [--now ISO]\n    python3 -m traceview.cli render --doc <api-document.json> [--json | --html]\n''')\nold='''    r.add_argument(\"--config\", required=True)\n    r.add_argument(\"--json\", action=\"store_true\", help=\"print the API document instead\")\n    r.add_argument(\"--now\", help=\"evaluate ages at this ISO time (reproducible renders)\")'''\nnew='''    src = r.add_mutually_exclusive_group(required=True)\n    src.add_argument(\"--config\")\n    src.add_argument(\"--doc\", help=\"render a saved API document (skins consume only the document)\")\n    out = r.add_mutually_exclusive_group()\n    out.add_argument(\"--json\", action=\"store_true\", help=\"print the API document instead\")\n    out.add_argument(\"--html\", action=\"store_true\", help=\"print the dashboard page (the served skin)\")\n    r.add_argument(\"--now\", help=\"evaluate ages at this ISO time (reproducible renders)\")'''\nassert old in s; s=s.replace(old,new)\nold='''    a = p.parse_args(argv)\n    try:'''\nnew='''    a = p.parse_args(argv)\n    if a.cmd == \"render\" and a.doc:\n        try:\n            with open(a.doc, \"r\", encoding=\"utf-8\") as fh:\n                doc = json.load(fh)\n            page = json.dumps(doc, indent=1) + \"\\\\n\" if a.json else render_html(doc) if a.html else render_text(doc)\n        except (OSError, ValueError) as e:\n            print(\"traceview: cannot render %s: %s\" % (a.doc, e), file=sys.stderr)\n            return 2\n        sys.stdout.write(page)\n        return 0\n    try:'''\nassert old in s; s=s.replace(old,new)\nold='''        sys.stdout.write(json.dumps(doc, indent=1) + \"\\\\n\" if a.json else render_text(doc))'''\nnew='''        sys.stdout.write(json.dumps(doc, indent=1) + \"\\\\n\" if a.json else render_html(doc) if a.html\n                         else render_text(doc))'''\nassert old in s; s=s.replace(old,new)\nopen(p,'w').write(s)\nEOF\npython3 -m traceview.cli render --config traceview/tests/fixtures/ahp/config.json --html | head -c 100; echo; python3 -m traceview.cli render --doc /nonexist --html; echo $?",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'\np='traceview/cli.py'\ns=open(p).read()\ns=s.replace('''    python3 -m traceview.cli render --config <cfg> [--json] [--now ISO]\n''','''    python3 -m traceview.cli render --config <cfg> [--json | --html] [--now ISO]\n    python3 -m traceview.cli render --doc <api-document.json> [--json | --html]\n''')\nold='''    r.add_argument(\"--config\", required=True)\n    r.add_argument(\"--json\", action=\"store_true\", help=\"print the API document instead\")\n    r.add_argument(\"--now\", help=\"evaluate ages at this ISO time (reproducible renders)\")'''\nnew='''    src = r.add_mutually_exclusive_group(required=True)\n    src.add_argument(\"--config\")\n    src.add_argument(\"--doc\", help=\"render a saved API document (skins consume only the document)\")\n    out = r.add_mutually_exclusive_group()\n    out.add_argument(\"--json\", action=\"store_true\", help=\"print the API document instead\")\n    out.add_argument(\"--html\", action=\"store_true\", help=\"print the dashboard page (the served skin)\")\n    r.add_argument(\"--now\", help=\"evaluate ages at this ISO time (reproducible renders)\")'''\nassert old in s; s=s.replace(old,new)\nold='''    a = p.parse_args(argv)\n    try:'''\nnew='''    a = p.parse_args(argv)\n    if a.cmd == \"render\" and a.doc:\n        try:\n            with open(a.doc, \"r\", encoding=\"utf-8\") as fh:\n                doc = json.load(fh)\n            page = json.dumps(doc, indent=1) + \"\\\\n\" if a.json else render_html(doc) if a.html else render_text(doc)\n        except (OSError, ValueError) as e:\n            print(\"traceview: cannot render %s: %s\" % (a.doc, e), file=sys.stderr)\n            return 2\n        sys.stdout.write(page)\n        return 0\n    try:'''\nassert old in s; s=s.replace(old,new)\nold='''        sys.stdout.write(json.dumps(doc, indent=1) + \"\\\\n\" if a.json else render_text(doc))'''\nnew='''        sys.stdout.write(json.dumps(doc, indent=1) + \"\\\\n\" if a.json else render_html(doc) if a.html\n                         else render_text(doc))'''\nassert old in s; s=s.replace(old,new)\nopen(p,'w').write(s)\nEOF\npython3 -m traceview.cli render --config traceview/tests/fixtures/ahp/config.json --html | head -c 100; echo; python3 -m traceview.cli render --doc /nonexist --html; echo $?",
+  "escalated_at": "2026-12-16T20:31:20.356Z",
+  "due": "2026-12-16T20:31:27.017Z",
+  "fired_at": "2026-12-16T20:31:27.021Z",
+  "age_s": 6,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 gate toolu_01WrcpQ1AYghs9MmRkwdnKFu (tool-confirmation) turn e4a32c27-52d2-4314-b7c1-6da241636699. opened 2026-12-16T20:31:20.356Z (6s ago). why uncovered: command not in envelope: r.add_argument(\"--config\",. exact gate text:\ncd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'\np='traceview/cli.py'\ns=open(p).read()\ns=s.replace('''    python3 -m traceview.cli render --config <cfg> [--json] [--now ISO]\n''','''    python3 -m traceview.cli render --config <cfg> [--json | --html] [--now ISO]\n    python3 -m traceview.cli render --doc <api-document.json> [--json | --html]\n''')\nold='''    r.add_argument(\"--config\", required=True)\n    r.add_argument(\"--json\", action=\"store_true\", help=\"print the API document instead\")\n    r.add_argument(\"--now\", help=\"evaluate ages at this ISO time (reproducible renders)\")'''\nnew='''    src = r.add_mutually_exclusive_group(required=True)\n    src.add_argument(\"--config\")\n    src.add_argument(\"--doc\", help=\"render a saved API document (skins consume only the document)\")\n    out = r.add_mutually_exclusive_group()\n    out.add_argument(\"--json\", action=\"store_true\", help=\"print the API document instead\")\n    out.add_argument(\"--html\", action=\"store_true\", help=\"print the dashboard page (the served skin)\")\n    r.add_argument(\"--now\", help=\"evaluate ages at this ISO time (reproducible renders)\")'''\nassert old in s; s=s.replace(old,new)\nold='''    a = p.parse_args(argv)\n    try:'''\nnew='''    a = p.parse_args(argv)\n    if a.cmd == \"render\" and a.doc:\n        try:\n            with open(a.doc, \"r\", encoding=\"utf-8\") as fh:\n                doc = json.load(fh)\n            page = json.dumps(doc, indent=1) + \"\\\\n\" if a.json else render_html(doc) if a.html else render_text(doc)\n        except (OSError, ValueError) as e:\n            print(\"traceview: cannot render %s: %s\" % (a.doc, e), file=sys.stderr)\n            return 2\n        sys.stdout.write(page)\n        return 0\n    try:'''\nassert old in s; s=s.replace(old,new)\nold='''        sys.stdout.write(json.dumps(doc, indent=1) + \"\\\\n\" if a.json else render_text(doc))'''\nnew='''        sys.stdout.write(json.dumps(doc, indent=1) + \"\\\\n\" if a.json else render_html(doc) if a.html\n                         else render_text(doc))'''\nassert old in s; s=s.replace(old,new)\nopen(p,'w').write(s)\nEOF\npython3 -m traceview.cli render --config traceview/tests/fixtures/ahp/config.json --html | head -c 100; echo; python3 -m traceview.cli render --doc /nonexist --html; echo $?\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_01WrcpQ1AYghs9MmRkwdnKFu (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
