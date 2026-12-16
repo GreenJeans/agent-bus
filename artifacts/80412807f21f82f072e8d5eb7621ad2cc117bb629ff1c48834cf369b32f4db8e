@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-0c855158074b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_016kNXCW7K6uDD6cLGXvGXYD",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "1998ddbc-b115-471d-8e9c-7057f31e8252"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ../../mcp-servers/agent-mesh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; cd ../../mcp-servers/agent-mesh && grep -n '\"test\\|\"lint\\|\"build\\|\"typecheck' package.json; npm ci --silent 2>&1 | tail -2; (npx tsc -b; echo TSC_EXIT=$?) 2>&1 | tail -3; (npm run -s lint; echo LINT_EXIT=$?) 2>&1 | tail -3",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; cd ../../mcp-servers/agent-mesh && grep -n '\"test\\|\"lint\\|\"build\\|\"typecheck' package.json; npm ci --silent 2>&1 | tail -2; (npx tsc -b; echo TSC_EXIT=$?) 2>&1 | tail -3; (npm run -s lint; echo LINT_EXIT=$?) 2>&1 | tail -3",
+  "escalated_at": "2026-12-16T18:20:15.605Z",
+  "due": "2026-12-16T18:20:18.833Z",
+  "fired_at": "2026-12-16T18:20:18.834Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 gate toolu_016kNXCW7K6uDD6cLGXvGXYD (tool-confirmation) turn 1998ddbc-b115-471d-8e9c-7057f31e8252. opened 2026-12-16T18:20:15.605Z (3s ago). why uncovered: path outside workdir: ../../mcp-servers/agent-mesh. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; cd ../../mcp-servers/agent-mesh && grep -n '\"test\\|\"lint\\|\"build\\|\"typecheck' package.json; npm ci --silent 2>&1 | tail -2; (npx tsc -b; echo TSC_EXIT=$?) 2>&1 | tail -3; (npm run -s lint; echo LINT_EXIT=$?) 2>&1 | tail -3\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_016kNXCW7K6uDD6cLGXvGXYD (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_016kNXCW7K6uDD6cLGXvGXYD",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_016kNXCW7K6uDD6cLGXvGXYD"
+    }
+  ]
+}
