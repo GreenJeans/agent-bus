@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-d4a303cb3061",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d",
+    "turnId": "986da93e-54b6-4291-a35f-95bf4d1643ea",
+    "gateId": "toolu_01HzPanRWbT5tiQRWCj5o7R6",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && python3 - <<'EOF'\np='tests/fixtures.ts'; s=open(p).read()\nold=\"\"\"export function entityRow(page: Page, entity: string): Locator {\n  return page.locator(`[data-entity=\"${entity.replace(/[\"\\\\\\\\]/g, '\\\\\\\\$&')}\"]`);\n}\"\"\"\nassert old in s, s[s.index('export function entityRow'):][:200]\ns=s.replace(old,\"\"\"export function entityRow(page: Page, entity: string, kind?: string): Locator {\n  const esc = (v: string) => v.replace(/[\"\\\\\\\\]/g, '\\\\\\\\$&');\n  // kind disambigu",
+  "escalated_at": "2026-12-16T09:34:03.230Z",
+  "due": "2026-12-16T09:34:03.230Z",
+  "fired_at": "2026-12-16T09:34:03.272Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01HzPanRWbT5tiQRWCj5o7R6 (tool-confirmation) on ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d turn 986da93e-54b6-4291-a35f-95bf4d1643ea. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-d4a303cb3061 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH && python3 - <<'EOF'\np='tests/fixtures.ts'; s=open(p).read()\nold=\"\"\"export function entityRow(page: Page, entity: string): Locator {\n  return page.locator(`[data-en",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
