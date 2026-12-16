@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-71bcfecb76aa",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01FKY9f4AZPB1LgjZaXowy5d",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /ahpd-spike/g0",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "G=~/ahpd-spike/g0; for d in $G/claude-config $G/home/.claude $G/claude-own-config; do echo \"== $d\"; ls $d/projects 2>&1; done; echo \"== real ~/.claude/projects g0 entries:\"; ls /Users/tylermorita/.claude/projects 2>/dev/null | grep -i g0; echo \"== spike claude-config (prod) g0 entries:\"; ls /Users/tylermorita/ahpd-spike/claude-config/projects | grep -i g0; grep -n -iE 'held back|childEnv|variables' $G/evidence/daemon.out | head",
+  "gate_text_truncated": false,
+  "command_shape": "G=~/ahpd-spike/g0; for d in $G/claude-config $G/home/.claude $G/claude-own-config; do echo \"== $d\"; ls $d/projects 2>&1; done; echo \"== real ~/.claude/projects g0 entries:\"; ls /Users/tylermorita/.claude/projects 2>/dev/null | grep -i g0; echo \"== spike claude-config (prod) g0 entries:\"; ls /Users/tylermorita/ahpd-spike/claude-config/projects | grep -i g0; grep -n -iE 'held back|childEnv|variables' $G/evidence/daemon.out | head",
+  "escalated_at": "2026-12-16T19:04:09.907Z",
+  "due": "2026-12-16T19:04:12.152Z",
+  "fired_at": "2026-12-16T19:04:12.154Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01FKY9f4AZPB1LgjZaXowy5d (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T19:04:09.907Z (2s ago). why uncovered: path outside workdir: /ahpd-spike/g0. exact gate text:\nG=~/ahpd-spike/g0; for d in $G/claude-config $G/home/.claude $G/claude-own-config; do echo \"== $d\"; ls $d/projects 2>&1; done; echo \"== real ~/.claude/projects g0 entries:\"; ls /Users/tylermorita/.claude/projects 2>/dev/null | grep -i g0; echo \"== spike claude-config (prod) g0 entries:\"; ls /Users/tylermorita/ahpd-spike/claude-config/projects | grep -i g0; grep -n -iE 'held back|childEnv|variables' $G/evidence/daemon.out | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01FKY9f4AZPB1LgjZaXowy5d (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
