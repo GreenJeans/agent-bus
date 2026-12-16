@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-2f9490644cf8",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_014ALHHdV5bQ2WbRewH5n9s9",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4a32c27-52d2-4314-b7c1-6da241636699"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /ahpd-spike/work/tv15-render/live",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "L=~/ahpd-spike/work/tv15-render/live; cd ~/ahpd-spike/work/tv15-render/repo && python3 -m traceview.cli render --config $L/live-config.json --json > $L/live-doc.json && python3 - <<'EOF'\nimport json,re\nL='/Users/tylermorita/ahpd-spike/work/tv15-render/live/'\nd=json.load(open(L+'live-doc.json'))\nprint('generated',d['generated_at'], 'entities',len(d['entities']))\nfor r in d['entities']:\n  if r['kind']!='room': continue\n  rm=r['room']; a=r.get('ahp') or {}\n  print(r['entity'],r['state'],'aged',r['aged'],'age',r['age_s'],'win',r['window_s'],'|',r['state_detail'][:80])\n  for q in rm['participants']: print('   ',q['seat'],q['roles'],q['state'],q['turned_at'],[t['at'] for t in q['turns']])\n  for p in a.get('sessions',[]): print('    ahp',p['slot'],p['follow'],p['turn_state'],len(p['turns']), p['last_turn_at'])\n  print('   activity',len(r['activity']))\nEOF",
+  "gate_text_truncated": false,
+  "command_shape": "L=~/ahpd-spike/work/tv15-render/live; cd ~/ahpd-spike/work/tv15-render/repo && python3 -m traceview.cli render --config $L/live-config.json --json > $L/live-doc.json && python3 - <<'EOF'\nimport json,re\nL='/Users/tylermorita/ahpd-spike/work/tv15-render/live/'\nd=json.load(open(L+'live-doc.json'))\nprint('generated',d['generated_at'], 'entities',len(d['entities']))\nfor r in d['entities']:\n  if r['kind']!='room': continue\n  rm=r['room']; a=r.get('ahp') or {}\n  print(r['entity'],r['state'],'aged',r['aged'],'age',r['age_s'],'win',r['window_s'],'|',r['state_detail'][:80])\n  for q in rm['participants']: print('   ',q['seat'],q['roles'],q['state'],q['turned_at'],[t['at'] for t in q['turns']])\n  for p in a.get('sessions',[]): print('    ahp',p['slot'],p['follow'],p['turn_state'],len(p['turns']), p['last_turn_at'])\n  print('   activity',len(r['activity']))\nEOF",
+  "escalated_at": "2026-12-16T20:49:43.427Z",
+  "due": "2026-12-16T20:49:48.100Z",
+  "fired_at": "2026-12-16T20:49:48.102Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 gate toolu_014ALHHdV5bQ2WbRewH5n9s9 (tool-confirmation) turn e4a32c27-52d2-4314-b7c1-6da241636699. opened 2026-12-16T20:49:43.427Z (4s ago). why uncovered: path outside workdir: /ahpd-spike/work/tv15-render/live. exact gate text:\nL=~/ahpd-spike/work/tv15-render/live; cd ~/ahpd-spike/work/tv15-render/repo && python3 -m traceview.cli render --config $L/live-config.json --json > $L/live-doc.json && python3 - <<'EOF'\nimport json,re\nL='/Users/tylermorita/ahpd-spike/work/tv15-render/live/'\nd=json.load(open(L+'live-doc.json'))\nprint('generated',d['generated_at'], 'entities',len(d['entities']))\nfor r in d['entities']:\n  if r['kind']!='room': continue\n  rm=r['room']; a=r.get('ahp') or {}\n  print(r['entity'],r['state'],'aged',r['aged'],'age',r['age_s'],'win',r['window_s'],'|',r['state_detail'][:80])\n  for q in rm['participants']: print('   ',q['seat'],q['roles'],q['state'],q['turned_at'],[t['at'] for t in q['turns']])\n  for p in a.get('sessions',[]): print('    ahp',p['slot'],p['follow'],p['turn_state'],len(p['turns']), p['last_turn_at'])\n  print('   activity',len(r['activity']))\nEOF\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_014ALHHdV5bQ2WbRewH5n9s9 (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
