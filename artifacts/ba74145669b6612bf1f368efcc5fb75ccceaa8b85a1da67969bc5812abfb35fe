@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-015994ec837f",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/d823644c-5d67-445e-ae81-59cb072c9990",
+    "turnId": "79677a86-9998-482f-97c2-ff2415d7cde1",
+    "gateId": "toolu_01V1y6DYv1jBztf8iHdotV2a",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/rb1-gemini-adapter/agent-mesh/mcp-servers/agent-antigravity && cat > src/types.ts <<'EOF'\n/**\n * The slice of @ahpd/sdk 0.16.0's types this package uses, written out structurally so the package has no runtime or build\n * dependency on the sdk (the daemon hands these objects in; their shapes are the sdk's: types/agent.d.ts Start, types/agents.d.ts\n * AgentView/Engine, types/plugin.d.ts Plugin/PluginHost).\n */\nexport type Bag = Record<string, unknown>;\nexport type Emit = (chan",
+  "escalated_at": "2026-12-16T08:35:59.210Z",
+  "due": "2026-12-16T08:35:59.210Z",
+  "fired_at": "2026-12-16T08:35:59.243Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01V1y6DYv1jBztf8iHdotV2a (tool-confirmation) on ahp-session:/d823644c-5d67-445e-ae81-59cb072c9990 turn 79677a86-9998-482f-97c2-ff2415d7cde1. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-015994ec837f --by <hand>. command: cd ~/ahpd-spike/work/rb1-gemini-adapter/agent-mesh/mcp-servers/agent-antigravity && cat > src/types.ts <<'EOF'\n/**\n * The slice of @ahpd/sdk 0.16.0's types this package uses, written out structurally ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
