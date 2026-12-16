@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-a82d5febb9d9",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b",
+    "gateId": "toolu_01NVXynRHhb3Bc3EofAyXuBh",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "set -e; G=~/ahpd-spike/g0; N=$G/node_modules/@ahpd\nsed -i '' 's| --users $G/xdg/ahpd/users.json||' $G/run-daemon-g0.sh\ncat > $G/xdg/ahpd/config.json <<EOF\n{\n  \"users\": \"users.json\",\n  \"pluginMarketplaces\": [],\n  \"updateCheck\": false,\n  \"plugins\": [\n    \"$N/agent-claude\",\n    { \"name\": \"$N/bot\", \"options\": { \"root\": \"$G/bots\", \"mentionDelay\": 3 } },\n    \"$N/tasks\",\n    \"$N/computer\"\n  ]\n}\nEOF\nexport PATH=/opt/homebrew/bin:$PATH XDG_CONFIG_HOME=$G/xdg HOME=$G/home\nA=\"node $N/server/dist/main.js\"\n$",
+  "escalated_at": "2026-12-16T18:26:02.589Z",
+  "due": "2026-12-16T18:26:02.589Z",
+  "fired_at": "2026-12-16T18:26:02.663Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01NVXynRHhb3Bc3EofAyXuBh (tool-confirmation) on ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-a82d5febb9d9 --by <hand>. command: set -e; G=~/ahpd-spike/g0; N=$G/node_modules/@ahpd\nsed -i '' 's| --users $G/xdg/ahpd/users.json||' $G/run-daemon-g0.sh\ncat > $G/xdg/ahpd/config.json <<EOF\n{\n  \"users\": \"users.json\",\n  \"pluginMarketpla",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
