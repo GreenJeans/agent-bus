@@ -1,0 +1,17 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_01VyFBeVb34jV7y8m3B9rXdV (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T20:15:49.270Z (2s ago). why uncovered: command not in envelope: if. exact gate text:
+cd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'
+p='traceview/cli.py'; s=open(p).read()
+old='''    if not ok:
+        out.append('<p class="meta" data-library-dark>Library catalog DARK: %s. The shelves are not shown; this is '
+                   'not an empty library.</p>' % _h(lib.get("error")))'''
+assert old in s
+s=s.replace(old,'''    if lib.get("status") == "disabled":
+        out.append('<p class="meta">Library source disabled: the shelves are not shown.</p>')
+    elif not ok:
+        out.append('<p class="meta" data-library-dark>Library catalog DARK: %s. The shelves are not shown; this is '
+                   'not an empty library.</p>' % _h(lib.get("error")))
+    if not ok:''')
+open(p,'w').write(s)
+EOF
+sed -n "/^def _library_section/,/^    gen = /p" traceview/cli.py; python3 -m unittest discover -s traceview/tests 2>&1 | tail -1
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01VyFBeVb34jV7y8m3B9rXdV (keyed ticket)
