@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-b2f125a750de",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051",
+    "turnId": "1eab64b8-d509-4e12-9745-1f00e2fdae83",
+    "gateId": "toolu_0129Ndd3B7inbHQZMAQEce5h",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "mkdir -p ~/ahpd-spike/work/codex-proof/tools && cat > ~/ahpd-spike/work/codex-proof/tools/root-read.mjs <<'EOF'\n// Read-only: initialize + subscribe ahp-root://, print the codex agent entry.\nimport { readFileSync } from 'node:fs';\nimport { randomUUID } from 'node:crypto';\nconst token = [REDACTED]'/Users/tylermorita/ahpd-spike/token.txt', 'utf8').trim();\nconst ws = new WebSocket(`ws://127.0.0.1:9191/?tkn=${encodeURIComponent(token)}`);\nlet id = 1; const pending = new Map();\nconst req = (method, p",
+  "escalated_at": "2026-12-16T18:26:45.036Z",
+  "due": "2026-12-16T18:26:45.036Z",
+  "fired_at": "2026-12-16T18:26:45.100Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_0129Ndd3B7inbHQZMAQEce5h (tool-confirmation) on ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051 turn 1eab64b8-d509-4e12-9745-1f00e2fdae83. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-b2f125a750de --by <hand>. command: mkdir -p ~/ahpd-spike/work/codex-proof/tools && cat > ~/ahpd-spike/work/codex-proof/tools/root-read.mjs <<'EOF'\n// Read-only: initialize + subscribe ahp-root://, print the codex agent entry.\nimport { ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
