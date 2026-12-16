@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-4feccaad250e",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/d823644c-5d67-445e-ae81-59cb072c9990",
+    "turnId": "f5b2a964-7081-498b-8775-4332d212c151",
+    "gateId": "toolu_01BXZtAnyPjAwjKJjqnydovr",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/rb1-gemini-adapter/agent-mesh/mcp-servers/agent-mesh && grep -n \"function subscribeParams\" -A4 src/ahp-connection.ts; cat > /tmp/rb1-snap.mjs <<'EOF'\nimport fs from 'node:fs';\nimport { createRequire } from 'node:module';\nconst require = createRequire(process.argv[2] + '/');\nconst WebSocket = require('ws');\nconst token = [REDACTED], 'utf8').trim();\nconst ws = new WebSocket('ws://127.0.0.1:9191', { headers: { authorization: [REDACTED] ${token}` } });\nlet id = 0; const pending ",
+  "escalated_at": "2026-12-16T09:43:26.434Z",
+  "due": "2026-12-16T09:43:26.434Z",
+  "fired_at": "2026-12-16T09:43:26.480Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01BXZtAnyPjAwjKJjqnydovr (tool-confirmation) on ahp-session:/d823644c-5d67-445e-ae81-59cb072c9990 turn f5b2a964-7081-498b-8775-4332d212c151. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-4feccaad250e --by <hand>. command: cd ~/ahpd-spike/work/rb1-gemini-adapter/agent-mesh/mcp-servers/agent-mesh && grep -n \"function subscribeParams\" -A4 src/ahp-connection.ts; cat > /tmp/rb1-snap.mjs <<'EOF'\nimport fs from 'node:fs';\nimp",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
