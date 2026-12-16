@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-11de24ec0479",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_019aj9g4nxnvAPUza1WRTqvC",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/g0/probe",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g0/probe && cat > p6-group.mjs <<'EOF'\nimport { connect, out, uuid } from './ahp.mjs';\nconst c = await connect('tyler');\nconst ch = `ahp-session:/${uuid()}`;\nconst participants = [{ id: 'user:tyler' }, { id: 'bot:alpha' }, { id: 'bot:beta' }, { id: 'bot:mgr' }];\ntry { out('create', await c.call('createSession', { channel: ch, provider: 'group', config: { title: 'G0 council', participants } })); }\ncatch (e) { out('create ERR', e.message); }\nconst s = await c.call('subscribe', { channel: ch });\nout('group', { uri: ch, title: s.snapshot.state.title, chat: s.snapshot.state.defaultChat, meta: s.snapshot.state._meta, cfg: s.snapshot.state.config?.values });\nc.close(); process.exit(0);\nEOF\n/opt/homebrew/bin/node p6-group.mjs 2>&1 | head -60; ls ~/ahpd-spike/g0/xdg/ahpd/groups/ && cat ~/ahpd-spike/g0/xdg/ahpd/groups/* | head -40",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g0/probe && cat > p6-group.mjs <<'EOF'\nimport { connect, out, uuid } from './ahp.mjs';\nconst c = await connect('tyler');\nconst ch = `ahp-session:/${uuid()}`;\nconst participants = [{ id: 'user:tyler' }, { id: 'bot:alpha' }, { id: 'bot:beta' }, { id: 'bot:mgr' }];\ntry { out('create', await c.call('createSession', { channel: ch, provider: 'group', config: { title: 'G0 council', participants } })); }\ncatch (e) { out('create ERR', e.message); }\nconst s = await c.call('subscribe', { channel: ch });\nout('group', { uri: ch, title: s.snapshot.state.title, chat: s.snapshot.state.defaultChat, meta: s.snapshot.state._meta, cfg: s.snapshot.state.config?.values });\nc.close(); process.exit(0);\nEOF\n/opt/homebrew/bin/node p6-group.mjs 2>&1 | head -60; ls ~/ahpd-spike/g0/xdg/ahpd/groups/ && cat ~/ahpd-spike/g0/xdg/ahpd/groups/* | head -40",
+  "escalated_at": "2026-12-16T19:05:57.968Z",
+  "due": "2026-12-16T19:06:00.284Z",
+  "fired_at": "2026-12-16T19:06:00.286Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_019aj9g4nxnvAPUza1WRTqvC (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T19:05:57.968Z (2s ago). why uncovered: path outside workdir: ~/ahpd-spike/g0/probe. exact gate text:\ncd ~/ahpd-spike/g0/probe && cat > p6-group.mjs <<'EOF'\nimport { connect, out, uuid } from './ahp.mjs';\nconst c = await connect('tyler');\nconst ch = `ahp-session:/${uuid()}`;\nconst participants = [{ id: 'user:tyler' }, { id: 'bot:alpha' }, { id: 'bot:beta' }, { id: 'bot:mgr' }];\ntry { out('create', await c.call('createSession', { channel: ch, provider: 'group', config: { title: 'G0 council', participants } })); }\ncatch (e) { out('create ERR', e.message); }\nconst s = await c.call('subscribe', { channel: ch });\nout('group', { uri: ch, title: s.snapshot.state.title, chat: s.snapshot.state.defaultChat, meta: s.snapshot.state._meta, cfg: s.snapshot.state.config?.values });\nc.close(); process.exit(0);\nEOF\n/opt/homebrew/bin/node p6-group.mjs 2>&1 | head -60; ls ~/ahpd-spike/g0/xdg/ahpd/groups/ && cat ~/ahpd-spike/g0/xdg/ahpd/groups/* | head -40\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_019aj9g4nxnvAPUza1WRTqvC (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
