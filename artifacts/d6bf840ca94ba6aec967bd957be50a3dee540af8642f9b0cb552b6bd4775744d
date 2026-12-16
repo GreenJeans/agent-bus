@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-78c33d2536b6",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01YPnUrQ5djL5oSVEponqVAr",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "1eab64b8-d509-4e12-9745-1f00e2fdae83"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/xdg/ahpd/vault.json",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "grep -c '\"host:codex-api-key\"' ~/ahpd-spike/xdg/ahpd/vault.json; shasum -a 256 ~/ahpd-spike/xdg/ahpd/agents/codex.json",
+  "gate_text_truncated": false,
+  "command_shape": "grep -c '\"host:codex-api-key\"' ~/ahpd-spike/xdg/ahpd/vault.json; shasum -a 256 ~/ahpd-spike/xdg/ahpd/agents/codex.json",
+  "escalated_at": "2026-12-16T18:36:25.805Z",
+  "due": "2026-12-16T18:36:28.746Z",
+  "fired_at": "2026-12-16T18:36:28.748Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051 gate toolu_01YPnUrQ5djL5oSVEponqVAr (tool-confirmation) turn 1eab64b8-d509-4e12-9745-1f00e2fdae83. opened 2026-12-16T18:36:25.805Z (2s ago). why uncovered: path outside workdir: ~/ahpd-spike/xdg/ahpd/vault.json. exact gate text:\ngrep -c '\"host:codex-api-key\"' ~/ahpd-spike/xdg/ahpd/vault.json; shasum -a 256 ~/ahpd-spike/xdg/ahpd/agents/codex.json\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051 --gate toolu_01YPnUrQ5djL5oSVEponqVAr (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
