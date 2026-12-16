@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-f5ee57a809ef",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+    "turnId": "e4a32c27-52d2-4314-b7c1-6da241636699",
+    "gateId": "toolu_01Wmsofc7eWgvnj1t7JyhntT",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'\np='traceview/skin.py'\ns=open(p).read()\nold='''def claim_html(r):\n    claim, word, evidence = activity_claim(r)'''\nnew='''def claim_html(r, brief=False):\n    \"\"\"The claim line. ``brief`` (entity rows): the state detail is printed\n    right under the badge, so the line carries the age/gate evidence only.\"\"\"\n    claim, word, evidence = activity_claim(r)\n    if brief and r.get(\"state_detail\") and claim in (\"working\", \"idle\", \"held\", \"waiting",
+  "escalated_at": "2026-12-16T20:29:34.661Z",
+  "due": "2026-12-16T20:29:34.661Z",
+  "fired_at": "2026-12-16T20:29:34.736Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Wmsofc7eWgvnj1t7JyhntT (tool-confirmation) on ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 turn e4a32c27-52d2-4314-b7c1-6da241636699. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-f5ee57a809ef --by <hand>. command: cd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'\np='traceview/skin.py'\ns=open(p).read()\nold='''def claim_html(r):\n    claim, word, evidence = activity_claim(r)'''\nnew='''def claim_html(r, br",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
