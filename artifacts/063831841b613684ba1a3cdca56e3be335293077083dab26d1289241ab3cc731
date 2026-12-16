@@ -1,0 +1,5 @@
+escalated gate toolu_016agKUAeE3Rp33USzD7WSXV (tool-confirmation) on ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5 turn 387b5a7e-ca0a-4fa7-ab50-df7809f090c8. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-89186bea6537 --by <hand>. command: cd ~/ahpd-spike/work/tv11-ahpclient/capture && python3 - <<'EOF'
+import json
+d=json.load(open('ahp-activity.full.json'))
+for s in d['sessions']:
+    if s['follow']['state']!='unowned' or s['status'] i

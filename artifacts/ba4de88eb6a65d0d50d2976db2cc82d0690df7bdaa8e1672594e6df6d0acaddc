@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-89186bea6537",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5",
+    "turnId": "387b5a7e-ca0a-4fa7-ab50-df7809f090c8",
+    "gateId": "toolu_016agKUAeE3Rp33USzD7WSXV",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv11-ahpclient/capture && python3 - <<'EOF'\nimport json\nd=json.load(open('ahp-activity.full.json'))\nfor s in d['sessions']:\n    if s['follow']['state']!='unowned' or s['status'] in ('error','in_progress','input_needed') or s['uri'].endswith(('467ebbce-57e0-435f-8e80-cab6591b5546',)):\n        print(s['uri'][-36:-28], s['status'], s['follow']['state'], (s['follow']['owner'] or {}).get('entity'), 'T' if s['transcript'] else s['transcript_skipped'][:50], (s['title'] or '')[:30])",
+  "escalated_at": "2026-12-16T15:31:08.821Z",
+  "due": "2026-12-16T15:31:08.821Z",
+  "fired_at": "2026-12-16T15:31:08.867Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_016agKUAeE3Rp33USzD7WSXV (tool-confirmation) on ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5 turn 387b5a7e-ca0a-4fa7-ab50-df7809f090c8. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-89186bea6537 --by <hand>. command: cd ~/ahpd-spike/work/tv11-ahpclient/capture && python3 - <<'EOF'\nimport json\nd=json.load(open('ahp-activity.full.json'))\nfor s in d['sessions']:\n    if s['follow']['state']!='unowned' or s['status'] i",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
