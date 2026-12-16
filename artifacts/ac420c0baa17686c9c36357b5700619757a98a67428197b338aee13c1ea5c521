@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-32dca5bfac29",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b",
+    "gateId": "toolu_018csfUUFwQHTU92YMY5jcMR",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/g0/probe && /opt/homebrew/bin/node say.mjs tyler new:claude-todo \"Harness test. Using your OWN built-in TodoWrite tool (load with ToolSearch select:TodoWrite if deferred; do NOT use any mcp__host__ tools), write a todo list of three items: 'g0-todo-A' (completed), 'g0-todo-B' (in_progress), 'g0-todo-C' (pending). Report which tool names you called and their raw results.\" 300 2>&1 | sed -n '1,2p;/### end/,$p' | head -40; ls ~/ahpd-spike/g0/xdg/ahpd/plans ~/ahpd-spike/g0/xdg/ahpd/t",
+  "escalated_at": "2026-12-16T20:16:10.408Z",
+  "due": "2026-12-16T20:16:10.408Z",
+  "fired_at": "2026-12-16T20:16:10.486Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_018csfUUFwQHTU92YMY5jcMR (tool-confirmation) on ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-32dca5bfac29 --by <hand>. command: cd ~/ahpd-spike/g0/probe && /opt/homebrew/bin/node say.mjs tyler new:claude-todo \"Harness test. Using your OWN built-in TodoWrite tool (load with ToolSearch select:TodoWrite if deferred; do NOT use an",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
