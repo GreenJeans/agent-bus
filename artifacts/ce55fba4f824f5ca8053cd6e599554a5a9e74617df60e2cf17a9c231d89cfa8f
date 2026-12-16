@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-69ff8d6abd80",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_011ZieDsY91DEVafHY8G5ubJ",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution: empty",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'\np='traceview/library_catalog.py'; s=open(p).read()\nold='''        if not cur[\"n\"] and paras:'''\nnew='''        if not cur[\"n\"] and paras and cur[\"guarded\"]:'''\nassert old in s; s=s.replace(old,new)\ns=s.replace('''    it. Entries are the class's table rows (``Title (`slug`) | Purchase``);\n    a class with no table rows lists its titles in prose (the medical class:''','''    it. Entries are the class's table rows (``Title (`slug`) | Purchase``);\n    a GUARDED class with no table rows lists its titles in prose (the medical class:''')\nopen(p,'w').write(s)\nEOF\nT=$(mktemp -d); cp -R traceview/tests/fixtures/library/ $T/lib; python3 -m traceview.library_catalog snapshot --config $T/lib/config.json; echo \"exit $?\"; python3 -c \"\nimport json,sys; d=json.load(open('$T/lib/library-catalog.json'))\nprint(json.dumps({k:d[k] for k in ('roots','index','notes','errors','counts')},indent=1)[:3000])\nfor s in d['sources']:\n  print(s['slug'], s['collection'], 'G' if s['guarded'] else '-', s.get('slug_basis'), '|', {k:(v.get('recorded') if isinstance(v,dict) else v) for k,v in s.items() if isinstance(v,dict) and 'recorded' in v}, (s.get('package') or {}).get('state'))\n\"",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'\np='traceview/library_catalog.py'; s=open(p).read()\nold='''        if not cur[\"n\"] and paras:'''\nnew='''        if not cur[\"n\"] and paras and cur[\"guarded\"]:'''\nassert old in s; s=s.replace(old,new)\ns=s.replace('''    it. Entries are the class's table rows (``Title (`slug`) | Purchase``);\n    a class with no table rows lists its titles in prose (the medical class:''','''    it. Entries are the class's table rows (``Title (`slug`) | Purchase``);\n    a GUARDED class with no table rows lists its titles in prose (the medical class:''')\nopen(p,'w').write(s)\nEOF\nT=$(mktemp -d); cp -R traceview/tests/fixtures/library/ $T/lib; python3 -m traceview.library_catalog snapshot --config $T/lib/config.json; echo \"exit $?\"; python3 -c \"\nimport json,sys; d=json.load(open('$T/lib/library-catalog.json'))\nprint(json.dumps({k:d[k] for k in ('roots','index','notes','errors','counts')},indent=1)[:3000])\nfor s in d['sources']:\n  print(s['slug'], s['collection'], 'G' if s['guarded'] else '-', s.get('slug_basis'), '|', {k:(v.get('recorded') if isinstance(v,dict) else v) for k,v in s.items() if isinstance(v,dict) and 'recorded' in v}, (s.get('package') or {}).get('state'))\n\"",
+  "escalated_at": "2026-12-16T19:43:37.623Z",
+  "due": "2026-12-16T19:43:39.473Z",
+  "fired_at": "2026-12-16T19:43:39.474Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_011ZieDsY91DEVafHY8G5ubJ (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T19:43:37.623Z (1s ago). why uncovered: command substitution: empty. exact gate text:\ncd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'\np='traceview/library_catalog.py'; s=open(p).read()\nold='''        if not cur[\"n\"] and paras:'''\nnew='''        if not cur[\"n\"] and paras and cur[\"guarded\"]:'''\nassert old in s; s=s.replace(old,new)\ns=s.replace('''    it. Entries are the class's table rows (``Title (`slug`) | Purchase``);\n    a class with no table rows lists its titles in prose (the medical class:''','''    it. Entries are the class's table rows (``Title (`slug`) | Purchase``);\n    a GUARDED class with no table rows lists its titles in prose (the medical class:''')\nopen(p,'w').write(s)\nEOF\nT=$(mktemp -d); cp -R traceview/tests/fixtures/library/ $T/lib; python3 -m traceview.library_catalog snapshot --config $T/lib/config.json; echo \"exit $?\"; python3 -c \"\nimport json,sys; d=json.load(open('$T/lib/library-catalog.json'))\nprint(json.dumps({k:d[k] for k in ('roots','index','notes','errors','counts')},indent=1)[:3000])\nfor s in d['sources']:\n  print(s['slug'], s['collection'], 'G' if s['guarded'] else '-', s.get('slug_basis'), '|', {k:(v.get('recorded') if isinstance(v,dict) else v) for k,v in s.items() if isinstance(v,dict) and 'recorded' in v}, (s.get('package') or {}).get('state'))\n\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_011ZieDsY91DEVafHY8G5ubJ (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
