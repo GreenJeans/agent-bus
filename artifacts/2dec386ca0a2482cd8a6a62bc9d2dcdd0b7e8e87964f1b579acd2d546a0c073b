@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 gate toolu_01Sej19s1ciQTpFmQwNtXZ26 (tool-confirmation) turn 1998ddbc-b115-471d-8e9c-7057f31e8252. opened 2026-12-16T18:07:29.829Z (1s ago). why uncovered: command not in envelope: import. exact gate text:\npython3 - <<'EOF'\nimport re\np='traceview/cli.py'\ns=open(p).read()\npat=re.compile(r'<<<<<<< HEAD\\n(.*?)=======\\n(.*?)>>>>>>> [^\\n]*\\n', re.S)\nbl=pat.findall(s); assert len(bl)==2\ni=[0]\ndef fn(m):\n    i[0]+=1\n    h=m.group(1)\n    if i[0]==1:\n        return h.replace(\"def _room_panel(r):\", \"def _room_panel(r, agents=None):\").rstrip(\"\\n\")+\"\\n\" + \\\n          \"    The session (AHP) column is the observed activity of each seat's session\\n    (F-TV-11), joined on the seat's session_uri (F-TV-16).\\\"\\\"\\\"\\n\".join([\"\",\"\"]) if False else \\\n          h.replace(\"def _room_panel(r):\", \"def _room_panel(r, agents=None):\").replace(\n            'outcome and the wake caveat (shown outside the fold: it is never hidden).\"\"\"',\n            'outcome and the wake caveat (shown outside the fold: it is never hidden).\\n'\n            '    F-TV-11: the session (AHP) column is the observed activity of each seat\\'s\\n'\n            '    session, joined on the seat\\'s session_uri (F-TV-16).\"\"\"\\n    agents = agents or {}')\n    h=h.replace(\"\"\"'<td data-descriptor>%s</td><td>%s%s</td><td class=\"kind\">%s%s</td></tr>' % (\"\"\",\n                \"\"\"'<td data-descriptor>%s</td><td>%s%s</td><td data-participant-session>%s</td>'\n                    '<td class=\"kind\">%s%s</td></tr>' % (\"\"\")\n    h=h.replace(\"\"\"                        \"\".join('<br><span class=\"kind\" data-turn>%s</span>' % _h(t) for t in turns),\n\"\"\",\"\"\"                        \"\".join('<br><span class=\"kind\" data-turn>%s</span>' % _h(t) for t in turns),\n                        _participant_session(q, r, agents),\n\"\"\")\n    h=h.replace(\"\"\"'<th>participation (from turns)</th><th>seat record</th>\"\"\",\"\"\"'<th>participation (from turns)</th><th>session (AHP)</th><th>seat record</th>\"\"\")\n    return h\ns=pat.sub(fn,s)\ns=s.replace('''(\"no session activity observed\" if room_row.get(\"ahp\") or q.get(\n            \"session\") else \"no session on record\")''','''(\"no session activity observed\" if room_row.get(\"ahp\") or q.get(\n            \"session_uri\") else \"no session on record\")''')\nopen(p,'w').write(s)\nEOF\ngrep -c \"<<<<<<<\" traceview/cli.py; sed -n '/^def _room_panel/,/^# Sections/p' traceview/cli.py\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_01Sej19s1ciQTpFmQwNtXZ26 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-6544b833dd6c",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T18:07:29.829Z",
+  "due": "2026-12-16T18:07:31.703Z",
+  "fired_at": "2026-12-16T18:07:31.705Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01Sej19s1ciQTpFmQwNtXZ26",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "1998ddbc-b115-471d-8e9c-7057f31e8252"
+  },
+  "question": "Answer this uncovered gate? toolu_01Sej19s1ciQTpFmQwNtXZ26",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_01Sej19s1ciQTpFmQwNtXZ26"
+    }
+  ]
+}
