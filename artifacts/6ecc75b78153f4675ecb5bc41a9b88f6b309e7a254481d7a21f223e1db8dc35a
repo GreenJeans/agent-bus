@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-f1c730a18477",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01WufHcUQmBtzr8CQ2c5ss8R",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: set",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "set -e; G=~/ahpd-spike/g0\ncat > $G/ahpd-g0 <<'EOF'\n#!/bin/zsh\n# ahpd CLI pinned to the ISOLATED G0 config (never the production xdg)\nG=/Users/tylermorita/ahpd-spike/g0\nexport XDG_CONFIG_HOME=$G/xdg HOME=$G/home PATH=/opt/homebrew/bin:$PATH NO_UPDATE_NOTIFIER=1\nexec /opt/homebrew/bin/node $G/node_modules/@ahpd/server/dist/main.js \"$@\"\nEOF\nchmod +x $G/ahpd-g0\n$G/ahpd-g0 config 2>&1 | head -20\n$G/ahpd-g0 user add tyler --role member 2>&1; $G/ahpd-g0 user add peer --role member 2>&1\n$G/ahpd-g0 user token tyler > $G/tyler.token; $G/ahpd-g0 user token peer > $G/peer.token; chmod 600 $G/*.token\n$G/ahpd-g0 user list 2>&1; ls -la $G/xdg/ahpd; wc -c $G/*.token",
+  "gate_text_truncated": false,
+  "command_shape": "set -e; G=~/ahpd-spike/g0\ncat > $G/ahpd-g0 <<'EOF'\n#!/bin/zsh\n# ahpd CLI pinned to the ISOLATED G0 config (never the production xdg)\nG=/Users/tylermorita/ahpd-spike/g0\nexport XDG_CONFIG_HOME=$G/xdg HOME=$G/home PATH=/opt/homebrew/bin:$PATH NO_UPDATE_NOTIFIER=1\nexec /opt/homebrew/bin/node $G/node_modules/@ahpd/server/dist/main.js \"$@\"\nEOF\nchmod +x $G/ahpd-g0\n$G/ahpd-g0 config 2>&1 | head -20\n$G/ahpd-g0 user add tyler --role member 2>&1; $G/ahpd-g0 user add peer --role member 2>&1\n$G/ahpd-g0 user token tyler > $G/tyler.token; $G/ahpd-g0 user token peer > $G/peer.token; chmod 600 $G/*.token\n$G/ahpd-g0 user list 2>&1; ls -la $G/xdg/ahpd; wc -c $G/*.token",
+  "escalated_at": "2026-12-16T18:28:09.451Z",
+  "due": "2026-12-16T18:28:11.770Z",
+  "fired_at": "2026-12-16T18:28:11.773Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01WufHcUQmBtzr8CQ2c5ss8R (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T18:28:09.451Z (2s ago). why uncovered: command not in envelope: set. exact gate text:\nset -e; G=~/ahpd-spike/g0\ncat > $G/ahpd-g0 <<'EOF'\n#!/bin/zsh\n# ahpd CLI pinned to the ISOLATED G0 config (never the production xdg)\nG=/Users/tylermorita/ahpd-spike/g0\nexport XDG_CONFIG_HOME=$G/xdg HOME=$G/home PATH=/opt/homebrew/bin:$PATH NO_UPDATE_NOTIFIER=1\nexec /opt/homebrew/bin/node $G/node_modules/@ahpd/server/dist/main.js \"$@\"\nEOF\nchmod +x $G/ahpd-g0\n$G/ahpd-g0 config 2>&1 | head -20\n$G/ahpd-g0 user add tyler --role member 2>&1; $G/ahpd-g0 user add peer --role member 2>&1\n$G/ahpd-g0 user token tyler > $G/tyler.token; $G/ahpd-g0 user token peer > $G/peer.token; chmod 600 $G/*.token\n$G/ahpd-g0 user list 2>&1; ls -la $G/xdg/ahpd; wc -c $G/*.token\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01WufHcUQmBtzr8CQ2c5ss8R (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
