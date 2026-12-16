@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-cbabf2b50d64",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/38d25443-c3e9-4372-ba09-9d199868068d",
+    "turnId": "85153b5f-82dc-42c0-8c66-d0363115311a",
+    "gateId": "toolu_01PK7aQ9uj2jjhrL8Bw7KPKS",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv12-reconcile/agent-mesh && cat > ../scratch/panel.py <<'EOF'\ndef _room_panel(r):\n    \"\"\"F-TV-12: the convene record as written -- roster as opened, turns,\n    outcome and the wake caveat (shown outside the fold: it is never hidden).\"\"\"\n    room = r[\"room\"]\n    nr = model.NOT_ON_RECORD\n    out = room.get(\"outcome\")\n    head = \"%s mode \u00b7 outcome %s \u00b7 venue %s \u00b7 convened %s by %s \u00b7 record state %s \u00b7 motion window %s\" % (\n        room.get(\"mode\") or nr,\n        (out.get(\"kind\"",
+  "escalated_at": "2026-12-16T14:34:41.481Z",
+  "due": "2026-12-16T14:34:41.481Z",
+  "fired_at": "2026-12-16T14:34:41.544Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01PK7aQ9uj2jjhrL8Bw7KPKS (tool-confirmation) on ahp-session:/38d25443-c3e9-4372-ba09-9d199868068d turn 85153b5f-82dc-42c0-8c66-d0363115311a. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-cbabf2b50d64 --by <hand>. command: cd ~/ahpd-spike/work/tv12-reconcile/agent-mesh && cat > ../scratch/panel.py <<'EOF'\ndef _room_panel(r):\n    \"\"\"F-TV-12: the convene record as written -- roster as opened, turns,\n    outcome and the wa",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
