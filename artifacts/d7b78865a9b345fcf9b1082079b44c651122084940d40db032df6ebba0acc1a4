@@ -1,0 +1,20 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_01UQq5Nt5myF3knCLdjLkZ57 (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T19:59:50.210Z (2s ago). why uncovered: command not in envelope: self.assertEqual((u["at"],. exact gate text:
+cd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'
+p='traceview/tests/test_library.py'; s=open(p).read()
+old='''        self.assertEqual((u["at"], u["file"]), ("2026-12-15T12:00:00Z", "PROVENANCE.md"))'''
+assert old in s
+s=s.replace(old,'''        self.assertEqual((u["at"], u["file"]), ("2026-12-15T12:00:00Z", "chapters/02.md"))  # tie: highest relpath''')
+old='''        doc = self.produce()
+        self.assertEqual([s["slug"] for s in doc["sources"] if s["guarded"]], ["ai-engineering"])'''
+assert old in s
+s=s.replace(old,'''        doc = self.produce()
+        g = {s["slug"]: s["guard_basis"] for s in doc["sources"] if s["guarded"]}
+        self.assertEqual(g, {
+            "ai-engineering": "book index domain class 'Agents & AI engineering \\u2014 GUARDED'",
+            # no longer listed by any class -> unindexed; its own SKILL.md names the guard marker
+            "andrews-diseases-of-the-skin": "package text: SKILL.md names 'Medical Pro Kit'"})
+        self.assertFalse(self.src(doc, "statpearls-dermatology-2024")["guarded"])''')
+open(p,'w').write(s)
+EOF
+python3 -m unittest discover -s traceview/tests -p "test_library.py" 2>&1 | tail -3; python3 -m unittest discover -s traceview/tests 2>&1 | tail -3
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01UQq5Nt5myF3knCLdjLkZ57 (keyed ticket)

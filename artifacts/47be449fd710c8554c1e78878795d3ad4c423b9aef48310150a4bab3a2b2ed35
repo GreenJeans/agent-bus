@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-32b55ae7bcf4",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01UQq5Nt5myF3knCLdjLkZ57",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: self.assertEqual((u[\"at\"],",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'\np='traceview/tests/test_library.py'; s=open(p).read()\nold='''        self.assertEqual((u[\"at\"], u[\"file\"]), (\"2026-12-15T12:00:00Z\", \"PROVENANCE.md\"))'''\nassert old in s\ns=s.replace(old,'''        self.assertEqual((u[\"at\"], u[\"file\"]), (\"2026-12-15T12:00:00Z\", \"chapters/02.md\"))  # tie: highest relpath''')\nold='''        doc = self.produce()\n        self.assertEqual([s[\"slug\"] for s in doc[\"sources\"] if s[\"guarded\"]], [\"ai-engineering\"])'''\nassert old in s\ns=s.replace(old,'''        doc = self.produce()\n        g = {s[\"slug\"]: s[\"guard_basis\"] for s in doc[\"sources\"] if s[\"guarded\"]}\n        self.assertEqual(g, {\n            \"ai-engineering\": \"book index domain class 'Agents & AI engineering \\\\u2014 GUARDED'\",\n            # no longer listed by any class -> unindexed; its own SKILL.md names the guard marker\n            \"andrews-diseases-of-the-skin\": \"package text: SKILL.md names 'Medical Pro Kit'\"})\n        self.assertFalse(self.src(doc, \"statpearls-dermatology-2024\")[\"guarded\"])''')\nopen(p,'w').write(s)\nEOF\npython3 -m unittest discover -s traceview/tests -p \"test_library.py\" 2>&1 | tail -3; python3 -m unittest discover -s traceview/tests 2>&1 | tail -3",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'\np='traceview/tests/test_library.py'; s=open(p).read()\nold='''        self.assertEqual((u[\"at\"], u[\"file\"]), (\"2026-12-15T12:00:00Z\", \"PROVENANCE.md\"))'''\nassert old in s\ns=s.replace(old,'''        self.assertEqual((u[\"at\"], u[\"file\"]), (\"2026-12-15T12:00:00Z\", \"chapters/02.md\"))  # tie: highest relpath''')\nold='''        doc = self.produce()\n        self.assertEqual([s[\"slug\"] for s in doc[\"sources\"] if s[\"guarded\"]], [\"ai-engineering\"])'''\nassert old in s\ns=s.replace(old,'''        doc = self.produce()\n        g = {s[\"slug\"]: s[\"guard_basis\"] for s in doc[\"sources\"] if s[\"guarded\"]}\n        self.assertEqual(g, {\n            \"ai-engineering\": \"book index domain class 'Agents & AI engineering \\\\u2014 GUARDED'\",\n            # no longer listed by any class -> unindexed; its own SKILL.md names the guard marker\n            \"andrews-diseases-of-the-skin\": \"package text: SKILL.md names 'Medical Pro Kit'\"})\n        self.assertFalse(self.src(doc, \"statpearls-dermatology-2024\")[\"guarded\"])''')\nopen(p,'w').write(s)\nEOF\npython3 -m unittest discover -s traceview/tests -p \"test_library.py\" 2>&1 | tail -3; python3 -m unittest discover -s traceview/tests 2>&1 | tail -3",
+  "escalated_at": "2026-12-16T19:59:50.210Z",
+  "due": "2026-12-16T19:59:52.310Z",
+  "fired_at": "2026-12-16T19:59:52.313Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_01UQq5Nt5myF3knCLdjLkZ57 (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T19:59:50.210Z (2s ago). why uncovered: command not in envelope: self.assertEqual((u[\"at\"],. exact gate text:\ncd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'\np='traceview/tests/test_library.py'; s=open(p).read()\nold='''        self.assertEqual((u[\"at\"], u[\"file\"]), (\"2026-12-15T12:00:00Z\", \"PROVENANCE.md\"))'''\nassert old in s\ns=s.replace(old,'''        self.assertEqual((u[\"at\"], u[\"file\"]), (\"2026-12-15T12:00:00Z\", \"chapters/02.md\"))  # tie: highest relpath''')\nold='''        doc = self.produce()\n        self.assertEqual([s[\"slug\"] for s in doc[\"sources\"] if s[\"guarded\"]], [\"ai-engineering\"])'''\nassert old in s\ns=s.replace(old,'''        doc = self.produce()\n        g = {s[\"slug\"]: s[\"guard_basis\"] for s in doc[\"sources\"] if s[\"guarded\"]}\n        self.assertEqual(g, {\n            \"ai-engineering\": \"book index domain class 'Agents & AI engineering \\\\u2014 GUARDED'\",\n            # no longer listed by any class -> unindexed; its own SKILL.md names the guard marker\n            \"andrews-diseases-of-the-skin\": \"package text: SKILL.md names 'Medical Pro Kit'\"})\n        self.assertFalse(self.src(doc, \"statpearls-dermatology-2024\")[\"guarded\"])''')\nopen(p,'w').write(s)\nEOF\npython3 -m unittest discover -s traceview/tests -p \"test_library.py\" 2>&1 | tail -3; python3 -m unittest discover -s traceview/tests 2>&1 | tail -3\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01UQq5Nt5myF3knCLdjLkZ57 (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
