@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-980de16a320f",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/49030d9b-ab82-40d2-97b3-e84d50fc9ae4",
+    "turnId": "98dfb8e4-74de-4827-923f-38bbe3f7f950",
+    "gateId": "toolu_01V4TvNho7vPZ3FBwuwk4Big",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git checkout -q main && git diff --stat 1f534ab 80e1399 | tail -3 && git merge --no-ff github/build/docs-rewrite -m \"Merge branch 'build/docs-rewrite' (docs front door + reference layer)\" -m \"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" 2>&1 | tail -3 && git log --oneline -1 && git rev-parse HEAD^1 HEAD^2; cat package.json | grep -n '\"test' ; ls",
+  "escalated_at": "2026-12-16T16:30:34.904Z",
+  "due": "2026-12-16T16:35:34.904Z",
+  "fired_at": "2026-12-16T16:35:34.904Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01V4TvNho7vPZ3FBwuwk4Big (tool-confirmation) on ahp-session:/49030d9b-ab82-40d2-97b3-e84d50fc9ae4 turn 98dfb8e4-74de-4827-923f-38bbe3f7f950. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-980de16a320f --by <hand>. command: git checkout -q main && git diff --stat 1f534ab 80e1399 | tail -3 && git merge --no-ff github/build/docs-rewrite -m \"Merge branch 'build/docs-rewrite' (docs front door + reference layer)\" -m \"Co-Autho",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
