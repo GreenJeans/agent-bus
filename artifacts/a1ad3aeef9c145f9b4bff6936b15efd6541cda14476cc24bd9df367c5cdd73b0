@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-2cd5eaa0a101",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01VP86hbpD5k6SjjzQHzPKRk",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "redirect outside workdir: /tmp/tv18-e2eci.log",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/tv18-library/agent-mesh/tools/traceview-e2e && npm ci >/tmp/tv18-e2eci.log 2>&1; npx playwright test 2>&1 | tail -25; cat evidence/console-errors.json",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/tv18-library/agent-mesh/tools/traceview-e2e && npm ci >/tmp/tv18-e2eci.log 2>&1; npx playwright test 2>&1 | tail -25; cat evidence/console-errors.json",
+  "escalated_at": "2026-12-16T20:05:29.232Z",
+  "due": "2026-12-16T20:05:31.012Z",
+  "fired_at": "2026-12-16T20:05:31.013Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_01VP86hbpD5k6SjjzQHzPKRk (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T20:05:29.232Z (1s ago). why uncovered: redirect outside workdir: /tmp/tv18-e2eci.log. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/tv18-library/agent-mesh/tools/traceview-e2e && npm ci >/tmp/tv18-e2eci.log 2>&1; npx playwright test 2>&1 | tail -25; cat evidence/console-errors.json\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01VP86hbpD5k6SjjzQHzPKRk (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01VP86hbpD5k6SjjzQHzPKRk",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01VP86hbpD5k6SjjzQHzPKRk"
+    }
+  ]
+}
