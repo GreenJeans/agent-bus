@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-ed0782dcab62",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/c4d862cb-2167-47b5-ab40-6ce5cd4850f5",
+    "turnId": "1d5138d0-5344-45f9-9b3d-3d2cb616fd71",
+    "gateId": "toolu_01LZ6mvnXeUoYVe3Xw6hdHre",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cat > ../scripts/links.py <<'EOF'\nimport re, os, sys, glob\nroot = sys.argv[1]; os.chdir(root)\ndef slug(h):\n    h = h.strip().lower().replace('`','')\n    h = re.sub(r'[^\\w\\s-]', '', h, flags=re.U).replace('_','_')\n    return re.sub(r'\\s', '-', h)\ndef heads(doc):\n    body = re.sub(r'```[\\s\\S]*?```', '', doc)\n    return {slug(m.group(1)) for m in re.finditer(r'^#{1,6}\\s+(.+)$', body, re.M)}\nbad = []\nfiles = [f for f in glob.glob('**/*.md', recursive=True) if 'node_modules' not in f]\nfor f in files:",
+  "escalated_at": "2026-12-16T15:41:37.836Z",
+  "due": "2026-12-16T15:41:37.836Z",
+  "fired_at": "2026-12-16T15:41:37.890Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01LZ6mvnXeUoYVe3Xw6hdHre (tool-confirmation) on ahp-session:/c4d862cb-2167-47b5-ab40-6ce5cd4850f5 turn 1d5138d0-5344-45f9-9b3d-3d2cb616fd71. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-ed0782dcab62 --by <hand>. command: cat > ../scripts/links.py <<'EOF'\nimport re, os, sys, glob\nroot = sys.argv[1]; os.chdir(root)\ndef slug(h):\n    h = h.strip().lower().replace('`','')\n    h = re.sub(r'[^\\w\\s-]', '', h, flags=re.U).repl",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}

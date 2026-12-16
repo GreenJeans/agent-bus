@@ -1,0 +1,6 @@
+escalated gate toolu_01LZ6mvnXeUoYVe3Xw6hdHre (tool-confirmation) on ahp-session:/c4d862cb-2167-47b5-ab40-6ce5cd4850f5 turn 1d5138d0-5344-45f9-9b3d-3d2cb616fd71. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-ed0782dcab62 --by <hand>. command: cat > ../scripts/links.py <<'EOF'
+import re, os, sys, glob
+root = sys.argv[1]; os.chdir(root)
+def slug(h):
+    h = h.strip().lower().replace('`','')
+    h = re.sub(r'[^\w\s-]', '', h, flags=re.U).repl
