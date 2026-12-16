@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-36f7a3c51df1",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b635a66d-61e4-45e5-ab26-34f4d8c3edae",
+    "turnId": "eb229c30-7bb2-436a-8d76-fcaf8c8886a5",
+    "gateId": "toolu_01UXpGLcKWSmaiiovsBe8dnt",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; cd /tmp && timeout 120 npx -y ahp-devtunnel-cli@0.4.0 models --url ws://127.0.0.1:9191 --token-file ~/ahpd-spike/token.txt --json > /tmp/ri-models.json 2>/tmp/ri-models.err; echo $?; head -c 1500 /tmp/ri-models.json; tail -5 /tmp/ri-models.err",
+  "escalated_at": "2026-12-16T08:19:20.534Z",
+  "due": "2026-12-16T08:19:20.534Z",
+  "fired_at": "2026-12-16T08:19:20.573Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01UXpGLcKWSmaiiovsBe8dnt (tool-confirmation) on ahp-session:/b635a66d-61e4-45e5-ab26-34f4d8c3edae turn eb229c30-7bb2-436a-8d76-fcaf8c8886a5. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-36f7a3c51df1 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; cd /tmp && timeout 120 npx -y ahp-devtunnel-cli@0.4.0 models --url ws://127.0.0.1:9191 --token-file ~/ahpd-spike/token.txt --json > /tmp/ri-models.json 2>/tmp/ri-m",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
