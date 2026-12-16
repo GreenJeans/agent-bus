@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-67cf44ce7b3a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01HPbyxNjpn8nmHsUUEt2SBn",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "G=~/ahpd-spike/g0; B=$(ls -d $G/node_modules/@anthropic-ai/claude-agent-sdk-darwin-arm64 2>/dev/null || find $G/node_modules -name claude -path '*darwin-arm64*' -type f | head -1); echo $B; CL=$G/node_modules/@anthropic-ai/claude-agent-sdk-darwin-arm64/claude; ls -la $CL; ls $G/home/.claude/projects/-Users-tylermorita-ahpd-spike-g0-bots-beta/\ncd $G/bots/beta && env -u CLAUDE_CONFIG_DIR -u CLAUDECODE -u CLAUDE_CODE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT -u CLAUDE_CODE_MESSAGING_SOCKET -u CLAUDE_CODE_MESSAGING_TOKEN HOME=$G/home $CL --resume=96275f8a-b9d9-4a5c-9b54-f928f7b623b1 -p \"reply OK only\" --model haiku --output-format text 2>&1 | head -10; echo \"exit=${pipestatus[1]}\"",
+  "gate_text_truncated": false,
+  "command_shape": "G=~/ahpd-spike/g0; B=$(ls -d $G/node_modules/@anthropic-ai/claude-agent-sdk-darwin-arm64 2>/dev/null || find $G/node_modules -name claude -path '*darwin-arm64*' -type f | head -1); echo $B; CL=$G/node_modules/@anthropic-ai/claude-agent-sdk-darwin-arm64/claude; ls -la $CL; ls $G/home/.claude/projects/-Users-tylermorita-ahpd-spike-g0-bots-beta/\ncd $G/bots/beta && env -u CLAUDE_CONFIG_DIR -u CLAUDECODE -u CLAUDE_CODE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT -u CLAUDE_CODE_MESSAGING_SOCKET -u CLAUDE_CODE_MESSAGING_TOKEN HOME=$G/home $CL --resume=96275f8a-b9d9-4a5c-9b54-f928f7b623b1 -p \"reply OK only\" --model haiku --output-format text 2>&1 | head -10; echo \"exit=${pipestatus[1]}\"",
+  "escalated_at": "2026-12-16T20:06:11.374Z",
+  "due": "2026-12-16T20:06:13.708Z",
+  "fired_at": "2026-12-16T20:06:13.709Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01HPbyxNjpn8nmHsUUEt2SBn (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T20:06:11.374Z (2s ago). why uncovered: command substitution. exact gate text:\nG=~/ahpd-spike/g0; B=$(ls -d $G/node_modules/@anthropic-ai/claude-agent-sdk-darwin-arm64 2>/dev/null || find $G/node_modules -name claude -path '*darwin-arm64*' -type f | head -1); echo $B; CL=$G/node_modules/@anthropic-ai/claude-agent-sdk-darwin-arm64/claude; ls -la $CL; ls $G/home/.claude/projects/-Users-tylermorita-ahpd-spike-g0-bots-beta/\ncd $G/bots/beta && env -u CLAUDE_CONFIG_DIR -u CLAUDECODE -u CLAUDE_CODE_SESSION_ID -u CLAUDE_CODE_ENTRYPOINT -u CLAUDE_CODE_MESSAGING_SOCKET -u CLAUDE_CODE_MESSAGING_TOKEN HOME=$G/home $CL --resume=96275f8a-b9d9-4a5c-9b54-f928f7b623b1 -p \"reply OK only\" --model haiku --output-format text 2>&1 | head -10; echo \"exit=${pipestatus[1]}\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01HPbyxNjpn8nmHsUUEt2SBn (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
