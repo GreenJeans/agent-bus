@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-38667578740b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_014t2kuNPSjKADU95BMzKM1L",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "a6a27689-dee3-4c1e-b5cf-9707ea66decf"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "redirect outside workdir: /tmp/tv11m-docs.log",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH && npm run test:docs > /tmp/tv11m-docs.log 2>&1; echo docs $?; grep -E '^# (tests|pass|fail|skip)' /tmp/tv11m-docs.log; (cd mcp-servers/agent-mesh && npx tsc -b; echo tsc $?; npx eslint src; echo lint $?)",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && npm run test:docs > /tmp/tv11m-docs.log 2>&1; echo docs $?; grep -E '^# (tests|pass|fail|skip)' /tmp/tv11m-docs.log; (cd mcp-servers/agent-mesh && npx tsc -b; echo tsc $?; npx eslint src; echo lint $?)",
+  "escalated_at": "2026-12-16T17:16:40.034Z",
+  "due": "2026-12-16T17:16:41.833Z",
+  "fired_at": "2026-12-16T17:16:41.834Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417 gate toolu_014t2kuNPSjKADU95BMzKM1L (tool-confirmation) turn a6a27689-dee3-4c1e-b5cf-9707ea66decf. opened 2026-12-16T17:16:40.034Z (1s ago). why uncovered: redirect outside workdir: /tmp/tv11m-docs.log. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH && npm run test:docs > /tmp/tv11m-docs.log 2>&1; echo docs $?; grep -E '^# (tests|pass|fail|skip)' /tmp/tv11m-docs.log; (cd mcp-servers/agent-mesh && npx tsc -b; echo tsc $?; npx eslint src; echo lint $?)\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417 --gate toolu_014t2kuNPSjKADU95BMzKM1L (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
