@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-a440011d5a3b",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417",
+    "turnId": "a6a27689-dee3-4c1e-b5cf-9707ea66decf",
+    "gateId": "toolu_01H4xo5wMasxxbTD2SWf8N4y",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git checkout -- tools/traceview-e2e/evidence && git log --oneline 1f534ab..github/main && git diff --stat 1f534ab github/main | tail -3 && git reset -q --hard github/main && git merge --no-ff github/build/tv11-ahp-client -m \"Merge branch 'build/tv11-ahp-client' (F-TV-11 AHP read client + F-TV-13)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" 2>&1 | grep -iE 'conflict|Automatic|Merge made' ; git status --short | head; git log --oneline -1",
+  "escalated_at": "2026-12-16T17:44:16.682Z",
+  "due": "2026-12-16T17:44:16.682Z",
+  "fired_at": "2026-12-16T17:44:16.734Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01H4xo5wMasxxbTD2SWf8N4y (tool-confirmation) on ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417 turn a6a27689-dee3-4c1e-b5cf-9707ea66decf. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-a440011d5a3b --by <hand>. command: git checkout -- tools/traceview-e2e/evidence && git log --oneline 1f534ab..github/main && git diff --stat 1f534ab github/main | tail -3 && git reset -q --hard github/main && git merge --no-ff github/b",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
