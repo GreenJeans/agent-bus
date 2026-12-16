@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-f2dd71a39d86",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105",
+    "turnId": "b1b32a26-c22d-4610-bcc0-5961c0de7476",
+    "gateId": "toolu_01EXmyTs2p9hVxiyv4k9uhdG",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "S=~/workspace/gate-router/state; grep 'gu-3b0d378046e4' $S/effects.jsonl | cut -c1-400; echo ===; grep -c 'gu-' $S/effects.jsonl; grep 'gu-' $S/effects.jsonl | grep -o '\"ok\": [a-z]*\\|\"status\": \"[a-z-]*\"\\|\"result\": \"[a-z-]*\"' | sort | uniq -c; echo ===; grep -ic 'error\\|traceback' $S/router-log.jsonl ~/workspace/gate-router/logs/*.log ~/workspace/gate-answer-leg/*.log; grep -n '\"event\": \"[a-z-]*error[a-z-]*\"' $S/router-log.jsonl | tail -3 | cut -c1-300; launchctl list | grep -i 'gate'",
+  "escalated_at": "2026-12-16T17:17:01.448Z",
+  "due": "2026-12-16T17:22:01.448Z",
+  "fired_at": "2026-12-16T17:22:01.449Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01EXmyTs2p9hVxiyv4k9uhdG (tool-confirmation) on ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105 turn b1b32a26-c22d-4610-bcc0-5961c0de7476. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-f2dd71a39d86 --by <hand>. command: S=~/workspace/gate-router/state; grep 'gu-3b0d378046e4' $S/effects.jsonl | cut -c1-400; echo ===; grep -c 'gu-' $S/effects.jsonl; grep 'gu-' $S/effects.jsonl | grep -o '\"ok\": [a-z]*\\|\"status\": \"[a-z-]",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
