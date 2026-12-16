@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01ST9E66spkFYDbb46UrtE8c (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T19:14:23.607Z (6s ago). why uncovered: command substitution. exact gate text:\ncd ~/ahpd-spike/g0/probe && cat > planwatch.mjs <<'EOF'\nimport { connect } from './ahp.mjs';\nimport { appendFileSync } from 'node:fs';\nconst [who, plan, outf] = process.argv.slice(2);\nconst c = await connect(who, { log: null });\ntry {\n  const r = await c.call('subscribe', { channel: `x-ahpd-plans://${plan}` });\n  appendFileSync(outf, JSON.stringify({ t: new Date().toISOString(), snapshot: { plan: r.snapshot?.state?.plan?.id, tasks: r.snapshot?.state?.tasks?.map(t => t.id) } }) + '\\n');\n} catch (e) { appendFileSync(outf, JSON.stringify({ t: new Date().toISOString(), error: e.message }) + '\\n'); process.exit(0); }\nc.on((m) => { if (m.params?.channel?.startsWith('x-ahpd-plans://')) appendFileSync(outf, JSON.stringify({ t: new Date().toISOString(), ...m.params }) + '\\n'); });\nsetInterval(() => {}, 1 << 30);\nEOF\nE=~/ahpd-spike/g0/evidence; nohup /opt/homebrew/bin/node planwatch.mjs root p1 $E/plan-watch-root.jsonl > /dev/null 2>&1 & echo $! > ~/ahpd-spike/g0/planwatch.pid\nfor w in tyler peer; do /opt/homebrew/bin/node -e \"\nimport('./ahp.mjs').then(async ({connect}) => { const c = await connect('$w', {log:null}); try { const r = await c.call('subscribe', {channel:'x-ahpd-plans://p1'}); console.log('$w OK', JSON.stringify({plan:r.snapshot.state.plan.id, tasks:r.snapshot.state.tasks.map(t=>t.id)})); } catch(e) { console.log('$w ERR', e.message); } process.exit(0); });\"; done; sleep 1; cat $E/plan-watch-root.jsonl\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01ST9E66spkFYDbb46UrtE8c (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-7e14ddaa750d",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T19:14:23.607Z",
+  "due": "2026-12-16T19:14:30.414Z",
+  "fired_at": "2026-12-16T19:14:30.415Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01ST9E66spkFYDbb46UrtE8c",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "question": "Answer this uncovered gate? toolu_01ST9E66spkFYDbb46UrtE8c",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01ST9E66spkFYDbb46UrtE8c"
+    }
+  ]
+}
