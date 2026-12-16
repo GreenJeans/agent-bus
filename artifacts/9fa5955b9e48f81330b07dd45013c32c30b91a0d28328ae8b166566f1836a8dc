@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-72452e2747bf",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/d823644c-5d67-445e-ae81-59cb072c9990",
+    "turnId": "f5b2a964-7081-498b-8775-4332d212c151",
+    "gateId": "toolu_01Tk44mw2fnTM9vhsXVcAj3E",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "date; launchctl print gui/$(id -u)/com.greenjeans.ahpd-spike 2>&1 | grep -E \"^\\s*(state|pid) =\" | head -2; tail -n 40 ~/ahpd-spike/daemon-launchd.log | grep -iE \"antigravity|plugin|engine|listen|error\" | cut -c1-250 | tail -15",
+  "escalated_at": "2026-12-16T09:10:28.600Z",
+  "due": "2026-12-16T09:10:28.600Z",
+  "fired_at": "2026-12-16T09:10:28.645Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Tk44mw2fnTM9vhsXVcAj3E (tool-confirmation) on ahp-session:/d823644c-5d67-445e-ae81-59cb072c9990 turn f5b2a964-7081-498b-8775-4332d212c151. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-72452e2747bf --by <hand>. command: date; launchctl print gui/$(id -u)/com.greenjeans.ahpd-spike 2>&1 | grep -E \"^\\s*(state|pid) =\" | head -2; tail -n 40 ~/ahpd-spike/daemon-launchd.log | grep -iE \"antigravity|plugin|engine|listen|error",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
