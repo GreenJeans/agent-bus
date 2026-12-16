@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-f48f2618271a",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b3176104-c664-4387-8adb-a9250b6b48f7",
+    "turnId": "7407e656-f133-48d4-bd71-5ff3d0703e1c",
+    "gateId": "toolu_01KNwZJi5nFYtPHS4t4Brdh3",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/codex-proof && export PATH=/opt/homebrew/bin:$PATH && node -e '\nconst s=require(\"./tools/session-state-final.json\"); console.log(\"config.values:\",JSON.stringify(s.config.values)); console.log(\"schema keys:\",Object.keys(s.config.schema.properties).join(\",\")); const m=s.config.schema.properties; for (const k of Object.keys(m)) if(/model/i.test(k)) console.log(k, JSON.stringify(m[k]).slice(0,600));'; node tools/root-read.mjs | node -e 'let d=\"\";process.stdin.on(\"data\",c=>d+=c).",
+  "escalated_at": "2026-12-16T19:17:54.797Z",
+  "due": "2026-12-16T19:17:54.797Z",
+  "fired_at": "2026-12-16T19:17:54.860Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01KNwZJi5nFYtPHS4t4Brdh3 (tool-confirmation) on ahp-session:/b3176104-c664-4387-8adb-a9250b6b48f7 turn 7407e656-f133-48d4-bd71-5ff3d0703e1c. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-f48f2618271a --by <hand>. command: cd ~/ahpd-spike/work/codex-proof && export PATH=/opt/homebrew/bin:$PATH && node -e '\nconst s=require(\"./tools/session-state-final.json\"); console.log(\"config.values:\",JSON.stringify(s.config.values));",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
