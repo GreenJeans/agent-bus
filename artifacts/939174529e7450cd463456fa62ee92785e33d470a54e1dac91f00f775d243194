@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-a612e7109945",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b",
+    "gateId": "toolu_01VbVwPqKhbYMZnGYPzangUB",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/g0/probe && MGRBACK=ahp-chat:/9815c494-5e1c-4502-9e42-c09659bddf39\n/opt/homebrew/bin/node say.mjs tyler $MGRBACK \"Owner tyler again. One call: task_set task 't4' with title 'seat-beta-RENAMED', status 'todo', note 'reopened by mgr for G0'. Report the tool output.\" 300 2>&1 | sed -n '/### reply/,/### tools/p'\ncd ~/ahpd-spike/g0/xdg/ahpd/tasks; cat t4.md; diff ~/ahpd-spike/g0/evidence/t4-after-started.md t4.md; stat -f '%Sm' -t '%H:%M:%S' t4.md; grep -c taskSet ~/ahpd-spike/g0/evid",
+  "escalated_at": "2026-12-16T19:31:59.934Z",
+  "due": "2026-12-16T19:31:59.934Z",
+  "fired_at": "2026-12-16T19:31:59.999Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01VbVwPqKhbYMZnGYPzangUB (tool-confirmation) on ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-a612e7109945 --by <hand>. command: cd ~/ahpd-spike/g0/probe && MGRBACK=ahp-chat:/9815c494-5e1c-4502-9e42-c09659bddf39\n/opt/homebrew/bin/node say.mjs tyler $MGRBACK \"Owner tyler again. One call: task_set task 't4' with title 'seat-beta-",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
