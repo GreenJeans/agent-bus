@@ -1,0 +1,6 @@
+escalated gate toolu_015FmgzmHQJGDJJN2A8ehfGy (tool-confirmation) on ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 turn e4a32c27-52d2-4314-b7c1-6da241636699. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-764a984cca21 --by <hand>. command: cd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'
+p='traceview/skin.py'
+s=open(p).read()
+a=s.index("def _ts(value):"); b=s.index("def _since(")
+s=s[:a]+'''def _ts(value):
+    return model.par
