@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-34a2fcf9b0ce",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d",
+    "turnId": "986da93e-54b6-4291-a35f-95bf4d1643ea",
+    "gateId": "toolu_01SKwyy9gwref3R9aTdzhnXJ",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s traceview/tests 2>&1 | tail -3; grep -n -i -E '\\b(sage|flint|milton|keel|rook|vera|wren|reed|tern|bart|tyler|jenna)\\b' traceview/descriptor-registry.json traceview/cli.py traceview/model.py traceview/collectors.py traceview/api.py | grep -v -i 'tyler.s expansion\\|Tyler and Jenna' | head; tail -2 /tmp/tvtf-server-final.log",
+  "escalated_at": "2026-12-16T09:39:58.032Z",
+  "due": "2026-12-16T09:39:58.032Z",
+  "fired_at": "2026-12-16T09:39:58.073Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01SKwyy9gwref3R9aTdzhnXJ (tool-confirmation) on ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d turn 986da93e-54b6-4291-a35f-95bf4d1643ea. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-34a2fcf9b0ce --by <hand>. command: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s traceview/tests 2>&1 | tail -3; grep -n -i -E '\\b(sage|flint|milton|keel|rook|vera|wren|reed|tern|bart|tyler|jenna)\\b' traceview/descriptor-re",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
