@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-73dbe9024d19",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5",
+    "turnId": "387b5a7e-ca0a-4fa7-ab50-df7809f090c8",
+    "gateId": "toolu_01LM9m3Sy9PwsbDdrqLvpjXo",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "ls ~/workspace/builds | wc -l; ls ~/workspace/builds | grep tv1; cat ~/workspace/builds/tv11-ahp-client.json; python3 - <<'EOF'\nimport json,glob,os\nd=json.load(open('sessions.json'))\nregs={}\nfor p in glob.glob(os.path.expanduser('~/workspace/builds/*.json')):\n    try: r=json.load(open(p))\n    except: continue\n    if isinstance(r,dict) and r.get('ahpd_session'): regs[r['ahpd_session']]=(r.get('name'),r.get('state'))\nown=un=0; unl=[]\nfor s in d['sessions']:\n    b=(s.get('ledger') or {}).get('build",
+  "escalated_at": "2026-12-16T14:41:17.861Z",
+  "due": "2026-12-16T14:41:17.861Z",
+  "fired_at": "2026-12-16T14:41:17.902Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01LM9m3Sy9PwsbDdrqLvpjXo (tool-confirmation) on ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5 turn 387b5a7e-ca0a-4fa7-ab50-df7809f090c8. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-73dbe9024d19 --by <hand>. command: ls ~/workspace/builds | wc -l; ls ~/workspace/builds | grep tv1; cat ~/workspace/builds/tv11-ahp-client.json; python3 - <<'EOF'\nimport json,glob,os\nd=json.load(open('sessions.json'))\nregs={}\nfor p in ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
