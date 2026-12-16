@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-c8ead088a1b8",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd",
+    "gateId": "toolu_01BQSnUesmruBDjgf6Asj7WW",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv18-library/agent-mesh/traceview && python3 - <<'EOF'\np='api.py'; s=open(p).read()\ns=s.replace('''        \"coverage\": [{\"section\", \"source\", \"message\"}, ...],\n    }\n\nshapes and coverage are additive (truth fix F-TV-2026-1215); schema stays 1.''','''        \"coverage\": [{\"section\", \"source\", \"message\"}, ...],\n        \"library\": {Library section model} | null,\n    }\n\nshapes and coverage are additive (truth fix F-TV-2026-1215); schema stays 1.\nlibrary is additive (F-TV-18): pr",
+  "escalated_at": "2026-12-16T19:37:16.536Z",
+  "due": "2026-12-16T19:37:16.536Z",
+  "fired_at": "2026-12-16T19:37:16.605Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01BQSnUesmruBDjgf6Asj7WW (tool-confirmation) on ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-c8ead088a1b8 --by <hand>. command: cd ~/ahpd-spike/work/tv18-library/agent-mesh/traceview && python3 - <<'EOF'\np='api.py'; s=open(p).read()\ns=s.replace('''        \"coverage\": [{\"section\", \"source\", \"message\"}, ...],\n    }\n\nshapes and c",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
