@@ -1,0 +1,4 @@
+escalated gate toolu_01DesaVm7sdH4CqKgZ2M5QXx (tool-confirmation) on ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-225fd8e3490f --by <hand>. command: grep 55e45b91 ~/workspace/gate-answer-leg/out/leg-events.jsonl | tail -3 | python3 -c "
+import sys,json
+for l in sys.stdin:
+  d=json.loads(l); print(d['type'], d.get('gate_text_source'), repr(d.get('g
