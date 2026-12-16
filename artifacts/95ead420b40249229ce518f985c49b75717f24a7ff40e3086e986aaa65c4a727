@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-a5c0435da8fd",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d",
+    "turnId": "986da93e-54b6-4291-a35f-95bf4d1643ea",
+    "gateId": "toolu_01LML6QowWUjKWTKDvV1uHa3",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/traceview-truth-fix/agent-mesh && cat > traceview/tests/fixtures/synthetic/truth/caps.json <<'EOF'\n{\n \"_note\": \"SYNTHETIC cap record on the one live seat of the truth scenario (shape of synthetic/caps.json).\",\n \"updated_at\": \"2026-12-15T02:26:00Z\",\n \"caps\": [{\"target\": \"keel\", \"capped\": true, \"resets_at\": \"2026-12-15T05:00:00Z\", \"lane\": \"mac-spike claude pool\"}]\n}\nEOF\npython3 - <<'EOF'\nimport json,re\np='tools/traceview-e2e/scenarios/truth.json'; c=json.load(",
+  "escalated_at": "2026-12-16T09:28:51.210Z",
+  "due": "2026-12-16T09:28:51.210Z",
+  "fired_at": "2026-12-16T09:28:51.257Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01LML6QowWUjKWTKDvV1uHa3 (tool-confirmation) on ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d turn 986da93e-54b6-4291-a35f-95bf4d1643ea. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-a5c0435da8fd --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/traceview-truth-fix/agent-mesh && cat > traceview/tests/fixtures/synthetic/truth/caps.json <<'EOF'\n{\n \"_note\": \"SYNTHETIC cap record on the one live seat of the t",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
