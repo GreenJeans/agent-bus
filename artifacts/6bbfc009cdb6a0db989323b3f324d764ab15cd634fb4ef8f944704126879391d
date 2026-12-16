@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-f790871bbb66",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/5b56deaa-0f0e-4e0a-8f4b-a22704dd8e21",
+    "turnId": "a57a10d0-288a-43fd-9066-6d5c854d94e4",
+    "gateId": "toolu_01T8Sbi4sPSEdxPv8MofxMdf",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git log --oneline 7d6b1f0..origin/main && git diff --name-only 7d6b1f0 origin/main && echo \"--- overlap:\" && comm -12 <(git diff --name-only 7d6b1f0 origin/main | sort) <(git diff --name-only 7d6b1f0 b03f44e | sort)",
+  "escalated_at": "2026-12-16T12:00:11.870Z",
+  "due": "2026-12-16T12:05:11.870Z",
+  "fired_at": "2026-12-16T12:05:11.872Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01T8Sbi4sPSEdxPv8MofxMdf (tool-confirmation) on ahp-session:/5b56deaa-0f0e-4e0a-8f4b-a22704dd8e21 turn a57a10d0-288a-43fd-9066-6d5c854d94e4. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-f790871bbb66 --by <hand>. command: git log --oneline 7d6b1f0..origin/main && git diff --name-only 7d6b1f0 origin/main && echo \"--- overlap:\" && comm -12 <(git diff --name-only 7d6b1f0 origin/main | sort) <(git diff --name-only 7d6b1f0 ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
