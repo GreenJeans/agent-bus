@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-4bd88867eb0f",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+    "turnId": "1998ddbc-b115-471d-8e9c-7057f31e8252",
+    "gateId": "toolu_014nBa6hTahDRXMQL2ykjUNo",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/convene-records; ls -la room-*; python3 -c \"\nimport json\nfor r in ['room-20261216-proving-01','room-20261216-rubric-01']:\n  d=json.load(open(r+'/convene-record.json'))\n  print(r, d.get('kind'), d.get('state'), list(d.keys()))\n  for p in d['roster_as_opened']: print('  ', p.get('seat'), p.get('session_uri'), p.get('participation'))\n  print('  turns', [(t.get('seat'),t.get('outcome'),t.get('verified')) for t in d.get('turns') or []])\n\"",
+  "escalated_at": "2026-12-16T18:01:32.178Z",
+  "due": "2026-12-16T18:01:32.178Z",
+  "fired_at": "2026-12-16T18:01:32.242Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_014nBa6hTahDRXMQL2ykjUNo (tool-confirmation) on ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 turn 1998ddbc-b115-471d-8e9c-7057f31e8252. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-4bd88867eb0f --by <hand>. command: cd ~/ahpd-spike/work/convene-records; ls -la room-*; python3 -c \"\nimport json\nfor r in ['room-20261216-proving-01','room-20261216-rubric-01']:\n  d=json.load(open(r+'/convene-record.json'))\n  print(r, ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
