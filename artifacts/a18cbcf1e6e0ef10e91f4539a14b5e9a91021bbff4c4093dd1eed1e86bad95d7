@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-5fa7d102b1cd",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5",
+    "turnId": "387b5a7e-ca0a-4fa7-ab50-df7809f090c8",
+    "gateId": "toolu_01E1yC3Ask7RT2HNZxbNgGJq",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv11-ahpclient/agent-mesh/traceview/tests/fixtures && mkdir -p ahp/builds ahp/rooms && for b in tv11-ahp-client merge-gate-event-leg merge-traceview-truth-fix gate-event-leg tv12-convene-reconcile; do cp ~/workspace/builds/$b.json ahp/builds/; done && cp synthetic/truth/seat-registry.json ahp/seat-registry.json && python3 - <<'EOF'\nimport json\nd=json.load(open('ahp/seat-registry.json')); d['_note']=\"keel only: the real seat-registry/0 record (copied from ../synthetic/truth/s",
+  "escalated_at": "2026-12-16T15:26:53.601Z",
+  "due": "2026-12-16T15:26:53.601Z",
+  "fired_at": "2026-12-16T15:26:53.695Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01E1yC3Ask7RT2HNZxbNgGJq (tool-confirmation) on ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5 turn 387b5a7e-ca0a-4fa7-ab50-df7809f090c8. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-5fa7d102b1cd --by <hand>. command: cd ~/ahpd-spike/work/tv11-ahpclient/agent-mesh/traceview/tests/fixtures && mkdir -p ahp/builds ahp/rooms && for b in tv11-ahp-client merge-gate-event-leg merge-traceview-truth-fix gate-event-leg tv12-",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
