@@ -1,0 +1,6 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01DesaVm7sdH4CqKgZ2M5QXx (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T20:51:07.816Z (2s ago). why uncovered: forbidden: python3 -c. exact gate text:
+grep 55e45b91 ~/workspace/gate-answer-leg/out/leg-events.jsonl | tail -3 | python3 -c "
+import sys,json
+for l in sys.stdin:
+  d=json.loads(l); print(d['type'], d.get('gate_text_source'), repr(d.get('gate_text','')[:150]), d.get('reason','')[:100])"
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01DesaVm7sdH4CqKgZ2M5QXx (keyed ticket)
