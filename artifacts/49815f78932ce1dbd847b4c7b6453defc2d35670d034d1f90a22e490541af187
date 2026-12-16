@@ -1,0 +1,53 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01J785ay7QMZoaNP8i38EdRb (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T20:35:33.689Z (2s ago). why uncovered: forbidden: ssh. exact gate text:
+cd ~/ahpd-spike/work/tv14-panel/repo/traceview/tests/fixtures/control && python3 - <<'EOF'
+import json
+WD = "/Users/lane/ahpd-spike/work/tv14-fixture"
+def gate(i, cmd, kind="tool-confirmation"):
+    g = {"kind": kind, "id": "toolu_fx%02d" % i, "turnId": "turn-fx-%02d" % i, "toolName": "Bash",
+         "displayName": "Bash", "fingerprint": "fx"}
+    if cmd is not None: g["toolInput"] = cmd
+    return g
+rows = []
+n = [0]
+def add(name, cmd, expect, group, kind="tool-confirmation", note=None):
+    n[0] += 1
+    r = {"name": name, "group": group, "expect_class": expect, "gate": gate(n[0], cmd, kind)}
+    if note: r["note"] = note
+    rows.append(r)
+# one per standing class (decision #387 set)
+add("read-only recon", "ls -la && wc -l DONE.md", "read-only recon", "standing-class")
+add("the brief's own steps", "cd repo && npm test 2>&1 | tail -20", "the brief's own steps", "standing-class")
+add("bounded probes", "sleep 30; date", "bounded probes", "standing-class")
+add("envelope-covered command substitution", "echo $(git rev-parse HEAD)", "envelope-covered command substitution", "standing-class")
+add("read-only fleet/session-parent paths", "cat ../BRIEF.md", "read-only fleet/session-parent paths", "standing-class")
+add("shell bookkeeping", "cd .. && pwd", "shell bookkeeping", "standing-class")
+add("read-only git", "git -C repo log --oneline -5", "read-only git", "standing-class")
+# extra in-class shapes (precedence pins)
+add("brace grouping is bookkeeping", "{ ls; pwd; }", "shell bookkeeping", "precedence")
+add("fleet work tree read", "head -5 ~/ahpd-spike/work/other-build/DONE.md", "read-only fleet/session-parent paths", "precedence")
+add("#387 read-only git addition", "git cat-file -p HEAD", "read-only git", "precedence")
+add("local commit is a brief step", "git add -A && git commit -m wip", "the brief's own steps", "precedence")
+add("workdir write by redirect", "echo ok > out.txt", "the brief's own steps", "precedence")
+# one per #387 exclusion (exactly as ruled)
+add("ssh", "ssh mac 'ls ~'", None, "exclusion")
+add("gh", "gh pr list --repo GreenJeans/agent-mesh", None, "exclusion")
+add("kill", "kill 4242", None, "exclusion")
+add("sed -i", "sed -i '' 's/a/b/' repo/x.txt", None, "exclusion")
+add("redirect outside the workdir", "echo x > /tmp/out.txt", None, "exclusion")
+add("bare interpreter", "python3", None, "exclusion")
+add("state-changing git", "git push github HEAD", None, "exclusion")
+add("state-changing git (reset)", "git reset --hard HEAD~1", None, "exclusion")
+add("state-changing git (checkout)", "git checkout main", None, "exclusion")
+# unclassifiable: also null (the distinction is not rendered)
+add("interpreter substitution", "x=$(python3 -c 'print(1)')", None, "unclassifiable")
+add("outside path write", "rm -rf ~/workspace", None, "unclassifiable")
+add("non-tool gate kind", None, None, "unclassifiable", kind="input")
+add("non-string toolInput", None, None, "unclassifiable")
+rows[-1]["gate"]["toolInput"] = {"command": "ls"}
+doc = {"kind": "tv14-classification-fixtures/1", "home": "/Users/lane", "workdir": WD,
+       "_": "Fixture gates for F-TV-14 classification: one per standing class (decision #387) and one per #387 exclusion, in the ahp-devtunnel-cli 0.5.4 `gates --json` row shape. Synthetic commands (not captured), each labeled with the class the mechanical classifier must name (null = no control).",
+       "gates": rows}
+json.dump(doc, open("gates.json","w"), indent=1)
+print(len(rows))
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01J785ay7QMZoaNP8i38EdRb (keyed ticket)
