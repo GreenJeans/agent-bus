@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-94a2ad3cbd0b",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/38d25443-c3e9-4372-ba09-9d199868068d",
+    "turnId": "85153b5f-82dc-42c0-8c66-d0363115311a",
+    "gateId": "toolu_01JbAuLtBdaQDibafwSUKHTh",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv12-reconcile/agent-mesh && mkdir -p ../evidence && cp ../scratch/proving-read.json ../scratch/proving-read.txt ../scratch/proving-read-api.json ../evidence/ && python3 -c \"\nimport sys; sys.path.insert(0,'.')\nfrom traceview import api, cli\ndoc=api.build_snapshot(api.load_config('../evidence/proving-read.json'))\nh=cli.render_html(doc); open('../evidence/proving-read.html','w').write(h)\nimport re\nm=re.search(r'<tr class=\\\"sub\\\" data-room-for=\\\"room-20261216-proving-01\\\"><td c",
+  "escalated_at": "2026-12-16T15:10:24.697Z",
+  "due": "2026-12-16T15:10:24.697Z",
+  "fired_at": "2026-12-16T15:10:24.741Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01JbAuLtBdaQDibafwSUKHTh (tool-confirmation) on ahp-session:/38d25443-c3e9-4372-ba09-9d199868068d turn 85153b5f-82dc-42c0-8c66-d0363115311a. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-94a2ad3cbd0b --by <hand>. command: cd ~/ahpd-spike/work/tv12-reconcile/agent-mesh && mkdir -p ../evidence && cp ../scratch/proving-read.json ../scratch/proving-read.txt ../scratch/proving-read-api.json ../evidence/ && python3 -c \"\nimpo",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
