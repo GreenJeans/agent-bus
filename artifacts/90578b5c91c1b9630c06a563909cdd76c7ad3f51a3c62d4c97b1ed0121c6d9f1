@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-c8ead088a1b8",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01BQSnUesmruBDjgf6Asj7WW",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: coverage\":",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv18-library/agent-mesh/traceview && python3 - <<'EOF'\np='api.py'; s=open(p).read()\ns=s.replace('''        \"coverage\": [{\"section\", \"source\", \"message\"}, ...],\n    }\n\nshapes and coverage are additive (truth fix F-TV-2026-1215); schema stays 1.''','''        \"coverage\": [{\"section\", \"source\", \"message\"}, ...],\n        \"library\": {Library section model} | null,\n    }\n\nshapes and coverage are additive (truth fix F-TV-2026-1215); schema stays 1.\nlibrary is additive (F-TV-18): present only when the config names a library\nsource; null otherwise.''')\ns=s.replace('''        \"coverage\": cov,\n    }''','''        \"coverage\": cov,\n        \"library\": extras.get(\"library\"),\n    }''')\nopen(p,'w').write(s)\nEOF\ngrep -n \"ROW_KEYS\\|set(doc)\" tests/*.py | head",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv18-library/agent-mesh/traceview && python3 - <<'EOF'\np='api.py'; s=open(p).read()\ns=s.replace('''        \"coverage\": [{\"section\", \"source\", \"message\"}, ...],\n    }\n\nshapes and coverage are additive (truth fix F-TV-2026-1215); schema stays 1.''','''        \"coverage\": [{\"section\", \"source\", \"message\"}, ...],\n        \"library\": {Library section model} | null,\n    }\n\nshapes and coverage are additive (truth fix F-TV-2026-1215); schema stays 1.\nlibrary is additive (F-TV-18): present only when the config names a library\nsource; null otherwise.''')\ns=s.replace('''        \"coverage\": cov,\n    }''','''        \"coverage\": cov,\n        \"library\": extras.get(\"library\"),\n    }''')\nopen(p,'w').write(s)\nEOF\ngrep -n \"ROW_KEYS\\|set(doc)\" tests/*.py | head",
+  "escalated_at": "2026-12-16T19:37:16.536Z",
+  "due": "2026-12-16T19:37:19.747Z",
+  "fired_at": "2026-12-16T19:37:19.750Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_01BQSnUesmruBDjgf6Asj7WW (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T19:37:16.536Z (3s ago). why uncovered: command not in envelope: coverage\":. exact gate text:\ncd ~/ahpd-spike/work/tv18-library/agent-mesh/traceview && python3 - <<'EOF'\np='api.py'; s=open(p).read()\ns=s.replace('''        \"coverage\": [{\"section\", \"source\", \"message\"}, ...],\n    }\n\nshapes and coverage are additive (truth fix F-TV-2026-1215); schema stays 1.''','''        \"coverage\": [{\"section\", \"source\", \"message\"}, ...],\n        \"library\": {Library section model} | null,\n    }\n\nshapes and coverage are additive (truth fix F-TV-2026-1215); schema stays 1.\nlibrary is additive (F-TV-18): present only when the config names a library\nsource; null otherwise.''')\ns=s.replace('''        \"coverage\": cov,\n    }''','''        \"coverage\": cov,\n        \"library\": extras.get(\"library\"),\n    }''')\nopen(p,'w').write(s)\nEOF\ngrep -n \"ROW_KEYS\\|set(doc)\" tests/*.py | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01BQSnUesmruBDjgf6Asj7WW (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}

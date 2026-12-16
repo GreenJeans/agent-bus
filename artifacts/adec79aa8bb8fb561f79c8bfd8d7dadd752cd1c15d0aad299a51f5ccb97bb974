@@ -1,0 +1,21 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_01BQSnUesmruBDjgf6Asj7WW (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T19:37:16.536Z (3s ago). why uncovered: command not in envelope: coverage":. exact gate text:
+cd ~/ahpd-spike/work/tv18-library/agent-mesh/traceview && python3 - <<'EOF'
+p='api.py'; s=open(p).read()
+s=s.replace('''        "coverage": [{"section", "source", "message"}, ...],
+    }
+
+shapes and coverage are additive (truth fix F-TV-2026-1215); schema stays 1.''','''        "coverage": [{"section", "source", "message"}, ...],
+        "library": {Library section model} | null,
+    }
+
+shapes and coverage are additive (truth fix F-TV-2026-1215); schema stays 1.
+library is additive (F-TV-18): present only when the config names a library
+source; null otherwise.''')
+s=s.replace('''        "coverage": cov,
+    }''','''        "coverage": cov,
+        "library": extras.get("library"),
+    }''')
+open(p,'w').write(s)
+EOF
+grep -n "ROW_KEYS\|set(doc)" tests/*.py | head
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01BQSnUesmruBDjgf6Asj7WW (keyed ticket)
