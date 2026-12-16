@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-55e0da44bfdc",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/5b56deaa-0f0e-4e0a-8f4b-a22704dd8e21",
+    "turnId": "a57a10d0-288a-43fd-9066-6d5c854d94e4",
+    "gateId": "toolu_01QE3ZoVfiTX1Ydc2ypxgPEx",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git reset -q --hard origin/main && git merge --no-ff -m \"Merge branch 'build/trace-view-truth-fix' (trace view truth fix F-TV-01..10)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" b03f44e1255ba34eee6c441ee4479e79e3d1c1c2 2>&1 | tail -1 && git rev-parse HEAD && git log --oneline --graph -6 && python3 -m unittest discover -s traceview/tests 2>&1 | tail -3 && cd tools/traceview-e2e && export PATH=/opt/homebrew/bin:$PATH && unset TRACE_VIEW_URL TRACE_VIEW_FLINT_URL && npx playwright test",
+  "escalated_at": "2026-12-16T12:13:44.035Z",
+  "due": "2026-12-16T12:13:44.035Z",
+  "fired_at": "2026-12-16T12:13:44.082Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01QE3ZoVfiTX1Ydc2ypxgPEx (tool-confirmation) on ahp-session:/5b56deaa-0f0e-4e0a-8f4b-a22704dd8e21 turn a57a10d0-288a-43fd-9066-6d5c854d94e4. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-55e0da44bfdc --by <hand>. command: git reset -q --hard origin/main && git merge --no-ff -m \"Merge branch 'build/trace-view-truth-fix' (trace view truth fix F-TV-01..10)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" b03f44e1",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
