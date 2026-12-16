@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-3146e7b2bdff",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887",
+    "turnId": "6e2662d3-7385-4908-a225-9d910dcc880b",
+    "gateId": "toolu_016VNZVe6CPsKa3BDLq9H2KQ",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='gate_answer_leg.py'; s=open(p).read()\ns=s.replace('''        if key in self.state[\"seen\"]:\n            return\n''','''        if key in self.state[\"seen\"]:\n            return\n        if ev.get(\"classification\") == \"in-envelope\":\n            self.state[\"seen\"][key] = {\"at\": gr.iso(self.clock()), \"verdict\": \"attend-answers\"}\n            return  # attend answers its own in-envelope gates; a second answer would only race it\n''',1)\ns=s.replace('''        if not ok:\n            ret",
+  "escalated_at": "2026-12-16T08:28:21.854Z",
+  "due": "2026-12-16T08:28:21.854Z",
+  "fired_at": "2026-12-16T08:28:21.892Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_016VNZVe6CPsKa3BDLq9H2KQ (tool-confirmation) on ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887 turn 6e2662d3-7385-4908-a225-9d910dcc880b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-3146e7b2bdff --by <hand>. command: python3 - <<'EOF'\np='gate_answer_leg.py'; s=open(p).read()\ns=s.replace('''        if key in self.state[\"seen\"]:\n            return\n''','''        if key in self.state[\"seen\"]:\n            return\n     ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
