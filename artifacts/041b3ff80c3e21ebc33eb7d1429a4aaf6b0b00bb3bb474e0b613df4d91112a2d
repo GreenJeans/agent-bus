@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-3a4ce0aa122a",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105",
+    "turnId": "b1b32a26-c22d-4610-bcc0-5961c0de7476",
+    "gateId": "toolu_01EviyeHaTtY3gkmEVokiaMm",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "set -e; SRC=/Users/tylermorita/ahpd-spike/work/merge-lane/agent-mesh/gate-router; D=~/workspace/gate-router; RB=$D/rollback-gel; mkdir -p $RB/bin; cp -p $D/gate_router.py $D/config.json $D/INSTALLED-FROM.txt $RB/; cp -p $D/bin/gate-router $RB/bin/; ls -la $RB\n# step 1\ncp $SRC/gate_router.py $D/gate_router.py; cp $SRC/bin/gate-router $D/bin/gate-router; cp $SRC/gate_answer_leg.py $D/gate_answer_leg.py\nfor f in gate_router.py bin/gate-router gate_answer_leg.py; do cmp $SRC/$f $D/$f && echo \"cmp-ok",
+  "escalated_at": "2026-12-16T14:56:23.957Z",
+  "due": "2026-12-16T15:01:23.957Z",
+  "fired_at": "2026-12-16T15:01:23.958Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01EviyeHaTtY3gkmEVokiaMm (tool-confirmation) on ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105 turn b1b32a26-c22d-4610-bcc0-5961c0de7476. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-3a4ce0aa122a --by <hand>. command: set -e; SRC=/Users/tylermorita/ahpd-spike/work/merge-lane/agent-mesh/gate-router; D=~/workspace/gate-router; RB=$D/rollback-gel; mkdir -p $RB/bin; cp -p $D/gate_router.py $D/config.json $D/INSTALLED-F",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
