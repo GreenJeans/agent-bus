@@ -1,0 +1,27 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 gate toolu_01JGAG16ovW5kwYFmTQjShww (tool-confirmation) turn 3d47feed-0d62-494e-ae21-672d68f1eb5d. opened 2026-12-16T18:15:59.022Z (1s ago). why uncovered: command not in envelope: import. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/rubric-verify-r2/inputs
+python3 -I - <<'EOF'
+import re,json
+t=open('RUBRIC-V1.md',encoding='utf-8').read()
+L=t.split('\n')
+ids=[f"SEL-{n}"+s for n in range(1,55) for s in ([''] + (['a'] if n in(1,11) else []))]
+for name,(a,b) in {'6.3':(486,547),'7.3':(637,696)}.items():
+    sec='\n'.join(L[a:b])
+    rows=set(re.findall(r'^\| (SEL-\d+a?) \|',sec,re.M))
+    print(name,'rows',len(rows),'missing',[i for i in ids if i not in rows],'extra',sorted(rows-set(ids)))
+defs=re.findall(r'\*\*(SEL-\d+a?)\b',t)
+print('defined (bold):',sorted(set(defs),key=lambda x:(int(re.sub(r'\D','',x)),x)))
+print('missing definitions:',[i for i in ids if i not in set(defs)])
+for m in re.finditer(r'`mesh:[\w-]+@v1`, sha256 `([0-9a-f]+)`',t): print('hash len',len(m.group(1)))
+print('amended markers:',sorted(set(re.findall(r'(SEL-\d+a?)[^\n]{0,30}amended',t))))
+d=open('r2-chair-draft.md',encoding='utf-8').read()
+print('draft amended:',sorted(set(re.findall(r'(SEL-\d+a?)[^\n]{0,30}amended',d))))
+print('draft gather raise row:',[l for l in d.split('\n') if l.startswith('| Gather | low')])
+print('draft D chair:',[l for l in d.split('\n') if 'Chair, classes B1' in l])
+c=json.load(open('convene-record.json'))
+print('record mentions correction:', 'CORRECTION' in json.dumps(c) or 'correct' in json.dumps(c).lower())
+print('record turns:',[(x['seat'],x['turn']) for x in c['turns']])
+m=json.load(open('instantiation-manifest.json'))
+print(type(m), list(m.keys())[:30] if isinstance(m,dict) else len(m))
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 --gate toolu_01JGAG16ovW5kwYFmTQjShww (keyed ticket)
