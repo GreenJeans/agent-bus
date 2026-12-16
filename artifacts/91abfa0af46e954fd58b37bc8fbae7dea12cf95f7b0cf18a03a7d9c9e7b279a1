@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-2b98ba26d216",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/38d25443-c3e9-4372-ba09-9d199868068d",
+    "turnId": "85153b5f-82dc-42c0-8c66-d0363115311a",
+    "gateId": "toolu_018YPzrdmEhXKBthttXYPqXu",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv12-reconcile/agent-mesh && python3 -m traceview.cli render --help | tail -8; python3 -m traceview.cli render --config ../scratch/proving-read.json > ../scratch/proving-read.txt 2>&1; echo \"exit $?\"; cat ../scratch/proving-read.txt | head -40; python3 -m traceview.cli render --config ../scratch/proving-read.json --json > ../scratch/proving-read-api.json; python3 -c \"\nimport json;d=json.load(open('../scratch/proving-read-api.json'))\nr=[x for x in d['entities'] if x['kind']==",
+  "escalated_at": "2026-12-16T15:08:39.309Z",
+  "due": "2026-12-16T15:08:39.309Z",
+  "fired_at": "2026-12-16T15:08:39.352Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_018YPzrdmEhXKBthttXYPqXu (tool-confirmation) on ahp-session:/38d25443-c3e9-4372-ba09-9d199868068d turn 85153b5f-82dc-42c0-8c66-d0363115311a. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-2b98ba26d216 --by <hand>. command: cd ~/ahpd-spike/work/tv12-reconcile/agent-mesh && python3 -m traceview.cli render --help | tail -8; python3 -m traceview.cli render --config ../scratch/proving-read.json > ../scratch/proving-read.txt ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
