@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-39b79299a7ef",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd",
+    "gateId": "toolu_01XxzRy5ymsMxoDwTizeXTZ4",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && cat > /tmp/tv18_regen.py <<'EOF'\nimport os, shutil, sys, tempfile\nsys.path.insert(0, os.path.join(sys.argv[1], \"traceview\", \"tests\"))\nimport test_library as T\nfrom traceview import api, library_catalog as LC\ntmp = tempfile.mkdtemp(); root = os.path.join(tmp, \"lib\"); shutil.copytree(T.LIB_FIX, root)\ncat = os.path.join(root, \"library-catalog.json\")\nif os.path.exists(cat): os.remove(cat)\nT.stamp(root)\ndoc = LC.produce(api.load_config(os.path.join(root",
+  "escalated_at": "2026-12-16T19:57:42.711Z",
+  "due": "2026-12-16T19:57:42.711Z",
+  "fired_at": "2026-12-16T19:57:42.801Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01XxzRy5ymsMxoDwTizeXTZ4 (tool-confirmation) on ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-39b79299a7ef --by <hand>. command: cd ~/ahpd-spike/work/tv18-library/agent-mesh && cat > /tmp/tv18_regen.py <<'EOF'\nimport os, shutil, sys, tempfile\nsys.path.insert(0, os.path.join(sys.argv[1], \"traceview\", \"tests\"))\nimport test_librar",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
