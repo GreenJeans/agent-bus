@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-de1d2f1f0317",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950",
+    "turnId": "3d47feed-0d62-494e-ae21-672d68f1eb5d",
+    "gateId": "toolu_01LnCy33cCi6qKhBQEaREz5p",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/rubric-verify-r2 && sed -i '' 's/SEC-54/SEL-54/g' RUBRIC-V1-VERIFY-R2.md && grep -c 'SEC-54' RUBRIC-V1-VERIFY-R2.md; head -1 RUBRIC-V1-VERIFY-R2.md | cut -c1-80",
+  "escalated_at": "2026-12-16T18:20:36.744Z",
+  "due": "2026-12-16T18:25:36.744Z",
+  "fired_at": "2026-12-16T18:25:36.745Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01LnCy33cCi6qKhBQEaREz5p (tool-confirmation) on ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 turn 3d47feed-0d62-494e-ae21-672d68f1eb5d. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-de1d2f1f0317 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/rubric-verify-r2 && sed -i '' 's/SEC-54/SEL-54/g' RUBRIC-V1-VERIFY-R2.md && grep -c 'SEC-54' RUBRIC-V1-VERIFY-R2.md; head -1 RUBRIC-V1-VERIFY-R2.md | cut -c1-80",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
