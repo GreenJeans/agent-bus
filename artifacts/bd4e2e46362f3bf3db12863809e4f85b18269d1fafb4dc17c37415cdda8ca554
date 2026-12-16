@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-3d24d7eaa988",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_011zcWuKBgCYXENN86TshsuF",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/g0/probe",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g0/probe && MGRBACK=ahp-chat:/9815c494-5e1c-4502-9e42-c09659bddf39\n/opt/homebrew/bin/node say.mjs tyler $MGRBACK \"I am your owner tyler, in your private session. Task-tool test, do exactly these two calls: (1) task_add title 'seat-mgr' plan 'p1' blockedBy [\\\"t4\\\"]; (2) task_set task 't4' status 'doing'. Report the tool outputs.\" 300 2>&1 | sed -n '/### reply/,/### tools/p'\ncd ~/ahpd-spike/g0/xdg/ahpd/tasks; cat t4.md t5.md; cp t4.md ~/ahpd-spike/g0/evidence/t4-after-started.md",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g0/probe && MGRBACK=ahp-chat:/9815c494-5e1c-4502-9e42-c09659bddf39\n/opt/homebrew/bin/node say.mjs tyler $MGRBACK \"I am your owner tyler, in your private session. Task-tool test, do exactly these two calls: (1) task_add title 'seat-mgr' plan 'p1' blockedBy [\\\"t4\\\"]; (2) task_set task 't4' status 'doing'. Report the tool outputs.\" 300 2>&1 | sed -n '/### reply/,/### tools/p'\ncd ~/ahpd-spike/g0/xdg/ahpd/tasks; cat t4.md t5.md; cp t4.md ~/ahpd-spike/g0/evidence/t4-after-started.md",
+  "escalated_at": "2026-12-16T19:30:14.415Z",
+  "due": "2026-12-16T19:30:16.773Z",
+  "fired_at": "2026-12-16T19:30:16.774Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_011zcWuKBgCYXENN86TshsuF (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T19:30:14.415Z (2s ago). why uncovered: path outside workdir: ~/ahpd-spike/g0/probe. exact gate text:\ncd ~/ahpd-spike/g0/probe && MGRBACK=ahp-chat:/9815c494-5e1c-4502-9e42-c09659bddf39\n/opt/homebrew/bin/node say.mjs tyler $MGRBACK \"I am your owner tyler, in your private session. Task-tool test, do exactly these two calls: (1) task_add title 'seat-mgr' plan 'p1' blockedBy [\\\"t4\\\"]; (2) task_set task 't4' status 'doing'. Report the tool outputs.\" 300 2>&1 | sed -n '/### reply/,/### tools/p'\ncd ~/ahpd-spike/g0/xdg/ahpd/tasks; cat t4.md t5.md; cp t4.md ~/ahpd-spike/g0/evidence/t4-after-started.md\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_011zcWuKBgCYXENN86TshsuF (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
