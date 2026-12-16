@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-7e14ddaa750d",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b",
+    "gateId": "toolu_01ST9E66spkFYDbb46UrtE8c",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/g0/probe && cat > planwatch.mjs <<'EOF'\nimport { connect } from './ahp.mjs';\nimport { appendFileSync } from 'node:fs';\nconst [who, plan, outf] = process.argv.slice(2);\nconst c = await connect(who, { log: null });\ntry {\n  const r = await c.call('subscribe', { channel: `x-ahpd-plans://${plan}` });\n  appendFileSync(outf, JSON.stringify({ t: new Date().toISOString(), snapshot: { plan: r.snapshot?.state?.plan?.id, tasks: r.snapshot?.state?.tasks?.map(t => t.id) } }) + '\\n');\n} catch (",
+  "escalated_at": "2026-12-16T19:14:23.607Z",
+  "due": "2026-12-16T19:14:23.607Z",
+  "fired_at": "2026-12-16T19:14:23.674Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01ST9E66spkFYDbb46UrtE8c (tool-confirmation) on ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-7e14ddaa750d --by <hand>. command: cd ~/ahpd-spike/g0/probe && cat > planwatch.mjs <<'EOF'\nimport { connect } from './ahp.mjs';\nimport { appendFileSync } from 'node:fs';\nconst [who, plan, outf] = process.argv.slice(2);\nconst c = await ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}

@@ -1,0 +1,5 @@
+escalated gate toolu_01ST9E66spkFYDbb46UrtE8c (tool-confirmation) on ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-7e14ddaa750d --by <hand>. command: cd ~/ahpd-spike/g0/probe && cat > planwatch.mjs <<'EOF'
+import { connect } from './ahp.mjs';
+import { appendFileSync } from 'node:fs';
+const [who, plan, outf] = process.argv.slice(2);
+const c = await 
