@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-37e68bdc2a3b",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/c4d862cb-2167-47b5-ab40-6ce5cd4850f5",
+    "turnId": "1d5138d0-5344-45f9-9b3d-3d2cb616fd71",
+    "gateId": "toolu_01Ag4HUaB1Je3eoTCj8WMrT9",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "grep -on \"README\\.md#[a-z0-9-]*\" reference/*.md reference/how-to/*.md README.md | awk -F: '{print $1, $3}' | sort | uniq -c | sort -rn | head -50; grep -rlo \"README\\.md#\" kb prompts agents SKILL.md docs mcp-servers/agent-mesh/*.md 2>/dev/null",
+  "escalated_at": "2026-12-16T15:17:26.770Z",
+  "due": "2026-12-16T15:17:26.770Z",
+  "fired_at": "2026-12-16T15:17:26.815Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Ag4HUaB1Je3eoTCj8WMrT9 (tool-confirmation) on ahp-session:/c4d862cb-2167-47b5-ab40-6ce5cd4850f5 turn 1d5138d0-5344-45f9-9b3d-3d2cb616fd71. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-37e68bdc2a3b --by <hand>. command: grep -on \"README\\.md#[a-z0-9-]*\" reference/*.md reference/how-to/*.md README.md | awk -F: '{print $1, $3}' | sort | uniq -c | sort -rn | head -50; grep -rlo \"README\\.md#\" kb prompts agents SKILL.md do",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
