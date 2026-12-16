@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-1fa01e65c95a",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b635a66d-61e4-45e5-ab26-34f4d8c3edae",
+    "turnId": "eb229c30-7bb2-436a-8d76-fcaf8c8886a5",
+    "gateId": "toolu_01Gwqrb793MHVKQ69AZPESb5",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/room-instantiator/agent-mesh/mcp-servers/agent-mesh && export PATH=/opt/homebrew/bin:$PATH; cp src/room-memory.ts /tmp/rm.bak; cp src/room-instantiate.ts /tmp/ri.bak\nsed -i '' \"s/all.find((x) => x.verified)/all[0]/\" src/room-memory.ts\nsed -i '' \"s/if (d.tuple\\['memory-generation-posture'\\]?.value !== 'generate-candidates')/if (false)/\" src/room-instantiate.ts\nnpx tsc -b && node --test tests/room-instantiator.test.mjs 2>&1 | grep -E \"^\u2716|\u2139 (pass|fail)\" | head; cp /tmp/rm.bak s",
+  "escalated_at": "2026-12-16T08:51:12.564Z",
+  "due": "2026-12-16T08:51:12.564Z",
+  "fired_at": "2026-12-16T08:51:12.606Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Gwqrb793MHVKQ69AZPESb5 (tool-confirmation) on ahp-session:/b635a66d-61e4-45e5-ab26-34f4d8c3edae turn eb229c30-7bb2-436a-8d76-fcaf8c8886a5. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-1fa01e65c95a --by <hand>. command: cd ~/ahpd-spike/work/room-instantiator/agent-mesh/mcp-servers/agent-mesh && export PATH=/opt/homebrew/bin:$PATH; cp src/room-memory.ts /tmp/rm.bak; cp src/room-instantiate.ts /tmp/ri.bak\nsed -i '' \"s/",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
