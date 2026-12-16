@@ -1,0 +1,8 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105 gate toolu_017jo5Bx831QikGy4Cccuq3z (tool-confirmation) turn b1b32a26-c22d-4610-bcc0-5961c0de7476. opened 2026-12-16T17:38:20.181Z (3s ago). why uncovered: forbidden: launchctl. exact gate text:
+S=~/workspace/gate-router/state; /usr/bin/python3 -I -c "
+import json,sys
+for l in open(sys.argv[1]):
+    r=json.loads(l)
+    if r.get('event')=='standing-answer-receipt': print(json.dumps({k:v for k,v in r.items() if k not in ('gate_text','command_shape')}))
+" $S/router-log.jsonl; ls -la $S/standing-receipts.jsonl 2>&1; wc -l $S/standing-receipts.jsonl 2>/dev/null; grep -c gate_standing_answered ~/workspace/gate-answer-leg/out/leg-events.jsonl; launchctl list | grep gate
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105 --gate toolu_017jo5Bx831QikGy4Cccuq3z (keyed ticket)
