@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-bc70e6a76e26",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01XpsqrFo1NmX2ZpuD9BnpJG",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/49030d9b-ab82-40d2-97b3-e84d50fc9ae4",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "98dfb8e4-74de-4827-923f-38bbe3f7f950"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git fetch -q github; git log --oneline 1f534ab..github/main; git diff --name-only 1f534ab github/main > /tmp/mainfiles; git diff --name-only 1f534ab 80e1399 > /tmp/docsfiles; echo \"--- main-advance files:\"; cat /tmp/mainfiles | sed 's#/.*##' | sort | uniq -c; echo \"--- overlap:\"; comm -12 <(sort /tmp/mainfiles) <(sort /tmp/docsfiles)",
+  "gate_text_truncated": false,
+  "command_shape": "export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git fetch -q github; git log --oneline 1f534ab..github/main; git diff --name-only 1f534ab github/main > /tmp/mainfiles; git diff --name-only 1f534ab 80e1399 > /tmp/docsfiles; echo \"--- main-advance files:\"; cat /tmp/mainfiles | sed 's#/.*##' | sort | uniq -c; echo \"--- overlap:\"; comm -12 <(sort /tmp/mainfiles) <(sort /tmp/docsfiles)",
+  "escalated_at": "2026-12-16T17:42:11.057Z",
+  "due": "2026-12-16T17:42:12.743Z",
+  "fired_at": "2026-12-16T17:42:12.744Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/49030d9b-ab82-40d2-97b3-e84d50fc9ae4",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/49030d9b-ab82-40d2-97b3-e84d50fc9ae4 gate toolu_01XpsqrFo1NmX2ZpuD9BnpJG (tool-confirmation) turn 98dfb8e4-74de-4827-923f-38bbe3f7f950. opened 2026-12-16T17:42:11.057Z (1s ago). why uncovered: forbidden: ssh. exact gate text:\nexport GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git fetch -q github; git log --oneline 1f534ab..github/main; git diff --name-only 1f534ab github/main > /tmp/mainfiles; git diff --name-only 1f534ab 80e1399 > /tmp/docsfiles; echo \"--- main-advance files:\"; cat /tmp/mainfiles | sed 's#/.*##' | sort | uniq -c; echo \"--- overlap:\"; comm -12 <(sort /tmp/mainfiles) <(sort /tmp/docsfiles)\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/49030d9b-ab82-40d2-97b3-e84d50fc9ae4 --gate toolu_01XpsqrFo1NmX2ZpuD9BnpJG (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
