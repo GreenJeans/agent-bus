@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-53cfde22bb08",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01X3bCexz39W5iw1erT6dFxd",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /workspace",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'\np='traceview/tests/test_library.py'; s=open(p).read()\ns=s.replace('''        for literal in (\"~/workspace\", \"custom-skills/\", \"library/creators\", \"dermatology\", \"andrews\", \"statpearls\"):''','''        for literal in (\"~/workspace\", \"/workspace/\", \"dermatology\", \"andrews\", \"statpearls\", \"simon-willison\"):''')\nopen(p,'w').write(s)\nEOF\ncd traceview/tests && python3 - <<'EOF'\nimport os, shutil, tempfile, sys\nsys.argv=['x']\nimport test_library as T\nfrom traceview import api, library_catalog as LC\ntmp=tempfile.mkdtemp(); root=os.path.join(tmp,'lib'); shutil.copytree(T.LIB_FIX, root)\nif os.path.exists(os.path.join(root,'library-catalog.json')): os.remove(os.path.join(root,'library-catalog.json'))\nT.stamp(root)\ndoc=LC.produce(api.load_config(os.path.join(root,'config.json')), now=T.NOW)\nLC.write_atomic(os.path.join(T.LIB_FIX,'library-catalog.json'), doc)\nprint(doc['counts'])\nEOF\ncd ../.. && python3 -m unittest discover -s traceview/tests -p \"test_library.py\" 2>&1 | tail -40",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'\np='traceview/tests/test_library.py'; s=open(p).read()\ns=s.replace('''        for literal in (\"~/workspace\", \"custom-skills/\", \"library/creators\", \"dermatology\", \"andrews\", \"statpearls\"):''','''        for literal in (\"~/workspace\", \"/workspace/\", \"dermatology\", \"andrews\", \"statpearls\", \"simon-willison\"):''')\nopen(p,'w').write(s)\nEOF\ncd traceview/tests && python3 - <<'EOF'\nimport os, shutil, tempfile, sys\nsys.argv=['x']\nimport test_library as T\nfrom traceview import api, library_catalog as LC\ntmp=tempfile.mkdtemp(); root=os.path.join(tmp,'lib'); shutil.copytree(T.LIB_FIX, root)\nif os.path.exists(os.path.join(root,'library-catalog.json')): os.remove(os.path.join(root,'library-catalog.json'))\nT.stamp(root)\ndoc=LC.produce(api.load_config(os.path.join(root,'config.json')), now=T.NOW)\nLC.write_atomic(os.path.join(T.LIB_FIX,'library-catalog.json'), doc)\nprint(doc['counts'])\nEOF\ncd ../.. && python3 -m unittest discover -s traceview/tests -p \"test_library.py\" 2>&1 | tail -40",
+  "escalated_at": "2026-12-16T19:53:07.734Z",
+  "due": "2026-12-16T19:53:09.149Z",
+  "fired_at": "2026-12-16T19:53:09.151Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_01X3bCexz39W5iw1erT6dFxd (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T19:53:07.734Z (1s ago). why uncovered: path outside workdir: /workspace. exact gate text:\ncd ~/ahpd-spike/work/tv18-library/agent-mesh && python3 - <<'EOF'\np='traceview/tests/test_library.py'; s=open(p).read()\ns=s.replace('''        for literal in (\"~/workspace\", \"custom-skills/\", \"library/creators\", \"dermatology\", \"andrews\", \"statpearls\"):''','''        for literal in (\"~/workspace\", \"/workspace/\", \"dermatology\", \"andrews\", \"statpearls\", \"simon-willison\"):''')\nopen(p,'w').write(s)\nEOF\ncd traceview/tests && python3 - <<'EOF'\nimport os, shutil, tempfile, sys\nsys.argv=['x']\nimport test_library as T\nfrom traceview import api, library_catalog as LC\ntmp=tempfile.mkdtemp(); root=os.path.join(tmp,'lib'); shutil.copytree(T.LIB_FIX, root)\nif os.path.exists(os.path.join(root,'library-catalog.json')): os.remove(os.path.join(root,'library-catalog.json'))\nT.stamp(root)\ndoc=LC.produce(api.load_config(os.path.join(root,'config.json')), now=T.NOW)\nLC.write_atomic(os.path.join(T.LIB_FIX,'library-catalog.json'), doc)\nprint(doc['counts'])\nEOF\ncd ../.. && python3 -m unittest discover -s traceview/tests -p \"test_library.py\" 2>&1 | tail -40\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01X3bCexz39W5iw1erT6dFxd (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01X3bCexz39W5iw1erT6dFxd",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_01X3bCexz39W5iw1erT6dFxd"
+    }
+  ]
+}
