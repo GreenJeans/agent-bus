@@ -1,0 +1,19 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01E7ocVPew3gNoyuv17y2mAV (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T18:24:59.051Z (2s ago). why uncovered: command not in envelope: set. exact gate text:
+set -e; G=~/ahpd-spike/g0; mkdir -p $G/probe $G/home $G/claude-config $G/claude-own-config $G/bots $G/work $G/xdg/ahpd; chmod 700 $G/home $G/xdg
+# own connection token (root)
+umask 077; [ -f $G/token.txt ] || (head -c 32 /dev/urandom | base64 | tr -d '/+=\n' | head -c 40 > $G/token.txt); wc -c $G/token.txt
+cat > $G/run-daemon-g0.sh <<'EOF'
+#!/bin/zsh
+# G0 re-run ISOLATED ahpd 0.17.0 instance. Port 9192. Never 9191 / ~/ahpd-spike/xdg.
+G=/Users/tylermorita/ahpd-spike/g0
+cd $G || exit 1
+export XDG_CONFIG_HOME=$G/xdg
+export CLAUDE_CONFIG_DIR=$G/claude-config
+export HOME=$G/home
+export NO_UPDATE_NOTIFIER=1
+exec /opt/homebrew/bin/node $G/node_modules/@ahpd/server/dist/main.js --host 127.0.0.1 --port 9192 \
+  --connection-token-file $G/token.txt --users $G/xdg/ahpd/users.json \
+  --path $G/work --no-update-check "$@"
+EOF
+chmod +x $G/run-daemon-g0.sh; echo ok
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01E7ocVPew3gNoyuv17y2mAV (keyed ticket)

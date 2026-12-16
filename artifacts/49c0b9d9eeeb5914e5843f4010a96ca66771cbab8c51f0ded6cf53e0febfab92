@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-2ab670c6f79e",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01E7ocVPew3gNoyuv17y2mAV",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: set",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "set -e; G=~/ahpd-spike/g0; mkdir -p $G/probe $G/home $G/claude-config $G/claude-own-config $G/bots $G/work $G/xdg/ahpd; chmod 700 $G/home $G/xdg\n# own connection token (root)\numask 077; [ -f $G/token.txt ] || (head -c 32 /dev/urandom | base64 | tr -d '/+=\\n' | head -c 40 > $G/token.txt); wc -c $G/token.txt\ncat > $G/run-daemon-g0.sh <<'EOF'\n#!/bin/zsh\n# G0 re-run ISOLATED ahpd 0.17.0 instance. Port 9192. Never 9191 / ~/ahpd-spike/xdg.\nG=/Users/tylermorita/ahpd-spike/g0\ncd $G || exit 1\nexport XDG_CONFIG_HOME=$G/xdg\nexport CLAUDE_CONFIG_DIR=$G/claude-config\nexport HOME=$G/home\nexport NO_UPDATE_NOTIFIER=1\nexec /opt/homebrew/bin/node $G/node_modules/@ahpd/server/dist/main.js --host 127.0.0.1 --port 9192 \\\n  --connection-token-file $G/token.txt --users $G/xdg/ahpd/users.json \\\n  --path $G/work --no-update-check \"$@\"\nEOF\nchmod +x $G/run-daemon-g0.sh; echo ok",
+  "gate_text_truncated": false,
+  "command_shape": "set -e; G=~/ahpd-spike/g0; mkdir -p $G/probe $G/home $G/claude-config $G/claude-own-config $G/bots $G/work $G/xdg/ahpd; chmod 700 $G/home $G/xdg\n# own connection token (root)\numask 077; [ -f $G/token.txt ] || (head -c 32 /dev/urandom | base64 | tr -d '/+=\\n' | head -c 40 > $G/token.txt); wc -c $G/token.txt\ncat > $G/run-daemon-g0.sh <<'EOF'\n#!/bin/zsh\n# G0 re-run ISOLATED ahpd 0.17.0 instance. Port 9192. Never 9191 / ~/ahpd-spike/xdg.\nG=/Users/tylermorita/ahpd-spike/g0\ncd $G || exit 1\nexport XDG_CONFIG_HOME=$G/xdg\nexport CLAUDE_CONFIG_DIR=$G/claude-config\nexport HOME=$G/home\nexport NO_UPDATE_NOTIFIER=1\nexec /opt/homebrew/bin/node $G/node_modules/@ahpd/server/dist/main.js --host 127.0.0.1 --port 9192 \\\n  --connection-token-file $G/token.txt --users $G/xdg/ahpd/users.json \\\n  --path $G/work --no-update-check \"$@\"\nEOF\nchmod +x $G/run-daemon-g0.sh; echo ok",
+  "escalated_at": "2026-12-16T18:24:59.051Z",
+  "due": "2026-12-16T18:25:01.918Z",
+  "fired_at": "2026-12-16T18:25:01.919Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01E7ocVPew3gNoyuv17y2mAV (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T18:24:59.051Z (2s ago). why uncovered: command not in envelope: set. exact gate text:\nset -e; G=~/ahpd-spike/g0; mkdir -p $G/probe $G/home $G/claude-config $G/claude-own-config $G/bots $G/work $G/xdg/ahpd; chmod 700 $G/home $G/xdg\n# own connection token (root)\numask 077; [ -f $G/token.txt ] || (head -c 32 /dev/urandom | base64 | tr -d '/+=\\n' | head -c 40 > $G/token.txt); wc -c $G/token.txt\ncat > $G/run-daemon-g0.sh <<'EOF'\n#!/bin/zsh\n# G0 re-run ISOLATED ahpd 0.17.0 instance. Port 9192. Never 9191 / ~/ahpd-spike/xdg.\nG=/Users/tylermorita/ahpd-spike/g0\ncd $G || exit 1\nexport XDG_CONFIG_HOME=$G/xdg\nexport CLAUDE_CONFIG_DIR=$G/claude-config\nexport HOME=$G/home\nexport NO_UPDATE_NOTIFIER=1\nexec /opt/homebrew/bin/node $G/node_modules/@ahpd/server/dist/main.js --host 127.0.0.1 --port 9192 \\\n  --connection-token-file $G/token.txt --users $G/xdg/ahpd/users.json \\\n  --path $G/work --no-update-check \"$@\"\nEOF\nchmod +x $G/run-daemon-g0.sh; echo ok\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01E7ocVPew3gNoyuv17y2mAV (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
