@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-141c5289f235",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01WcSWkLckg3hfprsAjn7apS",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: (npm",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv14-panel/repo && export PATH=/opt/homebrew/bin:$PATH && mkdir -p ../logs && (npm ci --prefix mcp-servers/agent-mesh > ../logs/npm-ci.log 2>&1; npm test > ../logs/baseline-npm-test.log 2>&1; echo \"EXIT $?\" >> ../logs/baseline-npm-test.log) ; tail -5 ../logs/npm-ci.log",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv14-panel/repo && export PATH=/opt/homebrew/bin:$PATH && mkdir -p ../logs && (npm ci --prefix mcp-servers/agent-mesh > ../logs/npm-ci.log 2>&1; npm test > ../logs/baseline-npm-test.log 2>&1; echo \"EXIT $?\" >> ../logs/baseline-npm-test.log) ; tail -5 ../logs/npm-ci.log",
+  "escalated_at": "2026-12-16T20:12:34.362Z",
+  "due": "2026-12-16T20:12:35.802Z",
+  "fired_at": "2026-12-16T20:12:35.804Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01WcSWkLckg3hfprsAjn7apS (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T20:12:34.362Z (1s ago). why uncovered: command not in envelope: (npm. exact gate text:\ncd ~/ahpd-spike/work/tv14-panel/repo && export PATH=/opt/homebrew/bin:$PATH && mkdir -p ../logs && (npm ci --prefix mcp-servers/agent-mesh > ../logs/npm-ci.log 2>&1; npm test > ../logs/baseline-npm-test.log 2>&1; echo \"EXIT $?\" >> ../logs/baseline-npm-test.log) ; tail -5 ../logs/npm-ci.log\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01WcSWkLckg3hfprsAjn7apS (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
