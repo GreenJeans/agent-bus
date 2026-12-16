@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-43b4ef0278d4",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01D5ZvxaF4jnbv7epjZb5uDG",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c611a153-15c5-4d2f-b84e-f17c61b16577"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git fetch -q origin && git ls-remote origin refs/heads/main refs/heads/build/tv18-library-section && git log --oneline c5476d2..origin/build/tv18-library-section && git diff --stat 4651e94 ae07a0b | tail -15 && git show \"ae07a0b:tools/traceview-e2e/harness.config.ts\" | grep -n \"name: 'library'\" && git merge-tree --write-tree --name-only c5476d2 ae07a0b | tail -8",
+  "gate_text_truncated": false,
+  "command_shape": "export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git fetch -q origin && git ls-remote origin refs/heads/main refs/heads/build/tv18-library-section && git log --oneline c5476d2..origin/build/tv18-library-section && git diff --stat 4651e94 ae07a0b | tail -15 && git show \"ae07a0b:tools/traceview-e2e/harness.config.ts\" | grep -n \"name: 'library'\" && git merge-tree --write-tree --name-only c5476d2 ae07a0b | tail -8",
+  "escalated_at": "2026-12-16T20:52:57.665Z",
+  "due": "2026-12-16T20:53:00.522Z",
+  "fired_at": "2026-12-16T20:53:00.523Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 gate toolu_01D5ZvxaF4jnbv7epjZb5uDG (tool-confirmation) turn c611a153-15c5-4d2f-b84e-f17c61b16577. opened 2026-12-16T20:52:57.665Z (2s ago). why uncovered: forbidden: ssh. exact gate text:\nexport GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git fetch -q origin && git ls-remote origin refs/heads/main refs/heads/build/tv18-library-section && git log --oneline c5476d2..origin/build/tv18-library-section && git diff --stat 4651e94 ae07a0b | tail -15 && git show \"ae07a0b:tools/traceview-e2e/harness.config.ts\" | grep -n \"name: 'library'\" && git merge-tree --write-tree --name-only c5476d2 ae07a0b | tail -8\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 --gate toolu_01D5ZvxaF4jnbv7epjZb5uDG (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01D5ZvxaF4jnbv7epjZb5uDG",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 --gate toolu_01D5ZvxaF4jnbv7epjZb5uDG"
+    }
+  ]
+}
