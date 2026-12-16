@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-2a3caeedc4a2",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/d823644c-5d67-445e-ae81-59cb072c9990",
+    "turnId": "f5b2a964-7081-498b-8775-4332d212c151",
+    "gateId": "toolu_01NtezQk7TVnnuRWSUMNRTk7",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "sed -n '227220,227245p' ~/ahpd-spike/daemon-launchd.log | grep -v \"ahp-devtunnel-cli-.*\\(connected\\|went away\\)\" | cut -c1-500; F=~/ahpd-spike/xdg/ahpd/sessions/8a3aacc4-c4a1-4a11-9324-c1baf422dfc0.json; ls -la $F 2>&1 | tail -1; grep -o '\"provider\":\"[^\"]*\"' $F 2>/dev/null; grep -o '.\\{0,80\\}ANTIGRAVITY.\\{0,160\\}\\|.\\{0,60\\}sendFailed.\\{0,200\\}\\|.\\{0,40\\}\"error\".\\{0,300\\}' $F 2>/dev/null | head -5",
+  "escalated_at": "2026-12-16T09:33:21.610Z",
+  "due": "2026-12-16T09:33:21.610Z",
+  "fired_at": "2026-12-16T09:33:21.648Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01NtezQk7TVnnuRWSUMNRTk7 (tool-confirmation) on ahp-session:/d823644c-5d67-445e-ae81-59cb072c9990 turn f5b2a964-7081-498b-8775-4332d212c151. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-2a3caeedc4a2 --by <hand>. command: sed -n '227220,227245p' ~/ahpd-spike/daemon-launchd.log | grep -v \"ahp-devtunnel-cli-.*\\(connected\\|went away\\)\" | cut -c1-500; F=~/ahpd-spike/xdg/ahpd/sessions/8a3aacc4-c4a1-4a11-9324-c1baf422dfc0.js",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
