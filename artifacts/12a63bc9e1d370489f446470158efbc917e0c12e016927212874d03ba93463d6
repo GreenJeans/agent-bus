@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-82850457070b",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887",
+    "turnId": "6e2662d3-7385-4908-a225-9d910dcc880b",
+    "gateId": "toolu_0184pxuQVFdMgLLKSeDHWG1h",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "echo \"== leg log\"; tail -n +4 leg-state/leg-log.jsonl; echo \"== leg out (uncovered)\"; grep gate_uncovered leg-out/leg-events.jsonl; echo \"== router-log\"; grep -v standing-answer-receipt router-state/router-log.jsonl; echo \"== effects\"; cat router-state/effects.jsonl; echo \"== gate-effect-send drops\"; G=$(grep -o '\"gu-[0-9a-f]*\"' router-state/router-log.jsonl | head -1 | tr -d '\"'); echo xid=$G; ls -d ~/workspace/outbox/*/*$G* ~/workspace/outbox/*/.collected/*$G* 2>/dev/null; echo \"== attend feed",
+  "escalated_at": "2026-12-16T08:43:56.718Z",
+  "due": "2026-12-16T08:43:56.718Z",
+  "fired_at": "2026-12-16T08:43:56.768Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_0184pxuQVFdMgLLKSeDHWG1h (tool-confirmation) on ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887 turn 6e2662d3-7385-4908-a225-9d910dcc880b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-82850457070b --by <hand>. command: echo \"== leg log\"; tail -n +4 leg-state/leg-log.jsonl; echo \"== leg out (uncovered)\"; grep gate_uncovered leg-out/leg-events.jsonl; echo \"== router-log\"; grep -v standing-answer-receipt router-state/r",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
