@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 gate toolu_01WRc1jHDB6NH4cZWpfNemDB (tool-confirmation) turn 1998ddbc-b115-471d-8e9c-7057f31e8252. opened 2026-12-16T19:15:47.765Z (1s ago). why uncovered: path outside workdir: /ahpd-spike/work/tv11-reconcile/live. exact gate text:\nW=~/ahpd-spike/work/tv11-reconcile/live; python3 -m traceview.cli render --help | head; python3 -m traceview.cli render --config $W/live-config.json --json > $W/live-doc.json; echo EXIT=$?; python3 - <<EOF\nimport json\nd=json.load(open(\"$W/live-doc.json\"))\nfor r in d[\"entities\"]:\n    if r[\"kind\"]!=\"room\": continue\n    rm=r[\"room\"]\n    print(\"ROOM\", r[\"entity\"], \"| state\", r[\"state\"], \"|\", r.get(\"reason\") or r.get(\"detail\") or \"\")\n    print(\"  record_state\", rm[\"record_state\"], \"| turns\", rm[\"turns\"], \"| roster_events\", rm[\"roster_events\"], \"| outcome\", (rm.get(\"outcome\") or {}).get(\"kind\"))\n    ah={p[\"slot\"]:p for p in (r.get(\"ahp\") or {}).get(\"sessions\") or []}\n    for q in rm[\"participants\"]:\n        p=ah.get(q[\"seat\"]) or {}\n        print(\"  seat %-26s roles=%s state=%s turns=%d session_uri=%s | AHP: follow=%s owner=%s/%s turn_state=%s last_turn_at=%s\" % (\n            q[\"seat\"], \",\".join(q[\"roles\"]), q[\"state\"], len(q[\"turns\"]), q[\"session_uri\"],\n            p.get(\"follow\"), (p.get(\"owner\") or {}).get(\"basis\"), (p.get(\"owner\") or {}).get(\"detail\"), p.get(\"turn_state\"), p.get(\"last_turn_at\")))\n    print(\"  ahp: open_gates\", (r.get(\"ahp\") or {}).get(\"open_gates\"), \"history\", (r.get(\"ahp\") or {}).get(\"history\"), \"| activity events\", len(r.get(\"activity\") or []))\nEOF\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_01WRc1jHDB6NH4cZWpfNemDB (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-b68158983665",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T19:15:47.765Z",
+  "due": "2026-12-16T19:15:49.035Z",
+  "fired_at": "2026-12-16T19:15:49.038Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01WRc1jHDB6NH4cZWpfNemDB",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "1998ddbc-b115-471d-8e9c-7057f31e8252"
+  },
+  "question": "Answer this uncovered gate? toolu_01WRc1jHDB6NH4cZWpfNemDB",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_01WRc1jHDB6NH4cZWpfNemDB"
+    }
+  ]
+}
