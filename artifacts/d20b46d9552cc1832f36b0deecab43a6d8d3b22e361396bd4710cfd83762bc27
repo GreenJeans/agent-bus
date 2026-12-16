@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-7fb07b6aa082",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/d823644c-5d67-445e-ae81-59cb072c9990",
+    "turnId": "79677a86-9998-482f-97c2-ff2415d7cde1",
+    "gateId": "toolu_01A1LqZpAGWo16bEr6PbBAAj",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/rb1-gemini-adapter/agent-mesh/mcp-servers/agent-mesh && grep -n \"export function mutateSeat\" -A3 src/seat-registry.ts | head -5; node --test tests/seat-family.test.mjs 2>&1 | grep -E \"^\u2714|^\u2716|^\u2139 (pass|fail)|Error|expected|actual\" | head -30",
+  "escalated_at": "2026-12-16T08:23:50.985Z",
+  "due": "2026-12-16T08:23:50.985Z",
+  "fired_at": "2026-12-16T08:23:51.020Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01A1LqZpAGWo16bEr6PbBAAj (tool-confirmation) on ahp-session:/d823644c-5d67-445e-ae81-59cb072c9990 turn 79677a86-9998-482f-97c2-ff2415d7cde1. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-7fb07b6aa082 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/rb1-gemini-adapter/agent-mesh/mcp-servers/agent-mesh && grep -n \"export function mutateSeat\" -A3 src/seat-registry.ts | head -5; node --test t",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
