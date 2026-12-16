@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-e813a967ff34",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_018wAbjejY4j22yY6dGkBSKL",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "1998ddbc-b115-471d-8e9c-7057f31e8252"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ../..",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; cd ../.. && sed -n 1,20p package.json; npm ci --silent 2>&1|tail -2; npm run test:docs > /tmp/tv11r-docs.log 2>&1; echo EXIT=$?; tail -9 /tmp/tv11r-docs.log",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; cd ../.. && sed -n 1,20p package.json; npm ci --silent 2>&1|tail -2; npm run test:docs > /tmp/tv11r-docs.log 2>&1; echo EXIT=$?; tail -9 /tmp/tv11r-docs.log",
+  "escalated_at": "2026-12-16T18:33:15.827Z",
+  "due": "2026-12-16T18:33:22.658Z",
+  "fired_at": "2026-12-16T18:33:22.660Z",
+  "age_s": 6,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 gate toolu_018wAbjejY4j22yY6dGkBSKL (tool-confirmation) turn 1998ddbc-b115-471d-8e9c-7057f31e8252. opened 2026-12-16T18:33:15.827Z (6s ago). why uncovered: path outside workdir: ../... exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; cd ../.. && sed -n 1,20p package.json; npm ci --silent 2>&1|tail -2; npm run test:docs > /tmp/tv11r-docs.log 2>&1; echo EXIT=$?; tail -9 /tmp/tv11r-docs.log\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_018wAbjejY4j22yY6dGkBSKL (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
