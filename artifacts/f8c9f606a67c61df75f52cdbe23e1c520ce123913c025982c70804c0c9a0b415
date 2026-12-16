@@ -1,0 +1,6 @@
+escalated gate toolu_01LJMAmvX1gFc1DDWUc88nvf (tool-confirmation) on ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 turn 1998ddbc-b115-471d-8e9c-7057f31e8252. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-255f6ba2af73 --by <hand>. command: python3 - <<'EOF'
+import re
+p='traceview/collectors.py'
+s=open(p).read()
+pat=re.compile(r'<<<<<<< HEAD\n(.*?)=======\n(.*?)>>>>>>> [^\n]*\n', re.S)
+blocks=pat.findall(s); assert len(blocks)==1, len(bl
