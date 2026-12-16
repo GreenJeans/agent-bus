@@ -1,0 +1,5 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/b3176104-c664-4387-8adb-a9250b6b48f7 gate toolu_014gb7xmCa644jEdayee8M8p (tool-confirmation) turn 7407e656-f133-48d4-bd71-5ff3d0703e1c. opened 2026-12-16T19:16:08.955Z (1s ago). why uncovered: forbidden: node -e. exact gate text:
+cd ~/ahpd-spike/work/codex-proof && export PATH=/opt/homebrew/bin:$PATH && node -e '
+const s=require("./tools/session-state-final.json"); console.log(JSON.stringify({config:s.config,customizations:s.customizations},null,0).slice(0,3000));
+const c=require("./tools/chat-state-final.json"); console.log("chat keys:",Object.keys(c).join(","), JSON.stringify(c.config??null).slice(0,800)); const t=c.turns[0]; console.log("turn keys:",Object.keys(t).join(","), JSON.stringify({model:t.model,usage:t.usage}));' ; node tools/root-read.mjs | tail -20 | cut -c1-400; ls OUTPUT.md 2>&1; shasum -a 256 tools/*.json tools/*.log descriptor.json INPUT.md
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b3176104-c664-4387-8adb-a9250b6b48f7 --gate toolu_014gb7xmCa644jEdayee8M8p (keyed ticket)
