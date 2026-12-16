@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 gate toolu_01ScqkcUgk8x6zB6C9FkgpMy (tool-confirmation) turn e4a32c27-52d2-4314-b7c1-6da241636699. opened 2026-12-16T20:27:05.881Z (4s ago). why uncovered: command not in envelope: import. exact gate text:\ncd ~/ahpd-spike/work/tv15-render/repo/tools/traceview-e2e && export PATH=/opt/homebrew/bin:$PATH && cat > .clip.mjs <<'EOF'\nimport { chromium } from '@playwright/test';\nconst [,, file, outp, y, h, sel] = process.argv;\nconst b = await chromium.launch();\nconst p = await b.newPage({ viewport: { width: 1280, height: 900 } });\nawait p.goto('file://' + file);\nlet top = Number(y);\nif (sel) top = await p.evaluate((s) => document.querySelector(s).getBoundingClientRect().top + scrollY, sel);\nawait p.screenshot({ path: outp, fullPage: true, clip: { x: 0, y: top, width: 1280, height: Number(h) } });\nawait b.close();\nEOF\nnode .clip.mjs ~/ahpd-spike/work/tv15-render/scratch/ahp.html ~/ahpd-spike/work/tv15-render/scratch/c1.png 0 900\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_01ScqkcUgk8x6zB6C9FkgpMy (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-d77cdd22e076",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T20:27:05.881Z",
+  "due": "2026-12-16T20:27:10.063Z",
+  "fired_at": "2026-12-16T20:27:10.068Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01ScqkcUgk8x6zB6C9FkgpMy",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4a32c27-52d2-4314-b7c1-6da241636699"
+  },
+  "question": "Answer this uncovered gate? toolu_01ScqkcUgk8x6zB6C9FkgpMy",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_01ScqkcUgk8x6zB6C9FkgpMy"
+    }
+  ]
+}
