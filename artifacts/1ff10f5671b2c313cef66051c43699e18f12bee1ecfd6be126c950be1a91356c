@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-225fd8e3490f",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01DesaVm7sdH4CqKgZ2M5QXx",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "grep 55e45b91 ~/workspace/gate-answer-leg/out/leg-events.jsonl | tail -3 | python3 -c \"\nimport sys,json\nfor l in sys.stdin:\n  d=json.loads(l); print(d['type'], d.get('gate_text_source'), repr(d.get('gate_text','')[:150]), d.get('reason','')[:100])\"",
+  "gate_text_truncated": false,
+  "command_shape": "grep 55e45b91 ~/workspace/gate-answer-leg/out/leg-events.jsonl | tail -3 | python3 -c \"\nimport sys,json\nfor l in sys.stdin:\n  d=json.loads(l); print(d['type'], d.get('gate_text_source'), repr(d.get('gate_text','')[:150]), d.get('reason','')[:100])\"",
+  "escalated_at": "2026-12-16T20:51:07.816Z",
+  "due": "2026-12-16T20:51:10.692Z",
+  "fired_at": "2026-12-16T20:51:10.693Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01DesaVm7sdH4CqKgZ2M5QXx (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T20:51:07.816Z (2s ago). why uncovered: forbidden: python3 -c. exact gate text:\ngrep 55e45b91 ~/workspace/gate-answer-leg/out/leg-events.jsonl | tail -3 | python3 -c \"\nimport sys,json\nfor l in sys.stdin:\n  d=json.loads(l); print(d['type'], d.get('gate_text_source'), repr(d.get('gate_text','')[:150]), d.get('reason','')[:100])\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01DesaVm7sdH4CqKgZ2M5QXx (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
