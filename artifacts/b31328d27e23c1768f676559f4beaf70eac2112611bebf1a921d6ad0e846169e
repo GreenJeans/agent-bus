@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-7344cebf20c3",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+    "turnId": "1998ddbc-b115-471d-8e9c-7057f31e8252",
+    "gateId": "toolu_01ETeBzSBgrCuAmBMsMjHvtU",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git status --short | grep -v \"^[AMRD] \" ; git -c core.editor=true cherry-pick --continue >/dev/null 2>&1 || true; git log -1 --format=%H; git commit --amend -q -F - <<'EOF'\nF-TV-11 x F-TV-12 reconcile: AHP read client on the convene-record/0 rooms model (+ F-TV-16)\n\nCherry-pick of 9d030f1 (build/tv11-ahp-client), resolved onto main's\nF-TV-12 rooms model (convene-record/0):\n\n- collectors: tv12's rooms collector kept (roster_as_opened by seat,\n  turns[] fold via turn_made(), roster_events as a cou",
+  "escalated_at": "2026-12-16T19:25:38.745Z",
+  "due": "2026-12-16T19:25:38.745Z",
+  "fired_at": "2026-12-16T19:25:38.808Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01ETeBzSBgrCuAmBMsMjHvtU (tool-confirmation) on ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 turn 1998ddbc-b115-471d-8e9c-7057f31e8252. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-7344cebf20c3 --by <hand>. command: git status --short | grep -v \"^[AMRD] \" ; git -c core.editor=true cherry-pick --continue >/dev/null 2>&1 || true; git log -1 --format=%H; git commit --amend -q -F - <<'EOF'\nF-TV-11 x F-TV-12 reconcile",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
