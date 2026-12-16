@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-77e493a3ef7b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01GZhMWL8dv8u8bwTV7EZ4Ut",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "3a7c9b90-68f8-4eab-8ea3-46a63e8964b6"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "git subcommand not in envelope: checkout",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH && git checkout -q main && git status -sb | head -2 && python3 -m unittest discover -s traceview/tests 2>&1 | tail -4; grep -n '\"test' package.json mcp-servers/agent-mesh/package.json | head",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && git checkout -q main && git status -sb | head -2 && python3 -m unittest discover -s traceview/tests 2>&1 | tail -4; grep -n '\"test' package.json mcp-servers/agent-mesh/package.json | head",
+  "escalated_at": "2026-12-16T20:34:09.146Z",
+  "due": "2026-12-16T20:34:12.249Z",
+  "fired_at": "2026-12-16T20:34:12.251Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 gate toolu_01GZhMWL8dv8u8bwTV7EZ4Ut (tool-confirmation) turn 3a7c9b90-68f8-4eab-8ea3-46a63e8964b6. opened 2026-12-16T20:34:09.146Z (3s ago). why uncovered: git subcommand not in envelope: checkout. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH && git checkout -q main && git status -sb | head -2 && python3 -m unittest discover -s traceview/tests 2>&1 | tail -4; grep -n '\"test' package.json mcp-servers/agent-mesh/package.json | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 --gate toolu_01GZhMWL8dv8u8bwTV7EZ4Ut (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
