@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-a440011d5a3b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01H4xo5wMasxxbTD2SWf8N4y",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "a6a27689-dee3-4c1e-b5cf-9707ea66decf"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: git reset",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "git checkout -- tools/traceview-e2e/evidence && git log --oneline 1f534ab..github/main && git diff --stat 1f534ab github/main | tail -3 && git reset -q --hard github/main && git merge --no-ff github/build/tv11-ahp-client -m \"Merge branch 'build/tv11-ahp-client' (F-TV-11 AHP read client + F-TV-13)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" 2>&1 | grep -iE 'conflict|Automatic|Merge made' ; git status --short | head; git log --oneline -1",
+  "gate_text_truncated": false,
+  "command_shape": "git checkout -- tools/traceview-e2e/evidence && git log --oneline 1f534ab..github/main && git diff --stat 1f534ab github/main | tail -3 && git reset -q --hard github/main && git merge --no-ff github/build/tv11-ahp-client -m \"Merge branch 'build/tv11-ahp-client' (F-TV-11 AHP read client + F-TV-13)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" 2>&1 | grep -iE 'conflict|Automatic|Merge made' ; git status --short | head; git log --oneline -1",
+  "escalated_at": "2026-12-16T17:44:16.682Z",
+  "due": "2026-12-16T17:44:18.189Z",
+  "fired_at": "2026-12-16T17:44:18.193Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417 gate toolu_01H4xo5wMasxxbTD2SWf8N4y (tool-confirmation) turn a6a27689-dee3-4c1e-b5cf-9707ea66decf. opened 2026-12-16T17:44:16.682Z (1s ago). why uncovered: forbidden: git reset. exact gate text:\ngit checkout -- tools/traceview-e2e/evidence && git log --oneline 1f534ab..github/main && git diff --stat 1f534ab github/main | tail -3 && git reset -q --hard github/main && git merge --no-ff github/build/tv11-ahp-client -m \"Merge branch 'build/tv11-ahp-client' (F-TV-11 AHP read client + F-TV-13)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" 2>&1 | grep -iE 'conflict|Automatic|Merge made' ; git status --short | head; git log --oneline -1\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417 --gate toolu_01H4xo5wMasxxbTD2SWf8N4y (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
