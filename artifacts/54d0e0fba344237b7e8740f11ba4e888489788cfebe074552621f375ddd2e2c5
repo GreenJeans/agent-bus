@@ -1,0 +1,14 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01QzRwcUjXbWbfimLdTV46A3 (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T19:20:01.279Z (2s ago). why uncovered: command substitution. exact gate text:
+cd ~/ahpd-spike/g0/probe && cat > chats.mjs <<'EOF'
+import { connect, out } from './ahp.mjs';
+const [who, ...sessions] = process.argv.slice(2);
+const c = await connect(who, { log: null });
+for (const s of sessions) {
+  try { const r = await c.call('subscribe', { channel: s }); const st = r.snapshot.state;
+    out(s, { title: st.title, owner: st._meta?.['ahpd.owner'], bot: st._meta?.['ahpd.bot'], actsFor: st._meta?.['ahpd.actsFor'], chats: st.chats.map(x => ({ r: x.resource, title: x.title, origin: x.origin?.kind })) });
+  } catch (e) { out(`${s} ERR`, e.message); }
+}
+process.exit(0);
+EOF
+/opt/homebrew/bin/node chats.mjs tyler ahp-session:/e4816106-e41b-4851-87e2-5fe3cc3bd099 ahp-session:/973e3736-a66f-4938-bd9e-f933020e80b2 2>&1
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01QzRwcUjXbWbfimLdTV46A3 (keyed ticket)
