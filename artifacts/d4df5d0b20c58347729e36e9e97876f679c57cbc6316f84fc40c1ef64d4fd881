@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-f918726691f3",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/8f8e9a3c-11fb-4300-bf30-e82fac4ebb0b",
+    "turnId": "c937cfbd-5f7a-4590-a3aa-b49f109e7cee",
+    "gateId": "toolu_01AjNqbzQ5yAudLvVMyeiTuF",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/traceview-skin11/repo; python3 - <<'EOF'\np='traceview/README.md'; s=open(p).read()\nold=s[s.index(\"- `/` returns the dashboard\"):s.index(\"To refresh it, reload the page.\")+len(\"To refresh it, reload the page.\")]\nnew=(\"- `/` returns the dashboard (`text/html`). Under the title, a freshness line gives each enabled source's name and the age of the data behind it (`data_age_s`), flagged `STALE` past 15 minutes. The `page generated` stamp below it is render time, ",
+  "escalated_at": "2026-12-15T23:57:29.793Z",
+  "due": "2026-12-16T00:02:29.793Z",
+  "fired_at": "2026-12-16T00:02:29.795Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01AjNqbzQ5yAudLvVMyeiTuF (tool-confirmation) on ahp-session:/8f8e9a3c-11fb-4300-bf30-e82fac4ebb0b turn c937cfbd-5f7a-4590-a3aa-b49f109e7cee. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-f918726691f3 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/traceview-skin11/repo; python3 - <<'EOF'\np='traceview/README.md'; s=open(p).read()\nold=s[s.index(\"- `/` returns the dashboard\"):s.index(\"To refresh it, reload the",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
