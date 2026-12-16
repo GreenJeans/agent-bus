@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-3068a39cd80c",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105",
+    "turnId": "b1b32a26-c22d-4610-bcc0-5961c0de7476",
+    "gateId": "toolu_0122cf33kfcsWFvCwnSViedf",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git ls-tree 7d6b1f0 --name-only | grep -i done; git merge --no-ff --no-edit -m \"Merge branch 'build/gate-event-leg' (F-GATE-DWELL-AHPD-LEG: gate event leg + GR3 hardening + live wiring)\" 5d2e0b3 2>&1 | tail -20; git log --oneline -1; git status --short | head",
+  "escalated_at": "2026-12-16T11:08:08.290Z",
+  "due": "2026-12-16T11:13:08.290Z",
+  "fired_at": "2026-12-16T11:13:08.292Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_0122cf33kfcsWFvCwnSViedf (tool-confirmation) on ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105 turn b1b32a26-c22d-4610-bcc0-5961c0de7476. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-3068a39cd80c --by <hand>. command: git ls-tree 7d6b1f0 --name-only | grep -i done; git merge --no-ff --no-edit -m \"Merge branch 'build/gate-event-leg' (F-GATE-DWELL-AHPD-LEG: gate event leg + GR3 hardening + live wiring)\" 5d2e0b3 2>&1 ",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
