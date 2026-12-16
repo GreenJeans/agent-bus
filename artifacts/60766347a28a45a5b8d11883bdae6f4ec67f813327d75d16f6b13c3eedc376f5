@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-7ceee6ea69e5",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+    "turnId": "e4a32c27-52d2-4314-b7c1-6da241636699",
+    "gateId": "toolu_01Eb7WBRxbvH21ncA951jHfm",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "set -e; L=~/ahpd-spike/work/tv15-render/live; mkdir -p $L; S=\"$HOME/Library/Application Support/ahp-devtunnel-cli\"; T=$(mktemp -d /tmp/tv15-ahphome.XXXX); chmod 700 $T; cp \"$S/.spawn-ledger.jsonl\" \"$S/attend-policy.json\" $T/ 2>/dev/null || true; ls -la $T\npython3 - <<EOF\nimport json\nc=json.load(open('/Users/tylermorita/ahpd-spike/work/tv11-reconcile/live/live-config.json'))\nc['_note']='F-TV-15 render live proof: the REAL convene-records root + a fresh read-only AHP snapshot.'\nc['deployment']='tv",
+  "escalated_at": "2026-12-16T20:47:14.558Z",
+  "due": "2026-12-16T20:47:14.558Z",
+  "fired_at": "2026-12-16T20:47:14.642Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Eb7WBRxbvH21ncA951jHfm (tool-confirmation) on ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 turn e4a32c27-52d2-4314-b7c1-6da241636699. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-7ceee6ea69e5 --by <hand>. command: set -e; L=~/ahpd-spike/work/tv15-render/live; mkdir -p $L; S=\"$HOME/Library/Application Support/ahp-devtunnel-cli\"; T=$(mktemp -d /tmp/tv15-ahphome.XXXX); chmod 700 $T; cp \"$S/.spawn-ledger.jsonl\" \"$S",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
