@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-f45bf259cef7",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01JayRjED1mCJRpJ6DBEE1kR",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "1998ddbc-b115-471d-8e9c-7057f31e8252"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; python3 -m unittest discover -s traceview/tests 2>&1 | tail -3; cd tools/traceview-e2e && npx playwright test > /tmp/tv11r-pw.log 2>&1; echo PW_EXIT=$?; tail -4 /tmp/tv11r-pw.log; python3 -c \"\nimport json;d=json.load(open('evidence/run-results.json'));print(d.get('stats'))\"; cat evidence/console-errors.json; git status --short evidence",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; python3 -m unittest discover -s traceview/tests 2>&1 | tail -3; cd tools/traceview-e2e && npx playwright test > /tmp/tv11r-pw.log 2>&1; echo PW_EXIT=$?; tail -4 /tmp/tv11r-pw.log; python3 -c \"\nimport json;d=json.load(open('evidence/run-results.json'));print(d.get('stats'))\"; cat evidence/console-errors.json; git status --short evidence",
+  "escalated_at": "2026-12-16T19:21:25.595Z",
+  "due": "2026-12-16T19:21:27.009Z",
+  "fired_at": "2026-12-16T19:21:27.013Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 gate toolu_01JayRjED1mCJRpJ6DBEE1kR (tool-confirmation) turn 1998ddbc-b115-471d-8e9c-7057f31e8252. opened 2026-12-16T19:21:25.595Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; python3 -m unittest discover -s traceview/tests 2>&1 | tail -3; cd tools/traceview-e2e && npx playwright test > /tmp/tv11r-pw.log 2>&1; echo PW_EXIT=$?; tail -4 /tmp/tv11r-pw.log; python3 -c \"\nimport json;d=json.load(open('evidence/run-results.json'));print(d.get('stats'))\"; cat evidence/console-errors.json; git status --short evidence\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_01JayRjED1mCJRpJ6DBEE1kR (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01JayRjED1mCJRpJ6DBEE1kR",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_01JayRjED1mCJRpJ6DBEE1kR"
+    }
+  ]
+}
