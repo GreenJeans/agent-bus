@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417 gate toolu_015sW8WHEqGMxcS9dHQ7ARof (tool-confirmation) turn a6a27689-dee3-4c1e-b5cf-9707ea66decf. opened 2026-12-16T16:45:34.555Z (2s ago). why uncovered: git subcommand not in envelope: checkout. exact gate text:\ngit checkout -q main && git merge --no-ff github/build/tv11-ahp-client -m \"Merge branch 'build/tv11-ahp-client' (F-TV-11 AHP read client + F-TV-13)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" 2>&1 | tail -3; git log --oneline -1; git diff --stat HEAD^1 HEAD | tail -1; ls; cat package.json | head -30\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417 --gate toolu_015sW8WHEqGMxcS9dHQ7ARof (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-7f95dd4b258d",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T16:45:34.555Z",
+  "due": "2026-12-16T16:45:37.550Z",
+  "fired_at": "2026-12-16T16:45:37.552Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_015sW8WHEqGMxcS9dHQ7ARof",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "a6a27689-dee3-4c1e-b5cf-9707ea66decf"
+  },
+  "question": "Answer this uncovered gate? toolu_015sW8WHEqGMxcS9dHQ7ARof",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417 --gate toolu_015sW8WHEqGMxcS9dHQ7ARof"
+    }
+  ]
+}
