@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-4c7b6a09831a",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5",
+    "turnId": "387b5a7e-ca0a-4fa7-ab50-df7809f090c8",
+    "gateId": "toolu_01NrnWrnJcfy68VJuZAakvao",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "sed -n 94,104p ~/repos/coordinator-board/attend-gate-collector.py; python3 -c \"\nimport json;d=json.load(open('$HOME/ahpd-spike/work/tv11-ahpclient/capture/attend-gates-state.json'));print(list(d['open_gates'])[:1], list(d['cleared_recent'].items())[:1])\"",
+  "escalated_at": "2026-12-16T15:00:16.132Z",
+  "due": "2026-12-16T15:00:16.132Z",
+  "fired_at": "2026-12-16T15:00:16.180Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01NrnWrnJcfy68VJuZAakvao (tool-confirmation) on ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5 turn 387b5a7e-ca0a-4fa7-ab50-df7809f090c8. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-4c7b6a09831a --by <hand>. command: sed -n 94,104p ~/repos/coordinator-board/attend-gate-collector.py; python3 -c \"\nimport json;d=json.load(open('$HOME/ahpd-spike/work/tv11-ahpclient/capture/attend-gates-state.json'));print(list(d['open",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
