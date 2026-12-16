@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-3caac33dcd4b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01L6ihqGohFj8kMUr2hcxKh6",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4a32c27-52d2-4314-b7c1-6da241636699"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'\np='traceview/cli.py'\ns=open(p).read()\na=s.index(\"# ---------------------------------------------------------------- text render\")\nb=s.index(\"def render_text(doc, width=None):\")\ns=s[:a]+\"\"\"# ---------------------------------------------------------------- text render\n\n# fmt_age / why_line are shared with the HTML skin (traceview.skin).\nfrom .skin import REFRESH_S, _clip, fmt_age, render_html, why_line  # noqa: E402,F401\n\n\n\"\"\"+s[b:]\na=s.index(\"# ---------------------------------------------------------------- HTML skin\")\nb=s.index(\"# ---------------------------------------------------------------- HTTP read server\")\ns=s[:a]+\"\"\"# ---------------------------------------------------------------- HTML skin\n#\n# The hosted dashboard lives in traceview.skin (F-TV-15, the adopted render\n# design). Like render_text it is built ONLY from the API document.\n\n\n\"\"\"+s[b:]\ns=s.replace(\"import argparse\\nimport html\\nimport json\\n\",\"import argparse\\nimport json\\n\")\ns=s.replace(\"from urllib.parse import quote, unquote\\n\",\"from urllib.parse import unquote\\n\")\nopen(p,'w').write(s)\nEOF\npython3 -m pyflakes traceview/cli.py traceview/skin.py 2>/dev/null || python3 -c \"import traceview.cli, traceview.skin; print('import ok')\"; python3 -m unittest discover -s traceview/tests 2>&1 | tail -30",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'\np='traceview/cli.py'\ns=open(p).read()\na=s.index(\"# ---------------------------------------------------------------- text render\")\nb=s.index(\"def render_text(doc, width=None):\")\ns=s[:a]+\"\"\"# ---------------------------------------------------------------- text render\n\n# fmt_age / why_line are shared with the HTML skin (traceview.skin).\nfrom .skin import REFRESH_S, _clip, fmt_age, render_html, why_line  # noqa: E402,F401\n\n\n\"\"\"+s[b:]\na=s.index(\"# ---------------------------------------------------------------- HTML skin\")\nb=s.index(\"# ---------------------------------------------------------------- HTTP read server\")\ns=s[:a]+\"\"\"# ---------------------------------------------------------------- HTML skin\n#\n# The hosted dashboard lives in traceview.skin (F-TV-15, the adopted render\n# design). Like render_text it is built ONLY from the API document.\n\n\n\"\"\"+s[b:]\ns=s.replace(\"import argparse\\nimport html\\nimport json\\n\",\"import argparse\\nimport json\\n\")\ns=s.replace(\"from urllib.parse import quote, unquote\\n\",\"from urllib.parse import unquote\\n\")\nopen(p,'w').write(s)\nEOF\npython3 -m pyflakes traceview/cli.py traceview/skin.py 2>/dev/null || python3 -c \"import traceview.cli, traceview.skin; print('import ok')\"; python3 -m unittest discover -s traceview/tests 2>&1 | tail -30",
+  "escalated_at": "2026-12-16T20:19:21.044Z",
+  "due": "2026-12-16T20:19:24.291Z",
+  "fired_at": "2026-12-16T20:19:24.292Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 gate toolu_01L6ihqGohFj8kMUr2hcxKh6 (tool-confirmation) turn e4a32c27-52d2-4314-b7c1-6da241636699. opened 2026-12-16T20:19:21.044Z (3s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'\np='traceview/cli.py'\ns=open(p).read()\na=s.index(\"# ---------------------------------------------------------------- text render\")\nb=s.index(\"def render_text(doc, width=None):\")\ns=s[:a]+\"\"\"# ---------------------------------------------------------------- text render\n\n# fmt_age / why_line are shared with the HTML skin (traceview.skin).\nfrom .skin import REFRESH_S, _clip, fmt_age, render_html, why_line  # noqa: E402,F401\n\n\n\"\"\"+s[b:]\na=s.index(\"# ---------------------------------------------------------------- HTML skin\")\nb=s.index(\"# ---------------------------------------------------------------- HTTP read server\")\ns=s[:a]+\"\"\"# ---------------------------------------------------------------- HTML skin\n#\n# The hosted dashboard lives in traceview.skin (F-TV-15, the adopted render\n# design). Like render_text it is built ONLY from the API document.\n\n\n\"\"\"+s[b:]\ns=s.replace(\"import argparse\\nimport html\\nimport json\\n\",\"import argparse\\nimport json\\n\")\ns=s.replace(\"from urllib.parse import quote, unquote\\n\",\"from urllib.parse import unquote\\n\")\nopen(p,'w').write(s)\nEOF\npython3 -m pyflakes traceview/cli.py traceview/skin.py 2>/dev/null || python3 -c \"import traceview.cli, traceview.skin; print('import ok')\"; python3 -m unittest discover -s traceview/tests 2>&1 | tail -30\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_01L6ihqGohFj8kMUr2hcxKh6 (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
