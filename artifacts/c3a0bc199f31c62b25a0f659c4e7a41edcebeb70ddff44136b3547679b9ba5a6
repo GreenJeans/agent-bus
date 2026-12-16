@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-931f48486995",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01L6xyxztvQo2pYoLFhuG48v",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: kill",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "G=~/ahpd-spike/g0; P=$(cat $G/daemon.pid); ps -p $P -o command= | grep -q \"g0/node_modules/@ahpd/server\" && kill $P; sleep 5\necho \"9192 listeners:\"; lsof -nP -iTCP:9192 -sTCP:LISTEN; echo \"(none above = closed)\"; echo \"g0 node/claude procs:\"; ps -axo pid,command | grep -E \"ahpd-spike/g0/(node_modules|probe)\" | grep -v grep; echo \"(none above = clean)\"; echo \"9191:\"; lsof -nP -iTCP:9191 -sTCP:LISTEN | tail -1\nmkdir -p $G/evidence/store-snapshot && cp -R $G/xdg/ahpd/tasks $G/xdg/ahpd/plans $G/evidence/store-snapshot/ && for b in alpha beta mgr; do mkdir -p $G/evidence/store-snapshot/bots-$b && cp -R $G/xdg/ahpd/bots/$b/private $G/xdg/ahpd/bots/$b/fronts $G/evidence/store-snapshot/bots-$b/ 2>/dev/null; done; ls /Users/tylermorita/.claude/projects 2>/dev/null | grep -c g0; ls $G/evidence",
+  "gate_text_truncated": false,
+  "command_shape": "G=~/ahpd-spike/g0; P=$(cat $G/daemon.pid); ps -p $P -o command= | grep -q \"g0/node_modules/@ahpd/server\" && kill $P; sleep 5\necho \"9192 listeners:\"; lsof -nP -iTCP:9192 -sTCP:LISTEN; echo \"(none above = closed)\"; echo \"g0 node/claude procs:\"; ps -axo pid,command | grep -E \"ahpd-spike/g0/(node_modules|probe)\" | grep -v grep; echo \"(none above = clean)\"; echo \"9191:\"; lsof -nP -iTCP:9191 -sTCP:LISTEN | tail -1\nmkdir -p $G/evidence/store-snapshot && cp -R $G/xdg/ahpd/tasks $G/xdg/ahpd/plans $G/evidence/store-snapshot/ && for b in alpha beta mgr; do mkdir -p $G/evidence/store-snapshot/bots-$b && cp -R $G/xdg/ahpd/bots/$b/private $G/xdg/ahpd/bots/$b/fronts $G/evidence/store-snapshot/bots-$b/ 2>/dev/null; done; ls /Users/tylermorita/.claude/projects 2>/dev/null | grep -c g0; ls $G/evidence",
+  "escalated_at": "2026-12-16T20:44:25.141Z",
+  "due": "2026-12-16T20:44:29.627Z",
+  "fired_at": "2026-12-16T20:44:29.628Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01L6xyxztvQo2pYoLFhuG48v (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T20:44:25.141Z (4s ago). why uncovered: forbidden: kill. exact gate text:\nG=~/ahpd-spike/g0; P=$(cat $G/daemon.pid); ps -p $P -o command= | grep -q \"g0/node_modules/@ahpd/server\" && kill $P; sleep 5\necho \"9192 listeners:\"; lsof -nP -iTCP:9192 -sTCP:LISTEN; echo \"(none above = closed)\"; echo \"g0 node/claude procs:\"; ps -axo pid,command | grep -E \"ahpd-spike/g0/(node_modules|probe)\" | grep -v grep; echo \"(none above = clean)\"; echo \"9191:\"; lsof -nP -iTCP:9191 -sTCP:LISTEN | tail -1\nmkdir -p $G/evidence/store-snapshot && cp -R $G/xdg/ahpd/tasks $G/xdg/ahpd/plans $G/evidence/store-snapshot/ && for b in alpha beta mgr; do mkdir -p $G/evidence/store-snapshot/bots-$b && cp -R $G/xdg/ahpd/bots/$b/private $G/xdg/ahpd/bots/$b/fronts $G/evidence/store-snapshot/bots-$b/ 2>/dev/null; done; ls /Users/tylermorita/.claude/projects 2>/dev/null | grep -c g0; ls $G/evidence\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01L6xyxztvQo2pYoLFhuG48v (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01L6xyxztvQo2pYoLFhuG48v",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01L6xyxztvQo2pYoLFhuG48v"
+    }
+  ]
+}
