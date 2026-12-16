@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-99cbc010cd4c",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b3176104-c664-4387-8adb-a9250b6b48f7",
+    "turnId": "7407e656-f133-48d4-bd71-5ff3d0703e1c",
+    "gateId": "toolu_011JSMCwsADGM7i49S1d7wwE",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "f=$(find ~/ahpd-spike ~/workspace -name seat-agents.js -path \"*dist*\" -not -path \"*/node_modules/*\" 2>/dev/null | head -1); echo $f; grep -n \"agents/put\\|x-ahpd-agents\\|req(\\|method\" \"$f\" | head -20; grep -n \"subscribe\\|snapshot\" ~/ahpd-spike/xdg/ahpd/node_modules/@ahpd/sdk/dist/agents/channel.js | head",
+  "escalated_at": "2026-12-16T19:10:31.584Z",
+  "due": "2026-12-16T19:10:31.584Z",
+  "fired_at": "2026-12-16T19:10:31.647Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_011JSMCwsADGM7i49S1d7wwE (tool-confirmation) on ahp-session:/b3176104-c664-4387-8adb-a9250b6b48f7 turn 7407e656-f133-48d4-bd71-5ff3d0703e1c. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-99cbc010cd4c --by <hand>. command: f=$(find ~/ahpd-spike ~/workspace -name seat-agents.js -path \"*dist*\" -not -path \"*/node_modules/*\" 2>/dev/null | head -1); echo $f; grep -n \"agents/put\\|x-ahpd-agents\\|req(\\|method\" \"$f\" | head -20; ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
