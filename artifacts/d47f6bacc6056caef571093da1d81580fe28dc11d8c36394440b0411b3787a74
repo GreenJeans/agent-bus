@@ -1,0 +1,13 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 gate toolu_01Eb7WBRxbvH21ncA951jHfm (tool-confirmation) turn e4a32c27-52d2-4314-b7c1-6da241636699. opened 2026-12-16T20:47:14.558Z (2s ago). why uncovered: command substitution. exact gate text:
+set -e; L=~/ahpd-spike/work/tv15-render/live; mkdir -p $L; S="$HOME/Library/Application Support/ahp-devtunnel-cli"; T=$(mktemp -d /tmp/tv15-ahphome.XXXX); chmod 700 $T; cp "$S/.spawn-ledger.jsonl" "$S/attend-policy.json" $T/ 2>/dev/null || true; ls -la $T
+python3 - <<EOF
+import json
+c=json.load(open('/Users/tylermorita/ahpd-spike/work/tv11-reconcile/live/live-config.json'))
+c['_note']='F-TV-15 render live proof: the REAL convene-records root + a fresh read-only AHP snapshot.'
+c['deployment']='tv15-render-live'
+c['sources']['descriptors']['path']='/Users/tylermorita/ahpd-spike/work/tv15-render/repo/traceview/descriptor-registry.json'
+c['sources']['ahp']['snapshot']='$L/ahp-activity-live.json'
+json.dump(c,open('$L/live-config.json','w'),indent=1)
+EOF
+cd ~/ahpd-spike/work/tv15-render/repo && export PATH=/opt/homebrew/bin:$PATH && AHP_DEVTUNNEL_HOME=$T python3 -m traceview.ahpclient snapshot --config $L/live-config.json 2>&1 | tail -5; echo "exit $?"; rm -rf $T; ls -la $L
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_01Eb7WBRxbvH21ncA951jHfm (keyed ticket)
