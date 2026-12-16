@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-2257c20c085d",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5",
+    "turnId": "387b5a7e-ca0a-4fa7-ab50-df7809f090c8",
+    "gateId": "toolu_01NTZMmVWsMzEo7Mh49UbMFf",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd \"/Users/tylermorita/Library/Application Support/ahp-devtunnel-cli/\" && ls -la && wc -l gate-events.jsonl && tail -5 gate-events.jsonl && python3 -c \"\nimport json,collections\nc=collections.Counter(); s=set()\nfor l in open('gate-events.jsonl'):\n  try: e=json.loads(l)\n  except: continue\n  c[e.get('type')]+=1; s.add(e['gate']['sessionUri'])\nprint(c, len(s))\"; ls ~/Library/Application\\ Support/ahp-devtunnel-cli/*state* 2>/dev/null",
+  "escalated_at": "2026-12-16T13:16:33.406Z",
+  "due": "2026-12-16T13:21:33.406Z",
+  "fired_at": "2026-12-16T13:21:33.408Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01NTZMmVWsMzEo7Mh49UbMFf (tool-confirmation) on ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5 turn 387b5a7e-ca0a-4fa7-ab50-df7809f090c8. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-2257c20c085d --by <hand>. command: cd \"/Users/tylermorita/Library/Application Support/ahp-devtunnel-cli/\" && ls -la && wc -l gate-events.jsonl && tail -5 gate-events.jsonl && python3 -c \"\nimport json,collections\nc=collections.Counter()",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
