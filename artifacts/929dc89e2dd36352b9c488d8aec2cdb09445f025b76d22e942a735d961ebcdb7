@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-4c3210b777a4",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01XW2kNuo479yK7bZC1ZC26H",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g0/probe && cat > p7-b2.mjs <<'EOF'\nimport { connect, out, uuid } from './ahp.mjs';\nconst TALK_ALPHA = 'ahp-session:/f28b3d09-541f-4bb2-a78e-f4740a3c05cd';\nconst ALPHA_PRIV = 'ahp-session:/cc273017-ea28-46a3-9465-77224c56fb73';\nconst GROUP = 'ahp-session:/52e0ca2b-2cbd-471d-8591-209747d73899';\nconst who = process.argv.slice(2);\nfor (const w of who) {\n  const c = await connect(w, { log: null });\n  const ls = await c.call('listSessions', {});\n  const rows = (ls.items ?? ls.sessions ?? ls).map?.(s => `${s.resource ?? s.session} | ${s.title} | ${s.provider} | owner=${s._meta?.['ahpd.owner'] ?? '-'}`) ?? ls;\n  out(`${w} listSessions (${rows.length})`, rows.join ? rows.join('\\n') : rows);\n  for (const [n, s] of [['tyler talk w/ alpha', TALK_ALPHA], ['alpha private', ALPHA_PRIV], ['group', GROUP]]) {\n    try { const r = await c.call('subscribe', { channel: s }); out(`${w} subscribe ${n}`, `OK chats=${r.snapshot.state.chats.length}`);\n      const chat = r.snapshot.state.chats.find(x => x.title?.includes('/private') || x.title?.includes('/tyler')) ?? r.snapshot.state.chats[0];\n      try { const t = await c.call('subscribe', { channel: chat.resource }); out(`${w} subscribe chat ${chat.title}`, `OK turns=${t.snapshot.state.turns?.length}`); } catch (e) { out(`${w} subscribe chat ERR`, e.message); }\n    } catch (e) { out(`${w} subscribe ${n} ERR`, e.message); }\n  }\n  c.close();\n}\nprocess.exit(0);\nEOF\n/opt/homebrew/bin/node p7-b2.mjs tyler peer root 2>&1 | tee ~/ahpd-spike/g0/evidence/b2-owner-layer.txt",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g0/probe && cat > p7-b2.mjs <<'EOF'\nimport { connect, out, uuid } from './ahp.mjs';\nconst TALK_ALPHA = 'ahp-session:/f28b3d09-541f-4bb2-a78e-f4740a3c05cd';\nconst ALPHA_PRIV = 'ahp-session:/cc273017-ea28-46a3-9465-77224c56fb73';\nconst GROUP = 'ahp-session:/52e0ca2b-2cbd-471d-8591-209747d73899';\nconst who = process.argv.slice(2);\nfor (const w of who) {\n  const c = await connect(w, { log: null });\n  const ls = await c.call('listSessions', {});\n  const rows = (ls.items ?? ls.sessions ?? ls).map?.(s => `${s.resource ?? s.session} | ${s.title} | ${s.provider} | owner=${s._meta?.['ahpd.owner'] ?? '-'}`) ?? ls;\n  out(`${w} listSessions (${rows.length})`, rows.join ? rows.join('\\n') : rows);\n  for (const [n, s] of [['tyler talk w/ alpha', TALK_ALPHA], ['alpha private', ALPHA_PRIV], ['group', GROUP]]) {\n    try { const r = await c.call('subscribe', { channel: s }); out(`${w} subscribe ${n}`, `OK chats=${r.snapshot.state.chats.length}`);\n      const chat = r.snapshot.state.chats.find(x => x.title?.includes('/private') || x.title?.includes('/tyler')) ?? r.snapshot.state.chats[0];\n      try { const t = await c.call('subscribe', { channel: chat.resource }); out(`${w} subscribe chat ${chat.title}`, `OK turns=${t.snapshot.state.turns?.length}`); } catch (e) { out(`${w} subscribe chat ERR`, e.message); }\n    } catch (e) { out(`${w} subscribe ${n} ERR`, e.message); }\n  }\n  c.close();\n}\nprocess.exit(0);\nEOF\n/opt/homebrew/bin/node p7-b2.mjs tyler peer root 2>&1 | tee ~/ahpd-spike/g0/evidence/b2-owner-layer.txt",
+  "escalated_at": "2026-12-16T19:46:27.032Z",
+  "due": "2026-12-16T19:46:29.767Z",
+  "fired_at": "2026-12-16T19:46:29.769Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01XW2kNuo479yK7bZC1ZC26H (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T19:46:27.032Z (2s ago). why uncovered: command substitution. exact gate text:\ncd ~/ahpd-spike/g0/probe && cat > p7-b2.mjs <<'EOF'\nimport { connect, out, uuid } from './ahp.mjs';\nconst TALK_ALPHA = 'ahp-session:/f28b3d09-541f-4bb2-a78e-f4740a3c05cd';\nconst ALPHA_PRIV = 'ahp-session:/cc273017-ea28-46a3-9465-77224c56fb73';\nconst GROUP = 'ahp-session:/52e0ca2b-2cbd-471d-8591-209747d73899';\nconst who = process.argv.slice(2);\nfor (const w of who) {\n  const c = await connect(w, { log: null });\n  const ls = await c.call('listSessions', {});\n  const rows = (ls.items ?? ls.sessions ?? ls).map?.(s => `${s.resource ?? s.session} | ${s.title} | ${s.provider} | owner=${s._meta?.['ahpd.owner'] ?? '-'}`) ?? ls;\n  out(`${w} listSessions (${rows.length})`, rows.join ? rows.join('\\n') : rows);\n  for (const [n, s] of [['tyler talk w/ alpha', TALK_ALPHA], ['alpha private', ALPHA_PRIV], ['group', GROUP]]) {\n    try { const r = await c.call('subscribe', { channel: s }); out(`${w} subscribe ${n}`, `OK chats=${r.snapshot.state.chats.length}`);\n      const chat = r.snapshot.state.chats.find(x => x.title?.includes('/private') || x.title?.includes('/tyler')) ?? r.snapshot.state.chats[0];\n      try { const t = await c.call('subscribe', { channel: chat.resource }); out(`${w} subscribe chat ${chat.title}`, `OK turns=${t.snapshot.state.turns?.length}`); } catch (e) { out(`${w} subscribe chat ERR`, e.message); }\n    } catch (e) { out(`${w} subscribe ${n} ERR`, e.message); }\n  }\n  c.close();\n}\nprocess.exit(0);\nEOF\n/opt/homebrew/bin/node p7-b2.mjs tyler peer root 2>&1 | tee ~/ahpd-spike/g0/evidence/b2-owner-layer.txt\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01XW2kNuo479yK7bZC1ZC26H (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}

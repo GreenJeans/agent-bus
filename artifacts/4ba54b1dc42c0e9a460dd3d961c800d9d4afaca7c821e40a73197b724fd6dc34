@@ -1,0 +1,24 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01XW2kNuo479yK7bZC1ZC26H (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T19:46:27.032Z (2s ago). why uncovered: command substitution. exact gate text:
+cd ~/ahpd-spike/g0/probe && cat > p7-b2.mjs <<'EOF'
+import { connect, out, uuid } from './ahp.mjs';
+const TALK_ALPHA = 'ahp-session:/f28b3d09-541f-4bb2-a78e-f4740a3c05cd';
+const ALPHA_PRIV = 'ahp-session:/cc273017-ea28-46a3-9465-77224c56fb73';
+const GROUP = 'ahp-session:/52e0ca2b-2cbd-471d-8591-209747d73899';
+const who = process.argv.slice(2);
+for (const w of who) {
+  const c = await connect(w, { log: null });
+  const ls = await c.call('listSessions', {});
+  const rows = (ls.items ?? ls.sessions ?? ls).map?.(s => `${s.resource ?? s.session} | ${s.title} | ${s.provider} | owner=${s._meta?.['ahpd.owner'] ?? '-'}`) ?? ls;
+  out(`${w} listSessions (${rows.length})`, rows.join ? rows.join('\n') : rows);
+  for (const [n, s] of [['tyler talk w/ alpha', TALK_ALPHA], ['alpha private', ALPHA_PRIV], ['group', GROUP]]) {
+    try { const r = await c.call('subscribe', { channel: s }); out(`${w} subscribe ${n}`, `OK chats=${r.snapshot.state.chats.length}`);
+      const chat = r.snapshot.state.chats.find(x => x.title?.includes('/private') || x.title?.includes('/tyler')) ?? r.snapshot.state.chats[0];
+      try { const t = await c.call('subscribe', { channel: chat.resource }); out(`${w} subscribe chat ${chat.title}`, `OK turns=${t.snapshot.state.turns?.length}`); } catch (e) { out(`${w} subscribe chat ERR`, e.message); }
+    } catch (e) { out(`${w} subscribe ${n} ERR`, e.message); }
+  }
+  c.close();
+}
+process.exit(0);
+EOF
+/opt/homebrew/bin/node p7-b2.mjs tyler peer root 2>&1 | tee ~/ahpd-spike/g0/evidence/b2-owner-layer.txt
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01XW2kNuo479yK7bZC1ZC26H (keyed ticket)
