@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-6572be022df1",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+    "turnId": "1998ddbc-b115-471d-8e9c-7057f31e8252",
+    "gateId": "toolu_0151QQpDzGWbS2eQAqLmfMhx",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\nimport re\ndef res(path, fn):\n    s=open(path).read()\n    pat=re.compile(r'<<<<<<< HEAD\\n(.*?)=======\\n(.*?)>>>>>>> [^\\n]*\\n', re.S)\n    s=pat.sub(lambda m: fn(m.group(1), m.group(2)), s)\n    open(path,'w').write(s)\nres('traceview/model.py', lambda h,t: h+\"\\n\\n\"+t)\ndef readme(h,t):\n    ahp=[l for l in t.splitlines(True) if l.startswith('| `ahp`')]\n    return ''.join(ahp)+h\nres('traceview/README.md', readme)\nEOF\ngrep -c '<<<<<<<' traceview/model.py traceview/README.md; git diff t",
+  "escalated_at": "2026-12-16T17:57:16.965Z",
+  "due": "2026-12-16T17:57:16.965Z",
+  "fired_at": "2026-12-16T17:57:17.029Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_0151QQpDzGWbS2eQAqLmfMhx (tool-confirmation) on ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 turn 1998ddbc-b115-471d-8e9c-7057f31e8252. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-6572be022df1 --by <hand>. command: python3 - <<'EOF'\nimport re\ndef res(path, fn):\n    s=open(path).read()\n    pat=re.compile(r'<<<<<<< HEAD\\n(.*?)=======\\n(.*?)>>>>>>> [^\\n]*\\n', re.S)\n    s=pat.sub(lambda m: fn(m.group(1), m.group(2))",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
