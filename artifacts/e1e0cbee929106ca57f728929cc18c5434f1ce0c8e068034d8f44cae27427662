@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-314a79eb9fef",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01NkbrfpAQeynWuQhCeM24Es",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "3a7c9b90-68f8-4eab-8ea3-46a63e8964b6"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "git global flag not in envelope: --version",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "git --version && git diff --stat 4ee1746 4651e94 | tail -20 && echo ---- && git diff --stat 4ee1746 c5476d2 -- traceview tools | tail -20 && echo ---- && git merge-tree --write-tree --name-only c5476d2 4651e94; echo \"exit=$?\"",
+  "gate_text_truncated": false,
+  "command_shape": "git --version && git diff --stat 4ee1746 4651e94 | tail -20 && echo ---- && git diff --stat 4ee1746 c5476d2 -- traceview tools | tail -20 && echo ---- && git merge-tree --write-tree --name-only c5476d2 4651e94; echo \"exit=$?\"",
+  "escalated_at": "2026-12-16T20:38:01.798Z",
+  "due": "2026-12-16T20:38:04.266Z",
+  "fired_at": "2026-12-16T20:38:04.267Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 gate toolu_01NkbrfpAQeynWuQhCeM24Es (tool-confirmation) turn 3a7c9b90-68f8-4eab-8ea3-46a63e8964b6. opened 2026-12-16T20:38:01.798Z (2s ago). why uncovered: git global flag not in envelope: --version. exact gate text:\ngit --version && git diff --stat 4ee1746 4651e94 | tail -20 && echo ---- && git diff --stat 4ee1746 c5476d2 -- traceview tools | tail -20 && echo ---- && git merge-tree --write-tree --name-only c5476d2 4651e94; echo \"exit=$?\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 --gate toolu_01NkbrfpAQeynWuQhCeM24Es (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01NkbrfpAQeynWuQhCeM24Es",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 --gate toolu_01NkbrfpAQeynWuQhCeM24Es"
+    }
+  ]
+}
