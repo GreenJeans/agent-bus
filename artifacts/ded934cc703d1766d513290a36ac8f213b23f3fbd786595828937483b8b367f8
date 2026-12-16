@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-b30be7adfdbf",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/c4d862cb-2167-47b5-ab40-6ce5cd4850f5",
+    "turnId": "1d5138d0-5344-45f9-9b3d-3d2cb616fd71",
+    "gateId": "toolu_01XAwTL3mhxU1obLL4LrS3eB",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='README.md';t=open(p).read()\nt=t.replace(\"The broker's `snapshot.json` is what the trace view's sessions source reads.\",\"The broker's `snapshot.json` is one of the inputs the trace view's sessions source can read.\")\nopen(p,'w').write(t)\nEOF\nwc -c README.md",
+  "escalated_at": "2026-12-16T15:34:38.716Z",
+  "due": "2026-12-16T15:34:38.716Z",
+  "fired_at": "2026-12-16T15:34:38.772Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01XAwTL3mhxU1obLL4LrS3eB (tool-confirmation) on ahp-session:/c4d862cb-2167-47b5-ab40-6ce5cd4850f5 turn 1d5138d0-5344-45f9-9b3d-3d2cb616fd71. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-b30be7adfdbf --by <hand>. command: python3 - <<'EOF'\np='README.md';t=open(p).read()\nt=t.replace(\"The broker's `snapshot.json` is what the trace view's sessions source reads.\",\"The broker's `snapshot.json` is one of the inputs the trace",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
