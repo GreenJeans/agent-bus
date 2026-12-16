@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-5c34df489e40",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/5b56deaa-0f0e-4e0a-8f4b-a22704dd8e21",
+    "turnId": "a57a10d0-288a-43fd-9066-6d5c854d94e4",
+    "gateId": "toolu_01SYo1iyHBeKAz9Skm211ukL",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git diff --name-only 7d6b1f0 HEAD | grep -v -E '^(traceview|tools/traceview-e2e)/' ; echo \"---\"; python3 -m unittest discover -s traceview/tests 2>&1 | tail -5",
+  "escalated_at": "2026-12-16T11:00:10.039Z",
+  "due": "2026-12-16T11:00:10.039Z",
+  "fired_at": "2026-12-16T11:00:10.086Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01SYo1iyHBeKAz9Skm211ukL (tool-confirmation) on ahp-session:/5b56deaa-0f0e-4e0a-8f4b-a22704dd8e21 turn a57a10d0-288a-43fd-9066-6d5c854d94e4. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-5c34df489e40 --by <hand>. command: git diff --name-only 7d6b1f0 HEAD | grep -v -E '^(traceview|tools/traceview-e2e)/' ; echo \"---\"; python3 -m unittest discover -s traceview/tests 2>&1 | tail -5",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
