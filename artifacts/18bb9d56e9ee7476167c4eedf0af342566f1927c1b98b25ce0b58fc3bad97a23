@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-f542313e4136",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5",
+    "turnId": "387b5a7e-ca0a-4fa7-ab50-df7809f090c8",
+    "gateId": "toolu_019RmX8LAwywx1na8unr9qqL",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv11-ahpclient/ && export GIT_SSH_COMMAND=\"ssh -i ~/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git clone -q git@github.com:GreenJeans/agent-mesh.git agent-mesh && cd agent-mesh && git log -1 --format='%H %s %ci' origin/main && git config user.email 1087709+GreenJeans@users.noreply.github.com && git config user.name GreenJeans && git config core.sshCommand \"ssh -i ~/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"",
+  "escalated_at": "2026-12-16T12:55:02.942Z",
+  "due": "2026-12-16T13:00:02.942Z",
+  "fired_at": "2026-12-16T13:00:02.944Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_019RmX8LAwywx1na8unr9qqL (tool-confirmation) on ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5 turn 387b5a7e-ca0a-4fa7-ab50-df7809f090c8. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-f542313e4136 --by <hand>. command: cd ~/ahpd-spike/work/tv11-ahpclient/ && export GIT_SSH_COMMAND=\"ssh -i ~/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git clone -q git@github.com:GreenJeans/agent-mesh.git agent-mesh && ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
