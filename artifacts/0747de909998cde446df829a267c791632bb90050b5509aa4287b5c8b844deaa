@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-4e6a9ed4c8c0",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_0195iEUfjYuzTJXb58mHmBtZ",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g0/probe && cat > p2-putagents.mjs <<'EOF'\nimport { connect, out } from './ahp.mjs';\nconst G = '/Users/tylermorita/ahpd-spike/g0';\nconst c = await connect('root');\nconst tok = { CLAUDE_CODE_OAUTH_TOKEN: { fromEnv: 'CLAUDE_CODE_OAUTH_TOKEN' } };\nconst recs = [\n  { id: 'claude', engine: 'claude', owner: 'host', name: 'Claude', config: { env: { ...tok } } },\n  { id: 'claude-own', engine: 'claude', owner: 'host', name: 'Claude own-config', config: { env: { ...tok, CLAUDE_CONFIG_DIR: `${G}/claude-own-config` } } },\n  { id: 'claude-notasks', engine: 'claude', owner: 'host', name: 'Claude hostTasks off', config: { hostTasks: false, env: { ...tok } } },\n  { id: 'claude-todo', engine: 'claude', owner: 'host', name: 'Claude hostTasks off enableTasks off', config: { hostTasks: false, enableTasks: false, env: { ...tok } } },\n];\nfor (const r of recs) {\n  try { out(`put ${r.id}`, await c.call('x-ahpd/agents/put', { id: r.id, record: r })); }\n  catch (e) { out(`put ${r.id} ERR`, e.message); }\n}\nconst s = await c.call('subscribe', { channel: 'x-ahpd-agents://' });\nfor (const x of s.snapshot.state.records) out(x.id, { state: x.record.state, config: x.record.config, alerts: x.record.alerts, models: x.record.models?.map?.(m=>m.id ?? m)?.slice(0,10) });\nc.close(); process.exit(0);\nEOF\n/opt/homebrew/bin/node p2-putagents.mjs 2>&1 | head -120",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g0/probe && cat > p2-putagents.mjs <<'EOF'\nimport { connect, out } from './ahp.mjs';\nconst G = '/Users/tylermorita/ahpd-spike/g0';\nconst c = await connect('root');\nconst tok = { CLAUDE_CODE_OAUTH_TOKEN: { fromEnv: 'CLAUDE_CODE_OAUTH_TOKEN' } };\nconst recs = [\n  { id: 'claude', engine: 'claude', owner: 'host', name: 'Claude', config: { env: { ...tok } } },\n  { id: 'claude-own', engine: 'claude', owner: 'host', name: 'Claude own-config', config: { env: { ...tok, CLAUDE_CONFIG_DIR: `${G}/claude-own-config` } } },\n  { id: 'claude-notasks', engine: 'claude', owner: 'host', name: 'Claude hostTasks off', config: { hostTasks: false, env: { ...tok } } },\n  { id: 'claude-todo', engine: 'claude', owner: 'host', name: 'Claude hostTasks off enableTasks off', config: { hostTasks: false, enableTasks: false, env: { ...tok } } },\n];\nfor (const r of recs) {\n  try { out(`put ${r.id}`, await c.call('x-ahpd/agents/put', { id: r.id, record: r })); }\n  catch (e) { out(`put ${r.id} ERR`, e.message); }\n}\nconst s = await c.call('subscribe', { channel: 'x-ahpd-agents://' });\nfor (const x of s.snapshot.state.records) out(x.id, { state: x.record.state, config: x.record.config, alerts: x.record.alerts, models: x.record.models?.map?.(m=>m.id ?? m)?.slice(0,10) });\nc.close(); process.exit(0);\nEOF\n/opt/homebrew/bin/node p2-putagents.mjs 2>&1 | head -120",
+  "escalated_at": "2026-12-16T18:48:21.475Z",
+  "due": "2026-12-16T18:48:23.150Z",
+  "fired_at": "2026-12-16T18:48:23.152Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_0195iEUfjYuzTJXb58mHmBtZ (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T18:48:21.475Z (1s ago). why uncovered: command substitution. exact gate text:\ncd ~/ahpd-spike/g0/probe && cat > p2-putagents.mjs <<'EOF'\nimport { connect, out } from './ahp.mjs';\nconst G = '/Users/tylermorita/ahpd-spike/g0';\nconst c = await connect('root');\nconst tok = { CLAUDE_CODE_OAUTH_TOKEN: { fromEnv: 'CLAUDE_CODE_OAUTH_TOKEN' } };\nconst recs = [\n  { id: 'claude', engine: 'claude', owner: 'host', name: 'Claude', config: { env: { ...tok } } },\n  { id: 'claude-own', engine: 'claude', owner: 'host', name: 'Claude own-config', config: { env: { ...tok, CLAUDE_CONFIG_DIR: `${G}/claude-own-config` } } },\n  { id: 'claude-notasks', engine: 'claude', owner: 'host', name: 'Claude hostTasks off', config: { hostTasks: false, env: { ...tok } } },\n  { id: 'claude-todo', engine: 'claude', owner: 'host', name: 'Claude hostTasks off enableTasks off', config: { hostTasks: false, enableTasks: false, env: { ...tok } } },\n];\nfor (const r of recs) {\n  try { out(`put ${r.id}`, await c.call('x-ahpd/agents/put', { id: r.id, record: r })); }\n  catch (e) { out(`put ${r.id} ERR`, e.message); }\n}\nconst s = await c.call('subscribe', { channel: 'x-ahpd-agents://' });\nfor (const x of s.snapshot.state.records) out(x.id, { state: x.record.state, config: x.record.config, alerts: x.record.alerts, models: x.record.models?.map?.(m=>m.id ?? m)?.slice(0,10) });\nc.close(); process.exit(0);\nEOF\n/opt/homebrew/bin/node p2-putagents.mjs 2>&1 | head -120\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_0195iEUfjYuzTJXb58mHmBtZ (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
