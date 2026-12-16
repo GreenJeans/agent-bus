@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-373effddf8bc",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051",
+    "turnId": "1eab64b8-d509-4e12-9745-1f00e2fdae83",
+    "gateId": "toolu_01PFaUzqEfUKMN2AZQB9RmC2",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cat > ~/ahpd-spike/work/codex-proof/tools/proof-session.mjs <<'EOF'\n// ONE proof session: createSession provider=codex, cwd=codex-proof, one turn.\n// Logs every step to tools/proof-session.log; dumps final session/chat state to tools/*.json.\nimport { readFileSync, writeFileSync, appendFileSync } from 'node:fs';\nimport { randomUUID } from 'node:crypto';\nconst DIR = '/Users/tylermorita/ahpd-spike/work/codex-proof';\nconst LOG = `${DIR}/tools/proof-session.log`;\nconst log = (s) => { const l = `[${ne",
+  "escalated_at": "2026-12-16T18:28:53.543Z",
+  "due": "2026-12-16T18:28:53.543Z",
+  "fired_at": "2026-12-16T18:28:53.607Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01PFaUzqEfUKMN2AZQB9RmC2 (tool-confirmation) on ahp-session:/b125c647-f786-4b58-8eb3-39ec6a206051 turn 1eab64b8-d509-4e12-9745-1f00e2fdae83. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-373effddf8bc --by <hand>. command: cat > ~/ahpd-spike/work/codex-proof/tools/proof-session.mjs <<'EOF'\n// ONE proof session: createSession provider=codex, cwd=codex-proof, one turn.\n// Logs every step to tools/proof-session.log; dumps ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
