@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-da22c00695d3",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "turnId": "0c8972f7-a324-4cd8-9702-b7084c063868",
+    "gateId": "toolu_01K9iyYj1Lpw9DFD4Lt4hCHW",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv18-library/agent-mesh && git add traceview && git -c user.name=\"$(git log -1 --format=%an)\" -c user.email=\"$(git log -1 --format=%ae)\" commit -q -F - <<'EOF'\nF-TV-18 fix: sync-generated snapshot files are not drift (in sync reachable)\n\nThe first live producer run (Trace View room) showed every creator DRIFTED\nforever: only_snapshot was exactly [SKILL.md, skill.yaml], the two files\nthe package sync itself writes. package_state() excluded only the home side.\n\nAdd the snapsho",
+  "escalated_at": "2026-12-16T20:43:00.669Z",
+  "due": "2026-12-16T20:43:00.669Z",
+  "fired_at": "2026-12-16T20:43:00.745Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01K9iyYj1Lpw9DFD4Lt4hCHW (tool-confirmation) on ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 turn 0c8972f7-a324-4cd8-9702-b7084c063868. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-da22c00695d3 --by <hand>. command: cd ~/ahpd-spike/work/tv18-library/agent-mesh && git add traceview && git -c user.name=\"$(git log -1 --format=%an)\" -c user.email=\"$(git log -1 --format=%ae)\" commit -q -F - <<'EOF'\nF-TV-18 fix: sync-g",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
