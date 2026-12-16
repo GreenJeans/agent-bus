@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-3b8eb534b0f2",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01U3YyTQL1TT52CGreNSMhKf",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: self.assertEqual(A.READ_VERBS,",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'\np='tests/test_ahp_client.py'; s=open(p).read()\nold='''        self.assertEqual(A.READ_VERBS, frozenset({\"sessions\", \"read\"}))'''\nnew='''        # F-TV-14 adds `gates` (READ tier in the CLI's own safety model, gates.js): the exact gate to classify.\n        self.assertEqual(A.READ_VERBS, frozenset({\"sessions\", \"read\", \"gates\"}))'''\nassert s.count(old)==1; s=s.replace(old,new)\nold='''        doc = A.produce(self.producer_cfg(), now=NOW, run=self.fake(calls))\n        self.assertEqual(doc[\"kind\"], A.ACTIVITY_FORMAT)\n        self.assertEqual(doc[\"producer\"][\"verbs\"], [\"read\", \"sessions\"])'''\nnew='''        doc = A.produce(self.producer_cfg(), now=NOW, run=self.fake(calls))\n        self.assertEqual(doc[\"kind\"], A.ACTIVITY_FORMAT)\n        self.assertEqual(doc[\"producer\"][\"verbs\"], [\"gates\", \"read\", \"sessions\"])'''\nassert s.count(old)==1; s=s.replace(old,new)\nopen(p,'w').write(s)\nEOF\ncd .. && python3 -m unittest discover -s traceview/tests 2>&1 | tail -25",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'\np='tests/test_ahp_client.py'; s=open(p).read()\nold='''        self.assertEqual(A.READ_VERBS, frozenset({\"sessions\", \"read\"}))'''\nnew='''        # F-TV-14 adds `gates` (READ tier in the CLI's own safety model, gates.js): the exact gate to classify.\n        self.assertEqual(A.READ_VERBS, frozenset({\"sessions\", \"read\", \"gates\"}))'''\nassert s.count(old)==1; s=s.replace(old,new)\nold='''        doc = A.produce(self.producer_cfg(), now=NOW, run=self.fake(calls))\n        self.assertEqual(doc[\"kind\"], A.ACTIVITY_FORMAT)\n        self.assertEqual(doc[\"producer\"][\"verbs\"], [\"read\", \"sessions\"])'''\nnew='''        doc = A.produce(self.producer_cfg(), now=NOW, run=self.fake(calls))\n        self.assertEqual(doc[\"kind\"], A.ACTIVITY_FORMAT)\n        self.assertEqual(doc[\"producer\"][\"verbs\"], [\"gates\", \"read\", \"sessions\"])'''\nassert s.count(old)==1; s=s.replace(old,new)\nopen(p,'w').write(s)\nEOF\ncd .. && python3 -m unittest discover -s traceview/tests 2>&1 | tail -25",
+  "escalated_at": "2026-12-16T20:29:13.390Z",
+  "due": "2026-12-16T20:29:15.523Z",
+  "fired_at": "2026-12-16T20:29:15.525Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01U3YyTQL1TT52CGreNSMhKf (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T20:29:13.390Z (2s ago). why uncovered: command not in envelope: self.assertEqual(A.READ_VERBS,. exact gate text:\ncd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'\np='tests/test_ahp_client.py'; s=open(p).read()\nold='''        self.assertEqual(A.READ_VERBS, frozenset({\"sessions\", \"read\"}))'''\nnew='''        # F-TV-14 adds `gates` (READ tier in the CLI's own safety model, gates.js): the exact gate to classify.\n        self.assertEqual(A.READ_VERBS, frozenset({\"sessions\", \"read\", \"gates\"}))'''\nassert s.count(old)==1; s=s.replace(old,new)\nold='''        doc = A.produce(self.producer_cfg(), now=NOW, run=self.fake(calls))\n        self.assertEqual(doc[\"kind\"], A.ACTIVITY_FORMAT)\n        self.assertEqual(doc[\"producer\"][\"verbs\"], [\"read\", \"sessions\"])'''\nnew='''        doc = A.produce(self.producer_cfg(), now=NOW, run=self.fake(calls))\n        self.assertEqual(doc[\"kind\"], A.ACTIVITY_FORMAT)\n        self.assertEqual(doc[\"producer\"][\"verbs\"], [\"gates\", \"read\", \"sessions\"])'''\nassert s.count(old)==1; s=s.replace(old,new)\nopen(p,'w').write(s)\nEOF\ncd .. && python3 -m unittest discover -s traceview/tests 2>&1 | tail -25\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01U3YyTQL1TT52CGreNSMhKf (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
