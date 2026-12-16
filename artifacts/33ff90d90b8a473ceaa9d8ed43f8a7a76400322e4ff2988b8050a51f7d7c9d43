@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-6572be022df1",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_0151QQpDzGWbS2eQAqLmfMhx",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "1998ddbc-b115-471d-8e9c-7057f31e8252"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: import",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\nimport re\ndef res(path, fn):\n    s=open(path).read()\n    pat=re.compile(r'<<<<<<< HEAD\\n(.*?)=======\\n(.*?)>>>>>>> [^\\n]*\\n', re.S)\n    s=pat.sub(lambda m: fn(m.group(1), m.group(2)), s)\n    open(path,'w').write(s)\nres('traceview/model.py', lambda h,t: h+\"\\n\\n\"+t)\ndef readme(h,t):\n    ahp=[l for l in t.splitlines(True) if l.startswith('| `ahp`')]\n    return ''.join(ahp)+h\nres('traceview/README.md', readme)\nEOF\ngrep -c '<<<<<<<' traceview/model.py traceview/README.md; git diff traceview/cli.py",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\nimport re\ndef res(path, fn):\n    s=open(path).read()\n    pat=re.compile(r'<<<<<<< HEAD\\n(.*?)=======\\n(.*?)>>>>>>> [^\\n]*\\n', re.S)\n    s=pat.sub(lambda m: fn(m.group(1), m.group(2)), s)\n    open(path,'w').write(s)\nres('traceview/model.py', lambda h,t: h+\"\\n\\n\"+t)\ndef readme(h,t):\n    ahp=[l for l in t.splitlines(True) if l.startswith('| `ahp`')]\n    return ''.join(ahp)+h\nres('traceview/README.md', readme)\nEOF\ngrep -c '<<<<<<<' traceview/model.py traceview/README.md; git diff traceview/cli.py",
+  "escalated_at": "2026-12-16T17:57:16.964Z",
+  "due": "2026-12-16T17:57:19.781Z",
+  "fired_at": "2026-12-16T17:57:19.785Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 gate toolu_0151QQpDzGWbS2eQAqLmfMhx (tool-confirmation) turn 1998ddbc-b115-471d-8e9c-7057f31e8252. opened 2026-12-16T17:57:16.964Z (2s ago). why uncovered: command not in envelope: import. exact gate text:\npython3 - <<'EOF'\nimport re\ndef res(path, fn):\n    s=open(path).read()\n    pat=re.compile(r'<<<<<<< HEAD\\n(.*?)=======\\n(.*?)>>>>>>> [^\\n]*\\n', re.S)\n    s=pat.sub(lambda m: fn(m.group(1), m.group(2)), s)\n    open(path,'w').write(s)\nres('traceview/model.py', lambda h,t: h+\"\\n\\n\"+t)\ndef readme(h,t):\n    ahp=[l for l in t.splitlines(True) if l.startswith('| `ahp`')]\n    return ''.join(ahp)+h\nres('traceview/README.md', readme)\nEOF\ngrep -c '<<<<<<<' traceview/model.py traceview/README.md; git diff traceview/cli.py\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_0151QQpDzGWbS2eQAqLmfMhx (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
