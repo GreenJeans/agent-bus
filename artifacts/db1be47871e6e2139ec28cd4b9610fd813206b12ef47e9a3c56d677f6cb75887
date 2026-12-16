@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 gate toolu_015iHmEmQhfvqxWxK7rSJh1e (tool-confirmation) turn 1998ddbc-b115-471d-8e9c-7057f31e8252. opened 2026-12-16T18:35:43.697Z (4s ago). why uncovered: path outside workdir: ~/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work/memory/ahp-cli-readonly-capture.md. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; cd tools/traceview-e2e && npx -y -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck --typeRoots $PWD/../../mcp-servers/agent-mesh/node_modules/@types --types node harness.config.ts playwright.config.ts tests/*.ts; echo E2E_TSC=$?; cat ~/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work/memory/ahp-cli-readonly-capture.md\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_015iHmEmQhfvqxWxK7rSJh1e (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-a4f7830852f1",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T18:35:43.697Z",
+  "due": "2026-12-16T18:35:48.424Z",
+  "fired_at": "2026-12-16T18:35:48.426Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_015iHmEmQhfvqxWxK7rSJh1e",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "1998ddbc-b115-471d-8e9c-7057f31e8252"
+  },
+  "question": "Answer this uncovered gate? toolu_015iHmEmQhfvqxWxK7rSJh1e",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_015iHmEmQhfvqxWxK7rSJh1e"
+    }
+  ]
+}
