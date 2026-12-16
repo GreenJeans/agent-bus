@@ -1,0 +1,16 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 gate toolu_0151QQpDzGWbS2eQAqLmfMhx (tool-confirmation) turn 1998ddbc-b115-471d-8e9c-7057f31e8252. opened 2026-12-16T17:57:16.964Z (2s ago). why uncovered: command not in envelope: import. exact gate text:
+python3 - <<'EOF'
+import re
+def res(path, fn):
+    s=open(path).read()
+    pat=re.compile(r'<<<<<<< HEAD\n(.*?)=======\n(.*?)>>>>>>> [^\n]*\n', re.S)
+    s=pat.sub(lambda m: fn(m.group(1), m.group(2)), s)
+    open(path,'w').write(s)
+res('traceview/model.py', lambda h,t: h+"\n\n"+t)
+def readme(h,t):
+    ahp=[l for l in t.splitlines(True) if l.startswith('| `ahp`')]
+    return ''.join(ahp)+h
+res('traceview/README.md', readme)
+EOF
+grep -c '<<<<<<<' traceview/model.py traceview/README.md; git diff traceview/cli.py
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_0151QQpDzGWbS2eQAqLmfMhx (keyed ticket)
