@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-3b0d378046e4",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Y1zABXtnpnGbvNbCczYybb",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b1b32a26-c22d-4610-bcc0-5961c0de7476"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /workspace/gate-answer-leg/out/leg-events.jsonl",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "O=~/workspace/gate-answer-leg/out/leg-events.jsonl; ls -la $O; wc -l $O; head -2 $O | cut -c1-700; echo ===; S=~/workspace/gate-router/state; grep -n '\"answer-leg\"\\|gu-\\|uncovered-surfaced\\|standing' $S/router-log.jsonl | tail -8 | cut -c1-700; echo ===; /usr/bin/python3 -I -c \"import json,sys; s=json.load(open(sys.argv[1]))['sources']; print(json.dumps({k:v for k,v in s.items() if 'answer-leg' in k}))\" $S/state.json; cat $S/heartbeat.json | head -8",
+  "gate_text_truncated": false,
+  "command_shape": "O=~/workspace/gate-answer-leg/out/leg-events.jsonl; ls -la $O; wc -l $O; head -2 $O | cut -c1-700; echo ===; S=~/workspace/gate-router/state; grep -n '\"answer-leg\"\\|gu-\\|uncovered-surfaced\\|standing' $S/router-log.jsonl | tail -8 | cut -c1-700; echo ===; /usr/bin/python3 -I -c \"import json,sys; s=json.load(open(sys.argv[1]))['sources']; print(json.dumps({k:v for k,v in s.items() if 'answer-leg' in k}))\" $S/state.json; cat $S/heartbeat.json | head -8",
+  "escalated_at": "2026-12-16T17:01:16.111Z",
+  "due": "2026-12-16T17:01:21.533Z",
+  "fired_at": "2026-12-16T17:01:21.533Z",
+  "age_s": 5,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105 gate toolu_01Y1zABXtnpnGbvNbCczYybb (tool-confirmation) turn b1b32a26-c22d-4610-bcc0-5961c0de7476. opened 2026-12-16T17:01:16.111Z (5s ago). why uncovered: path outside workdir: /workspace/gate-answer-leg/out/leg-events.jsonl. exact gate text:\nO=~/workspace/gate-answer-leg/out/leg-events.jsonl; ls -la $O; wc -l $O; head -2 $O | cut -c1-700; echo ===; S=~/workspace/gate-router/state; grep -n '\"answer-leg\"\\|gu-\\|uncovered-surfaced\\|standing' $S/router-log.jsonl | tail -8 | cut -c1-700; echo ===; /usr/bin/python3 -I -c \"import json,sys; s=json.load(open(sys.argv[1]))['sources']; print(json.dumps({k:v for k,v in s.items() if 'answer-leg' in k}))\" $S/state.json; cat $S/heartbeat.json | head -8\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105 --gate toolu_01Y1zABXtnpnGbvNbCczYybb (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
