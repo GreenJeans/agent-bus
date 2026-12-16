@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-7fe7767e24dc",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b",
+    "gateId": "toolu_01Bz8EVkq24gJMYYyqjuBQE1",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/g0/probe && cat > p8-peersend.mjs <<'EOF'\nimport { connect, out, uuid } from './ahp.mjs';\nconst c = await connect('peer');\nconst FRONT = 'ahp-chat:/6a1689b3-f433-4e9b-811c-dae8e52acd55'; // tyler's talk with alpha, Front\nconst BACK = 'ahp-chat:/96275f8a-b9d9-4a5c-9b54-f928f7b623b1'; // beta private Back\nfor (const ch of [FRONT, BACK]) {\n  try { await c.call('subscribe', { channel: ch }); out(`peer subscribe ${ch}`, 'OK'); } catch (e) { out(`peer subscribe ${ch} ERR`, e.message); ",
+  "escalated_at": "2026-12-16T19:48:12.345Z",
+  "due": "2026-12-16T19:48:12.345Z",
+  "fired_at": "2026-12-16T19:48:12.415Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Bz8EVkq24gJMYYyqjuBQE1 (tool-confirmation) on ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-7fe7767e24dc --by <hand>. command: cd ~/ahpd-spike/g0/probe && cat > p8-peersend.mjs <<'EOF'\nimport { connect, out, uuid } from './ahp.mjs';\nconst c = await connect('peer');\nconst FRONT = 'ahp-chat:/6a1689b3-f433-4e9b-811c-dae8e52acd55",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
