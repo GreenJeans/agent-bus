@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-f170defa6fed",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d",
+    "turnId": "fb582399-a5e8-4498-9b5e-1a20cb702899",
+    "gateId": "toolu_01NwVcYVvG4YkPskFznFAFYr",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/traceview-truth-fix/agent-mesh && grep -n 'manifest = _manifest\\|\"properties\": None\\|row\\[\"properties\"\\]' traceview/model.py; python3 -c \"\nimport sys; sys.path.insert(0,'traceview/tests'); import tv_fixtures as F\nfrom traceview import api\nd=api.build_snapshot(F.fixture_config(), now=F.NOW)\nr=[r for r in d['entities'] if r['entity']=='keel'][0]; print(r['properties'] is None, r['existence'])\"",
+  "escalated_at": "2026-12-16T08:40:08.333Z",
+  "due": "2026-12-16T08:40:08.333Z",
+  "fired_at": "2026-12-16T08:40:08.375Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01NwVcYVvG4YkPskFznFAFYr (tool-confirmation) on ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d turn fb582399-a5e8-4498-9b5e-1a20cb702899. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-f170defa6fed --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/traceview-truth-fix/agent-mesh && grep -n 'manifest = _manifest\\|\"properties\": None\\|row\\[\"properties\"\\]' traceview/model.py; python3 -c \"\nimport sys; sys.path.in",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
