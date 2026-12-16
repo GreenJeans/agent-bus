@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-63211ae54fa7",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b",
+    "gateId": "toolu_01PB9YW2WtvHP2WAptqs1yq4",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "mkdir -p ~/ahpd-spike/g0/src && cd ~/ahpd-spike/g0/src && curl -s 'https://api.github.com/repos/ahpio/ahpd/tags?per_page=5' | grep -E '\"name\"|\"sha\"' | head -6; git clone -q --depth 1 --branch v0.17.0 https://github.com/ahpio/ahpd.git ahpd 2>&1 | tail -2; git -C ahpd log -1 --format='%H %cd %s'; ls ahpd/docs",
+  "escalated_at": "2026-12-16T18:14:14.104Z",
+  "due": "2026-12-16T18:14:14.104Z",
+  "fired_at": "2026-12-16T18:14:14.157Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01PB9YW2WtvHP2WAptqs1yq4 (tool-confirmation) on ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-63211ae54fa7 --by <hand>. command: mkdir -p ~/ahpd-spike/g0/src && cd ~/ahpd-spike/g0/src && curl -s 'https://api.github.com/repos/ahpio/ahpd/tags?per_page=5' | grep -E '\"name\"|\"sha\"' | head -6; git clone -q --depth 1 --branch v0.17.0 ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
