@@ -1,0 +1,4 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01NRTaEFSwByKd7g6fiUMhyF (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T20:40:32.389Z (1s ago). why uncovered: forbidden: kill. exact gate text:
+G=~/ahpd-spike/g0; kill $(cat $G/daemon.pid); sleep 4; lsof -nP -iTCP:9192 -sTCP:LISTEN | tail -1; nohup $G/run-daemon-g0.sh --log-level debug > $G/evidence/daemon-3-debug.out 2>&1 & echo $! > $G/daemon.pid; sleep 10
+cd $G/probe && /opt/homebrew/bin/node say.mjs tyler ahp-session:/f28b3d09-541f-4bb2-a78e-f4740a3c05cd "Reply PONG5 via post_message." 120 2>&1 | grep -A3 '"message"' | head -4; grep -n -iE "exit|stderr|error|resume" $G/evidence/daemon-3-debug.out | cut -c1-400 | tail -25
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01NRTaEFSwByKd7g6fiUMhyF (keyed ticket)
