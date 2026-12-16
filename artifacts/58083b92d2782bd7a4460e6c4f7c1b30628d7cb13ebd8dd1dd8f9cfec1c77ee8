@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-64fc2f3b4b58",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/38d25443-c3e9-4372-ba09-9d199868068d",
+    "turnId": "85153b5f-82dc-42c0-8c66-d0363115311a",
+    "gateId": "toolu_015f4LSWpd5mwSXx6pmpvAcu",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv12-reconcile/agent-mesh/tools/traceview-e2e && python3 - <<'EOF'\np='tests/truth.spec.ts'\ns=open(p).read()\na=\"toContainText('convening does not yet write room records');\"\nassert a in s\ns=s.replace(a,\"toContainText('no convene-record source wired');\")\na=\"\"\"    await expect(live.locator('a[href=\"#room-panel-active\"]')).toBeVisible();\\n\"\"\"\nassert a in s\ns=s.replace(a,\"\"\"    // F-TV-12: tern sits in no convened room; seat->agent links are T18's (and Python TV12-9's).\n    await ",
+  "escalated_at": "2026-12-16T14:56:44.949Z",
+  "due": "2026-12-16T14:56:44.949Z",
+  "fired_at": "2026-12-16T14:56:44.992Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_015f4LSWpd5mwSXx6pmpvAcu (tool-confirmation) on ahp-session:/38d25443-c3e9-4372-ba09-9d199868068d turn 85153b5f-82dc-42c0-8c66-d0363115311a. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-64fc2f3b4b58 --by <hand>. command: cd ~/ahpd-spike/work/tv12-reconcile/agent-mesh/tools/traceview-e2e && python3 - <<'EOF'\np='tests/truth.spec.ts'\ns=open(p).read()\na=\"toContainText('convening does not yet write room records');\"\nassert ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
