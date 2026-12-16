@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-57ce13f3bc48",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887",
+    "turnId": "6e2662d3-7385-4908-a225-9d910dcc880b",
+    "gateId": "toolu_01FAnCudVUhaP6LrASUuqdps",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "PATH=/opt/homebrew/bin:$PATH PYTHON=/usr/bin/python3 node --test tests/gate-router.test.mjs 2>&1 | tail -8; git add gate-router && git -c user.name=\"$(git log -1 --format=%an github/build/gate-router-hardening)\" -c user.email=\"$(git log -1 --format=%ae github/build/gate-router-hardening)\" commit -q -F - <<'EOF'\ngate-router: gate event leg (F-GATE-DWELL-AHPD-LEG)\n\nMac-lane ahpd gate-open events now drive answers and surfaces at open time:\n- gate_answer_leg.py (separate process, the answerer): fol",
+  "escalated_at": "2026-12-16T08:51:54.070Z",
+  "due": "2026-12-16T08:51:54.070Z",
+  "fired_at": "2026-12-16T08:51:54.109Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01FAnCudVUhaP6LrASUuqdps (tool-confirmation) on ahp-session:/4da51eeb-7031-48e2-b090-6a4c5cdaf887 turn 6e2662d3-7385-4908-a225-9d910dcc880b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-57ce13f3bc48 --by <hand>. command: PATH=/opt/homebrew/bin:$PATH PYTHON=/usr/bin/python3 node --test tests/gate-router.test.mjs 2>&1 | tail -8; git add gate-router && git -c user.name=\"$(git log -1 --format=%an github/build/gate-router-",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
