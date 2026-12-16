@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-488c63d37768",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5",
+    "turnId": "387b5a7e-ca0a-4fa7-ab50-df7809f090c8",
+    "gateId": "toolu_01LX7wXG5ybhEDdQQXitpvq2",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv11-ahpclient/agent-mesh && python3 - <<'EOF'\np='traceview/ahpclient.py'; s=open(p).read()\na='''            wanted.append((last or datetime.min.replace(tzinfo=timezone.utc), flags, entry))\n    wanted.sort(key=[REDACTED] w: w[0], reverse=True)\n    for i, (_, flags, entry) in enumerate(wanted):\n        if i >= max_reads:\n            entry[\"transcript_skipped\"] = \"read cap %d reached (newest-first)\" % max_reads'''\nb='''            wanted.append((fol[\"state\"] != FOLLOWING, -(la",
+  "escalated_at": "2026-12-16T15:32:32.733Z",
+  "due": "2026-12-16T15:32:32.733Z",
+  "fired_at": "2026-12-16T15:32:32.780Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01LX7wXG5ybhEDdQQXitpvq2 (tool-confirmation) on ahp-session:/14781cae-3d69-4f46-8b46-ca42a48104a5 turn 387b5a7e-ca0a-4fa7-ab50-df7809f090c8. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-488c63d37768 --by <hand>. command: cd ~/ahpd-spike/work/tv11-ahpclient/agent-mesh && python3 - <<'EOF'\np='traceview/ahpclient.py'; s=open(p).read()\na='''            wanted.append((last or datetime.min.replace(tzinfo=timezone.utc), flag",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
