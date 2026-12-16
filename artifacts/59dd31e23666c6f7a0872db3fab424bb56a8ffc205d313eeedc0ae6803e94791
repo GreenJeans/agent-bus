@@ -1,0 +1,19 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105 gate toolu_01TXPFHpAkJbzDVrQ5j1i7Sa (tool-confirmation) turn b1b32a26-c22d-4610-bcc0-5961c0de7476. opened 2026-12-16T17:36:12.355Z (2s ago). why uncovered: redirect outside workdir: /tmp/gel-check.py. exact gate text:
+cat > /tmp/gel-check.py <<'EOF'
+import json, sys, collections
+eff, log = sys.argv[1], sys.argv[2]
+since = "2026-12-16T16:14"
+rows = [json.loads(l) for l in open(eff) if l.strip()]
+gu = [r for r in rows if str(r.get("xid","")).startswith("gu-")]
+print("effects gu- rows:", len(gu))
+print("keys:", sorted(gu[0].keys()) if gu else None)
+for r in gu[-4:]:
+    print({k: (v if not isinstance(v, str) or len(v) < 120 else v[:120]+"…") for k, v in r.items() if k not in ("command_shape","gate_text","text","body")})
+ev = collections.Counter()
+for l in open(log):
+    r = json.loads(l)
+    if r.get("at","") >= since: ev[r.get("event")] += 1
+print("router-log events since restart:", dict(ev))
+EOF
+/usr/bin/python3 -I /tmp/gel-check.py ~/workspace/gate-router/state/effects.jsonl ~/workspace/gate-router/state/router-log.jsonl
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105 --gate toolu_01TXPFHpAkJbzDVrQ5j1i7Sa (keyed ticket)

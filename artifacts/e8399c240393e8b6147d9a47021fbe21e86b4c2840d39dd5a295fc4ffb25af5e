@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-25c56a6450df",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01TXPFHpAkJbzDVrQ5j1i7Sa",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b1b32a26-c22d-4610-bcc0-5961c0de7476"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "redirect outside workdir: /tmp/gel-check.py",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cat > /tmp/gel-check.py <<'EOF'\nimport json, sys, collections\neff, log = sys.argv[1], sys.argv[2]\nsince = \"2026-12-16T16:14\"\nrows = [json.loads(l) for l in open(eff) if l.strip()]\ngu = [r for r in rows if str(r.get(\"xid\",\"\")).startswith(\"gu-\")]\nprint(\"effects gu- rows:\", len(gu))\nprint(\"keys:\", sorted(gu[0].keys()) if gu else None)\nfor r in gu[-4:]:\n    print({k: (v if not isinstance(v, str) or len(v) < 120 else v[:120]+\"\u2026\") for k, v in r.items() if k not in (\"command_shape\",\"gate_text\",\"text\",\"body\")})\nev = collections.Counter()\nfor l in open(log):\n    r = json.loads(l)\n    if r.get(\"at\",\"\") >= since: ev[r.get(\"event\")] += 1\nprint(\"router-log events since restart:\", dict(ev))\nEOF\n/usr/bin/python3 -I /tmp/gel-check.py ~/workspace/gate-router/state/effects.jsonl ~/workspace/gate-router/state/router-log.jsonl",
+  "gate_text_truncated": false,
+  "command_shape": "cat > /tmp/gel-check.py <<'EOF'\nimport json, sys, collections\neff, log = sys.argv[1], sys.argv[2]\nsince = \"2026-12-16T16:14\"\nrows = [json.loads(l) for l in open(eff) if l.strip()]\ngu = [r for r in rows if str(r.get(\"xid\",\"\")).startswith(\"gu-\")]\nprint(\"effects gu- rows:\", len(gu))\nprint(\"keys:\", sorted(gu[0].keys()) if gu else None)\nfor r in gu[-4:]:\n    print({k: (v if not isinstance(v, str) or len(v) < 120 else v[:120]+\"\u2026\") for k, v in r.items() if k not in (\"command_shape\",\"gate_text\",\"text\",\"body\")})\nev = collections.Counter()\nfor l in open(log):\n    r = json.loads(l)\n    if r.get(\"at\",\"\") >= since: ev[r.get(\"event\")] += 1\nprint(\"router-log events since restart:\", dict(ev))\nEOF\n/usr/bin/python3 -I /tmp/gel-check.py ~/workspace/gate-router/state/effects.jsonl ~/workspace/gate-router/state/router-log.jsonl",
+  "escalated_at": "2026-12-16T17:36:12.355Z",
+  "due": "2026-12-16T17:36:14.378Z",
+  "fired_at": "2026-12-16T17:36:14.380Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105 gate toolu_01TXPFHpAkJbzDVrQ5j1i7Sa (tool-confirmation) turn b1b32a26-c22d-4610-bcc0-5961c0de7476. opened 2026-12-16T17:36:12.355Z (2s ago). why uncovered: redirect outside workdir: /tmp/gel-check.py. exact gate text:\ncat > /tmp/gel-check.py <<'EOF'\nimport json, sys, collections\neff, log = sys.argv[1], sys.argv[2]\nsince = \"2026-12-16T16:14\"\nrows = [json.loads(l) for l in open(eff) if l.strip()]\ngu = [r for r in rows if str(r.get(\"xid\",\"\")).startswith(\"gu-\")]\nprint(\"effects gu- rows:\", len(gu))\nprint(\"keys:\", sorted(gu[0].keys()) if gu else None)\nfor r in gu[-4:]:\n    print({k: (v if not isinstance(v, str) or len(v) < 120 else v[:120]+\"\u2026\") for k, v in r.items() if k not in (\"command_shape\",\"gate_text\",\"text\",\"body\")})\nev = collections.Counter()\nfor l in open(log):\n    r = json.loads(l)\n    if r.get(\"at\",\"\") >= since: ev[r.get(\"event\")] += 1\nprint(\"router-log events since restart:\", dict(ev))\nEOF\n/usr/bin/python3 -I /tmp/gel-check.py ~/workspace/gate-router/state/effects.jsonl ~/workspace/gate-router/state/router-log.jsonl\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/c0302f88-bffe-440a-b1fb-35616caa9105 --gate toolu_01TXPFHpAkJbzDVrQ5j1i7Sa (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
