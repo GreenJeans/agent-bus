@@ -1,0 +1,26 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/b3176104-c664-4387-8adb-a9250b6b48f7 gate toolu_0199JF9fWKUwe2EbJfCkqkPm (tool-confirmation) turn 7407e656-f133-48d4-bd71-5ff3d0703e1c. opened 2026-12-16T19:45:02.561Z (1s ago). why uncovered: forbidden: node -e. exact gate text:
+cd ~/ahpd-spike/work/codex-proof && export PATH=/opt/homebrew/bin:$PATH && node -e '
+const fs=require("fs"),crypto=require("crypto");const sha=f=>crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+const m=JSON.parse(fs.readFileSync("instantiation-manifest.json","utf8")); const desc=JSON.stringify(m.descriptor);
+const prev={session:m.session,turn:m.turn,evidence_files:m.evidence.files,note:"first run (DONE-CODEX-PROOF.md); its session/chat state files were overwritten by the rerun, hashes kept here"};
+m.outcome="BLOCKED";
+m.rerun={brief:"BRIEF-FIX.md",done:"DONE-CODEX-PROOF-2.md",blocker:"upstream quota: Quota exceeded. Check your plan and billing details."};
+m.selection.tier_applied=null;
+m.selection.tier_note="session ran at codex.reasoning_effort=low (default); the proof driver sets no effort, so codex@xhigh was not applied";
+m.host.agent_record={ref:"~/ahpd-spike/xdg/ahpd/agents/codex.json",sha256_before:"23733aaac46b902fe9d2e1a42c2ab28d81fea4d829e2e53990613b9943246de7",sha256:sha("/Users/tylermorita/ahpd-spike/xdg/ahpd/agents/codex.json"),engine:"acp",modified:true,
+ changed_fields:{"config.command":"/opt/homebrew/bin/codex-acp","config.env.PATH":{"$secret":"host:agent/codex/env.PATH"}},
+ unchanged_reference:{"config.env.CODEX_API_KEY":{"$secret":"host:codex-api-key"}},
+ note:"written via x-ahpd/agents/put; the channel moved the PATH value into the vault as host:agent/codex/env.PATH (value not read)"};
+m.host.root_config={workspaceTrust_before:null,workspaceTrust:{enabled:true,trustedUris:["file:///Users/tylermorita/ahpd-spike/work/codex-proof"]},method:"root/configChanged patch, no replace",other_keys_changed:[],evidence:"tools/fix-root-config-diff.json"};
+m.host.vault={"host:codex-api-key":"present (key name only, value not read)","host:agent/codex/env.PATH":"created by agents/put from the sent PATH string (value not read back)"};
+m.host.shim={path:"/opt/homebrew/bin/codex-acp",spawned:true,via:"record config.command + env.PATH",daemon_PATH:"/usr/bin:/bin:/usr/sbin:/sbin"};
+m.host.advertised_on_root={provider:"codex",displayName:"Codex",models_count:12,first_model:"gpt-6.3-astra"};
+m.session={uri:"ahp-session:/c5086d30-68aa-4306-ae67-044cd7b89325",chat:"ahp-chat:/135a05d1-74f0-46ea-9fd7-cfde590a65a1",cwd:"/Users/tylermorita/ahpd-spike/work/codex-proof",provider_observed:"codex",lifecycle_observed:["ready"],acp_session:"01a28047-13ee-7980-a74b-66415031d921",
+ served_model_observed:"gpt-6.3-astra",served_model_note:"session config.values.model after the turn; selected model, not confirmed by output since the upstream refused the prompt on quota",reasoning_effort_observed:"low"};
+m.turn={id:"3a8562ee-8e6a-40bf-9e90-6f929e83bc9f",state:"error",errorType:"sendFailed",message:"Quota exceeded. Check your plan and billing details.\n[SYSTEM_ERROR] Prompt for session 01a28047-13ee-7980-a74b-66415031d921 failed: RequestError: Quota exceeded. Check your plan and billing details.",output:{path:"OUTPUT.md",exists:false,sha256:null}};
+m.previous_run=prev;
+const files={}; for (const f of ["proof-session.log","proof-session.run1.log","session-state-open.json","session-state-final.json","chat-state-final.json","fix.log","fix-record-before.json","fix-record-after.json","fix-root-config-diff.json"]) files[f]=sha("tools/"+f);
+m.evidence.files=files; m.evidence.drivers=["tools/proof-session.mjs","tools/apply-fixes.mjs","tools/root-read.mjs","tools/root-config-read.mjs"];
+if (JSON.stringify(m.descriptor)!==desc) throw new Error("descriptor changed");
+fs.writeFileSync("instantiation-manifest.json",JSON.stringify(m,null,2)+"\n"); console.log("ok", sha("instantiation-manifest.json"));'
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b3176104-c664-4387-8adb-a9250b6b48f7 --gate toolu_0199JF9fWKUwe2EbJfCkqkPm (keyed ticket)
