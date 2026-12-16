@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f gate toolu_01PLjjrLgYKFcmZ3giudbbBo (tool-confirmation) turn b6dc4a7f-f664-4a08-a975-2c0ce86d734b. opened 2026-12-16T20:34:09.148Z (4s ago). why uncovered: path outside workdir: ~/ahpd-spike/g0/probe. exact gate text:\ncd ~/ahpd-spike/g0/probe && BETABACK=ahp-chat:/96275f8a-b9d9-4a5c-9b54-f928f7b623b1\n/opt/homebrew/bin/node say.mjs tyler $BETABACK \"Owner tyler, isolation test. Use ToolSearch to load list_sessions and get_session_context. Then (1) call list_sessions with no arguments; (2) call get_session_context for session ahp-session:/cc273017-ea28-46a3-9465-77224c56fb73. Report both raw outputs or errors verbatim, first 600 chars each.\" 300 2>&1 | sed -n '/### end/,/### tools/p' | head -40; grep -iE \"resumed|error|exited|fail\" ~/ahpd-spike/g0/evidence/daemon-2.out | cut -c1-250 | tail -5\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01PLjjrLgYKFcmZ3giudbbBo (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-04d90abf706b",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T20:34:09.148Z",
+  "due": "2026-12-16T20:34:13.715Z",
+  "fired_at": "2026-12-16T20:34:13.718Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01PLjjrLgYKFcmZ3giudbbBo",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6dc4a7f-f664-4a08-a975-2c0ce86d734b"
+  },
+  "question": "Answer this uncovered gate? toolu_01PLjjrLgYKFcmZ3giudbbBo",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/6c7077b3-15cf-4140-ab87-8fdab7412e5f --gate toolu_01PLjjrLgYKFcmZ3giudbbBo"
+    }
+  ]
+}
