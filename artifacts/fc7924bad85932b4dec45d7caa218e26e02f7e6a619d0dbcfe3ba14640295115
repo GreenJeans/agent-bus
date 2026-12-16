@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-df3ed138505a",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/c4d862cb-2167-47b5-ab40-6ce5cd4850f5",
+    "turnId": "1d5138d0-5344-45f9-9b3d-3d2cb616fd71",
+    "gateId": "toolu_01QEmYHjRfFcVKu9PULJsTpm",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; grep \"\ufe63\" /tmp/dr-server.log | cut -c1-140; npm run test:docs > /tmp/dr-docs-final.log 2>&1; echo exit $?; grep -E \"^\u2139 (tests|pass|fail|skipped)\" /tmp/dr-docs-final.log; git status --short | wc -l; git -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" push -u github build/docs-rewrite 2>&1 | tail -4",
+  "escalated_at": "2026-12-16T15:59:47.748Z",
+  "due": "2026-12-16T15:59:47.748Z",
+  "fired_at": "2026-12-16T15:59:47.796Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01QEmYHjRfFcVKu9PULJsTpm (tool-confirmation) on ahp-session:/c4d862cb-2167-47b5-ab40-6ce5cd4850f5 turn 1d5138d0-5344-45f9-9b3d-3d2cb616fd71. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-df3ed138505a --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; grep \"\ufe63\" /tmp/dr-server.log | cut -c1-140; npm run test:docs > /tmp/dr-docs-final.log 2>&1; echo exit $?; grep -E \"^\u2139 (tests|pass|fail|skipped)\" /tmp/dr-docs-final",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
