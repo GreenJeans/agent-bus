@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-873cf825ab28",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7",
+    "turnId": "ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd",
+    "gateId": "toolu_01LWpCrNZNrXA4zfPj2j7HDc",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv18-library/agent-mesh/traceview && python3 - <<'EOF'\nimport re\np='library_catalog.py'; s=open(p).read()\ns=s.replace(\"import fnmatch\\nimport hashlib\",\"import fnmatch\\nimport glob\\nimport hashlib\")\ns=s.replace(\"\"\"    for g in pcfg[\"scan_records\"]:\n        import glob as _glob\n        for p in sorted(_glob.glob(g)):\"\"\",\"\"\"    for g in pcfg[\"scan_records\"]:\n        for p in sorted(glob.glob(g)):\"\"\")\ns=s.replace(\"\"\"def corpus_of(root, files, item_dirs):\"\"\",\"\"\"def corpus_of(root",
+  "escalated_at": "2026-12-16T19:32:42.095Z",
+  "due": "2026-12-16T19:32:42.095Z",
+  "fired_at": "2026-12-16T19:32:42.171Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01LWpCrNZNrXA4zfPj2j7HDc (tool-confirmation) on ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-873cf825ab28 --by <hand>. command: cd ~/ahpd-spike/work/tv18-library/agent-mesh/traceview && python3 - <<'EOF'\nimport re\np='library_catalog.py'; s=open(p).read()\ns=s.replace(\"import fnmatch\\nimport hashlib\",\"import fnmatch\\nimport glob",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
