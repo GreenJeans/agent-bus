@@ -1,0 +1,55 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 gate toolu_01MpQvGUqouAXNBMnDxg2tCb (tool-confirmation) turn e4a32c27-52d2-4314-b7c1-6da241636699. opened 2026-12-16T20:53:18.773Z (4s ago). why uncovered: command not in envelope: Live. exact gate text:
+mkdir -p ~/ahpd-spike/work/tv15-render/live && cat > ~/ahpd-spike/work/tv15-render/live/verify_live.py <<'EOF'
+"""Live proof: compare the served page's room claims to the convene-record files on disk."""
+import html, json, os, re, sys
+ROOT = os.path.expanduser("~/ahpd-spike/work/convene-records")
+page = open(sys.argv[1], encoding="utf-8").read()
+fails, checks = [], 0
+def ok(cond, msg):
+    global checks; checks += 1
+    if not cond: fails.append(msg)
+for corr in sorted(os.listdir(ROOT)):
+    p = os.path.join(ROOT, corr, "convene-record.json")
+    if not os.path.isfile(p): continue
+    rec = json.load(open(p))
+    m = re.search(r'<tr class="sub" data-room-for="%s">(.*?)<details data-room>' % re.escape(corr), page, re.S)
+    ok(m is not None, "%s: room card present" % corr)
+    if not m: continue
+    card = m.group(1); txt = html.unescape(re.sub(r"<[^>]+>", " ", card))
+    ok(html.escape(rec["question"], quote=True) in card, "%s question" % corr)
+    ok("%s → %s" % (rec["mode"], rec.get("expected_outcome") or {"review":"Verdict","decision":"Ruling","advisory":"Brief"}[rec["mode"].lower()]) in txt, "%s mode chip" % corr)
+    turns = [t for t in rec["turns"] if t.get("at")]
+    ok(card.count("data-tick") == len(turns), "%s ticks %d vs turns %d" % (corr, card.count("data-tick"), len(turns)))
+    ok("convened %s" % rec["convened_at"] in txt, "%s convened_at" % corr)
+    ok("(record %s)" % rec["motion_window"] in txt, "%s window" % corr)
+    made = {t["seat"] for t in rec["turns"] if t.get("outcome") == "filed" and t.get("verified") is True}
+    n = len(rec["roster_as_opened"])
+    ok("%d/%d turned" % (len(made), n) in txt, "%s progress" % corr)
+    if rec["state"] == "CLOSED":
+        o = rec["outcome"]
+        ok('data-lifespan="closed"' in card and "data-close" in card, "%s closed lifespan" % corr)
+        ok("closed %s after" % o["closed_at"] in txt, "%s closed_at" % corr)
+        ok("%s · %s · sha256 %s" % (o["kind"], o["ref"], o["sha256"][:12]) in txt, "%s outcome chip" % corr)
+        ok('data-tier="history"' in card, "%s in history stratum" % corr)
+    for s in rec["roster_as_opened"]:
+        li = re.search(r'<li data-specialist="%s" data-participation="([^"]+)">(.*?)</li>' % re.escape(s["seat"]), card, re.S)
+        ok(li is not None, "%s seat %s" % (corr, s["seat"]))
+        if not li: continue
+        ok(li.group(1) == ("turned" if s["seat"] in made else "turn-owed"), "%s %s participation" % (corr, s["seat"]))
+        ok(html.escape(s["descriptor"], quote=True) in li.group(2), "%s %s descriptor tuple" % (corr, s["seat"]))
+        for role in s.get("roles") or []:
+            ok('data-role="%s"' % role in li.group(2), "%s %s role %s" % (corr, s["seat"], role))
+        last = [t for t in rec["turns"] if t["seat"] == s["seat"]][-1]
+        ok("receipt ✓ %s" % last["receipt_hash"][:12] in li.group(2), "%s %s receipt" % (corr, s["seat"]))
+    caveat = (rec.get("wake") or {}).get("caveat")
+    if caveat:
+        ok(html.escape(caveat, quote=True) in card, "%s caveat in full" % corr)
+    print("%s: state %s, %d seats, %d turns, %d ticks" % (corr, rec["state"], n, len(turns), card.count("data-tick")))
+acts = re.findall(r'<li data-activity-type="[^"]+">([^<]*)<span class="kind">\(([^)]*) ago\)</span>', page)
+print("activity events rendered with an age:", len(acts))
+print("checks %d, failures %d" % (checks, len(fails)))
+for f in fails: print("FAIL", f)
+sys.exit(1 if fails else 0)
+EOF
+python3 ~/ahpd-spike/work/tv15-render/live/verify_live.py ~/ahpd-spike/work/tv15-render/live/live-page.html
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_01MpQvGUqouAXNBMnDxg2tCb (keyed ticket)
