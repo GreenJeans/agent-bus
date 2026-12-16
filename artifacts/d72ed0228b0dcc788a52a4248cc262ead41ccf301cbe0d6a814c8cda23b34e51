@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-255f6ba2af73",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01LJMAmvX1gFc1DDWUc88nvf",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "1998ddbc-b115-471d-8e9c-7057f31e8252"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: import",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\nimport re\np='traceview/collectors.py'\ns=open(p).read()\npat=re.compile(r'<<<<<<< HEAD\\n(.*?)=======\\n(.*?)>>>>>>> [^\\n]*\\n', re.S)\nblocks=pat.findall(s); assert len(blocks)==1, len(blocks)\ndef fn(m):\n    head=m.group(1)\n    return head+('''    # Follow-set joins (F-TV-11, F-TV-16): a convened room follows the ahpd\n    # session each seat's roster entry names (session_uri); closing the room\n    # moves them to history.\n    ob.refs[\"owned_sessions\"] = [{\"session\": _session_of(q), \"basis\": \"convene record\", \"slot\": q[\"seat\"],\n                                  \"current\": True, \"detail\": \"convene record seat %s session_uri\" % q[\"seat\"]}\n                                 for q in participants if _session_of(q)]\n''')\ns=pat.sub(fn,s)\ns=s.replace('''def _session_of(rec):\n    \"\"\"A roster slot's / manifest's ahpd session, read forward-compatibly.\"\"\"\n    if not isinstance(rec, dict):\n        return None\n    for k in (\"session\", \"sessionUri\", \"ahpd_session\"):''','''def _session_of(rec):\n    \"\"\"A seat's / manifest's ahpd session. convene-record/0 seats carry\n    ``session_uri`` (F-TV-16); the other owner sources' keys are read after it.\"\"\"\n    if not isinstance(rec, dict):\n        return None\n    for k in (\"session_uri\", \"session\", \"sessionUri\", \"ahpd_session\"):''')\nopen(p,'w').write(s)\nEOF\ngrep -c \"<<<<<<<\\|>>>>>>>\" traceview/collectors.py; git show 9d030f1 -- traceview/cli.py | grep -n \"_room_panel\\|_participant_session\" ; grep -n \"_room_panel\\|def _participant_session\" traceview/cli.py",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\nimport re\np='traceview/collectors.py'\ns=open(p).read()\npat=re.compile(r'<<<<<<< HEAD\\n(.*?)=======\\n(.*?)>>>>>>> [^\\n]*\\n', re.S)\nblocks=pat.findall(s); assert len(blocks)==1, len(blocks)\ndef fn(m):\n    head=m.group(1)\n    return head+('''    # Follow-set joins (F-TV-11, F-TV-16): a convened room follows the ahpd\n    # session each seat's roster entry names (session_uri); closing the room\n    # moves them to history.\n    ob.refs[\"owned_sessions\"] = [{\"session\": _session_of(q), \"basis\": \"convene record\", \"slot\": q[\"seat\"],\n                                  \"current\": True, \"detail\": \"convene record seat %s session_uri\" % q[\"seat\"]}\n                                 for q in participants if _session_of(q)]\n''')\ns=pat.sub(fn,s)\ns=s.replace('''def _session_of(rec):\n    \"\"\"A roster slot's / manifest's ahpd session, read forward-compatibly.\"\"\"\n    if not isinstance(rec, dict):\n        return None\n    for k in (\"session\", \"sessionUri\", \"ahpd_session\"):''','''def _session_of(rec):\n    \"\"\"A seat's / manifest's ahpd session. convene-record/0 seats carry\n    ``session_uri`` (F-TV-16); the other owner sources' keys are read after it.\"\"\"\n    if not isinstance(rec, dict):\n        return None\n    for k in (\"session_uri\", \"session\", \"sessionUri\", \"ahpd_session\"):''')\nopen(p,'w').write(s)\nEOF\ngrep -c \"<<<<<<<\\|>>>>>>>\" traceview/collectors.py; git show 9d030f1 -- traceview/cli.py | grep -n \"_room_panel\\|_participant_session\" ; grep -n \"_room_panel\\|def _participant_session\" traceview/cli.py",
+  "escalated_at": "2026-12-16T18:05:23.850Z",
+  "due": "2026-12-16T18:05:25.347Z",
+  "fired_at": "2026-12-16T18:05:25.348Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 gate toolu_01LJMAmvX1gFc1DDWUc88nvf (tool-confirmation) turn 1998ddbc-b115-471d-8e9c-7057f31e8252. opened 2026-12-16T18:05:23.850Z (1s ago). why uncovered: command not in envelope: import. exact gate text:\npython3 - <<'EOF'\nimport re\np='traceview/collectors.py'\ns=open(p).read()\npat=re.compile(r'<<<<<<< HEAD\\n(.*?)=======\\n(.*?)>>>>>>> [^\\n]*\\n', re.S)\nblocks=pat.findall(s); assert len(blocks)==1, len(blocks)\ndef fn(m):\n    head=m.group(1)\n    return head+('''    # Follow-set joins (F-TV-11, F-TV-16): a convened room follows the ahpd\n    # session each seat's roster entry names (session_uri); closing the room\n    # moves them to history.\n    ob.refs[\"owned_sessions\"] = [{\"session\": _session_of(q), \"basis\": \"convene record\", \"slot\": q[\"seat\"],\n                                  \"current\": True, \"detail\": \"convene record seat %s session_uri\" % q[\"seat\"]}\n                                 for q in participants if _session_of(q)]\n''')\ns=pat.sub(fn,s)\ns=s.replace('''def _session_of(rec):\n    \"\"\"A roster slot's / manifest's ahpd session, read forward-compatibly.\"\"\"\n    if not isinstance(rec, dict):\n        return None\n    for k in (\"session\", \"sessionUri\", \"ahpd_session\"):''','''def _session_of(rec):\n    \"\"\"A seat's / manifest's ahpd session. convene-record/0 seats carry\n    ``session_uri`` (F-TV-16); the other owner sources' keys are read after it.\"\"\"\n    if not isinstance(rec, dict):\n        return None\n    for k in (\"session_uri\", \"session\", \"sessionUri\", \"ahpd_session\"):''')\nopen(p,'w').write(s)\nEOF\ngrep -c \"<<<<<<<\\|>>>>>>>\" traceview/collectors.py; git show 9d030f1 -- traceview/cli.py | grep -n \"_room_panel\\|_participant_session\" ; grep -n \"_room_panel\\|def _participant_session\" traceview/cli.py\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_01LJMAmvX1gFc1DDWUc88nvf (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01LJMAmvX1gFc1DDWUc88nvf",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_01LJMAmvX1gFc1DDWUc88nvf"
+    }
+  ]
+}
