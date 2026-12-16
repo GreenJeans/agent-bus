@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-83a7da1a6730",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417",
+    "turnId": "a6a27689-dee3-4c1e-b5cf-9707ea66decf",
+    "gateId": "toolu_016YBh1R3gcVTrFx29gCxsxk",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git merge --abort && git reset -q --hard github/main && git status --short | wc -l && git log --oneline -1 && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git -c core.sshCommand= ls-remote github refs/heads/main refs/heads/build/tv11-ahp-client; grep -n 'session' traceview/collectors.py | grep -n -i -E 'roster|seat_entry|session_uri' | head",
+  "escalated_at": "2026-12-16T17:48:07.986Z",
+  "due": "2026-12-16T17:48:07.986Z",
+  "fired_at": "2026-12-16T17:48:08.044Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_016YBh1R3gcVTrFx29gCxsxk (tool-confirmation) on ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417 turn a6a27689-dee3-4c1e-b5cf-9707ea66decf. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-83a7da1a6730 --by <hand>. command: git merge --abort && git reset -q --hard github/main && git status --short | wc -l && git log --oneline -1 && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=ye",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
