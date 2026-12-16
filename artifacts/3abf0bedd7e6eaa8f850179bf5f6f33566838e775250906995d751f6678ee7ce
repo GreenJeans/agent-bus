@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01RVv34D9eK7qknzBNXkc3NR (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T20:23:13.292Z (1s ago). why uncovered: forbidden: ssh. exact gate text:\ncd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'\np='ahpclient.py'; s=open(p).read()\nold='''  prefix, e.g. ``ssh <mac> npx ahp-devtunnel-cli``). It invokes exactly two\n  READ-tier verbs -- ``sessions --json`` (the ahpd session registry,\n  composed: status, waiting gate, statusSince, lastTurnAt, spawn-ledger\n  build) and ``read --json --turns N`` (transcript turns) -- and writes one\n  ``ahp-activity/1`` JSON snapshot that ships to the guest with the sync.'''\nnew='''  prefix, e.g. ``ssh <mac> npx ahp-devtunnel-cli``). It invokes exactly three\n  READ-tier verbs -- ``sessions --json`` (the ahpd session registry,\n  composed: status, waiting gate, statusSince, lastTurnAt, spawn-ledger\n  build), ``read --json --turns N`` (transcript turns) and, since F-TV-14,\n  ``gates --json --session S`` for a session with an open gate (the exact\n  gate, classified mechanically by ``gateclass``) -- and writes one\n  ``ahp-activity/1`` JSON snapshot that ships to the guest with the sync.'''\nassert s.count(old)==1; s=s.replace(old,new)\nold='''READ verbs only (v1). There is no spawn, send, prompt, answer, archive or\ngate-answer here -- not as stubs either. ``READ_VERBS`` is the closed set\n``cli_read`` will run; anything else raises before a process starts.\nControl is a separate, parked ruling.'''\nnew='''READ verbs only. There is no spawn, send, prompt, answer, archive or\ngate-answer here -- not as stubs either. ``READ_VERBS`` is the closed set\n``cli_read`` will run; anything else raises before a process starts.\nControl (ruling #392, tier B) lives in ``panelcontrol`` and runs only\nthrough its own closed verb set, never through this module.'''\nassert s.count(old)==1; s=s.replace(old,new)\nopen(p,'w').write(s)\nEOF\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01RVv34D9eK7qknzBNXkc3NR (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-595ae9171d59",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T20:23:13.292Z",
+  "due": "2026-12-16T20:23:14.892Z",
+  "fired_at": "2026-12-16T20:23:14.894Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01RVv34D9eK7qknzBNXkc3NR",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee"
+  },
+  "question": "Answer this uncovered gate? toolu_01RVv34D9eK7qknzBNXkc3NR",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01RVv34D9eK7qknzBNXkc3NR"
+    }
+  ]
+}
