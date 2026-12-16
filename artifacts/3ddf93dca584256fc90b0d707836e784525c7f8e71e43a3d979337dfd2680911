@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-5c7f0744d5ff",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01EfGAoagj6VnNwFTx3uQYua",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "1998ddbc-b115-471d-8e9c-7057f31e8252"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ../..",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ../.. && git add -A traceview tools/traceview-e2e && git status --short | grep -v \"^[AMRD] \" ; git diff --cached --stat | tail -3; export PATH=/opt/homebrew/bin:$PATH; npm run test:docs 2>&1 | grep -E \"^\u2139 (pass|fail|skipped)\"",
+  "gate_text_truncated": false,
+  "command_shape": "cd ../.. && git add -A traceview tools/traceview-e2e && git status --short | grep -v \"^[AMRD] \" ; git diff --cached --stat | tail -3; export PATH=/opt/homebrew/bin:$PATH; npm run test:docs 2>&1 | grep -E \"^\u2139 (pass|fail|skipped)\"",
+  "escalated_at": "2026-12-16T19:23:32.076Z",
+  "due": "2026-12-16T19:23:34.718Z",
+  "fired_at": "2026-12-16T19:23:34.719Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 gate toolu_01EfGAoagj6VnNwFTx3uQYua (tool-confirmation) turn 1998ddbc-b115-471d-8e9c-7057f31e8252. opened 2026-12-16T19:23:32.076Z (2s ago). why uncovered: path outside workdir: ../... exact gate text:\ncd ../.. && git add -A traceview tools/traceview-e2e && git status --short | grep -v \"^[AMRD] \" ; git diff --cached --stat | tail -3; export PATH=/opt/homebrew/bin:$PATH; npm run test:docs 2>&1 | grep -E \"^\u2139 (pass|fail|skipped)\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_01EfGAoagj6VnNwFTx3uQYua (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
