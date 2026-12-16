@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-63758f7c82b5",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_012mPUEwyr1YzwogrGwvVrAw",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "a6a27689-dee3-4c1e-b5cf-9707ea66decf"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: for",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "for f in traceview/cli.py traceview/collectors.py traceview/model.py traceview/README.md; do echo \"== $f: $(grep -c '^<<<<<<<' $f) hunk(s)\"; grep -n -E '^(<<<<<<<|=======|>>>>>>>)' $f; done; git diff > /Users/tylermorita/ahpd-spike/work/merge-lane-tv11/conflict-tv11-onto-4b67c82.diff; wc -l /Users/tylermorita/ahpd-spike/work/merge-lane-tv11/conflict-tv11-onto-4b67c82.diff",
+  "gate_text_truncated": false,
+  "command_shape": "for f in traceview/cli.py traceview/collectors.py traceview/model.py traceview/README.md; do echo \"== $f: $(grep -c '^<<<<<<<' $f) hunk(s)\"; grep -n -E '^(<<<<<<<|=======|>>>>>>>)' $f; done; git diff > /Users/tylermorita/ahpd-spike/work/merge-lane-tv11/conflict-tv11-onto-4b67c82.diff; wc -l /Users/tylermorita/ahpd-spike/work/merge-lane-tv11/conflict-tv11-onto-4b67c82.diff",
+  "escalated_at": "2026-12-16T17:46:22.577Z",
+  "due": "2026-12-16T17:46:24.497Z",
+  "fired_at": "2026-12-16T17:46:24.499Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417 gate toolu_012mPUEwyr1YzwogrGwvVrAw (tool-confirmation) turn a6a27689-dee3-4c1e-b5cf-9707ea66decf. opened 2026-12-16T17:46:22.577Z (1s ago). why uncovered: command not in envelope: for. exact gate text:\nfor f in traceview/cli.py traceview/collectors.py traceview/model.py traceview/README.md; do echo \"== $f: $(grep -c '^<<<<<<<' $f) hunk(s)\"; grep -n -E '^(<<<<<<<|=======|>>>>>>>)' $f; done; git diff > /Users/tylermorita/ahpd-spike/work/merge-lane-tv11/conflict-tv11-onto-4b67c82.diff; wc -l /Users/tylermorita/ahpd-spike/work/merge-lane-tv11/conflict-tv11-onto-4b67c82.diff\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417 --gate toolu_012mPUEwyr1YzwogrGwvVrAw (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_012mPUEwyr1YzwogrGwvVrAw",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417 --gate toolu_012mPUEwyr1YzwogrGwvVrAw"
+    }
+  ]
+}

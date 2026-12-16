@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417 gate toolu_012mPUEwyr1YzwogrGwvVrAw (tool-confirmation) turn a6a27689-dee3-4c1e-b5cf-9707ea66decf. opened 2026-12-16T17:46:22.577Z (1s ago). why uncovered: command not in envelope: for. exact gate text:\nfor f in traceview/cli.py traceview/collectors.py traceview/model.py traceview/README.md; do echo \"== $f: $(grep -c '^<<<<<<<' $f) hunk(s)\"; grep -n -E '^(<<<<<<<|=======|>>>>>>>)' $f; done; git diff > /Users/tylermorita/ahpd-spike/work/merge-lane-tv11/conflict-tv11-onto-4b67c82.diff; wc -l /Users/tylermorita/ahpd-spike/work/merge-lane-tv11/conflict-tv11-onto-4b67c82.diff\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417 --gate toolu_012mPUEwyr1YzwogrGwvVrAw (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-63758f7c82b5",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T17:46:22.577Z",
+  "due": "2026-12-16T17:46:24.497Z",
+  "fired_at": "2026-12-16T17:46:24.499Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_012mPUEwyr1YzwogrGwvVrAw",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "a6a27689-dee3-4c1e-b5cf-9707ea66decf"
+  },
+  "question": "Answer this uncovered gate? toolu_012mPUEwyr1YzwogrGwvVrAw",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/78deec73-2969-45ba-b9aa-4a742ceee417 --gate toolu_012mPUEwyr1YzwogrGwvVrAw"
+    }
+  ]
+}
