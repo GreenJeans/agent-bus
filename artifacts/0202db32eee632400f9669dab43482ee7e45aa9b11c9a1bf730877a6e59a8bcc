@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-da82db7c7fa4",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01YVWHNPTwPUtN3FiTx5w8dB",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/work/gate-answer",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/gate-answer && shasum -a 256 gate-answer.py; ls -la gate-answer.py; grep -n \"token\\|secret\\|password\" -i gate-answer.py | head",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/gate-answer && shasum -a 256 gate-answer.py; ls -la gate-answer.py; grep -n \"token\\|secret\\|password\" -i gate-answer.py | head",
+  "escalated_at": "2026-12-16T20:16:31.526Z",
+  "due": "2026-12-16T20:16:33.372Z",
+  "fired_at": "2026-12-16T20:16:33.375Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01YVWHNPTwPUtN3FiTx5w8dB (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T20:16:31.526Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/work/gate-answer. exact gate text:\ncd ~/ahpd-spike/work/gate-answer && shasum -a 256 gate-answer.py; ls -la gate-answer.py; grep -n \"token\\|secret\\|password\" -i gate-answer.py | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01YVWHNPTwPUtN3FiTx5w8dB (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
