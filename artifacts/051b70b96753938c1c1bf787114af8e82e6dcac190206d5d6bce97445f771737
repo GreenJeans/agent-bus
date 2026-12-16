@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-9279c5e0e1a6",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01RptiPcf3Cg4NA4BVy3imnu",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: self.assertEqual(self.guest.submit({\"verb\":",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'\np='tests/test_panel_control.py'; s=open(p).read()\nold='''        self.assertEqual(self.guest.submit({\"verb\": P.ANSWER_INTENT, \"gate_id\": it[\"gate_id\"], \"session\": SESSION,\n                                            \"command_hash\": it[\"command_hash\"], \"class\": it[\"class\"]},\n                                           api.build_snapshot(self.c))[0], 409)  # closed: no longer open'''\nnew='''        # A second click on the same gate (the model still shows it until the next sync) is the same intent.\n        code, resp = self.guest.submit({\"verb\": P.ANSWER_INTENT, \"gate_id\": it[\"gate_id\"], \"session\": SESSION,\n                                        \"command_hash\": it[\"command_hash\"], \"class\": it[\"class\"]},\n                                       api.build_snapshot(self.c))\n        self.assertEqual((code, resp[\"duplicate\"], resp[\"intent\"][\"state\"]), (200, True, \"done\"))'''\nassert s.count(old)==1; s=s.replace(old,new); open(p,'w').write(s)\nEOF\ncd .. && python3 -m unittest discover -s traceview/tests 2>&1 | tail -3 && /usr/bin/python3 -m unittest discover -s traceview/tests 2>&1 | tail -3",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'\np='tests/test_panel_control.py'; s=open(p).read()\nold='''        self.assertEqual(self.guest.submit({\"verb\": P.ANSWER_INTENT, \"gate_id\": it[\"gate_id\"], \"session\": SESSION,\n                                            \"command_hash\": it[\"command_hash\"], \"class\": it[\"class\"]},\n                                           api.build_snapshot(self.c))[0], 409)  # closed: no longer open'''\nnew='''        # A second click on the same gate (the model still shows it until the next sync) is the same intent.\n        code, resp = self.guest.submit({\"verb\": P.ANSWER_INTENT, \"gate_id\": it[\"gate_id\"], \"session\": SESSION,\n                                        \"command_hash\": it[\"command_hash\"], \"class\": it[\"class\"]},\n                                       api.build_snapshot(self.c))\n        self.assertEqual((code, resp[\"duplicate\"], resp[\"intent\"][\"state\"]), (200, True, \"done\"))'''\nassert s.count(old)==1; s=s.replace(old,new); open(p,'w').write(s)\nEOF\ncd .. && python3 -m unittest discover -s traceview/tests 2>&1 | tail -3 && /usr/bin/python3 -m unittest discover -s traceview/tests 2>&1 | tail -3",
+  "escalated_at": "2026-12-16T20:41:14.599Z",
+  "due": "2026-12-16T20:41:17.118Z",
+  "fired_at": "2026-12-16T20:41:17.121Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01RptiPcf3Cg4NA4BVy3imnu (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T20:41:14.599Z (2s ago). why uncovered: command not in envelope: self.assertEqual(self.guest.submit({\"verb\":. exact gate text:\ncd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'\np='tests/test_panel_control.py'; s=open(p).read()\nold='''        self.assertEqual(self.guest.submit({\"verb\": P.ANSWER_INTENT, \"gate_id\": it[\"gate_id\"], \"session\": SESSION,\n                                            \"command_hash\": it[\"command_hash\"], \"class\": it[\"class\"]},\n                                           api.build_snapshot(self.c))[0], 409)  # closed: no longer open'''\nnew='''        # A second click on the same gate (the model still shows it until the next sync) is the same intent.\n        code, resp = self.guest.submit({\"verb\": P.ANSWER_INTENT, \"gate_id\": it[\"gate_id\"], \"session\": SESSION,\n                                        \"command_hash\": it[\"command_hash\"], \"class\": it[\"class\"]},\n                                       api.build_snapshot(self.c))\n        self.assertEqual((code, resp[\"duplicate\"], resp[\"intent\"][\"state\"]), (200, True, \"done\"))'''\nassert s.count(old)==1; s=s.replace(old,new); open(p,'w').write(s)\nEOF\ncd .. && python3 -m unittest discover -s traceview/tests 2>&1 | tail -3 && /usr/bin/python3 -m unittest discover -s traceview/tests 2>&1 | tail -3\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01RptiPcf3Cg4NA4BVy3imnu (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01RptiPcf3Cg4NA4BVy3imnu",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01RptiPcf3Cg4NA4BVy3imnu"
+    }
+  ]
+}
