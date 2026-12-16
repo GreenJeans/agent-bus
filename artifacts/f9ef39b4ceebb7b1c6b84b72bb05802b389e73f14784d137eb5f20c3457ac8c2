@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-c6bdea8d938c",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/8f8e9a3c-11fb-4300-bf30-e82fac4ebb0b",
+    "turnId": "c937cfbd-5f7a-4590-a3aa-b49f109e7cee",
+    "gateId": "toolu_01G4GuuYJUW6CtokEnCwhzYD",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/traceview-skin11/repo/tools/traceview-e2e; export PATH=/opt/homebrew/bin:$PATH; npx playwright test > evidence/run.log 2>&1; echo exit=$?; tail -3 evidence/run.log; python3 -c 'import json;d=json.load(open(\"evidence/run-results.json\"));print(d[\"stats\"])'; cat evidence/console-errors.json; cd ../../traceview/tests; python3 -m unittest discover -s . -p 'test_*.py' 2>&1 | tail -3",
+  "escalated_at": "2026-12-16T00:27:51.656Z",
+  "due": "2026-12-16T00:32:51.656Z",
+  "fired_at": "2026-12-16T00:32:51.658Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01G4GuuYJUW6CtokEnCwhzYD (tool-confirmation) on ahp-session:/8f8e9a3c-11fb-4300-bf30-e82fac4ebb0b turn c937cfbd-5f7a-4590-a3aa-b49f109e7cee. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-c6bdea8d938c --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/traceview-skin11/repo/tools/traceview-e2e; export PATH=/opt/homebrew/bin:$PATH; npx playwright test > evidence/run.log 2>&1; echo exit=$?; tail -3 evidence/run.lo",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
