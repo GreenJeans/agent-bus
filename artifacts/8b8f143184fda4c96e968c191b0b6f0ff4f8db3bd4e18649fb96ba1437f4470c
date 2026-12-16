@@ -1,0 +1,6 @@
+escalated gate toolu_019ERw5HXbZuhhD2ay5YhxxC (tool-confirmation) on ahp-session:/c4d862cb-2167-47b5-ab40-6ce5cd4850f5 turn 1d5138d0-5344-45f9-9b3d-3d2cb616fd71. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-aebf30775947 --by <hand>. command: grep -n "^#" README.md | head -80; python3 - <<'EOF'
+import re
+t=open('README.md').read()
+for h in ['Tools','Configuration']:
+    m=re.search(r'## '+h+r'[\s\S]*?(?=\n## )',t)
+    print(h, len(m.group(
