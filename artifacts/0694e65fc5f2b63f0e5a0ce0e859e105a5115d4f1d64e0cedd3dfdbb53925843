@@ -1,0 +1,7 @@
+escalated gate toolu_014vRf6vxhE9YRp1QLKMFmZ1 (tool-confirmation) on ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d turn 986da93e-54b6-4291-a35f-95bf4d1643ea. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-6df764cd9172 --by <hand>. command: python3 - <<'EOF'
+p='traceview/README.md'; s=open(p).read()
+def rep(old,new):
+    global s
+    assert old in s, old[:80]
+    s=s.replace(old,new)
+rep("The trace view shows which agents, hosts, session

@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-6df764cd9172",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d",
+    "turnId": "986da93e-54b6-4291-a35f-95bf4d1643ea",
+    "gateId": "toolu_014vRf6vxhE9YRp1QLKMFmZ1",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='traceview/README.md'; s=open(p).read()\ndef rep(old,new):\n    global s\n    assert old in s, old[:80]\n    s=s.replace(old,new)\nrep(\"The trace view shows which agents, hosts, sessions, and builds exist in a fleet, why they exist, what each one is doing, and how long ago each one last moved. A quiet entity shows up as a row with an age. It never disappears.\",\n\"The trace view shows which agents, rooms, hosts, sessions, and builds exist in a fleet, why they exist, what each one is",
+  "escalated_at": "2026-12-16T09:38:55.543Z",
+  "due": "2026-12-16T09:38:55.543Z",
+  "fired_at": "2026-12-16T09:38:55.593Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_014vRf6vxhE9YRp1QLKMFmZ1 (tool-confirmation) on ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d turn 986da93e-54b6-4291-a35f-95bf4d1643ea. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-6df764cd9172 --by <hand>. command: python3 - <<'EOF'\np='traceview/README.md'; s=open(p).read()\ndef rep(old,new):\n    global s\n    assert old in s, old[:80]\n    s=s.replace(old,new)\nrep(\"The trace view shows which agents, hosts, session",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
