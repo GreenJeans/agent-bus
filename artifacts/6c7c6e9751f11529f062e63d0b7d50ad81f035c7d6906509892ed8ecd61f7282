@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-8946ee6c8b09",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d",
+    "turnId": "986da93e-54b6-4291-a35f-95bf4d1643ea",
+    "gateId": "toolu_01ErxfywWy1ug3zVNvFGHsMF",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/traceview-truth-fix/agent-mesh && python3 - <<'EOF'\np='traceview/collectors.py'; s=open(p).read()\nold='''    ob.created_by = rec.get(\"convened_by\")\n    ob.created_at = rec.get(\"convened_at\")\n    if rec.get(\"question\"):\n        ob.charter = _short(rec[\"question\"], 240)'''\nassert old in s\ns=s.replace(old,'''    # The room's WHY is its question (spec): without one, why is missing and\n    # flagged -- convened_by alone does not explain why the room exists.\n    i",
+  "escalated_at": "2026-12-16T09:26:04.998Z",
+  "due": "2026-12-16T09:26:04.998Z",
+  "fired_at": "2026-12-16T09:26:05.040Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01ErxfywWy1ug3zVNvFGHsMF (tool-confirmation) on ahp-session:/3675578a-6b1d-452f-90b0-0d01aa65fd1d turn 986da93e-54b6-4291-a35f-95bf4d1643ea. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-8946ee6c8b09 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/traceview-truth-fix/agent-mesh && python3 - <<'EOF'\np='traceview/collectors.py'; s=open(p).read()\nold='''    ob.created_by = rec.get(\"convened_by\")\n    ob.created",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
