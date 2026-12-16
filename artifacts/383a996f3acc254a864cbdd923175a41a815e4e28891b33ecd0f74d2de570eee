@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-b1f6381f1923",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_012JDanCyvUFrsr42PAncvNp",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "1998ddbc-b115-471d-8e9c-7057f31e8252"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 -c \"\nimport json;d=json.load(open('/Users/tylermorita/ahpd-spike/work/convene-records/room-20261216-rubric-01/convene-record.json'));print(d.get('closed_at'),(d.get('outcome') or {}).get('closed_at'))\"",
+  "gate_text_truncated": false,
+  "command_shape": "python3 -c \"\nimport json;d=json.load(open('/Users/tylermorita/ahpd-spike/work/convene-records/room-20261216-rubric-01/convene-record.json'));print(d.get('closed_at'),(d.get('outcome') or {}).get('closed_at'))\"",
+  "escalated_at": "2026-12-16T19:30:14.419Z",
+  "due": "2026-12-16T19:30:18.951Z",
+  "fired_at": "2026-12-16T19:30:18.952Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 gate toolu_012JDanCyvUFrsr42PAncvNp (tool-confirmation) turn 1998ddbc-b115-471d-8e9c-7057f31e8252. opened 2026-12-16T19:30:14.419Z (4s ago). why uncovered: forbidden: python3 -c. exact gate text:\npython3 -c \"\nimport json;d=json.load(open('/Users/tylermorita/ahpd-spike/work/convene-records/room-20261216-rubric-01/convene-record.json'));print(d.get('closed_at'),(d.get('outcome') or {}).get('closed_at'))\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_012JDanCyvUFrsr42PAncvNp (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
