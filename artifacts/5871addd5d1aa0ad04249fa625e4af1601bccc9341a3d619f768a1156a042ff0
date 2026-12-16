@@ -1,0 +1,43 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 gate toolu_014HeAwyn34zzozoHzn2oCZQ (tool-confirmation) turn ba70d893-d8b0-41d3-9cf3-4edd8f6ec4cd. opened 2026-12-16T20:03:42.851Z (2s ago). why uncovered: command not in envelope: True. exact gate text:
+cd ~/ahpd-spike/work/tv18-library/agent-mesh/tools/traceview-e2e && python3 - <<'EOF'
+p='harness.config.ts'; s=open(p).read()
+old='''/** True when the primary surface is the local step-1 fixture deployment (pilot mode). */'''
+assert old in s
+s=s.replace(old,'''/**
+ * F-TV-18 Library surface (TRACE_VIEW_LIBRARY_URL; default: local serve of scenarios/library.json, which
+ * reads the committed fixture catalog). Kept out of SURFACES on purpose: the generic per-surface specs
+ * run unchanged; tests/library.spec.ts drives this one.
+ */
+export const LIBRARY_SURFACE = (() => {
+  const env = process.env.TRACE_VIEW_LIBRARY_URL;
+  const d = { name: 'library', envVar: 'TRACE_VIEW_LIBRARY_URL', port: 8745, config: 'tools/traceview-e2e/scenarios/library.json' };
+  return { ...d, url: strip(env || `http://127.0.0.1:${d.port}`), local: !env };
+})();
+
+/** True when the primary surface is the local step-1 fixture deployment (pilot mode). */''')
+s=s.replace(''' *   TRACE_VIEW_TRUTH_URL    truth surface: the 2026-12-15 audit's failure modes (default: scenarios/truth.json)
+''',''' *   TRACE_VIEW_TRUTH_URL    truth surface: the 2026-12-15 audit's failure modes (default: scenarios/truth.json)
+ *   TRACE_VIEW_LIBRARY_URL  Library section (F-TV-18; default: scenarios/library.json)
+''')
+open(p,'w').write(s)
+p='playwright.config.ts'; s=open(p).read()
+old='''import { EVIDENCE_DIR, PYTHON, REPO_ROOT, SURFACES } from './harness.config';
+
+const webServer = Object.values(SURFACES)'''
+assert old in s
+s=s.replace(old,'''import { EVIDENCE_DIR, LIBRARY_SURFACE, PYTHON, REPO_ROOT, SURFACES } from './harness.config';
+
+const webServer = [...Object.values(SURFACES), LIBRARY_SURFACE]''')
+open(p,'w').write(s)
+EOF
+cat > scenarios/library.json <<'EOF'
+{
+ "_note": "F-TV-18 Library surface: the guest side only. Reads the committed fixture catalog (the producer's walk of traceview/tests/fixtures/library at stamped mtimes); no fixture data is authored here.",
+ "deployment": "e2e-library",
+ "sources": {
+  "library": {"enabled": true, "catalog": "../../../traceview/tests/fixtures/library/library-catalog.json"}
+ }
+}
+EOF
+git diff --stat
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5b9b0252-2beb-49a4-9f27-7fd220328cb7 --gate toolu_014HeAwyn34zzozoHzn2oCZQ (keyed ticket)
