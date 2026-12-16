@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-5a5794630996",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01E4CKxTW7B1gLK5KeqbNkxc",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "1998ddbc-b115-471d-8e9c-7057f31e8252"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /c5f738fd-1be5-47ce-acf8-d589fd7dcbb7",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\np='traceview/tests/test_ahp_client.py'\ns=open(p).read()\ns=s.replace('''KEEL_NOW = \"ahp-session:/c5f738fd-1be5-47ce-acf8-d589fd7dcbb7\"''','''KEEL_NOW = \"ahp-session:/c5f738fd-1be5-47ce-acf8-d589fd7dcbb7\"\n# F-TV-12/16: the real proving room's convene-record/0; its seats name the\n# w0001 specialist sessions by session_uri.\nPROVING = \"room-20261216-proving-01\"''',1)\ns=s.replace('''        room = F.rows_by(doc, \"room\")[\"panel-w0001\"]\n        self.assertEqual(sorted(p[\"slot\"] for p in room[\"ahp\"][\"sessions\"]),\n                         [\"compile\", \"coordinate\", \"deliberate\", \"verify\"])''','''        room = F.rows_by(doc, \"room\")[PROVING]\n        self.assertEqual(sorted(p[\"slot\"] for p in room[\"ahp\"][\"sessions\"]),\n                         [\"compile-claude-sonnet\", \"coordinate-claude-haiku\", \"deliberate-claude-opus\",\n                          \"verify-claude-sonnet\"])''')\ns=s.replace('''self.sub(\"data-room-for\", \"panel-w0001\")''','''self.sub(\"data-room-for\", PROVING)''')\nopen(p,'w').write(s)\nEOF\ncd traceview/.. && python3 -m unittest discover -s traceview/tests -t . 2>&1 | tail -30",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\np='traceview/tests/test_ahp_client.py'\ns=open(p).read()\ns=s.replace('''KEEL_NOW = \"ahp-session:/c5f738fd-1be5-47ce-acf8-d589fd7dcbb7\"''','''KEEL_NOW = \"ahp-session:/c5f738fd-1be5-47ce-acf8-d589fd7dcbb7\"\n# F-TV-12/16: the real proving room's convene-record/0; its seats name the\n# w0001 specialist sessions by session_uri.\nPROVING = \"room-20261216-proving-01\"''',1)\ns=s.replace('''        room = F.rows_by(doc, \"room\")[\"panel-w0001\"]\n        self.assertEqual(sorted(p[\"slot\"] for p in room[\"ahp\"][\"sessions\"]),\n                         [\"compile\", \"coordinate\", \"deliberate\", \"verify\"])''','''        room = F.rows_by(doc, \"room\")[PROVING]\n        self.assertEqual(sorted(p[\"slot\"] for p in room[\"ahp\"][\"sessions\"]),\n                         [\"compile-claude-sonnet\", \"coordinate-claude-haiku\", \"deliberate-claude-opus\",\n                          \"verify-claude-sonnet\"])''')\ns=s.replace('''self.sub(\"data-room-for\", \"panel-w0001\")''','''self.sub(\"data-room-for\", PROVING)''')\nopen(p,'w').write(s)\nEOF\ncd traceview/.. && python3 -m unittest discover -s traceview/tests -t . 2>&1 | tail -30",
+  "escalated_at": "2026-12-16T18:13:30.925Z",
+  "due": "2026-12-16T18:13:32.481Z",
+  "fired_at": "2026-12-16T18:13:32.483Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 gate toolu_01E4CKxTW7B1gLK5KeqbNkxc (tool-confirmation) turn 1998ddbc-b115-471d-8e9c-7057f31e8252. opened 2026-12-16T18:13:30.925Z (1s ago). why uncovered: path outside workdir: /c5f738fd-1be5-47ce-acf8-d589fd7dcbb7. exact gate text:\npython3 - <<'EOF'\np='traceview/tests/test_ahp_client.py'\ns=open(p).read()\ns=s.replace('''KEEL_NOW = \"ahp-session:/c5f738fd-1be5-47ce-acf8-d589fd7dcbb7\"''','''KEEL_NOW = \"ahp-session:/c5f738fd-1be5-47ce-acf8-d589fd7dcbb7\"\n# F-TV-12/16: the real proving room's convene-record/0; its seats name the\n# w0001 specialist sessions by session_uri.\nPROVING = \"room-20261216-proving-01\"''',1)\ns=s.replace('''        room = F.rows_by(doc, \"room\")[\"panel-w0001\"]\n        self.assertEqual(sorted(p[\"slot\"] for p in room[\"ahp\"][\"sessions\"]),\n                         [\"compile\", \"coordinate\", \"deliberate\", \"verify\"])''','''        room = F.rows_by(doc, \"room\")[PROVING]\n        self.assertEqual(sorted(p[\"slot\"] for p in room[\"ahp\"][\"sessions\"]),\n                         [\"compile-claude-sonnet\", \"coordinate-claude-haiku\", \"deliberate-claude-opus\",\n                          \"verify-claude-sonnet\"])''')\ns=s.replace('''self.sub(\"data-room-for\", \"panel-w0001\")''','''self.sub(\"data-room-for\", PROVING)''')\nopen(p,'w').write(s)\nEOF\ncd traceview/.. && python3 -m unittest discover -s traceview/tests -t . 2>&1 | tail -30\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/fe8deaf6-f80e-4cbf-b7de-8465b65bbe03 --gate toolu_01E4CKxTW7B1gLK5KeqbNkxc (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
