@@ -1,0 +1,29 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b gate toolu_01HAzi1x3mcoAkHCxfpxuaXL (tool-confirmation) turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. opened 2026-12-17T16:10:52.283Z (1s ago). why uncovered: exec path outside workdir: /usr/bin/python3. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/repo/traceview && /usr/bin/python3 - <<'EOF'
+p='sitting.py'; s=open(p).read()
+old='''    evs = [e for e in evs if e.get("corr") == corr]
+'''
+new='''    # Derive in event time, never arrival order: a replayed or reordered feed renders identically.
+    evs = sorted((e for e in evs if e.get("corr") == corr),
+                 key=lambda e: (e.get("at") is None, e.get("at") or "", e.get("event_id") or ""))
+'''
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+t='tests/test_tv28_live_sitting.py'; s=open(t).read()
+s=s.replace('''self.assertEqual(self.by["gather-claude-sonnet"]["tuple"]["skills"], "skill:memory-craft")''','''self.assertEqual(self.by["gather-claude-sonnet"]["tuple"]["skills"], ["skill:memory-craft"])''')
+old='''        text = S.sitting_text(self.v)
+        for s in self.v["panel"]:
+            d = s["provenance"]["descriptor"]
+            self.assertTrue(all(("provenance: descriptor %s" % d) in line for line in text.splitlines() if d in line), d)
+'''
+new='''        panel = S.sitting_text(self.v).split("\\nPANEL")[1].split("\\nTURNS")[0]
+        for s in self.v["panel"]:
+            d, alias = s["provenance"]["descriptor"], s["provenance"]["alias"]
+            self.assertEqual(alias, "none")
+            lines = [x for x in panel.splitlines() if d in x]
+            self.assertEqual(len(lines), 1, d)
+            self.assertIn("provenance: descriptor %s · alias none" % d, lines[0])
+'''
+assert old in s; s=s.replace(old,new); open(t,'w').write(s)
+EOF
+cd .. && /usr/bin/python3 -m unittest discover -s traceview/tests -p "test_tv28*" 2>&1 | tail -5
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01HAzi1x3mcoAkHCxfpxuaXL (keyed ticket)
