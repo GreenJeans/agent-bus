@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-6880e4dc65e8",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+    "turnId": "2c976643-cd82-4d30-b817-7e055127f866",
+    "gateId": "toolu_01XmXbdMxhCShqnCkm5513pf",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && node -e '\nconst fs=require(\"fs\");\nfor(const f of [\"obsleg-01\",\"rubric-01\",\"stage-t-run\"]){\nconst ev=fs.readFileSync(\"../inputs/\"+f+\".feed.jsonl\",\"utf8\").trim().split(\"\\n\").map(JSON.parse);\nconsole.log(\"==\",f,ev.length,\"uniq ids\",new Set(ev.map(e=>e.event_id)).size);\nconsole.log(\"keys\",[...new Set(ev.flatMap(e=>Object.keys(e)))].join());\nev.forEach((e,i)=>console.log(i,e.group,e.kind,e.at,e.corr&&e.corr.slice(-12),e.seat||\"\",e.producer||\"\",(e.parent||e.paren",
+  "escalated_at": "2026-12-17T14:16:11.723Z",
+  "due": "2026-12-17T14:21:11.723Z",
+  "fired_at": "2026-12-17T14:21:11.724Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01XmXbdMxhCShqnCkm5513pf (tool-confirmation) on ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 turn 2c976643-cd82-4d30-b817-7e055127f866. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-6880e4dc65e8 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH && node -e '\nconst fs=require(\"fs\");\nfor(const f of [\"obsleg-01\",\"rubric-01\",\"stage-t-run\"]){\nconst ev=fs.readFileSync(\"../inputs/\"+f+\".feed.jsonl\",\"utf8\").trim().s",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
