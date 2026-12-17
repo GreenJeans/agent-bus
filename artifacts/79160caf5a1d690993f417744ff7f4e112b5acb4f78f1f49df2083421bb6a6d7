@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9 gate toolu_01HvkNqPfAh9soKwD71Jt2Ev (tool-confirmation) turn cac4da13-ebc0-4abc-9506-c7504724b194. opened 2026-12-17T15:33:32.902Z (2s ago). why uncovered: forbidden: ssh. exact gate text:\ncd ~/ahpd-spike/work/w0290-q8a/agent-mesh && git add -A mcp-servers/agent-mesh/scripts mcp-servers/agent-mesh/tests/dependency-direction.test.mjs mcp-servers/agent-mesh/package.json && git status --short && git commit -q -m \"W-0290 Q8-a: dependency-direction gate (core must not import machinery) + planted-input test\n\nStatic TS-API check (scripts/dependency-direction-check.mjs, partition in\ndependency-direction.config.mjs), npm run check:deps, wired into server pretest.\nPlanted-input test: tests/dependency-direction.test.mjs.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git -c core.sshCommand= push origin build/w0290-q8a 2>&1 | tail -3; GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git -c core.sshCommand= ls-remote origin build/w0290-q8a; git rev-parse HEAD\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9 --gate toolu_01HvkNqPfAh9soKwD71Jt2Ev (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-3aa86910d6d6",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T15:33:32.902Z",
+  "due": "2026-12-17T15:33:34.442Z",
+  "fired_at": "2026-12-17T15:33:34.942Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01HvkNqPfAh9soKwD71Jt2Ev",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cac4da13-ebc0-4abc-9506-c7504724b194"
+  },
+  "question": "Answer this uncovered gate? toolu_01HvkNqPfAh9soKwD71Jt2Ev",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9 --gate toolu_01HvkNqPfAh9soKwD71Jt2Ev"
+    }
+  ]
+}
