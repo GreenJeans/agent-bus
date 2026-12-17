@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-d1f1bcd13b5c",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af",
+    "turnId": "8f364ee0-2a82-48de-ae4f-7570309ac2c0",
+    "gateId": "toolu_01SJsRXi7GvkAxb3acwCb7me",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cat > measure.mjs <<'EOF'\n#!/usr/bin/env node\n// measure.mjs \u2014 P-3: dispatch -> landed, native vs wire, same wakes. Read-only.\n// Native sources (named per measurement):\n//   N-trace    trace/<seat>.jsonl            wake-sent.at (dispatch) / wake-filed.at\n//   N-receipt  receipts/<seat>/<wake>.json   filedAt  (the lane's landing surface)\n//   N-registry registry.json.log.jsonl       wake-start.set.pendingWake.startedAt\n// Wire sources: feed events (GET /api/v1/events or feed.jsonl) + arrivals.js",
+  "escalated_at": "2026-12-17T16:46:19.073Z",
+  "due": "2026-12-17T16:46:19.073Z",
+  "fired_at": "2026-12-17T16:46:19.270Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01SJsRXi7GvkAxb3acwCb7me (tool-confirmation) on ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af turn 8f364ee0-2a82-48de-ae4f-7570309ac2c0. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-d1f1bcd13b5c --by <hand>. command: cat > measure.mjs <<'EOF'\n#!/usr/bin/env node\n// measure.mjs \u2014 P-3: dispatch -> landed, native vs wire, same wakes. Read-only.\n// Native sources (named per measurement):\n//   N-trace    trace/<seat>.j",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
