@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-bd1883948df5",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01AkUjEQZHXVfFKmKDBSBT8o",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "ff17c704-8204-4c2b-b8d5-63891ea9b121"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "S=~/ahpd-spike/work/seat-host-spike/seat-data; python3 -c \"\nimport json;r=json.load(open('$S/registry.json'))\nprint(type(r), list(r.keys()) if isinstance(r,dict) else '')\nrecs=r.get('seats') or r.get('records')\nfor x in recs:\n  if x['id'] in('reed-keel','gauge-keel'): print(json.dumps(x,indent=1))\n\"; ls $S/seats/reed-keel | tail -20; cat $S/receipts/reed-keel/reed-keel-w0006.json | head -80",
+  "gate_text_truncated": false,
+  "command_shape": "S=~/ahpd-spike/work/seat-host-spike/seat-data; python3 -c \"\nimport json;r=json.load(open('$S/registry.json'))\nprint(type(r), list(r.keys()) if isinstance(r,dict) else '')\nrecs=r.get('seats') or r.get('records')\nfor x in recs:\n  if x['id'] in('reed-keel','gauge-keel'): print(json.dumps(x,indent=1))\n\"; ls $S/seats/reed-keel | tail -20; cat $S/receipts/reed-keel/reed-keel-w0006.json | head -80",
+  "escalated_at": "2026-12-16T21:05:41.311Z",
+  "due": "2026-12-16T21:05:44.706Z",
+  "fired_at": "2026-12-16T21:05:44.707Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7 gate toolu_01AkUjEQZHXVfFKmKDBSBT8o (tool-confirmation) turn ff17c704-8204-4c2b-b8d5-63891ea9b121. opened 2026-12-16T21:05:41.311Z (3s ago). why uncovered: forbidden: python3 -c. exact gate text:\nS=~/ahpd-spike/work/seat-host-spike/seat-data; python3 -c \"\nimport json;r=json.load(open('$S/registry.json'))\nprint(type(r), list(r.keys()) if isinstance(r,dict) else '')\nrecs=r.get('seats') or r.get('records')\nfor x in recs:\n  if x['id'] in('reed-keel','gauge-keel'): print(json.dumps(x,indent=1))\n\"; ls $S/seats/reed-keel | tail -20; cat $S/receipts/reed-keel/reed-keel-w0006.json | head -80\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7 --gate toolu_01AkUjEQZHXVfFKmKDBSBT8o (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
