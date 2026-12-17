@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-1460df65d570",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+    "turnId": "cf1cd9ae-0726-4449-86f4-39dd90e16b60",
+    "gateId": "toolu_01UgXZtFQDHwgayQPmaQ7dgQ",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/b4-coverage/agent-mesh/gate-router && python3 - <<'EOF'\np='gate_router.py'\ns=open(p).read()\nold='''    ns = ap.parse_args(argv)\n    try:\n        if ns.cmd == \"build-map\":'''\nnew='''    rg = sub.add_parser(\"register\", help=\"B4: register a build (refused, naming the field, without gate_inventory / gate_allowlist)\")\n    rg.add_argument(\"--registry\", required=True, help=\"the build registry directory\")\n    rg.add_argument(\"--entry\", required=True, help=\"the regis",
+  "escalated_at": "2026-12-17T04:53:10.759Z",
+  "due": "2026-12-17T04:53:10.759Z",
+  "fired_at": "2026-12-17T04:53:10.893Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01UgXZtFQDHwgayQPmaQ7dgQ (tool-confirmation) on ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-1460df65d570 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/b4-coverage/agent-mesh/gate-router && python3 - <<'EOF'\np='gate_router.py'\ns=open(p).read()\nold='''    ns = ap.parse_args(argv)\n    try:\n        if ns.cmd == \"bui",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
