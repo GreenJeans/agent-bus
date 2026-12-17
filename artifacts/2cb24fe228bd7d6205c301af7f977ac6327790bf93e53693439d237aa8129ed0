@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-70a7bc997701",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01SftvrcsZcAmPy473HFBHKs",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/0055e27a-47ed-4fe7-a25e-262c1eee7ab9",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cc994757-e18c-4841-afcf-cdb7f76d37fa"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "redirect outside workdir: /tmp/d0102-npm-test.log",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/d0102-breaker/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && ls mcp-servers/agent-mesh/node_modules >/dev/null 2>&1 && echo deps-present || echo deps-missing; (COPYFILE_DISABLE=1 npm test > /tmp/d0102-npm-test.log 2>&1; echo \"exit $?\" >> /tmp/d0102-npm-test.log) &\nsleep 1; echo started",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/d0102-breaker/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && ls mcp-servers/agent-mesh/node_modules >/dev/null 2>&1 && echo deps-present || echo deps-missing; (COPYFILE_DISABLE=1 npm test > /tmp/d0102-npm-test.log 2>&1; echo \"exit $?\" >> /tmp/d0102-npm-test.log) &\nsleep 1; echo started",
+  "escalated_at": "2026-12-17T11:29:51.261Z",
+  "due": "2026-12-17T11:29:53.304Z",
+  "fired_at": "2026-12-17T11:29:53.305Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/0055e27a-47ed-4fe7-a25e-262c1eee7ab9",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/0055e27a-47ed-4fe7-a25e-262c1eee7ab9 gate toolu_01SftvrcsZcAmPy473HFBHKs (tool-confirmation) turn cc994757-e18c-4841-afcf-cdb7f76d37fa. opened 2026-12-17T11:29:51.261Z (2s ago). why uncovered: redirect outside workdir: /tmp/d0102-npm-test.log. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/d0102-breaker/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && ls mcp-servers/agent-mesh/node_modules >/dev/null 2>&1 && echo deps-present || echo deps-missing; (COPYFILE_DISABLE=1 npm test > /tmp/d0102-npm-test.log 2>&1; echo \"exit $?\" >> /tmp/d0102-npm-test.log) &\nsleep 1; echo started\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/0055e27a-47ed-4fe7-a25e-262c1eee7ab9 --gate toolu_01SftvrcsZcAmPy473HFBHKs (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
