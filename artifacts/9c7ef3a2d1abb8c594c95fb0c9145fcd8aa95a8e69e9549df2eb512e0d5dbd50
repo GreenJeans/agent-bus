@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-e8e31c328624",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01L3FAfBmg4nY7bEui98RXiA",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4fa41a8-655a-4d1a-9b97-1a4d5e835719"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: return",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/turn-timing/repo/mcp-servers/agent-mesh && python3 - <<'EOF'\np='src/convene-timing.ts'\ns=open(p).read()\na=\"\"\"  return withLock(s.recordFile, () => {\n    if (!fs.existsSync(s.recordFile)) throw new TimingError(`no convene record at ${s.recordFile} (no convene record, no room)`);\n\"\"\"\nassert s.count(a)==1\ns=s.replace(a,\"\"\"  if (!fs.existsSync(s.recordFile)) throw new TimingError(`no convene record at ${s.recordFile} (no convene record, no room)`);\n  return withLock(s.recordFile, () => {\n\"\"\")\nopen(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH && npx tsc -b && node --test tests/convene-timing.test.mjs tests/room-instantiator.test.mjs 2>&1 | grep -E \"^not ok|^# (pass|fail|skip)|Error|expected|actual\" | head -40",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/turn-timing/repo/mcp-servers/agent-mesh && python3 - <<'EOF'\np='src/convene-timing.ts'\ns=open(p).read()\na=\"\"\"  return withLock(s.recordFile, () => {\n    if (!fs.existsSync(s.recordFile)) throw new TimingError(`no convene record at ${s.recordFile} (no convene record, no room)`);\n\"\"\"\nassert s.count(a)==1\ns=s.replace(a,\"\"\"  if (!fs.existsSync(s.recordFile)) throw new TimingError(`no convene record at ${s.recordFile} (no convene record, no room)`);\n  return withLock(s.recordFile, () => {\n\"\"\")\nopen(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH && npx tsc -b && node --test tests/convene-timing.test.mjs tests/room-instantiator.test.mjs 2>&1 | grep -E \"^not ok|^# (pass|fail|skip)|Error|expected|actual\" | head -40",
+  "escalated_at": "2026-12-16T21:38:40.481Z",
+  "due": "2026-12-16T21:38:44.031Z",
+  "fired_at": "2026-12-16T21:38:44.032Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 gate toolu_01L3FAfBmg4nY7bEui98RXiA (tool-confirmation) turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. opened 2026-12-16T21:38:40.481Z (3s ago). why uncovered: command not in envelope: return. exact gate text:\ncd ~/ahpd-spike/work/turn-timing/repo/mcp-servers/agent-mesh && python3 - <<'EOF'\np='src/convene-timing.ts'\ns=open(p).read()\na=\"\"\"  return withLock(s.recordFile, () => {\n    if (!fs.existsSync(s.recordFile)) throw new TimingError(`no convene record at ${s.recordFile} (no convene record, no room)`);\n\"\"\"\nassert s.count(a)==1\ns=s.replace(a,\"\"\"  if (!fs.existsSync(s.recordFile)) throw new TimingError(`no convene record at ${s.recordFile} (no convene record, no room)`);\n  return withLock(s.recordFile, () => {\n\"\"\")\nopen(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH && npx tsc -b && node --test tests/convene-timing.test.mjs tests/room-instantiator.test.mjs 2>&1 | grep -E \"^not ok|^# (pass|fail|skip)|Error|expected|actual\" | head -40\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 --gate toolu_01L3FAfBmg4nY7bEui98RXiA (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
