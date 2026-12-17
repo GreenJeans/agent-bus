@@ -1,0 +1,10 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f gate toolu_01KWxELfJ5LMPVA41j12MU4n (tool-confirmation) turn c8ac9660-4a22-4908-a4ff-7d38705f3a67. opened 2026-12-17T02:05:19.478Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:
+git show origin/main:feature_list.json | python3 -c '
+import json,sys
+d=json.load(sys.stdin)
+items=d if isinstance(d,list) else d.get("features",d)
+print(type(d), list(d.keys()) if isinstance(d,dict) else "")
+for f in (items if isinstance(items,list) else []):
+    print({k:(v if len(str(v))<160 else str(v)[:160]+"...") for k,v in f.items()})
+'
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f --gate toolu_01KWxELfJ5LMPVA41j12MU4n (keyed ticket)
