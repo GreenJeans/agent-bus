@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-67cd06f56e6d",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "turnId": "turn-1797464840556",
+    "gateId": "toolu_01WjMFBdgTVT9StSz9aW5de3",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "tail -1 ../evidence/python.log ../evidence/python-3.15.log && git checkout -- tools/traceview-e2e/evidence && git clean -fq tools/traceview-e2e/evidence && git worktree remove --force ../base-wt && git add -A traceview tools/traceview-e2e && git status --short && git -c user.name=\"$(git log -1 --format=%an)\" -c user.email=\"$(git log -1 --format=%ae)\" commit -q -F - <<'EOF'\nF-TV-22: the F-TV-19 fix round (Trace View, watching purpose)\n\n1. Pending wake is OWED, not WORKING: new state below WORKING",
+  "escalated_at": "2026-12-16T23:57:40.243Z",
+  "due": "2026-12-16T23:57:40.243Z",
+  "fired_at": "2026-12-16T23:57:40.394Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01WjMFBdgTVT9StSz9aW5de3 (tool-confirmation) on ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 turn turn-1797464840556. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-67cd06f56e6d --by <hand>. command: tail -1 ../evidence/python.log ../evidence/python-3.15.log && git checkout -- tools/traceview-e2e/evidence && git clean -fq tools/traceview-e2e/evidence && git worktree remove --force ../base-wt && gi",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
