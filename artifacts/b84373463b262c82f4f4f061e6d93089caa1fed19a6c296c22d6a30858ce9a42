@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-d46c6997cde1",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_0119M1RZRM39PdZRWURRYn75",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "55ab5742-2ffa-4027-bb29-1573ec823d37"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/convene-records && for d in room-*; do python3 -c \"\nimport json,sys,collections\nd='$d'\ntry: r=json.load(open(d+'/convene-record.json'))\nexcept Exception as e: print(d,'no record',e); sys.exit()\nt=collections.Counter((x.get('transport'),x.get('verified')) for x in r.get('turns',[]))\nprint(d, r.get('state'), (r.get('wake') or {}).get('transport'), dict(t), (r.get('outcome') or {}).get('kind'))\"; done; ls ~/ahpd-spike/work/seat-host-spike/seat-data/receipts 2>/dev/null | head; find ~/ahpd-spike/work/seat-host-spike/seat-data/receipts -name '*.json' 2>/dev/null | wc -l",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/convene-records && for d in room-*; do python3 -c \"\nimport json,sys,collections\nd='$d'\ntry: r=json.load(open(d+'/convene-record.json'))\nexcept Exception as e: print(d,'no record',e); sys.exit()\nt=collections.Counter((x.get('transport'),x.get('verified')) for x in r.get('turns',[]))\nprint(d, r.get('state'), (r.get('wake') or {}).get('transport'), dict(t), (r.get('outcome') or {}).get('kind'))\"; done; ls ~/ahpd-spike/work/seat-host-spike/seat-data/receipts 2>/dev/null | head; find ~/ahpd-spike/work/seat-host-spike/seat-data/receipts -name '*.json' 2>/dev/null | wc -l",
+  "escalated_at": "2026-12-17T11:09:17.900Z",
+  "due": "2026-12-17T11:09:20.136Z",
+  "fired_at": "2026-12-17T11:09:20.142Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924 gate toolu_0119M1RZRM39PdZRWURRYn75 (tool-confirmation) turn 55ab5742-2ffa-4027-bb29-1573ec823d37. opened 2026-12-17T11:09:17.900Z (2s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/work/convene-records && for d in room-*; do python3 -c \"\nimport json,sys,collections\nd='$d'\ntry: r=json.load(open(d+'/convene-record.json'))\nexcept Exception as e: print(d,'no record',e); sys.exit()\nt=collections.Counter((x.get('transport'),x.get('verified')) for x in r.get('turns',[]))\nprint(d, r.get('state'), (r.get('wake') or {}).get('transport'), dict(t), (r.get('outcome') or {}).get('kind'))\"; done; ls ~/ahpd-spike/work/seat-host-spike/seat-data/receipts 2>/dev/null | head; find ~/ahpd-spike/work/seat-host-spike/seat-data/receipts -name '*.json' 2>/dev/null | wc -l\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924 --gate toolu_0119M1RZRM39PdZRWURRYn75 (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
