@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-aa175c7025d5",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "turnId": "485eb97c-34a3-4894-81ba-c1ef91d8b586",
+    "gateId": "toolu_015fhiknAtiAyVAH7QM44YH9",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv14/agent-mesh && python3 - <<'EOF'\np='traceview/tests/test_panel_control.py'; s=open(p).read()\ns=s.replace('''class RenderRouteAlias(Routes):\n    \"\"\"Merge lane F-TV-14 x F-TV-15: the render posts {gate_id, session, command_hash,\n    class} to skin.GATE_ANSWER_ROUTE; the backend serves it as an alias into the same\n    intake as POST /api/v1/actions {verb: \"answer-gate\", ...}.\"\"\"\n''','''class RenderRouteAlias(unittest.TestCase):\n    \"\"\"Merge lane ",
+  "escalated_at": "2026-12-16T22:38:29.788Z",
+  "due": "2026-12-16T22:38:29.788Z",
+  "fired_at": "2026-12-16T22:38:29.880Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_015fhiknAtiAyVAH7QM44YH9 (tool-confirmation) on ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 turn 485eb97c-34a3-4894-81ba-c1ef91d8b586. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-aa175c7025d5 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv14/agent-mesh && python3 - <<'EOF'\np='traceview/tests/test_panel_control.py'; s=open(p).read()\ns=s.replace('''class RenderRouteAlias(Routes):\n    \"\"\"",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
