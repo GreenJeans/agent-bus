@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-f44f961273c0",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01PrWKB6ceRpUZg7QmGXwe1x",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: sh -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/usr/local/bin:/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/g1; A=ahpd-computer-3b70188b; B=ahpd-computer-d222949c\nfor m in $A $B; do echo \"== $m\"; docker exec $m sh -c 'find /ahpd/claude/projects -type f | xargs ls -la'; done\nls -la bots/beta; mkdir -p evidence/transcripts\nfor m in $A $B; do docker exec $m sh -c 'tar -C /ahpd/claude -cf - projects' > evidence/transcripts/$m-projects.tar; done; ls -la evidence/transcripts",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/usr/local/bin:/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/g1; A=ahpd-computer-3b70188b; B=ahpd-computer-d222949c\nfor m in $A $B; do echo \"== $m\"; docker exec $m sh -c 'find /ahpd/claude/projects -type f | xargs ls -la'; done\nls -la bots/beta; mkdir -p evidence/transcripts\nfor m in $A $B; do docker exec $m sh -c 'tar -C /ahpd/claude -cf - projects' > evidence/transcripts/$m-projects.tar; done; ls -la evidence/transcripts",
+  "escalated_at": "2026-12-16T22:40:58.082Z",
+  "due": "2026-12-16T22:41:05.547Z",
+  "fired_at": "2026-12-16T22:41:05.548Z",
+  "age_s": 7,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01PrWKB6ceRpUZg7QmGXwe1x (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T22:40:58.082Z (7s ago). why uncovered: forbidden: sh -c. exact gate text:\nexport PATH=/usr/local/bin:/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/g1; A=ahpd-computer-3b70188b; B=ahpd-computer-d222949c\nfor m in $A $B; do echo \"== $m\"; docker exec $m sh -c 'find /ahpd/claude/projects -type f | xargs ls -la'; done\nls -la bots/beta; mkdir -p evidence/transcripts\nfor m in $A $B; do docker exec $m sh -c 'tar -C /ahpd/claude -cf - projects' > evidence/transcripts/$m-projects.tar; done; ls -la evidence/transcripts\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01PrWKB6ceRpUZg7QmGXwe1x (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
