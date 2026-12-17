@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-5ddc6888289c",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01ET2snQ49weKRsJ7BiRwAd3",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8dc2e7b3-64d9-45c8-af99-f1ed5afab767"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: const",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "grep -n \"receiptHash: _\" src/*.ts | head; python3 - <<'EOF'\np='src/seat-host.ts'; s=open(p).read()\na=\"    const { receiptHash: _prior, ...rest } = filed;\\n    const nextBody = { ...rest, close };\\n\"\nb=\"    const nextBody: Omit<MergedReceipt, 'receiptHash'> = { ...filed, close };\\n    delete (nextBody as Partial<MergedReceipt>).receiptHash;\\n\"\nassert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH && npx tsc -b && npx eslint src; echo eslint=$?",
+  "gate_text_truncated": false,
+  "command_shape": "grep -n \"receiptHash: _\" src/*.ts | head; python3 - <<'EOF'\np='src/seat-host.ts'; s=open(p).read()\na=\"    const { receiptHash: _prior, ...rest } = filed;\\n    const nextBody = { ...rest, close };\\n\"\nb=\"    const nextBody: Omit<MergedReceipt, 'receiptHash'> = { ...filed, close };\\n    delete (nextBody as Partial<MergedReceipt>).receiptHash;\\n\"\nassert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH && npx tsc -b && npx eslint src; echo eslint=$?",
+  "escalated_at": "2026-12-17T10:44:58.552Z",
+  "due": "2026-12-17T10:45:03.161Z",
+  "fired_at": "2026-12-17T10:45:03.162Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 gate toolu_01ET2snQ49weKRsJ7BiRwAd3 (tool-confirmation) turn 8dc2e7b3-64d9-45c8-af99-f1ed5afab767. opened 2026-12-17T10:44:58.552Z (4s ago). why uncovered: command not in envelope: const. exact gate text:\ngrep -n \"receiptHash: _\" src/*.ts | head; python3 - <<'EOF'\np='src/seat-host.ts'; s=open(p).read()\na=\"    const { receiptHash: _prior, ...rest } = filed;\\n    const nextBody = { ...rest, close };\\n\"\nb=\"    const nextBody: Omit<MergedReceipt, 'receiptHash'> = { ...filed, close };\\n    delete (nextBody as Partial<MergedReceipt>).receiptHash;\\n\"\nassert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH && npx tsc -b && npx eslint src; echo eslint=$?\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 --gate toolu_01ET2snQ49weKRsJ7BiRwAd3 (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
