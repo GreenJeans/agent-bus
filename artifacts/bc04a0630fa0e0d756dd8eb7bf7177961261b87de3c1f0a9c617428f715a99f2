@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-ce991666a9e7",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01PCTn3dhwnxiwSEwEVZr8gN",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: #",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\np='traceview/skin.py'\ns=open(p).read()\nreps=[\n# tones / claims\n('''    \"WAITING-GATE\": \"gate\",\n    \"WORKING\": \"ok\", \"ACTIVE\": \"ok\", \"COMPILING\": \"ok\",''','''    \"WAITING-GATE\": \"gate\",\n    \"OWED\": \"warn\",\n    \"WORKING\": \"ok\", \"ACTIVE\": \"ok\", \"COMPILING\": \"ok\",'''),\n('''    \"ACTIVE\": \"working\", \"COMPILING\": \"working\", \"CONVENED\": \"idle\", \"CLOSED\": \"history\",\n}\nCLAIM_ORDER = {\"gated\": 0, \"held\": 1, \"waiting\": 2, \"working\": 3, \"idle\": 4, \"dark\": 5, \"history\": 6}''',\n'''    \"ACTIVE\": \"working\", \"COMPILING\": \"working\", \"CONVENED\": \"idle\", \"CLOSED\": \"history\",\n    \"OWED\": \"owed\",\n}\nCLAIM_ORDER = {\"gated\": 0, \"held\": 1, \"waiting\": 2, \"working\": 3, \"owed\": 4, \"idle\": 5, \"dark\": 6, \"history\": 7}'''),\n# css\n('''.sig-history{height:4px;width:12px;vertical-align:2px;background:var(--grey-400)}''',\n'''.sig-history{height:4px;width:12px;vertical-align:2px;background:var(--grey-400)}\n.sig-owed{background:var(--warn-600);clip-path:polygon(50%% 0,100%% 100%%,0 100%%)}\n.sig-registration{border:1px dotted var(--grey-500);border-radius:2px}'''),\n('''.claim[data-claim=held] b{color:var(--bad-700)}.claim[data-claim=waiting] b{color:var(--warn-700)}''',\n'''.claim[data-claim=held] b{color:var(--bad-700)}.claim[data-claim=waiting] b,.claim[data-claim=owed] b{color:var(--warn-700)}\n.claim[data-claim=registration] b{color:var(--grey-700)}'''),\n('''ul.fresh .src{font-weight:600}''','''ul.fresh .src{font-weight:600}\nul.fresh .quiet{color:var(--grey-600);font-style:italic}\ndiv[data-stratum=registrations]{margin-top:var(--s3);padding:0 var(--s3) var(--s2)}\ndiv[data-stratum=registrations] .name{font:600 var(--t-sm) var(--mono);color:var(--grey-800)}\ndiv[data-functions]{margin:var(--s2) 0;font-size:var(--t-sm)}\ndiv[data-functions] li{margin:2px 0}\ndiv[data-hosts-unobserved]{margin-top:var(--s2);padding:var(--s1) var(--s3);font-size:var(--t-sm)}'''),\n]\nfor a,b in reps:\n    assert s.count(a)==1,a[:70]\n    s=s.replace(a,b)\nopen(p,'w').write(s)\nEOF",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\np='traceview/skin.py'\ns=open(p).read()\nreps=[\n# tones / claims\n('''    \"WAITING-GATE\": \"gate\",\n    \"WORKING\": \"ok\", \"ACTIVE\": \"ok\", \"COMPILING\": \"ok\",''','''    \"WAITING-GATE\": \"gate\",\n    \"OWED\": \"warn\",\n    \"WORKING\": \"ok\", \"ACTIVE\": \"ok\", \"COMPILING\": \"ok\",'''),\n('''    \"ACTIVE\": \"working\", \"COMPILING\": \"working\", \"CONVENED\": \"idle\", \"CLOSED\": \"history\",\n}\nCLAIM_ORDER = {\"gated\": 0, \"held\": 1, \"waiting\": 2, \"working\": 3, \"idle\": 4, \"dark\": 5, \"history\": 6}''',\n'''    \"ACTIVE\": \"working\", \"COMPILING\": \"working\", \"CONVENED\": \"idle\", \"CLOSED\": \"history\",\n    \"OWED\": \"owed\",\n}\nCLAIM_ORDER = {\"gated\": 0, \"held\": 1, \"waiting\": 2, \"working\": 3, \"owed\": 4, \"idle\": 5, \"dark\": 6, \"history\": 7}'''),\n# css\n('''.sig-history{height:4px;width:12px;vertical-align:2px;background:var(--grey-400)}''',\n'''.sig-history{height:4px;width:12px;vertical-align:2px;background:var(--grey-400)}\n.sig-owed{background:var(--warn-600);clip-path:polygon(50%% 0,100%% 100%%,0 100%%)}\n.sig-registration{border:1px dotted var(--grey-500);border-radius:2px}'''),\n('''.claim[data-claim=held] b{color:var(--bad-700)}.claim[data-claim=waiting] b{color:var(--warn-700)}''',\n'''.claim[data-claim=held] b{color:var(--bad-700)}.claim[data-claim=waiting] b,.claim[data-claim=owed] b{color:var(--warn-700)}\n.claim[data-claim=registration] b{color:var(--grey-700)}'''),\n('''ul.fresh .src{font-weight:600}''','''ul.fresh .src{font-weight:600}\nul.fresh .quiet{color:var(--grey-600);font-style:italic}\ndiv[data-stratum=registrations]{margin-top:var(--s3);padding:0 var(--s3) var(--s2)}\ndiv[data-stratum=registrations] .name{font:600 var(--t-sm) var(--mono);color:var(--grey-800)}\ndiv[data-functions]{margin:var(--s2) 0;font-size:var(--t-sm)}\ndiv[data-functions] li{margin:2px 0}\ndiv[data-hosts-unobserved]{margin-top:var(--s2);padding:var(--s1) var(--s3);font-size:var(--t-sm)}'''),\n]\nfor a,b in reps:\n    assert s.count(a)==1,a[:70]\n    s=s.replace(a,b)\nopen(p,'w').write(s)\nEOF",
+  "escalated_at": "2026-12-16T22:55:12.937Z",
+  "due": "2026-12-16T22:55:15.225Z",
+  "fired_at": "2026-12-16T22:55:15.228Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01PCTn3dhwnxiwSEwEVZr8gN (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T22:55:12.937Z (2s ago). why uncovered: command not in envelope: #. exact gate text:\npython3 - <<'EOF'\np='traceview/skin.py'\ns=open(p).read()\nreps=[\n# tones / claims\n('''    \"WAITING-GATE\": \"gate\",\n    \"WORKING\": \"ok\", \"ACTIVE\": \"ok\", \"COMPILING\": \"ok\",''','''    \"WAITING-GATE\": \"gate\",\n    \"OWED\": \"warn\",\n    \"WORKING\": \"ok\", \"ACTIVE\": \"ok\", \"COMPILING\": \"ok\",'''),\n('''    \"ACTIVE\": \"working\", \"COMPILING\": \"working\", \"CONVENED\": \"idle\", \"CLOSED\": \"history\",\n}\nCLAIM_ORDER = {\"gated\": 0, \"held\": 1, \"waiting\": 2, \"working\": 3, \"idle\": 4, \"dark\": 5, \"history\": 6}''',\n'''    \"ACTIVE\": \"working\", \"COMPILING\": \"working\", \"CONVENED\": \"idle\", \"CLOSED\": \"history\",\n    \"OWED\": \"owed\",\n}\nCLAIM_ORDER = {\"gated\": 0, \"held\": 1, \"waiting\": 2, \"working\": 3, \"owed\": 4, \"idle\": 5, \"dark\": 6, \"history\": 7}'''),\n# css\n('''.sig-history{height:4px;width:12px;vertical-align:2px;background:var(--grey-400)}''',\n'''.sig-history{height:4px;width:12px;vertical-align:2px;background:var(--grey-400)}\n.sig-owed{background:var(--warn-600);clip-path:polygon(50%% 0,100%% 100%%,0 100%%)}\n.sig-registration{border:1px dotted var(--grey-500);border-radius:2px}'''),\n('''.claim[data-claim=held] b{color:var(--bad-700)}.claim[data-claim=waiting] b{color:var(--warn-700)}''',\n'''.claim[data-claim=held] b{color:var(--bad-700)}.claim[data-claim=waiting] b,.claim[data-claim=owed] b{color:var(--warn-700)}\n.claim[data-claim=registration] b{color:var(--grey-700)}'''),\n('''ul.fresh .src{font-weight:600}''','''ul.fresh .src{font-weight:600}\nul.fresh .quiet{color:var(--grey-600);font-style:italic}\ndiv[data-stratum=registrations]{margin-top:var(--s3);padding:0 var(--s3) var(--s2)}\ndiv[data-stratum=registrations] .name{font:600 var(--t-sm) var(--mono);color:var(--grey-800)}\ndiv[data-functions]{margin:var(--s2) 0;font-size:var(--t-sm)}\ndiv[data-functions] li{margin:2px 0}\ndiv[data-hosts-unobserved]{margin-top:var(--s2);padding:var(--s1) var(--s3);font-size:var(--t-sm)}'''),\n]\nfor a,b in reps:\n    assert s.count(a)==1,a[:70]\n    s=s.replace(a,b)\nopen(p,'w').write(s)\nEOF\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01PCTn3dhwnxiwSEwEVZr8gN (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
