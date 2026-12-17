@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-3028bc681890",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee",
+    "gateId": "toolu_01D7xaDzAAFGnTtvwBAXr781",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv14-panel/repo/tools/traceview-e2e && grep -n \"activity\" tests/fixtures.ts | head -3; python3 - <<'EOF'\np='tests/ahp.spec.ts'; s=open(p).read()\nold='''    await page.screenshot({ path: path.join(EVIDENCE_DIR, 'ahp-activity-1280.png'), fullPage: true });\n  });\n});\n'''\nnew='''    await page.screenshot({ path: path.join(EVIDENCE_DIR, 'ahp-activity-1280.png'), fullPage: true });\n  });\n\n  test('AHP-C1 F-TV-14 contract: no return leg, no flag; gate observations carry {class, comm",
+  "escalated_at": "2026-12-16T22:03:26.794Z",
+  "due": "2026-12-16T22:03:26.794Z",
+  "fired_at": "2026-12-16T22:03:26.829Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01D7xaDzAAFGnTtvwBAXr781 (tool-confirmation) on ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-3028bc681890 --by <hand>. command: cd ~/ahpd-spike/work/tv14-panel/repo/tools/traceview-e2e && grep -n \"activity\" tests/fixtures.ts | head -3; python3 - <<'EOF'\np='tests/ahp.spec.ts'; s=open(p).read()\nold='''    await page.screenshot({",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
