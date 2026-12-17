@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/756027d6-eec5-457f-8802-b4c4743f383f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/756027d6-eec5-457f-8802-b4c4743f383f gate toolu_01SA2vV7iaipqkZLFg49r9rv (tool-confirmation) turn 12fc09e3-8ed0-4cab-9c30-adbd1b73ccf2. opened 2026-12-17T05:19:53.399Z (1s ago). why uncovered: path outside workdir: /Users/tylermorita/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work/. exact gate text:\ncd /Users/tylermorita/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work/ && for f in 01df893f-e515-45e2-ae41-e119374079ce.jsonl 39029510-4577-473a-9631-a5f131f1d687.jsonl 756027d6-eec5-457f-8802-b4c4743f383f.jsonl; do echo \"== $f\"; grep -c 'Quick status: there' $f; grep -o '\"command\":\"[^\"]\\{0,160\\}' $f | tail -4; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/756027d6-eec5-457f-8802-b4c4743f383f --gate toolu_01SA2vV7iaipqkZLFg49r9rv (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-610030fb803b",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T05:19:53.399Z",
+  "due": "2026-12-17T05:19:54.642Z",
+  "fired_at": "2026-12-17T05:19:54.646Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01SA2vV7iaipqkZLFg49r9rv",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/756027d6-eec5-457f-8802-b4c4743f383f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "12fc09e3-8ed0-4cab-9c30-adbd1b73ccf2"
+  },
+  "question": "Answer this uncovered gate? toolu_01SA2vV7iaipqkZLFg49r9rv",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/756027d6-eec5-457f-8802-b4c4743f383f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/756027d6-eec5-457f-8802-b4c4743f383f --gate toolu_01SA2vV7iaipqkZLFg49r9rv"
+    }
+  ]
+}
