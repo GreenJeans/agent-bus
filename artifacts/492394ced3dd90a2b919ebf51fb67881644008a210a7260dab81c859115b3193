@@ -1,0 +1,54 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gx-94f164a80e66",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d",
+    "gateId": "toolu_01B5NkG8YHyW4jisdwQmRZEH",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/convene-records/room-20261216-w0290-02 && /usr/bin/python3 -c \"\nimport json\nm=json.load(open('instantiation-manifest.json'))\nprint(list(m.keys()))\ns=json.dumps(m)\nimport re\ni=s.find('book:'); print(s[i-1500:i+1500])\n\"; echo; cat seat-defs/book-load-claude-sonnet/seat.json | head -60",
+  "escalated_at": "2026-12-17T11:30:35.641Z",
+  "due": "2026-12-17T12:00:35.641Z",
+  "fired_at": "2026-12-17T12:00:35.643Z",
+  "age_s": 1800,
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_01B5NkG8YHyW4jisdwQmRZEH (tool-confirmation) on ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-94f164a80e66 --by <hand>. command: cd ~/ahpd-spike/work/convene-records/room-20261216-w0290-02 && /usr/bin/python3 -c \"\nimport json\nm=json.load(open('instantiation-manifest.json'))\nprint(list(m.keys()))\ns=json.dumps(m)\nimport re\ni=s.fi",
+  "ack": null,
+  "surface": "MAIN CHAT",
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-94f164a80e66 --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b"
+    }
+  ]
+}
