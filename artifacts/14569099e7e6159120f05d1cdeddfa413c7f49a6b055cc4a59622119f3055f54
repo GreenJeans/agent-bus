@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-34f1ac53fcc7",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97",
+    "turnId": "a37ff134-29da-4696-bc21-2125d15ce6c2",
+    "gateId": "toolu_011oP1X5Sqh7dhE32dkM6z7T",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/d0084-fix3 && P=../seat-host-spike/seat-data/seats/reed-keel/packets/d0084-fix3 && ls $P 2>/dev/null; mkdir -p $P && cp work/h4_cleanup.py work/coverage_audit.py work/test_d0084_fix3.py work/verifier_harness_fix3.py $P/ && cp baseline/test_d0084_fix.py $P/ && (diff -u baseline/h4_cleanup.py work/h4_cleanup.py; diff -u baseline/coverage_audit.py work/coverage_audit.py) | sed 's#'\"$PWD\"'/##' > $P/fix2-to-fix3.diff; cat $P/fix2-to-fix3.diff; shasum -a 256 work/coverage_audit.py",
+  "escalated_at": "2026-12-17T07:51:25.478Z",
+  "due": "2026-12-17T07:51:25.478Z",
+  "fired_at": "2026-12-17T07:51:25.634Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_011oP1X5Sqh7dhE32dkM6z7T (tool-confirmation) on ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97 turn a37ff134-29da-4696-bc21-2125d15ce6c2. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-34f1ac53fcc7 --by <hand>. command: cd ~/ahpd-spike/work/d0084-fix3 && P=../seat-host-spike/seat-data/seats/reed-keel/packets/d0084-fix3 && ls $P 2>/dev/null; mkdir -p $P && cp work/h4_cleanup.py work/coverage_audit.py work/test_d0084_f",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
