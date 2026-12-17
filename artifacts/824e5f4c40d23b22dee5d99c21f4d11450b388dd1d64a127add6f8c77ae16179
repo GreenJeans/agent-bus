@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-5a7995e0d630",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_019dk6VNaSTLCUj2RbkGcAmU",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c8ac9660-4a22-4908-a4ff-7d38705f3a67"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: gh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "ls -la --time-style=full-iso .git 2>/dev/null; stat -f '%Sm' $(git rev-parse --git-common-dir)/FETCH_HEAD; git log origin/main --first-parent --format='%h %cI(%ad) p=%p | %s' --date=iso-strict -25; echo; gh auth status 2>&1 | head -3",
+  "gate_text_truncated": false,
+  "command_shape": "ls -la --time-style=full-iso .git 2>/dev/null; stat -f '%Sm' $(git rev-parse --git-common-dir)/FETCH_HEAD; git log origin/main --first-parent --format='%h %cI(%ad) p=%p | %s' --date=iso-strict -25; echo; gh auth status 2>&1 | head -3",
+  "escalated_at": "2026-12-17T01:55:20.596Z",
+  "due": "2026-12-17T01:55:22.050Z",
+  "fired_at": "2026-12-17T01:55:22.052Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f gate toolu_019dk6VNaSTLCUj2RbkGcAmU (tool-confirmation) turn c8ac9660-4a22-4908-a4ff-7d38705f3a67. opened 2026-12-17T01:55:20.596Z (1s ago). why uncovered: forbidden: gh. exact gate text:\nls -la --time-style=full-iso .git 2>/dev/null; stat -f '%Sm' $(git rev-parse --git-common-dir)/FETCH_HEAD; git log origin/main --first-parent --format='%h %cI(%ad) p=%p | %s' --date=iso-strict -25; echo; gh auth status 2>&1 | head -3\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f --gate toolu_019dk6VNaSTLCUj2RbkGcAmU (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
