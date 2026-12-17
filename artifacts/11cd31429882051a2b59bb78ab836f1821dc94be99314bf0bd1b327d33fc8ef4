@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-cd7d290867b2",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01U2WxaySacpZd41ZZptVqJk",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: import",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'\nimport json, collections\np='config.example.json'\nd=json.load(open(p), object_pairs_hook=collections.OrderedDict)\nd[\"_control_example\"] = collections.OrderedDict([\n (\"_note\", \"Panel control tier B (F-TV-14). Rename to \\\"control\\\" to enable. The guest (traceview serve) needs only \\\"guest\\\"; the VM-side executor (python3 -m traceview.panelcontrol run) needs only \\\"executor\\\". Both read the same token. See README, \\\"Panel control, tier B\\\".\"),\n (\"guest\", collections.OrderedDict([(\"state_dir\", \"/path/to/panel-guest-state\"), (\"token_file\", \"/path/to/panel-executor-token\"), (\"live_window_s\", 15), (\"ring_min_interval_s\", 60)])),\n (\"executor\", collections.OrderedDict([(\"guest_url\", \"http://<guest tailnet address>:8740\"), (\"token_file\", \"/path/to/panel-executor-token\"), (\"state_dir\", \"/path/to/panel-executor-state\"), (\"mode\", \"observe\"), (\"poll_s\", 1),\n   (\"targets\", [collections.OrderedDict([(\"name\", \"mac-spike\"), (\"flags\", [\"--url\", \"ws://127.0.0.1:9191\", \"--token-file\", \"/path/on/the/lane/token.txt\"]), (\"home\", \"/Users/<lane user>\"), (\"answer_file\", \"/path/on/the/lane/allow-once.json\"), (\"ring_text_file\", \"/path/on/the/lane/ring.txt\")])])]))])\nwith open(p,'w') as fh:\n    json.dump(d, fh, indent=1, ensure_ascii=False); fh.write(\"\\n\")\nEOF\ngit -C .. diff --stat",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'\nimport json, collections\np='config.example.json'\nd=json.load(open(p), object_pairs_hook=collections.OrderedDict)\nd[\"_control_example\"] = collections.OrderedDict([\n (\"_note\", \"Panel control tier B (F-TV-14). Rename to \\\"control\\\" to enable. The guest (traceview serve) needs only \\\"guest\\\"; the VM-side executor (python3 -m traceview.panelcontrol run) needs only \\\"executor\\\". Both read the same token. See README, \\\"Panel control, tier B\\\".\"),\n (\"guest\", collections.OrderedDict([(\"state_dir\", \"/path/to/panel-guest-state\"), (\"token_file\", \"/path/to/panel-executor-token\"), (\"live_window_s\", 15), (\"ring_min_interval_s\", 60)])),\n (\"executor\", collections.OrderedDict([(\"guest_url\", \"http://<guest tailnet address>:8740\"), (\"token_file\", \"/path/to/panel-executor-token\"), (\"state_dir\", \"/path/to/panel-executor-state\"), (\"mode\", \"observe\"), (\"poll_s\", 1),\n   (\"targets\", [collections.OrderedDict([(\"name\", \"mac-spike\"), (\"flags\", [\"--url\", \"ws://127.0.0.1:9191\", \"--token-file\", \"/path/on/the/lane/token.txt\"]), (\"home\", \"/Users/<lane user>\"), (\"answer_file\", \"/path/on/the/lane/allow-once.json\"), (\"ring_text_file\", \"/path/on/the/lane/ring.txt\")])])]))])\nwith open(p,'w') as fh:\n    json.dump(d, fh, indent=1, ensure_ascii=False); fh.write(\"\\n\")\nEOF\ngit -C .. diff --stat",
+  "escalated_at": "2026-12-16T21:55:38.447Z",
+  "due": "2026-12-16T21:55:41.282Z",
+  "fired_at": "2026-12-16T21:55:41.291Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01U2WxaySacpZd41ZZptVqJk (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T21:55:38.447Z (2s ago). why uncovered: command not in envelope: import. exact gate text:\ncd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'\nimport json, collections\np='config.example.json'\nd=json.load(open(p), object_pairs_hook=collections.OrderedDict)\nd[\"_control_example\"] = collections.OrderedDict([\n (\"_note\", \"Panel control tier B (F-TV-14). Rename to \\\"control\\\" to enable. The guest (traceview serve) needs only \\\"guest\\\"; the VM-side executor (python3 -m traceview.panelcontrol run) needs only \\\"executor\\\". Both read the same token. See README, \\\"Panel control, tier B\\\".\"),\n (\"guest\", collections.OrderedDict([(\"state_dir\", \"/path/to/panel-guest-state\"), (\"token_file\", \"/path/to/panel-executor-token\"), (\"live_window_s\", 15), (\"ring_min_interval_s\", 60)])),\n (\"executor\", collections.OrderedDict([(\"guest_url\", \"http://<guest tailnet address>:8740\"), (\"token_file\", \"/path/to/panel-executor-token\"), (\"state_dir\", \"/path/to/panel-executor-state\"), (\"mode\", \"observe\"), (\"poll_s\", 1),\n   (\"targets\", [collections.OrderedDict([(\"name\", \"mac-spike\"), (\"flags\", [\"--url\", \"ws://127.0.0.1:9191\", \"--token-file\", \"/path/on/the/lane/token.txt\"]), (\"home\", \"/Users/<lane user>\"), (\"answer_file\", \"/path/on/the/lane/allow-once.json\"), (\"ring_text_file\", \"/path/on/the/lane/ring.txt\")])])]))])\nwith open(p,'w') as fh:\n    json.dump(d, fh, indent=1, ensure_ascii=False); fh.write(\"\\n\")\nEOF\ngit -C .. diff --stat\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01U2WxaySacpZd41ZZptVqJk (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
