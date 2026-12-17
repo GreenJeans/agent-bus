@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-28a9019903b4",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01AbKZWkNWQp4MxrQT4JYJok",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "485eb97c-34a3-4894-81ba-c1ef91d8b586"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: comm",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "git diff --stat c5476d2 50d2912 | grep -v fixtures/library; echo; comm -12 <(git diff --name-only c5476d2 50d2912|sort) <(git diff --name-only c5476d2 4b58cbd|sort)",
+  "gate_text_truncated": false,
+  "command_shape": "git diff --stat c5476d2 50d2912 | grep -v fixtures/library; echo; comm -12 <(git diff --name-only c5476d2 50d2912|sort) <(git diff --name-only c5476d2 4b58cbd|sort)",
+  "escalated_at": "2026-12-16T22:26:47.495Z",
+  "due": "2026-12-16T22:26:49.211Z",
+  "fired_at": "2026-12-16T22:26:49.217Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_01AbKZWkNWQp4MxrQT4JYJok (tool-confirmation) turn 485eb97c-34a3-4894-81ba-c1ef91d8b586. opened 2026-12-16T22:26:47.495Z (1s ago). why uncovered: command not in envelope: comm. exact gate text:\ngit diff --stat c5476d2 50d2912 | grep -v fixtures/library; echo; comm -12 <(git diff --name-only c5476d2 50d2912|sort) <(git diff --name-only c5476d2 4b58cbd|sort)\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01AbKZWkNWQp4MxrQT4JYJok (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
