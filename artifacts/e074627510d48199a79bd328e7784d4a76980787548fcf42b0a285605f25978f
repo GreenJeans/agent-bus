@@ -1,0 +1,67 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_0115sQiAT3DKzrmM7bC9RNQB (tool-confirmation) turn 1a7eaf40-d6a4-480a-98ed-507a105ff82d. opened 2026-12-17T04:10:38.852Z (1s ago). why uncovered: command not in envelope: def. exact gate text:
+cd ~/ahpd-spike/work/tv24-fix && python3 - <<'EOF'
+p='DONE-FTV24.md'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1,a; s=s.replace(a,b)
+rep('''COMPLETE — F-TV-24 Held premise pass: all four fixes landed on `build/tv24-held-premise` @ `2edf97c`. kit-foundation-cont stays in Held as DONE-UNCLOSED at its briefed shape. Two disclosures: the deployed record has since been reported, and the exhibit "after" rows come from reconstructed records. See Findings.''',
+'''COMPLETE — F-TV-24 Held premise pass: all four fixes landed on `build/tv24-held-premise` @ `bc0e6e8`. Per the coordinator's premise update (17:52 PT), the kit-foundation-cont discrimination is pinned by tests: closed + unreported stays in Held as DONE-UNCLOSED, and closed + reported (the record's current state) resolves out of Held. One disclosure: the exhibit "after" rows come from reconstructed records. See Findings.''')
+rep('''- **Repo / branch:** GreenJeans/agent-mesh, `build/tv24-held-premise` off `cc3180d` (main, unchanged).''',
+'''- **Repo / branch:** GreenJeans/agent-mesh, `build/tv24-held-premise` off `cc3180d` (main, unchanged). Two commits: `2edf97c` (the four fixes and their pins) and `bc0e6e8` (TV24_N3, the premise-update pin; test-only).''')
+rep('''2edf97cdcfe2fcfddb3f9aca539cc7344803c58e	refs/heads/build/tv24-held-premise
+cc3180ddc34da30a4c9499145c96a5c70f4ab5d6	refs/heads/main
+```
+(`git ls-remote github` using the Mac deploy key. Local HEAD = `2edf97cdcfe2fcfddb3f9aca539cc7344803c58e`.)''',
+'''bc0e6e819015699cb3e78094615432801828b32f	refs/heads/build/tv24-held-premise
+cc3180ddc34da30a4c9499145c96a5c70f4ab5d6	refs/heads/main
+```
+(`git ls-remote github` using the Mac deploy key. Local HEAD = `bc0e6e819015699cb3e78094615432801828b32f`.)''')
+rep('''| Exhibit | Hosted row (before, live) | Base `cc3180d` over the exhibit record | Branch `2edf97c` |''',
+'''| Exhibit | Hosted row (before, live) | Base `cc3180d` over the exhibit record | Branch `bc0e6e8` |''')
+rep('''| kit-foundation-cont (closed, reported=False) | (now CLOSED live — see Findings) | DONE-UNCLOSED | **DONE-UNCLOSED "state closed, not reported", in Held** |''',
+'''| kit-foundation-cont, synthetic at the filing shape (closed, reported=False) | DONE-UNCLOSED (snapshot 2026-12-15T22:19) | DONE-UNCLOSED | **DONE-UNCLOSED "state closed, not reported", in Held** |
+| kit-foundation-cont, CURRENT record (closed, reported=true) | CLOSED "outcome closed (finished 2026-12-14T19:49:20+00:00)" | CLOSED | **CLOSED "outcome closed (finished 2026-12-14T19:49:20+00:00)", not in Held** |''')
+rep('''The Now Held list changes as follows:
+- **Base:** fresh-error, d0016-exhibit2, 11879c71, 8a3aacc4, merge-lane-round4, flint, merge-lane-round2, kit-foundation-cont.
+- **Branch:** fresh-error, kit-foundation-cont.
+
+Held is not empty: it keeps the genuine debt and the fresh fault.''',
+'''The Now Held list changes as follows:
+- **Base:** fresh-error, d0016-exhibit2, 11879c71, 8a3aacc4, merge-lane-round4, flint, merge-lane-round2, kit-foundation-cont (synthetic, unreported).
+- **Branch:** fresh-error, kit-foundation-cont (synthetic, unreported). The current-state record is in the same run and is not in Held.
+
+Held is not empty: it keeps the synthetic unreported debt and the fresh fault.
+
+### kit-foundation-cont: premise update
+
+- **Timeline:**
+  - At the F-TV-24 filing (~17:45 PT, 2026-12-16), Trace View read the record as state=closed, reported=False.
+  - The Agentic Consulting room then recorded the completion; finished_at is the PR #20 merge.
+  - The coordinator verified reported=true first-hand at 17:50 PT.
+  - The hosted row read CLOSED "outcome closed (finished 2026-12-14T19:49:20+00:00)" at 2026-12-17T01:56:27Z (17:56 PT).
+- **Derivation against the CURRENT record** (closed, reported=true): CLOSED "outcome closed (finished 2026-12-14T19:49:20+00:00)", in history, not in Held. Base and branch agree; none of the four fixes touches this path. Its absence from live Held is the record being fixed, not a derivation change. Nothing was engineered to keep it visible.
+- **The discrimination is pinned by tests:**
+  - TV24_N1: a synthetic closed + unreported record is DONE-UNCLOSED "state closed, not reported".
+  - TV24_N2: it is the Held resident left when all exhibits render together.
+  - TV24_N3 (new): the current closed + reported record is CLOSED and not in Held. With both records in one document, Held is exactly `["kit-foundation-cont-unreported"]`.''')
+rep('''- **Tests fail on base:** the 17 new tests''','''- TV24_N3: the current record (closed, reported=true) is CLOSED and not in Held; side by side, only the unreported record is Held.
+- **Tests fail on base:** the first 17 new tests''')
+rep('''| Suite | Branch `2edf97c` | Base `cc3180d` |
+|---|---|---|
+| Python `unittest discover -s traceview/tests`, /usr/bin/python3 3.9.6 | **323 OK** | 306 OK |
+| Python, Homebrew 3.15.2 | **323 OK** | 306 OK |''','''| Suite | Branch | Base `cc3180d` |
+|---|---|---|
+| Python `unittest discover -s traceview/tests`, /usr/bin/python3 3.9.6 | **324 OK** @ `bc0e6e8` | 306 OK |
+| Python, Homebrew 3.15.2 | **324 OK** @ `bc0e6e8` | 306 OK |''')
+rep('''- **Python:** +17 is the new file. No existing test was removed.''','''- **Python:** +18 is the new file. No existing test was removed.
+- **Which commit:** Playwright, server, docs, tsc and eslint ran at `2edf97c`. `bc0e6e8` adds one Python test and changes no source, so only the Python suite was re-run (both interpreters).''')
+rep('''1. **The kit-foundation-cont record moved after the brief was filed.**
+   - At 2026-12-17T01:56Z the hosted row reads **CLOSED "outcome closed (finished 2026-12-14T19:49:20+00:00)"**, not DONE-UNCLOSED. The base code can only produce that when `reported` is not False, so the deployed record has been reported (and gained a `finished_at`) since the brief's reading. On 2026-12-15T22:19 it read DONE-UNCLOSED "state closed, not reported".
+   - So once this branch is deployed, live Held will not show kit-foundation-cont. The cause is the registry paying its debt, not over-gating.
+   - The non-goal is pinned at the briefed record shape (TV24_N1/N2). Base and branch derive it identically.''',
+'''1. **The kit-foundation-cont record moved after the brief was filed.** The coordinator's 17:52 PT premise update confirms this and resolves it (see "kit-foundation-cont: premise update" above). Live Held will not show it once this branch is deployed, and per the update that is expected.''')
+open(p,'w').write(s)
+EOF
+head -1 DONE-FTV24.md
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_0115sQiAT3DKzrmM7bC9RNQB (keyed ticket)
