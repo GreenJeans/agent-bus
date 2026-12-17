@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-0a8f3fb83f64",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01R3LgnkdUTjzuhQTbfG7gty",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g0; python3 -c \"\nimport json;u=json.load(open('xdg/ahpd/users.json'))\nfor x in u['users']: print({k:(v if k not in('token','tokenHash','tokens') else '<redacted %s>'%type(v).__name__) for k,v in x.items()})\n\"; head -c 12 tyler.token | sed 's/./x/g'; echo; wc -c tyler.token token.txt",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g0; python3 -c \"\nimport json;u=json.load(open('xdg/ahpd/users.json'))\nfor x in u['users']: print({k:(v if k not in('token','tokenHash','tokens') else '<redacted %s>'%type(v).__name__) for k,v in x.items()})\n\"; head -c 12 tyler.token | sed 's/./x/g'; echo; wc -c tyler.token token.txt",
+  "escalated_at": "2026-12-16T21:19:53.605Z",
+  "due": "2026-12-16T21:19:55.794Z",
+  "fired_at": "2026-12-16T21:19:55.795Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01R3LgnkdUTjzuhQTbfG7gty (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T21:19:53.605Z (2s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/g0; python3 -c \"\nimport json;u=json.load(open('xdg/ahpd/users.json'))\nfor x in u['users']: print({k:(v if k not in('token','tokenHash','tokens') else '<redacted %s>'%type(v).__name__) for k,v in x.items()})\n\"; head -c 12 tyler.token | sed 's/./x/g'; echo; wc -c tyler.token token.txt\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01R3LgnkdUTjzuhQTbfG7gty (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
