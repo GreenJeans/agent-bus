@@ -1,0 +1,36 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_01DHdmoh494tWCCMhHKUdezR (tool-confirmation) on ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-6a6a416f10d0 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/b4-coverage/agent-mesh && git worktree add -q ../baseline-main github/main 2>&1 | tail -1; cd ../baseline-main/lanes/langgraph && export PATH=/opt/homebrew/bin:$P",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gx-6a6a416f10d0",
+  "effect": "card",
+  "exception_type": "gate",
+  "escalated_at": "2026-12-17T07:58:39.654Z",
+  "due": "2026-12-17T08:28:39.654Z",
+  "fired_at": "2026-12-17T08:28:39.654Z",
+  "ack": null,
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+    "turnId": "cf1cd9ae-0726-4449-86f4-39dd90e16b60",
+    "gateId": "toolu_01DHdmoh494tWCCMhHKUdezR",
+    "kind": "tool-confirmation"
+  },
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-6a6a416f10d0 --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88"
+    }
+  ]
+}
