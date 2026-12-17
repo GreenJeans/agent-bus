@@ -1,0 +1,37 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_01MTNzSyfnuh4NwPrPnCS8Aa (tool-confirmation) turn f6294024-e2a6-4736-b625-f5f6cdad175f. opened 2026-12-17T02:29:54.192Z (1s ago). why uncovered: command not in envelope: Exhibit. exact gate text:
+mkdir -p ~/ahpd-spike/work/tv24-fix/scripts && cat > ~/ahpd-spike/work/tv24-fix/scripts/exhibits.py <<'EOF'
+"""Exhibit rows + Now Held, from the tv24 exhibit records, for a given repo tree (argv[1])."""
+import json, os, re, sys, shutil, tempfile
+from datetime import datetime, timezone
+repo = os.path.abspath(sys.argv[1]); fix = os.path.abspath(sys.argv[2])
+sys.path.insert(0, repo)
+from traceview import api, cli
+NOW = datetime(2026, 12, 17, 1, 56, 27, tzinfo=timezone.utc)
+d = tempfile.mkdtemp()
+for f in os.listdir(os.path.join(fix, "builds")):
+    shutil.copy(os.path.join(fix, "builds", f), d)
+av = os.path.join(d, "..", os.path.basename(d) + "-av.json")
+json.dump({"version": 1, "seats": [{"seat": "flint", "status": "out", "kind": "cap", "reset_at": "2026-12-19T04:05:00Z",
+           "set_by": "tyler", "at": "2026-12-16T20:00:00Z"}], "history": [], "watch": []}, open(av, "w"))
+sp = os.path.join(d, "..", os.path.basename(d) + "-s.json")
+json.dump({"sessions": [
+    {"id": "ahp-session:/11879c71-698d-4683-8dcc-7c16f5268f3a", "status": "error", "last_activity_at": "2026-12-16T18:30:12Z"},
+    {"id": "ahp-session:/8a3aacc4-c4a1-4a11-9324-c1baf422dfc0", "status": "error", "last_activity_at": "2026-12-16T09:31:06Z"},
+    {"id": "fresh-error (boundary)", "status": "error", "last_activity_at": "2026-12-17T01:30:00Z"}]}, open(sp, "w"))
+cfg = {"deployment": "tv24-exhibits", "_base_dir": os.path.join(repo, "traceview/tests/fixtures"), "sources": {
+    "builds": {"enabled": True, "dir": d}, "sessions": {"enabled": True, "path": sp},
+    "seats": {"enabled": True, "roster": "dispositions.yaml", "availability": av}}}
+doc = api.build_snapshot(cfg, now=NOW)
+want = ("d0016-exhibit2", "merge-lane-round4", "merge-lane-round2", "kit-foundation-cont", "flint",
+        "ahp-session:/11879c71-698d-4683-8dcc-7c16f5268f3a", "ahp-session:/8a3aacc4-c4a1-4a11-9324-c1baf422dfc0",
+        "fresh-error (boundary)")
+for r in doc["entities"]:
+    if r["entity"] in want:
+        print("%-52s %-14s %s%s" % (r["entity"], r["state"], r["state_detail"],
+              (" [stratum %s]" % r["stratum"]["tier"]) if r.get("stratum") else ""))
+page = cli.render_html(doc)
+print("NOW HELD:", re.findall(r'<li data-now-item="held" data-now-for="([^"]+)"', page))
+print(re.search(r'<p class="meta" data-now-quiet>(.*?)</p>', page, re.S).group(1))
+EOF
+cd ~/ahpd-spike/work/tv24-fix && FX=agent-mesh/traceview/tests/fixtures/tv24 && echo "### BASE cc3180d" && /opt/homebrew/bin/python3 -I scripts/exhibits.py /tmp/tv24-base $FX | tee evidence/exhibits-base.txt && echo "### BRANCH" && /opt/homebrew/bin/python3 -I scripts/exhibits.py agent-mesh $FX | tee evidence/exhibits-branch.txt
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01MTNzSyfnuh4NwPrPnCS8Aa (keyed ticket)
