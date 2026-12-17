@@ -1,0 +1,61 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01M2bTVvRW7bpiPJdkEB2SY9 (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T17:08:50.583Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:
+cd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'
+p="coordinator-board.py"
+s=open(p).read()
+old='''             ("trigger-layer-v2", "~/workspace/triggers-v2/layer-state.json", 35)]'''
+new='''             ("trigger-layer-v2", "~/workspace/triggers-v2/layer-state.json", 35),
+             # #395: the convenings collector's cache (the Seats widget's only
+             # convening source), born with the brief's 35-min budget.
+             ("convenings", CONVENINGS_CACHE, CONVENINGS_STALE_MIN)]'''
+assert old in s; s=s.replace(old,new)
+i=s.index("def asof_seats(board, t):"); j=s.index("\ndef asof_events", i)
+s=s[:i]+'''def asof_seats(board, t):
+    """#395: the widget's datable source is the convenings cache read (the
+    collector's read_at). Undated = the cache is BLIND (missing/unreadable)."""
+    sv = board.get("seats") if isinstance(board.get("seats"), dict) else {}
+    cv = sv.get("convenings") if isinstance(sv.get("convenings"), dict) else {}
+    return [("convenings cache read", _ts(cv.get("read_at")) if cv.get("read_at") else None)]
+
+'''+s[j:]
+i=s.index("    # WS-D full roster (brief-full-roster-seats.md as amended by fleet-program")
+j=s.index('    Widget("events", "## Events"', i)
+s=s[:i]+'''    # #395 (F-SEATS-WIDGET-LIVE-RENDER): no standing seats. Block 1 live
+    # convenings from the convenings collector's cache; Block 2 the four
+    # working functions' states. Each derivation input is a named source.
+    Widget("seats", "## Seats", sec_seats,
+           sources=("convenings cache ~/workspace/agent-platforms/convenings-state.json "
+                    "(collector convenings: Mac convene-records/room-* joined with the "
+                    "daemon .session-status.json)",
+                    "function-def registry (descriptor registry) agent-mesh "
+                    "functions/*/function.json",
+                    "D-0125 inventory KEEL-SEAT-INVENTORY-2026-12-16.md (class (i) "
+                    "entries i-1..i-4)",
+                    "hub dispatch ledger dispatch-ledger.json (open rows; legacy "
+                    "labels via provenance_alias.py, read-side)"),
+           freshness_s=CONVENINGS_STALE_MIN * 60,
+           as_of=asof_seats,
+           collectors=("convenings",),
+           exceptions=_ex(("convenings cache BLIND: missing / unreadable / the "
+                           "collector's Mac read failed (convening state unknown, "
+                           "never 'none open')", "high"),
+                          ("convenings cache STALE: read older than 35 min (open "
+                           "convenings not presented as live)", "medium"),
+                          ("a derivation input UNREADABLE (function-def registry / "
+                           "D-0125 inventory / hub ledger) — that input named blind",
+                           "medium"),
+                          ("convene-record unreadable on the Mac, or the daemon "
+                           "tracker unreadable (partial read / session join blind)",
+                           "medium"),
+                          ("verify participant whose family@tier matches no "
+                           "function-def mode (verification mode unresolved)", "low")),
+           blocked_surface=_surface(
+               "Block 1 renders BLIND with the reason (cache missing / unreadable / "
+               "collector read failed), STALE with the read's age (> 35 min), or "
+               "'No open convenings — empty by fact' with the records read; Block 2 "
+               "renders UNKNOWN (never NOT CONVENED) while the convening source is "
+               "BLIND/STALE; Watchers 'convenings' row over the cache")),
+'''+s[j:]
+open(p,"w").write(s)
+EOF
+python3 -c "import ast;ast.parse(open('/Users/tylermorita/repos/cb-seats-live-convenings/coordinator-board.py').read())" && echo PARSE-OK; cd /Users/tylermorita/repos/cb-seats-live-convenings && grep -n "seat_roster\|RING_LEDGER\|DISPOSITIONS\|SEAT_AVAIL\|SEAT_PROBE\|owed_by_seat\|dispositions" coordinator-board.py
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01M2bTVvRW7bpiPJdkEB2SY9 (keyed ticket)
