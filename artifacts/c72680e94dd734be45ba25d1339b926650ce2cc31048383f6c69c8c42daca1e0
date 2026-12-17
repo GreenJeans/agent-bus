@@ -1,0 +1,46 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 gate toolu_01AzYqDfT4rVkzPRN8tHwKvt (tool-confirmation) turn 4d904275-50d8-4db5-bc31-8b1ce580ca73. opened 2026-12-17T13:16:32.979Z (1s ago). why uncovered: forbidden: gh. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/room-budget2/agent-mesh/mcp-servers/agent-mesh && python3 - <<'EOF'
+p='src/room-budget.ts'
+s=open(p).read()
+a="""/** The turn rows a record carries: its timing block, else the pre-timing rows convene-timing derives. */
+function recordTurns(rec: Record<string, unknown>): TimingTurn[] {
+  const tb = rec.timing as { kind?: unknown; turns?: unknown } | undefined;
+  if (tb && tb.kind === TIMING_KIND && Array.isArray(tb.turns)) return tb.turns as TimingTurn[];
+  const mf = (rec.manifest as { path?: unknown } | undefined)?.path;
+  const manifest = typeof mf === 'string' ? readJson(mf) : null;
+  return legacyTimingTurns(rec, manifest);
+}"""
+assert s.count(a)==1
+s=s.replace(a,"""/**
+ * The turn rows a record carries: its timing block, else the pre-timing rows convene-timing derives. A pre-timing record's manifest is
+ * read from beside the record first (a copied records root must not reach back into the tree it was copied from through the absolute
+ * `manifest.path`); the recorded path is the fallback only when no sibling manifest exists.
+ */
+function recordTurns(rec: Record<string, unknown>, dir: string): TimingTurn[] {
+  const tb = rec.timing as { kind?: unknown; turns?: unknown } | undefined;
+  if (tb && tb.kind === TIMING_KIND && Array.isArray(tb.turns)) return tb.turns as TimingTurn[];
+  const sibling = path.join(dir, 'instantiation-manifest.json');
+  const mf = (rec.manifest as { path?: unknown } | undefined)?.path;
+  const manifest = fs.existsSync(sibling) ? readJson(sibling) : typeof mf === 'string' ? readJson(mf) : null;
+  return legacyTimingTurns(rec, manifest);
+}""")
+a="for (const t of recordTurns(rec)) {"
+assert s.count(a)==1
+s=s.replace(a,"for (const t of recordTurns(rec, path.join(root, corr))) {")
+open(p,'w').write(s)
+p='tests/room-budget.test.mjs'
+s=open(p).read()
+a="""  assert.ok(s3.samples.some((x) => x.corr === 'room-hist-legacy' && x.secs === 2000));"""
+assert s.count(a)==1
+s=s.replace(a,a+"""
+  // a copied root: the record's absolute manifest.path names another tree; the manifest beside the record wins
+  const elsewhere = path.join(tmp('rb-elsewhere-'), 'instantiation-manifest.json');
+  fs.writeFileSync(elsewhere, JSON.stringify({ participants: [{ seat: 'x', opening_turn: { dispatchedAt: iso(T0 + 1000_000) } }] }));
+  const lrec = JSON.parse(fs.readFileSync(path.join(leg, 'convene-record.json'), 'utf8'));
+  lrec.manifest.path = elsewhere;
+  fs.writeFileSync(path.join(leg, 'convene-record.json'), JSON.stringify(lrec));
+  assert.ok(collectTurnSamples(root).samples.some((x) => x.corr === 'room-hist-legacy' && x.secs === 2000), 'sibling manifest, not the recorded path');""")
+open(p,'w').write(s)
+EOF
+export PATH=/opt/homebrew/bin:$PATH; npx tsc -b && npx eslint src/room-budget.ts && node --test tests/room-instantiator.test.mjs tests/room-advance.test.mjs tests/convene-timing.test.mjs tests/room-budget.test.mjs 2>&1 | grep -E '^ℹ (tests|pass|fail)|^✖'
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_01AzYqDfT4rVkzPRN8tHwKvt (keyed ticket)
