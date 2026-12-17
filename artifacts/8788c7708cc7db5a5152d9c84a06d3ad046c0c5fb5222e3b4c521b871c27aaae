@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f gate toolu_01C2WsduNbmYSXRd1EiDTW3A (tool-confirmation) turn c8ac9660-4a22-4908-a4ff-7d38705f3a67. opened 2026-12-17T03:42:55.692Z (2s ago). why uncovered: command substitution. exact gate text:\ncat >> /Users/tylermorita/ahpd-spike/work/kit-foundation/DONE.md <<'EOF'\n\n## Close-out (2026-12-16)\n\nRegistration kit-foundation-closeout (fresh session, re-dispatched by the Consulting room). Records only: no code change, merge, push or registry edit, and the `repo` worktree is clean. Full detail: `~/ahpd-spike/work/kit-foundation-closeout/CLOSEOUT.md`.\n\n**Landed state, verified first-hand** (git fetch, with origin/main = 9537f44; each PR read through the GitHub API; each PR head tree-compared with its landing commit, `git diff` empty in every case):\n\n| Step | PR | merged_at (UTC) | On main as | Flip on main |\n|---|---|---|---|---|\n| 1 | #11 | 2026-12-12T13:25:47Z | c383384 (squash) | F1 done (12) |\n| 2 | #12 | 2026-12-12T08:21:00Z, into `build/foundation-package` | inside #11's squash (#11 head = 5432d8d) | F2 done (25) |\n| 3 | #13 | 2026-12-12T15:25:52Z | 24f6c27 (merge) | F3 done (29) |\n| 4 | #15 | 2026-12-12T21:38:53Z | 79ff0b6 (squash) | F4 done (54) |\n| 5 | #17 | 2026-12-13T07:49:29Z | 36a4bf0 (squash) | F5 done (36) |\n| 6 | #18 | 2026-12-13T19:10:38Z | b7daa6f (squash) | F6 done (74) |\n| 7 | #19 | 2026-12-14T03:09:47Z | 15eaae6 (merge) | \u2014 |\n| 7 hardening | #20 | 2026-12-14T19:49:20Z | 9537f44 (squash; main head) | F7 done (102), stamped 73e61ed |\n\n**On main as merged:**\n- `run_verifier.py foundation7` at 9537f44 (scratch clone): 102 run, **1 FAIL**: C10 (`score-report.json` head e456a1e is not an ancestor after the #20 squash). The fix is 22a00a5 on the unmerged `build/foundation-f2-closeout`.\n- F1\u2013F6 PASS at main through C14.\n- Rubric (builder D4 @ a712baa, pack-builder a0e1717), recomputed on main: **PASS / systematic / aggregate 4.0**, 0 findings, catalog_entry true. It equals the recorded score-report, and the pack-tree hash matches.\n\n**Changed in this record:**\n- the header;\n- step table rows 4 (stale count and placeholder record), 6 and 7;\n- the two \"landed\" sections above;\n- this section.\n\nSteps 1\u20135 are otherwise untouched.\n\n**Open at close:**\n- F-2 Phase B, the Muse acceptance (owner: the Kit room);\n- the F7/C10 fix merge (owner: the Kit room);\n- CHECK 1\u20139 and 12\u201316 (owner and trigger in CLOSEOUT.md \u00a74).\n\nThey are named follow-ons under decision #333, not COMPLETE-with-owed.\n\nFOUNDATION #28 DONE RECORD: CLOSED 2026-12-16\nEOF\ncd /Users/tylermorita/ahpd-spike/work/kit-foundation/repo && git status --porcelain | wc -l; grep -c 'Base (S1)' ../DONE.md; head -3 /Users/tylermorita/ahpd-spike/work/kit-foundation-closeout/CLOSEOUT.md\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f --gate toolu_01C2WsduNbmYSXRd1EiDTW3A (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-20305dd9edc0",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T03:42:55.692Z",
+  "due": "2026-12-17T03:42:57.933Z",
+  "fired_at": "2026-12-17T03:42:57.938Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01C2WsduNbmYSXRd1EiDTW3A",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c8ac9660-4a22-4908-a4ff-7d38705f3a67"
+  },
+  "question": "Answer this uncovered gate? toolu_01C2WsduNbmYSXRd1EiDTW3A",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f --gate toolu_01C2WsduNbmYSXRd1EiDTW3A"
+    }
+  ]
+}
