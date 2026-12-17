@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-108db61f966a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01AvZKnDWVAGstQ5Ld5sot5j",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6afea647-bc1c-4c7e-93ae-2049914b5469"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "redirect outside workdir: /tmp/tv22-e2e-ci.log",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH && E=/Users/tylermorita/ahpd-spike/work/merge-lane-tv22/evidence && R=/Users/tylermorita/ahpd-spike/work/merge-lane-tv22/agent-mesh && npm ci --silent > /tmp/tv22-e2e-ci.log 2>&1; echo ci=$?; npx -y -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck --typeRoots $R/mcp-servers/agent-mesh/node_modules/@types --types node harness.config.ts playwright.config.ts tests/*.ts > $E/e2e-tsc.log 2>&1; echo e2etsc=$?; head -5 $E/e2e-tsc.log; git status --short",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && E=/Users/tylermorita/ahpd-spike/work/merge-lane-tv22/evidence && R=/Users/tylermorita/ahpd-spike/work/merge-lane-tv22/agent-mesh && npm ci --silent > /tmp/tv22-e2e-ci.log 2>&1; echo ci=$?; npx -y -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck --typeRoots $R/mcp-servers/agent-mesh/node_modules/@types --types node harness.config.ts playwright.config.ts tests/*.ts > $E/e2e-tsc.log 2>&1; echo e2etsc=$?; head -5 $E/e2e-tsc.log; git status --short",
+  "escalated_at": "2026-12-17T00:33:57.972Z",
+  "due": "2026-12-17T00:34:00.269Z",
+  "fired_at": "2026-12-17T00:34:00.271Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a gate toolu_01AvZKnDWVAGstQ5Ld5sot5j (tool-confirmation) turn 6afea647-bc1c-4c7e-93ae-2049914b5469. opened 2026-12-17T00:33:57.972Z (2s ago). why uncovered: redirect outside workdir: /tmp/tv22-e2e-ci.log. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH && E=/Users/tylermorita/ahpd-spike/work/merge-lane-tv22/evidence && R=/Users/tylermorita/ahpd-spike/work/merge-lane-tv22/agent-mesh && npm ci --silent > /tmp/tv22-e2e-ci.log 2>&1; echo ci=$?; npx -y -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck --typeRoots $R/mcp-servers/agent-mesh/node_modules/@types --types node harness.config.ts playwright.config.ts tests/*.ts > $E/e2e-tsc.log 2>&1; echo e2etsc=$?; head -5 $E/e2e-tsc.log; git status --short\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a --gate toolu_01AvZKnDWVAGstQ5Ld5sot5j (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
