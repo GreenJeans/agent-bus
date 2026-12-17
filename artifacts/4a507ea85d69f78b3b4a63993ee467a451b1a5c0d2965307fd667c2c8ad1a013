@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-d527d2ca6ee0",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253",
+    "turnId": "5a2259a5-6653-4bed-a7dd-9e0083b25b49",
+    "gateId": "toolu_01R5x69nXaKYDWWiYTa2Ywo9",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "sed -i '' \"s/charter: 'chairs the panel; no sends', 'family-lock': 'on'/charter: 'chairs the panel; no sends', 'memory-generation-posture': 'generate-candidates', 'family-lock': 'on'/\" smoke/smoke.mjs && export PATH=/opt/homebrew/bin:$PATH && TMPDIR=$PWD/smoke/tmp node smoke/smoke.mjs agent-mesh/mcp-servers/agent-mesh smoke/run2 > smoke/run2.out 2> smoke/run2.err; echo exit $?; tail -5 smoke/run2.err; grep -n '^###\\|\"error\"\\|\"message\"\\|exit' smoke/run2.out",
+  "escalated_at": "2026-12-16T22:38:29.789Z",
+  "due": "2026-12-16T22:38:29.789Z",
+  "fired_at": "2026-12-16T22:38:29.880Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01R5x69nXaKYDWWiYTa2Ywo9 (tool-confirmation) on ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253 turn 5a2259a5-6653-4bed-a7dd-9e0083b25b49. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-d527d2ca6ee0 --by <hand>. command: sed -i '' \"s/charter: 'chairs the panel; no sends', 'family-lock': 'on'/charter: 'chairs the panel; no sends', 'memory-generation-posture': 'generate-candidates', 'family-lock': 'on'/\" smoke/smoke.mjs",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
