@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-1931c20d75b4",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01L5Umsj6d86qiRVFJY6ocUE",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "373c0051-0d40-4dcc-aa0c-4b2eac284fa5"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/fix-d0082/inputs/coordinator-host && P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123\nfor f in dispatch-register.PRE-D0082.py dispatch-register.py.bak-20261216-d0082 dispatch-register.py.bak-20261216-d0082c $P/dispatch-register.py; do echo \"$(grep -c 'elif ps and not pv:' $f) $(wc -c <$f) $f\"; done\ngrep -n '^[+-].*elif ps and not pv' dispatch-register.HEAD-to-worktree.diff\nfor f in artifact-register.py.bak-20261216-d0082c $P/artifact-register.py; do echo \"step13=$(grep -c 'step 13' $f) step12=$(grep -c 'step 12' $f) emdash=$(grep -c '\"n/a\", \"-\", \"\u2014\"' $f) $f\"; done\nmkdir -p ../../runs/delta; diff -u dispatch-register.py.bak-20261216-d0082c $P/dispatch-register.py > ../../runs/delta/dispatch-register.bak-d0082c_to_packet.diff; echo e=$?; diff -u artifact-register.py.bak-20261216-d0082c $P/artifact-register.py > ../../runs/delta/artifact-register.bak-d0082c_to_packet.diff; echo e=$?; cat ../../runs/delta/*.diff",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/fix-d0082/inputs/coordinator-host && P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123\nfor f in dispatch-register.PRE-D0082.py dispatch-register.py.bak-20261216-d0082 dispatch-register.py.bak-20261216-d0082c $P/dispatch-register.py; do echo \"$(grep -c 'elif ps and not pv:' $f) $(wc -c <$f) $f\"; done\ngrep -n '^[+-].*elif ps and not pv' dispatch-register.HEAD-to-worktree.diff\nfor f in artifact-register.py.bak-20261216-d0082c $P/artifact-register.py; do echo \"step13=$(grep -c 'step 13' $f) step12=$(grep -c 'step 12' $f) emdash=$(grep -c '\"n/a\", \"-\", \"\u2014\"' $f) $f\"; done\nmkdir -p ../../runs/delta; diff -u dispatch-register.py.bak-20261216-d0082c $P/dispatch-register.py > ../../runs/delta/dispatch-register.bak-d0082c_to_packet.diff; echo e=$?; diff -u artifact-register.py.bak-20261216-d0082c $P/artifact-register.py > ../../runs/delta/artifact-register.bak-d0082c_to_packet.diff; echo e=$?; cat ../../runs/delta/*.diff",
+  "escalated_at": "2026-12-17T14:06:43.834Z",
+  "due": "2026-12-17T14:06:45.544Z",
+  "fired_at": "2026-12-17T14:06:45.545Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a gate toolu_01L5Umsj6d86qiRVFJY6ocUE (tool-confirmation) turn 373c0051-0d40-4dcc-aa0c-4b2eac284fa5. opened 2026-12-17T14:06:43.834Z (1s ago). why uncovered: path outside workdir: /ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123. exact gate text:\ncd ~/ahpd-spike/work/fix-d0082/inputs/coordinator-host && P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123\nfor f in dispatch-register.PRE-D0082.py dispatch-register.py.bak-20261216-d0082 dispatch-register.py.bak-20261216-d0082c $P/dispatch-register.py; do echo \"$(grep -c 'elif ps and not pv:' $f) $(wc -c <$f) $f\"; done\ngrep -n '^[+-].*elif ps and not pv' dispatch-register.HEAD-to-worktree.diff\nfor f in artifact-register.py.bak-20261216-d0082c $P/artifact-register.py; do echo \"step13=$(grep -c 'step 13' $f) step12=$(grep -c 'step 12' $f) emdash=$(grep -c '\"n/a\", \"-\", \"\u2014\"' $f) $f\"; done\nmkdir -p ../../runs/delta; diff -u dispatch-register.py.bak-20261216-d0082c $P/dispatch-register.py > ../../runs/delta/dispatch-register.bak-d0082c_to_packet.diff; echo e=$?; diff -u artifact-register.py.bak-20261216-d0082c $P/artifact-register.py > ../../runs/delta/artifact-register.bak-d0082c_to_packet.diff; echo e=$?; cat ../../runs/delta/*.diff\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a --gate toolu_01L5Umsj6d86qiRVFJY6ocUE (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
