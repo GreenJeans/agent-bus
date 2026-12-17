@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-9e363209fe1e",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe",
+    "turnId": "a2b527bb-8164-4a6a-8435-8979faa8377b",
+    "gateId": "toolu_01FUyHTqxUPiaJbNukF28gxa",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\ndef edit(f, pairs):\n    s=open(f).read()\n    for a,b in pairs:\n        assert s.count(a)==1,(f,a[:60])\n        s=s.replace(a,b)\n    open(f,'w').write(s)\n\nedit('README.md', [(\n\"\"\"5. Per-turn timing is stamped at each event: `instantiate` stamps the opening turns, and `room-cli turn --event dispatched|started|landed` stamps every later turn. `room-cli timing` prints the record's timing summary. The headline number is the share of wall clock spent in inter-round gaps.\n\"\"\",\n\"\"\"5. P",
+  "escalated_at": "2026-12-16T23:16:56.800Z",
+  "due": "2026-12-16T23:16:56.800Z",
+  "fired_at": "2026-12-16T23:16:56.920Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01FUyHTqxUPiaJbNukF28gxa (tool-confirmation) on ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe turn a2b527bb-8164-4a6a-8435-8979faa8377b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-9e363209fe1e --by <hand>. command: python3 - <<'EOF'\ndef edit(f, pairs):\n    s=open(f).read()\n    for a,b in pairs:\n        assert s.count(a)==1,(f,a[:60])\n        s=s.replace(a,b)\n    open(f,'w').write(s)\n\nedit('README.md', [(\n\"\"\"5. P",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}

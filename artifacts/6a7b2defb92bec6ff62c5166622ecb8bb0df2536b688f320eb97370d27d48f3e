@@ -1,0 +1,10 @@
+escalated gate toolu_01FUyHTqxUPiaJbNukF28gxa (tool-confirmation) on ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe turn a2b527bb-8164-4a6a-8435-8979faa8377b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-9e363209fe1e --by <hand>. command: python3 - <<'EOF'
+def edit(f, pairs):
+    s=open(f).read()
+    for a,b in pairs:
+        assert s.count(a)==1,(f,a[:60])
+        s=s.replace(a,b)
+    open(f,'w').write(s)
+
+edit('README.md', [(
+"""5. P
