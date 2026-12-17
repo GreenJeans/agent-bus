@@ -1,0 +1,140 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01CgwEfPcmZgS9F5MiqokdFW (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T15:36:34.777Z (1s ago). why uncovered: command substitution. exact gate text:
+cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'
+p='gate_classes.py'
+s=open(p).read()
+a=s.index('def _spans(cmd):')
+b=s.index('def _env_strip')
+new='''def _spans(cmd):
+    """(start, end, inner, kind) for each $(...) / `...` / <(...) / bare ( ... ) subshell group outside single quotes;
+    None when unbalanced. kind in subst|proc|group. $( ) and backticks still execute inside double quotes."""
+    out, i, q, n = [], 0, None, len(cmd)
+    while i < n:
+        c = cmd[i]
+        if q == "'":
+            q = None if c == "'" else q
+            i += 1
+            continue
+        if c == "\\\\" and i + 1 < n:
+            i += 2
+            continue
+        if q == '"':
+            if c == '"':
+                q = None
+                i += 1
+                continue
+            if not (cmd.startswith("$(", i) or c == "`"):
+                i += 1
+                continue
+        elif c in "'\\"":
+            q = c
+            i += 1
+            continue
+        kind = None
+        if cmd.startswith("$(", i):
+            kind, off = "subst", 2
+        elif q is None and (cmd.startswith("<(", i) or cmd.startswith(">(", i)):
+            kind, off = "proc", 2
+        elif q is None and c == "(":
+            kind, off = "group", 1
+        if kind:
+            depth, j, qq = 0, i + off - 1, None
+            while j < n:
+                d = cmd[j]
+                if qq:
+                    if d == qq:
+                        qq = None
+                elif d in "'\\"":
+                    qq = d
+                elif d == "(":
+                    depth += 1
+                elif d == ")":
+                    depth -= 1
+                    if depth == 0:
+                        break
+                j += 1
+            if depth != 0:
+                return None
+            out.append((i, j + 1, cmd[i + off:j], kind))
+            i = j + 1
+            continue
+        if c == "`":
+            j = cmd.find("`", i + 1)
+            if j < 0:
+                return None
+            out.append((i, j + 1, cmd[i + 1:j], "subst"))
+            i = j + 1
+            continue
+        i += 1
+    return out
+
+
+'''
+s=s[:a]+new+s[b:]
+s=s.replace('''                if kind != "group" and any(a >= x[0] and b <= x[1] and (a, b) != (x[0], x[1]) for x in spans):
+                    continue  # nested span: the outer span's recursive vet covers it
+                if any(x[0] < a and b < x[1] for x in spans):
+                    continue
+''','''                if any(x[0] <= a and b <= x[1] and (a, b) != (x[0], x[1]) for x in spans):
+                    continue  # nested span: the outer span's recursive vet covers it
+''')
+s=s.replace('''            out.append(cmd[last:])
+            cmd = "".join(out)
+        low = " " + cmd.lower()''','''            out.append(cmd[last:])
+            cmd = "".join(out)
+            if any(k == "group" for (_a, _b, _i, k) in spans) and _has_cd(cmd):
+                return False, "subshell group after a cd: cwd not tracked across the group"
+        low = " " + cmd.lower()''')
+s=s.replace('''        if head in SHELLS or head in ("env", "command", "nohup", "nice", "xargs"):
+            pass
+''','')
+s=s.replace('''def _env_strip(toks):''','''def _has_cd(cmd):
+    for seg in segments(cmd):
+        t = _env_strip(seg.split())
+        if t and t[0] == "cd":
+            return True
+    return False
+
+
+def _env_strip(toks):''')
+# generic group split in classify_gate
+s=s.replace('''    return Verdict(False, reason=env_why, shape=shape_of(cmd))
+''','''    return _group_split(tool_name, cmd, ctx, workdir, also_write, home, fleet_work, venv, env_why)
+
+
+_RANK = ["standing:", "evidence-read:", "declared:", "confined:"]
+
+
+def _group_split(tool_name, cmd, ctx, workdir, also_write, home, fleet_work, venv, env_why):
+    """Subshell groups `( ... )` (Amendment 2, 11 events): the vetted-span treatment extends cleanly when the cwd
+    before the group is the workdir — each group body and the remainder must independently classify; the compound takes
+    the widest class among them. A cd before a group, nesting beyond one level of recursion, or any member that
+    escalates keeps the whole gate escalated."""
+    spans = _spans(cmd)
+    if not spans:
+        return Verdict(False, reason=env_why, shape=shape_of(cmd))
+    groups = [s for s in spans if s[3] == "group" and not any(x[0] <= s[0] and s[1] <= x[1] and x != s for x in spans)]
+    if not groups or any(k == "subst" for (_a, _b, _i, k) in spans):
+        return Verdict(False, reason=env_why, shape=shape_of(cmd))
+    rest, last = [], 0
+    for (a, b, inner, _k) in groups:
+        rest.append(cmd[last:a])
+        rest.append(" true ")
+        last = b
+    rest.append(cmd[last:])
+    outer = "".join(rest)
+    if _has_cd(outer):
+        return Verdict(False, reason="subshell group after a cd: cwd not tracked across the group", shape=shape_of(cmd))
+    vs = []
+    for part in [g[2] for g in groups] + [outer]:
+        v = classify_gate(tool_name, part, workdir, also_write, home, fleet_work, venv)
+        if not v.ok:
+            return Verdict(False, reason="subshell group member: %s" % (v.reason or v.cls), shape=shape_of(cmd))
+        vs.append(v)
+    widest = max(vs, key=lambda v: max([i for i, p in enumerate(_RANK) if v.cls.startswith(p)] or [0]))
+    return Verdict(True, widest.cls, "subshell-group", bucket="write" if any(v.bucket == "write" for v in vs) else "read",
+                   shape=shape_of(cmd), tags=["subshell"] + [t for v in vs for t in v.tags])
+''')
+open(p,'w').write(s)
+E
+python3 -c "import ast,sys;ast.parse(open('gate_classes.py').read())" && echo ok
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01CgwEfPcmZgS9F5MiqokdFW (keyed ticket)
