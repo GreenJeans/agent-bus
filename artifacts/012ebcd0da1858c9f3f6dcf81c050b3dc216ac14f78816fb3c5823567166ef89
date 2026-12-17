@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-20d7f349acf5",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/0055e27a-47ed-4fe7-a25e-262c1eee7ab9",
+    "turnId": "cc994757-e18c-4841-afcf-cdb7f76d37fa",
+    "gateId": "toolu_014SV3GWyv1iVVUMqmrcsiRm",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/d0102-breaker && python3 - <<'EOF'\np=\"DONE-D0102.md\"\nl=open(p).read().split(\"\\n\",1)\nopen(p,\"w\").write(\"COMPLETE\\n\\nCaveat: both adopters' lane code is external, so those wirings are guard-ready in-repo but not yet called by the lanes (see \\\"Adopter wiring\\\").\\n\"+l[1])\nEOF\nhead -4 DONE-D0102.md",
+  "escalated_at": "2026-12-17T12:24:52.491Z",
+  "due": "2026-12-17T12:24:52.491Z",
+  "fired_at": "2026-12-17T12:24:52.666Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_014SV3GWyv1iVVUMqmrcsiRm (tool-confirmation) on ahp-session:/0055e27a-47ed-4fe7-a25e-262c1eee7ab9 turn cc994757-e18c-4841-afcf-cdb7f76d37fa. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-20d7f349acf5 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/d0102-breaker && python3 - <<'EOF'\np=\"DONE-D0102.md\"\nl=open(p).read().split(\"\\n\",1)\nopen(p,\"w\").write(\"COMPLETE\\n\\nCaveat: both adopters' lane code is external, s",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
