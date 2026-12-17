@@ -1,0 +1,89 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe gate toolu_01WzAgupfyHpauc3SF7gZrT3 (tool-confirmation) turn a2b527bb-8164-4a6a-8435-8979faa8377b. opened 2026-12-16T23:20:07.371Z (2s ago). why uncovered: forbidden: launchctl. exact gate text:
+python3 - <<'EOF'
+f='rooms/README.md'
+s=open(f).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1,a[:80]
+    s=s.replace(a,b)
+rep("""| `examples/proving/` |""","""| `advancement/com.greenjeans.room-advance.plist` | The launchd template for the advancement watcher (`src/room-advance.ts`); see [Turn advancement](#turn-advancement-convening-spec0-and-the-watcher). |
+| `examples/proving/` |""")
+rep("""node dist/room-cli.js timing      --records-root <dir> --corr <corr>
+```
+""","""node dist/room-cli.js timing      --records-root <dir> --corr <corr>
+node dist/room-cli.js spec-check  --convening-spec <spec.json>
+node dist/room-cli.js spec-seal   --convening-spec <spec.json>
+```
+
+`plan` and `instantiate` also take an optional `--convening-spec <spec.json>` (see [Turn advancement](#turn-advancement-convening-spec0-and-the-watcher)). `turn` takes an optional `--by advancement-watcher`, which names the watcher in the stamp's source.
+""")
+s = s.rstrip('\n') + """
+
+## Turn advancement: `convening-spec/0` and the watcher
+
+Orchestrator offload item 1: when a round lands, the next round is dispatched by machinery, not on a coordinator visit. This is optional and additive, like `timing`. A room convened without a spec runs its rounds by hand, exactly as before.
+
+**The spec** (`src/convening-spec.ts`) is written by the coordinator and sealed with `room-cli spec-seal`. It is passed to `plan` / `instantiate --convening-spec`.
+
+- Field list:
+  - spec: `kind` (`convening-spec/0`), `corr`, `written_by`, `written_at`, `rounds[]`, `sha256`.
+  - round: `id`, `trigger{landed[]}`, `hold?` (`"coordinator"`), `turns[]`, `note?`.
+  - turn: `turn_id`, `descriptor`, `packet{ref, sha256}`, `receipt`.
+- `sha256` is the record's own hash: the RFC 8785 canonical JSON of the spec without `sha256`.
+  - A spec whose hash does not verify is refused, never repaired.
+  - `spec-seal` refuses a spec that already carries a hash.
+- `trigger.landed` is the landing set that closes the previous round. Each entry is a `turn_id` of an earlier round, `opening` (every opening turn), or `opening:<descriptor key>`.
+- `descriptor` is a seated participant's descriptor key.
+- `packet` is the message sent to that seat's session, verbatim; its bytes must match `sha256`.
+- `receipt` is the turn's landing surface: a path relative to the seat's workspace. The receipt being filed means the turn landed.
+- `plan` checks the structure, the hash and the room binding (the corr, seated descriptors, packet bytes). Every problem names its field (`rounds[1].turns[0].descriptor: ...`).
+- `instantiate` files the spec verbatim as `<corr>/convening-spec.json`, with its packets under `<corr>/inputs/spec-packets/<turn_id>.packet`. The manifest gains `inputs.convening_spec{file, sha256, file_sha256, rounds}`, and only for a spec room. `convene-record/0` and `descriptor/0` are unchanged.
+
+**The watcher** (`src/room-advance.ts`) runs one process per records root.
+
+- It acts only on rooms that carry a spec. Rounds advance in declared order.
+- **Dispatch.** When every ref in a round's trigger has landed, the watcher dispatches the round's turns:
+  - It appends a `dispatch-intent` line to `<corr>/advancement-events.jsonl`, fsynced.
+  - It stamps `dispatched` with `room-cli turn --by advancement-watcher`.
+  - It sends the packet to the seat's session through the ahp-devtunnel CLI `send`, the seat host's own call. The send goes to the lane host the manifest names, with the seat's model and effort.
+  - When the session's verified acceptance comes back, it stamps `started`.
+- **Landing.** When the turn's receipt is filed (present, non-empty, parseable if it is `.json`), the watcher stamps `landed`, and the landing reads the gate feed.
+- **Sources.** Each of those stamps names the watcher in its source, for example `dispatch-log: advancement-watcher via room-cli turn --event dispatched ...`.
+- **What it never does.** It never composes a packet, answers a gate, writes an outcome or closes a room.
+- **Stops.** Each stop writes an event and ends that room's chain:
+  - A `hold: coordinator` round: `hold`, then `chain-stopped` with reason `hold`. Nothing is dispatched.
+  - A dispatch failure: `dispatch-failed`. Causes are a seat or session missing, a packet hash that does not match, a refused dispatched stamp, or a send that is refused or unverified. It is never retried.
+  - A CLOSED room: `room-closed`. The watcher writes nothing more to that room.
+  - A spec that no longer verifies, or is not the one the manifest filed: `spec-refused`.
+  - A turn already dispatched outside the watcher: `off-chain-dispatch`.
+  - An intent with no outcome after a restart: `dispatch-unconfirmed`. The turn is not resent.
+- **Surfaced only.** A landing the spec does not declare produces `off-chain-landing` and is not acted on.
+- **Completion.** When every declared turn has landed, the watcher writes `chain-complete`. The room stays open for the coordinator.
+- **At-most-once.** The journal is the truth. The watcher's `<state-dir>/advance-state.json` caches, per room:
+  - the journal's byte offset and inode (the R5 journal-tail pattern);
+  - the record and spec hashes (a room with nothing new is skipped).
+
+  A restart, a lost state file or a re-delivered landing re-folds the journal and finds the turn already dispatched. A per-room `advancement.lock` serializes watchers.
+- Event lines are `{kind: "convene-advancement-event/0", at, corr, event, round, turn_id, by: "advancement-watcher", detail}`.
+
+```sh
+node dist/room-advance.js run    --records-root <dir> --state-dir <dir> [--poll-ms 1000] [--gate-feed <file>] [--token-file <f>]
+node dist/room-advance.js once   (run's flags)              # one pass
+node dist/room-advance.js stop   --state-dir <dir>          # SIGTERM; the pass in flight finishes; exit 0
+node dist/room-advance.js status --records-root <dir> [--state-dir <dir>]
+```
+
+**Start and stop.**
+
+- `run` writes `<state-dir>/room-advance.pid`. A second `run` on the same state dir is refused.
+- It makes a pass at start, then on every change under the records root (`fs.watch`), and at least every `--poll-ms`.
+- `stop`, SIGTERM or SIGINT ends it after the pass in flight.
+- Under launchd: fill the three `@...@` paths in `advancement/com.greenjeans.room-advance.plist` and install it under `~/Library/LaunchAgents`.
+  - Start: `launchctl bootstrap gui/$(id -u) <plist>`.
+  - Stop: `launchctl bootout gui/$(id -u)/com.greenjeans.room-advance`.
+  - Add `--token-file` to the arguments if the lane host needs a token.
+"""
+open(f,'w').write(s)
+EOF
+grep -n "^## " rooms/README.md
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe --gate toolu_01WzAgupfyHpauc3SF7gZrT3 (keyed ticket)
