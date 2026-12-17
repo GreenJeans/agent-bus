@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 gate toolu_018iXH871JWrY7h2ecVv2GN8 (tool-confirmation) turn 0a807307-fb37-4593-b505-6c3265e2e63c. opened 2026-12-17T07:27:46.369Z (2s ago). why uncovered: exec path outside workdir: /usr/bin/python3. exact gate text:\n/usr/bin/python3 --version; /usr/bin/python3 -m unittest discover -s traceview/tests 2>&1 | tail -3; /opt/homebrew/bin/python3 --version; /opt/homebrew/bin/python3 -m unittest discover -s traceview/tests 2>&1 | tail -3; cd ../base-fdb539b && /opt/homebrew/bin/python3 -m unittest discover -s traceview/tests 2>&1 | tail -3\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 --gate toolu_018iXH871JWrY7h2ecVv2GN8 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-239678c1169a",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T07:27:46.369Z",
+  "due": "2026-12-17T07:27:48.383Z",
+  "fired_at": "2026-12-17T07:27:48.385Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_018iXH871JWrY7h2ecVv2GN8",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0a807307-fb37-4593-b505-6c3265e2e63c"
+  },
+  "question": "Answer this uncovered gate? toolu_018iXH871JWrY7h2ecVv2GN8",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 --gate toolu_018iXH871JWrY7h2ecVv2GN8"
+    }
+  ]
+}
