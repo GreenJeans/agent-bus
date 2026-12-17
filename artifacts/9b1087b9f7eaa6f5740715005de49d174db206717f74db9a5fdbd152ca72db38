@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-83b2ed7e1b8f",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+    "turnId": "bdc82845-9c51-4d67-b0b2-7be546f6549a",
+    "gateId": "toolu_01H7NyKKaoaYHaSWyAPNPnV3",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git grep -n -i \"target architecture\" github/main | cut -c1-200 | head -10; for r in $(git for-each-ref --format='%(refname)' refs/remotes/github); do git grep -l -i \"target architecture\\|target-architecture\" $r 2>/dev/null; done | sort -u | head; cd ~/ahpd-spike/work && grep -rli --include='*.md' --include='*.json' --include='*.html' --include='*.py' --include='*.mmd' --include='*.yaml' \"target architecture\\|target-architecture\" . 2>/dev/null | grep -v lang-inventory | head -20",
+  "escalated_at": "2026-12-17T00:18:02.589Z",
+  "due": "2026-12-17T00:18:02.589Z",
+  "fired_at": "2026-12-17T00:18:02.705Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01H7NyKKaoaYHaSWyAPNPnV3 (tool-confirmation) on ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 turn bdc82845-9c51-4d67-b0b2-7be546f6549a. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-83b2ed7e1b8f --by <hand>. command: git grep -n -i \"target architecture\" github/main | cut -c1-200 | head -10; for r in $(git for-each-ref --format='%(refname)' refs/remotes/github); do git grep -l -i \"target architecture\\|target-archit",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
