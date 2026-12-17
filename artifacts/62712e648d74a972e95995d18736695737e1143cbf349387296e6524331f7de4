@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-2bcd5a737681",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01BYLTqbfeBBHQK9yD6DWdYo",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: import",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv14-panel/proof && E=evidence; G=toolu_01CvEqWeXso81NTKtaM5J4kX; python3 - \"$G\" \"$HOME/Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl\" \"$HOME/workspace/gate-answer-leg/out/leg-events.jsonl\" \"$HOME/Library/Application Support/ahp-devtunnel-cli/.action-log.jsonl\" <<'EOF'\nimport json, sys\nG = sys.argv[1]\ndef lines(p):\n    for l in open(p):\n        try: yield json.loads(l)\n        except ValueError: pass\nfeed = [d for d in lines(sys.argv[2]) if (d.get(\"gate\") or {}).get(\"gateId\") == G or any(h.get(\"gateId\") == G for h in d.get(\"history\") or [])]\njson.dump(feed, open(\"evidence/attend-feed-lines.json\", \"w\"), indent=1)\nfor d in feed: print(\"attend\", d[\"ts\"], d[\"type\"], d[\"gate\"][\"sessionUri\"][-12:], d.get(\"classification\"), d.get(\"answerer\"), d.get(\"how\"), d.get(\"wait_ms\"), [ (h.get(\"gateId\"), h.get(\"end\"), h.get(\"how\"), h.get(\"answerer\")) for h in d.get(\"history\") or [] if h.get(\"gateId\")==G])\nleg = [d for d in lines(sys.argv[3]) if (d.get(\"gate\") or {}).get(\"gateId\") == G]\njson.dump(leg, open(\"evidence/live-leg-lines.json\", \"w\"), indent=1)\nfor d in leg: print(\"leg\", d[\"ts\"], d[\"type\"], d[\"classification\"], d.get(\"reason\"))\nal = [d for d in lines(sys.argv[4]) if G in json.dumps(d)]\njson.dump(al, open(\"evidence/cli-action-log-lines.json\", \"w\"), indent=1)\nfor d in al: print(\"cli\", d.get(\"ts\"), d.get(\"command\"), d.get(\"session\",\"\")[-12:], d.get(\"result\"), d.get(\"certainty\"), d.get(\"phase\"))\nEOF",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv14-panel/proof && E=evidence; G=toolu_01CvEqWeXso81NTKtaM5J4kX; python3 - \"$G\" \"$HOME/Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl\" \"$HOME/workspace/gate-answer-leg/out/leg-events.jsonl\" \"$HOME/Library/Application Support/ahp-devtunnel-cli/.action-log.jsonl\" <<'EOF'\nimport json, sys\nG = sys.argv[1]\ndef lines(p):\n    for l in open(p):\n        try: yield json.loads(l)\n        except ValueError: pass\nfeed = [d for d in lines(sys.argv[2]) if (d.get(\"gate\") or {}).get(\"gateId\") == G or any(h.get(\"gateId\") == G for h in d.get(\"history\") or [])]\njson.dump(feed, open(\"evidence/attend-feed-lines.json\", \"w\"), indent=1)\nfor d in feed: print(\"attend\", d[\"ts\"], d[\"type\"], d[\"gate\"][\"sessionUri\"][-12:], d.get(\"classification\"), d.get(\"answerer\"), d.get(\"how\"), d.get(\"wait_ms\"), [ (h.get(\"gateId\"), h.get(\"end\"), h.get(\"how\"), h.get(\"answerer\")) for h in d.get(\"history\") or [] if h.get(\"gateId\")==G])\nleg = [d for d in lines(sys.argv[3]) if (d.get(\"gate\") or {}).get(\"gateId\") == G]\njson.dump(leg, open(\"evidence/live-leg-lines.json\", \"w\"), indent=1)\nfor d in leg: print(\"leg\", d[\"ts\"], d[\"type\"], d[\"classification\"], d.get(\"reason\"))\nal = [d for d in lines(sys.argv[4]) if G in json.dumps(d)]\njson.dump(al, open(\"evidence/cli-action-log-lines.json\", \"w\"), indent=1)\nfor d in al: print(\"cli\", d.get(\"ts\"), d.get(\"command\"), d.get(\"session\",\"\")[-12:], d.get(\"result\"), d.get(\"certainty\"), d.get(\"phase\"))\nEOF",
+  "escalated_at": "2026-12-16T21:42:34.456Z",
+  "due": "2026-12-16T21:42:37.598Z",
+  "fired_at": "2026-12-16T21:42:37.599Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01BYLTqbfeBBHQK9yD6DWdYo (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T21:42:34.456Z (3s ago). why uncovered: command not in envelope: import. exact gate text:\ncd ~/ahpd-spike/work/tv14-panel/proof && E=evidence; G=toolu_01CvEqWeXso81NTKtaM5J4kX; python3 - \"$G\" \"$HOME/Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl\" \"$HOME/workspace/gate-answer-leg/out/leg-events.jsonl\" \"$HOME/Library/Application Support/ahp-devtunnel-cli/.action-log.jsonl\" <<'EOF'\nimport json, sys\nG = sys.argv[1]\ndef lines(p):\n    for l in open(p):\n        try: yield json.loads(l)\n        except ValueError: pass\nfeed = [d for d in lines(sys.argv[2]) if (d.get(\"gate\") or {}).get(\"gateId\") == G or any(h.get(\"gateId\") == G for h in d.get(\"history\") or [])]\njson.dump(feed, open(\"evidence/attend-feed-lines.json\", \"w\"), indent=1)\nfor d in feed: print(\"attend\", d[\"ts\"], d[\"type\"], d[\"gate\"][\"sessionUri\"][-12:], d.get(\"classification\"), d.get(\"answerer\"), d.get(\"how\"), d.get(\"wait_ms\"), [ (h.get(\"gateId\"), h.get(\"end\"), h.get(\"how\"), h.get(\"answerer\")) for h in d.get(\"history\") or [] if h.get(\"gateId\")==G])\nleg = [d for d in lines(sys.argv[3]) if (d.get(\"gate\") or {}).get(\"gateId\") == G]\njson.dump(leg, open(\"evidence/live-leg-lines.json\", \"w\"), indent=1)\nfor d in leg: print(\"leg\", d[\"ts\"], d[\"type\"], d[\"classification\"], d.get(\"reason\"))\nal = [d for d in lines(sys.argv[4]) if G in json.dumps(d)]\njson.dump(al, open(\"evidence/cli-action-log-lines.json\", \"w\"), indent=1)\nfor d in al: print(\"cli\", d.get(\"ts\"), d.get(\"command\"), d.get(\"session\",\"\")[-12:], d.get(\"result\"), d.get(\"certainty\"), d.get(\"phase\"))\nEOF\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01BYLTqbfeBBHQK9yD6DWdYo (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
