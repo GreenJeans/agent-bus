@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-86c11e4388a8",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Fxpg2raSfUMwvFyaZ1oKoK",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "98d42f8f-23fb-4a91-bd0d-daa2a595d981"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/close-unverified-path; export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git -c core.sshCommand= clone -q -o github git@github.com:GreenJeans/agent-mesh.git agent-mesh 2>&1 | tail -3; cd agent-mesh && git checkout -q -b build/close-unverified-path && git log --oneline -1; cd mcp-servers/agent-mesh; ls; grep -n \"close-unverified\\|closeUnverified\\|closeForward\\|forward\" src/seat-host-cli.ts | head -40; wc -l src/seat-host.ts src/seat-host-cli.ts",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/close-unverified-path; export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git -c core.sshCommand= clone -q -o github git@github.com:GreenJeans/agent-mesh.git agent-mesh 2>&1 | tail -3; cd agent-mesh && git checkout -q -b build/close-unverified-path && git log --oneline -1; cd mcp-servers/agent-mesh; ls; grep -n \"close-unverified\\|closeUnverified\\|closeForward\\|forward\" src/seat-host-cli.ts | head -40; wc -l src/seat-host.ts src/seat-host-cli.ts",
+  "escalated_at": "2026-12-17T16:23:32.440Z",
+  "due": "2026-12-17T16:23:34.276Z",
+  "fired_at": "2026-12-17T16:23:34.277Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 gate toolu_01Fxpg2raSfUMwvFyaZ1oKoK (tool-confirmation) turn 98d42f8f-23fb-4a91-bd0d-daa2a595d981. opened 2026-12-17T16:23:32.440Z (1s ago). why uncovered: forbidden: ssh. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/close-unverified-path; export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git -c core.sshCommand= clone -q -o github git@github.com:GreenJeans/agent-mesh.git agent-mesh 2>&1 | tail -3; cd agent-mesh && git checkout -q -b build/close-unverified-path && git log --oneline -1; cd mcp-servers/agent-mesh; ls; grep -n \"close-unverified\\|closeUnverified\\|closeForward\\|forward\" src/seat-host-cli.ts | head -40; wc -l src/seat-host.ts src/seat-host-cli.ts\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_01Fxpg2raSfUMwvFyaZ1oKoK (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
