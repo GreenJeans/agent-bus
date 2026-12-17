@@ -1,0 +1,53 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af gate toolu_011e8XVN3btLJXzykALJdFrS (tool-confirmation) turn 8f364ee0-2a82-48de-ae4f-7570309ac2c0. opened 2026-12-17T16:24:20.593Z (2s ago). why uncovered: command substitution. exact gate text:
+cat > tail.mjs <<'EOF'
+#!/usr/bin/env node
+// tail.mjs — pilot connector for ONE seat lane: derive (lane.mjs) -> POST /append.
+// Transport-thin: it carries; it never decides what to do about an event, never writes to
+// the seat-data tree, holds no control credentials. Its only writes are --state-dir:
+//   arrivals.jsonl  {event_id, kind, at, acked_at}  — the connector's own ack stamp, written
+//                   the first time the receiver ACCEPTED the event (P-3 wire-side clock; the
+//                   envelope's `at` stays the source stamp).
+//   pilot.json      {seat, since_at, started_at} — window start (written once).
+import fs from 'node:fs';
+import path from 'node:path';
+import { parseArgs } from 'node:util';
+import { deriveLane } from './lane.mjs';
+
+const { values: a } = parseArgs({ options: {
+  'seat-data': { type: 'string' }, seat: { type: 'string', default: 'reed-keel' },
+  receiver: { type: 'string', default: process.env.AHP_EVENT_RECEIVER_URL ?? 'http://127.0.0.1:8791' },
+  'state-dir': { type: 'string' }, 'since-at': { type: 'string' },
+  'interval-ms': { type: 'string', default: '1000' }, once: { type: 'boolean', default: false },
+  'max-cycles': { type: 'string' },
+} });
+if (!a['seat-data'] || !a['state-dir']) { console.error('need --seat-data and --state-dir'); process.exit(2); }
+const rel = path.relative(path.resolve(a['seat-data']), path.resolve(a['state-dir']));
+if (rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel))) { console.error('refused: --state-dir is inside the watched seat-data'); process.exit(2); }
+fs.mkdirSync(a['state-dir'], { recursive: true });
+const pj = path.join(a['state-dir'], 'pilot.json');
+if (!fs.existsSync(pj)) {
+  if (!a['since-at']) { console.error('first run needs --since-at (pilot window start, ISO)'); process.exit(2); }
+  fs.writeFileSync(pj, JSON.stringify({ seat: a.seat, since_at: a['since-at'], started_at: new Date().toISOString() }, null, 1));
+}
+const pilot = JSON.parse(fs.readFileSync(pj, 'utf8'));
+const arrivalsPath = path.join(a['state-dir'], 'arrivals.jsonl');
+const acked = new Set(fs.existsSync(arrivalsPath) ? fs.readFileSync(arrivalsPath, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l).event_id) : []);
+
+async function cycle() {
+  const { events, holes } = deriveLane(a['seat-data'], pilot.seat, { sinceAt: pilot.since_at });
+  const fresh = events.filter((e) => !acked.has(e.event_id));
+  if (fresh.length) {
+    const res = await fetch(`${a.receiver}/append`, { method: 'POST', headers: { 'content-type': 'application/x-ndjson' }, body: fresh.map((e) => JSON.stringify(e)).join('\n') + '\n' });
+    const ackedAt = new Date().toISOString();
+    const j = await res.json();
+    if (!res.ok || j.refused) { console.error('receiver refused', JSON.stringify(j)); return; }
+    // first-seen only: duplicates (already stored by an earlier run) keep their original arrival if logged
+    fs.appendFileSync(arrivalsPath, fresh.map((e) => JSON.stringify({ event_id: e.event_id, kind: e.kind, at: e.at, acked_at: ackedAt })).join('\n') + '\n');
+    fresh.forEach((e) => acked.add(e.event_id));
+  }
+  fs.writeFileSync(path.join(a['state-dir'], 'holes.json'), JSON.stringify(holes, null, 1));
+}
+let n = 0; const max = a.once ? 1 : a['max-cycles'] ? Number(a['max-cycles']) : Infinity;
+while (n++ < max) { try { await cycle(); } catch (e) { console.error('cycle error:', e.message); } if (n < max) await new Promise((r) => setTimeout(r, Number(a['interval-ms']))); }
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af --gate toolu_011e8XVN3btLJXzykALJdFrS (keyed ticket)
