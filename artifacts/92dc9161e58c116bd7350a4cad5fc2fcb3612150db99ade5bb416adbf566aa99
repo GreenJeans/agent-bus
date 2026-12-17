@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-e27a11879adc",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+    "turnId": "f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4",
+    "gateId": "toolu_01HpEZhYbEzmQv2ZpnQXccpf",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/b1b-follow && git clone -q https://github.com/GreenJeans/ahp-devtunnel-cli.git cli 2>&1 | tail -2; cd cli && git remote rename origin github && git checkout -q -b build/b1b-follow-mode && git log --oneline -3 && git config --get credential.helper; git config --global --get credential.helper",
+  "escalated_at": "2026-12-17T06:44:44.237Z",
+  "due": "2026-12-17T06:44:44.237Z",
+  "fired_at": "2026-12-17T06:44:44.389Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01HpEZhYbEzmQv2ZpnQXccpf (tool-confirmation) on ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 turn f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-e27a11879adc --by <hand>. command: cd ~/ahpd-spike/work/b1b-follow && git clone -q https://github.com/GreenJeans/ahp-devtunnel-cli.git cli 2>&1 | tail -2; cd cli && git remote rename origin github && git checkout -q -b build/b1b-follow",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
