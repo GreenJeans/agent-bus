@@ -1,0 +1,21 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01FwT8psniyaGL8hGbQogG38 (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T23:14:49.868Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:
+python3 - <<'EOF'
+def sub(p, a, b):
+    s=open(p).read(); assert s.count(a)==1,(p,a[:60]); s=s.replace(a,b); open(p,'w').write(s)
+T='traceview/tests/test_tv15_render.py'
+sub(T,'''            row = re.search(r'<tr data-entity="%s".*?</tr>' % re.escape(r["entity"]), page, re.S).group(0)
+            claim = re.search(r'<div class="claim" data-claim="([a-z]+)">(.*?)</div>', row, re.S)
+            self.assertEqual(claim.group(1), expect[r["state"]], r["entity"])''','''            row = re.search(r'<tr data-entity="%s".*?</tr>' % re.escape(r["entity"]), page, re.S).group(0)
+            claim = re.search(r'<div class="claim" data-claim="([a-z]+)">(.*?)</div>', row, re.S)
+            if skin.is_registration(r):
+                # F-TV-22 item 2 (pin update): a registration makes no live claim.
+                self.assertEqual(claim.group(1), "registration", r["entity"])
+                continue
+            self.assertEqual(claim.group(1), expect[r["state"]], r["entity"])''')
+sub(T,'''            outs = [p for p in a["sessions"] if p.get("follow") != "history" and any(t.get("output") for t in p["turns"])]
+            if a.get("history") or not outs:''','''            outs = [p for p in a["sessions"] if p.get("follow") != "history" and any(t.get("output") for t in p["turns"])]
+            # F-TV-22 item 2 (pin update): a registration is not a live object; its output folds like history.
+            if a.get("history") or not outs or skin.is_registration(r):''')
+EOF
+cd traceview/tests && python3 -c 'import tv15_docs; tv15_docs.write_fixture()' && cd ../.. && git status --short && python3 -m unittest discover -s traceview/tests 2>&1 | grep -E '^(FAIL|ERROR):|^Ran|^OK|FAILED'
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01FwT8psniyaGL8hGbQogG38 (keyed ticket)
