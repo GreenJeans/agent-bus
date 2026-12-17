@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e gate toolu_01C32ZJHJCRBcb8LrzWgmpE9 (tool-confirmation) turn 09172c4c-25b4-4a46-893a-a09dde20c530. opened 2026-12-17T01:21:17.772Z (1s ago). why uncovered: command substitution. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; SD=/Users/tylermorita/ahpd-spike/work/room-advance-state; E=../../../evidence\nlaunchctl print gui/$(id -u)/com.greenjeans.room-advance | grep -E 'state|pid =|last exit|program|arguments' | tee $E/launchctl-print.txt\nls -la $SD; echo \"pidfile: $(cat $SD/room-advance.pid)\"; ps -o pid,ppid,etime,command -p $(cat $SD/room-advance.pid) | tee $E/ps.txt\nnode dist/room-advance.js status --records-root /Users/tylermorita/ahpd-spike/work/convene-records --state-dir $SD | tee $E/status.json; echo rc=$?\necho --- out; cat $SD/room-advance.out.log; echo --- err; cat $SD/room-advance.err.log\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e --gate toolu_01C32ZJHJCRBcb8LrzWgmpE9 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-0ca668c77b94",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T01:21:17.772Z",
+  "due": "2026-12-17T01:21:19.647Z",
+  "fired_at": "2026-12-17T01:21:19.649Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01C32ZJHJCRBcb8LrzWgmpE9",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "09172c4c-25b4-4a46-893a-a09dde20c530"
+  },
+  "question": "Answer this uncovered gate? toolu_01C32ZJHJCRBcb8LrzWgmpE9",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e --gate toolu_01C32ZJHJCRBcb8LrzWgmpE9"
+    }
+  ]
+}
