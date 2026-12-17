@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-32a07ee2a7dd",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+    "turnId": "2c976643-cd82-4d30-b817-7e055127f866",
+    "gateId": "toolu_01CkKLqdEgUibk4gqUQkuLzG",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; node -e '\nconst fs=require(\"fs\");\nfor(const f of [\"obsleg-01\",\"rubric-01\",\"stage-t-run\"]){\nconst ev=fs.readFileSync(f+\".feed.jsonl\",\"utf8\").trim().split(\"\\n\").map(JSON.parse);\nlet prev=null,ooo=[];ev.forEach((e,i)=>{if(e.at){if(prev&&e.at<prev.at)ooo.push([i,e.at,prev.at]);prev=e}});\nconsole.log(f,\"ooo\",JSON.stringify(ooo),\"formats\",[...new Set(ev.map(e=>e.source.format))]);\n}'; grep -n '\"gates\":\\[{' *.jsonl | cut -c1-1500 | head -3; cd ../agent-mesh; grep -r",
+  "escalated_at": "2026-12-17T15:24:00.512Z",
+  "due": "2026-12-17T15:24:00.512Z",
+  "fired_at": "2026-12-17T15:24:00.702Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01CkKLqdEgUibk4gqUQkuLzG (tool-confirmation) on ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 turn 2c976643-cd82-4d30-b817-7e055127f866. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-32a07ee2a7dd --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; node -e '\nconst fs=require(\"fs\");\nfor(const f of [\"obsleg-01\",\"rubric-01\",\"stage-t-run\"]){\nconst ev=fs.readFileSync(f+\".feed.jsonl\",\"utf8\").trim().split(\"\\n\").map(",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
