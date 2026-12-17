@@ -1,0 +1,53 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 gate toolu_01B2UwV5fUpJhs423LngoHMA (tool-confirmation) turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. opened 2026-12-16T21:30:32.770Z (1s ago). why uncovered: forbidden: gh. exact gate text:
+cd ~/ahpd-spike/work/turn-timing/repo/mcp-servers/agent-mesh && python3 - <<'EOF'
+import re
+p='src/room-instantiate.ts'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1,(a[:60],s.count(a)); s=s.replace(a,b)
+rep("import { getSeat } from './seat-registry.js';\n","import { getSeat } from './seat-registry.js';\nimport { STAMP_SOURCES, TIMING_KIND, gateFeedPath, gateWaitFromFeed, timingBlock, type TimingTurn } from './convene-timing.js';\n")
+rep("""//                                writes the outcome into it.
+""","""//                                writes the outcome into it. Its `timing` block (convene-timing/0, convene-timing.ts) carries
+//                                per-turn dispatched/started/landed stamps, gate wait and the inter-round gap, captured at the
+//                                event: the opening turns here, every later turn through `room-cli turn`.
+""")
+rep("""      turns: turnLog,
+      outcome: null,
+    };""","""      turns: turnLog,
+      outcome: null,
+      timing: timingBlock([]),
+    };""")
+rep("""    const ok = results.every((r) => r.out.outcome === 'filed' && r.out.verified);""","""    // ---- per-turn timing, captured at the events: dispatch (this wake call), start (the seat host's wake-sent), landing (the wake
+    // filed), gate wait (the gate-events feed, read now, at landing)
+    const feed = gateFeedPath(env.stateDir);
+    const timingTurns: TimingTurn[] = results.map(({ pt, out }) => {
+      const sent = out.wakeId ? readTraceLines(p, pt.seat).find((e) => e.op === 'wake-sent' && e.wakeId === out.wakeId) : undefined;
+      const startedAt = typeof sent?.at === 'string' ? sent.at : null;
+      const session = (partOf(pt.seat).session_uri as string | null) ?? null;
+      const landed = out.outcome === 'filed';
+      const gw = landed && session ? gateWaitFromFeed(feed, session, startedAt ?? out.dispatchedAt, out.endedAt) : null;
+      return {
+        turn_id: String(out.packet.turn_id),
+        seat: pt.seat,
+        round: 'opening',
+        session_uri: session,
+        dispatched_at: out.dispatchedAt,
+        started_at: startedAt,
+        landed_at: landed ? out.endedAt : null,
+        gate_wait_secs: gw ? gw.secs : null,
+        ...(gw ? { gates: gw.gates } : {}),
+        sources: { dispatched_at: STAMP_SOURCES.instantiatorDispatch, started_at: startedAt ? STAMP_SOURCES.seatHostWakeSent : null, landed_at: landed ? STAMP_SOURCES.instantiatorLanded : null, gate_wait_secs: gw ? STAMP_SOURCES.gateFeed : null },
+      };
+    });
+    record.timing = timingBlock(timingTurns);
+    const ok = results.every((r) => r.out.outcome === 'filed' && r.out.verified);""")
+rep("""  rec.state = 'CLOSED';
+  rec.closed_at = at;""","""  rec.state = 'CLOSED';
+  rec.closed_at = at;
+  const tb = rec.timing as { kind?: unknown; turns?: unknown } | undefined;
+  if (tb && tb.kind === TIMING_KIND && Array.isArray(tb.turns)) rec.timing = timingBlock(tb.turns as TimingTurn[]);""")
+open(p,'w').write(s)
+EOF
+grep -n "timing" src/room-instantiate.ts | head
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 --gate toolu_01B2UwV5fUpJhs423LngoHMA (keyed ticket)
