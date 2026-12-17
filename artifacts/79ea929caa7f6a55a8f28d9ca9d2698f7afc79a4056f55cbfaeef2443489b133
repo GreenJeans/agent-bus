@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-fbb5e1d71721",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de",
+    "gateId": "toolu_01FQhSGeLptzqkS4iiopqL2b",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/convene-records; for d in room-*; do python3 -c '\nimport json,sys\nd=sys.argv[1]\ntry:\n  r=json.load(open(d+\"/convene-record.json\"))\nexcept Exception as e:\n  print(d,\"ERR\",e); sys.exit()\ndef shape(o,depth=0):\n  if isinstance(o,dict): return {k:(shape(v,depth+1) if depth<1 else type(v).__name__) for k,v in o.items()}\n  if isinstance(o,list): return [\"list[%d]\"%len(o)]\n  return o if not isinstance(o,str) or len(o)<70 else o[:70]\nprint(\"==\",d); print(json.dumps(shape(r),indent=1)",
+  "escalated_at": "2026-12-17T15:35:03.606Z",
+  "due": "2026-12-17T15:35:03.606Z",
+  "fired_at": "2026-12-17T15:35:03.803Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01FQhSGeLptzqkS4iiopqL2b (tool-confirmation) on ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-fbb5e1d71721 --by <hand>. command: cd ~/ahpd-spike/work/convene-records; for d in room-*; do python3 -c '\nimport json,sys\nd=sys.argv[1]\ntry:\n  r=json.load(open(d+\"/convene-record.json\"))\nexcept Exception as e:\n  print(d,\"ERR\",e); sys.e",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
