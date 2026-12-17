@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b gate toolu_01KxxT5EYFpQyBhBDSGbJEpk (tool-confirmation) turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. opened 2026-12-17T16:48:35.527Z (4s ago). why uncovered: forbidden: sed -i. exact gate text:\nsed -i '' 's/(the artifact Tyler rules on is unhashed)/(the outcome artifact is unhashed)/' traceview/sitting.py && grep -n \"outcome artifact is unhashed\" traceview/sitting.py && /usr/bin/python3 -m unittest discover -s traceview/tests 2>&1 | tail -3\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01KxxT5EYFpQyBhBDSGbJEpk (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-ae897197575a",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T16:48:35.527Z",
+  "due": "2026-12-17T16:48:40.442Z",
+  "fired_at": "2026-12-17T16:48:40.444Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01KxxT5EYFpQyBhBDSGbJEpk",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d"
+  },
+  "question": "Answer this uncovered gate? toolu_01KxxT5EYFpQyBhBDSGbJEpk",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01KxxT5EYFpQyBhBDSGbJEpk"
+    }
+  ]
+}
