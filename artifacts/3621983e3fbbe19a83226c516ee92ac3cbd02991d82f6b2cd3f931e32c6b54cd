@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-07247dff2f0c",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01T8SZCrUwLVaGtZJk1awQAN",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6a43a196-fa49-48a7-bc46-8fe8dcc24d63"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: node -e",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/convene-records && ls -la room-20261216-step3-01 archive; for d in room-*/ archive/*/; do f=$d/convene-record.json; [ -f $f ] && /opt/homebrew/bin/node -e '\nconst r=require(process.argv[1]);const t=(r.timing&&r.timing.turns)||[];\nconsole.log(process.argv[1], r.state, \"timing:\", r.timing?.kind, \"turns:\", t.length, \"landed:\", t.filter(x=>x.landed_at).length, \"turns[]:\", (r.turns||[]).length);\nfor (const x of t) console.log(\"   \", x.turn_id, x.round, x.dispatched_at, x.started_at, x.landed_at, x.dispatched_at&&x.landed_at?((Date.parse(x.landed_at)-Date.parse(x.dispatched_at))/1000):null)' $PWD/$f; done",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/convene-records && ls -la room-20261216-step3-01 archive; for d in room-*/ archive/*/; do f=$d/convene-record.json; [ -f $f ] && /opt/homebrew/bin/node -e '\nconst r=require(process.argv[1]);const t=(r.timing&&r.timing.turns)||[];\nconsole.log(process.argv[1], r.state, \"timing:\", r.timing?.kind, \"turns:\", t.length, \"landed:\", t.filter(x=>x.landed_at).length, \"turns[]:\", (r.turns||[]).length);\nfor (const x of t) console.log(\"   \", x.turn_id, x.round, x.dispatched_at, x.started_at, x.landed_at, x.dispatched_at&&x.landed_at?((Date.parse(x.landed_at)-Date.parse(x.dispatched_at))/1000):null)' $PWD/$f; done",
+  "escalated_at": "2026-12-17T06:41:28.118Z",
+  "due": "2026-12-17T06:41:29.367Z",
+  "fired_at": "2026-12-17T06:41:29.484Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a gate toolu_01T8SZCrUwLVaGtZJk1awQAN (tool-confirmation) turn 6a43a196-fa49-48a7-bc46-8fe8dcc24d63. opened 2026-12-17T06:41:28.118Z (1s ago). why uncovered: forbidden: node -e. exact gate text:\ncd ~/ahpd-spike/work/convene-records && ls -la room-20261216-step3-01 archive; for d in room-*/ archive/*/; do f=$d/convene-record.json; [ -f $f ] && /opt/homebrew/bin/node -e '\nconst r=require(process.argv[1]);const t=(r.timing&&r.timing.turns)||[];\nconsole.log(process.argv[1], r.state, \"timing:\", r.timing?.kind, \"turns:\", t.length, \"landed:\", t.filter(x=>x.landed_at).length, \"turns[]:\", (r.turns||[]).length);\nfor (const x of t) console.log(\"   \", x.turn_id, x.round, x.dispatched_at, x.started_at, x.landed_at, x.dispatched_at&&x.landed_at?((Date.parse(x.landed_at)-Date.parse(x.dispatched_at))/1000):null)' $PWD/$f; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a --gate toolu_01T8SZCrUwLVaGtZJk1awQAN (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
