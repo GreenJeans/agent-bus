@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-d1fa63ab2bb6",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_015oBjEDGnGjZJyBeA9SbBhA",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cac4da13-ebc0-4abc-9506-c7504724b194"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: (npm",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/w0290-q8a/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && (npm --prefix mcp-servers/agent-mesh test 2>&1 | tail -15; echo ====; node --test \"tests/*.test.mjs\" 2>&1 | tail -10) ",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/w0290-q8a/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && (npm --prefix mcp-servers/agent-mesh test 2>&1 | tail -15; echo ====; node --test \"tests/*.test.mjs\" 2>&1 | tail -10) ",
+  "escalated_at": "2026-12-17T15:23:37.928Z",
+  "due": "2026-12-17T15:23:40.913Z",
+  "fired_at": "2026-12-17T15:23:40.914Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9 gate toolu_015oBjEDGnGjZJyBeA9SbBhA (tool-confirmation) turn cac4da13-ebc0-4abc-9506-c7504724b194. opened 2026-12-17T15:23:37.928Z (2s ago). why uncovered: command not in envelope: (npm. exact gate text:\ncd ~/ahpd-spike/work/w0290-q8a/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && (npm --prefix mcp-servers/agent-mesh test 2>&1 | tail -15; echo ====; node --test \"tests/*.test.mjs\" 2>&1 | tail -10) \nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9 --gate toolu_015oBjEDGnGjZJyBeA9SbBhA (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_015oBjEDGnGjZJyBeA9SbBhA",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9 --gate toolu_015oBjEDGnGjZJyBeA9SbBhA"
+    }
+  ]
+}
