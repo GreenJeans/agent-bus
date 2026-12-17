@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-22ad313e61bc",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01H6k4Wd7tFFEFQmMoASxkGX",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "55ab5742-2ffa-4027-bb29-1573ec823d37"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: node -e",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/merge-lane-vff/agent-mesh/mcp-servers/agent-mesh && node -e \"const p=require('./node_modules/@modelcontextprotocol/sdk/package.json');console.log(p.version)\" 2>&1; grep -rhoE \"LATEST_PROTOCOL_VERSION ?= ?['\\\"][0-9-]+['\\\"]\" node_modules/@modelcontextprotocol/sdk/dist/esm/types.js 2>/dev/null | head -2; echo \"AHP_XDEV_CORE_PATH=${AHP_XDEV_CORE_PATH:-unset}\"; T=$(mktemp -d); AHP_DEVTUNNEL_HOME=$T ~/.npm/_npx/303bee86304614f6/node_modules/.bin/ahp-devtunnel-cli lane-status --root $T/none --json 2>/dev/null | head -c 600; rm -rf $T; echo; grep -c . ~/Library/Application\\ Support/ahp-devtunnel-cli/.spawn-ledger.jsonl",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/merge-lane-vff/agent-mesh/mcp-servers/agent-mesh && node -e \"const p=require('./node_modules/@modelcontextprotocol/sdk/package.json');console.log(p.version)\" 2>&1; grep -rhoE \"LATEST_PROTOCOL_VERSION ?= ?['\\\"][0-9-]+['\\\"]\" node_modules/@modelcontextprotocol/sdk/dist/esm/types.js 2>/dev/null | head -2; echo \"AHP_XDEV_CORE_PATH=${AHP_XDEV_CORE_PATH:-unset}\"; T=$(mktemp -d); AHP_DEVTUNNEL_HOME=$T ~/.npm/_npx/303bee86304614f6/node_modules/.bin/ahp-devtunnel-cli lane-status --root $T/none --json 2>/dev/null | head -c 600; rm -rf $T; echo; grep -c . ~/Library/Application\\ Support/ahp-devtunnel-cli/.spawn-ledger.jsonl",
+  "escalated_at": "2026-12-17T11:08:11.674Z",
+  "due": "2026-12-17T11:08:13.234Z",
+  "fired_at": "2026-12-17T11:08:13.239Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924 gate toolu_01H6k4Wd7tFFEFQmMoASxkGX (tool-confirmation) turn 55ab5742-2ffa-4027-bb29-1573ec823d37. opened 2026-12-17T11:08:11.674Z (1s ago). why uncovered: forbidden: node -e. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/merge-lane-vff/agent-mesh/mcp-servers/agent-mesh && node -e \"const p=require('./node_modules/@modelcontextprotocol/sdk/package.json');console.log(p.version)\" 2>&1; grep -rhoE \"LATEST_PROTOCOL_VERSION ?= ?['\\\"][0-9-]+['\\\"]\" node_modules/@modelcontextprotocol/sdk/dist/esm/types.js 2>/dev/null | head -2; echo \"AHP_XDEV_CORE_PATH=${AHP_XDEV_CORE_PATH:-unset}\"; T=$(mktemp -d); AHP_DEVTUNNEL_HOME=$T ~/.npm/_npx/303bee86304614f6/node_modules/.bin/ahp-devtunnel-cli lane-status --root $T/none --json 2>/dev/null | head -c 600; rm -rf $T; echo; grep -c . ~/Library/Application\\ Support/ahp-devtunnel-cli/.spawn-ledger.jsonl\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924 --gate toolu_01H6k4Wd7tFFEFQmMoASxkGX (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01H6k4Wd7tFFEFQmMoASxkGX",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924 --gate toolu_01H6k4Wd7tFFEFQmMoASxkGX"
+    }
+  ]
+}
