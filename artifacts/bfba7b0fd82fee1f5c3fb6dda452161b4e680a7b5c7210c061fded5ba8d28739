@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-81a81e0858f9",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Eguw12xKHutqo6iprqqUfn",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/756027d6-eec5-457f-8802-b4c4743f383f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "20188be0-0cae-4dec-bb16-10c3ee21a548"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "git subcommand not in envelope: checkout",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/t-b-receiver/agent-mesh && git log --oneline -3 && git checkout -b build/t-b-receiver && ls && ls tools",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/t-b-receiver/agent-mesh && git log --oneline -3 && git checkout -b build/t-b-receiver && ls && ls tools",
+  "escalated_at": "2026-12-17T06:38:55.795Z",
+  "due": "2026-12-17T06:38:57.940Z",
+  "fired_at": "2026-12-17T06:38:57.947Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/756027d6-eec5-457f-8802-b4c4743f383f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/756027d6-eec5-457f-8802-b4c4743f383f gate toolu_01Eguw12xKHutqo6iprqqUfn (tool-confirmation) turn 20188be0-0cae-4dec-bb16-10c3ee21a548. opened 2026-12-17T06:38:55.795Z (2s ago). why uncovered: git subcommand not in envelope: checkout. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/t-b-receiver/agent-mesh && git log --oneline -3 && git checkout -b build/t-b-receiver && ls && ls tools\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/756027d6-eec5-457f-8802-b4c4743f383f --gate toolu_01Eguw12xKHutqo6iprqqUfn (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01Eguw12xKHutqo6iprqqUfn",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/756027d6-eec5-457f-8802-b4c4743f383f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/756027d6-eec5-457f-8802-b4c4743f383f --gate toolu_01Eguw12xKHutqo6iprqqUfn"
+    }
+  ]
+}
