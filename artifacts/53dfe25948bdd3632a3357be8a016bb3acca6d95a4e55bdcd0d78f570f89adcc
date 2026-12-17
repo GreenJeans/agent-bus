@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-f4e6f096adcf",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a",
+    "turnId": "373c0051-0d40-4dcc-aa0c-4b2eac284fa5",
+    "gateId": "toolu_017txPKVGqSmMkmfUjVTzUKi",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/fix-d0082 && A=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123/evidence-c123-20261217/C123-LANDING-ADDENDUM.md && python3 -I - \"$A\" <<'EOF'\nimport sys\np=sys.argv[1]; s=open(p).read()\ni=s.index(\"## Still not staged\")\ns=s[:i]+'''## Coordinator-host staging (added 2026-12-17 ~05:30, Milton): `coordinator-host/`\nThis is a byte copy of the build's `inputs/coordinator-host/` (`diff -rq` shows it identical), staged by the coordinator f",
+  "escalated_at": "2026-12-17T15:00:15.365Z",
+  "due": "2026-12-17T15:05:15.365Z",
+  "fired_at": "2026-12-17T15:05:15.366Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_017txPKVGqSmMkmfUjVTzUKi (tool-confirmation) on ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a turn 373c0051-0d40-4dcc-aa0c-4b2eac284fa5. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-f4e6f096adcf --by <hand>. command: cd ~/ahpd-spike/work/fix-d0082 && A=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123/evidence-c123-20261217/C123-LANDING-ADDENDUM.md && python3 -I - \"$A\" ",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
