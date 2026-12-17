@@ -1,0 +1,36 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_01SYc9mg92W91yrr3C8wRbuA (tool-confirmation) on ahp-session:/756027d6-eec5-457f-8802-b4c4743f383f turn 12fc09e3-8ed0-4cab-9c30-adbd1b73ccf2. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-42ad4d06ec7d --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/t-b-receiver && ls; set -o noclobber; echo \"claimed by session 756027d6-eec5-457f-8802-b4c4743f383f at $(date) (sessions spawned in /work; ordered by start time: ",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gx-42ad4d06ec7d",
+  "effect": "card",
+  "exception_type": "gate",
+  "escalated_at": "2026-12-17T05:47:08.164Z",
+  "due": "2026-12-17T06:17:08.164Z",
+  "fired_at": "2026-12-17T06:17:08.729Z",
+  "ack": null,
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/756027d6-eec5-457f-8802-b4c4743f383f",
+    "turnId": "12fc09e3-8ed0-4cab-9c30-adbd1b73ccf2",
+    "gateId": "toolu_01SYc9mg92W91yrr3C8wRbuA",
+    "kind": "tool-confirmation"
+  },
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-42ad4d06ec7d --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/756027d6-eec5-457f-8802-b4c4743f383f"
+    }
+  ]
+}
