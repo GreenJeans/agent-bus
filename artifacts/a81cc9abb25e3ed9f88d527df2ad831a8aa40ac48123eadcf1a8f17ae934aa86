@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-768dce45648e",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "turnId": "b648c02e-4cfd-49af-8bbd-29239ce57b8b",
+    "gateId": "toolu_01U8YYDViNqqdT874Xy5ACDb",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='src/room-instantiate.ts'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert s.count(a)==1, a\n    s=s.replace(a,b)\nrep(\"\"\"//                                event: the opening turns here, every later turn through `room-cli turn`.\n\"\"\",\"\"\"//                                event: the opening turns here, every later turn through `room-cli turn`. Its `budget` block\n//                                (room-budget/0, room-budget.ts) is the room's computed deadline: turns \u00d7 (p90 + ",
+  "escalated_at": "2026-12-17T09:48:07.960Z",
+  "due": "2026-12-17T09:48:07.960Z",
+  "fired_at": "2026-12-17T09:48:08.136Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01U8YYDViNqqdT874Xy5ACDb (tool-confirmation) on ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-768dce45648e --by <hand>. command: python3 - <<'EOF'\np='src/room-instantiate.ts'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert s.count(a)==1, a\n    s=s.replace(a,b)\nrep(\"\"\"//                                event: the opening t",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
