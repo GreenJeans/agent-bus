@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-79e378b6982b",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+    "turnId": "02cd9189-1241-4e05-8626-269011a9e5e4",
+    "gateId": "toolu_01LcKM1GnZTjg9NcXdk5nzcW",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/lang-inventory/agent-mesh && S=mcp-servers/agent-mesh/src; grep -n -E \"^\\s*case '|command ===|cmd === '\" $S/room-cli.ts | head -15; grep -n -E \"^export (async )?function\" $S/room-instantiate.ts $S/convene-timing.ts $S/seat-function.ts 2>/dev/null | head -25 | cut -c1-150; grep -n -iE \"mode.*(count|independent)|independent.sample|'counting'\" $S/seat-function.ts 2>/dev/null | head -6 | cut -c1-160; ls mcp-servers/agent-mesh/functions mcp-servers/agent-mesh/rooms; python3 -I -c",
+  "escalated_at": "2026-12-17T00:47:21.636Z",
+  "due": "2026-12-17T00:47:21.636Z",
+  "fired_at": "2026-12-17T00:47:21.760Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01LcKM1GnZTjg9NcXdk5nzcW (tool-confirmation) on ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 turn 02cd9189-1241-4e05-8626-269011a9e5e4. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-79e378b6982b --by <hand>. command: cd ~/ahpd-spike/work/lang-inventory/agent-mesh && S=mcp-servers/agent-mesh/src; grep -n -E \"^\\s*case '|command ===|cmd === '\" $S/room-cli.ts | head -15; grep -n -E \"^export (async )?function\" $S/room-",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
