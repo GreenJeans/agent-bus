@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-588a9ff56e27",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_0166JcSamshvdfJSdb3UkoxG",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: set",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "set -e; SRC=~/ahpd-spike/work/convene-records/room-20261216-w0290-02; FX=/Users/tylermorita/ahpd-spike/work/tv28-live-sitting/repo/traceview/tests/fixtures/tv28; D=$FX/records/room-20261216-w0290-02; mkdir -p $D; cd $SRC\nfor f in convene-record.json instantiation-manifest.json convening-spec.json advancement-events.jsonl adapter-state/calls.jsonl seat-data/receipts/*/*.json seat-data/seats/*/turns/*.md; do mkdir -p \"$D/$(dirname $f)\"; cp -p \"$f\" \"$D/$f\"; done\nmkdir -p $FX/sets/fleet/library && cp -p ~/ahpd-spike/work/convening-w0290-02/sets/fleet/library/SHELF-MANIFEST.json $FX/sets/fleet/library/\ncp /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/scratch/connector-w0290-02.json $FX/connector-feed-w0290-02.json\ncd $FX && find . -type f | sort | while read f; do case $f in ./records/*) o=\"$SRC/${f#./records/room-20261216-w0290-02/}\";; ./sets/*) o=\"$HOME/ahpd-spike/work/convening-w0290-02/${f#./}\";; *) continue;; esac; cmp -s \"$f\" \"$o\" || echo \"MISMATCH $f\"; done; du -sh $FX; find $FX -type f | wc -l",
+  "gate_text_truncated": false,
+  "command_shape": "set -e; SRC=~/ahpd-spike/work/convene-records/room-20261216-w0290-02; FX=/Users/tylermorita/ahpd-spike/work/tv28-live-sitting/repo/traceview/tests/fixtures/tv28; D=$FX/records/room-20261216-w0290-02; mkdir -p $D; cd $SRC\nfor f in convene-record.json instantiation-manifest.json convening-spec.json advancement-events.jsonl adapter-state/calls.jsonl seat-data/receipts/*/*.json seat-data/seats/*/turns/*.md; do mkdir -p \"$D/$(dirname $f)\"; cp -p \"$f\" \"$D/$f\"; done\nmkdir -p $FX/sets/fleet/library && cp -p ~/ahpd-spike/work/convening-w0290-02/sets/fleet/library/SHELF-MANIFEST.json $FX/sets/fleet/library/\ncp /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/scratch/connector-w0290-02.json $FX/connector-feed-w0290-02.json\ncd $FX && find . -type f | sort | while read f; do case $f in ./records/*) o=\"$SRC/${f#./records/room-20261216-w0290-02/}\";; ./sets/*) o=\"$HOME/ahpd-spike/work/convening-w0290-02/${f#./}\";; *) continue;; esac; cmp -s \"$f\" \"$o\" || echo \"MISMATCH $f\"; done; du -sh $FX; find $FX -type f | wc -l",
+  "escalated_at": "2026-12-17T15:20:56.195Z",
+  "due": "2026-12-17T15:21:00.603Z",
+  "fired_at": "2026-12-17T15:21:00.604Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b gate toolu_0166JcSamshvdfJSdb3UkoxG (tool-confirmation) turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. opened 2026-12-17T15:20:56.195Z (4s ago). why uncovered: command not in envelope: set. exact gate text:\nset -e; SRC=~/ahpd-spike/work/convene-records/room-20261216-w0290-02; FX=/Users/tylermorita/ahpd-spike/work/tv28-live-sitting/repo/traceview/tests/fixtures/tv28; D=$FX/records/room-20261216-w0290-02; mkdir -p $D; cd $SRC\nfor f in convene-record.json instantiation-manifest.json convening-spec.json advancement-events.jsonl adapter-state/calls.jsonl seat-data/receipts/*/*.json seat-data/seats/*/turns/*.md; do mkdir -p \"$D/$(dirname $f)\"; cp -p \"$f\" \"$D/$f\"; done\nmkdir -p $FX/sets/fleet/library && cp -p ~/ahpd-spike/work/convening-w0290-02/sets/fleet/library/SHELF-MANIFEST.json $FX/sets/fleet/library/\ncp /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/scratch/connector-w0290-02.json $FX/connector-feed-w0290-02.json\ncd $FX && find . -type f | sort | while read f; do case $f in ./records/*) o=\"$SRC/${f#./records/room-20261216-w0290-02/}\";; ./sets/*) o=\"$HOME/ahpd-spike/work/convening-w0290-02/${f#./}\";; *) continue;; esac; cmp -s \"$f\" \"$o\" || echo \"MISMATCH $f\"; done; du -sh $FX; find $FX -type f | wc -l\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_0166JcSamshvdfJSdb3UkoxG (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
