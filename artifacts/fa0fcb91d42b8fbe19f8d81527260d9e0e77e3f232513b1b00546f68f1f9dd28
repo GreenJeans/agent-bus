@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-cb5ca4999e8c",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01BYLCX3gdvApnnqxhmG5FK4",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8dc2e7b3-64d9-45c8-af99-f1ed5afab767"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/work/seat-host-spike/seat-data/registry.json",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/amend-close/agent-mesh/mcp-servers/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && node dist/seat-host-cli.js status --registry ~/ahpd-spike/work/seat-host-spike/seat-data/registry.json --seat wren-keel --no-live | python3 -I -c \"\nimport sys,json;s=json.load(sys.stdin)['seats'][0]\nfor h in s['history']: print(h['wakeId'],h['verified'],h['hashOk'],h['items'],h['amendedItems'])\"",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/amend-close/agent-mesh/mcp-servers/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && node dist/seat-host-cli.js status --registry ~/ahpd-spike/work/seat-host-spike/seat-data/registry.json --seat wren-keel --no-live | python3 -I -c \"\nimport sys,json;s=json.load(sys.stdin)['seats'][0]\nfor h in s['history']: print(h['wakeId'],h['verified'],h['hashOk'],h['items'],h['amendedItems'])\"",
+  "escalated_at": "2026-12-17T10:55:53.247Z",
+  "due": "2026-12-17T10:55:55.088Z",
+  "fired_at": "2026-12-17T10:55:55.090Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 gate toolu_01BYLCX3gdvApnnqxhmG5FK4 (tool-confirmation) turn 8dc2e7b3-64d9-45c8-af99-f1ed5afab767. opened 2026-12-17T10:55:53.247Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/work/seat-host-spike/seat-data/registry.json. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/amend-close/agent-mesh/mcp-servers/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && node dist/seat-host-cli.js status --registry ~/ahpd-spike/work/seat-host-spike/seat-data/registry.json --seat wren-keel --no-live | python3 -I -c \"\nimport sys,json;s=json.load(sys.stdin)['seats'][0]\nfor h in s['history']: print(h['wakeId'],h['verified'],h['hashOk'],h['items'],h['amendedItems'])\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 --gate toolu_01BYLCX3gdvApnnqxhmG5FK4 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01BYLCX3gdvApnnqxhmG5FK4",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 --gate toolu_01BYLCX3gdvApnnqxhmG5FK4"
+    }
+  ]
+}
