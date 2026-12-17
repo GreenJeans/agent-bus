@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-434ee5b3d3d5",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01LoHj5z3w4yjwUUAvUxkL8K",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4fa41a8-655a-4d1a-9b97-1a4d5e835719"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work/memory/vm-files-not-on-mac.md",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cat ~/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work/memory/vm-files-not-on-mac.md | tail -5; cd ~/ahpd-spike/claude-config/projects/ && ls | wc -l; for id in fbe50e87 6c6e3acd ef6fc8f2 60c11f98 609b3628 e98e9438 9d9b7231; do echo \"== $id\"; find . -name \"*$id*\" -maxdepth 3 | head; grep -rl --include=*.jsonl \"$id\" . 2>/dev/null | head -5; done",
+  "gate_text_truncated": false,
+  "command_shape": "cat ~/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work/memory/vm-files-not-on-mac.md | tail -5; cd ~/ahpd-spike/claude-config/projects/ && ls | wc -l; for id in fbe50e87 6c6e3acd ef6fc8f2 60c11f98 609b3628 e98e9438 9d9b7231; do echo \"== $id\"; find . -name \"*$id*\" -maxdepth 3 | head; grep -rl --include=*.jsonl \"$id\" . 2>/dev/null | head -5; done",
+  "escalated_at": "2026-12-16T21:11:00.141Z",
+  "due": "2026-12-16T21:11:01.585Z",
+  "fired_at": "2026-12-16T21:11:01.587Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 gate toolu_01LoHj5z3w4yjwUUAvUxkL8K (tool-confirmation) turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. opened 2026-12-16T21:11:00.141Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work/memory/vm-files-not-on-mac.md. exact gate text:\ncat ~/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work/memory/vm-files-not-on-mac.md | tail -5; cd ~/ahpd-spike/claude-config/projects/ && ls | wc -l; for id in fbe50e87 6c6e3acd ef6fc8f2 60c11f98 609b3628 e98e9438 9d9b7231; do echo \"== $id\"; find . -name \"*$id*\" -maxdepth 3 | head; grep -rl --include=*.jsonl \"$id\" . 2>/dev/null | head -5; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 --gate toolu_01LoHj5z3w4yjwUUAvUxkL8K (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01LoHj5z3w4yjwUUAvUxkL8K",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 --gate toolu_01LoHj5z3w4yjwUUAvUxkL8K"
+    }
+  ]
+}
