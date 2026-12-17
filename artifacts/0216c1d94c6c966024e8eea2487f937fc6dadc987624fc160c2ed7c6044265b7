@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-fa20b29ad6b1",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01MZV5bZWjWHMAkAwABkkjh5",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "a2b527bb-8164-4a6a-8435-8979faa8377b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/turn-advancement && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git clone --origin github git@github.com:GreenJeans/agent-mesh.git agent-mesh 2>&1 | tail -2 && cd agent-mesh && git -c core.sshCommand= log --oneline -5 github/main && git checkout -b build/turn-advancement github/main && git merge-base --is-ancestor 22a7232 HEAD && echo TT-IN-MAIN",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/turn-advancement && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git clone --origin github git@github.com:GreenJeans/agent-mesh.git agent-mesh 2>&1 | tail -2 && cd agent-mesh && git -c core.sshCommand= log --oneline -5 github/main && git checkout -b build/turn-advancement github/main && git merge-base --is-ancestor 22a7232 HEAD && echo TT-IN-MAIN",
+  "escalated_at": "2026-12-16T22:51:58.391Z",
+  "due": "2026-12-16T22:51:59.834Z",
+  "fired_at": "2026-12-16T22:51:59.836Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe gate toolu_01MZV5bZWjWHMAkAwABkkjh5 (tool-confirmation) turn a2b527bb-8164-4a6a-8435-8979faa8377b. opened 2026-12-16T22:51:58.391Z (1s ago). why uncovered: forbidden: ssh. exact gate text:\ncd ~/ahpd-spike/work/turn-advancement && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git clone --origin github git@github.com:GreenJeans/agent-mesh.git agent-mesh 2>&1 | tail -2 && cd agent-mesh && git -c core.sshCommand= log --oneline -5 github/main && git checkout -b build/turn-advancement github/main && git merge-base --is-ancestor 22a7232 HEAD && echo TT-IN-MAIN\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe --gate toolu_01MZV5bZWjWHMAkAwABkkjh5 (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
