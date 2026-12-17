@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-4ac2c529c1e7",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01N9RKKTbDizSSZyewLKYHqz",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/convene-records; python3 -c '\nimport json,glob\nseen=set()\nfor f in glob.glob(\"room-*/convene-record.json\"):\n  r=json.load(open(f))\n  for x in r.get(\"roster_as_opened\",[]):\n    h=x[\"descriptor\"].split(\" / \")[:2]\n    k=tuple(h)\n    if k in seen: continue\n    seen.add(k); print(f.split(\"/\")[0], h, x.get(\"roles\"), [k for k in x if k not in (\"descriptor\",\"charter\")])\n'; grep -rIl \"descriptor registry\\|descriptor-registry\\|descriptor_registry\" ~/ahpd-spike/work --include=*.md 2>/dev/null | head; grep -rIn \"descriptor.registry\\|DESCRIPTOR_REGISTRY\" /Users/tylermorita/repos/cb-seats-live-convenings --include=*.py --include=*.md | head",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/convene-records; python3 -c '\nimport json,glob\nseen=set()\nfor f in glob.glob(\"room-*/convene-record.json\"):\n  r=json.load(open(f))\n  for x in r.get(\"roster_as_opened\",[]):\n    h=x[\"descriptor\"].split(\" / \")[:2]\n    k=tuple(h)\n    if k in seen: continue\n    seen.add(k); print(f.split(\"/\")[0], h, x.get(\"roles\"), [k for k in x if k not in (\"descriptor\",\"charter\")])\n'; grep -rIl \"descriptor registry\\|descriptor-registry\\|descriptor_registry\" ~/ahpd-spike/work --include=*.md 2>/dev/null | head; grep -rIn \"descriptor.registry\\|DESCRIPTOR_REGISTRY\" /Users/tylermorita/repos/cb-seats-live-convenings --include=*.py --include=*.md | head",
+  "escalated_at": "2026-12-17T15:50:48.354Z",
+  "due": "2026-12-17T15:50:49.801Z",
+  "fired_at": "2026-12-17T15:50:49.802Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01N9RKKTbDizSSZyewLKYHqz (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T15:50:48.354Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/work/convene-records; python3 -c '\nimport json,glob\nseen=set()\nfor f in glob.glob(\"room-*/convene-record.json\"):\n  r=json.load(open(f))\n  for x in r.get(\"roster_as_opened\",[]):\n    h=x[\"descriptor\"].split(\" / \")[:2]\n    k=tuple(h)\n    if k in seen: continue\n    seen.add(k); print(f.split(\"/\")[0], h, x.get(\"roles\"), [k for k in x if k not in (\"descriptor\",\"charter\")])\n'; grep -rIl \"descriptor registry\\|descriptor-registry\\|descriptor_registry\" ~/ahpd-spike/work --include=*.md 2>/dev/null | head; grep -rIn \"descriptor.registry\\|DESCRIPTOR_REGISTRY\" /Users/tylermorita/repos/cb-seats-live-convenings --include=*.py --include=*.md | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01N9RKKTbDizSSZyewLKYHqz (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
