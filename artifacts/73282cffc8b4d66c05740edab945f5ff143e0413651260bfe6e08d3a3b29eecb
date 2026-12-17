@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/799c7636-a648-4878-84a0-261f35857237 gate toolu_01Fq2FtWGjGWvFWcaBwRFz28 (tool-confirmation) turn 6b91f679-fe6e-4576-81e8-1dff0c6712cd. opened 2026-12-16T22:34:16.146Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\npython3 -c \"\nimport json;d=json.load(open('/Users/tylermorita/ahpd-spike/work/merge-lane-vff/evidence/function-status-live-copy.json'));s=d['status']\nl=s['surface']['legacy']; print({k:v for k,v in l.items() if k!='chain'})\nprint(json.dumps({k:v for k,v in s.items() if k not in('surface','def')},indent=1))\nprint({k:v for k,v in s['surface'].items() if k!='legacy'})\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/799c7636-a648-4878-84a0-261f35857237 --gate toolu_01Fq2FtWGjGWvFWcaBwRFz28 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-92fec3cf279a",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T22:34:16.146Z",
+  "due": "2026-12-16T22:34:17.417Z",
+  "fired_at": "2026-12-16T22:34:17.418Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01Fq2FtWGjGWvFWcaBwRFz28",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6b91f679-fe6e-4576-81e8-1dff0c6712cd"
+  },
+  "question": "Answer this uncovered gate? toolu_01Fq2FtWGjGWvFWcaBwRFz28",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/799c7636-a648-4878-84a0-261f35857237"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/799c7636-a648-4878-84a0-261f35857237 --gate toolu_01Fq2FtWGjGWvFWcaBwRFz28"
+    }
+  ]
+}
