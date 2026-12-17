@@ -1,0 +1,54 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gx-ea093042da86",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a",
+    "turnId": "6a43a196-fa49-48a7-bc46-8fe8dcc24d63",
+    "gateId": "toolu_011LjhJAQ17LpKJTCcWMxNgt",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike && find . -name convene-record.json -not -path '*/node_modules/*' 2>/dev/null | grep -v '/tests/' | sed 's|/[^/]*/convene-record.json||' | sort | uniq -c | sort -rn | head -30",
+  "escalated_at": "2026-12-17T07:39:14.629Z",
+  "due": "2026-12-17T08:09:14.629Z",
+  "fired_at": "2026-12-17T08:09:14.631Z",
+  "age_s": 1800,
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_011LjhJAQ17LpKJTCcWMxNgt (tool-confirmation) on ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a turn 6a43a196-fa49-48a7-bc46-8fe8dcc24d63. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-ea093042da86 --by <hand>. command: cd ~/ahpd-spike && find . -name convene-record.json -not -path '*/node_modules/*' 2>/dev/null | grep -v '/tests/' | sed 's|/[^/]*/convene-record.json||' | sort | uniq -c | sort -rn | head -30",
+  "ack": null,
+  "surface": "MAIN CHAT",
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-ea093042da86 --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a"
+    }
+  ]
+}
