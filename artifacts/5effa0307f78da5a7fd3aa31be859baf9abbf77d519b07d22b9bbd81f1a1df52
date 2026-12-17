@@ -1,0 +1,11 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01R8MpcKjbm76fxSNQ6JPFDi (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T16:38:41.048Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:
+cd /Users/tylermorita/repos/cb-seats-live-convenings && sed -n 358,420p ~/ahpd-spike/work/verify-function-form/KEEL-SEAT-INVENTORY.md | cut -c1-200; python3 -c '
+import sys; sys.path.insert(0,".")
+import provenance_alias as pa, re
+t=open("/Users/tylermorita/ahpd-spike/work/verify-function-form/KEEL-SEAT-INVENTORY.md").read()
+for l,*_ in list(pa.ALIASES)+[(x,) for x,_ in pa.SHAPE_LABELS]:
+    q = ("\"%s\"" % l) in t
+    w = re.search(r"(?<![\w-])%s(?![\w-])" % re.escape(l), t) is not None
+    if not q: print("not-quoted", l, "word-present" if w else "ABSENT")
+'
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01R8MpcKjbm76fxSNQ6JPFDi (keyed ticket)
