@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 gate toolu_01XbDX6XeKxUDfD7kgg95V7J (tool-confirmation) turn 8dc2e7b3-64d9-45c8-af99-f1ed5afab767. opened 2026-12-17T10:54:22.689Z (1s ago). why uncovered: path outside workdir: /Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/registry.json. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/amend-close/agent-mesh/mcp-servers/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && node dist/seat-host-cli.js wake --registry /Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/registry.json --seat wren-keel --amend-close --items d01,w01 --ref \"Platforms D-0152\" --actor \"ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 (amend-close build)\" --reason \"staging divergence: d01 was staged into wren-keel-w0007's inbox outside the fire, which registered only [w01]; the seat processed [d01, w01] with its digest chained clean (SEATHOST-CLOSE-OVERDELIVERY)\" --token-file /Users/tylermorita/ahpd-spike/token.txt > ../../../evidence/live-close.json 2> ../../../evidence/live-close.stderr; echo exit=$? | tee ../../../evidence/live-close.exit; cat ../../../evidence/live-close.stderr; head -c 1500 ../../../evidence/live-close.json\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 --gate toolu_01XbDX6XeKxUDfD7kgg95V7J (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-b02fa4f6f5c9",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T10:54:22.689Z",
+  "due": "2026-12-17T10:54:24.317Z",
+  "fired_at": "2026-12-17T10:54:24.319Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01XbDX6XeKxUDfD7kgg95V7J",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8dc2e7b3-64d9-45c8-af99-f1ed5afab767"
+  },
+  "question": "Answer this uncovered gate? toolu_01XbDX6XeKxUDfD7kgg95V7J",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 --gate toolu_01XbDX6XeKxUDfD7kgg95V7J"
+    }
+  ]
+}
