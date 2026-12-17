@@ -1,0 +1,54 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253 gate toolu_013dFEEJmB5UDxtquZ6JvoWy (tool-confirmation) turn 5a2259a5-6653-4bed-a7dd-9e0083b25b49. opened 2026-12-16T22:37:26.310Z (1s ago). why uncovered: command substitution. exact gate text:
+mkdir -p /Users/tylermorita/ahpd-spike/work/merge-lane-tt/smoke && cat > /Users/tylermorita/ahpd-spike/work/merge-lane-tt/smoke/smoke.mjs <<'EOF'
+// Merged-tree smoke (merge lane, scratch only). Usage: node smoke.mjs <repo/mcp-servers/agent-mesh> <scratch dir>
+// instantiate: room-cli main() in-process with the seat-host fakes as the host (no live host). turn/timing: the built CLI as a
+// subprocess against the SCRATCH records root, with a scratch --gate-feed (never the live state dir).
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
+const [PKG, SCRATCH] = process.argv.slice(2).map((p) => path.resolve(p));
+const { main } = await import(pathToFileURL(path.join(PKG, 'dist', 'room-cli.js')));
+const { seatWorld } = await import(pathToFileURL(path.join(PKG, 'tests', 'fixtures', 'seat-host-fakes.mjs')));
+const ROOMS = path.join(PKG, 'rooms');
+const sha = (s) => crypto.createHash('sha256').update(s).digest('hex');
+const say = (s) => process.stdout.write(`\n### ${s}\n`);
+fs.mkdirSync(SCRATCH, { recursive: true });
+const recordsRoot = path.join(SCRATCH, 'records');
+const inDir = path.join(SCRATCH, 'inputs');
+const setsRoot = path.join(SCRATCH, 'sets');
+fs.mkdirSync(inDir, { recursive: true });
+// one admitted, verified room-memory set
+{ const body = 'room:proving v1 body'; const dir = path.join(setsRoot, 'room', 'proving'); fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'v1.json'), JSON.stringify({ kind: 'memory-set/0', label: 'room:proving', version: 'v1', class: 'internal', compiled_at: '2026-12-15T20:00:00Z', generated_by: 'compile / claude-opus@high', admitted_by: 'memory-steward', admission: { at: '2026-12-15T21:00:00Z', ref: 'adm-room:proving-v1' }, sources: ['src/proving.md'], content_hash: sha(body), last_verified: '2026-12-15', verification: { status: 'verified', at: '2026-12-15' }, supersedes: null, selector: null, body }, null, 2)); }
+const desc = path.join(inDir, 'chair.json');
+fs.writeFileSync(desc, JSON.stringify({ kind: 'descriptor/0', axes: { function: 'coordinate', 'model-family-tier': 'claude-sonnet@low', 'memory-sets': 'none', charter: 'chairs the panel; no sends', 'family-lock': 'on' } }));
+const spec = path.join(inDir, 'room-spec.json');
+const corr = 'room-smoke-0001';
+fs.writeFileSync(spec, JSON.stringify({ kind: 'room-spec/0', corr, question: 'Does the merged turn-timing instrumentation stamp and read back?', why: 'merge-lane smoke', mode: 'Review', venue: 'mesh', record_path: path.join(recordsRoot, corr), convened_by: 'merge-lane-tt', motion_window: 'PT2H', seating: { chair: 'chair' }, note_taker: 'chair', room_memory: 'room:proving@latest-verified' }));
+const w = seatWorld({ stateDir: path.join(SCRATCH, 'cli-state') });
+const flags = ['--spec', spec, '--descriptor', desc, '--sets-root', setsRoot, '--host-profile', path.join(ROOMS, 'hosts', 'keel.json'), '--wake-profile', path.join(ROOMS, 'wake', 'synthetic.json'), '--records-root', recordsRoot];
+say('instantiate (room-cli main, seat-host fakes as the host)');
+const code = await main(['instantiate', ...flags], { env: w.env });
+process.stdout.write(`exit ${code}\n`);
+if (code !== 0) process.exit(1);
+const rec = JSON.parse(fs.readFileSync(path.join(recordsRoot, corr, 'convene-record.json'), 'utf8'));
+const opening = rec.timing.turns[0];
+const session = opening.session_uri;
+fs.writeFileSync(path.join(SCRATCH, 'opening.json'), JSON.stringify({ turn_id: opening.turn_id, session }));
+const feed = path.join(SCRATCH, 'gate-events.jsonl');
+fs.writeFileSync(feed, '');
+const cli = (args) => { try { return { code: 0, out: execFileSync(process.execPath, [path.join(PKG, 'dist', 'room-cli.js'), ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }) }; } catch (e) { return { code: e.status, out: e.stdout }; } };
+const show = (label, r) => { say(`${label} -> exit ${r.code}`); process.stdout.write(r.out); };
+const base = ['--records-root', recordsRoot, '--corr', corr];
+show('timing (after instantiate)', cli(['timing', ...base]));
+for (const ev of ['dispatched', 'started', 'landed']) show(`turn --event ${ev} --turn-id ${opening.turn_id} (the opening turn, already stamped by instantiate)`, cli(['turn', ...base, '--event', ev, '--turn-id', opening.turn_id, '--gate-feed', feed]));
+const t = 'r1-chair';
+show(`turn --event dispatched --turn-id ${t}`, cli(['turn', ...base, '--event', 'dispatched', '--turn-id', t, '--seat', 'chair', '--round', 'R1', '--session', session, '--gate-feed', feed]));
+show(`turn --event started --turn-id ${t}`, cli(['turn', ...base, '--event', 'started', '--turn-id', t, '--gate-feed', feed]));
+show(`turn --event landed --turn-id ${t}`, cli(['turn', ...base, '--event', 'landed', '--turn-id', t, '--gate-feed', feed]));
+show('timing (read back)', cli(['timing', ...base]));
+EOF
+cd /Users/tylermorita/ahpd-spike/work/merge-lane-tt && export PATH=/opt/homebrew/bin:$PATH && mkdir -p smoke/tmp && TMPDIR=$PWD/smoke/tmp node smoke/smoke.mjs agent-mesh/mcp-servers/agent-mesh smoke/run1 > smoke/run1.out 2> smoke/run1.err; echo exit $?; tail -5 smoke/run1.err; head -c 3000 smoke/run1.out
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253 --gate toolu_013dFEEJmB5UDxtquZ6JvoWy (keyed ticket)
