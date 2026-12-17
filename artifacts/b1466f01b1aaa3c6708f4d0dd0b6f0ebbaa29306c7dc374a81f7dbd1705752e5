@@ -1,0 +1,8 @@
+escalated gate toolu_01L32BSXP1UXxP6aNcXr7Hon (tool-confirmation) on ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 turn c8191e61-b2b1-4950-b73a-44af537aece1. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-e7ecec7fe3f7 --by <hand>. command: git -C agent-mesh log --oneline -3 && python3 - <<'EOF'
+p='DONE-ROOM-BUDGET.md'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1, a
+    s=s.replace(a,b)
+rep("- **Head:** `443335f95

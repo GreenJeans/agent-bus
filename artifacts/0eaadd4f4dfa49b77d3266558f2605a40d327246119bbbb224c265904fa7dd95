@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-e7ecec7fe3f7",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "turnId": "c8191e61-b2b1-4950-b73a-44af537aece1",
+    "gateId": "toolu_01L32BSXP1UXxP6aNcXr7Hon",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git -C agent-mesh log --oneline -3 && python3 - <<'EOF'\np='DONE-ROOM-BUDGET.md'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert s.count(a)==1, a\n    s=s.replace(a,b)\nrep(\"- **Head:** `443335f9563adf19b05d847eb8cc7165e6b568c3`, two commits: `4d687b0` (the build) and `443335f` (reads a pre-timing record's manifest from beside the record; see the staged-snapshot section).\",\n\"- **Head:** `4d687b083178fe8f8b79f52ea4f6582e3fab8cc1`, one commit.\")\nrep(\", rerun at head `443335f` with the same res",
+  "escalated_at": "2026-12-17T14:10:25.667Z",
+  "due": "2026-12-17T14:10:25.667Z",
+  "fired_at": "2026-12-17T14:10:25.843Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01L32BSXP1UXxP6aNcXr7Hon (tool-confirmation) on ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 turn c8191e61-b2b1-4950-b73a-44af537aece1. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-e7ecec7fe3f7 --by <hand>. command: git -C agent-mesh log --oneline -3 && python3 - <<'EOF'\np='DONE-ROOM-BUDGET.md'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert s.count(a)==1, a\n    s=s.replace(a,b)\nrep(\"- **Head:** `443335f95",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
