@@ -1,0 +1,37 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe gate toolu_01UMobQNyVF24TUttftVVdU5 (tool-confirmation) turn a2b527bb-8164-4a6a-8435-8979faa8377b. opened 2026-12-16T23:14:28.733Z (3s ago). why uncovered: path outside workdir: //. exact gate text:
+python3 - <<'EOF'
+f='tests/fixtures/advance-room.mjs'
+s=open(f).read()
+a="""export async function convene({ corr = 'room-adv-0001', rounds = twoRounds(), root = tmp('room-adv-'), withSpec = true } = {}) {
+  const w = seatWorld();
+  const recordsRoot = path.join(root, 'convene-records');
+  const inp = roomInputs(root, corr, rounds);
+  const { conveningSpec, ...rest } = inp;
+  const r = await instantiateRoom({ ...rest, ...(withSpec ? { conveningSpec } : {}), wakeProfile: SYN_WAKE, recordsRoot, env: w.env });
+  const feed = path.join(root, 'gate-events.jsonl');
+  fs.writeFileSync(feed, ''); // a scratch feed with no gates: gate wait 0, measured (never the live feed)
+  return { w, r, root, recordsRoot, dir: r.dir, corr, stateDir: path.join(root, 'advance-state'), feed, log: path.join(root, 'seat-cli.jsonl'), inp };"""
+b="""export async function convene({ corr = 'room-adv-0001', rounds = twoRounds(), root = tmp('room-adv-'), recordsRoot = path.join(root, 'convene-records'), withSpec = true } = {}) {
+  const w = seatWorld();
+  // the scratch gate-events feed (no gates: gate wait 0, measured — never the live feed), in the fake host's state dir so the
+  // instantiator's opening rows read it too; the watcher's landing stamps are pointed at the same file
+  const feed = path.join(w.stateDir, 'gate-events.jsonl');
+  fs.writeFileSync(feed, '');
+  const inp = roomInputs(path.join(root, corr), corr, rounds);
+  const { conveningSpec, ...rest } = inp;
+  const r = await instantiateRoom({ ...rest, ...(withSpec ? { conveningSpec } : {}), wakeProfile: SYN_WAKE, recordsRoot, env: w.env });
+  return { w, r, root, recordsRoot, dir: r.dir, corr, stateDir: path.join(root, 'advance-state'), feed, log: path.join(root, 'seat-cli.jsonl'), inp };"""
+assert s.count(a)==1; s=s.replace(a,b)
+open(f,'w').write(s)
+f='tests/room-advance.test.mjs'
+s=open(f).read()
+a="const plain = await convene({ corr: 'room-adv-ra12b', withSpec: false, root: room.root });"
+b="const plain = await convene({ corr: 'room-adv-ra12b', withSpec: false, root: room.root, recordsRoot: room.recordsRoot });"
+assert s.count(a)==1; s=s.replace(a,b)
+a="fs.readFileSync(path.join(room.root, 'inputs', 'packets', 'r1-chair.md'), 'utf8')"
+b="fs.readFileSync(path.join(room.root, room.corr, 'inputs', 'packets', 'r1-chair.md'), 'utf8')"
+assert s.count(a)==1; s=s.replace(a,b)
+open(f,'w').write(s)
+EOF
+grep -n "room.root" tests/room-advance.test.mjs
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe --gate toolu_01UMobQNyVF24TUttftVVdU5 (keyed ticket)
