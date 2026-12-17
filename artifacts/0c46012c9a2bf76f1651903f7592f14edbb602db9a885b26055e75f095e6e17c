@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-266657a9cec7",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01RbtunBwT3CAw4i7oo927Mj",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cf1cd9ae-0726-4449-86f4-39dd90e16b60"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: self._answer(h)",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\np='tests/test_b4_coverage.py'\ns=open(p).read()\ns=s.replace('''        self._answer(h) if False else h.open_gate(0, gate(gid=\"g-e\"), \"ls\")''','''        h.open_gate(0, gate(gid=\"g-e\"), \"ls\")''')\nopen(p,'w').write(s)\nEOF\ncd .. && python3 -m unittest discover -s gate-router/tests 2>&1 | tail -25",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\np='tests/test_b4_coverage.py'\ns=open(p).read()\ns=s.replace('''        self._answer(h) if False else h.open_gate(0, gate(gid=\"g-e\"), \"ls\")''','''        h.open_gate(0, gate(gid=\"g-e\"), \"ls\")''')\nopen(p,'w').write(s)\nEOF\ncd .. && python3 -m unittest discover -s gate-router/tests 2>&1 | tail -25",
+  "escalated_at": "2026-12-17T06:41:28.127Z",
+  "due": "2026-12-17T06:41:33.930Z",
+  "fired_at": "2026-12-17T06:41:33.931Z",
+  "age_s": 5,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 gate toolu_01RbtunBwT3CAw4i7oo927Mj (tool-confirmation) turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. opened 2026-12-17T06:41:28.127Z (5s ago). why uncovered: command not in envelope: self._answer(h). exact gate text:\npython3 - <<'EOF'\np='tests/test_b4_coverage.py'\ns=open(p).read()\ns=s.replace('''        self._answer(h) if False else h.open_gate(0, gate(gid=\"g-e\"), \"ls\")''','''        h.open_gate(0, gate(gid=\"g-e\"), \"ls\")''')\nopen(p,'w').write(s)\nEOF\ncd .. && python3 -m unittest discover -s gate-router/tests 2>&1 | tail -25\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01RbtunBwT3CAw4i7oo927Mj (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01RbtunBwT3CAw4i7oo927Mj",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01RbtunBwT3CAw4i7oo927Mj"
+    }
+  ]
+}
