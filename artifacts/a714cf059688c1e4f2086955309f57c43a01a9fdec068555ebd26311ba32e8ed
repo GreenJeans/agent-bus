@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-fd03e7927286",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "turnId": "b648c02e-4cfd-49af-8bbd-29239ce57b8b",
+    "gateId": "toolu_01XnD7fQ3cbLR3YEwkoFYaDe",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - > evidence/stats-breakdown.txt <<'EOF'\nimport json,glob,os\nfrom datetime import datetime\nR='/Users/tylermorita/ahpd-spike/work/convene-records'\ncut=datetime.fromisoformat('2026-12-17T03:57:01.418+00:00').timestamp()\ndef p(s): return datetime.fromisoformat(s.replace('Z','+00:00')).timestamp()\ndef q(xs,f):\n    xs=sorted(xs); k=(len(xs)-1)*f; lo=int(k); hi=min(lo+1,len(xs)-1); return xs[lo]+(xs[hi]-xs[lo])*(k-lo)\nrows=[]\nfor f in sorted(glob.glob(R+'/*/convene-record.json')):\n    corr=f.s",
+  "escalated_at": "2026-12-17T12:22:16.957Z",
+  "due": "2026-12-17T12:22:16.957Z",
+  "fired_at": "2026-12-17T12:22:17.133Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01XnD7fQ3cbLR3YEwkoFYaDe (tool-confirmation) on ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-fd03e7927286 --by <hand>. command: python3 - > evidence/stats-breakdown.txt <<'EOF'\nimport json,glob,os\nfrom datetime import datetime\nR='/Users/tylermorita/ahpd-spike/work/convene-records'\ncut=datetime.fromisoformat('2026-12-17T03:57:0",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
