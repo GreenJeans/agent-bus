@@ -1,0 +1,39 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 gate toolu_01UFvsrMLQqeesr5u4PwHf61 (tool-confirmation) turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. opened 2026-12-16T21:47:53.062Z (2s ago). why uncovered: forbidden: gh. exact gate text:
+cd ~/ahpd-spike/work/turn-timing/repo && python3 - <<'EOF'
+def rep(p,a,b):
+    s=open(p).read(); assert s.count(a)==1,(p,a[:50]); open(p,'w').write(s.replace(a,b))
+R='mcp-servers/agent-mesh/rooms/README.md'
+rep(R,"""node dist/room-cli.js close       --records-root <dir> --corr <corr> --outcome-kind Brief|Verdict|Ruling --outcome-ref <ref> --closed-by <who>
+```""","""node dist/room-cli.js close       --records-root <dir> --corr <corr> --outcome-kind Brief|Verdict|Ruling --outcome-ref <ref> --closed-by <who>
+node dist/room-cli.js turn        --records-root <dir> --corr <corr> --event dispatched|started|landed --turn-id <id> [--seat <seat>] [--round <label>] [--session <uri>] [--gate-feed <file>]
+node dist/room-cli.js timing      --records-root <dir> --corr <corr>
+```""")
+rep(R,"""A refusal exits 1 with every gap named and is recorded in `<records-root>/refusals/`.
+""","""A refusal exits 1 with every gap named and is recorded in `<records-root>/refusals/`.
+
+`turn` stamps one turn event into the record's `timing` block at the moment it runs. It takes no time flag, so it cannot backfill. Run it when you dispatch a turn, when the seat's session accepts it, and when it lands. A landing also reads the turn session's gate wait from the gate-events feed (default `<ahp-devtunnel state dir>/gate-events.jsonl`). Each stamp is written once. `timing` prints the record's timing summary.
+""")
+rep(R,"""turns[{seat, turn, wakeId, outcome, verified, receipt, receipt_hash, at, transport}], outcome`
+""","""turns[{seat, turn, wakeId, outcome, verified, receipt, receipt_hash, at, transport}], outcome, timing`
+""")
+rep(R,"""- `outcome` is `null` until `close` writes `{kind, ref, sha256, closed_at, closed_by}`.
+""","""- `outcome` is `null` until `close` writes `{kind, ref, sha256, closed_at, closed_by}`.
+- `timing` (`convene-timing/0`, additive; `src/convene-timing.ts`) is `{kind, turns[], summary}`.
+  - Each turn row is `{turn_id, seat, round, session_uri, dispatched_at, started_at, landed_at, gate_wait_secs, gates?, sources{...}}`. `sources` names where each stamp came from.
+  - `instantiate` writes the opening turns. Dispatch and landing come from the instantiator at the wake call and at the filing. The start is the seat host's `wake-sent` trace entry. Gate wait comes from the gate-events feed.
+  - `room-cli turn` writes every later turn.
+  - `summary` (`convene-timing-summary/0`) holds the per-turn rows plus `inter_round_gap_secs`: this turn's dispatch minus the previous round's last landing. It also holds per-round rows and totals: wall clock (first dispatch to last landing), summed turn time, summed gate wait, summed inter-round gap and `gap_share_of_wall`. An `incomplete` list names every stamp that is missing.
+  - A missing stamp stays `null` and is never estimated. When there is no feed, gate wait is `null`, not 0.
+  - `turns[]` is unchanged. A record written before `timing` existed still renders a summary through `room-cli timing`, built from `turns[].at` and the manifest's `dispatchedAt`.
+""")
+rep('README.md',"""4. `room-cli close` writes the outcome into the record (state `CLOSED`).
+""","""4. `room-cli close` writes the outcome into the record (state `CLOSED`).
+5. Per-turn timing is stamped at each event: `instantiate` stamps the opening turns, and `room-cli turn --event dispatched|started|landed` stamps every later turn. `room-cli timing` prints the record's timing summary. The headline number is the share of wall clock spent in inter-round gaps.
+""")
+rep('reference/architecture.md',"""- `src/room-cli.ts`: `plan`, `instantiate`, `close`.
+""","""- `src/room-cli.ts`: `plan`, `instantiate`, `close`, `turn`, `timing`.
+- `src/convene-timing.ts`: per-turn timing in the convene record (`timing`, `convene-timing/0`): the event-time stamp writer, gate wait from the gate-events feed, the timing summary.
+""")
+EOF
+git status --short
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 --gate toolu_01UFvsrMLQqeesr5u4PwHf61 (keyed ticket)
