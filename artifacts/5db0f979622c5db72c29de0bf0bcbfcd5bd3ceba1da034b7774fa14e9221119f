@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-5e651e40abcc",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_016GzRtzMXLhESihZFUva5Wx",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0a807307-fb37-4593-b505-6c3265e2e63c"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: [],",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\np='traceview/collectors.py'; s=open(p).read()\ns=s.replace('''\"rejected\": [], \"notes\": [], \"files\": []}''','''\"rejected\": [], \"notes\": [], \"files\": [], \"archived\": []}''',1)\ns=s.replace('''    def note(self, msg):\n        self.d[\"notes\"].append(msg)\n''','''    def note(self, msg):\n        self.d[\"notes\"].append(msg)\n\n    def archive(self, entity, path, state):\n        \"\"\"A record its own source says is retired (F-TV-25).\n\n        Not a note: the Sources section rolls these up into one count line\n        per source and file instead of one live line per retired thing. The\n        caller decides from the record's own state, never from a name list,\n        so a record that returns to a live state is listed again by the same\n        derivation.\"\"\"\n        self.d[\"archived\"].append({\"entity\": entity, \"file\": os.path.basename(path), \"state\": state})\n''',1)\ns=s.replace('''        if st == \"archived\":\n            report.note(\"seat %s is archived in %s: not listed\" % (sid, os.path.basename(path)))\n            continue''','''        if st == \"archived\":\n            # F-TV-25: retired by the registry. Not an entity row and not a\n            # per-seat live source line; the Sources section rolls these up.\n            report.archive(sid, path, st)\n            continue''',1)\nopen(p,'w').write(s)\nEOF\ngit diff --stat",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\np='traceview/collectors.py'; s=open(p).read()\ns=s.replace('''\"rejected\": [], \"notes\": [], \"files\": []}''','''\"rejected\": [], \"notes\": [], \"files\": [], \"archived\": []}''',1)\ns=s.replace('''    def note(self, msg):\n        self.d[\"notes\"].append(msg)\n''','''    def note(self, msg):\n        self.d[\"notes\"].append(msg)\n\n    def archive(self, entity, path, state):\n        \"\"\"A record its own source says is retired (F-TV-25).\n\n        Not a note: the Sources section rolls these up into one count line\n        per source and file instead of one live line per retired thing. The\n        caller decides from the record's own state, never from a name list,\n        so a record that returns to a live state is listed again by the same\n        derivation.\"\"\"\n        self.d[\"archived\"].append({\"entity\": entity, \"file\": os.path.basename(path), \"state\": state})\n''',1)\ns=s.replace('''        if st == \"archived\":\n            report.note(\"seat %s is archived in %s: not listed\" % (sid, os.path.basename(path)))\n            continue''','''        if st == \"archived\":\n            # F-TV-25: retired by the registry. Not an entity row and not a\n            # per-seat live source line; the Sources section rolls these up.\n            report.archive(sid, path, st)\n            continue''',1)\nopen(p,'w').write(s)\nEOF\ngit diff --stat",
+  "escalated_at": "2026-12-17T05:43:52.705Z",
+  "due": "2026-12-17T05:43:54.525Z",
+  "fired_at": "2026-12-17T05:43:54.527Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 gate toolu_016GzRtzMXLhESihZFUva5Wx (tool-confirmation) turn 0a807307-fb37-4593-b505-6c3265e2e63c. opened 2026-12-17T05:43:52.705Z (1s ago). why uncovered: command not in envelope: [],. exact gate text:\npython3 - <<'EOF'\np='traceview/collectors.py'; s=open(p).read()\ns=s.replace('''\"rejected\": [], \"notes\": [], \"files\": []}''','''\"rejected\": [], \"notes\": [], \"files\": [], \"archived\": []}''',1)\ns=s.replace('''    def note(self, msg):\n        self.d[\"notes\"].append(msg)\n''','''    def note(self, msg):\n        self.d[\"notes\"].append(msg)\n\n    def archive(self, entity, path, state):\n        \"\"\"A record its own source says is retired (F-TV-25).\n\n        Not a note: the Sources section rolls these up into one count line\n        per source and file instead of one live line per retired thing. The\n        caller decides from the record's own state, never from a name list,\n        so a record that returns to a live state is listed again by the same\n        derivation.\"\"\"\n        self.d[\"archived\"].append({\"entity\": entity, \"file\": os.path.basename(path), \"state\": state})\n''',1)\ns=s.replace('''        if st == \"archived\":\n            report.note(\"seat %s is archived in %s: not listed\" % (sid, os.path.basename(path)))\n            continue''','''        if st == \"archived\":\n            # F-TV-25: retired by the registry. Not an entity row and not a\n            # per-seat live source line; the Sources section rolls these up.\n            report.archive(sid, path, st)\n            continue''',1)\nopen(p,'w').write(s)\nEOF\ngit diff --stat\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 --gate toolu_016GzRtzMXLhESihZFUva5Wx (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
