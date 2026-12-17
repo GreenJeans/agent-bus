@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-239678c1169a",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95",
+    "turnId": "0a807307-fb37-4593-b505-6c3265e2e63c",
+    "gateId": "toolu_018iXH871JWrY7h2ecVv2GN8",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "/usr/bin/python3 --version; /usr/bin/python3 -m unittest discover -s traceview/tests 2>&1 | tail -3; /opt/homebrew/bin/python3 --version; /opt/homebrew/bin/python3 -m unittest discover -s traceview/tests 2>&1 | tail -3; cd ../base-fdb539b && /opt/homebrew/bin/python3 -m unittest discover -s traceview/tests 2>&1 | tail -3",
+  "escalated_at": "2026-12-17T07:27:46.369Z",
+  "due": "2026-12-17T07:32:46.369Z",
+  "fired_at": "2026-12-17T07:32:46.371Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_018iXH871JWrY7h2ecVv2GN8 (tool-confirmation) on ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 turn 0a807307-fb37-4593-b505-6c3265e2e63c. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-239678c1169a --by <hand>. command: /usr/bin/python3 --version; /usr/bin/python3 -m unittest discover -s traceview/tests 2>&1 | tail -3; /opt/homebrew/bin/python3 --version; /opt/homebrew/bin/python3 -m unittest discover -s traceview/te",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
