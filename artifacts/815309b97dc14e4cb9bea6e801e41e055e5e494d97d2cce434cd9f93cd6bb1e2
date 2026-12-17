@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-9ce11ecda468",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01YVjEnXqCSN6oxqBXg9mqjD",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/convene-records/room-20261216-w0290-02 && /usr/bin/python3 -c \"\nimport json\nd=json.load(open('convene-record.json'))\nt=d['timing']\nprint([k for k in t])\nfor x in t['turns'][6:]:\n  y=dict(x); y.pop('sources',None); print(json.dumps(y))\n  print('   src', x.get('sources'))\nfor k in t:\n  if k!='turns': print('##',k, json.dumps(t[k],indent=1))\n\"; echo; cat advancement-events.jsonl | head -40; echo; cat convening-spec.json",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/convene-records/room-20261216-w0290-02 && /usr/bin/python3 -c \"\nimport json\nd=json.load(open('convene-record.json'))\nt=d['timing']\nprint([k for k in t])\nfor x in t['turns'][6:]:\n  y=dict(x); y.pop('sources',None); print(json.dumps(y))\n  print('   src', x.get('sources'))\nfor k in t:\n  if k!='turns': print('##',k, json.dumps(t[k],indent=1))\n\"; echo; cat advancement-events.jsonl | head -40; echo; cat convening-spec.json",
+  "escalated_at": "2026-12-17T11:00:00.881Z",
+  "due": "2026-12-17T11:00:03.829Z",
+  "fired_at": "2026-12-17T11:00:03.831Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b gate toolu_01YVjEnXqCSN6oxqBXg9mqjD (tool-confirmation) turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. opened 2026-12-17T11:00:00.881Z (2s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/work/convene-records/room-20261216-w0290-02 && /usr/bin/python3 -c \"\nimport json\nd=json.load(open('convene-record.json'))\nt=d['timing']\nprint([k for k in t])\nfor x in t['turns'][6:]:\n  y=dict(x); y.pop('sources',None); print(json.dumps(y))\n  print('   src', x.get('sources'))\nfor k in t:\n  if k!='turns': print('##',k, json.dumps(t[k],indent=1))\n\"; echo; cat advancement-events.jsonl | head -40; echo; cat convening-spec.json\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01YVjEnXqCSN6oxqBXg9mqjD (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01YVjEnXqCSN6oxqBXg9mqjD",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01YVjEnXqCSN6oxqBXg9mqjD"
+    }
+  ]
+}
