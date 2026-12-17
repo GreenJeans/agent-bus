@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 gate toolu_01GhaZo6Eve77udYb8UZxT3K (tool-confirmation) turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. opened 2026-12-17T11:05:13.284Z (1s ago). why uncovered: exec path outside workdir: /usr/bin/python3. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/b4-coverage/agent-mesh && python3 -m unittest discover -s gate-router/tests 2>&1 | tail -3; /usr/bin/python3 -m unittest discover -s gate-router/tests 2>&1 | tail -1; python3 -m unittest discover -s traceview/tests 2>&1 | tail -3; export PATH=/opt/homebrew/bin:$PATH; node --test tests/gate-router.test.mjs 2>&1 | grep -E \"^\u2139 (pass|fail)\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01GhaZo6Eve77udYb8UZxT3K (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-2768b69f285a",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T11:05:13.284Z",
+  "due": "2026-12-17T11:05:14.791Z",
+  "fired_at": "2026-12-17T11:05:14.793Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01GhaZo6Eve77udYb8UZxT3K",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cf1cd9ae-0726-4449-86f4-39dd90e16b60"
+  },
+  "question": "Answer this uncovered gate? toolu_01GhaZo6Eve77udYb8UZxT3K",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01GhaZo6Eve77udYb8UZxT3K"
+    }
+  ]
+}
