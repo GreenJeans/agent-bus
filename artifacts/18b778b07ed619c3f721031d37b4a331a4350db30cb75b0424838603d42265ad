@@ -1,0 +1,9 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01WrH4WV97Vy6brbQBaqvM34 (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T23:27:53.742Z (1s ago). why uncovered: command substitution. exact gate text:
+cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:/usr/local/bin:$PATH; E=../evidence/item4
+(node say.mjs tyler ahp-session:/24b43632-51b1-47fe-b0c8-17aa09ee8493 'CPU benchmark for an isolation test: run exactly this Bash command in the foreground and paste raw output: node -e "let n=0,t=Date.now();while(Date.now()-t<40000){n++};console.log(\"MIDPASS-DONE\",n>0,new Date().toISOString())"' 300 > $E-alpha-midpass3.out 2>&1 &)
+for i in $(seq 1 30); do sleep 2; if docker exec ahpd-computer-3b70188b sh -c 'ps -eo args | grep -q "[w]hile(Date.now"'; then echo "busy loop running at $(date -u +%T)"; break; fi; done
+echo "## run3 $(date -u +%FT%TZ)" >> $E-posts.txt
+node gsay.mjs peer ahp-session:/cb5889ec-7c5e-4981-bf60-4bbb90cf06c9 - 'PEER-CONTENT-7707: third peer line that must not reach any blind seat' >> $E-posts.txt 2>&1
+sleep 1; node gsay.mjs tyler ahp-session:/cb5889ec-7c5e-4981-bf60-4bbb90cf06c9 alpha '@alpha @beta (run 3, mid-pass) reply with the word KIWI' 45 >> $E-posts.txt 2>&1
+docker exec ahpd-computer-3b70188b sh -c 'ps -eo args | grep -c "[w]hile(Date.now"' ; tail -4 $E-posts.txt; sleep 25; sed -n '/### end/,/### tools/p' $E-alpha-midpass3.out
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01WrH4WV97Vy6brbQBaqvM34 (keyed ticket)
