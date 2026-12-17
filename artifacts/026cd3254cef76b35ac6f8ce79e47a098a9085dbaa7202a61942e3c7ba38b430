@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-c55aeab05f3b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_014UDA3CNEC58wvWLDA9QCgK",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "eed740e7-5aec-44cd-9d90-1e409ae7d8ee"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: sh -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/fix-d0082/runs/fb1 && rm -f fb1-*.json fb1-*.err && bash -c '\nfor v in d0101; do for facts in with-facts no-facts; do\n if [ $facts = with-facts ]; then FA=(--facts fixtures/fs-facts.json); else FA=(); fi\n python3 -I panel-lint.$v.py --panels-root fixtures/panels \"${FA[@]}\" --dispositions fixtures/dispositions.yaml --close-check --json > fb1-$v-$facts.json 2> fb1-$v-$facts.err; echo \"$v $facts exit=$?\"; done; done\npython3 -I panel-lint.fb1-v0.py --panels-root fixtures/panels --facts fixtures/fs-facts.json --dispositions fixtures/dispositions.yaml --json > fb1-fb1-v0-with-facts.json 2>fb1-fb1-v0-with-facts.err; echo \"fb1-v0 exit=$?\"'\nfor j in fb1-*.json; do python3 -I -c 'import json,sys,collections;d=json.load(open(sys.argv[1]));f=d[\"findings\"] if isinstance(d,dict) else d;print(sys.argv[1],len(f),dict(collections.Counter(x.get(\"check\") for x in f)))' $j; done; cat *.err; cat ~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/d0101-full-reverify/packet/D0044-VERIFY-VERDICT.md | grep -n \"fb1\\|62\\|55\" | head",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/fix-d0082/runs/fb1 && rm -f fb1-*.json fb1-*.err && bash -c '\nfor v in d0101; do for facts in with-facts no-facts; do\n if [ $facts = with-facts ]; then FA=(--facts fixtures/fs-facts.json); else FA=(); fi\n python3 -I panel-lint.$v.py --panels-root fixtures/panels \"${FA[@]}\" --dispositions fixtures/dispositions.yaml --close-check --json > fb1-$v-$facts.json 2> fb1-$v-$facts.err; echo \"$v $facts exit=$?\"; done; done\npython3 -I panel-lint.fb1-v0.py --panels-root fixtures/panels --facts fixtures/fs-facts.json --dispositions fixtures/dispositions.yaml --json > fb1-fb1-v0-with-facts.json 2>fb1-fb1-v0-with-facts.err; echo \"fb1-v0 exit=$?\"'\nfor j in fb1-*.json; do python3 -I -c 'import json,sys,collections;d=json.load(open(sys.argv[1]));f=d[\"findings\"] if isinstance(d,dict) else d;print(sys.argv[1],len(f),dict(collections.Counter(x.get(\"check\") for x in f)))' $j; done; cat *.err; cat ~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/d0101-full-reverify/packet/D0044-VERIFY-VERDICT.md | grep -n \"fb1\\|62\\|55\" | head",
+  "escalated_at": "2026-12-17T11:53:01.971Z",
+  "due": "2026-12-17T11:53:03.436Z",
+  "fired_at": "2026-12-17T11:53:03.437Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a gate toolu_014UDA3CNEC58wvWLDA9QCgK (tool-confirmation) turn eed740e7-5aec-44cd-9d90-1e409ae7d8ee. opened 2026-12-17T11:53:01.971Z (1s ago). why uncovered: forbidden: sh -c. exact gate text:\ncd ~/ahpd-spike/work/fix-d0082/runs/fb1 && rm -f fb1-*.json fb1-*.err && bash -c '\nfor v in d0101; do for facts in with-facts no-facts; do\n if [ $facts = with-facts ]; then FA=(--facts fixtures/fs-facts.json); else FA=(); fi\n python3 -I panel-lint.$v.py --panels-root fixtures/panels \"${FA[@]}\" --dispositions fixtures/dispositions.yaml --close-check --json > fb1-$v-$facts.json 2> fb1-$v-$facts.err; echo \"$v $facts exit=$?\"; done; done\npython3 -I panel-lint.fb1-v0.py --panels-root fixtures/panels --facts fixtures/fs-facts.json --dispositions fixtures/dispositions.yaml --json > fb1-fb1-v0-with-facts.json 2>fb1-fb1-v0-with-facts.err; echo \"fb1-v0 exit=$?\"'\nfor j in fb1-*.json; do python3 -I -c 'import json,sys,collections;d=json.load(open(sys.argv[1]));f=d[\"findings\"] if isinstance(d,dict) else d;print(sys.argv[1],len(f),dict(collections.Counter(x.get(\"check\") for x in f)))' $j; done; cat *.err; cat ~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/d0101-full-reverify/packet/D0044-VERIFY-VERDICT.md | grep -n \"fb1\\|62\\|55\" | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a --gate toolu_014UDA3CNEC58wvWLDA9QCgK (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
