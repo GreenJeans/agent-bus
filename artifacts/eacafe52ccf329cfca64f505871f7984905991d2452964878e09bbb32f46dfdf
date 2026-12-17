@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-65e2fd276fad",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_013f7bFgKNs3xshnFJDRKhF2",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/36b60c8c-d1f8-46a5-9c01-ca60b0a27957",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "943d0210-5a0a-4267-83d9-59352ce1e041"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0062-delta",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/fix-d0062 && P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0062-delta; ls -laR $P | head -80; cat $P/VERDICT-DELTA.md",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/fix-d0062 && P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0062-delta; ls -laR $P | head -80; cat $P/VERDICT-DELTA.md",
+  "escalated_at": "2026-12-17T06:28:28.720Z",
+  "due": "2026-12-17T06:28:31.589Z",
+  "fired_at": "2026-12-17T06:28:31.592Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/36b60c8c-d1f8-46a5-9c01-ca60b0a27957",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/36b60c8c-d1f8-46a5-9c01-ca60b0a27957 gate toolu_013f7bFgKNs3xshnFJDRKhF2 (tool-confirmation) turn 943d0210-5a0a-4267-83d9-59352ce1e041. opened 2026-12-17T06:28:28.720Z (2s ago). why uncovered: path outside workdir: /ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0062-delta. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/fix-d0062 && P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0062-delta; ls -laR $P | head -80; cat $P/VERDICT-DELTA.md\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/36b60c8c-d1f8-46a5-9c01-ca60b0a27957 --gate toolu_013f7bFgKNs3xshnFJDRKhF2 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_013f7bFgKNs3xshnFJDRKhF2",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/36b60c8c-d1f8-46a5-9c01-ca60b0a27957"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/36b60c8c-d1f8-46a5-9c01-ca60b0a27957 --gate toolu_013f7bFgKNs3xshnFJDRKhF2"
+    }
+  ]
+}
