@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-99c1170b8b02",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "turnId": "193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2",
+    "gateId": "toolu_01N1rsGctCqRbQEScAcXYcyd",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\nimport sys; sys.path.insert(0,'traceview/tests'); sys.path.insert(0,'.')\nimport test_ahp_client as T\ndoc=T.snap()\nfor r in doc['entities']:\n    if r['kind']=='agent':\n        print(r['entity'], r['state'], r['age_s'], r['stratum']['tier'], r['stratum']['basis'][:120])\n        for p in (r['ahp'] or {}).get('sessions',[]): print('   ', p['follow'], p['turn_state'], p['last_turn_age_s'], len(p['open_gates']))\nEOF\nsed -n 395,415p traceview/tests/test_tv15_render.py; sed -n 402,412p",
+  "escalated_at": "2026-12-16T23:08:28.341Z",
+  "due": "2026-12-16T23:08:28.341Z",
+  "fired_at": "2026-12-16T23:08:28.456Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01N1rsGctCqRbQEScAcXYcyd (tool-confirmation) on ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-99c1170b8b02 --by <hand>. command: python3 - <<'EOF'\nimport sys; sys.path.insert(0,'traceview/tests'); sys.path.insert(0,'.')\nimport test_ahp_client as T\ndoc=T.snap()\nfor r in doc['entities']:\n    if r['kind']=='agent':\n        print(r",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
