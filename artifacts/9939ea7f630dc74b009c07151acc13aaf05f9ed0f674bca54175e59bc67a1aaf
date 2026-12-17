@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-ad024c5f11e9",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b",
+    "gateId": "toolu_01AAqGNpK3SpccPmdaELsBqZ",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && sed -n 482,500p gate_classes.py; python3 -c \"\nimport gate_classes as g\nprint(g.classify_gate('Bash','cd /tmp && ls','/tmp/x').as_dict())\"",
+  "escalated_at": "2026-12-17T16:25:09.444Z",
+  "due": "2026-12-17T16:25:09.444Z",
+  "fired_at": "2026-12-17T16:25:09.740Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01AAqGNpK3SpccPmdaELsBqZ (tool-confirmation) on ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-ad024c5f11e9 --by <hand>. command: cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && sed -n 482,500p gate_classes.py; python3 -c \"\nimport gate_classes as g\nprint(g.classify_gate('Bash','cd /tmp && ls','/tmp/x').as_dict())\"",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
