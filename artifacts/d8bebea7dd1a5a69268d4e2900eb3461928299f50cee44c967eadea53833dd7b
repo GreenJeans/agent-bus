@@ -1,0 +1,88 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 gate toolu_01MSxs3jmkUP7GhJaEyr1UvK (tool-confirmation) turn cbd38a1d-442c-4fb5-a3b8-835fd141af03. opened 2026-12-17T15:27:46.751Z (3s ago). why uncovered: command substitution. exact gate text:
+cat >> tests/seat-host.test.mjs <<'EOF'
+
+test('Q4-e keyed flow: every ticketed write (spawn, send, archive) is dry-run first and the real call carries the CLI-minted v1. ticket', async () => {
+  const w = seatWorld();
+  const p = pathsFor(w.registry);
+  await provision(w.env, p, KEEL_DEF);
+  await wake(w.env, p, 'keel', 'routine');
+  await rotate(w.env, p, 'keel');
+  const keyed = /^v1\.\d+\.[0-9a-f]+\.[0-9a-f]{64}$/;
+  const real = writes(w.host.calls);
+  assert.deepEqual([...new Set(real.map((c) => c[0]))].sort(), ['archive', 'send', 'spawn']);
+  for (const c of real) assert.match(arg(c, c[0] === 'archive' ? '--confirm-sha256' : '--ticket-sha256'), keyed, `${c[0]} carries a keyed ticket`);
+  assert.equal(w.host.dryRuns.length, real.length, 'one dry-run mint per real write');
+  assert.ok(w.host.dryRuns.every((c) => !c.includes('--ticket-sha256') && !c.includes('--confirm-sha256')), 'the dry-run is minted without any caller-computed ticket');
+  const sends = readTrace(p, 'keel').filter((e) => e.op === 'wake-sent');
+  assert.match(sends[0].ticketSha256, keyed, 'the trace records the keyed ticket');
+});
+
+test('Q4-e keyed flow: a CLI whose dry-run returns an unkeyed sha (pre-0.5.0) is refused, nothing is sent', async () => {
+  const w = seatWorld();
+  const p = pathsFor(w.registry);
+  await provision(w.env, p, KEEL_DEF);
+  w.host.legacyDryRun();
+  const r = await wake(w.env, p, 'keel', 'routine');
+  assert.notEqual(r.kind, 'filed');
+  assert.equal(w.host.calls.filter((c) => c[0] === 'send').length, 0, 'no real send went out');
+});
+
+test('Q4-e keyed flow: a gated wake answer is minted by the answer dry-run and carries the v1. ticket', async () => {
+  const w = seatWorld();
+  const p = pathsFor(w.registry);
+  await provision(w.env, p, KEEL_DEF);
+  const parked = await wake(w.env, p, 'keel', 'gated');
+  assert.equal(parked.kind, 'parked');
+  await resumeWake(w.env, p, 'keel', 'approve');
+  const a = w.host.calls.find((c) => c[0] === 'answer');
+  assert.match(arg(a, '--ticket-sha256'), /^v1\./);
+  assert.ok(w.host.dryRuns.some((c) => c[0] === 'answer'));
+});
+EOF
+cat > tests/room-advance-keyed.test.mjs <<'EOF'
+// Q4-e: the room-advance default sender mints its ticket through the CLI's own --dry-run (keyed v1.), never an in-process sha.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { ahpSender } from '../dist/room-advance.js';
+
+const FAKE = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'advance-seat-cli.mjs');
+const world = (env = {}) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'q4e-adv-'));
+  const records = path.join(root, 'records');
+  const ws = path.join(root, 'ws');
+  fs.mkdirSync(path.join(records, 'c1'), { recursive: true });
+  fs.mkdirSync(ws);
+  fs.writeFileSync(path.join(records, 'c1', 'instantiation-manifest.json'), JSON.stringify({ participants: [{ session_uri: 'ahp-session:/s1', workspace: ws }] }));
+  const log = path.join(root, 'log.jsonl');
+  Object.assign(process.env, { ADVANCE_FAKE_LOG: log, ADVANCE_FAKE_RECORDS: records, ADVANCE_FAKE_DELAY_MS: '10', ...env });
+  const send = ahpSender({ cliCommand: [process.execPath, FAKE], tokenFile: undefined, textDir: path.join(root, 'turns') });
+  const req = { corr: 'c1', turnId: 't1', seat: 'a', session: 'ahp-session:/s1', model: { id: 'sonnet', effort: 'medium' }, host: 'ws://127.0.0.1:9191', text: 'hello\nRECEIPT: r.json\n', textSha256: 'ignored' };
+  const lines = () => fs.readFileSync(log, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+  return { send, req, lines };
+};
+
+test('Q4-e room-advance: the send dry-runs, and the real call carries the v1. ticket the dry-run minted', async () => {
+  delete process.env.ADVANCE_FAKE_LEGACY;
+  const w = world();
+  const r = await w.send(w.req);
+  assert.equal(r.accepted, true, JSON.stringify(r));
+  const sent = w.lines().find((l) => l.verb === 'send');
+  assert.match(sent.ticket, /^v1\.\d+\.[0-9a-f]+\.[0-9a-f]{64}$/);
+  assert.ok(w.lines().some((l) => l.verb === 'send-dry-run'));
+});
+
+test('Q4-e room-advance: a dry-run that returns a bare sha (pre-0.5.0 CLI) is refused and nothing is sent', async () => {
+  const w = world({ ADVANCE_FAKE_LEGACY: '1' });
+  const r = await w.send(w.req);
+  delete process.env.ADVANCE_FAKE_LEGACY;
+  assert.equal(r.accepted, false);
+  assert.match(r.reason, /no keyed v1\. ticket/);
+  assert.equal(w.lines().some((l) => l.verb === 'send'), false);
+});
+EOF
+export PATH=/opt/homebrew/bin:$PATH; (npm ci --silent 2>&1 | tail -3); npm run build 2>&1 | tail -15
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 --gate toolu_01MSxs3jmkUP7GhJaEyr1UvK (keyed ticket)
