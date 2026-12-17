@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-14c38235b740",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Hbc9SK8kmEyQ5PrSCr3WMe",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b648c02e-4cfd-49af-8bbd-29239ce57b8b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: outcome',",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\np='tests/room-instantiator.test.mjs'\ns=open(p).read()\na=\"\"\"'turns', 'outcome', 'timing']);\"\"\"\nassert s.count(a)==1\ns=s.replace(a,\"\"\"'turns', 'outcome', 'timing', 'budget']);\n  assert.equal(rec.budget.kind, 'room-budget/0', 'the computed budget block (room-budget.ts), additive after timing');\"\"\")\nopen(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH; node --test tests/room-instantiator.test.mjs tests/room-advance.test.mjs tests/convene-timing.test.mjs tests/room-budget.test.mjs 2>&1 | grep -E '^\u2139 (tests|pass|fail)|^\u2716'",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\np='tests/room-instantiator.test.mjs'\ns=open(p).read()\na=\"\"\"'turns', 'outcome', 'timing']);\"\"\"\nassert s.count(a)==1\ns=s.replace(a,\"\"\"'turns', 'outcome', 'timing', 'budget']);\n  assert.equal(rec.budget.kind, 'room-budget/0', 'the computed budget block (room-budget.ts), additive after timing');\"\"\")\nopen(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH; node --test tests/room-instantiator.test.mjs tests/room-advance.test.mjs tests/convene-timing.test.mjs tests/room-budget.test.mjs 2>&1 | grep -E '^\u2139 (tests|pass|fail)|^\u2716'",
+  "escalated_at": "2026-12-17T11:30:13.511Z",
+  "due": "2026-12-17T11:30:14.864Z",
+  "fired_at": "2026-12-17T11:30:14.866Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 gate toolu_01Hbc9SK8kmEyQ5PrSCr3WMe (tool-confirmation) turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. opened 2026-12-17T11:30:13.511Z (1s ago). why uncovered: command not in envelope: outcome',. exact gate text:\npython3 - <<'EOF'\np='tests/room-instantiator.test.mjs'\ns=open(p).read()\na=\"\"\"'turns', 'outcome', 'timing']);\"\"\"\nassert s.count(a)==1\ns=s.replace(a,\"\"\"'turns', 'outcome', 'timing', 'budget']);\n  assert.equal(rec.budget.kind, 'room-budget/0', 'the computed budget block (room-budget.ts), additive after timing');\"\"\")\nopen(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH; node --test tests/room-instantiator.test.mjs tests/room-advance.test.mjs tests/convene-timing.test.mjs tests/room-budget.test.mjs 2>&1 | grep -E '^\u2139 (tests|pass|fail)|^\u2716'\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_01Hbc9SK8kmEyQ5PrSCr3WMe (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01Hbc9SK8kmEyQ5PrSCr3WMe",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_01Hbc9SK8kmEyQ5PrSCr3WMe"
+    }
+  ]
+}
