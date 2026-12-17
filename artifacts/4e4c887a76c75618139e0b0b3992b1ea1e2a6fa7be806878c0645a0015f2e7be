@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 gate toolu_01Fxpg2raSfUMwvFyaZ1oKoK (tool-confirmation) turn 98d42f8f-23fb-4a91-bd0d-daa2a595d981. opened 2026-12-17T16:23:32.440Z (1s ago). why uncovered: forbidden: ssh. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/close-unverified-path; export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git -c core.sshCommand= clone -q -o github git@github.com:GreenJeans/agent-mesh.git agent-mesh 2>&1 | tail -3; cd agent-mesh && git checkout -q -b build/close-unverified-path && git log --oneline -1; cd mcp-servers/agent-mesh; ls; grep -n \"close-unverified\\|closeUnverified\\|closeForward\\|forward\" src/seat-host-cli.ts | head -40; wc -l src/seat-host.ts src/seat-host-cli.ts\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_01Fxpg2raSfUMwvFyaZ1oKoK (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-86c11e4388a8",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T16:23:32.440Z",
+  "due": "2026-12-17T16:23:34.276Z",
+  "fired_at": "2026-12-17T16:23:34.277Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01Fxpg2raSfUMwvFyaZ1oKoK",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "98d42f8f-23fb-4a91-bd0d-daa2a595d981"
+  },
+  "question": "Answer this uncovered gate? toolu_01Fxpg2raSfUMwvFyaZ1oKoK",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_01Fxpg2raSfUMwvFyaZ1oKoK"
+    }
+  ]
+}
