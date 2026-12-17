@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-d1bb49103df9",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_015axheV7QRyQa7VwHXyvYpE",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: import",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "mkdir -p /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/scratch && cd /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/scratch && cat > peek.py <<'EOF'\nimport json, sys\nm = json.load(open(sys.argv[1]))\nprint(json.dumps({k: m[k] for k in m if k not in (\"participants\",)}, indent=1)[:3000])\np = m[\"participants\"][3]\nprint(json.dumps({k: v for k, v in p.items() if k != \"descriptor\"}, indent=1)[:6000])\nEOF\n/usr/bin/python3 -I peek.py ~/ahpd-spike/work/convene-records/room-20261216-w0290-02/instantiation-manifest.json",
+  "gate_text_truncated": false,
+  "command_shape": "mkdir -p /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/scratch && cd /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/scratch && cat > peek.py <<'EOF'\nimport json, sys\nm = json.load(open(sys.argv[1]))\nprint(json.dumps({k: m[k] for k in m if k not in (\"participants\",)}, indent=1)[:3000])\np = m[\"participants\"][3]\nprint(json.dumps({k: v for k, v in p.items() if k != \"descriptor\"}, indent=1)[:6000])\nEOF\n/usr/bin/python3 -I peek.py ~/ahpd-spike/work/convene-records/room-20261216-w0290-02/instantiation-manifest.json",
+  "escalated_at": "2026-12-17T14:03:19.670Z",
+  "due": "2026-12-17T14:03:21.455Z",
+  "fired_at": "2026-12-17T14:03:21.457Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b gate toolu_015axheV7QRyQa7VwHXyvYpE (tool-confirmation) turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. opened 2026-12-17T14:03:19.670Z (1s ago). why uncovered: command not in envelope: import. exact gate text:\nmkdir -p /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/scratch && cd /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/scratch && cat > peek.py <<'EOF'\nimport json, sys\nm = json.load(open(sys.argv[1]))\nprint(json.dumps({k: m[k] for k in m if k not in (\"participants\",)}, indent=1)[:3000])\np = m[\"participants\"][3]\nprint(json.dumps({k: v for k, v in p.items() if k != \"descriptor\"}, indent=1)[:6000])\nEOF\n/usr/bin/python3 -I peek.py ~/ahpd-spike/work/convene-records/room-20261216-w0290-02/instantiation-manifest.json\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_015axheV7QRyQa7VwHXyvYpE (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_015axheV7QRyQa7VwHXyvYpE",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_015axheV7QRyQa7VwHXyvYpE"
+    }
+  ]
+}
