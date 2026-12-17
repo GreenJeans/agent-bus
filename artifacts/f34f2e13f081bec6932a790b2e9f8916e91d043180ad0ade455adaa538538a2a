@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 gate toolu_01P1RSZcw2twU1Gaj3DgarJ7 (tool-confirmation) turn 66546774-3447-444a-a2e1-4e7b93ae43ce. opened 2026-12-17T16:46:19.075Z (2s ago). why uncovered: command not in envelope: import. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && python3 -m unittest discover -s traceview/tests 2>&1 | tail -3; mkdir -p ../evidence && python3 - <<'EOF'\nimport sys,json,os\nsys.path.insert(0,'traceview/tests'); sys.path.insert(0,'.')\nfrom datetime import datetime,timezone\nimport test_tv27_dwell_labels as T\nfrom traceview import api, skin\nW='/Users/tylermorita/ahpd-spike/work/tv27-fix'\nev=W+'/evidence'\nfeed=ev+'/gate-events.jsonl'\nuris=T.ORIGINALS+[T.LIVE]\nopen(feed,'w').write(''.join(T.gate_line(u,'toolu_fx%d'%i,'2026-12-16T22:00:00.000Z')+'\\n' for i,u in enumerate(uris)))\nnow=datetime(2026,12,17,15,53,0,tzinfo=timezone.utc)\nfor tag,reg in (('after',True),('before-no-disposition',False)):\n    c=T.F.config(ahp={\"gate_events\":feed})\n    if reg: c['sources']['stood_down']={\"enabled\":True,\"path\":W+'/inputs/stood-down-sessions.json'}\n    c['_base_dir']=ev\n    doc=api.build_snapshot(c,now=now)\n    open(ev+'/render-%s.html'%tag,'w').write(skin.render_html(doc))\n    print(tag,[(r['entity'][-12:],r['state']) for r in doc['entities'] if r['kind']=='session'])\nEOF\ngit -C . status --short\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 --gate toolu_01P1RSZcw2twU1Gaj3DgarJ7 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-4c082d8a408f",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T16:46:19.075Z",
+  "due": "2026-12-17T16:46:21.877Z",
+  "fired_at": "2026-12-17T16:46:21.883Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01P1RSZcw2twU1Gaj3DgarJ7",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "66546774-3447-444a-a2e1-4e7b93ae43ce"
+  },
+  "question": "Answer this uncovered gate? toolu_01P1RSZcw2twU1Gaj3DgarJ7",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 --gate toolu_01P1RSZcw2twU1Gaj3DgarJ7"
+    }
+  ]
+}
