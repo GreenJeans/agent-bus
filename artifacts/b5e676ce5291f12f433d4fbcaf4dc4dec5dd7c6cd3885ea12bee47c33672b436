@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-f3457124907d",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe",
+    "turnId": "6e26a7fb-0578-4493-9c94-2737cf53eac7",
+    "gateId": "toolu_016UxSC9prq31L9QCe9RpnrR",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/turn-advancement/agent-mesh && git add -A && git -c commit.gpgsign=false commit -q -F - <<'EOF'\nTurn advancement: convening-spec/0 + the record-path advancement watcher\n\nOrchestrator offload item 1: a round landing dispatches the next round by\nmachinery, not on a coordinator visit.\n\n- src/convening-spec.ts: convening-spec/0. The room's turn chain as data:\n  rounds in order, each with a trigger landing set, an optional\n  hold: coordinator, and turns (descriptor, packet ref + ",
+  "escalated_at": "2026-12-16T23:58:01.471Z",
+  "due": "2026-12-16T23:58:01.471Z",
+  "fired_at": "2026-12-16T23:58:01.584Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_016UxSC9prq31L9QCe9RpnrR (tool-confirmation) on ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe turn 6e26a7fb-0578-4493-9c94-2737cf53eac7. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-f3457124907d --by <hand>. command: cd ~/ahpd-spike/work/turn-advancement/agent-mesh && git add -A && git -c commit.gpgsign=false commit -q -F - <<'EOF'\nTurn advancement: convening-spec/0 + the record-path advancement watcher\n\nOrchestra",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
