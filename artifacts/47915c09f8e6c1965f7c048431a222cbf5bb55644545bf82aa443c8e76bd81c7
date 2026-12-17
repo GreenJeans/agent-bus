@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_01L8MkLz85UnpEzwwMtEgp3A (tool-confirmation) turn f6294024-e2a6-4736-b625-f5f6cdad175f. opened 2026-12-17T02:39:08.813Z (2s ago). why uncovered: forbidden: git clean. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH && cd ~/ahpd-spike/work/tv24-fix/agent-mesh && git clean -fq tools/traceview-e2e/evidence && cd mcp-servers/agent-mesh && grep -n '\"test:server\"\\|\"test:docs\"\\|\"lint\"\\|\"build\"' package.json && npm ci --silent 2>&1 | tail -2; npm run test:server 2>&1 | grep -E \"^# (tests|pass|fail|skipped|cancelled|todo)|^not ok\" | head -20\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01L8MkLz85UnpEzwwMtEgp3A (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-e2fcda5fed2f",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T02:39:08.813Z",
+  "due": "2026-12-17T02:39:11.793Z",
+  "fired_at": "2026-12-17T02:39:11.793Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01L8MkLz85UnpEzwwMtEgp3A",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f6294024-e2a6-4736-b625-f5f6cdad175f"
+  },
+  "question": "Answer this uncovered gate? toolu_01L8MkLz85UnpEzwwMtEgp3A",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/177bed45-ba91-4648-86da-c0730b80e210"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01L8MkLz85UnpEzwwMtEgp3A"
+    }
+  ]
+}
