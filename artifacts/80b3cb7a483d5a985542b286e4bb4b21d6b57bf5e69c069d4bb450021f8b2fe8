@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-71a39afdbd65",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_018nNTJMQedEnm21yXRPdTBG",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/repos/cb-seats-live-convenings && CONVENINGS_STATE=/tmp/cv395/state.json python3 convenings-collector.py --dry --local | sed 's/^HOOK_DECISION://' | python3 -c '\nimport json,sys; d=json.load(sys.stdin); st=d[\"payload\"].pop(\"state\"); print(d[\"reason\"]); print(json.dumps(st[\"read_status\"],indent=1)); \nfor c in st[\"convenings\"]: print(c[\"id\"], c[\"state\"], c[\"open\"], c[\"functions\"], c[\"sessions\"])'",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/repos/cb-seats-live-convenings && CONVENINGS_STATE=/tmp/cv395/state.json python3 convenings-collector.py --dry --local | sed 's/^HOOK_DECISION://' | python3 -c '\nimport json,sys; d=json.load(sys.stdin); st=d[\"payload\"].pop(\"state\"); print(d[\"reason\"]); print(json.dumps(st[\"read_status\"],indent=1)); \nfor c in st[\"convenings\"]: print(c[\"id\"], c[\"state\"], c[\"open\"], c[\"functions\"], c[\"sessions\"])'",
+  "escalated_at": "2026-12-17T16:33:46.057Z",
+  "due": "2026-12-17T16:33:47.904Z",
+  "fired_at": "2026-12-17T16:33:47.907Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_018nNTJMQedEnm21yXRPdTBG (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T16:33:46.057Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd /Users/tylermorita/repos/cb-seats-live-convenings && CONVENINGS_STATE=/tmp/cv395/state.json python3 convenings-collector.py --dry --local | sed 's/^HOOK_DECISION://' | python3 -c '\nimport json,sys; d=json.load(sys.stdin); st=d[\"payload\"].pop(\"state\"); print(d[\"reason\"]); print(json.dumps(st[\"read_status\"],indent=1)); \nfor c in st[\"convenings\"]: print(c[\"id\"], c[\"state\"], c[\"open\"], c[\"functions\"], c[\"sessions\"])'\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_018nNTJMQedEnm21yXRPdTBG (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
