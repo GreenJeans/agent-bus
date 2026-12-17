@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-f48a51f1ffe8",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_018ePt9mhgsztqPnAwSP8xUe",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/convene-records; for d in room-*; do python3 -c '\nimport json,sys\nd=sys.argv[1]\nr=json.load(open(d+\"/convene-record.json\"))\nprint(d, r.get(\"state\"), r.get(\"convened_at\"), r.get(\"closed_at\"), \"fn=\",r.get(\"function\"), r.get(\"functions\"))\n' $d; done; python3 -c '\nimport json\nr=json.load(open(\"room-20261217-s15-01/convene-record.json\"))\nprint(json.dumps(r[\"roster_as_opened\"],indent=1)[:2500]); print(json.dumps(r[\"turns\"][:2],indent=1)[:2500]); print(json.dumps(r.get(\"wake\"),indent=1)); print(list(r.keys()))'",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/convene-records; for d in room-*; do python3 -c '\nimport json,sys\nd=sys.argv[1]\nr=json.load(open(d+\"/convene-record.json\"))\nprint(d, r.get(\"state\"), r.get(\"convened_at\"), r.get(\"closed_at\"), \"fn=\",r.get(\"function\"), r.get(\"functions\"))\n' $d; done; python3 -c '\nimport json\nr=json.load(open(\"room-20261217-s15-01/convene-record.json\"))\nprint(json.dumps(r[\"roster_as_opened\"],indent=1)[:2500]); print(json.dumps(r[\"turns\"][:2],indent=1)[:2500]); print(json.dumps(r.get(\"wake\"),indent=1)); print(list(r.keys()))'",
+  "escalated_at": "2026-12-17T15:40:13.570Z",
+  "due": "2026-12-17T15:40:15.256Z",
+  "fired_at": "2026-12-17T15:40:15.259Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_018ePt9mhgsztqPnAwSP8xUe (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T15:40:13.570Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/work/convene-records; for d in room-*; do python3 -c '\nimport json,sys\nd=sys.argv[1]\nr=json.load(open(d+\"/convene-record.json\"))\nprint(d, r.get(\"state\"), r.get(\"convened_at\"), r.get(\"closed_at\"), \"fn=\",r.get(\"function\"), r.get(\"functions\"))\n' $d; done; python3 -c '\nimport json\nr=json.load(open(\"room-20261217-s15-01/convene-record.json\"))\nprint(json.dumps(r[\"roster_as_opened\"],indent=1)[:2500]); print(json.dumps(r[\"turns\"][:2],indent=1)[:2500]); print(json.dumps(r.get(\"wake\"),indent=1)); print(list(r.keys()))'\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_018ePt9mhgsztqPnAwSP8xUe (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_018ePt9mhgsztqPnAwSP8xUe",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_018ePt9mhgsztqPnAwSP8xUe"
+    }
+  ]
+}
