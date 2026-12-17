@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-2b1c286b1fc3",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_019zkMjdPEsqUFRPez7pj4yS",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/39029510-4577-473a-9631-a5f131f1d687",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "fa9ecf6c-0533-4978-bfc1-e9b3a82a688c"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /Users/tylermorita/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "ls t-a-tailer t-b-receiver t-c-harness; ls -d agent-mesh 2>&1; cd /Users/tylermorita/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work && python3 -I -c '\nimport json,sys\nfor l in open(sys.argv[1]):\n    try: d=json.loads(l)\n    except: continue\n    m=d.get(\"message\",{})\n    c=m.get(\"content\")\n    if d.get(\"type\")==\"assistant\" and isinstance(c,list):\n        for x in c:\n            if x.get(\"type\")==\"text\": print(\"TEXT:\",x[\"text\"][:400])\n            if x.get(\"type\")==\"tool_use\": print(\"TOOL:\",json.dumps(x.get(\"input\"))[:250])\n' 01df893f-e515-45e2-ae41-e119374079ce.jsonl | tail -25",
+  "gate_text_truncated": false,
+  "command_shape": "ls t-a-tailer t-b-receiver t-c-harness; ls -d agent-mesh 2>&1; cd /Users/tylermorita/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work && python3 -I -c '\nimport json,sys\nfor l in open(sys.argv[1]):\n    try: d=json.loads(l)\n    except: continue\n    m=d.get(\"message\",{})\n    c=m.get(\"content\")\n    if d.get(\"type\")==\"assistant\" and isinstance(c,list):\n        for x in c:\n            if x.get(\"type\")==\"text\": print(\"TEXT:\",x[\"text\"][:400])\n            if x.get(\"type\")==\"tool_use\": print(\"TOOL:\",json.dumps(x.get(\"input\"))[:250])\n' 01df893f-e515-45e2-ae41-e119374079ce.jsonl | tail -25",
+  "escalated_at": "2026-12-17T06:34:36.474Z",
+  "due": "2026-12-17T06:34:40.779Z",
+  "fired_at": "2026-12-17T06:34:40.785Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/39029510-4577-473a-9631-a5f131f1d687",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/39029510-4577-473a-9631-a5f131f1d687 gate toolu_019zkMjdPEsqUFRPez7pj4yS (tool-confirmation) turn fa9ecf6c-0533-4978-bfc1-e9b3a82a688c. opened 2026-12-17T06:34:36.474Z (4s ago). why uncovered: path outside workdir: /Users/tylermorita/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work. exact gate text:\nls t-a-tailer t-b-receiver t-c-harness; ls -d agent-mesh 2>&1; cd /Users/tylermorita/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work && python3 -I -c '\nimport json,sys\nfor l in open(sys.argv[1]):\n    try: d=json.loads(l)\n    except: continue\n    m=d.get(\"message\",{})\n    c=m.get(\"content\")\n    if d.get(\"type\")==\"assistant\" and isinstance(c,list):\n        for x in c:\n            if x.get(\"type\")==\"text\": print(\"TEXT:\",x[\"text\"][:400])\n            if x.get(\"type\")==\"tool_use\": print(\"TOOL:\",json.dumps(x.get(\"input\"))[:250])\n' 01df893f-e515-45e2-ae41-e119374079ce.jsonl | tail -25\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/39029510-4577-473a-9631-a5f131f1d687 --gate toolu_019zkMjdPEsqUFRPez7pj4yS (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_019zkMjdPEsqUFRPez7pj4yS",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/39029510-4577-473a-9631-a5f131f1d687"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/39029510-4577-473a-9631-a5f131f1d687 --gate toolu_019zkMjdPEsqUFRPez7pj4yS"
+    }
+  ]
+}
