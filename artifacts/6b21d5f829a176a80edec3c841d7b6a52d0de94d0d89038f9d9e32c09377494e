@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 gate toolu_01WXfT7L5FpC9nAkP2zdDTeV (tool-confirmation) turn bdc82845-9c51-4d67-b0b2-7be546f6549a. opened 2026-12-17T00:24:02.847Z (1s ago). why uncovered: path outside workdir: /tmp. exact gate text:\ncd /tmp && python3 -I -c '\nimport sqlite3\nc=sqlite3.connect(\"file:/Users/tylermorita/workspace/build-driver/effects.sqlite?mode=ro\",uri=True)\nfor t, in c.execute(\"select name from sqlite_master where type=\\\"table\\\"\"):\n  cols=[r[1] for r in c.execute(f\"pragma table_info({t})\")]\n  print(t, cols)\n  for r in c.execute(f\"select * from {t}\"): print(\"  \", [str(x)[:50] for x in r])\n'\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_01WXfT7L5FpC9nAkP2zdDTeV (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-432236c3dda9",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T00:24:02.847Z",
+  "due": "2026-12-17T00:24:04.454Z",
+  "fired_at": "2026-12-17T00:24:04.455Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01WXfT7L5FpC9nAkP2zdDTeV",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bdc82845-9c51-4d67-b0b2-7be546f6549a"
+  },
+  "question": "Answer this uncovered gate? toolu_01WXfT7L5FpC9nAkP2zdDTeV",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_01WXfT7L5FpC9nAkP2zdDTeV"
+    }
+  ]
+}
