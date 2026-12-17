@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-8016e4c57589",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+    "turnId": "87554d25-d4ef-4fe8-99fb-065e9ac4b0be",
+    "gateId": "toolu_01HFNoY8H3XesyA127yindpD",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='traceview/tests/tv15_docs.py'\ns=open(p).read()\nold='''def write_fixture():\n    doc = contract_doc()\n'''\nnew='''def portable(doc):\n    \"\"\"The document with this clone's absolute repo prefix stripped from every\n    string (source paths), so the committed fixture compares equal in any clone.\"\"\"\n    root = F.REPO.rstrip(os.sep) + os.sep\n\n    def walk(v):\n        if isinstance(v, str):\n            return v.replace(root, \"\")\n        if isinstance(v, list):\n            return [walk",
+  "escalated_at": "2026-12-16T21:47:10.150Z",
+  "due": "2026-12-16T21:47:10.150Z",
+  "fired_at": "2026-12-16T21:47:10.239Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01HFNoY8H3XesyA127yindpD (tool-confirmation) on ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 turn 87554d25-d4ef-4fe8-99fb-065e9ac4b0be. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-8016e4c57589 --by <hand>. command: python3 - <<'EOF'\np='traceview/tests/tv15_docs.py'\ns=open(p).read()\nold='''def write_fixture():\n    doc = contract_doc()\n'''\nnew='''def portable(doc):\n    \"\"\"The document with this clone's absolute re",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
