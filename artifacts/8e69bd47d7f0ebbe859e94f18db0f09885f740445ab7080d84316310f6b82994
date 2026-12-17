@@ -1,0 +1,6 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a gate toolu_01MhJzmbFy79sn8PkmDtS72i (tool-confirmation) turn 6a43a196-fa49-48a7-bc46-8fe8dcc24d63. opened 2026-12-17T07:02:26.916Z (2s ago). why uncovered: forbidden: node -e. exact gate text:
+cd ~/ahpd-spike/work/convene-records && for d in room-*; do f=$PWD/$d/convene-record.json; [ -f $f ] && /opt/homebrew/bin/node -e '
+const r=require(process.argv[1]);const t=(r.timing&&r.timing.turns)||[];
+console.log(r.corr, r.state, "timing:", r.timing?.kind, "turns:", t.length, "landed:", t.filter(x=>x.landed_at).length, "turns[]:", (r.turns||[]).length, "convened_at", r.convened_at, "closed", r.closed_at);
+for (const x of t) console.log("   ", x.turn_id, x.round, x.dispatched_at, x.started_at, x.landed_at, x.dispatched_at&&x.landed_at?((Date.parse(x.landed_at)-Date.parse(x.dispatched_at))/1000):null)' $f; done; ls room-20261216-step3-01/turns room-20261216-step3-01/inputs
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a --gate toolu_01MhJzmbFy79sn8PkmDtS72i (keyed ticket)
