@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-1d763d7e9d81",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01KrqBpa3WJybM1d5226SDzt",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "de3ee790-1ea3-4380-82ed-bad6ff801033"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: room-budget:",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/room-budget2/agent-mesh && git status --short && git add -A mcp-servers/agent-mesh && git -c commit.gpgsign=false commit -q -F - <<'EOF'\nroom-budget: stats from machine-stamped turns only (ruling #407)\n\nTyler's ruling #407 (main chat 2026-12-17 05:33 PT): hand-stamped landings\nmeasure coordinator latency, not seat turn time. A sample now counts only\nwhen both its dispatched and landed stamps came from machinery (the\ninstantiator, its pre-timing rows, or the advancement watcher), keyed on\nthe stamp's named source. Hand-stamped turns are counted in\nbasis.excluded_hand_stamped; basis.stamp_filter = \"machine-only\".\n\nRB-7 covers mixed, half-hand, all-hand (n 0, low-n, null budget) and\nlow-n-beside-hand records.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -4 && git rev-parse HEAD",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/room-budget2/agent-mesh && git status --short && git add -A mcp-servers/agent-mesh && git -c commit.gpgsign=false commit -q -F - <<'EOF'\nroom-budget: stats from machine-stamped turns only (ruling #407)\n\nTyler's ruling #407 (main chat 2026-12-17 05:33 PT): hand-stamped landings\nmeasure coordinator latency, not seat turn time. A sample now counts only\nwhen both its dispatched and landed stamps came from machinery (the\ninstantiator, its pre-timing rows, or the advancement watcher), keyed on\nthe stamp's named source. Hand-stamped turns are counted in\nbasis.excluded_hand_stamped; basis.stamp_filter = \"machine-only\".\n\nRB-7 covers mixed, half-hand, all-hand (n 0, low-n, null budget) and\nlow-n-beside-hand records.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -4 && git rev-parse HEAD",
+  "escalated_at": "2026-12-17T15:32:02.399Z",
+  "due": "2026-12-17T15:32:04.050Z",
+  "fired_at": "2026-12-17T15:32:04.058Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 gate toolu_01KrqBpa3WJybM1d5226SDzt (tool-confirmation) turn de3ee790-1ea3-4380-82ed-bad6ff801033. opened 2026-12-17T15:32:02.399Z (1s ago). why uncovered: command not in envelope: room-budget:. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/room-budget2/agent-mesh && git status --short && git add -A mcp-servers/agent-mesh && git -c commit.gpgsign=false commit -q -F - <<'EOF'\nroom-budget: stats from machine-stamped turns only (ruling #407)\n\nTyler's ruling #407 (main chat 2026-12-17 05:33 PT): hand-stamped landings\nmeasure coordinator latency, not seat turn time. A sample now counts only\nwhen both its dispatched and landed stamps came from machinery (the\ninstantiator, its pre-timing rows, or the advancement watcher), keyed on\nthe stamp's named source. Hand-stamped turns are counted in\nbasis.excluded_hand_stamped; basis.stamp_filter = \"machine-only\".\n\nRB-7 covers mixed, half-hand, all-hand (n 0, low-n, null budget) and\nlow-n-beside-hand records.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -4 && git rev-parse HEAD\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_01KrqBpa3WJybM1d5226SDzt (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
