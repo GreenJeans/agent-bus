@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-9f21944ee657",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af",
+    "turnId": "8f364ee0-2a82-48de-ae4f-7570309ac2c0",
+    "gateId": "toolu_01QuNTbUoRJWkpqndPBZjtuZ",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/seat-host-spike/seat-data && ls seats/reed-keel/inbox/reed-keel-w0009 seats/reed-keel/inbox/reed-keel-w0007; head -c 700 seats/reed-keel/inbox/reed-keel-w0009/* | head -40; python3 -I - <<'E'\nimport json,collections\nc=collections.Counter()\nfor l in open('trace/reed-keel.jsonl'):\n    try:c[json.loads(l).get('op')]+=1\n    except: pass\nprint(c)\nE\ntail -2 trace/reed-keel.jsonl | cut -c1-300; ls trace/answers | head -3; ls seats/reed-keel/taskings | wc -l; ls seats/reed-keel/task",
+  "escalated_at": "2026-12-17T16:06:28.726Z",
+  "due": "2026-12-17T16:11:28.726Z",
+  "fired_at": "2026-12-17T16:11:28.727Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01QuNTbUoRJWkpqndPBZjtuZ (tool-confirmation) on ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af turn 8f364ee0-2a82-48de-ae4f-7570309ac2c0. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-9f21944ee657 --by <hand>. command: cd ~/ahpd-spike/work/seat-host-spike/seat-data && ls seats/reed-keel/inbox/reed-keel-w0009 seats/reed-keel/inbox/reed-keel-w0007; head -c 700 seats/reed-keel/inbox/reed-keel-w0009/* | head -40; python",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
