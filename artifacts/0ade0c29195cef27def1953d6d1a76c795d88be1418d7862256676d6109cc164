@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-a2b3096649ba",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+    "turnId": "66546774-3447-444a-a2e1-4e7b93ae43ce",
+    "gateId": "toolu_01HuT5Xy6G5L7Ccq8Sf8UT8o",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh && python3 - <<'EOF'\np='traceview/collectors.py'\ns=open(p).read()\ns=s.replace('''    for name in DISPOSITION:\n        scfg = sources.get(name) or {}''','''    for name in DISPOSITION:\n        if name not in sources:  # optional: an unconfigured deployment has no disposition surface\n            continue\n        scfg = sources.get(name) or {}''',1)\nopen(p,'w').write(s)\nEOF\npython3 -m unittest discover -s traceview/tests 2>&1 | tail -4; ls t",
+  "escalated_at": "2026-12-17T16:31:07.298Z",
+  "due": "2026-12-17T16:31:07.298Z",
+  "fired_at": "2026-12-17T16:31:07.493Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01HuT5Xy6G5L7Ccq8Sf8UT8o (tool-confirmation) on ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 turn 66546774-3447-444a-a2e1-4e7b93ae43ce. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-a2b3096649ba --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh && python3 - <<'EOF'\np='traceview/collectors.py'\ns=open(p).read()\ns=s.replace('''    for name in DISPOSITION:\n        scfg = sources.get(name)",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
