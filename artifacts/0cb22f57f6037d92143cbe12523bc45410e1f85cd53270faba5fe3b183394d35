@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-83b2ed7e1b8f",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01H7NyKKaoaYHaSWyAPNPnV3",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bdc82845-9c51-4d67-b0b2-7be546f6549a"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "git grep -n -i \"target architecture\" github/main | cut -c1-200 | head -10; for r in $(git for-each-ref --format='%(refname)' refs/remotes/github); do git grep -l -i \"target architecture\\|target-architecture\" $r 2>/dev/null; done | sort -u | head; cd ~/ahpd-spike/work && grep -rli --include='*.md' --include='*.json' --include='*.html' --include='*.py' --include='*.mmd' --include='*.yaml' \"target architecture\\|target-architecture\" . 2>/dev/null | grep -v lang-inventory | head -20",
+  "gate_text_truncated": false,
+  "command_shape": "git grep -n -i \"target architecture\" github/main | cut -c1-200 | head -10; for r in $(git for-each-ref --format='%(refname)' refs/remotes/github); do git grep -l -i \"target architecture\\|target-architecture\" $r 2>/dev/null; done | sort -u | head; cd ~/ahpd-spike/work && grep -rli --include='*.md' --include='*.json' --include='*.html' --include='*.py' --include='*.mmd' --include='*.yaml' \"target architecture\\|target-architecture\" . 2>/dev/null | grep -v lang-inventory | head -20",
+  "escalated_at": "2026-12-17T00:18:02.589Z",
+  "due": "2026-12-17T00:18:03.844Z",
+  "fired_at": "2026-12-17T00:18:03.848Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 gate toolu_01H7NyKKaoaYHaSWyAPNPnV3 (tool-confirmation) turn bdc82845-9c51-4d67-b0b2-7be546f6549a. opened 2026-12-17T00:18:02.589Z (1s ago). why uncovered: command substitution. exact gate text:\ngit grep -n -i \"target architecture\" github/main | cut -c1-200 | head -10; for r in $(git for-each-ref --format='%(refname)' refs/remotes/github); do git grep -l -i \"target architecture\\|target-architecture\" $r 2>/dev/null; done | sort -u | head; cd ~/ahpd-spike/work && grep -rli --include='*.md' --include='*.json' --include='*.html' --include='*.py' --include='*.mmd' --include='*.yaml' \"target architecture\\|target-architecture\" . 2>/dev/null | grep -v lang-inventory | head -20\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_01H7NyKKaoaYHaSWyAPNPnV3 (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
