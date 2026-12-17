@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-67cd06f56e6d",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01WjMFBdgTVT9StSz9aW5de3",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "turn-1797464840556"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "tail -1 ../evidence/python.log ../evidence/python-3.15.log && git checkout -- tools/traceview-e2e/evidence && git clean -fq tools/traceview-e2e/evidence && git worktree remove --force ../base-wt && git add -A traceview tools/traceview-e2e && git status --short && git -c user.name=\"$(git log -1 --format=%an)\" -c user.email=\"$(git log -1 --format=%ae)\" commit -q -F - <<'EOF'\nF-TV-22: the F-TV-19 fix round (Trace View, watching purpose)\n\n1. Pending wake is OWED, not WORKING: new state below WORKING, own claim,\n   Now group, header chip and Dwell badge.\n2. Agents = instantiations: stratum {tier, basis, window_s} on agent rows;\n   registrations render in the definitions register inside Agents; function\n   states (coordinator/verification/librarian) always named, \"no live\n   evidence\" when none.\n3. Waiting rows lead with the answerer class (data table + config), the\n   named answerer with \"class not on record\", or \"answerer not on record\".\n4. Freshness split: transport (sync-stamp/1) vs content age; STALE only for\n   sync failure or content past a per-source expectation (one table);\n   quiet-but-current reads \"quiet\".\n5. Unowned session rows titled short-id \u00b7 model \u00b7 lane; full title in detail.\n6. render_text carries Library counts + creator states.\n7. Declared hosts with zero observed entities group as \"declared, unobserved\".\n\nPOST stays 405. Tests: traceview/tests/test_tv22_fix.py, e2e tv22.spec.ts\n(X1-X8) on a new synthetic \"owed\" surface; pin updates disclosed in DONE.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2; git ls-remote \"$(git remote get-url origin)\" refs/heads/main 2>/dev/null; GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git push -q -u origin build/tv22-fix-round 2>&1 | tail -2; GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git ls-remote origin build/tv22-fix-round main",
+  "gate_text_truncated": false,
+  "command_shape": "tail -1 ../evidence/python.log ../evidence/python-3.15.log && git checkout -- tools/traceview-e2e/evidence && git clean -fq tools/traceview-e2e/evidence && git worktree remove --force ../base-wt && git add -A traceview tools/traceview-e2e && git status --short && git -c user.name=\"$(git log -1 --format=%an)\" -c user.email=\"$(git log -1 --format=%ae)\" commit -q -F - <<'EOF'\nF-TV-22: the F-TV-19 fix round (Trace View, watching purpose)\n\n1. Pending wake is OWED, not WORKING: new state below WORKING, own claim,\n   Now group, header chip and Dwell badge.\n2. Agents = instantiations: stratum {tier, basis, window_s} on agent rows;\n   registrations render in the definitions register inside Agents; function\n   states (coordinator/verification/librarian) always named, \"no live\n   evidence\" when none.\n3. Waiting rows lead with the answerer class (data table + config), the\n   named answerer with \"class not on record\", or \"answerer not on record\".\n4. Freshness split: transport (sync-stamp/1) vs content age; STALE only for\n   sync failure or content past a per-source expectation (one table);\n   quiet-but-current reads \"quiet\".\n5. Unowned session rows titled short-id \u00b7 model \u00b7 lane; full title in detail.\n6. render_text carries Library counts + creator states.\n7. Declared hosts with zero observed entities group as \"declared, unobserved\".\n\nPOST stays 405. Tests: traceview/tests/test_tv22_fix.py, e2e tv22.spec.ts\n(X1-X8) on a new synthetic \"owed\" surface; pin updates disclosed in DONE.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2; git ls-remote \"$(git remote get-url origin)\" refs/heads/main 2>/dev/null; GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git push -q -u origin build/tv22-fix-round 2>&1 | tail -2; GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git ls-remote origin build/tv22-fix-round main",
+  "escalated_at": "2026-12-16T23:57:40.243Z",
+  "due": "2026-12-16T23:57:41.598Z",
+  "fired_at": "2026-12-16T23:57:41.600Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01WjMFBdgTVT9StSz9aW5de3 (tool-confirmation) turn turn-1797464840556. opened 2026-12-16T23:57:40.243Z (1s ago). why uncovered: forbidden: ssh. exact gate text:\ntail -1 ../evidence/python.log ../evidence/python-3.15.log && git checkout -- tools/traceview-e2e/evidence && git clean -fq tools/traceview-e2e/evidence && git worktree remove --force ../base-wt && git add -A traceview tools/traceview-e2e && git status --short && git -c user.name=\"$(git log -1 --format=%an)\" -c user.email=\"$(git log -1 --format=%ae)\" commit -q -F - <<'EOF'\nF-TV-22: the F-TV-19 fix round (Trace View, watching purpose)\n\n1. Pending wake is OWED, not WORKING: new state below WORKING, own claim,\n   Now group, header chip and Dwell badge.\n2. Agents = instantiations: stratum {tier, basis, window_s} on agent rows;\n   registrations render in the definitions register inside Agents; function\n   states (coordinator/verification/librarian) always named, \"no live\n   evidence\" when none.\n3. Waiting rows lead with the answerer class (data table + config), the\n   named answerer with \"class not on record\", or \"answerer not on record\".\n4. Freshness split: transport (sync-stamp/1) vs content age; STALE only for\n   sync failure or content past a per-source expectation (one table);\n   quiet-but-current reads \"quiet\".\n5. Unowned session rows titled short-id \u00b7 model \u00b7 lane; full title in detail.\n6. render_text carries Library counts + creator states.\n7. Declared hosts with zero observed entities group as \"declared, unobserved\".\n\nPOST stays 405. Tests: traceview/tests/test_tv22_fix.py, e2e tv22.spec.ts\n(X1-X8) on a new synthetic \"owed\" surface; pin updates disclosed in DONE.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2; git ls-remote \"$(git remote get-url origin)\" refs/heads/main 2>/dev/null; GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git push -q -u origin build/tv22-fix-round 2>&1 | tail -2; GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git ls-remote origin build/tv22-fix-round main\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01WjMFBdgTVT9StSz9aW5de3 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01WjMFBdgTVT9StSz9aW5de3",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01WjMFBdgTVT9StSz9aW5de3"
+    }
+  ]
+}
