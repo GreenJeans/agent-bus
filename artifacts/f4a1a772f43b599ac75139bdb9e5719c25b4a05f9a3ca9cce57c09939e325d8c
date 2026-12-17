@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-deb46ca6e1d7",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01KuH6qYq5mLp4gkiyY4qHPh",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bcd87c0c-2ec6-4210-b32d-dfde95b8bc88"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/b3o2-bridge/agent-mesh/lanes/langgraph && cat > bin/driver-park-bridge <<'EOF'\n#!/bin/sh\n# Driver-park bridge (B3 O-2, lane `langgraph`): the standing spool -> board-intake bridge.\n# Usage: lanes/langgraph/bin/driver-park-bridge relay-tick|spool-read|pull [...]   (see lg_lane/park_bridge.py).\n# POSIX sh (the VM leg may have no zsh). Stdlib only, Python 3.9+: the lane venv if present, else python3.\nhere=$(cd \"$(dirname \"$0\")\" && pwd)\nvenv=${LANE_LANGGRAPH_VENV:-$here/../.venv}\npy=\"$venv/bin/python\"\n[ -x \"$py\" ] || py=python3\nexec \"$py\" -I \"$here/../lg_lane/park_bridge.py\" \"$@\"\nEOF\ngit add -A && git commit -q -m \"Driver-park bridge (B3 O-2): Mac relay-tick + spool-read, VM pull leg\n\nStep 1 of the O-2 bridge: the two scheduled legs over B3's \u00a74 fallback transport\n(Mac spool via the real emitter -> mac-ssh read -> VM emitter keyed path), with\nSTATUS.json / bridge-state surfaces and the driver-down/driver-up named hole.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && git log --oneline -1",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/b3o2-bridge/agent-mesh/lanes/langgraph && cat > bin/driver-park-bridge <<'EOF'\n#!/bin/sh\n# Driver-park bridge (B3 O-2, lane `langgraph`): the standing spool -> board-intake bridge.\n# Usage: lanes/langgraph/bin/driver-park-bridge relay-tick|spool-read|pull [...]   (see lg_lane/park_bridge.py).\n# POSIX sh (the VM leg may have no zsh). Stdlib only, Python 3.9+: the lane venv if present, else python3.\nhere=$(cd \"$(dirname \"$0\")\" && pwd)\nvenv=${LANE_LANGGRAPH_VENV:-$here/../.venv}\npy=\"$venv/bin/python\"\n[ -x \"$py\" ] || py=python3\nexec \"$py\" -I \"$here/../lg_lane/park_bridge.py\" \"$@\"\nEOF\ngit add -A && git commit -q -m \"Driver-park bridge (B3 O-2): Mac relay-tick + spool-read, VM pull leg\n\nStep 1 of the O-2 bridge: the two scheduled legs over B3's \u00a74 fallback transport\n(Mac spool via the real emitter -> mac-ssh read -> VM emitter keyed path), with\nSTATUS.json / bridge-state surfaces and the driver-down/driver-up named hole.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && git log --oneline -1",
+  "escalated_at": "2026-12-17T06:43:16.452Z",
+  "due": "2026-12-17T06:43:18.095Z",
+  "fired_at": "2026-12-17T06:43:18.096Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd gate toolu_01KuH6qYq5mLp4gkiyY4qHPh (tool-confirmation) turn bcd87c0c-2ec6-4210-b32d-dfde95b8bc88. opened 2026-12-17T06:43:16.452Z (1s ago). why uncovered: command substitution. exact gate text:\ncd ~/ahpd-spike/work/b3o2-bridge/agent-mesh/lanes/langgraph && cat > bin/driver-park-bridge <<'EOF'\n#!/bin/sh\n# Driver-park bridge (B3 O-2, lane `langgraph`): the standing spool -> board-intake bridge.\n# Usage: lanes/langgraph/bin/driver-park-bridge relay-tick|spool-read|pull [...]   (see lg_lane/park_bridge.py).\n# POSIX sh (the VM leg may have no zsh). Stdlib only, Python 3.9+: the lane venv if present, else python3.\nhere=$(cd \"$(dirname \"$0\")\" && pwd)\nvenv=${LANE_LANGGRAPH_VENV:-$here/../.venv}\npy=\"$venv/bin/python\"\n[ -x \"$py\" ] || py=python3\nexec \"$py\" -I \"$here/../lg_lane/park_bridge.py\" \"$@\"\nEOF\ngit add -A && git commit -q -m \"Driver-park bridge (B3 O-2): Mac relay-tick + spool-read, VM pull leg\n\nStep 1 of the O-2 bridge: the two scheduled legs over B3's \u00a74 fallback transport\n(Mac spool via the real emitter -> mac-ssh read -> VM emitter keyed path), with\nSTATUS.json / bridge-state surfaces and the driver-down/driver-up named hole.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && git log --oneline -1\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd --gate toolu_01KuH6qYq5mLp4gkiyY4qHPh (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
