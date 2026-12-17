@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-4035481c5184",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+    "turnId": "e4fa41a8-655a-4d1a-9b97-1a4d5e835719",
+    "gateId": "toolu_01VkXm7ZNMJGsxW29FXXtfHR",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "A=~/ahpd-spike/work/convene-records/archive/room-20261216-rubric-01-seat-tree.tar.gz; shasum -a 256 $A; mkdir -p ~/ahpd-spike/work/turn-timing/scratch/seat-tree && tar -xzf $A -C ~/ahpd-spike/work/turn-timing/scratch/seat-tree 'seat-data/trace' 2>&1 | head -3 || true; find ~/ahpd-spike/work/turn-timing/scratch/seat-tree -name \"*.jsonl\" | head; ",
+  "escalated_at": "2026-12-16T21:43:38.162Z",
+  "due": "2026-12-16T21:43:38.162Z",
+  "fired_at": "2026-12-16T21:43:38.267Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01VkXm7ZNMJGsxW29FXXtfHR (tool-confirmation) on ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-4035481c5184 --by <hand>. command: A=~/ahpd-spike/work/convene-records/archive/room-20261216-rubric-01-seat-tree.tar.gz; shasum -a 256 $A; mkdir -p ~/ahpd-spike/work/turn-timing/scratch/seat-tree && tar -xzf $A -C ~/ahpd-spike/work/tur",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
