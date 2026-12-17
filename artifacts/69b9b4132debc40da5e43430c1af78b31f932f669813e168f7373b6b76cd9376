@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-18e62cf93e3c",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01XrZsdv1w7d9wYon6ZT8qxg",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "5c53f1f2-c35e-4cd0-b3a0-0c392197622e"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv14 && python3 -c \"\nimport json;d=json.load(open('evidence/route-proof.json'))\nfor e in d:\n  if e['step'].startswith(('C:','D:','A: render body urlencoded','action record for')): print(json.dumps(e,sort_keys=True)[:900]);print()\n\"; cd agent-mesh && git diff a979445 bc0f7c8 -- traceview/tests/fixtures/tv15/gate-contract-doc.json | grep -c '^-[^-]'; git diff --stat a979445 bc0f7c8 | tail -1",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv14 && python3 -c \"\nimport json;d=json.load(open('evidence/route-proof.json'))\nfor e in d:\n  if e['step'].startswith(('C:','D:','A: render body urlencoded','action record for')): print(json.dumps(e,sort_keys=True)[:900]);print()\n\"; cd agent-mesh && git diff a979445 bc0f7c8 -- traceview/tests/fixtures/tv15/gate-contract-doc.json | grep -c '^-[^-]'; git diff --stat a979445 bc0f7c8 | tail -1",
+  "escalated_at": "2026-12-16T23:55:51.584Z",
+  "due": "2026-12-16T23:55:52.963Z",
+  "fired_at": "2026-12-16T23:55:52.965Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_01XrZsdv1w7d9wYon6ZT8qxg (tool-confirmation) turn 5c53f1f2-c35e-4cd0-b3a0-0c392197622e. opened 2026-12-16T23:55:51.584Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/merge-lane-tv14 && python3 -c \"\nimport json;d=json.load(open('evidence/route-proof.json'))\nfor e in d:\n  if e['step'].startswith(('C:','D:','A: render body urlencoded','action record for')): print(json.dumps(e,sort_keys=True)[:900]);print()\n\"; cd agent-mesh && git diff a979445 bc0f7c8 -- traceview/tests/fixtures/tv15/gate-contract-doc.json | grep -c '^-[^-]'; git diff --stat a979445 bc0f7c8 | tail -1\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01XrZsdv1w7d9wYon6ZT8qxg (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
