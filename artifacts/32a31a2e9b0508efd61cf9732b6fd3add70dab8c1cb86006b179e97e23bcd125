@@ -1,0 +1,36 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_019VhEskrUJCmeKKskanEhzX (tool-confirmation) on ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd turn bcd87c0c-2ec6-4210-b32d-dfde95b8bc88. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-7f4e35bbc73e --by <hand>. command: ssh -o BatchMode=yes -o ConnectTimeout=5 localhost 'echo ssh-ok; hostname' 2>&1 | tail -2; grep -c . ~/.ssh/authorized_keys; awk '{print $NF}' ~/.ssh/authorized_keys",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gx-7f4e35bbc73e",
+  "effect": "card",
+  "exception_type": "gate",
+  "escalated_at": "2026-12-17T10:50:39.267Z",
+  "due": "2026-12-17T11:20:39.267Z",
+  "fired_at": "2026-12-17T11:20:39.269Z",
+  "ack": null,
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+    "turnId": "bcd87c0c-2ec6-4210-b32d-dfde95b8bc88",
+    "gateId": "toolu_019VhEskrUJCmeKKskanEhzX",
+    "kind": "tool-confirmation"
+  },
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-7f4e35bbc73e --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd"
+    }
+  ]
+}
