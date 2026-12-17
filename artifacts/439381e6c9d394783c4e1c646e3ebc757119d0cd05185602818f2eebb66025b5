@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-51836cf6596f",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01D783ZfDsboZNNsV3juVpJq",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv14-panel/proof && C=\"/opt/homebrew/bin/node $HOME/.npm/_npx/303bee86304614f6/node_modules/ahp-devtunnel-cli/dist/cli.js\"; T=\"--url ws://127.0.0.1:9191 --token-file $HOME/ahpd-spike/token.txt\"; S=ahp-session:/663406de-8f3e-402b-a953-abf4956f1051; eval $C send --session $S --text-file task2.txt --mode immediate $T --dry-run --json > send2-dry.json 2>/dev/null; python3 -c \"\nimport json;d=json.load(open('send2-dry.json'));open('t','w').write(d['ticket']+' '+d['confirmSha256'])\"; read TK CF < t; rm t; eval $C send --session $S --text-file task2.txt --mode immediate $T --ticket-sha256 $TK --confirm-sha256 $CF --json > send2-out.json 2>/dev/null; date -u +%FT%TZ; python3 -c \"import json;print(json.load(open('send2-out.json'))['dispatched'])\"; for i in $(seq 1 60); do AHP_DEVTUNNEL_HOME=$PWD/cli-home eval $C gates --session $S $T --json > gates-live.json 2>/dev/null; n=$(python3 -c \"import json;print(len(json.load(open('gates-live.json')).get('gates',[])))\" 2>/dev/null); if [ \"$n\" != \"0\" ] && [ -n \"$n\" ]; then echo \"gate seen $(date -u +%FT%TZ)\"; break; fi; sleep 1; done; python3 -c \"\nimport json;d=json.load(open('gates-live.json'))\nfor g in d['gates']: print(g['id'], g['kind'], repr(g.get('toolInput')))\"",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv14-panel/proof && C=\"/opt/homebrew/bin/node $HOME/.npm/_npx/303bee86304614f6/node_modules/ahp-devtunnel-cli/dist/cli.js\"; T=\"--url ws://127.0.0.1:9191 --token-file $HOME/ahpd-spike/token.txt\"; S=ahp-session:/663406de-8f3e-402b-a953-abf4956f1051; eval $C send --session $S --text-file task2.txt --mode immediate $T --dry-run --json > send2-dry.json 2>/dev/null; python3 -c \"\nimport json;d=json.load(open('send2-dry.json'));open('t','w').write(d['ticket']+' '+d['confirmSha256'])\"; read TK CF < t; rm t; eval $C send --session $S --text-file task2.txt --mode immediate $T --ticket-sha256 $TK --confirm-sha256 $CF --json > send2-out.json 2>/dev/null; date -u +%FT%TZ; python3 -c \"import json;print(json.load(open('send2-out.json'))['dispatched'])\"; for i in $(seq 1 60); do AHP_DEVTUNNEL_HOME=$PWD/cli-home eval $C gates --session $S $T --json > gates-live.json 2>/dev/null; n=$(python3 -c \"import json;print(len(json.load(open('gates-live.json')).get('gates',[])))\" 2>/dev/null); if [ \"$n\" != \"0\" ] && [ -n \"$n\" ]; then echo \"gate seen $(date -u +%FT%TZ)\"; break; fi; sleep 1; done; python3 -c \"\nimport json;d=json.load(open('gates-live.json'))\nfor g in d['gates']: print(g['id'], g['kind'], repr(g.get('toolInput')))\"",
+  "escalated_at": "2026-12-16T21:33:43.878Z",
+  "due": "2026-12-16T21:33:47.847Z",
+  "fired_at": "2026-12-16T21:33:47.848Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01D783ZfDsboZNNsV3juVpJq (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T21:33:43.878Z (3s ago). why uncovered: command substitution. exact gate text:\ncd ~/ahpd-spike/work/tv14-panel/proof && C=\"/opt/homebrew/bin/node $HOME/.npm/_npx/303bee86304614f6/node_modules/ahp-devtunnel-cli/dist/cli.js\"; T=\"--url ws://127.0.0.1:9191 --token-file $HOME/ahpd-spike/token.txt\"; S=ahp-session:/663406de-8f3e-402b-a953-abf4956f1051; eval $C send --session $S --text-file task2.txt --mode immediate $T --dry-run --json > send2-dry.json 2>/dev/null; python3 -c \"\nimport json;d=json.load(open('send2-dry.json'));open('t','w').write(d['ticket']+' '+d['confirmSha256'])\"; read TK CF < t; rm t; eval $C send --session $S --text-file task2.txt --mode immediate $T --ticket-sha256 $TK --confirm-sha256 $CF --json > send2-out.json 2>/dev/null; date -u +%FT%TZ; python3 -c \"import json;print(json.load(open('send2-out.json'))['dispatched'])\"; for i in $(seq 1 60); do AHP_DEVTUNNEL_HOME=$PWD/cli-home eval $C gates --session $S $T --json > gates-live.json 2>/dev/null; n=$(python3 -c \"import json;print(len(json.load(open('gates-live.json')).get('gates',[])))\" 2>/dev/null); if [ \"$n\" != \"0\" ] && [ -n \"$n\" ]; then echo \"gate seen $(date -u +%FT%TZ)\"; break; fi; sleep 1; done; python3 -c \"\nimport json;d=json.load(open('gates-live.json'))\nfor g in d['gates']: print(g['id'], g['kind'], repr(g.get('toolInput')))\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01D783ZfDsboZNNsV3juVpJq (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
