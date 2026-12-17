@@ -1,0 +1,299 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_015PYjdW6hWSVML2aeUw9t2A (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T16:48:35.526Z (3s ago). why uncovered: forbidden: python3 -c. exact gate text [TRUNCATED by the answer leg]:
+cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && cat > /tmp/newblock.py <<'EOF'
+    # -- executor (answer_gate.sh, unchanged)
+
+    def _run_executor(self, session, gate_id, doc=ANSWER_DOC):
+        with open(self.answer_file, "wb") as f:
+            f.write(doc)
+        env = dict(os.environ)
+        env["PATH"] = "/opt/homebrew/bin:/usr/local/bin:" + env.get("PATH", "/usr/bin:/bin")
+        r = subprocess.run(["/bin/zsh", self.cfg["executor"], session, gate_id, self.answer_file],
+                           capture_output=True, text=True, timeout=120, env=env)
+        out = (r.stdout or "").strip()
+        ok = r.returncode == 0 and out.startswith(gate_id + " -> ") and not out.endswith("-> None")
+        return ok, out or ("exit %s: %s" % (r.returncode, (r.stderr or "").strip()[:300]))
+
+    def _run_denier(self, session, gate_id):
+        return self._run_executor(session, gate_id, DENY_DOC)
+
+    def _run_steerer(self, session, text):
+        """Deliver the steer text to the session as a `prompt --mode steer` (the deny action carries no text)."""
+        env = dict(os.environ)
+        env["PATH"] = "/opt/homebrew/bin:/usr/local/bin:" + env.get("PATH", "/usr/bin:/bin")
+        tf = os.path.join(self.cfg["state_dir"], "steer.txt")
+        with open(tf, "w") as f:
+            f.write(text)
+        base = ["npx", "-y", "ahp-devtunnel-cli", "prompt", "--url", "ws://127.0.0.1:9191", "--token-file",
+                os.path.expanduser("~/ahpd-spike/token.txt"), "--session", session, "--text-file", tf,
+                "--mode", "steer"]
+        dry = subprocess.run(base + ["--dry-run", "--json"], capture_output=True, text=True, timeout=60, env=env)
+        m = re.search(r"v1\.[A-Za-z0-9.]+", (dry.stdout or "") + (dry.stderr or ""))
+        if not m:
+            return False, "steer dry-run gave no ticket"
+        r = subprocess.run(base + ["--confirm-sha256", m.group(0), "--json"], capture_output=True, text=True,
+                           timeout=60, env=env)
+        return r.returncode == 0, (r.stdout or r.stderr or "").strip()[:300]
+
+    # -- the single home of the stood-down set (Amendment 4): read at every decision, never cached
+
+    def stood_down(self):
+        """(set of session URIs, error). An unreadable / malformed / missing home fails CLOSED: error is set and every
+        gate escalates (a safety list that cannot be read is not an empty list)."""
+        try:
+            with open(self.cfg["stood_down_home"]) as f:
+                d = json.load(f)
+        except (OSError, ValueError) as e:
+            return set(), "stood-down home unreadable: %s" % e
+        sess = d.get("sessions") if isinstance(d, dict) else d
+        if isinstance(sess, dict):
+            sess = list(sess)
+        if not isinstance(sess, list) or not all(isinstance(x, str) for x in sess):
+            return set(), "stood-down home malformed (want {\"sessions\": [uri, ...]})"
+        return set(sess), None
+
+    # -- one pass
+
+    def poll(self):
+        lines, newpos = gr.read_new_lines(self.cfg["feed"], self.state["feed"])
+        n = 0
+        for off, raw in lines:
+            try:
+                ev = json.loads(raw.decode("utf-8"))
+            except (ValueError, UnicodeDecodeError):
+                continue
+            if not isinstance(ev, dict) or ev.get("type") != "gate_opened" or gr.Router.invalid_reason(ev):
+                continue
+            try:
+                self.handle(ev)
+            except Exception as e:  # noqa: BLE001 - backstop: surface it, keep running (GR-18)
+                self.log("handle-error", gate=ev.get("gate"), error="%s: %s" % (type(e).__name__, e))
+                self._uncovered(ev, "leg-error", "leg error: %s" % type(e).__name__, ev.get("command_shape") or "", "command_shape")
+            n += 1
+        self.state["feed"] = newpos
+        self.recheck()
+        self.save()
+        return n
+
+    def handle(self, ev):
+        g = ev["gate"]
+        if ev.get("dry_run") is True:
+            return
+        key = gr.gate_identity(g)
+        if key in self.state["seen"]:
+            return
+        if ev.get("classification") == "in-envelope":
+            self.state["seen"][key] = {"at": gr.iso(self.clock()), "verdict": "attend-answers"}
+            return  # attend answers its own in-envelope gates; a second answer would only race it
+        sess = g["sessionUri"]
+        if not any(fnmatch.fnmatchcase(sess, p) for p in self.cfg["sessions_allow"]):
+            self.state["seen"][key] = {"at": gr.iso(self.clock()), "verdict": "out-of-scope"}
+            self.log("out-of-scope", gate=g)
+            return
+        self._decide(ev, key, first=True)
+
+    # The decision, run at open and again on every recheck. Returns True when the gate is settled (answered, refused,
+    # dead, or terminally uncovered) and False when it stays open for another look.
+    def _decide(self, ev, key, first):
+        g = ev["gate"]
+        sess = g["sessionUri"]
+        t_seen = self.clock()
+        opened = gr.parse_ts(ev["ts"])
+        shape = ev.get("command_shape") or ""
+
+        def unc(code, reason, text, src):
+            if first:
+                self._uncovered(ev, code, reason, text, src)
+            else:
+                self.log("recheck-uncovered", gate=g, code=code, reason=reason)
+            if code in RECHECKABLE:
+                self._track_open(key, ev, code)
+                return False
+            self._untrack(key)
+            return True
+
+        sd, sd_err = self.stood_down()
+        if sd_err or sess in sd:
+            code = "do-not-serve-unreadable" if sd_err else "do-not-serve"
+            if first or not self.state["open"].get(key, {}).get("dns_logged"):
+                self._ledger_mark(ev, sess, "do-not-serve", "do-not-serve:%s" % ("unreadable" if sd_err else "stood-down"),
+                                  "escalated", reason=sd_err or "session is in the stood-down home")
+            if first:
+                self._uncovered(ev, code, sd_err or "session is stood down (do-not-serve): escalates to the coordinator",
+                                shape, "command_shape")
+            self.log("do-not-serve", gate=g, error=sd_err)
+            # keep watching a stood-down gate only to log it once; it is never answered on any path here
+            if key in self.state["open"]:
+                self.state["open"][key]["dns_logged"] = True
+            if not sd_err:
+                self._untrack(key)
+                return True
+            self._track_open(key, ev, "leg-error")
+            self.state["open"][key]["dns_logged"] = True
+            return False
+        if g["kind"] not in self.cfg["kinds"]:
+            return unc("kind", "gate kind %s has no standing answer" % g["kind"], shape, "command_shape")
+        ws = resolve_session(sess, self.cfg["sessions_file"], self.cfg["registry_dir"], self.cfg["work_root"])
+        workdir, wsrc = ws["workdir"], ws["source"]
+        try:
+            pending = self.lister(sess)
+        except Exception as e:  # noqa: BLE001
+            return unc("gate-unreadable", "gates list failed: %s" % e, shape, "command_shape")
+        mine = [p for p in pending if (p.get("id") or p.get("gateId")) == g["gateId"]]
+        if not mine:
+            self.state["seen"][key] = {"at": gr.iso(self.clock()), "verdict": "not-pending"}
+            self._untrack(key)
+            self.log("not-pending", gate=g, note="closed before the leg read it (answered elsewhere)")
+            return True
+        if workdir is None and not first and wsrc.startswith("registry-terminal"):
+            self.state["seen"][key] = {"at": gr.iso(self.clock()), "verdict": "session-not-live"}
+            self._untrack(key)
+            self.log("recheck-dropped", gate=g, why="session not live: %s" % wsrc)
+            return True
+        tool = mine[0].get("toolName")
+        ti = mine[0].get("toolInput")
+        text = ti if isinstance(ti, str) else json.dumps(mine[0], sort_keys=True, default=str)
+        if workdir is None:
+            return unc("no-workdir", "no registered workdir for the session (%s)" % wsrc, text, "toolInput")
+        v = gc.classify_gate(tool, ti, workdir, also_write=ws["also_write"])
+        if v.refuse:
+            return self._refuse(ev, key, sess, v, text, first)
+        if not v.ok:
+            return unc("outside-standing-answers", v.reason, text, "toolInput")
+        dis = self._cross_check(v, ti, tool, workdir)
+        if dis:
+            self.log("classifier-disagreement", gate=g, leg_class=v.cls, loop_says=dis, tags=v.tags)
+            return unc("classifier-disagreement", "the loop's classifier refuses a tier-1 shape the leg's class set "
+                       "covers (%s): the narrower reading wins until reconciled" % dis, text, "toolInput")
+        bucket = v.bucket
+        allowed, cap_why = self.mod.cap_check(sess, bucket)
+        if not allowed:
+            return unc("standing-cap", cap_why, text, "toolInput")
+        if self.cfg["mode"] != "live":
+            return unc("classify-only", "covered (%s) but the leg is classify-only" % v.cls, text, "toolInput")
+        # the stood-down home is consulted again immediately before the answer leaves (a stand-down mid-pass counts)
+        sd2, err2 = self.stood_down()
+        if err2 or sess in sd2:
+            return unc("do-not-serve", "stood down before the answer was sent", text, "toolInput")
+        ok, receipt = self.executor(sess, g["gateId"])
+        t_done = self.clock()
+        if not ok:
+            try:
+                still = [p for p in self.lister(sess) if (p.get("id") or p.get("gateId")) == g["gateId"]]
+            except Exception:  # noqa: BLE001 - cannot tell: surface it (GR-18)
+                still = [True]
+            if not still:
+                self.state["seen"][key] = {"at": gr.iso(self.clock()), "verdict": "not-pending"}
+                self._untrack(key)
+                self.log("not-pending", gate=g, note="executor lost the race: answered elsewhere", receipt=receipt)
+                return True
+            return unc("answer-failed", "executor: %s" % receipt[:300], text, "toolInput")
+        self.mod.cap_record(sess, bucket)
+        late = (t_seen - opened) > self.cfg["max_open_age_s"]
+        sha = hashlib.sha256(json.dumps(ti, sort_keys=True, default=str).encode()).hexdigest()
+        res = re.search(r"'resolution': '([^']+)'", receipt)
+        out = {"v": 1, "ts": gr.iso(t_done), "type": "gate_standing_answered", "gate": g, "leg": LEG_KIND,
+               "classification": v.cls, "bucket": bucket, "standing_answer": ANSWER,
+               "opened_ts": ev["ts"], "latency_ms": int(round((t_done - opened) * 1000)),
+               "leg_ms": int(round((t_done - t_seen) * 1000)), "executor": os.path.basename(self.cfg["executor"]),
+               "receipt": receipt, "workdir": workdir, "workdir_source": wsrc, "tool_sha256": sha,
+               "tier1": [t for t in v.tags if t in TIER1_TAGS], "tags": v.tags}
+        if late or not first:
+            out["late"] = True
+            out["rechecked"] = not first
+        self.emit(out)
+        self.state["seen"][key] = {"at": out["ts"], "verdict": "answered"}
+        self._untrack(key)
+        gate_ledger.append(self.cfg["ledger"], gate_ledger.row(
+            g["gateId"], sess, "leg", v.cls, res.group(1) if res else "dispatched", ev["ts"], out["ts"],
+            tool_sha256=sha, tags=v.tags, latency_ms=out["latency_ms"], late=bool(out.get("late")),
+            workdir=workdir))
+        self.log("answered", gate=g, latency_ms=out["latency_ms"], receipt=receipt, cls=v.cls, late=bool(out.get("late")))
+        return True
+
+    def _cross_check(self, v, ti, tool, workdir):
+        """The loop's classifier on a verdict that rests on a tier-1 shape. Returns the loop's refusal reason when it
+        disagrees (the leg then escalates: the narrower reading wins), else None. Leg-only fixes are not compared."""
+        if not isinstance(ti, str) and not tool:
+            return None
+        tags = set(v.tags)
+        if not (tags & set(TIER1_TAGS)) or (tags & set(LEG_ONLY_TAGS)) or v.cls.startswith(("confined:", "fleet:read:")):
+            return None
+        if not (v.cls.startswith("standing:")):
+            return None
+        try:
+            try:
+                ok, why = self.mod.classify(ti, workdir, tool)
+            except TypeError:
+                ok, why = self.mod.classify(ti, workdir)
+        except Exception as e:  # noqa: BLE001
+            return "loop classifier error: %s" % type(e).__name__
+        return None if ok else why
+
+    def _refuse(self, ev, key, sess, v, text, first):
+        """L7: refuse-and-steer. Live: deny the gate, steer the session, ledger the refusal with the shape named.
+        classify-only: surface as uncovered with the steer text in the reason (nothing executed)."""
+        g = ev["gate"]
+        shape = v.shape or "root-sweep"
+        if self.cfg["mode"] != "live":
+            if first:
+                self._uncovered(ev, "refused:root-sweep", "REFUSE-AND-STEER (classify-only, nothing sent): %s" % v.steer,
+                                text, "toolInput")
+            self._untrack(key)
+            return True
+        ok, receipt = self.denier(sess, g["gateId"])
+        t_done = self.clock()
+        if not ok:
+            if first:
+                self._uncovered(ev, "answer-failed", "refusal executor: %s" % receipt[:300], text, "toolInput")
+            self._track_open(key, ev, "answer-failed")
+            return False
+        delivered, steer_receipt = False, "steer disabled by config"
+        if self.cfg["steer"]:
+            try:
+                delivered, steer_receipt = self.steerer(sess, v.steer)
+            except Exception as e:  # noqa: BLE001 - the denial stands; the steer failure is recorded, not fatal
+                delivered, steer_receipt = False, "steer error: %s" % type(e).__name__
+        out = {"v": 1, "ts": gr.iso(t_done), "type": "gate_refused", "gate": g, "leg": LEG_KIND,
+               "classification": v.cls, "refusal_shape": shape, "reason": v.reason, "steer": v.steer,
+               "steer_delivered": bool(delivered), "steer_receipt": steer_receipt, "opened_ts": ev["ts"],
+               "latency_ms": int(round((t_done - gr.parse_ts(ev["ts"])) * 1000)), "receipt": receipt,
+               "gate_text": text[:GATE_TEXT_MAX]}
+        self.emit(out)
+        self.state["seen"][key] = {"at": out["ts"], "verdict": "refused"}
+        self._untrack(key)
+        gate_ledger.append(self.cfg["ledger"], gate_ledger.row(
+            g["gateId"], sess, "leg", v.cls, "denied", ev["ts"], out["ts"], kind="refusal", shape=shape,
+            steer=v.steer, steer_delivered=bool(delivered), reason=v.reason))
+        self.log("refused", gate=g, shape=shape, steer_delivered=bool(delivered))
+        return True
+
+    def _ledger_mark(self, ev, sess, kind, cls, resolution, **extra):
+        t = gr.iso(self.clock())
+        gate_ledger.append(self.cfg["ledger"], gate_ledger.row(
+            ev["gate"]["gateId"], sess, "leg", cls, resolution, ev["ts"], t, kind=kind, **extra))
+
+    # -- liveness recheck (D-0177 item 2): the bound is session-live + gate-still-open, never a clock
+
+    def _track_open(self, key, ev, code):
+        o = self.state["open"]
+        rec = o.get(key) or {"ev": ev, "since": gr.iso(self.clock()), "checked": self.clock()}
+        rec["code"] = code
+        rec["checked"] = self.clock()
+        o[key] = rec
+        if len(o) > self.cfg["open_max"]:
+            for k in sorted(o, key=lambda k: o[k].get("since", ""))[: len(o) - self.cfg["open_max"]]:
+                del o[k]
+
+    def _untrack(self, key):
+        self.state["open"].pop(key, None)
+
+    def recheck(self):
+        now = self.clock()
+        for key in list(self.state["open"]):
+            rec = self.state["open"].get(key)
+            if not rec or now - rec.get("checked", 0) < self.cfg["recheck_s"]:
+                continue
+            rec["checked"] = now
+            try:
+                done = self._decide(rec["ev"], key
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_015PYjdW6hWSVML2aeUw9t2A (keyed ticket)
