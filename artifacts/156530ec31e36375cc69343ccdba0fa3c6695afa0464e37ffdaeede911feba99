@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-9708ad65194a",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+    "turnId": "cf1cd9ae-0726-4449-86f4-39dd90e16b60",
+    "gateId": "toolu_01Byj4kBybyhtEm4emZy7GBD",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='lg_lane/build_intake.py'\ns=open(p).read()\ndef rep(old,new):\n    global s\n    assert s.count(old)==1, old[:60]\n    s=s.replace(old,new)\nrep('''\"drive_file\", \"gate_inventory\", \"gate_allowlist\")''','''\"drive_file\")''')\nrep('''    # B4 (D-0047): every registration declares the gate classes the build may raise and the standing-answer\n    # classes that cover them. [] is the explicit empty value; an omission is refused, naming the field.\n    for k in COVERAGE_FIELDS:\n        if k ",
+  "escalated_at": "2026-12-17T10:57:01.648Z",
+  "due": "2026-12-17T10:57:01.648Z",
+  "fired_at": "2026-12-17T10:57:01.844Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Byj4kBybyhtEm4emZy7GBD (tool-confirmation) on ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-9708ad65194a --by <hand>. command: python3 - <<'EOF'\np='lg_lane/build_intake.py'\ns=open(p).read()\ndef rep(old,new):\n    global s\n    assert s.count(old)==1, old[:60]\n    s=s.replace(old,new)\nrep('''\"drive_file\", \"gate_inventory\", \"gate",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}

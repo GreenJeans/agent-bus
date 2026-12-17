@@ -1,0 +1,8 @@
+escalated gate toolu_01Byj4kBybyhtEm4emZy7GBD (tool-confirmation) on ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-9708ad65194a --by <hand>. command: python3 - <<'EOF'
+p='lg_lane/build_intake.py'
+s=open(p).read()
+def rep(old,new):
+    global s
+    assert s.count(old)==1, old[:60]
+    s=s.replace(old,new)
+rep('''"drive_file", "gate_inventory", "gate
