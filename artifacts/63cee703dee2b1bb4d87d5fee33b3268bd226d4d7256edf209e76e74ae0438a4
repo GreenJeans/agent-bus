@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-6ceeef659a04",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2",
+    "turnId": "29e3c2fc-f9f8-405d-a7e3-7a52a6195320",
+    "gateId": "toolu_01H3sdMutb6uppxhADnK7uJ8",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work; grep -rhoE -i \"(vm ?104|reddit[- ]browser)[^\\n]{0,80}(192\\.168\\.[0-9]+\\.[0-9]+|10\\.[0-9]+\\.[0-9]+\\.[0-9]+)\" --include='*.md' --include='*.txt' --include='*.json' . 2>/dev/null | sort -u | head; grep -rhoE \"192\\.168\\.[0-9]+\\.104|10\\.[0-9]+\\.[0-9]+\\.104\" --include='*.md' --include='*.txt' --include='*.json' . 2>/dev/null | sort | uniq -c | head; grep -rhoE \"pve[^ \\\"']{0,20}\" --include='*.md' . 2>/dev/null | sort | uniq -c | sort -rn | head",
+  "escalated_at": "2026-12-17T07:24:30.327Z",
+  "due": "2026-12-17T07:29:30.327Z",
+  "fired_at": "2026-12-17T07:29:30.979Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01H3sdMutb6uppxhADnK7uJ8 (tool-confirmation) on ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2 turn 29e3c2fc-f9f8-405d-a7e3-7a52a6195320. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-6ceeef659a04 --by <hand>. command: cd ~/ahpd-spike/work; grep -rhoE -i \"(vm ?104|reddit[- ]browser)[^\\n]{0,80}(192\\.168\\.[0-9]+\\.[0-9]+|10\\.[0-9]+\\.[0-9]+\\.[0-9]+)\" --include='*.md' --include='*.txt' --include='*.json' . 2>/dev/null | ",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
