@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-60ea22d40057",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "turnId": "de3ee790-1ea3-4380-82ed-bad6ff801033",
+    "gateId": "toolu_016ofKrgJcSYseHq5k7BdnhF",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/room-budget2/agent-mesh/mcp-servers/agent-mesh && export PATH=/opt/homebrew/bin:$PATH; npx eslint src && echo lint-ok; node --test tests/room-instantiator.test.mjs tests/room-advance.test.mjs tests/convene-timing.test.mjs tests/room-budget.test.mjs 2>&1 | grep -E '^\u2139 (tests|pass|fail)|^\u2716'; npm test > /tmp/rb2-fulltest3.log 2>&1; echo exit=$?; grep -E '^\u2139 (tests|pass|fail|skipped)' /tmp/rb2-fulltest3.log",
+  "escalated_at": "2026-12-17T14:59:07.159Z",
+  "due": "2026-12-17T14:59:07.159Z",
+  "fired_at": "2026-12-17T14:59:07.343Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_016ofKrgJcSYseHq5k7BdnhF (tool-confirmation) on ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 turn de3ee790-1ea3-4380-82ed-bad6ff801033. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-60ea22d40057 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/room-budget2/agent-mesh/mcp-servers/agent-mesh && export PATH=/opt/homebrew/bin:$PATH; npx eslint src && echo lint-ok; node --test tests/room-instantiator.test.mj",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
