@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-c1b9af858ab2",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a",
+    "turnId": "6afea647-bc1c-4c7e-93ae-2049914b5469",
+    "gateId": "toolu_01HchCuWduGyphMfkSJtZQmi",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\nimport re\np='traceview/collectors.py'; t=open(p).read()\nt=t.replace('''def _ahp_panel(uri, s, fol, sgates, routing, tail_chars, window, ref):\n=======\ndef _ahp_panel(uri, s, fol, sgates, routing, tail_chars, window, ref, classes=None):\n>>>>>>> 184ff4b\n''','''def _ahp_panel(uri, s, fol, sgates, routing, tail_chars, window, ref, classes=None):\n''')\nt=t.replace('''<<<<<<< HEAD\ndef _ahp_classified(s):''','''def _ahp_classified(s):''')\nt=t.replace('''<<<<<<< HEAD\n            c = clas",
+  "escalated_at": "2026-12-17T00:12:07.570Z",
+  "due": "2026-12-17T00:12:07.570Z",
+  "fired_at": "2026-12-17T00:12:07.685Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01HchCuWduGyphMfkSJtZQmi (tool-confirmation) on ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a turn 6afea647-bc1c-4c7e-93ae-2049914b5469. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-c1b9af858ab2 --by <hand>. command: python3 - <<'EOF'\nimport re\np='traceview/collectors.py'; t=open(p).read()\nt=t.replace('''def _ahp_panel(uri, s, fol, sgates, routing, tail_chars, window, ref):\n=======\ndef _ahp_panel(uri, s, fol, sgat",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
