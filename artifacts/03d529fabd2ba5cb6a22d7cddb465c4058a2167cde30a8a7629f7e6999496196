@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-588a9ff56e27",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d",
+    "gateId": "toolu_0166JcSamshvdfJSdb3UkoxG",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "set -e; SRC=~/ahpd-spike/work/convene-records/room-20261216-w0290-02; FX=/Users/tylermorita/ahpd-spike/work/tv28-live-sitting/repo/traceview/tests/fixtures/tv28; D=$FX/records/room-20261216-w0290-02; mkdir -p $D; cd $SRC\nfor f in convene-record.json instantiation-manifest.json convening-spec.json advancement-events.jsonl adapter-state/calls.jsonl seat-data/receipts/*/*.json seat-data/seats/*/turns/*.md; do mkdir -p \"$D/$(dirname $f)\"; cp -p \"$f\" \"$D/$f\"; done\nmkdir -p $FX/sets/fleet/library && c",
+  "escalated_at": "2026-12-17T15:20:56.195Z",
+  "due": "2026-12-17T15:20:56.195Z",
+  "fired_at": "2026-12-17T15:20:56.379Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_0166JcSamshvdfJSdb3UkoxG (tool-confirmation) on ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-588a9ff56e27 --by <hand>. command: set -e; SRC=~/ahpd-spike/work/convene-records/room-20261216-w0290-02; FX=/Users/tylermorita/ahpd-spike/work/tv28-live-sitting/repo/traceview/tests/fixtures/tv28; D=$FX/records/room-20261216-w0290-02; ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
