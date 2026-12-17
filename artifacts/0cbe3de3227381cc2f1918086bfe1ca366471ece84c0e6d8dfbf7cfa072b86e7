@@ -1,0 +1,5 @@
+escalated gate toolu_01T9UuqRQ3YhAL1Enf3CNqkr (tool-confirmation) on ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-6ff43b919d51 --by <hand>. command: cd ~/ahpd-spike/work/turn-timing/scratch/seat-tree/seat-data/trace && for f in *.jsonl; do echo "== $f"; python3 -I -c "
+import json,sys
+for ln in open(sys.argv[1]):
+  o=json.loads(ln)
+  if o['op'] in
