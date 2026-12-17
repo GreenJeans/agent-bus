@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-56926215b2e0",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01M51TKkM8J1ApxhF6yJ4FLv",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "turn-1797464011080"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: (cd",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH TMPDIR=/tmp/ta-base; cd /Users/tylermorita/ahpd-spike/work/turn-advancement/agent-mesh && L=/Users/tylermorita/ahpd-spike/work/turn-advancement/baseline; (cd mcp-servers/agent-mesh && timeout 900 npm test > $L/server-branch.log 2>&1); timeout 600 node --test \"tests/*.test.mjs\" > $L/docs-branch.log 2>&1; (cd mcp-servers/agent-mesh && npx tsc -b && echo TSC-CLEAN && npx eslint src && echo ESLINT-CLEAN) > $L/lint-branch.log 2>&1; for f in server-branch docs-branch; do echo == $f; grep -E \"^\u2139 (tests|pass|fail|skipped)\" $L/$f.log; grep \"^\u2716\" $L/$f.log | head; done; cat $L/lint-branch.log",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH TMPDIR=/tmp/ta-base; cd /Users/tylermorita/ahpd-spike/work/turn-advancement/agent-mesh && L=/Users/tylermorita/ahpd-spike/work/turn-advancement/baseline; (cd mcp-servers/agent-mesh && timeout 900 npm test > $L/server-branch.log 2>&1); timeout 600 node --test \"tests/*.test.mjs\" > $L/docs-branch.log 2>&1; (cd mcp-servers/agent-mesh && npx tsc -b && echo TSC-CLEAN && npx eslint src && echo ESLINT-CLEAN) > $L/lint-branch.log 2>&1; for f in server-branch docs-branch; do echo == $f; grep -E \"^\u2139 (tests|pass|fail|skipped)\" $L/$f.log; grep \"^\u2716\" $L/$f.log | head; done; cat $L/lint-branch.log",
+  "escalated_at": "2026-12-16T23:33:54.717Z",
+  "due": "2026-12-16T23:33:56.206Z",
+  "fired_at": "2026-12-16T23:33:56.207Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe gate toolu_01M51TKkM8J1ApxhF6yJ4FLv (tool-confirmation) turn turn-1797464011080. opened 2026-12-16T23:33:54.717Z (1s ago). why uncovered: command not in envelope: (cd. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH TMPDIR=/tmp/ta-base; cd /Users/tylermorita/ahpd-spike/work/turn-advancement/agent-mesh && L=/Users/tylermorita/ahpd-spike/work/turn-advancement/baseline; (cd mcp-servers/agent-mesh && timeout 900 npm test > $L/server-branch.log 2>&1); timeout 600 node --test \"tests/*.test.mjs\" > $L/docs-branch.log 2>&1; (cd mcp-servers/agent-mesh && npx tsc -b && echo TSC-CLEAN && npx eslint src && echo ESLINT-CLEAN) > $L/lint-branch.log 2>&1; for f in server-branch docs-branch; do echo == $f; grep -E \"^\u2139 (tests|pass|fail|skipped)\" $L/$f.log; grep \"^\u2716\" $L/$f.log | head; done; cat $L/lint-branch.log\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe --gate toolu_01M51TKkM8J1ApxhF6yJ4FLv (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01M51TKkM8J1ApxhF6yJ4FLv",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe --gate toolu_01M51TKkM8J1ApxhF6yJ4FLv"
+    }
+  ]
+}
