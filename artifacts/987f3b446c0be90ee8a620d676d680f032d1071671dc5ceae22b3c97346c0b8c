@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-8a8068858361",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6",
+    "turnId": "8dc2e7b3-64d9-45c8-af99-f1ed5afab767",
+    "gateId": "toolu_01PMH4fGGi75c555ekdhaQg6",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='src/seat-host.ts'; s=open(p).read()\na=\"    if (pw.gateId) return refuse(`wake ${pw.wakeId} is parked at gate ${pw.gateId}`);\\n\"\nassert s.count(a)==1; s=s.replace(a,\"\"); open(p,'w').write(s)\np='tests/seat-amend-close.test.mjs'; s=open(p).read()\ns=s.replace(r\"/outside the registration-divergence class \\(.*continuity.*memory.*\\)/\", r\"/outside the registration-divergence class \\(memory, counter, continuity\\)/\")\nopen(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH TMPDIR=",
+  "escalated_at": "2026-12-17T09:22:42.585Z",
+  "due": "2026-12-17T09:27:42.585Z",
+  "fired_at": "2026-12-17T09:27:43.084Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01PMH4fGGi75c555ekdhaQg6 (tool-confirmation) on ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 turn 8dc2e7b3-64d9-45c8-af99-f1ed5afab767. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-8a8068858361 --by <hand>. command: python3 - <<'EOF'\np='src/seat-host.ts'; s=open(p).read()\na=\"    if (pw.gateId) return refuse(`wake ${pw.wakeId} is parked at gate ${pw.gateId}`);\\n\"\nassert s.count(a)==1; s=s.replace(a,\"\"); open(p,'w'",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
