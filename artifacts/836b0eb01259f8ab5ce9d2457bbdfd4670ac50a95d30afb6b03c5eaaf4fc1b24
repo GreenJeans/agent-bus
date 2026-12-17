@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-96d4fb6e86b8",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01XmJgev4ufY42Xc3i4D1xz8",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/g1/evidence",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g1/evidence; { date -u +%FT%TZ; echo \"real ~/.claude/projects entries:\"; ls /Users/tylermorita/.claude/projects | wc -l; echo \"entries matching g1:\"; ls /Users/tylermorita/.claude/projects | grep -c 'ahpd-spike-g1'; echo \"g1 fake-HOME projects (host-side, non-machine bot obs):\"; ls ../home/.claude/projects 2>&1; echo \"9191:\"; lsof -nP -iTCP:9191 -sTCP:LISTEN; } > after-host.txt 2>&1; cat after-host.txt; echo; python3 -I -c \"\nimport json;c=json.load(open('/Users/tylermorita/ahpd-spike/xdg/ahpd/config.json'))\nprint('prod keys:',sorted(c.keys())); print('plugins:',json.dumps(c.get('plugins')))\" | tee prod-config-readonly.txt; cat ~/ahpd-spike/xdg/ahpd/../ahpd/version 2>/dev/null; ps -p 95858 -o pid,lstart,command | cut -c1-200",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g1/evidence; { date -u +%FT%TZ; echo \"real ~/.claude/projects entries:\"; ls /Users/tylermorita/.claude/projects | wc -l; echo \"entries matching g1:\"; ls /Users/tylermorita/.claude/projects | grep -c 'ahpd-spike-g1'; echo \"g1 fake-HOME projects (host-side, non-machine bot obs):\"; ls ../home/.claude/projects 2>&1; echo \"9191:\"; lsof -nP -iTCP:9191 -sTCP:LISTEN; } > after-host.txt 2>&1; cat after-host.txt; echo; python3 -I -c \"\nimport json;c=json.load(open('/Users/tylermorita/ahpd-spike/xdg/ahpd/config.json'))\nprint('prod keys:',sorted(c.keys())); print('plugins:',json.dumps(c.get('plugins')))\" | tee prod-config-readonly.txt; cat ~/ahpd-spike/xdg/ahpd/../ahpd/version 2>/dev/null; ps -p 95858 -o pid,lstart,command | cut -c1-200",
+  "escalated_at": "2026-12-17T00:27:56.309Z",
+  "due": "2026-12-17T00:28:05.155Z",
+  "fired_at": "2026-12-17T00:28:05.156Z",
+  "age_s": 8,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01XmJgev4ufY42Xc3i4D1xz8 (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-17T00:27:56.309Z (8s ago). why uncovered: path outside workdir: ~/ahpd-spike/g1/evidence. exact gate text:\ncd ~/ahpd-spike/g1/evidence; { date -u +%FT%TZ; echo \"real ~/.claude/projects entries:\"; ls /Users/tylermorita/.claude/projects | wc -l; echo \"entries matching g1:\"; ls /Users/tylermorita/.claude/projects | grep -c 'ahpd-spike-g1'; echo \"g1 fake-HOME projects (host-side, non-machine bot obs):\"; ls ../home/.claude/projects 2>&1; echo \"9191:\"; lsof -nP -iTCP:9191 -sTCP:LISTEN; } > after-host.txt 2>&1; cat after-host.txt; echo; python3 -I -c \"\nimport json;c=json.load(open('/Users/tylermorita/ahpd-spike/xdg/ahpd/config.json'))\nprint('prod keys:',sorted(c.keys())); print('plugins:',json.dumps(c.get('plugins')))\" | tee prod-config-readonly.txt; cat ~/ahpd-spike/xdg/ahpd/../ahpd/version 2>/dev/null; ps -p 95858 -o pid,lstart,command | cut -c1-200\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01XmJgev4ufY42Xc3i4D1xz8 (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
