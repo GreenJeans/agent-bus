@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-85c938010548",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Y9NbWXyKBPbietam5DD1U2",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: AHP5",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv14-panel/repo/tools/traceview-e2e && python3 - <<'EOF'\np='README.md'; s=open(p).read()\nold='''| AHP5 | AHP: screenshots `evidence/ahp-activity-{390,1280}.png`; no horizontal overflow at 390px | browser |\n'''\nnew=old+'''| AHP-C1 | F-TV-14 contract on the served API: with no return leg configured `capabilities` is `{}` (no flag, no control), the action log is empty, every gate observation carries `class` and `command_hash` (null on a closed gate), and a POST is 405 | API |\n'''\nassert s.count(old)==1; s=s.replace(old,new); open(p,'w').write(s)\nEOF\ncd ../.. && export PATH=/opt/homebrew/bin:$PATH && (cd mcp-servers/agent-mesh && npx tsc -b && echo TSC-OK; npm run lint > ../../../logs/lint.log 2>&1; echo LINT-EXIT $?; tail -3 ../../../logs/lint.log)",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv14-panel/repo/tools/traceview-e2e && python3 - <<'EOF'\np='README.md'; s=open(p).read()\nold='''| AHP5 | AHP: screenshots `evidence/ahp-activity-{390,1280}.png`; no horizontal overflow at 390px | browser |\n'''\nnew=old+'''| AHP-C1 | F-TV-14 contract on the served API: with no return leg configured `capabilities` is `{}` (no flag, no control), the action log is empty, every gate observation carries `class` and `command_hash` (null on a closed gate), and a POST is 405 | API |\n'''\nassert s.count(old)==1; s=s.replace(old,new); open(p,'w').write(s)\nEOF\ncd ../.. && export PATH=/opt/homebrew/bin:$PATH && (cd mcp-servers/agent-mesh && npx tsc -b && echo TSC-OK; npm run lint > ../../../logs/lint.log 2>&1; echo LINT-EXIT $?; tail -3 ../../../logs/lint.log)",
+  "escalated_at": "2026-12-16T22:08:02.238Z",
+  "due": "2026-12-16T22:08:04.175Z",
+  "fired_at": "2026-12-16T22:08:04.176Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01Y9NbWXyKBPbietam5DD1U2 (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T22:08:02.238Z (1s ago). why uncovered: command not in envelope: AHP5. exact gate text:\ncd ~/ahpd-spike/work/tv14-panel/repo/tools/traceview-e2e && python3 - <<'EOF'\np='README.md'; s=open(p).read()\nold='''| AHP5 | AHP: screenshots `evidence/ahp-activity-{390,1280}.png`; no horizontal overflow at 390px | browser |\n'''\nnew=old+'''| AHP-C1 | F-TV-14 contract on the served API: with no return leg configured `capabilities` is `{}` (no flag, no control), the action log is empty, every gate observation carries `class` and `command_hash` (null on a closed gate), and a POST is 405 | API |\n'''\nassert s.count(old)==1; s=s.replace(old,new); open(p,'w').write(s)\nEOF\ncd ../.. && export PATH=/opt/homebrew/bin:$PATH && (cd mcp-servers/agent-mesh && npx tsc -b && echo TSC-OK; npm run lint > ../../../logs/lint.log 2>&1; echo LINT-EXIT $?; tail -3 ../../../logs/lint.log)\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01Y9NbWXyKBPbietam5DD1U2 (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}

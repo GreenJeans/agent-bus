@@ -1,0 +1,11 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01Y9NbWXyKBPbietam5DD1U2 (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T22:08:02.238Z (1s ago). why uncovered: command not in envelope: AHP5. exact gate text:
+cd ~/ahpd-spike/work/tv14-panel/repo/tools/traceview-e2e && python3 - <<'EOF'
+p='README.md'; s=open(p).read()
+old='''| AHP5 | AHP: screenshots `evidence/ahp-activity-{390,1280}.png`; no horizontal overflow at 390px | browser |
+'''
+new=old+'''| AHP-C1 | F-TV-14 contract on the served API: with no return leg configured `capabilities` is `{}` (no flag, no control), the action log is empty, every gate observation carries `class` and `command_hash` (null on a closed gate), and a POST is 405 | API |
+'''
+assert s.count(old)==1; s=s.replace(old,new); open(p,'w').write(s)
+EOF
+cd ../.. && export PATH=/opt/homebrew/bin:$PATH && (cd mcp-servers/agent-mesh && npx tsc -b && echo TSC-OK; npm run lint > ../../../logs/lint.log 2>&1; echo LINT-EXIT $?; tail -3 ../../../logs/lint.log)
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01Y9NbWXyKBPbietam5DD1U2 (keyed ticket)
