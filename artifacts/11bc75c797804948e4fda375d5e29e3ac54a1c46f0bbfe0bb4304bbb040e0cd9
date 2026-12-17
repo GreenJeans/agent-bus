@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-aa4a49df4ee1",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01UCjTy7UVsaq3GzpsSQYuiW",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "87554d25-d4ef-4fe8-99fb-065e9ac4b0be"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git ls-remote origin main build/tv15-render && git push origin main 2>&1 | tail -2 && git ls-remote origin main build/tv15-render build/tv18-library-section | tee ../evidence/ls-remote-after.txt",
+  "gate_text_truncated": false,
+  "command_shape": "export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git ls-remote origin main build/tv15-render && git push origin main 2>&1 | tail -2 && git ls-remote origin main build/tv15-render build/tv18-library-section | tee ../evidence/ls-remote-after.txt",
+  "escalated_at": "2026-12-16T22:10:30.292Z",
+  "due": "2026-12-16T22:10:31.928Z",
+  "fired_at": "2026-12-16T22:10:31.930Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 gate toolu_01UCjTy7UVsaq3GzpsSQYuiW (tool-confirmation) turn 87554d25-d4ef-4fe8-99fb-065e9ac4b0be. opened 2026-12-16T22:10:30.292Z (1s ago). why uncovered: forbidden: ssh. exact gate text:\nexport GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git ls-remote origin main build/tv15-render && git push origin main 2>&1 | tail -2 && git ls-remote origin main build/tv15-render build/tv18-library-section | tee ../evidence/ls-remote-after.txt\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 --gate toolu_01UCjTy7UVsaq3GzpsSQYuiW (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
