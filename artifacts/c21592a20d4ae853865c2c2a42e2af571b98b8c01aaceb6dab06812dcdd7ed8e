@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 gate toolu_01Cv258PLm2DCY6sYKBypEfD (tool-confirmation) turn 7ba0f533-dcb2-4682-bc16-edb7650eab65. opened 2026-12-17T10:15:57.150Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work; cat turn-timing/CONVENING-1-TIMING-BASELINE.md | head -150; python3 -c \"\nimport json;d=json.load(open('convene-records/room-20261216-obsleg-01/convene-record.json'));print(json.dumps({k:(v if k not in('turns',) else '...') for k,v in d.items()},indent=1)[:3500]);print(len(d['turns']))\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 --gate toolu_01Cv258PLm2DCY6sYKBypEfD (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-5533f5605dad",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T10:15:57.150Z",
+  "due": "2026-12-17T10:15:58.916Z",
+  "fired_at": "2026-12-17T10:15:58.918Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01Cv258PLm2DCY6sYKBypEfD",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "7ba0f533-dcb2-4682-bc16-edb7650eab65"
+  },
+  "question": "Answer this uncovered gate? toolu_01Cv258PLm2DCY6sYKBypEfD",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 --gate toolu_01Cv258PLm2DCY6sYKBypEfD"
+    }
+  ]
+}
