@@ -1,0 +1,11 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 gate toolu_019dNpMfCANANVqNixe2EDDo (tool-confirmation) turn bdc82845-9c51-4d67-b0b2-7be546f6549a. opened 2026-12-17T00:10:42.811Z (2s ago). why uncovered: path outside workdir: /Users/tylermorita/ahpd-spike/work/verify-fanout. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/verify-fanout && python3 -I -c '
+import json
+c=json.load(open("e2e-config.json"))
+def walk(d,p=""):
+  for k,v in d.items():
+    if isinstance(v,dict): walk(v,p+k+".")
+    elif any(s in k.lower() for s in ("token","key","secret")) and not k.endswith("_id"): print(p+k,"=<redacted>")
+    else: print(p+k,"=",json.dumps(v)[:140])
+walk(c)' | head -50; grep -n -iE "build.driver|driver drove|the driver|did not push|hand|ferr" DONE.md drive-verify-fanout.txt | head -20 | cut -c1-240
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_019dNpMfCANANVqNixe2EDDo (keyed ticket)

@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-5e6b222a36f8",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_019dNpMfCANANVqNixe2EDDo",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bdc82845-9c51-4d67-b0b2-7be546f6549a"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /Users/tylermorita/ahpd-spike/work/verify-fanout",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/verify-fanout && python3 -I -c '\nimport json\nc=json.load(open(\"e2e-config.json\"))\ndef walk(d,p=\"\"):\n  for k,v in d.items():\n    if isinstance(v,dict): walk(v,p+k+\".\")\n    elif any(s in k.lower() for s in (\"token\",\"key\",\"secret\")) and not k.endswith(\"_id\"): print(p+k,\"=<redacted>\")\n    else: print(p+k,\"=\",json.dumps(v)[:140])\nwalk(c)' | head -50; grep -n -iE \"build.driver|driver drove|the driver|did not push|hand|ferr\" DONE.md drive-verify-fanout.txt | head -20 | cut -c1-240",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/verify-fanout && python3 -I -c '\nimport json\nc=json.load(open(\"e2e-config.json\"))\ndef walk(d,p=\"\"):\n  for k,v in d.items():\n    if isinstance(v,dict): walk(v,p+k+\".\")\n    elif any(s in k.lower() for s in (\"token\",\"key\",\"secret\")) and not k.endswith(\"_id\"): print(p+k,\"=<redacted>\")\n    else: print(p+k,\"=\",json.dumps(v)[:140])\nwalk(c)' | head -50; grep -n -iE \"build.driver|driver drove|the driver|did not push|hand|ferr\" DONE.md drive-verify-fanout.txt | head -20 | cut -c1-240",
+  "escalated_at": "2026-12-17T00:10:42.811Z",
+  "due": "2026-12-17T00:10:44.872Z",
+  "fired_at": "2026-12-17T00:10:44.875Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 gate toolu_019dNpMfCANANVqNixe2EDDo (tool-confirmation) turn bdc82845-9c51-4d67-b0b2-7be546f6549a. opened 2026-12-17T00:10:42.811Z (2s ago). why uncovered: path outside workdir: /Users/tylermorita/ahpd-spike/work/verify-fanout. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/verify-fanout && python3 -I -c '\nimport json\nc=json.load(open(\"e2e-config.json\"))\ndef walk(d,p=\"\"):\n  for k,v in d.items():\n    if isinstance(v,dict): walk(v,p+k+\".\")\n    elif any(s in k.lower() for s in (\"token\",\"key\",\"secret\")) and not k.endswith(\"_id\"): print(p+k,\"=<redacted>\")\n    else: print(p+k,\"=\",json.dumps(v)[:140])\nwalk(c)' | head -50; grep -n -iE \"build.driver|driver drove|the driver|did not push|hand|ferr\" DONE.md drive-verify-fanout.txt | head -20 | cut -c1-240\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_019dNpMfCANANVqNixe2EDDo (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
