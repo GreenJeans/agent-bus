@@ -1,0 +1,23 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 gate toolu_01P1RSZcw2twU1Gaj3DgarJ7 (tool-confirmation) turn 66546774-3447-444a-a2e1-4e7b93ae43ce. opened 2026-12-17T16:46:19.075Z (2s ago). why uncovered: command not in envelope: import. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && python3 -m unittest discover -s traceview/tests 2>&1 | tail -3; mkdir -p ../evidence && python3 - <<'EOF'
+import sys,json,os
+sys.path.insert(0,'traceview/tests'); sys.path.insert(0,'.')
+from datetime import datetime,timezone
+import test_tv27_dwell_labels as T
+from traceview import api, skin
+W='/Users/tylermorita/ahpd-spike/work/tv27-fix'
+ev=W+'/evidence'
+feed=ev+'/gate-events.jsonl'
+uris=T.ORIGINALS+[T.LIVE]
+open(feed,'w').write(''.join(T.gate_line(u,'toolu_fx%d'%i,'2026-12-16T22:00:00.000Z')+'\n' for i,u in enumerate(uris)))
+now=datetime(2026,12,17,15,53,0,tzinfo=timezone.utc)
+for tag,reg in (('after',True),('before-no-disposition',False)):
+    c=T.F.config(ahp={"gate_events":feed})
+    if reg: c['sources']['stood_down']={"enabled":True,"path":W+'/inputs/stood-down-sessions.json'}
+    c['_base_dir']=ev
+    doc=api.build_snapshot(c,now=now)
+    open(ev+'/render-%s.html'%tag,'w').write(skin.render_html(doc))
+    print(tag,[(r['entity'][-12:],r['state']) for r in doc['entities'] if r['kind']=='session'])
+EOF
+git -C . status --short
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 --gate toolu_01P1RSZcw2twU1Gaj3DgarJ7 (keyed ticket)
