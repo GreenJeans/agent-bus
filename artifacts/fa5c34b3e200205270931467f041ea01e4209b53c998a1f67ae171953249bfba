@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-99e0acd6b485",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/94742757-629b-4b92-8bde-471a58f6fce9",
+    "turnId": "0c625afb-d497-4358-af72-d79dcd822407",
+    "gateId": "toolu_01394qxc6NShd52mL5LQknWB",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/convene-records && find . -maxdepth 3 | head -40; f=$(find . -type f -name '*.json' | head -3); for x in $f; do echo \"== $x\"; head -c 800 \"$x\"; echo; done",
+  "escalated_at": "2026-12-17T06:28:50.850Z",
+  "due": "2026-12-17T06:33:50.850Z",
+  "fired_at": "2026-12-17T06:33:50.852Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01394qxc6NShd52mL5LQknWB (tool-confirmation) on ahp-session:/94742757-629b-4b92-8bde-471a58f6fce9 turn 0c625afb-d497-4358-af72-d79dcd822407. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-99e0acd6b485 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/convene-records && find . -maxdepth 3 | head -40; f=$(find . -type f -name '*.json' | head -3); for x in $f; do echo \"== $x\"; head -c 800 \"$x\"; echo; done",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
