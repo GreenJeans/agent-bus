@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-c98b361e82ef",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e",
+    "turnId": "09172c4c-25b4-4a46-893a-a09dde20c530",
+    "gateId": "toolu_01KAS8TkFMw13ZS9xvJj6zNe",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tadv/agent-mesh/mcp-servers/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && node --test tests/room-advance.test.mjs > ../../../evidence/ra.log 2>&1; echo rc=$?; grep -E '^(\u2714|\u2716|\u2139 (tests|pass|fail|skipped))' ../../../evidence/ra.log; grep -rn \"RI-10\" tests/*.mjs | head -3; ls /Users/tylermorita/ahpd-spike/work/turn-advancement; grep -nE \"2568|server|RI-10|docs|status\" /Users/tylermorita/ahpd-spike/work/turn-advancement/DONE*.md | head -30",
+  "escalated_at": "2026-12-17T01:07:27.714Z",
+  "due": "2026-12-17T01:07:27.714Z",
+  "fired_at": "2026-12-17T01:07:27.827Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01KAS8TkFMw13ZS9xvJj6zNe (tool-confirmation) on ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e turn 09172c4c-25b4-4a46-893a-a09dde20c530. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-c98b361e82ef --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/merge-lane-tadv/agent-mesh/mcp-servers/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && node --test tests/room-advance.test.mjs > ../../../evidence/ra.log 2>&",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
