@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-f20c3064f965",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Utjo1TfTptUmxgYqr9dyAG",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work && grep -n \"47ae262e\\|6c4e4d22\\|w0290-02\" gate-answer/escalations.jsonl | cut -c1-600 | head; ls gate-answer | head; grep -c . gate-answer/escalations.jsonl; /usr/bin/python3 -c \"\nimport json; d=json.load(open('room-advance-state/advance-state.json')); print(json.dumps(d.get('room-20261216-w0290-02', d), indent=1)[:1500])\"",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work && grep -n \"47ae262e\\|6c4e4d22\\|w0290-02\" gate-answer/escalations.jsonl | cut -c1-600 | head; ls gate-answer | head; grep -c . gate-answer/escalations.jsonl; /usr/bin/python3 -c \"\nimport json; d=json.load(open('room-advance-state/advance-state.json')); print(json.dumps(d.get('room-20261216-w0290-02', d), indent=1)[:1500])\"",
+  "escalated_at": "2026-12-17T13:00:29.347Z",
+  "due": "2026-12-17T13:00:30.936Z",
+  "fired_at": "2026-12-17T13:00:30.936Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b gate toolu_01Utjo1TfTptUmxgYqr9dyAG (tool-confirmation) turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. opened 2026-12-17T13:00:29.347Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/work && grep -n \"47ae262e\\|6c4e4d22\\|w0290-02\" gate-answer/escalations.jsonl | cut -c1-600 | head; ls gate-answer | head; grep -c . gate-answer/escalations.jsonl; /usr/bin/python3 -c \"\nimport json; d=json.load(open('room-advance-state/advance-state.json')); print(json.dumps(d.get('room-20261216-w0290-02', d), indent=1)[:1500])\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01Utjo1TfTptUmxgYqr9dyAG (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01Utjo1TfTptUmxgYqr9dyAG",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01Utjo1TfTptUmxgYqr9dyAG"
+    }
+  ]
+}
