@@ -1,0 +1,13 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 gate toolu_019Lttfkg61rjMjxistkvXXX (tool-confirmation) turn 66546774-3447-444a-a2e1-4e7b93ae43ce. opened 2026-12-17T16:47:27.563Z (3s ago). why uncovered: command not in envelope: report.note("stood-down. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && python3 - <<'EOF'
+p='traceview/collectors.py'
+s=open(p).read()
+s=s.replace('''    report.note("stood-down registry: %d sessions;''','''    stamps = sorted(str(e["stood_down_at"]) for e in doc["sessions"] if isinstance(e, dict) and e.get("stood_down_at"))
+    newest = max(stamps, key=lambda t: parse_ts(t) or datetime.min.replace(tzinfo=timezone.utc)) if stamps else None
+    # Written on a coordinator ruling: its newest entry stamp is shown, never aged to stale.
+    report.content(path, newest, "newest stood_down_at" if newest else "no content timestamp", role="definitions")
+    report.note("stood-down registry: %d sessions;''',1)
+open(p,'w').write(s)
+EOF
+grep -n "^from datetime\|^import datetime\|^from .model" traceview/collectors.py
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 --gate toolu_019Lttfkg61rjMjxistkvXXX (keyed ticket)
