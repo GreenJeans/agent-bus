@@ -1,0 +1,46 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 gate toolu_01USQU89wSy6X6NmHEVnG8D4 (tool-confirmation) turn 0a807307-fb37-4593-b505-6c3265e2e63c. opened 2026-12-17T05:47:08.160Z (1s ago). why uncovered: command substitution: empty. exact gate text:
+python3 - <<'EOF'
+p='traceview/skin.py'; s=open(p).read()
+old='''        for n in s.get("notes") or []:
+            notes.append("source %s: %s" % (s["name"], n))
+    if notes:
+        out.append('<section data-section="sources" aria-labelledby="h-sources"><h2 id="h-sources">Sources</h2>'
+                   '<ul class="notes">%s</ul></section>' % "".join("<li>%s</li>" % _h(n) for n in notes))
+'''
+new='''        for n in s.get("notes") or []:
+            notes.append("source %s: %s" % (s["name"], n))
+    items = ["<li>%s</li>" % _h(n) for n in notes] + _archive_lines(doc.get("sources") or [])
+    if items:
+        out.append('<section data-section="sources" aria-labelledby="h-sources"><h2 id="h-sources">Sources</h2>'
+                   '<ul class="notes">%s</ul></section>' % "".join(items))
+'''
+assert old in s
+s=s.replace(old,new,1)
+anchor='''def _coverage_block(items):'''
+add='''def _archive_lines(sources):
+    """F-TV-25: records a source says are retired roll up into ONE line per
+    source and file, with the count; the names sit folded behind it. They
+    are never one live source line each. Keyed on the source's ``archived``
+    entries, which the collector fills from the record's own state."""
+    out = []
+    for s in sources:
+        by_file = {}
+        for a in s.get("archived") or []:
+            if isinstance(a, dict) and a.get("entity"):
+                by_file.setdefault(a.get("file") or "?", []).append(str(a["entity"]))
+        for f, names in sorted(by_file.items()):
+            kind = "seat" if s.get("name") == "seat_host" else "record"
+            out.append('<li data-source-archive="%s" data-archived-count="%d">source %s: '
+                       '<span data-count>%d</span> archived %s%s in %s, retired by the registry: not live, '
+                       'not listed<details data-archived><summary>names</summary>%s</details></li>' % (
+                           _h(s.get("name")), len(names), _h(s.get("name")), len(names), kind,
+                           "" if len(names) == 1 else "s", _h(f), _h(", ".join(names))))
+    return out
+
+
+'''
+s=s.replace(anchor, add+anchor,1)
+open(p,'w').write(s)
+EOF
+
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 --gate toolu_01USQU89wSy6X6NmHEVnG8D4 (keyed ticket)
