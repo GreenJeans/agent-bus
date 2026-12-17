@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-cf58135ba4d9",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322",
+    "turnId": "7ba0f533-dcb2-4682-bc16-edb7650eab65",
+    "gateId": "toolu_012VTaAuTV4RpCzSzJAL4gft",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/convene-records; python3 - <<'E'\nimport json\nfor r in ['obsleg','rubric']:\n    d=json.load(open(f'room-20261216-{r}-01/convene-record.json'))\n    print(r,list(d.keys()))\n    print(json.dumps(d.get('timing'),indent=0)[:2500])\n    print('turns',json.dumps(d['turns'])[:1500])\n    print('roster_events',json.dumps(d.get('roster_events'))[:800])\n    for k in ('outcome','closed_at','outcome_ref','outcome_corrections'):\n        print(k,json.dumps(d.get(k))[:600])\nE\n",
+  "escalated_at": "2026-12-17T10:16:41.461Z",
+  "due": "2026-12-17T10:16:41.461Z",
+  "fired_at": "2026-12-17T10:16:41.628Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_012VTaAuTV4RpCzSzJAL4gft (tool-confirmation) on ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 turn 7ba0f533-dcb2-4682-bc16-edb7650eab65. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-cf58135ba4d9 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/convene-records; python3 - <<'E'\nimport json\nfor r in ['obsleg','rubric']:\n    d=json.load(open(f'room-20261216-{r}-01/convene-record.json'))\n    print(r,list(d.k",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
