@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-bfe61f3f80ab",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_011FUfbrcNxxprHtsuUKtYiF",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: if",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\np='traceview/collectors.py'\ns=open(p).read()\nold='''    if status in (\"running\", \"active\", \"in_progress\"):\n        ob.claim(\"WORKING\", \"status %s\" % status)\n    elif pending:\n        # F-TV-22 item 1: a pending wake alone is a turn OWED, not a turn running.\n        ob.claim(\"OWED\", \"wake %s pending\" % _short(pending, 40))\n    elif status in (\"running\", \"active\", \"in_progress\"):'''\nnew='''    if pending:\n        # F-TV-22 item 1: a pending wake is a turn OWED, not a turn running; a\n        # run status that says running is its own claim and outranks it.\n        ob.claim(\"OWED\", \"wake %s pending\" % _short(pending, 40))\n    if status in (\"running\", \"active\", \"in_progress\"):'''\nassert old in s\ns=s.replace(old,new)\nopen(p,'w').write(s)\nEOF\nsed -n 530,552p traceview/collectors.py",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\np='traceview/collectors.py'\ns=open(p).read()\nold='''    if status in (\"running\", \"active\", \"in_progress\"):\n        ob.claim(\"WORKING\", \"status %s\" % status)\n    elif pending:\n        # F-TV-22 item 1: a pending wake alone is a turn OWED, not a turn running.\n        ob.claim(\"OWED\", \"wake %s pending\" % _short(pending, 40))\n    elif status in (\"running\", \"active\", \"in_progress\"):'''\nnew='''    if pending:\n        # F-TV-22 item 1: a pending wake is a turn OWED, not a turn running; a\n        # run status that says running is its own claim and outranks it.\n        ob.claim(\"OWED\", \"wake %s pending\" % _short(pending, 40))\n    if status in (\"running\", \"active\", \"in_progress\"):'''\nassert old in s\ns=s.replace(old,new)\nopen(p,'w').write(s)\nEOF\nsed -n 530,552p traceview/collectors.py",
+  "escalated_at": "2026-12-16T22:44:53.178Z",
+  "due": "2026-12-16T22:44:54.772Z",
+  "fired_at": "2026-12-16T22:44:54.774Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_011FUfbrcNxxprHtsuUKtYiF (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T22:44:53.178Z (1s ago). why uncovered: command not in envelope: if. exact gate text:\npython3 - <<'EOF'\np='traceview/collectors.py'\ns=open(p).read()\nold='''    if status in (\"running\", \"active\", \"in_progress\"):\n        ob.claim(\"WORKING\", \"status %s\" % status)\n    elif pending:\n        # F-TV-22 item 1: a pending wake alone is a turn OWED, not a turn running.\n        ob.claim(\"OWED\", \"wake %s pending\" % _short(pending, 40))\n    elif status in (\"running\", \"active\", \"in_progress\"):'''\nnew='''    if pending:\n        # F-TV-22 item 1: a pending wake is a turn OWED, not a turn running; a\n        # run status that says running is its own claim and outranks it.\n        ob.claim(\"OWED\", \"wake %s pending\" % _short(pending, 40))\n    if status in (\"running\", \"active\", \"in_progress\"):'''\nassert old in s\ns=s.replace(old,new)\nopen(p,'w').write(s)\nEOF\nsed -n 530,552p traceview/collectors.py\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_011FUfbrcNxxprHtsuUKtYiF (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_011FUfbrcNxxprHtsuUKtYiF",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_011FUfbrcNxxprHtsuUKtYiF"
+    }
+  ]
+}
