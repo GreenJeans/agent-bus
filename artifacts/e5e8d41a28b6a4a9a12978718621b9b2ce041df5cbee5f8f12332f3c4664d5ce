@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-11539fdd8b79",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01R9LYCAQEcir2HALeKo2Ni4",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "29e3c2fc-f9f8-405d-a7e3-7a52a6195320"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: for",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "for d in fix-d0062 fix-d0082 fix-d0110 fix-d0126; do echo \"== $d\"; cat $d/spawn.json; echo; cat $d/spawn-spec.json; echo; done",
+  "gate_text_truncated": false,
+  "command_shape": "for d in fix-d0062 fix-d0082 fix-d0110 fix-d0126; do echo \"== $d\"; cat $d/spawn.json; echo; cat $d/spawn-spec.json; echo; done",
+  "escalated_at": "2026-12-17T06:01:07.626Z",
+  "due": "2026-12-17T06:01:12.274Z",
+  "fired_at": "2026-12-17T06:01:12.277Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2 gate toolu_01R9LYCAQEcir2HALeKo2Ni4 (tool-confirmation) turn 29e3c2fc-f9f8-405d-a7e3-7a52a6195320. opened 2026-12-17T06:01:07.626Z (4s ago). why uncovered: command not in envelope: for. exact gate text:\nfor d in fix-d0062 fix-d0082 fix-d0110 fix-d0126; do echo \"== $d\"; cat $d/spawn.json; echo; cat $d/spawn-spec.json; echo; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2 --gate toolu_01R9LYCAQEcir2HALeKo2Ni4 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01R9LYCAQEcir2HALeKo2Ni4",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2 --gate toolu_01R9LYCAQEcir2HALeKo2Ni4"
+    }
+  ]
+}
