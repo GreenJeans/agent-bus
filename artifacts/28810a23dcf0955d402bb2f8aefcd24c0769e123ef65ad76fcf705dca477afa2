@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 gate toolu_01HxgE8Mk3B7NceXxZDtdsob (tool-confirmation) turn f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4. opened 2026-12-17T13:39:55.788Z (1s ago). why uncovered: path outside workdir: /ahpd-spike/work/b1b-follow/demo. exact gate text:\ncd ~/ahpd-spike/work/b1b-follow/cli && export PATH=/opt/homebrew/bin:$PATH && npm run build 2>&1 | tail -2; ls dist | grep attend; D=~/ahpd-spike/work/b1b-follow/demo; mkdir -p $D/state && chmod 700 $D/state; SESS=ahp-session:/c04997e2-0e08-44db-9774-f40c445df5ea; printf '{\\n  \"sessions\": {\\n    \"%s\": { \"answer\": [\"tool-confirmation\"] },\\n    \"*\": { \"answer\": [] }\\n  },\\n  \"escalateDefault\": true,\\n  \"cadenceS\": 20\\n}\\n' $SESS > $D/state/attend-policy.json; printf '%s\\n' $SESS > $D/state/.write-sessions; chmod 600 $D/state/.write-sessions; echo g0-b1b-demo > $D/state/.host-label; cat $D/state/attend-policy.json; ls -la $D/state\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 --gate toolu_01HxgE8Mk3B7NceXxZDtdsob (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-0392d6eab8d4",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T13:39:55.788Z",
+  "due": "2026-12-17T13:39:57.322Z",
+  "fired_at": "2026-12-17T13:39:57.323Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01HxgE8Mk3B7NceXxZDtdsob",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4"
+  },
+  "question": "Answer this uncovered gate? toolu_01HxgE8Mk3B7NceXxZDtdsob",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 --gate toolu_01HxgE8Mk3B7NceXxZDtdsob"
+    }
+  ]
+}
