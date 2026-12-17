@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-05824cf805b4",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01AJ8YHeyzXU9jcwYBdiwYH8",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bcd87c0c-2ec6-4210-b32d-dfde95b8bc88"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/b3o2-bridge/agent-mesh && GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git push -q -u github build/b3-o2-bridge 2>&1 | tail -2; GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git ls-remote github build/b3-o2-bridge; git rev-parse HEAD; git log --oneline github/main..HEAD; python3 -c \"import json;d=json.load(open('$HOME/workspace/driver-park-relay/STATUS.json'));print(d['ran_at'],d['ok'],d['pending'],d['appended'])\"; date -u; launchctl print gui/$(id -u)/com.greenjeans.driver-park-relay | grep -E \"runs =|last exit\"",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/b3o2-bridge/agent-mesh && GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git push -q -u github build/b3-o2-bridge 2>&1 | tail -2; GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git ls-remote github build/b3-o2-bridge; git rev-parse HEAD; git log --oneline github/main..HEAD; python3 -c \"import json;d=json.load(open('$HOME/workspace/driver-park-relay/STATUS.json'));print(d['ran_at'],d['ok'],d['pending'],d['appended'])\"; date -u; launchctl print gui/$(id -u)/com.greenjeans.driver-park-relay | grep -E \"runs =|last exit\"",
+  "escalated_at": "2026-12-17T13:51:25.786Z",
+  "due": "2026-12-17T13:51:27.545Z",
+  "fired_at": "2026-12-17T13:51:27.547Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd gate toolu_01AJ8YHeyzXU9jcwYBdiwYH8 (tool-confirmation) turn bcd87c0c-2ec6-4210-b32d-dfde95b8bc88. opened 2026-12-17T13:51:25.786Z (1s ago). why uncovered: command substitution. exact gate text:\ncd ~/ahpd-spike/work/b3o2-bridge/agent-mesh && GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git push -q -u github build/b3-o2-bridge 2>&1 | tail -2; GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git ls-remote github build/b3-o2-bridge; git rev-parse HEAD; git log --oneline github/main..HEAD; python3 -c \"import json;d=json.load(open('$HOME/workspace/driver-park-relay/STATUS.json'));print(d['ran_at'],d['ok'],d['pending'],d['appended'])\"; date -u; launchctl print gui/$(id -u)/com.greenjeans.driver-park-relay | grep -E \"runs =|last exit\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd --gate toolu_01AJ8YHeyzXU9jcwYBdiwYH8 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01AJ8YHeyzXU9jcwYBdiwYH8",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd --gate toolu_01AJ8YHeyzXU9jcwYBdiwYH8"
+    }
+  ]
+}
