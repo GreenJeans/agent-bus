@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-554a6c58b53e",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b",
+    "gateId": "toolu_016R3fcFuJnvcQdMYoCSW9vn",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='gate_router.py'\ns=open(p).read()\ndef rep(a,b,c=1):\n    global s\n    assert s.count(a)>=1,(a)\n    s=s.replace(a,b,c)\nrep('LEG_TYPES = (\"gate_standing_answered\", \"gate_uncovered\")','LEG_TYPES = (\"gate_standing_answered\", \"gate_uncovered\", \"gate_refused\")')\nrep('CLEARED_AFTER_ESCALATION_HOWS = (\"escalated\", \"session-surface\")','''CLEARED_AFTER_ESCALATION_HOWS = (\"escalated\", \"session-surface\")\n# D-0177 item 3: attend's ",
+  "escalated_at": "2026-12-17T16:47:04.902Z",
+  "due": "2026-12-17T16:47:04.902Z",
+  "fired_at": "2026-12-17T16:47:05.139Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_016R3fcFuJnvcQdMYoCSW9vn (tool-confirmation) on ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-554a6c58b53e --by <hand>. command: cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='gate_router.py'\ns=open(p).read()\ndef rep(a,b,c=1):\n    global s\n    assert s.count(a)>=1,(a)\n    s=s.replace(a,b,c)\nrep(",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
