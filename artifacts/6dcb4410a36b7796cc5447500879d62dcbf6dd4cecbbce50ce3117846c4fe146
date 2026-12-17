@@ -1,0 +1,9 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 gate toolu_01RbtunBwT3CAw4i7oo927Mj (tool-confirmation) turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. opened 2026-12-17T06:41:28.127Z (5s ago). why uncovered: command not in envelope: self._answer(h). exact gate text:
+python3 - <<'EOF'
+p='tests/test_b4_coverage.py'
+s=open(p).read()
+s=s.replace('''        self._answer(h) if False else h.open_gate(0, gate(gid="g-e"), "ls")''','''        h.open_gate(0, gate(gid="g-e"), "ls")''')
+open(p,'w').write(s)
+EOF
+cd .. && python3 -m unittest discover -s gate-router/tests 2>&1 | tail -25
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01RbtunBwT3CAw4i7oo927Mj (keyed ticket)
