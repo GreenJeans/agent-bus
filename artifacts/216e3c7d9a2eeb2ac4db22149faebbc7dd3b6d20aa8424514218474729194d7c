@@ -1,0 +1,10 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01EMBvVfmnZbSPYnTxAryjTv (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T23:15:53.278Z (6s ago). why uncovered: forbidden: sh -c. exact gate text:
+cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:/usr/local/bin:$PATH; E=../evidence/item4
+snap(){ echo "## $1 $(date -u +%FT%TZ)"; for b in alpha beta; do echo "-- $b"; wc -l ../xdg/ahpd/bots/$b/logs/*.jsonl; ls ../xdg/ahpd/bots/$b/private/; done; docker exec ahpd-computer-3b70188b sh -c 'ls -la /ahpd/claude/projects/*/'; docker exec ahpd-computer-d222949c sh -c 'ls -la /ahpd/claude/projects/*/'; }
+snap before > $E-snap.txt 2>&1
+(node say.mjs tyler ahp-session:/24b43632-51b1-47fe-b0c8-17aa09ee8493 'Run this Bash command and paste its raw output: sleep 45; echo MIDPASS-DONE $(date -u +%T)' 300 > $E-alpha-midpass.out 2>&1 &)
+sleep 8; date -u +%FT%TZ > $E-posts.txt
+node gsay.mjs peer ahp-session:/cb5889ec-7c5e-4981-bf60-4bbb90cf06c9 - 'PEER-CONTENT-8812: this is peer text that must not reach any blind seat' >> $E-posts.txt 2>&1
+sleep 2; node gsay.mjs tyler ahp-session:/cb5889ec-7c5e-4981-bf60-4bbb90cf06c9 alpha '@alpha and @beta please report the word PINEAPPLE back here' 60 >> $E-posts.txt 2>&1
+cat $E-posts.txt; sleep 40; cat $E-alpha-midpass.out | sed -n '/### end/,/### tools/p'; snap after >> $E-snap.txt 2>&1; cat $E-snap.txt
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01EMBvVfmnZbSPYnTxAryjTv (keyed ticket)
