@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97 gate toolu_01Amui2LENF7BqCCaYmThGro (tool-confirmation) turn a37ff134-29da-4696-bc21-2125d15ce6c2. opened 2026-12-17T07:53:18.158Z (8s ago). why uncovered: path outside workdir: ~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/d0084-fix3. exact gate text:\ncd ~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/d0084-fix3 && diff ../../taskings/verify-counting-d0084-fix2/work/verifier_harness.py verifier_harness_fix3.py | grep -c '^>'; shasum -a 256 PACKET.md coverage_audit.py fix2-to-fix3.diff h4_cleanup.py test_d0084_fix.py test_d0084_fix3.py verifier_harness_fix3.py > SHA256SUMS.txt && cat SHA256SUMS.txt && shasum -a 256 -c SHA256SUMS.txt | grep -vc OK$; echo \"== re-run suites from the staged packet\"; D0084_TOOLS=$PWD python3 -I test_d0084_fix3.py | tail -1; python3 -I verifier_harness_fix3.py $PWD | tail -1; sed \"s#/home/hatch/workspace/tools/#$PWD/#\" test_d0084_fix.py > /tmp/d0084f3_pk_builder.py && python3 -I /tmp/d0084f3_pk_builder.py | tail -1; ls -la\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97 --gate toolu_01Amui2LENF7BqCCaYmThGro (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-d9ee7f851d4c",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T07:53:18.158Z",
+  "due": "2026-12-17T07:53:26.588Z",
+  "fired_at": "2026-12-17T07:53:26.610Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01Amui2LENF7BqCCaYmThGro",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "a37ff134-29da-4696-bc21-2125d15ce6c2"
+  },
+  "question": "Answer this uncovered gate? toolu_01Amui2LENF7BqCCaYmThGro",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97 --gate toolu_01Amui2LENF7BqCCaYmThGro"
+    }
+  ]
+}
