@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-f756121615cd",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Hjg7TDCGH9MsuMxT6hXz7Q",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /tmp; python3 -c '\nimport json,os,glob\np=os.path.expanduser(\"~/Library/Application Support/ahp-devtunnel-cli/.session-status.json\")\ns=json.load(open(p))[\"sessions\"]\nby={k.split(\"|\",1)[1]:(k,v) for k,v in s.items()}\nnewest=max(v.get(\"lastSeen\") or \"\" for v in s.values()); print(\"newest\",newest)\ntargets=set(k.split(\"|\")[0] for k in s); print(targets)\nfor f in sorted(glob.glob(os.path.expanduser(\"~/ahpd-spike/work/convene-records/room-2026121[67]-*/convene-record.json\")))[-4:]:\n  r=json.load(open(f)); print(r[\"id\"], r[\"state\"])\n  for x in r[\"roster_as_opened\"]:\n    e=by.get(x[\"session_uri\"]); print(\"   \",x[\"seat\"], (e[1][\"status\"], e[1][\"lastSeen\"]) if e else None)\n'",
+  "gate_text_truncated": false,
+  "command_shape": "cd /tmp; python3 -c '\nimport json,os,glob\np=os.path.expanduser(\"~/Library/Application Support/ahp-devtunnel-cli/.session-status.json\")\ns=json.load(open(p))[\"sessions\"]\nby={k.split(\"|\",1)[1]:(k,v) for k,v in s.items()}\nnewest=max(v.get(\"lastSeen\") or \"\" for v in s.values()); print(\"newest\",newest)\ntargets=set(k.split(\"|\")[0] for k in s); print(targets)\nfor f in sorted(glob.glob(os.path.expanduser(\"~/ahpd-spike/work/convene-records/room-2026121[67]-*/convene-record.json\")))[-4:]:\n  r=json.load(open(f)); print(r[\"id\"], r[\"state\"])\n  for x in r[\"roster_as_opened\"]:\n    e=by.get(x[\"session_uri\"]); print(\"   \",x[\"seat\"], (e[1][\"status\"], e[1][\"lastSeen\"]) if e else None)\n'",
+  "escalated_at": "2026-12-17T16:07:36.455Z",
+  "due": "2026-12-17T16:07:38.432Z",
+  "fired_at": "2026-12-17T16:07:38.434Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01Hjg7TDCGH9MsuMxT6hXz7Q (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T16:07:36.455Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd /tmp; python3 -c '\nimport json,os,glob\np=os.path.expanduser(\"~/Library/Application Support/ahp-devtunnel-cli/.session-status.json\")\ns=json.load(open(p))[\"sessions\"]\nby={k.split(\"|\",1)[1]:(k,v) for k,v in s.items()}\nnewest=max(v.get(\"lastSeen\") or \"\" for v in s.values()); print(\"newest\",newest)\ntargets=set(k.split(\"|\")[0] for k in s); print(targets)\nfor f in sorted(glob.glob(os.path.expanduser(\"~/ahpd-spike/work/convene-records/room-2026121[67]-*/convene-record.json\")))[-4:]:\n  r=json.load(open(f)); print(r[\"id\"], r[\"state\"])\n  for x in r[\"roster_as_opened\"]:\n    e=by.get(x[\"session_uri\"]); print(\"   \",x[\"seat\"], (e[1][\"status\"], e[1][\"lastSeen\"]) if e else None)\n'\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01Hjg7TDCGH9MsuMxT6hXz7Q (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
