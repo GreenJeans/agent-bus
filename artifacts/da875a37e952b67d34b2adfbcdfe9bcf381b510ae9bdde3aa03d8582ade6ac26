@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-bdc1c69a9050",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a",
+    "turnId": "aa3a25b7-8e8c-404e-a5ee-8cbe0991e026",
+    "gateId": "toolu_01B5vVvq8XXgqJpR5D9bs2Dh",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/convene-records; ls archive | head; for r in room-*; do echo \"== $r\"; python3 -c \"\nimport json,sys;d=json.load(open('$r/convene-record.json'));print(list(d.keys()) if isinstance(d,dict) else type(d))\n\"; done; python3 -m json.tool room-20261216-queue-01/convene-record.json | head -80",
+  "escalated_at": "2026-12-17T04:08:57.222Z",
+  "due": "2026-12-17T04:13:57.222Z",
+  "fired_at": "2026-12-17T04:13:57.223Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01B5vVvq8XXgqJpR5D9bs2Dh (tool-confirmation) on ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a turn aa3a25b7-8e8c-404e-a5ee-8cbe0991e026. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-bdc1c69a9050 --by <hand>. command: cd ~/ahpd-spike/work/convene-records; ls archive | head; for r in room-*; do echo \"== $r\"; python3 -c \"\nimport json,sys;d=json.load(open('$r/convene-record.json'));print(list(d.keys()) if isinstance(d",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
