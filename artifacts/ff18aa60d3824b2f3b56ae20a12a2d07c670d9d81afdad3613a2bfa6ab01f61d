@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-58ae6a47c624",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01W18SCrP3MR3Eqaj6wnmYAy",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "turn-1797455530521"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git status --short | wc -l && echo \"pre-push:\" && git ls-remote origin refs/heads/main && git push origin main 2>&1 | tail -2 && echo \"post-push:\" && git ls-remote origin refs/heads/main refs/heads/build/tv18-library-section",
+  "gate_text_truncated": false,
+  "command_shape": "export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git status --short | wc -l && echo \"pre-push:\" && git ls-remote origin refs/heads/main && git push origin main 2>&1 | tail -2 && echo \"post-push:\" && git ls-remote origin refs/heads/main refs/heads/build/tv18-library-section",
+  "escalated_at": "2026-12-16T21:12:24.628Z",
+  "due": "2026-12-16T21:12:26.059Z",
+  "fired_at": "2026-12-16T21:12:26.061Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 gate toolu_01W18SCrP3MR3Eqaj6wnmYAy (tool-confirmation) turn turn-1797455530521. opened 2026-12-16T21:12:24.628Z (1s ago). why uncovered: forbidden: ssh. exact gate text:\nexport GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git status --short | wc -l && echo \"pre-push:\" && git ls-remote origin refs/heads/main && git push origin main 2>&1 | tail -2 && echo \"post-push:\" && git ls-remote origin refs/heads/main refs/heads/build/tv18-library-section\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 --gate toolu_01W18SCrP3MR3Eqaj6wnmYAy (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01W18SCrP3MR3Eqaj6wnmYAy",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 --gate toolu_01W18SCrP3MR3Eqaj6wnmYAy"
+    }
+  ]
+}
