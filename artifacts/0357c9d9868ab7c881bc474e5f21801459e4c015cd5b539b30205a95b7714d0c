@@ -1,0 +1,7 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e gate toolu_01C32ZJHJCRBcb8LrzWgmpE9 (tool-confirmation) turn 09172c4c-25b4-4a46-893a-a09dde20c530. opened 2026-12-17T01:21:17.772Z (1s ago). why uncovered: command substitution. exact gate text:
+export PATH=/opt/homebrew/bin:$PATH; SD=/Users/tylermorita/ahpd-spike/work/room-advance-state; E=../../../evidence
+launchctl print gui/$(id -u)/com.greenjeans.room-advance | grep -E 'state|pid =|last exit|program|arguments' | tee $E/launchctl-print.txt
+ls -la $SD; echo "pidfile: $(cat $SD/room-advance.pid)"; ps -o pid,ppid,etime,command -p $(cat $SD/room-advance.pid) | tee $E/ps.txt
+node dist/room-advance.js status --records-root /Users/tylermorita/ahpd-spike/work/convene-records --state-dir $SD | tee $E/status.json; echo rc=$?
+echo --- out; cat $SD/room-advance.out.log; echo --- err; cat $SD/room-advance.err.log
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e --gate toolu_01C32ZJHJCRBcb8LrzWgmpE9 (keyed ticket)
