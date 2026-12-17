@@ -1,0 +1,45 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/0055e27a-47ed-4fe7-a25e-262c1eee7ab9 gate toolu_01PSSQygg4w48m9eoTNUuqqi (tool-confirmation) turn cc994757-e18c-4841-afcf-cdb7f76d37fa. opened 2026-12-17T12:23:45.837Z (1s ago). why uncovered: command substitution. exact gate text:
+cat > /Users/tylermorita/ahpd-spike/work/d0102-breaker/DONE-D0102.md <<'EOF'
+COMPLETE (in-repo build; both adopters' lane code is external, so those wirings are guard-ready, not yet called by the lanes. See "Adopter wiring")
+
+# DONE — D-0102 write-lane circuit breaker (drill chain link 1)
+
+Branch `build/d0102-breaker`, commit `3ff325f3e97fd0f17d1244a6318d198ab17e7e98`, pushed with the deploy key and verified by `ls-remote github build/d0102-breaker` under the same key (same sha). All new files are under `lanes/breaker/`.
+
+## Inventory (lanes/breaker/INVENTORY.md; drives registry.json)
+All owners: Milton, escalation Tyler.
+- `shared-knowledge-git` (shared-knowledge git pushes): release-watch push lane
+- `linear-projection` (Linear projection writes): Linear projection lane
+- `shared-staging-vm110`: **VM 110 powered off.** Recorded as `lifecycle: powered-off`, no lanes, no live dependency, never probed or written.
+- `matrix-posts`, `registrar-writes`: registered, no adopter in this build (follow-on)
+- `fixture-dependency`: acceptance fixture only
+- Noticed but not in the dispatch list: the langgraph build driver's GitHub branch push/PR path (`lanes/langgraph/lg_lane/build_adapters.py`). Not registered; flagged as a follow-on candidate.
+
+## Module API and state file
+`lanes/breaker/write_breaker.py` (stdlib, py>=3.9): `Breaker.check / guarded_write / record_failure / record_success / canary / human_flip / state`; `WriteRefused` cites the breaker. CLI `lanes/breaker/bin/breaker` (`check` exits 3 on refusal). N=3 from `registry.json`. stop-writing refuses writes locally only; nothing in the module gates reads, drafts or compiles. Re-enable only by clean canary or human flip, never on a timer (a test advances the clock 10 days and it stays stopped). Unknown dependencies fail closed.
+State file: `$AGENT_MESH_BREAKER_STATE`, default `~/.agent-mesh/breaker/state.json`, kind `ahp-write-breaker-state/0`, one entry per dependency (state, consecutive_failures, last_flip_time, reason, owner, escalation, room, lifecycle). Flock-guarded, atomic writes. The default path is not yet published to the coordinator board; the board must be pointed at it (or the env var set where the lanes run).
+Notify: **no existing build-terminal/notify surface in this repo** (only the gate-router's separate effect transports), so the fallback applies: every flip/re-enable is appended to the state file's `notifications` AND emitted to a configurable command (`AGENT_MESH_BREAKER_NOTIFY_CMD`, event JSON on stdin) and/or ntfy URL (`AGENT_MESH_BREAKER_NTFY_URL`). The live command/ntfy/room target is configuration and is **not set up**. The `room` fields in registry.json are `owning-room:*` placeholders.
+
+## Adopter wiring
+- release-watch push lane: **external half named.** No release-watch code exists in this repo. In-repo half: `adopters.release_watch_push` over `shared-knowledge-git`. Follow-on, home = wherever the lane runs: call `bin/breaker check shared-knowledge-git` before the push and `record-success`/`record-failure` after (or import `adopters`).
+- Linear projection lane: **external half named.** No Linear client in this repo. In-repo half: `adopters.linear_projection_write` over `linear-projection`. Same follow-on in the lane's home.
+Neither lane's code was edited or flipped. I did not find their home, so it is unnamed beyond "where the lane runs"; Milton or the coordinator needs to say where.
+
+## Fixture output (`python3 -m unittest discover -s lanes/breaker/tests -v`)
+```
+FIXTURE write 1 failed -> state=closed consecutive_failures=1
+FIXTURE write 2 failed -> state=closed consecutive_failures=2
+FIXTURE write 3 failed -> state=stop-writing consecutive_failures=3
+FIXTURE FLIP fixture-dependency -> stop-writing (3 consecutive write failures; last: ConnectionError: fixture dependency down)
+FIXTURE write 4 REFUSED LOCALLY: write refused locally: circuit breaker for 'fixture-dependency' is stop-writing since ... ; re-enable only by a clean canary or a human flip (owner milton, escalation tyler)
+FIXTURE CANARY clean -> state=closed consecutive_failures=0 reason=clean canary write
+FIXTURE HUMAN FLIP -> state=closed reason=human flip by milton: dependency fixed
+```
+The test also asserts the 4th write never reached the fixture dependency, a failed canary keeps it stopped, and the flip/re-enable notifications were recorded and delivered to the command.
+
+## Test counts
+- Breaker suite: 11 tests, 0 failures (python 3.9.6, system python3).
+- Full repo `npm test` (after `npm ci --prefix mcp-servers/agent-mesh`; it was not installed): root doc tests 431 (426 pass, 5 not counted as pass, 0 fail), server suite 2589 (2586 pass, 0 fail); exit 0. The breaker's Python tests are not part of `npm test`; they run by the command above.
+EOF
+head -1 /Users/tylermorita/ahpd-spike/work/d0102-breaker/DONE-D0102.md
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/0055e27a-47ed-4fe7-a25e-262c1eee7ab9 --gate toolu_01PSSQygg4w48m9eoTNUuqqi (keyed ticket)
