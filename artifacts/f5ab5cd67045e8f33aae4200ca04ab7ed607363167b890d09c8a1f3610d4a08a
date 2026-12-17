@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-bf6bb92207cf",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01EpKjjPVs7Zix9Y6U1ZqPMP",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2c976643-cd82-4d30-b817-7e055127f866"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: -",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\np=\"traceview/tests/test_s1_feed_intake.py\"\ns=open(p).read()\ns=s.replace(\"39 - 1 - 13)         # minus CONVENED/CLOSED (rooms group) and the 13 null-at holes... see holes test\",\"39 - 2 - 13)  # minus CONVENED+CLOSED (rooms group) and the 13 null-at holes\")\nopen(p,\"w\").write(s)\nEOF\npython3 -m unittest traceview.tests.test_s1_feed_intake 2>&1 | tail -4; python3 -m unittest discover -s traceview/tests 2>&1 | tail -4",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\np=\"traceview/tests/test_s1_feed_intake.py\"\ns=open(p).read()\ns=s.replace(\"39 - 1 - 13)         # minus CONVENED/CLOSED (rooms group) and the 13 null-at holes... see holes test\",\"39 - 2 - 13)  # minus CONVENED+CLOSED (rooms group) and the 13 null-at holes\")\nopen(p,\"w\").write(s)\nEOF\npython3 -m unittest traceview.tests.test_s1_feed_intake 2>&1 | tail -4; python3 -m unittest discover -s traceview/tests 2>&1 | tail -4",
+  "escalated_at": "2026-12-17T16:29:34.912Z",
+  "due": "2026-12-17T16:29:36.800Z",
+  "fired_at": "2026-12-17T16:29:36.803Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 gate toolu_01EpKjjPVs7Zix9Y6U1ZqPMP (tool-confirmation) turn 2c976643-cd82-4d30-b817-7e055127f866. opened 2026-12-17T16:29:34.912Z (1s ago). why uncovered: command not in envelope: -. exact gate text:\npython3 - <<'EOF'\np=\"traceview/tests/test_s1_feed_intake.py\"\ns=open(p).read()\ns=s.replace(\"39 - 1 - 13)         # minus CONVENED/CLOSED (rooms group) and the 13 null-at holes... see holes test\",\"39 - 2 - 13)  # minus CONVENED+CLOSED (rooms group) and the 13 null-at holes\")\nopen(p,\"w\").write(s)\nEOF\npython3 -m unittest traceview.tests.test_s1_feed_intake 2>&1 | tail -4; python3 -m unittest discover -s traceview/tests 2>&1 | tail -4\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 --gate toolu_01EpKjjPVs7Zix9Y6U1ZqPMP (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01EpKjjPVs7Zix9Y6U1ZqPMP",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 --gate toolu_01EpKjjPVs7Zix9Y6U1ZqPMP"
+    }
+  ]
+}
