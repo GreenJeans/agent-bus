@@ -1,0 +1,36 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe gate toolu_01UHMSsToGZfKBgNGB9y2YRB (tool-confirmation) turn a2b527bb-8164-4a6a-8435-8979faa8377b. opened 2026-12-16T23:18:00.472Z (1s ago). why uncovered: forbidden: launchctl. exact gate text:
+cd mcp-servers/agent-mesh && mkdir -p rooms/advancement && cat > rooms/advancement/com.greenjeans.room-advance.plist <<'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- The advancement watcher (orchestrator offload item 1; src/room-advance.ts). Template: install under ~/Library/LaunchAgents at
+     deploy (merge lane), with the three @...@ paths filled in: the installed server's dist/, the convene records root the rooms are
+     instantiated into, and a state dir of its own. Start: launchctl bootstrap gui/$(id -u) <plist>. Stop: launchctl bootout
+     gui/$(id -u)/com.greenjeans.room-advance (SIGTERM: the pass in flight finishes, the pid file is removed, exit 0). Outside launchd:
+     node dist/room-advance.js run ... / node dist/room-advance.js stop --state-dir <dir>. KeepAlive is SuccessfulExit=false: a
+     clean stop stays stopped. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.greenjeans.room-advance</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/homebrew/bin/node</string>
+    <string>@DIST@/room-advance.js</string>
+    <string>run</string>
+    <string>--records-root</string>
+    <string>@RECORDS_ROOT@</string>
+    <string>--state-dir</string>
+    <string>@STATE_DIR@</string>
+    <string>--poll-ms</string>
+    <string>1000</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict><key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string></dict>
+  <key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>
+  <key>RunAtLoad</key><true/>
+  <key>StandardOutPath</key><string>@STATE_DIR@/room-advance.out.log</string>
+  <key>StandardErrorPath</key><string>@STATE_DIR@/room-advance.err.log</string>
+</dict>
+</plist>
+EOF
+plutil -lint rooms/advancement/com.greenjeans.room-advance.plist
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe --gate toolu_01UHMSsToGZfKBgNGB9y2YRB (keyed ticket)

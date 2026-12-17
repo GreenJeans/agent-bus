@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-6713c5361631",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01UHMSsToGZfKBgNGB9y2YRB",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "a2b527bb-8164-4a6a-8435-8979faa8377b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: launchctl",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd mcp-servers/agent-mesh && mkdir -p rooms/advancement && cat > rooms/advancement/com.greenjeans.room-advance.plist <<'EOF'\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<!-- The advancement watcher (orchestrator offload item 1; src/room-advance.ts). Template: install under ~/Library/LaunchAgents at\n     deploy (merge lane), with the three @...@ paths filled in: the installed server's dist/, the convene records root the rooms are\n     instantiated into, and a state dir of its own. Start: launchctl bootstrap gui/$(id -u) <plist>. Stop: launchctl bootout\n     gui/$(id -u)/com.greenjeans.room-advance (SIGTERM: the pass in flight finishes, the pid file is removed, exit 0). Outside launchd:\n     node dist/room-advance.js run ... / node dist/room-advance.js stop --state-dir <dir>. KeepAlive is SuccessfulExit=false: a\n     clean stop stays stopped. -->\n<plist version=\"1.0\">\n<dict>\n  <key>Label</key><string>com.greenjeans.room-advance</string>\n  <key>ProgramArguments</key>\n  <array>\n    <string>/opt/homebrew/bin/node</string>\n    <string>@DIST@/room-advance.js</string>\n    <string>run</string>\n    <string>--records-root</string>\n    <string>@RECORDS_ROOT@</string>\n    <string>--state-dir</string>\n    <string>@STATE_DIR@</string>\n    <string>--poll-ms</string>\n    <string>1000</string>\n  </array>\n  <key>EnvironmentVariables</key>\n  <dict><key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string></dict>\n  <key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>\n  <key>RunAtLoad</key><true/>\n  <key>StandardOutPath</key><string>@STATE_DIR@/room-advance.out.log</string>\n  <key>StandardErrorPath</key><string>@STATE_DIR@/room-advance.err.log</string>\n</dict>\n</plist>\nEOF\nplutil -lint rooms/advancement/com.greenjeans.room-advance.plist",
+  "gate_text_truncated": false,
+  "command_shape": "cd mcp-servers/agent-mesh && mkdir -p rooms/advancement && cat > rooms/advancement/com.greenjeans.room-advance.plist <<'EOF'\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<!-- The advancement watcher (orchestrator offload item 1; src/room-advance.ts). Template: install under ~/Library/LaunchAgents at\n     deploy (merge lane), with the three @...@ paths filled in: the installed server's dist/, the convene records root the rooms are\n     instantiated into, and a state dir of its own. Start: launchctl bootstrap gui/$(id -u) <plist>. Stop: launchctl bootout\n     gui/$(id -u)/com.greenjeans.room-advance (SIGTERM: the pass in flight finishes, the pid file is removed, exit 0). Outside launchd:\n     node dist/room-advance.js run ... / node dist/room-advance.js stop --state-dir <dir>. KeepAlive is SuccessfulExit=false: a\n     clean stop stays stopped. -->\n<plist version=\"1.0\">\n<dict>\n  <key>Label</key><string>com.greenjeans.room-advance</string>\n  <key>ProgramArguments</key>\n  <array>\n    <string>/opt/homebrew/bin/node</string>\n    <string>@DIST@/room-advance.js</string>\n    <string>run</string>\n    <string>--records-root</string>\n    <string>@RECORDS_ROOT@</string>\n    <string>--state-dir</string>\n    <string>@STATE_DIR@</string>\n    <string>--poll-ms</string>\n    <string>1000</string>\n  </array>\n  <key>EnvironmentVariables</key>\n  <dict><key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string></dict>\n  <key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>\n  <key>RunAtLoad</key><true/>\n  <key>StandardOutPath</key><string>@STATE_DIR@/room-advance.out.log</string>\n  <key>StandardErrorPath</key><string>@STATE_DIR@/room-advance.err.log</string>\n</dict>\n</plist>\nEOF\nplutil -lint rooms/advancement/com.greenjeans.room-advance.plist",
+  "escalated_at": "2026-12-16T23:18:00.472Z",
+  "due": "2026-12-16T23:18:02.337Z",
+  "fired_at": "2026-12-16T23:18:02.338Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe gate toolu_01UHMSsToGZfKBgNGB9y2YRB (tool-confirmation) turn a2b527bb-8164-4a6a-8435-8979faa8377b. opened 2026-12-16T23:18:00.472Z (1s ago). why uncovered: forbidden: launchctl. exact gate text:\ncd mcp-servers/agent-mesh && mkdir -p rooms/advancement && cat > rooms/advancement/com.greenjeans.room-advance.plist <<'EOF'\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<!-- The advancement watcher (orchestrator offload item 1; src/room-advance.ts). Template: install under ~/Library/LaunchAgents at\n     deploy (merge lane), with the three @...@ paths filled in: the installed server's dist/, the convene records root the rooms are\n     instantiated into, and a state dir of its own. Start: launchctl bootstrap gui/$(id -u) <plist>. Stop: launchctl bootout\n     gui/$(id -u)/com.greenjeans.room-advance (SIGTERM: the pass in flight finishes, the pid file is removed, exit 0). Outside launchd:\n     node dist/room-advance.js run ... / node dist/room-advance.js stop --state-dir <dir>. KeepAlive is SuccessfulExit=false: a\n     clean stop stays stopped. -->\n<plist version=\"1.0\">\n<dict>\n  <key>Label</key><string>com.greenjeans.room-advance</string>\n  <key>ProgramArguments</key>\n  <array>\n    <string>/opt/homebrew/bin/node</string>\n    <string>@DIST@/room-advance.js</string>\n    <string>run</string>\n    <string>--records-root</string>\n    <string>@RECORDS_ROOT@</string>\n    <string>--state-dir</string>\n    <string>@STATE_DIR@</string>\n    <string>--poll-ms</string>\n    <string>1000</string>\n  </array>\n  <key>EnvironmentVariables</key>\n  <dict><key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string></dict>\n  <key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>\n  <key>RunAtLoad</key><true/>\n  <key>StandardOutPath</key><string>@STATE_DIR@/room-advance.out.log</string>\n  <key>StandardErrorPath</key><string>@STATE_DIR@/room-advance.err.log</string>\n</dict>\n</plist>\nEOF\nplutil -lint rooms/advancement/com.greenjeans.room-advance.plist\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe --gate toolu_01UHMSsToGZfKBgNGB9y2YRB (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
