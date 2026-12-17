@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-158f16aced31",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322",
+    "turnId": "7ba0f533-dcb2-4682-bc16-edb7650eab65",
+    "gateId": "toolu_01XhmbBfZPEzFQDhfwXjzhyJ",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "W=/Users/tylermorita/ahpd-spike/work/s0-replay; rm -rf \"$W/scratch/emit-obsleg 8811-run1.log\" \"$W/scratch/emit-rubric 8812-run1.log\" \"$W/scratch/state-obsleg 8811\" \"$W/scratch/state-rubric 8812\" $W/scratch/state-obsleg $W/scratch/state-rubric\n$W/replay.sh rubric 8812 run1\nfor n in obsleg rubric; do echo $n before2: $(wc -l < $W/scratch/recv-$n/feed.jsonl) $(shasum -a 256 < $W/scratch/recv-$n/feed.jsonl); done\n# second replay: fresh tailer state (no acked cache) into same receiver\n$W/replay.sh ob",
+  "escalated_at": "2026-12-17T12:00:21.608Z",
+  "due": "2026-12-17T12:05:21.608Z",
+  "fired_at": "2026-12-17T12:05:21.610Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01XhmbBfZPEzFQDhfwXjzhyJ (tool-confirmation) on ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 turn 7ba0f533-dcb2-4682-bc16-edb7650eab65. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-158f16aced31 --by <hand>. command: W=/Users/tylermorita/ahpd-spike/work/s0-replay; rm -rf \"$W/scratch/emit-obsleg 8811-run1.log\" \"$W/scratch/emit-rubric 8812-run1.log\" \"$W/scratch/state-obsleg 8811\" \"$W/scratch/state-rubric 8812\" $W/sc",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
