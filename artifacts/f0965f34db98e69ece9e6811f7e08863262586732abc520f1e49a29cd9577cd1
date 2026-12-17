@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-51dedb3d5c0f",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "turnId": "193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2",
+    "gateId": "toolu_01A5wYgAWPfg9oL1Xmjr4AUs",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "mkdir -p scenarios/owed && cat > scenarios/owed/seat-registry.json <<'EOF'\n{\n \"_note\": \"F-TV-22 e2e fixture (SYNTHETIC, seat-registry/0 schema): wren is a registration whose only live evidence is a pending routine wake (the F-TV-19 pass's wren-keel case); kite is an active registry seat with no wake. Timestamps are fixed, so under a real clock both read as registrations past the motion window.\",\n \"kind\": \"seat-registry/0\",\n \"seats\": [\n  {\n   \"id\": \"wren\",\n   \"name\": \"Wren\",\n   \"charterPath\": \"/s",
+  "escalated_at": "2026-12-16T23:29:19.153Z",
+  "due": "2026-12-16T23:29:19.153Z",
+  "fired_at": "2026-12-16T23:29:19.271Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01A5wYgAWPfg9oL1Xmjr4AUs (tool-confirmation) on ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-51dedb3d5c0f --by <hand>. command: mkdir -p scenarios/owed && cat > scenarios/owed/seat-registry.json <<'EOF'\n{\n \"_note\": \"F-TV-22 e2e fixture (SYNTHETIC, seat-registry/0 schema): wren is a registration whose only live evidence is a pe",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
