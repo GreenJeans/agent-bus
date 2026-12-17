@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_013dM8jkZx3C3Ubhdi1B8uNt (tool-confirmation) turn 5c53f1f2-c35e-4cd0-b3a0-0c392197622e. opened 2026-12-16T23:59:47.135Z (2s ago). why uncovered: forbidden: sed -i. exact gate text:\ngit -C agent-mesh rev-parse --short lane/strict && sed -i '' 's/- `lane\\/strict` (`9d85a45`, local only) is superseded by `bc0f7c8`./- `lane\\/strict` (local only; `9d85a45` plus the seam-fix commit `3d302cd`) is superseded by `bc0f7c8`./' DONE-MERGE-TV14.md && tail -1 DONE-MERGE-TV14.md && head -c 60 DONE-MERGE-TV14.md\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_013dM8jkZx3C3Ubhdi1B8uNt (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-361ee22dd97a",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T23:59:47.135Z",
+  "due": "2026-12-16T23:59:49.722Z",
+  "fired_at": "2026-12-16T23:59:49.723Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_013dM8jkZx3C3Ubhdi1B8uNt",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "5c53f1f2-c35e-4cd0-b3a0-0c392197622e"
+  },
+  "question": "Answer this uncovered gate? toolu_013dM8jkZx3C3Ubhdi1B8uNt",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_013dM8jkZx3C3Ubhdi1B8uNt"
+    }
+  ]
+}
