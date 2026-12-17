@@ -1,0 +1,53 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 gate toolu_0189JWySH5HCQABi1M9cFZZU (tool-confirmation) turn de3ee790-1ea3-4380-82ed-bad6ff801033. opened 2026-12-17T14:46:04.187Z (6s ago). why uncovered: command not in envelope: def. exact gate text:
+python3 - <<'EOF'
+p='tests/room-budget.test.mjs'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1, a
+    s=s.replace(a,b)
+rep("""import { collectTurnSamples, computeBudget, quantile, turnStats } from '../dist/room-budget.js';""","""import { collectTurnSamples, computeBudget, quantile, turnStats } from '../dist/room-budget.js';
+import { STAMP_SOURCES } from '../dist/convene-timing.js';""")
+rep("""/** A fixture convene record whose timing rows have the given dispatched -> landed durations (seconds); null = not landed. */
+function histRoom(root, corr, durations, { state = 'CLOSED', start = T0 } = {}) {""","""const MACHINE = { dispatched_at: STAMP_SOURCES.instantiatorDispatch, started_at: null, landed_at: STAMP_SOURCES.instantiatorLanded, gate_wait_secs: null };
+const WATCHER = { dispatched_at: STAMP_SOURCES.watcherDispatched, started_at: null, landed_at: STAMP_SOURCES.watcherLanded, gate_wait_secs: null };
+const HAND = { dispatched_at: STAMP_SOURCES.cliDispatched, started_at: null, landed_at: STAMP_SOURCES.cliLanded, gate_wait_secs: null };
+
+/** A fixture convene record whose timing rows have the given dispatched -> landed durations (seconds); null = not landed.
+ *  `sources`: one sources object for every row, or an array (one per row). Default: the instantiator's (machine-stamped). */
+function histRoom(root, corr, durations, { state = 'CLOSED', start = T0, sources = MACHINE } = {}) {""")
+rep("""gate_wait_secs: null, sources: {} };""","""gate_wait_secs: null, sources: Array.isArray(sources) ? sources[i] : sources };""")
+s=s.rstrip()+"""
+
+test('RB-7 (ruling #407) the stats population is MACHINE-STAMPED turns only: a mixed record samples its instantiator/watcher rows and counts its hand-stamped rows out; an all-hand-stamped root is n=0, low-n, null budget; the basis names the filter', () => {
+  const root = tmp('rb-filter-');
+  // mixed: 3 machine (instantiator), 2 watcher, 3 hand-stamped (room-cli turn without --by) — the hand rows are huge (coordinator latency)
+  histRoom(root, 'room-mixed', [70, 80, 90, 3600, 5000, 100, 110, 4000], { sources: [MACHINE, MACHINE, MACHINE, HAND, HAND, WATCHER, WATCHER, HAND] });
+  // a row with a machine dispatch and a hand landing is NOT machine-stamped (both stamps must come from machinery)
+  histRoom(root, 'room-half', [60], { sources: [{ ...MACHINE, landed_at: STAMP_SOURCES.cliLanded }] });
+  const c = collectTurnSamples(root);
+  assert.deepEqual(c.samples.map((x) => x.secs).sort((a, b) => a - b), [70, 80, 90, 100, 110]);
+  assert.equal(c.excludedHandStamped, 4);
+  const now = () => new Date('2026-12-17T00:00:00.000Z');
+  const b = computeBudget({ recordsRoot: root, convenedAt: '2026-12-17T00:00:00.000Z', turns: 5, turnsSource: 'test', now });
+  // type-7 over [70,80,90,100,110]: median 90; p90 rank 3.6 -> 100 + 0.6*10 = 106
+  assert.deepEqual([b.n, b.median_s, b.p90_s, b.budget_s, b.mark], [5, 90, 106, 5 * (106 + 60) * 2, null]);
+  assert.equal(b.basis.stamp_filter, 'machine-only');
+  assert.equal(b.basis.excluded_hand_stamped, 4);
+  // all hand-stamped: no machine sample -> n 0, low-n, no p90, budget and deadline null (the existing empty-history rule), reason named
+  const hand = tmp('rb-hand-');
+  histRoom(hand, 'room-hand', [700, 3600, 5700], { sources: HAND });
+  const h = computeBudget({ recordsRoot: hand, convenedAt: '2026-12-17T00:00:00.000Z', turns: 5, turnsSource: 'test', now });
+  assert.deepEqual([h.n, h.median_s, h.p90_s, h.budget_s, h.deadline, h.mark, h.basis.excluded_hand_stamped], [0, null, null, null, null, 'low-n', 3]);
+  assert.match(h.note, /no completed machine-stamped turns .*3 hand-stamped excluded/);
+  // few machine samples beside many hand ones: the stats are used, marked low-n (n counts machine samples only)
+  histRoom(hand, 'room-two-machine', [75, 85], { sources: MACHINE });
+  const l = computeBudget({ recordsRoot: hand, convenedAt: '2026-12-17T00:00:00.000Z', turns: 5, turnsSource: 'test', now });
+  assert.deepEqual([l.n, l.median_s, l.p90_s, l.mark], [2, 80, 84, 'low-n']);
+  assert.equal(l.budget_s, 5 * (84 + 60) * 2);
+});
+"""
+open(p,'w').write(s)
+EOF
+export PATH=/opt/homebrew/bin:$PATH; node --test tests/room-budget.test.mjs 2>&1 | grep -E '^(✔|✖)|^ℹ (pass|fail)' 
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_0189JWySH5HCQABi1M9cFZZU (keyed ticket)
