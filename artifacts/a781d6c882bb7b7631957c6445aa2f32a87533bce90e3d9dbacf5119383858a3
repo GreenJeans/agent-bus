@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-c0f7ad089d22",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a",
+    "turnId": "eed740e7-5aec-44cd-9d90-1e409ae7d8ee",
+    "gateId": "toolu_01LQExohS5M5b2k81YdCpSKk",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/fix-d0082/runs/fb1 && P2=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/d0101-full-reverify/packet; shasum -a 256 fb1-*.json $P2/fb1-fixtures-*.json | cut -c1-20,66-; wc -c fb1-d0082era-with-facts.json; cmp fb1-d0082era-with-facts.json $P2/fb1-fixtures-before.json && echo IDENTICAL-to-d0101-before; diff <(python3 -I -c 'import json,sys;print(json.dumps(json.load(open(sys.argv[1])),sort_keys=True,indent=1))' fb1-d0082era-with-facts.json) <(python3 -I -c '",
+  "escalated_at": "2026-12-17T12:41:03.034Z",
+  "due": "2026-12-17T12:41:03.034Z",
+  "fired_at": "2026-12-17T12:41:03.209Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01LQExohS5M5b2k81YdCpSKk (tool-confirmation) on ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a turn eed740e7-5aec-44cd-9d90-1e409ae7d8ee. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-c0f7ad089d22 --by <hand>. command: cd ~/ahpd-spike/work/fix-d0082/runs/fb1 && P2=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/d0101-full-reverify/packet; shasum -a 256 fb1-*.json $P2/fb1-fixtures-*.json | cut -c1",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
