@@ -1,0 +1,27 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01DJyiv9ePB6QemVhNm78HPZ (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T16:53:30.541Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:
+cd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'
+p="coordinator-board.py"
+s=open(p).read()
+old='''def _source_status(view, inputs, census):
+    reg, inv, led = inputs["registry"], inputs["inventory"], inputs["ledger"]'''
+new='''def _source_status(view, inputs, census):
+    import provenance_alias as pa
+    reg, inv, led = inputs["registry"], inputs["inventory"], inputs["ledger"]'''
+assert old in s; s=s.replace(old,new)
+old='''        inv["path"], ", ".join(sorted(set(inv["entries"]) & set(
+            __import__("provenance_alias").INVENTORY_ENTRY.values()))) or "none",'''
+new='''        inv["path"], ", ".join(sorted(set(inv["entries"]) & set(
+            pa.INVENTORY_ENTRY.values()))) or "none",'''
+assert old in s; s=s.replace(old,new)
+assert "import base64\n" in s; s=s.replace("import base64\n","",1)
+i=s.index('SEATS = {"sage"'); j=s.index("\n\n",i)
+print(s[i:j]); s=s[:i].rstrip("\n")+"\n"+s[j:]
+old='''blocked-on-input census (blocked-census.py), seat states (OpenBot:
+latest run per seat + anything running now), open dispatches'''
+new='''blocked-on-input census (blocked-census.py), live convenings + function
+states (the convenings collector's cache; #395 no standing seats), open dispatches'''
+assert old in s; s=s.replace(old,new)
+open(p,"w").write(s)
+EOF
+sed -n 48,60p coordinator-board.py; python3 -c "import ast;ast.parse(open('/Users/tylermorita/repos/cb-seats-live-convenings/coordinator-board.py').read())" && echo PARSE-OK
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01DJyiv9ePB6QemVhNm78HPZ (keyed ticket)

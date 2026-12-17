@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-5aab95a3ce69",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01DJyiv9ePB6QemVhNm78HPZ",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'\np=\"coordinator-board.py\"\ns=open(p).read()\nold='''def _source_status(view, inputs, census):\n    reg, inv, led = inputs[\"registry\"], inputs[\"inventory\"], inputs[\"ledger\"]'''\nnew='''def _source_status(view, inputs, census):\n    import provenance_alias as pa\n    reg, inv, led = inputs[\"registry\"], inputs[\"inventory\"], inputs[\"ledger\"]'''\nassert old in s; s=s.replace(old,new)\nold='''        inv[\"path\"], \", \".join(sorted(set(inv[\"entries\"]) & set(\n            __import__(\"provenance_alias\").INVENTORY_ENTRY.values()))) or \"none\",'''\nnew='''        inv[\"path\"], \", \".join(sorted(set(inv[\"entries\"]) & set(\n            pa.INVENTORY_ENTRY.values()))) or \"none\",'''\nassert old in s; s=s.replace(old,new)\nassert \"import base64\\n\" in s; s=s.replace(\"import base64\\n\",\"\",1)\ni=s.index('SEATS = {\"sage\"'); j=s.index(\"\\n\\n\",i)\nprint(s[i:j]); s=s[:i].rstrip(\"\\n\")+\"\\n\"+s[j:]\nold='''blocked-on-input census (blocked-census.py), seat states (OpenBot:\nlatest run per seat + anything running now), open dispatches'''\nnew='''blocked-on-input census (blocked-census.py), live convenings + function\nstates (the convenings collector's cache; #395 no standing seats), open dispatches'''\nassert old in s; s=s.replace(old,new)\nopen(p,\"w\").write(s)\nEOF\nsed -n 48,60p coordinator-board.py; python3 -c \"import ast;ast.parse(open('/Users/tylermorita/repos/cb-seats-live-convenings/coordinator-board.py').read())\" && echo PARSE-OK",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'\np=\"coordinator-board.py\"\ns=open(p).read()\nold='''def _source_status(view, inputs, census):\n    reg, inv, led = inputs[\"registry\"], inputs[\"inventory\"], inputs[\"ledger\"]'''\nnew='''def _source_status(view, inputs, census):\n    import provenance_alias as pa\n    reg, inv, led = inputs[\"registry\"], inputs[\"inventory\"], inputs[\"ledger\"]'''\nassert old in s; s=s.replace(old,new)\nold='''        inv[\"path\"], \", \".join(sorted(set(inv[\"entries\"]) & set(\n            __import__(\"provenance_alias\").INVENTORY_ENTRY.values()))) or \"none\",'''\nnew='''        inv[\"path\"], \", \".join(sorted(set(inv[\"entries\"]) & set(\n            pa.INVENTORY_ENTRY.values()))) or \"none\",'''\nassert old in s; s=s.replace(old,new)\nassert \"import base64\\n\" in s; s=s.replace(\"import base64\\n\",\"\",1)\ni=s.index('SEATS = {\"sage\"'); j=s.index(\"\\n\\n\",i)\nprint(s[i:j]); s=s[:i].rstrip(\"\\n\")+\"\\n\"+s[j:]\nold='''blocked-on-input census (blocked-census.py), seat states (OpenBot:\nlatest run per seat + anything running now), open dispatches'''\nnew='''blocked-on-input census (blocked-census.py), live convenings + function\nstates (the convenings collector's cache; #395 no standing seats), open dispatches'''\nassert old in s; s=s.replace(old,new)\nopen(p,\"w\").write(s)\nEOF\nsed -n 48,60p coordinator-board.py; python3 -c \"import ast;ast.parse(open('/Users/tylermorita/repos/cb-seats-live-convenings/coordinator-board.py').read())\" && echo PARSE-OK",
+  "escalated_at": "2026-12-17T16:53:30.541Z",
+  "due": "2026-12-17T16:53:32.379Z",
+  "fired_at": "2026-12-17T16:53:32.383Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01DJyiv9ePB6QemVhNm78HPZ (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T16:53:30.541Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'\np=\"coordinator-board.py\"\ns=open(p).read()\nold='''def _source_status(view, inputs, census):\n    reg, inv, led = inputs[\"registry\"], inputs[\"inventory\"], inputs[\"ledger\"]'''\nnew='''def _source_status(view, inputs, census):\n    import provenance_alias as pa\n    reg, inv, led = inputs[\"registry\"], inputs[\"inventory\"], inputs[\"ledger\"]'''\nassert old in s; s=s.replace(old,new)\nold='''        inv[\"path\"], \", \".join(sorted(set(inv[\"entries\"]) & set(\n            __import__(\"provenance_alias\").INVENTORY_ENTRY.values()))) or \"none\",'''\nnew='''        inv[\"path\"], \", \".join(sorted(set(inv[\"entries\"]) & set(\n            pa.INVENTORY_ENTRY.values()))) or \"none\",'''\nassert old in s; s=s.replace(old,new)\nassert \"import base64\\n\" in s; s=s.replace(\"import base64\\n\",\"\",1)\ni=s.index('SEATS = {\"sage\"'); j=s.index(\"\\n\\n\",i)\nprint(s[i:j]); s=s[:i].rstrip(\"\\n\")+\"\\n\"+s[j:]\nold='''blocked-on-input census (blocked-census.py), seat states (OpenBot:\nlatest run per seat + anything running now), open dispatches'''\nnew='''blocked-on-input census (blocked-census.py), live convenings + function\nstates (the convenings collector's cache; #395 no standing seats), open dispatches'''\nassert old in s; s=s.replace(old,new)\nopen(p,\"w\").write(s)\nEOF\nsed -n 48,60p coordinator-board.py; python3 -c \"import ast;ast.parse(open('/Users/tylermorita/repos/cb-seats-live-convenings/coordinator-board.py').read())\" && echo PARSE-OK\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01DJyiv9ePB6QemVhNm78HPZ (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
