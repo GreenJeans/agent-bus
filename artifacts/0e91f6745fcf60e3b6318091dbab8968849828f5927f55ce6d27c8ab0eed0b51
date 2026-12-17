@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-7eb977530471",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95",
+    "turnId": "0a807307-fb37-4593-b505-6c3265e2e63c",
+    "gateId": "toolu_017G839BWyxhLk7jn1UnYhSx",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "sed -n 1955,2000p traceview/skin.py; sed -n 1320,1370p traceview/skin.py; python3 -c \"\nimport json;d=json.load(open('../../tv24-fix/evidence/live-entities-before.json'))\nprint(d.keys()); \nfor s in d['sources']: print(s['name'], len(s.get('notes') or []), s.get('rejected') and len(s['rejected']))\nsh=[s for s in d['sources'] if s['name']=='seat_host'][0]; print(json.dumps(sh,indent=1)[:3000])\"",
+  "escalated_at": "2026-12-17T04:56:25.231Z",
+  "due": "2026-12-17T05:01:25.231Z",
+  "fired_at": "2026-12-17T05:01:25.233Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_017G839BWyxhLk7jn1UnYhSx (tool-confirmation) on ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 turn 0a807307-fb37-4593-b505-6c3265e2e63c. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-7eb977530471 --by <hand>. command: sed -n 1955,2000p traceview/skin.py; sed -n 1320,1370p traceview/skin.py; python3 -c \"\nimport json;d=json.load(open('../../tv24-fix/evidence/live-entities-before.json'))\nprint(d.keys()); \nfor s in d['",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
