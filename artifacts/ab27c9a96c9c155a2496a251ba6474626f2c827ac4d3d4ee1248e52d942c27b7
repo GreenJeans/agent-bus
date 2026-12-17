@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-e9f846a531ed",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_015PAip2YnJpfp4R3U9zQmgK",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0a807307-fb37-4593-b505-6c3265e2e63c"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/tv25-fix && python3 -c \"\nimport json;d=json.load(open('../tv24-fix/evidence/live-entities-before.json'))\nprint(d['generated_at'])\nfor e in d['entities']:\n  m=e.get('manifest') or (e.get('properties') or {}).get('manifest')\n  if e['kind']=='agent': print(e['entity'], e['state'], list(e.keys())[:40]); break\n\"",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/tv25-fix && python3 -c \"\nimport json;d=json.load(open('../tv24-fix/evidence/live-entities-before.json'))\nprint(d['generated_at'])\nfor e in d['entities']:\n  m=e.get('manifest') or (e.get('properties') or {}).get('manifest')\n  if e['kind']=='agent': print(e['entity'], e['state'], list(e.keys())[:40]); break\n\"",
+  "escalated_at": "2026-12-17T06:23:25.257Z",
+  "due": "2026-12-17T06:23:26.670Z",
+  "fired_at": "2026-12-17T06:23:26.672Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 gate toolu_015PAip2YnJpfp4R3U9zQmgK (tool-confirmation) turn 0a807307-fb37-4593-b505-6c3265e2e63c. opened 2026-12-17T06:23:25.257Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/tv25-fix && python3 -c \"\nimport json;d=json.load(open('../tv24-fix/evidence/live-entities-before.json'))\nprint(d['generated_at'])\nfor e in d['entities']:\n  m=e.get('manifest') or (e.get('properties') or {}).get('manifest')\n  if e['kind']=='agent': print(e['entity'], e['state'], list(e.keys())[:40]); break\n\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 --gate toolu_015PAip2YnJpfp4R3U9zQmgK (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_015PAip2YnJpfp4R3U9zQmgK",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 --gate toolu_015PAip2YnJpfp4R3U9zQmgK"
+    }
+  ]
+}
