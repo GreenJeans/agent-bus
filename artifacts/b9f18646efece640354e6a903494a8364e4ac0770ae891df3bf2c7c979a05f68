@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-1c37fb4c8e49",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01YDpZNNrC8R8st4Wwe9CakP",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6afea647-bc1c-4c7e-93ae-2049914b5469"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "F=traceview/tests/fixtures/tv15/gate-contract-doc.json; cp $F /tmp/tv22-fixture-automerged.json; (cd traceview/tests && python3 -c 'import tv15_docs; tv15_docs.write_fixture()') && echo vs-automerge: && diff /tmp/tv22-fixture-automerged.json $F | head -20; echo vs-main:; git diff --stat bc0f7c8 -- $F; git diff --stat 184ff4b -- $F; git diff 184ff4b -- $F | grep '^[-+]' | grep -v '^+++\\|^---' | sort | uniq -c | sort -rn | head -20",
+  "gate_text_truncated": false,
+  "command_shape": "F=traceview/tests/fixtures/tv15/gate-contract-doc.json; cp $F /tmp/tv22-fixture-automerged.json; (cd traceview/tests && python3 -c 'import tv15_docs; tv15_docs.write_fixture()') && echo vs-automerge: && diff /tmp/tv22-fixture-automerged.json $F | head -20; echo vs-main:; git diff --stat bc0f7c8 -- $F; git diff --stat 184ff4b -- $F; git diff 184ff4b -- $F | grep '^[-+]' | grep -v '^+++\\|^---' | sort | uniq -c | sort -rn | head -20",
+  "escalated_at": "2026-12-17T00:14:30.274Z",
+  "due": "2026-12-17T00:14:31.713Z",
+  "fired_at": "2026-12-17T00:14:31.715Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a gate toolu_01YDpZNNrC8R8st4Wwe9CakP (tool-confirmation) turn 6afea647-bc1c-4c7e-93ae-2049914b5469. opened 2026-12-17T00:14:30.274Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\nF=traceview/tests/fixtures/tv15/gate-contract-doc.json; cp $F /tmp/tv22-fixture-automerged.json; (cd traceview/tests && python3 -c 'import tv15_docs; tv15_docs.write_fixture()') && echo vs-automerge: && diff /tmp/tv22-fixture-automerged.json $F | head -20; echo vs-main:; git diff --stat bc0f7c8 -- $F; git diff --stat 184ff4b -- $F; git diff 184ff4b -- $F | grep '^[-+]' | grep -v '^+++\\|^---' | sort | uniq -c | sort -rn | head -20\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a --gate toolu_01YDpZNNrC8R8st4Wwe9CakP (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
