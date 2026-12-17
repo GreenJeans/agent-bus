@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-9404acca2b71",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_017rVvu5UHD3MtzZ9uwk6td3",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/da527c5a-060a-450e-83c2-2b4579c6013e",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "191e89ec-9adc-4988-a003-4b6840f9b288"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: import",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/fix-d0110 && ls -la evidence/ && shasum -a 256 evidence/convene-record.json && python3 -I - evidence/convene-record.json <<'EOF'\nimport json,sys,re\nd=json.load(open(sys.argv[1]))\nprint(\"kind:\",d.get('kind'),\"state:\",d.get('state'))\nprint(\"manifest.path present:\", bool((d.get('manifest') or {}).get('path')))\nprint(\"id/corr:\",d['corr'], \"slug ok:\", bool(re.match(r'^[a-z0-9]+(-[a-z0-9]+)*$',d['corr'])))\nev=[]\nfor t in d['turns']:\n    r,h=t.get('receipt'),t.get('receipt_hash')\n    if r is None or h is None:\n        print(\"  skip (no receipt):\",t.get('seat'),t.get('outcome')); continue\n    ev.append(h); print(\"  receipt:\",t.get('seat'),\"hex64:\",bool(re.fullmatch(r'[0-9a-f]{64}',h)))\no=d['outcome']\nprint(\"outcome sha hex64:\",bool(re.fullmatch(r'[0-9a-f]{64}',o.get('sha256') or '')),\"kind:\",o.get('kind'))\nprint(\"evidence entries:\",len(ev)+1)\nprint(\"closed_at:\",o.get('closed_at'),\"\u00b1hh:mm:\",bool(re.search(r'[+-]\\d\\d:\\d\\d$',o.get('closed_at',''))),\"Z:\",o.get('closed_at','').endswith('Z'))\nprint(\"host field present:\",any(k in d for k in ('host','host_id')))\nEOF\nshasum -a 256 ~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0110-delta/ARTIFACT-METADATA-STANDARD-DRAFT-2026-12-16.md",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/fix-d0110 && ls -la evidence/ && shasum -a 256 evidence/convene-record.json && python3 -I - evidence/convene-record.json <<'EOF'\nimport json,sys,re\nd=json.load(open(sys.argv[1]))\nprint(\"kind:\",d.get('kind'),\"state:\",d.get('state'))\nprint(\"manifest.path present:\", bool((d.get('manifest') or {}).get('path')))\nprint(\"id/corr:\",d['corr'], \"slug ok:\", bool(re.match(r'^[a-z0-9]+(-[a-z0-9]+)*$',d['corr'])))\nev=[]\nfor t in d['turns']:\n    r,h=t.get('receipt'),t.get('receipt_hash')\n    if r is None or h is None:\n        print(\"  skip (no receipt):\",t.get('seat'),t.get('outcome')); continue\n    ev.append(h); print(\"  receipt:\",t.get('seat'),\"hex64:\",bool(re.fullmatch(r'[0-9a-f]{64}',h)))\no=d['outcome']\nprint(\"outcome sha hex64:\",bool(re.fullmatch(r'[0-9a-f]{64}',o.get('sha256') or '')),\"kind:\",o.get('kind'))\nprint(\"evidence entries:\",len(ev)+1)\nprint(\"closed_at:\",o.get('closed_at'),\"\u00b1hh:mm:\",bool(re.search(r'[+-]\\d\\d:\\d\\d$',o.get('closed_at',''))),\"Z:\",o.get('closed_at','').endswith('Z'))\nprint(\"host field present:\",any(k in d for k in ('host','host_id')))\nEOF\nshasum -a 256 ~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0110-delta/ARTIFACT-METADATA-STANDARD-DRAFT-2026-12-16.md",
+  "escalated_at": "2026-12-17T09:38:54.578Z",
+  "due": "2026-12-17T09:38:56.062Z",
+  "fired_at": "2026-12-17T09:38:56.065Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/da527c5a-060a-450e-83c2-2b4579c6013e",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/da527c5a-060a-450e-83c2-2b4579c6013e gate toolu_017rVvu5UHD3MtzZ9uwk6td3 (tool-confirmation) turn 191e89ec-9adc-4988-a003-4b6840f9b288. opened 2026-12-17T09:38:54.578Z (1s ago). why uncovered: command not in envelope: import. exact gate text:\ncd ~/ahpd-spike/work/fix-d0110 && ls -la evidence/ && shasum -a 256 evidence/convene-record.json && python3 -I - evidence/convene-record.json <<'EOF'\nimport json,sys,re\nd=json.load(open(sys.argv[1]))\nprint(\"kind:\",d.get('kind'),\"state:\",d.get('state'))\nprint(\"manifest.path present:\", bool((d.get('manifest') or {}).get('path')))\nprint(\"id/corr:\",d['corr'], \"slug ok:\", bool(re.match(r'^[a-z0-9]+(-[a-z0-9]+)*$',d['corr'])))\nev=[]\nfor t in d['turns']:\n    r,h=t.get('receipt'),t.get('receipt_hash')\n    if r is None or h is None:\n        print(\"  skip (no receipt):\",t.get('seat'),t.get('outcome')); continue\n    ev.append(h); print(\"  receipt:\",t.get('seat'),\"hex64:\",bool(re.fullmatch(r'[0-9a-f]{64}',h)))\no=d['outcome']\nprint(\"outcome sha hex64:\",bool(re.fullmatch(r'[0-9a-f]{64}',o.get('sha256') or '')),\"kind:\",o.get('kind'))\nprint(\"evidence entries:\",len(ev)+1)\nprint(\"closed_at:\",o.get('closed_at'),\"\u00b1hh:mm:\",bool(re.search(r'[+-]\\d\\d:\\d\\d$',o.get('closed_at',''))),\"Z:\",o.get('closed_at','').endswith('Z'))\nprint(\"host field present:\",any(k in d for k in ('host','host_id')))\nEOF\nshasum -a 256 ~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0110-delta/ARTIFACT-METADATA-STANDARD-DRAFT-2026-12-16.md\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/da527c5a-060a-450e-83c2-2b4579c6013e --gate toolu_017rVvu5UHD3MtzZ9uwk6td3 (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
