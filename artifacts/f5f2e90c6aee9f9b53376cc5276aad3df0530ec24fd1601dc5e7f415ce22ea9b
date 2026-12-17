@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 gate toolu_014kVUbxKzVje7NBPxJXzjoe (tool-confirmation) turn e4a32c27-52d2-4314-b7c1-6da241636699. opened 2026-12-16T20:57:11.379Z (3s ago). why uncovered: command not in envelope: tails. exact gate text:\ncd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'\np='traceview/skin.py'\ns=open(p).read()\nold='''    tails = \"\" if hist else \"\".join(tail_html(p, ctx) for p in sess if p.get(\"follow\") != \"history\")'''\nnew='''    tails = \"\" if hist else \"\".join(tail_html(p, ctx) for p in sess if p.get(\"follow\") != \"history\")\n    # The row's activity feed (newest first, event times + ages). Agents carry\n    # it on their property sheet and rooms in their record panel; every other\n    # row with activity carries it here, so no activity is left without a feed.\n    feed = \"\" if (r.get(\"properties\") or r.get(\"room\") or not r.get(\"activity\")) else (\n        '<section data-activity-feed><b>Activity, newest first</b>%s</section>' % activity_html(r, ctx))'''\nassert old in s; s=s.replace(old,new)\nold='''                \"\".join(_ahp_session(p) for p in sess)))'''\nnew='''                feed + \"\".join(_ahp_session(p) for p in sess)))'''\nassert old in s; s=s.replace(old,new)\nopen(p,'w').write(s)\n\np='traceview/tests/test_tv15_render.py'\ns=open(p).read()\nold='''class Existence(unittest.TestCase):'''\nnew='''class ActivityFeed(unittest.TestCase):\n    def test_R33_every_row_with_activity_has_a_newest_first_feed_with_ages(self):\n        doc = D.base_doc()\n        page = cli.render_html(doc)\n        now = model.parse_ts(doc[\"generated_at\"])\n        for r in doc[\"entities\"]:\n            if not r[\"activity\"]:\n                continue\n            if r.get(\"properties\"):\n                where = re.search(r'<tr class=\"sub\" data-properties-for=\"%s\">.*?</tr>' % re.escape(r[\"entity\"]), page, re.S)\n            elif r.get(\"room\"):\n                where = re.search(r'<tr class=\"sub\" data-room-for=\"%s\">.*?data-activity>.*?</p>' % re.escape(r[\"entity\"]),\n                                  page, re.S)\n            else:\n                where = re.search(r'<tr class=\"sub\" data-ahp-for=\"%s\">.*?<section data-activity-feed>(.*?)</section>'\n                                  % re.escape(r[\"entity\"]), page, re.S)\n            self.assertIsNotNone(where, r[\"entity\"])\n            stamps = re.findall(r'<li data-activity-type=\"[^\"]+\">([^<]+?)(?: <span class=\"kind\">\\\\((\\\\S+) ago\\\\)</span>)?\\\\s',\n                                where.group(0))\n            ats = [a for a, _ in stamps if a != \"time\"]\n            self.assertEqual(ats, sorted(ats, reverse=True), r[\"entity\"])  # newest first\n            for at, age in stamps:\n                if at != \"time\":\n                    self.assertEqual(age, skin.fmt_age(int((now - model.parse_ts(at)).total_seconds())), (r[\"entity\"], at))\n\n\nclass Existence(unittest.TestCase):'''\nassert old in s; s=s.replace(old,new)\nopen(p,'w').write(s)\nEOF\npython3 -m unittest discover -s traceview/tests 2>&1 | tail -4\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_014kVUbxKzVje7NBPxJXzjoe (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-4e37437cff2a",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T20:57:11.379Z",
+  "due": "2026-12-16T20:57:14.646Z",
+  "fired_at": "2026-12-16T20:57:14.648Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_014kVUbxKzVje7NBPxJXzjoe",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4a32c27-52d2-4314-b7c1-6da241636699"
+  },
+  "question": "Answer this uncovered gate? toolu_014kVUbxKzVje7NBPxJXzjoe",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_014kVUbxKzVje7NBPxJXzjoe"
+    }
+  ]
+}
