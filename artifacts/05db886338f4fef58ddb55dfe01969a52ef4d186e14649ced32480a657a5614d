@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-1b6b5c75a001",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_019virUmnEqSUPSVeqnTNzF8",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "9cff936b-340b-4820-a8bf-39556e37a796"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0092-delta",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0092-delta && cat PACKET.md SHA256SUMS.txt; shasum -a 256 *; cmp D0092-DELTA-REVERIFY-VERDICT.md /Users/tylermorita/ahpd-spike/work/d0092-r2/VERDICT.md && echo verdict-identical; cat -n D0080-REMAINDER-2026-12-15.md",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0092-delta && cat PACKET.md SHA256SUMS.txt; shasum -a 256 *; cmp D0092-DELTA-REVERIFY-VERDICT.md /Users/tylermorita/ahpd-spike/work/d0092-r2/VERDICT.md && echo verdict-identical; cat -n D0080-REMAINDER-2026-12-15.md",
+  "escalated_at": "2026-12-17T05:23:29.799Z",
+  "due": "2026-12-17T05:23:32.489Z",
+  "fired_at": "2026-12-17T05:23:32.491Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b gate toolu_019virUmnEqSUPSVeqnTNzF8 (tool-confirmation) turn 9cff936b-340b-4820-a8bf-39556e37a796. opened 2026-12-17T05:23:29.799Z (2s ago). why uncovered: path outside workdir: /Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0092-delta. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0092-delta && cat PACKET.md SHA256SUMS.txt; shasum -a 256 *; cmp D0092-DELTA-REVERIFY-VERDICT.md /Users/tylermorita/ahpd-spike/work/d0092-r2/VERDICT.md && echo verdict-identical; cat -n D0080-REMAINDER-2026-12-15.md\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b --gate toolu_019virUmnEqSUPSVeqnTNzF8 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_019virUmnEqSUPSVeqnTNzF8",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b --gate toolu_019virUmnEqSUPSVeqnTNzF8"
+    }
+  ]
+}
