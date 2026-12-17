@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-5e582643eff1",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "turnId": "193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2",
+    "gateId": "toolu_011sRndvuJ8xeLvGGS6NA778",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\nimport json, collections\np='traceview/config.example.json'\nd=json.load(open(p), object_pairs_hook=collections.OrderedDict)\nout=collections.OrderedDict()\nfor k,v in d.items():\n    out[k]=v\n    if k=='hosts':\n        out['sync']={\"stamp\": \"/path/to/sync-stamp.json\", \"expected_interval_s\": 900,\n                     \"_note\": \"F-TV-22: transport freshness. The sync job writes a sync-stamp/1 JSON {kind, last_success_at, last_attempt_at, last_error} after each attempt. Without it, tra",
+  "escalated_at": "2026-12-16T23:38:52.474Z",
+  "due": "2026-12-16T23:38:52.474Z",
+  "fired_at": "2026-12-16T23:38:52.588Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_011sRndvuJ8xeLvGGS6NA778 (tool-confirmation) on ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-5e582643eff1 --by <hand>. command: python3 - <<'EOF'\nimport json, collections\np='traceview/config.example.json'\nd=json.load(open(p), object_pairs_hook=collections.OrderedDict)\nout=collections.OrderedDict()\nfor k,v in d.items():\n    out",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
