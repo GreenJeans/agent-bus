@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-0b08be8a0486",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7",
+    "turnId": "ff17c704-8204-4c2b-b8d5-63891ea9b121",
+    "gateId": "toolu_01No3JLe29DLHfKJ7p66wsS5",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/verify-function-form; sort -k2 evidence/live-before.sha256 > /tmp/b; sort -k2 evidence/live-after.sha256 > /tmp/a; diff /tmp/b /tmp/a | head; echo \"diff-exit=$?\"; wc -l /tmp/a /tmp/b; L=~/ahpd-spike/work/seat-host-spike/seat-data; ls -la $L/registry.json; tail -3 $L/registry.json.log.jsonl | cut -c1-250; python3 -c \"\nimport json;r=json.load(open('$L/registry.json'))\nfor x in r['seats']:\n  if x['id']=='reed-keel': print(x['state'],x['updatedAt'])\"",
+  "escalated_at": "2026-12-16T21:56:20.707Z",
+  "due": "2026-12-16T21:56:20.707Z",
+  "fired_at": "2026-12-16T21:56:20.801Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01No3JLe29DLHfKJ7p66wsS5 (tool-confirmation) on ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7 turn ff17c704-8204-4c2b-b8d5-63891ea9b121. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-0b08be8a0486 --by <hand>. command: cd ~/ahpd-spike/work/verify-function-form; sort -k2 evidence/live-before.sha256 > /tmp/b; sort -k2 evidence/live-after.sha256 > /tmp/a; diff /tmp/b /tmp/a | head; echo \"diff-exit=$?\"; wc -l /tmp/a /tm",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
