@@ -1,0 +1,9 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 gate toolu_015Mwd4dtL18VWV5ZMqCNVF1 (tool-confirmation) turn 0a807307-fb37-4593-b505-6c3265e2e63c. opened 2026-12-17T05:20:14.987Z (1s ago). why uncovered: forbidden: curl. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/tv25-fix && mkdir -p evidence scripts && curl -sk --max-time 30 https://pve.tail2ad562.ts.net:8443/api/v1/entities -o evidence/live-entities.json; ls -la evidence; python3 -c "
+import json;d=json.load(open('evidence/live-entities.json'))
+print(d['generated_at'])
+for s in d['sources']:
+  for n in s.get('notes') or []: print(s['name'],'|',n)
+print([ (e['entity'],e.get('source'),e.get('state')) for e in d['entities'] if e.get('kind')=='agent' and 'seat_host' in json.dumps(e.get('sources') or e.get('source'))])
+"; ls ~/workspace/seat-registry.json ~/workspace/*/seat-registry.json 2>/dev/null
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 --gate toolu_015Mwd4dtL18VWV5ZMqCNVF1 (keyed ticket)
