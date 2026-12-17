@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-d75e2f2eb97d",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_011hayRvRQMRGRAEsYxbqQEX",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: set",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "set -e; G=~/ahpd-spike/g1; cd $G\ncat > xdg/ahpd/users.json <<'EOF'\n{ \"roles\": [ { \"id\": \"seatowner\", \"grants\": [\"computer:read\", \"computer:write\", \"computer:get\", \"computer:put\", \"computer:delete\"] } ], \"users\": [] }\nEOF\n./ahpd-g1 user add tyler --role member --role seatowner\n./ahpd-g1 user add peer --role member\numask 077; ./ahpd-g1 user token tyler > tyler.token; ./ahpd-g1 user token peer > peer.token\nopenssl rand -hex 20 > token.txt; chmod 600 token.txt tyler.token peer.token\n./ahpd-g1 user list; wc -c *.token token.txt",
+  "gate_text_truncated": false,
+  "command_shape": "set -e; G=~/ahpd-spike/g1; cd $G\ncat > xdg/ahpd/users.json <<'EOF'\n{ \"roles\": [ { \"id\": \"seatowner\", \"grants\": [\"computer:read\", \"computer:write\", \"computer:get\", \"computer:put\", \"computer:delete\"] } ], \"users\": [] }\nEOF\n./ahpd-g1 user add tyler --role member --role seatowner\n./ahpd-g1 user add peer --role member\numask 077; ./ahpd-g1 user token tyler > tyler.token; ./ahpd-g1 user token peer > peer.token\nopenssl rand -hex 20 > token.txt; chmod 600 token.txt tyler.token peer.token\n./ahpd-g1 user list; wc -c *.token token.txt",
+  "escalated_at": "2026-12-16T21:30:32.773Z",
+  "due": "2026-12-16T21:30:35.827Z",
+  "fired_at": "2026-12-16T21:30:35.828Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_011hayRvRQMRGRAEsYxbqQEX (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T21:30:32.773Z (3s ago). why uncovered: command not in envelope: set. exact gate text:\nset -e; G=~/ahpd-spike/g1; cd $G\ncat > xdg/ahpd/users.json <<'EOF'\n{ \"roles\": [ { \"id\": \"seatowner\", \"grants\": [\"computer:read\", \"computer:write\", \"computer:get\", \"computer:put\", \"computer:delete\"] } ], \"users\": [] }\nEOF\n./ahpd-g1 user add tyler --role member --role seatowner\n./ahpd-g1 user add peer --role member\numask 077; ./ahpd-g1 user token tyler > tyler.token; ./ahpd-g1 user token peer > peer.token\nopenssl rand -hex 20 > token.txt; chmod 600 token.txt tyler.token peer.token\n./ahpd-g1 user list; wc -c *.token token.txt\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_011hayRvRQMRGRAEsYxbqQEX (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}

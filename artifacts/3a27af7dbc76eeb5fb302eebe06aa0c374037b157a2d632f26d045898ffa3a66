@@ -1,0 +1,11 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_011hayRvRQMRGRAEsYxbqQEX (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T21:30:32.773Z (3s ago). why uncovered: command not in envelope: set. exact gate text:
+set -e; G=~/ahpd-spike/g1; cd $G
+cat > xdg/ahpd/users.json <<'EOF'
+{ "roles": [ { "id": "seatowner", "grants": ["computer:read", "computer:write", "computer:get", "computer:put", "computer:delete"] } ], "users": [] }
+EOF
+./ahpd-g1 user add tyler --role member --role seatowner
+./ahpd-g1 user add peer --role member
+umask 077; ./ahpd-g1 user token tyler > tyler.token; ./ahpd-g1 user token peer > peer.token
+openssl rand -hex 20 > token.txt; chmod 600 token.txt tyler.token peer.token
+./ahpd-g1 user list; wc -c *.token token.txt
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_011hayRvRQMRGRAEsYxbqQEX (keyed ticket)
