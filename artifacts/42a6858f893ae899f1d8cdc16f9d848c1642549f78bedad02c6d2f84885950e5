@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-e10f824cd39b",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6",
+    "turnId": "8dc2e7b3-64d9-45c8-af99-f1ed5afab767",
+    "gateId": "toolu_01FW8zdAzHkuPUWtkcAVkBLv",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH TMPDIR=/Users/tylermorita/ahpd-spike/work/amend-close/tmp && node --test tests/seat-amend-close.test.mjs > ../../../amend-tests.log 2>&1; echo exit $?; grep -E \"^# (tests|pass|fail)|^not ok\" ../../../amend-tests.log; grep -E \"^ok\" ../../../amend-tests.log",
+  "escalated_at": "2026-12-17T10:03:23.038Z",
+  "due": "2026-12-17T10:03:23.038Z",
+  "fired_at": "2026-12-17T10:03:23.201Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01FW8zdAzHkuPUWtkcAVkBLv (tool-confirmation) on ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 turn 8dc2e7b3-64d9-45c8-af99-f1ed5afab767. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-e10f824cd39b --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH TMPDIR=/Users/tylermorita/ahpd-spike/work/amend-close/tmp && node --test tests/seat-amend-close.test.mjs > ../../../amend-tests.log 2>&1; echo exit $?; grep -E \"^# ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
