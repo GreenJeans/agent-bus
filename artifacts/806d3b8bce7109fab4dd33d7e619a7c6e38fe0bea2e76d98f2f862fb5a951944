@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-cc88e4c66167",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01KTJksEmwznCvL2YoSQyZ7n",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bdc82845-9c51-4d67-b0b2-7be546f6549a"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /Users/tylermorita/ahpd-spike/work",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work && grep -rln \"vf-684dc\\|042a0d54\" --include=*.md . 2>/dev/null | grep -v lang-inventory | head; echo; ls ~/Library/LaunchAgents/ 2>/dev/null; grep -l -iE \"soak|lanes/langgraph|build-driver|verify-fanout|park\" ~/Library/LaunchAgents/*.plist 2>/dev/null; crontab -l 2>/dev/null | head; echo; ps -axo pid,lstart,command | grep -iE \"lg_lane|lanes/langgraph|bin/soak|build-driver|verify-fanout|bin/park\" | grep -v grep",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work && grep -rln \"vf-684dc\\|042a0d54\" --include=*.md . 2>/dev/null | grep -v lang-inventory | head; echo; ls ~/Library/LaunchAgents/ 2>/dev/null; grep -l -iE \"soak|lanes/langgraph|build-driver|verify-fanout|park\" ~/Library/LaunchAgents/*.plist 2>/dev/null; crontab -l 2>/dev/null | head; echo; ps -axo pid,lstart,command | grep -iE \"lg_lane|lanes/langgraph|bin/soak|build-driver|verify-fanout|bin/park\" | grep -v grep",
+  "escalated_at": "2026-12-17T00:01:54.114Z",
+  "due": "2026-12-17T00:01:56.656Z",
+  "fired_at": "2026-12-17T00:01:56.658Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 gate toolu_01KTJksEmwznCvL2YoSQyZ7n (tool-confirmation) turn bdc82845-9c51-4d67-b0b2-7be546f6549a. opened 2026-12-17T00:01:54.114Z (2s ago). why uncovered: path outside workdir: /Users/tylermorita/ahpd-spike/work. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work && grep -rln \"vf-684dc\\|042a0d54\" --include=*.md . 2>/dev/null | grep -v lang-inventory | head; echo; ls ~/Library/LaunchAgents/ 2>/dev/null; grep -l -iE \"soak|lanes/langgraph|build-driver|verify-fanout|park\" ~/Library/LaunchAgents/*.plist 2>/dev/null; crontab -l 2>/dev/null | head; echo; ps -axo pid,lstart,command | grep -iE \"lg_lane|lanes/langgraph|bin/soak|build-driver|verify-fanout|bin/park\" | grep -v grep\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_01KTJksEmwznCvL2YoSQyZ7n (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
