@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-c580460d3977",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+    "turnId": "87554d25-d4ef-4fe8-99fb-065e9ac4b0be",
+    "gateId": "toolu_01NiEff1YibWw6NDGnq3c3Pe",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git -c user.name=\"$(git log -1 --format=%an e313a17)\" -c user.email=\"$(git log -1 --format=%ae e313a17)\" commit -q -F - <<'EOF'\nMerge branch 'build/tv15-render' (F-TV-15 render build) onto main with the F-TV-18 Library\n\nConflict: traceview/cli.py. tv15 moved the HTML skin into traceview/skin.py;\nmain (F-TV-18) had added the Library render and its CSS to cli.py's skin.\nKept both: cli.py takes the branch's skin split plus main's library routes,\ntext line and imports (parse_qs, library); the Librar",
+  "escalated_at": "2026-12-16T22:08:44.444Z",
+  "due": "2026-12-16T22:08:44.444Z",
+  "fired_at": "2026-12-16T22:08:44.537Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01NiEff1YibWw6NDGnq3c3Pe (tool-confirmation) on ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 turn 87554d25-d4ef-4fe8-99fb-065e9ac4b0be. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-c580460d3977 --by <hand>. command: git -c user.name=\"$(git log -1 --format=%an e313a17)\" -c user.email=\"$(git log -1 --format=%ae e313a17)\" commit -q -F - <<'EOF'\nMerge branch 'build/tv15-render' (F-TV-15 render build) onto main with t",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
