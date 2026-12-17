@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 gate toolu_017G839BWyxhLk7jn1UnYhSx (tool-confirmation) turn 0a807307-fb37-4593-b505-6c3265e2e63c. opened 2026-12-17T04:56:25.231Z (2s ago). why uncovered: forbidden: python3 -c. exact gate text:\nsed -n 1955,2000p traceview/skin.py; sed -n 1320,1370p traceview/skin.py; python3 -c \"\nimport json;d=json.load(open('../../tv24-fix/evidence/live-entities-before.json'))\nprint(d.keys()); \nfor s in d['sources']: print(s['name'], len(s.get('notes') or []), s.get('rejected') and len(s['rejected']))\nsh=[s for s in d['sources'] if s['name']=='seat_host'][0]; print(json.dumps(sh,indent=1)[:3000])\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 --gate toolu_017G839BWyxhLk7jn1UnYhSx (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-7eb977530471",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T04:56:25.231Z",
+  "due": "2026-12-17T04:56:26.938Z",
+  "fired_at": "2026-12-17T04:56:27.546Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_017G839BWyxhLk7jn1UnYhSx",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0a807307-fb37-4593-b505-6c3265e2e63c"
+  },
+  "question": "Answer this uncovered gate? toolu_017G839BWyxhLk7jn1UnYhSx",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 --gate toolu_017G839BWyxhLk7jn1UnYhSx"
+    }
+  ]
+}
