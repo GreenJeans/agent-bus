@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_01FHiCPDh2HCUYddHzY3fDEr (tool-confirmation) turn f6294024-e2a6-4736-b625-f5f6cdad175f. opened 2026-12-17T02:01:46.339Z (1s ago). why uncovered: forbidden: open. exact gate text:\ncd ~/ahpd-spike/work/tv24-fix/agent-mesh && python3 - <<'EOF'\np='traceview/collectors.py'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert s.count(a)==1, a\n    s=s.replace(a,b)\nrep(\"\"\"    BASIS_COMPLETION,\n    BASIS_STOP_REPORT,\"\"\",\"\"\"    BASIS_COMPLETION,\n    BASIS_SESSION_ERROR,\n    BASIS_STOP_REPORT,\"\"\")\n# builds\nrep(\"\"\"    state = str(rec.get(\"state\") or \"\").lower()\n    stopped = state == \"stopped\"\n    closed = state in CLOSED_BUILD_STATES and rec.get(\"reported\") is not False\n    is_open = not closed and not stopped\n\n    if rec.get(\"dead_turn\") or rec.get(\"dead_turn_at\"):\n        stamp = rec.get(\"dead_turn_at\") or rec.get(\"dead_turn\")\n        ob.claim(\"BLOCKED\", \"dead-turn\" + (\"\" if stamp is True else \" (%s)\" % _short(stamp, 60)))\n    if rec.get(\"blocked_on\"):\n        ob.claim(\"BLOCKED\", _short(rec[\"blocked_on\"]))\n\"\"\",\"\"\"    state = str(rec.get(\"state\") or \"\").lower()\n    # F-TV-24 fix 2: a stopped build that reported is closed history; the\n    # stop-report claim exists to catch unreported terminations only.\n    stopped_reported = state == \"stopped\" and rec.get(\"reported\") is True\n    stopped = state == \"stopped\" and not stopped_reported\n    closed = (state in CLOSED_BUILD_STATES and rec.get(\"reported\") is not False) or stopped_reported\n    is_open = not closed and not stopped\n\n    dead = None\n    if rec.get(\"dead_turn\") or rec.get(\"dead_turn_at\"):\n        stamp = rec.get(\"dead_turn_at\") or rec.get(\"dead_turn\")\n        dead = \"dead-turn\" + (\"\" if stamp is True else \" (%s)\" % _short(stamp, 60))\n    # F-TV-24 fix 1: fault claims are live claims, gated on the terminal\n    # computation. A closed or stopped record's dead_turn is a historical\n    # stamp (nothing clears it at completion): it rides the history detail.\n    if is_open:\n        if dead:\n            ob.claim(\"BLOCKED\", dead)\n        if rec.get(\"blocked_on\"):\n            ob.claim(\"BLOCKED\", _short(rec[\"blocked_on\"]))\n\"\"\")\nrep(\"\"\"        ob.claim(\"CLOSED\", \"outcome %s%s\" % (state, (\" (%s)\" % tail) if tail else \"\"))\n    return ob\"\"\",\"\"\"        tail = \", \".join(x for x in (\n            tail or None,\n            (\"stop-report %s, reported\" % _short(rec[\"stop_report\"], 60)) if stopped_reported and isinstance(\n                rec.get(\"stop_report\"), str) else (\"reported\" if stopped_reported else None),\n            (\"%s on record\" % dead) if dead else None,\n        ) if x)\n        ob.claim(\"CLOSED\", \"outcome %s%s\" % (state, (\" (%s)\" % tail) if tail else \"\"))\n    return ob\"\"\")\n# seat state\nrep(\"\"\"    for k in (\"last_step_at\", \"lastTurnAt\", \"last_turn_at\", \"last_wake_at\"):\n        if rec.get(k):\n            ob.motion.append(rec[k])\n    if rec.get(\"dead_turn\") or rec.get(\"dead_turn_at\"):\n        ob.claim(\"BLOCKED\", \"dead-turn\")\n    if rec.get(\"blocked_on\"):\n        ob.claim(\"BLOCKED\", _short(rec[\"blocked_on\"]))\n    wait = _declared_wait(rec)\"\"\",\"\"\"    for k in (\"last_step_at\", \"lastTurnAt\", \"last_turn_at\", \"last_wake_at\"):\n        if rec.get(k):\n            ob.motion.append(rec[k])\n    status = str(rec.get(\"status\") or \"\").lower()\n    # F-TV-24 fix 1 (same code shape as builds): fault claims only while the\n    # run is not terminal; a finished run's dead_turn rides its status detail.\n    terminal = status in SEAT_TERMINAL_STATUSES and rec.get(\"reported\") is not False\n    dead = bool(rec.get(\"dead_turn\") or rec.get(\"dead_turn_at\"))\n    if dead and not terminal:\n        ob.claim(\"BLOCKED\", \"dead-turn\")\n    if rec.get(\"blocked_on\") and not terminal:\n        ob.claim(\"BLOCKED\", _short(rec[\"blocked_on\"]))\n    wait = _declared_wait(rec)\"\"\")\nrep(\"\"\"        ob.claim(\"OWED\", \"wake %s pending\" % _short(pending, 40))\n    if status in (\"running\", \"active\", \"in_progress\"):\"\"\",\"\"\"        ob.claim(\"OWED\", \"wake %s pending\" % _short(pending, 40))\n    if status in (\"running\", \"active\", \"in_progress\"):\"\"\")\nrep(\"\"\"    status = str(rec.get(\"status\") or \"\").lower()\n    if pending:\"\"\",\"\"\"    if pending:\"\"\")\nrep(\"\"\"        ob.claim(\"IDLE\", \"status %s%s\" % (status, (\" (verdict %s)\" % v) if v else \"\"))\n    stamp = _newest(\"\"\",\"\"\"        ob.claim(\"IDLE\", \"status %s%s%s\" % (status, (\" (verdict %s)\" % v) if v else \"\",\n                                           \"; dead-turn on record\" if dead and terminal else \"\"))\n    stamp = _newest(\"\"\")\nrep(\"\"\"SEAT_LIVE_STATES = (\"active\", \"provisioned\", \"rotating\")\n\"\"\",\"\"\"SEAT_LIVE_STATES = (\"active\", \"provisioned\", \"rotating\")\n# A seat run-state status that says the run is over (F-TV-24 fix 1).\nSEAT_TERMINAL_STATUSES = CLOSED_BUILD_STATES | {\"stopped\", \"complete\", \"completed\"}\n\"\"\")\n# sessions\nrep(\"\"\"            ob.claim(\"BLOCKED\", \"session state error\" + ((\" (%s)\" % title) if title else \"\"))\"\"\",\n\"\"\"            # F-TV-24 fix 3: BLOCKED while fresh; aged past the motion window it is closed-error history.\n            ob.claim(\"BLOCKED\", \"session state error\" + ((\" (%s)\" % title) if title else \"\"),\n                     basis=BASIS_SESSION_ERROR)\"\"\")\nrep(\"\"\"                ob.claim(\"BLOCKED\", \"ahpd session state error\", since=s.get(\"statusSince\"))\"\"\",\n\"\"\"                # F-TV-24 fix 3: BLOCKED while fresh; past the motion window, closed-error history.\n                ob.claim(\"BLOCKED\", \"ahpd session state error\", basis=BASIS_SESSION_ERROR,\n                         since=s.get(\"statusSince\"))\"\"\")\nopen(p,'w').write(s)\nEOF\ngit diff --stat\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01FHiCPDh2HCUYddHzY3fDEr (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-4b3dad1907fb",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T02:01:46.339Z",
+  "due": "2026-12-17T02:01:48.203Z",
+  "fired_at": "2026-12-17T02:01:48.207Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01FHiCPDh2HCUYddHzY3fDEr",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f6294024-e2a6-4736-b625-f5f6cdad175f"
+  },
+  "question": "Answer this uncovered gate? toolu_01FHiCPDh2HCUYddHzY3fDEr",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/177bed45-ba91-4648-86da-c0730b80e210"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01FHiCPDh2HCUYddHzY3fDEr"
+    }
+  ]
+}
