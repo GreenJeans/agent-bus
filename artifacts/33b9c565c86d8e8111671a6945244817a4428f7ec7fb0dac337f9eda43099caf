@@ -1,0 +1,7 @@
+escalated gate toolu_01Fp9pCzHvipXDpwmNX1vgzR (tool-confirmation) on ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 turn 8dc2e7b3-64d9-45c8-af99-f1ed5afab767. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-7adfb8ed4df3 --by <hand>. command: python3 - <<'EOF'
+p='src/seat-host-cli.ts'; s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1, a
+    s=s.replace(a,b)
+rep("const WAKE_ONLY = ['--packet', ...PACKET_FLAGS, '--runner-
