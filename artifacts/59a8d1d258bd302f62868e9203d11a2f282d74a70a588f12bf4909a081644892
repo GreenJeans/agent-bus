@@ -1,0 +1,19 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_015fhiknAtiAyVAH7QM44YH9 (tool-confirmation) turn 485eb97c-34a3-4894-81ba-c1ef91d8b586. opened 2026-12-16T22:38:29.788Z (1s ago). why uncovered: path outside workdir: /api/v1/actions. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv14/agent-mesh && python3 - <<'EOF'
+p='traceview/tests/test_panel_control.py'; s=open(p).read()
+s=s.replace('''class RenderRouteAlias(Routes):
+    """Merge lane F-TV-14 x F-TV-15: the render posts {gate_id, session, command_hash,
+    class} to skin.GATE_ANSWER_ROUTE; the backend serves it as an alias into the same
+    intake as POST /api/v1/actions {verb: "answer-gate", ...}."""
+''','''class RenderRouteAlias(unittest.TestCase):
+    """Merge lane F-TV-14 x F-TV-15: the render posts {gate_id, session, command_hash,
+    class} to skin.GATE_ANSWER_ROUTE; the backend serves it as an alias into the same
+    intake as POST /api/v1/actions {verb: "answer-gate", ...}."""
+
+    setUp = Routes.setUp
+    req = Routes.req
+''')
+open(p,'w').write(s)
+EOF
+python3 -m unittest discover -s traceview/tests 2>&1 | tail -4; python3 -m unittest discover -s traceview/tests -p 'test_panel_control.py' -v 2>&1 | grep -c ' ok$'
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_015fhiknAtiAyVAH7QM44YH9 (keyed ticket)
