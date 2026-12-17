@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-0ca668c77b94",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e",
+    "turnId": "09172c4c-25b4-4a46-893a-a09dde20c530",
+    "gateId": "toolu_01C32ZJHJCRBcb8LrzWgmpE9",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; SD=/Users/tylermorita/ahpd-spike/work/room-advance-state; E=../../../evidence\nlaunchctl print gui/$(id -u)/com.greenjeans.room-advance | grep -E 'state|pid =|last exit|program|arguments' | tee $E/launchctl-print.txt\nls -la $SD; echo \"pidfile: $(cat $SD/room-advance.pid)\"; ps -o pid,ppid,etime,command -p $(cat $SD/room-advance.pid) | tee $E/ps.txt\nnode dist/room-advance.js status --records-root /Users/tylermorita/ahpd-spike/work/convene-records --state-dir $SD",
+  "escalated_at": "2026-12-17T01:21:17.772Z",
+  "due": "2026-12-17T01:21:17.772Z",
+  "fired_at": "2026-12-17T01:21:17.899Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01C32ZJHJCRBcb8LrzWgmpE9 (tool-confirmation) on ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e turn 09172c4c-25b4-4a46-893a-a09dde20c530. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-0ca668c77b94 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; SD=/Users/tylermorita/ahpd-spike/work/room-advance-state; E=../../../evidence\nlaunchctl print gui/$(id -u)/com.greenjeans.room-advance | grep -E 'state|pid =|last ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
