@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-b31ef4203bf0",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01XuhNnZFmE8k58iiHozk1qa",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4a32c27-52d2-4314-b7c1-6da241636699"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: kill",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'\np='traceview/skin.py'; s=open(p).read()\nold=\".bar{position:relative;flex:1 1 280px;min-width:160px;height:14px;background:var(--grey-100);border-radius:7px;overflow:hidden}\"\nnew=\".bar{position:relative;flex:1 1 280px;min-width:160px;height:14px;background:var(--grey-100);border-radius:3px;box-shadow:inset 0 0 0 1px var(--grey-200)}\"\nassert old in s; s=s.replace(old,new)\ns=s.replace(\".bar .tick{width:2px;background:var(--ok-700);top:2px;bottom:2px}\",\".bar .tick{width:2px;background:var(--ok-700);top:-3px;bottom:-3px}\")\nopen(p,'w').write(s)\nEOF\npkill -f \"port 8790\"; L=~/ahpd-spike/work/tv15-render/live; (python3 -m traceview.cli serve --config $L/live-config.json --port 8790 > $L/serve.log 2>&1 &); sleep 2; cd tools/traceview-e2e && export PATH=/opt/homebrew/bin:$PATH && cat > .l.mjs <<'EOF'\nimport { chromium } from '@playwright/test';\nconst b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1280, height: 900 } });\nawait p.goto('http://127.0.0.1:8790/');\nawait p.locator('section[data-section=\"rooms\"] > details[data-history] > summary').click();\nawait p.locator('[data-room-for=\"room-20261216-proving-01\"] .life').screenshot({ path: process.argv[2] });\nawait b.close();\nEOF\nnode .l.mjs $L/life-check.png; rm .l.mjs",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'\np='traceview/skin.py'; s=open(p).read()\nold=\".bar{position:relative;flex:1 1 280px;min-width:160px;height:14px;background:var(--grey-100);border-radius:7px;overflow:hidden}\"\nnew=\".bar{position:relative;flex:1 1 280px;min-width:160px;height:14px;background:var(--grey-100);border-radius:3px;box-shadow:inset 0 0 0 1px var(--grey-200)}\"\nassert old in s; s=s.replace(old,new)\ns=s.replace(\".bar .tick{width:2px;background:var(--ok-700);top:2px;bottom:2px}\",\".bar .tick{width:2px;background:var(--ok-700);top:-3px;bottom:-3px}\")\nopen(p,'w').write(s)\nEOF\npkill -f \"port 8790\"; L=~/ahpd-spike/work/tv15-render/live; (python3 -m traceview.cli serve --config $L/live-config.json --port 8790 > $L/serve.log 2>&1 &); sleep 2; cd tools/traceview-e2e && export PATH=/opt/homebrew/bin:$PATH && cat > .l.mjs <<'EOF'\nimport { chromium } from '@playwright/test';\nconst b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1280, height: 900 } });\nawait p.goto('http://127.0.0.1:8790/');\nawait p.locator('section[data-section=\"rooms\"] > details[data-history] > summary').click();\nawait p.locator('[data-room-for=\"room-20261216-proving-01\"] .life').screenshot({ path: process.argv[2] });\nawait b.close();\nEOF\nnode .l.mjs $L/life-check.png; rm .l.mjs",
+  "escalated_at": "2026-12-16T21:13:51.254Z",
+  "due": "2026-12-16T21:13:53.111Z",
+  "fired_at": "2026-12-16T21:13:53.112Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 gate toolu_01XuhNnZFmE8k58iiHozk1qa (tool-confirmation) turn e4a32c27-52d2-4314-b7c1-6da241636699. opened 2026-12-16T21:13:51.254Z (1s ago). why uncovered: forbidden: kill. exact gate text:\ncd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'\np='traceview/skin.py'; s=open(p).read()\nold=\".bar{position:relative;flex:1 1 280px;min-width:160px;height:14px;background:var(--grey-100);border-radius:7px;overflow:hidden}\"\nnew=\".bar{position:relative;flex:1 1 280px;min-width:160px;height:14px;background:var(--grey-100);border-radius:3px;box-shadow:inset 0 0 0 1px var(--grey-200)}\"\nassert old in s; s=s.replace(old,new)\ns=s.replace(\".bar .tick{width:2px;background:var(--ok-700);top:2px;bottom:2px}\",\".bar .tick{width:2px;background:var(--ok-700);top:-3px;bottom:-3px}\")\nopen(p,'w').write(s)\nEOF\npkill -f \"port 8790\"; L=~/ahpd-spike/work/tv15-render/live; (python3 -m traceview.cli serve --config $L/live-config.json --port 8790 > $L/serve.log 2>&1 &); sleep 2; cd tools/traceview-e2e && export PATH=/opt/homebrew/bin:$PATH && cat > .l.mjs <<'EOF'\nimport { chromium } from '@playwright/test';\nconst b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1280, height: 900 } });\nawait p.goto('http://127.0.0.1:8790/');\nawait p.locator('section[data-section=\"rooms\"] > details[data-history] > summary').click();\nawait p.locator('[data-room-for=\"room-20261216-proving-01\"] .life').screenshot({ path: process.argv[2] });\nawait b.close();\nEOF\nnode .l.mjs $L/life-check.png; rm .l.mjs\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_01XuhNnZFmE8k58iiHozk1qa (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
