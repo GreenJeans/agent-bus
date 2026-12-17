@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-4301c182e8b7",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_015hSdZVSHd1K2QSNeuiKSis",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cbd38a1d-442c-4fb5-a3b8-835fd141af03"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: sed -i",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH COPYFILE_DISABLE=1; sed -i \"s/(args\\[0\\] === 'spawn' ? { code: 1, json: { error: 'host-error', message: 'host down' }/(args[0] === 'spawn' \\&\\& !args.includes('--dry-run') ? { code: 1, json: { error: 'host-error', message: 'host down' }/\" tests/seat-host.test.mjs; node --test tests/seat-host.test.mjs 2>&1 | grep -E \"^\u2716|^# (tests|pass|fail)|SH-25\" -A12 | head -40",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH COPYFILE_DISABLE=1; sed -i \"s/(args\\[0\\] === 'spawn' ? { code: 1, json: { error: 'host-error', message: 'host down' }/(args[0] === 'spawn' \\&\\& !args.includes('--dry-run') ? { code: 1, json: { error: 'host-error', message: 'host down' }/\" tests/seat-host.test.mjs; node --test tests/seat-host.test.mjs 2>&1 | grep -E \"^\u2716|^# (tests|pass|fail)|SH-25\" -A12 | head -40",
+  "escalated_at": "2026-12-17T15:36:11.953Z",
+  "due": "2026-12-17T15:36:13.809Z",
+  "fired_at": "2026-12-17T15:36:13.810Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 gate toolu_015hSdZVSHd1K2QSNeuiKSis (tool-confirmation) turn cbd38a1d-442c-4fb5-a3b8-835fd141af03. opened 2026-12-17T15:36:11.953Z (1s ago). why uncovered: forbidden: sed -i. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH COPYFILE_DISABLE=1; sed -i \"s/(args\\[0\\] === 'spawn' ? { code: 1, json: { error: 'host-error', message: 'host down' }/(args[0] === 'spawn' \\&\\& !args.includes('--dry-run') ? { code: 1, json: { error: 'host-error', message: 'host down' }/\" tests/seat-host.test.mjs; node --test tests/seat-host.test.mjs 2>&1 | grep -E \"^\u2716|^# (tests|pass|fail)|SH-25\" -A12 | head -40\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 --gate toolu_015hSdZVSHd1K2QSNeuiKSis (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
