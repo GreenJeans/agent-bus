@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-0c6424134b70",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+    "turnId": "cbd38a1d-442c-4fb5-a3b8-835fd141af03",
+    "gateId": "toolu_014JWcNuWmhdbGvgAkstdZsP",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH COPYFILE_DISABLE=1; python3 - <<'EOF'\np='tests/seat-host.test.mjs'\ns=open(p).read()\ns=s.replace(\"if (args[0] === 'send') host.die();\",\"if (args[0] === 'send' && !args.includes('--dry-run')) host.die();\")\ns=s.replace(\"  const r = await wake(w.env, p, 'keel', 'routine');\\n  assert.notEqual(r.kind, 'filed');\\n\",\"  await assert.rejects(wake(w.env, p, 'keel', 'routine'), /returned no keyed v1\\\\. ticket.*refusing to send an unkeyed ticket/);\\n\")\nopen(p,'w').write(s)",
+  "escalated_at": "2026-12-17T15:35:26.057Z",
+  "due": "2026-12-17T15:35:26.057Z",
+  "fired_at": "2026-12-17T15:35:26.242Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_014JWcNuWmhdbGvgAkstdZsP (tool-confirmation) on ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 turn cbd38a1d-442c-4fb5-a3b8-835fd141af03. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-0c6424134b70 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH COPYFILE_DISABLE=1; python3 - <<'EOF'\np='tests/seat-host.test.mjs'\ns=open(p).read()\ns=s.replace(\"if (args[0] === 'send') host.die();\",\"if (args[0] === 'send' && !ar",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
