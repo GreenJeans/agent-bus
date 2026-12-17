@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-bb563f83a336",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "turnId": "b648c02e-4cfd-49af-8bbd-29239ce57b8b",
+    "gateId": "toolu_01XDUF9k8rLWTLRXv1ewJPQt",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='src/room-tripwire.ts'\ns=open(p).read()\na=\"\"\"  /** fired only: the new motion instant that ended the episode is in `detail.motion_at` for rearmed */\n  detail\"\"\"\nassert s.count(a)==1\ns=s.replace(a,\"\"\"  /** fired: {budget_deadline, past_deadline} from the record's budget block (reported, never acted on). rearmed: {motion_at,\n   *  motion_source, fired_at} \u2014 the motion that ended the episode */\n  detail\"\"\")\nopen(p,'w').write(s)\np='src/room-advance.ts'\ns=open(p).read()\ndef rep(a,",
+  "escalated_at": "2026-12-17T10:05:13.099Z",
+  "due": "2026-12-17T10:10:13.099Z",
+  "fired_at": "2026-12-17T10:10:13.101Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01XDUF9k8rLWTLRXv1ewJPQt (tool-confirmation) on ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-bb563f83a336 --by <hand>. command: python3 - <<'EOF'\np='src/room-tripwire.ts'\ns=open(p).read()\na=\"\"\"  /** fired only: the new motion instant that ended the episode is in `detail.motion_at` for rearmed */\n  detail\"\"\"\nassert s.count(a)==",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
