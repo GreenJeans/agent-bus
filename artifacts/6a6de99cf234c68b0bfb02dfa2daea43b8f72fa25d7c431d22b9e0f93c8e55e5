@@ -1,0 +1,75 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_019aw8sao9DH62LBFo39LDKQ (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T22:56:59.565Z (5s ago). why uncovered: forbidden: open. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/tv22-fix/repo && python3 - <<'EOF'
+p='traceview/skin.py'
+s=open(p).read()
+reps=[
+('''    if claim == "gated":
+        g = _first_open_gate(r)
+        if g:
+            return (claim, "gated", "%s gate open %s · answerer %s" % (
+                g.get("kind") or "kind not on record",
+                fmt_age(g.get("age_s")) if g.get("age_s") is not None else "(age not on record)",
+                g.get("answerer") or NR))''',
+'''    if claim == "gated":
+        g = _first_open_gate(r)
+        if g:
+            return (claim, "gated", "waiting on %s · %s gate open %s · answerer %s" % (
+                answerer_head(g), g.get("kind") or "kind not on record",
+                fmt_age(g.get("age_s")) if g.get("age_s") is not None else "(age not on record)",
+                g.get("answerer") or NR))'''),
+('''    if claim == "idle":
+        return (claim, "idle", "%s · last %s" % (detail or "alive, nothing in flight", motion))''',
+'''    if claim == "owed":
+        # F-TV-22 item 1: a pending wake is owed, never "working".
+        return (claim, "owed", "%s · no turn running%s · %s" % (
+            detail or "wake pending", "" if r.get("dwell_s") is None else " · pending %s" % fmt_age(r["dwell_s"]),
+            motion))
+    if claim == "idle":
+        return (claim, "idle", "%s · last %s" % (detail or "alive, nothing in flight", motion))'''),
+('''    if brief and r.get("state_detail") and claim in ("working", "idle", "held", "waiting"):
+        age = r.get("age_s")
+        evidence = ("motion %s ago" % fmt_age(age)) if age is not None else "last motion not on record"''',
+'''    if brief and r.get("state_detail") and claim in ("working", "idle", "held", "waiting", "owed"):
+        age = r.get("age_s")
+        evidence = ("motion %s ago" % fmt_age(age)) if age is not None else "last motion not on record"
+        if claim == "owed":
+            evidence = "no turn running · " + evidence'''),
+('''def _first_open_gate(r):''','''def answerer_head(g):
+    """F-TV-22 item 3: who the person is, first. The answerer CLASS when the
+    record supports it (Tyler / coordinator / attend); else the answerer as
+    named, class not on record; else the gap itself. Never inferred."""
+    if g.get("answerer_class"):
+        return g["answerer_class"]
+    if g.get("answerer"):
+        return "%s (answerer class not on record)" % g["answerer"]
+    return "answerer not on record"
+
+
+def _answerer_html(g):
+    """The headline element for a Waiting row: the class, or the gap as the headline."""
+    if g.get("answerer_class"):
+        return '<b data-answerer-class="%s">%s</b>' % (_h(g["answerer_class"]), _h(g["answerer_class"]))
+    if g.get("answerer"):
+        return ('<b data-answerer-class="" title="%s">%s</b> <span class="nr">(answerer class not on record)</span>'
+                % (_h(g.get("answerer_class_basis") or ""), _h(g["answerer"])))
+    return '<b class="nr" data-answerer-missing>answerer not on record</b>'
+
+
+def _first_open_gate(r):'''),
+# gate line: class first
+('''    out = ['<div data-gate="%s" data-gate-state="%s" data-gate-session="%s">%s<span class="flag">GATE %s</span> '
+           '%s · %s <span class="kind">(since %s, %s)</span> · answerer <b>%s</b> <span class="kind">(%s)</span>'
+           ' · session %s' % (
+               _h(g.get("gate_id")), _h(g.get("state")), _h(uri), sig("gated"), _h((g.get("state") or "open").upper()),''',
+'''    out = ['<div data-gate="%s" data-gate-state="%s" data-gate-session="%s">%s<span class="flag">GATE %s</span> '
+           'waiting on %s · %s · %s <span class="kind">(since %s, %s)</span> · answerer <b>%s</b> <span class="kind">(%s)</span>'
+           ' · session %s' % (
+               _h(g.get("gate_id")), _h(g.get("state")), _h(uri), sig("gated"), _h((g.get("state") or "open").upper()),
+               _answerer_html(g),'''),
+]
+for a,b in reps:
+    assert s.count(a)==1,a[:70]
+    s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_019aw8sao9DH62LBFo39LDKQ (keyed ticket)
