@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-14e5a697b18b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01HAzi1x3mcoAkHCxfpxuaXL",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "exec path outside workdir: /usr/bin/python3",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/repo/traceview && /usr/bin/python3 - <<'EOF'\np='sitting.py'; s=open(p).read()\nold='''    evs = [e for e in evs if e.get(\"corr\") == corr]\n'''\nnew='''    # Derive in event time, never arrival order: a replayed or reordered feed renders identically.\n    evs = sorted((e for e in evs if e.get(\"corr\") == corr),\n                 key=lambda e: (e.get(\"at\") is None, e.get(\"at\") or \"\", e.get(\"event_id\") or \"\"))\n'''\nassert old in s; s=s.replace(old,new); open(p,'w').write(s)\nt='tests/test_tv28_live_sitting.py'; s=open(t).read()\ns=s.replace('''self.assertEqual(self.by[\"gather-claude-sonnet\"][\"tuple\"][\"skills\"], \"skill:memory-craft\")''','''self.assertEqual(self.by[\"gather-claude-sonnet\"][\"tuple\"][\"skills\"], [\"skill:memory-craft\"])''')\nold='''        text = S.sitting_text(self.v)\n        for s in self.v[\"panel\"]:\n            d = s[\"provenance\"][\"descriptor\"]\n            self.assertTrue(all((\"provenance: descriptor %s\" % d) in line for line in text.splitlines() if d in line), d)\n'''\nnew='''        panel = S.sitting_text(self.v).split(\"\\\\nPANEL\")[1].split(\"\\\\nTURNS\")[0]\n        for s in self.v[\"panel\"]:\n            d, alias = s[\"provenance\"][\"descriptor\"], s[\"provenance\"][\"alias\"]\n            self.assertEqual(alias, \"none\")\n            lines = [x for x in panel.splitlines() if d in x]\n            self.assertEqual(len(lines), 1, d)\n            self.assertIn(\"provenance: descriptor %s \u00b7 alias none\" % d, lines[0])\n'''\nassert old in s; s=s.replace(old,new); open(t,'w').write(s)\nEOF\ncd .. && /usr/bin/python3 -m unittest discover -s traceview/tests -p \"test_tv28*\" 2>&1 | tail -5",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/repo/traceview && /usr/bin/python3 - <<'EOF'\np='sitting.py'; s=open(p).read()\nold='''    evs = [e for e in evs if e.get(\"corr\") == corr]\n'''\nnew='''    # Derive in event time, never arrival order: a replayed or reordered feed renders identically.\n    evs = sorted((e for e in evs if e.get(\"corr\") == corr),\n                 key=lambda e: (e.get(\"at\") is None, e.get(\"at\") or \"\", e.get(\"event_id\") or \"\"))\n'''\nassert old in s; s=s.replace(old,new); open(p,'w').write(s)\nt='tests/test_tv28_live_sitting.py'; s=open(t).read()\ns=s.replace('''self.assertEqual(self.by[\"gather-claude-sonnet\"][\"tuple\"][\"skills\"], \"skill:memory-craft\")''','''self.assertEqual(self.by[\"gather-claude-sonnet\"][\"tuple\"][\"skills\"], [\"skill:memory-craft\"])''')\nold='''        text = S.sitting_text(self.v)\n        for s in self.v[\"panel\"]:\n            d = s[\"provenance\"][\"descriptor\"]\n            self.assertTrue(all((\"provenance: descriptor %s\" % d) in line for line in text.splitlines() if d in line), d)\n'''\nnew='''        panel = S.sitting_text(self.v).split(\"\\\\nPANEL\")[1].split(\"\\\\nTURNS\")[0]\n        for s in self.v[\"panel\"]:\n            d, alias = s[\"provenance\"][\"descriptor\"], s[\"provenance\"][\"alias\"]\n            self.assertEqual(alias, \"none\")\n            lines = [x for x in panel.splitlines() if d in x]\n            self.assertEqual(len(lines), 1, d)\n            self.assertIn(\"provenance: descriptor %s \u00b7 alias none\" % d, lines[0])\n'''\nassert old in s; s=s.replace(old,new); open(t,'w').write(s)\nEOF\ncd .. && /usr/bin/python3 -m unittest discover -s traceview/tests -p \"test_tv28*\" 2>&1 | tail -5",
+  "escalated_at": "2026-12-17T16:10:52.283Z",
+  "due": "2026-12-17T16:10:53.660Z",
+  "fired_at": "2026-12-17T16:10:53.662Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b gate toolu_01HAzi1x3mcoAkHCxfpxuaXL (tool-confirmation) turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. opened 2026-12-17T16:10:52.283Z (1s ago). why uncovered: exec path outside workdir: /usr/bin/python3. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/repo/traceview && /usr/bin/python3 - <<'EOF'\np='sitting.py'; s=open(p).read()\nold='''    evs = [e for e in evs if e.get(\"corr\") == corr]\n'''\nnew='''    # Derive in event time, never arrival order: a replayed or reordered feed renders identically.\n    evs = sorted((e for e in evs if e.get(\"corr\") == corr),\n                 key=lambda e: (e.get(\"at\") is None, e.get(\"at\") or \"\", e.get(\"event_id\") or \"\"))\n'''\nassert old in s; s=s.replace(old,new); open(p,'w').write(s)\nt='tests/test_tv28_live_sitting.py'; s=open(t).read()\ns=s.replace('''self.assertEqual(self.by[\"gather-claude-sonnet\"][\"tuple\"][\"skills\"], \"skill:memory-craft\")''','''self.assertEqual(self.by[\"gather-claude-sonnet\"][\"tuple\"][\"skills\"], [\"skill:memory-craft\"])''')\nold='''        text = S.sitting_text(self.v)\n        for s in self.v[\"panel\"]:\n            d = s[\"provenance\"][\"descriptor\"]\n            self.assertTrue(all((\"provenance: descriptor %s\" % d) in line for line in text.splitlines() if d in line), d)\n'''\nnew='''        panel = S.sitting_text(self.v).split(\"\\\\nPANEL\")[1].split(\"\\\\nTURNS\")[0]\n        for s in self.v[\"panel\"]:\n            d, alias = s[\"provenance\"][\"descriptor\"], s[\"provenance\"][\"alias\"]\n            self.assertEqual(alias, \"none\")\n            lines = [x for x in panel.splitlines() if d in x]\n            self.assertEqual(len(lines), 1, d)\n            self.assertIn(\"provenance: descriptor %s \u00b7 alias none\" % d, lines[0])\n'''\nassert old in s; s=s.replace(old,new); open(t,'w').write(s)\nEOF\ncd .. && /usr/bin/python3 -m unittest discover -s traceview/tests -p \"test_tv28*\" 2>&1 | tail -5\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01HAzi1x3mcoAkHCxfpxuaXL (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01HAzi1x3mcoAkHCxfpxuaXL",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01HAzi1x3mcoAkHCxfpxuaXL"
+    }
+  ]
+}
