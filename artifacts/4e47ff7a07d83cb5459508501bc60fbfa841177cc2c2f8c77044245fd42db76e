@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-41638f716b04",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01BwzPmwWch9sLEx85cHkKib",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: //",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\np='tests/tv22.spec.ts'\ns=open(p).read()\na=\"\"\"    // no class the API does not carry\n    for (const g of gates) if (!g.answerer_class) await expect(items.locator('[data-answerer-class]:not([data-answerer-class=\"\"])')).toHaveCount(0);\"\"\"\nb=\"\"\"    // no class the API does not carry: classed headlines == gates the API classes\n    await expect(items.locator('b[data-answerer-class]:not([data-answerer-class=\"\"])')).toHaveCount(gates.filter((g) => g.answerer_class).length);\"\"\"\nassert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH && npm ci --silent >/dev/null 2>&1; TRACE_VIEW_PYTHON=/usr/bin/python3 npx playwright test > ../../../evidence/playwright.log 2>&1; tail -30 ../../../evidence/playwright.log",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\np='tests/tv22.spec.ts'\ns=open(p).read()\na=\"\"\"    // no class the API does not carry\n    for (const g of gates) if (!g.answerer_class) await expect(items.locator('[data-answerer-class]:not([data-answerer-class=\"\"])')).toHaveCount(0);\"\"\"\nb=\"\"\"    // no class the API does not carry: classed headlines == gates the API classes\n    await expect(items.locator('b[data-answerer-class]:not([data-answerer-class=\"\"])')).toHaveCount(gates.filter((g) => g.answerer_class).length);\"\"\"\nassert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH && npm ci --silent >/dev/null 2>&1; TRACE_VIEW_PYTHON=/usr/bin/python3 npx playwright test > ../../../evidence/playwright.log 2>&1; tail -30 ../../../evidence/playwright.log",
+  "escalated_at": "2026-12-16T23:31:26.762Z",
+  "due": "2026-12-16T23:31:29.756Z",
+  "fired_at": "2026-12-16T23:31:29.757Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01BwzPmwWch9sLEx85cHkKib (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T23:31:26.762Z (2s ago). why uncovered: path outside workdir: //. exact gate text:\npython3 - <<'EOF'\np='tests/tv22.spec.ts'\ns=open(p).read()\na=\"\"\"    // no class the API does not carry\n    for (const g of gates) if (!g.answerer_class) await expect(items.locator('[data-answerer-class]:not([data-answerer-class=\"\"])')).toHaveCount(0);\"\"\"\nb=\"\"\"    // no class the API does not carry: classed headlines == gates the API classes\n    await expect(items.locator('b[data-answerer-class]:not([data-answerer-class=\"\"])')).toHaveCount(gates.filter((g) => g.answerer_class).length);\"\"\"\nassert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH && npm ci --silent >/dev/null 2>&1; TRACE_VIEW_PYTHON=/usr/bin/python3 npx playwright test > ../../../evidence/playwright.log 2>&1; tail -30 ../../../evidence/playwright.log\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01BwzPmwWch9sLEx85cHkKib (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
