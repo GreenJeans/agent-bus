@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-5c0579cf6ebc",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Ximpwdbrx9cJkjARaypqZp",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c611a153-15c5-4d2f-b84e-f17c61b16577"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /truth",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "F=tools/traceview-e2e/harness.config.ts && /usr/bin/perl -0pi -e 's/^<<<<<<< HEAD\\n(.*?)^=======\\n.*?scenarios\\/truth\\.json\\)\\n(.*?)^>>>>>>> ae07a0b\\n/$1$2/ms' $F && /usr/bin/perl -pi -e \"s/(name: 'library'.*port: )8745/\\${1}8746/\" $F && R=traceview/README.md && /usr/bin/perl -0pi -e 's/^<<<<<<< HEAD\\n(.*?)^=======\\n(.*?)^>>>>>>> ae07a0b\\n/$1$2/ms' $R && grep -c -E '^(<<<<<<<|=======|>>>>>>>)' $F $R; sed -n 5,16p $F; grep -n \"name: 'library'\" $F; sed -n 17,22p $R; git diff -U0 HEAD -- tools/traceview-e2e/README.md | head; git grep -n '8745' -- tools/traceview-e2e ':!*.json'",
+  "gate_text_truncated": false,
+  "command_shape": "F=tools/traceview-e2e/harness.config.ts && /usr/bin/perl -0pi -e 's/^<<<<<<< HEAD\\n(.*?)^=======\\n.*?scenarios\\/truth\\.json\\)\\n(.*?)^>>>>>>> ae07a0b\\n/$1$2/ms' $F && /usr/bin/perl -pi -e \"s/(name: 'library'.*port: )8745/\\${1}8746/\" $F && R=traceview/README.md && /usr/bin/perl -0pi -e 's/^<<<<<<< HEAD\\n(.*?)^=======\\n(.*?)^>>>>>>> ae07a0b\\n/$1$2/ms' $R && grep -c -E '^(<<<<<<<|=======|>>>>>>>)' $F $R; sed -n 5,16p $F; grep -n \"name: 'library'\" $F; sed -n 17,22p $R; git diff -U0 HEAD -- tools/traceview-e2e/README.md | head; git grep -n '8745' -- tools/traceview-e2e ':!*.json'",
+  "escalated_at": "2026-12-16T20:56:29.134Z",
+  "due": "2026-12-16T20:56:33.186Z",
+  "fired_at": "2026-12-16T20:56:33.188Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 gate toolu_01Ximpwdbrx9cJkjARaypqZp (tool-confirmation) turn c611a153-15c5-4d2f-b84e-f17c61b16577. opened 2026-12-16T20:56:29.134Z (4s ago). why uncovered: path outside workdir: /truth. exact gate text:\nF=tools/traceview-e2e/harness.config.ts && /usr/bin/perl -0pi -e 's/^<<<<<<< HEAD\\n(.*?)^=======\\n.*?scenarios\\/truth\\.json\\)\\n(.*?)^>>>>>>> ae07a0b\\n/$1$2/ms' $F && /usr/bin/perl -pi -e \"s/(name: 'library'.*port: )8745/\\${1}8746/\" $F && R=traceview/README.md && /usr/bin/perl -0pi -e 's/^<<<<<<< HEAD\\n(.*?)^=======\\n(.*?)^>>>>>>> ae07a0b\\n/$1$2/ms' $R && grep -c -E '^(<<<<<<<|=======|>>>>>>>)' $F $R; sed -n 5,16p $F; grep -n \"name: 'library'\" $F; sed -n 17,22p $R; git diff -U0 HEAD -- tools/traceview-e2e/README.md | head; git grep -n '8745' -- tools/traceview-e2e ':!*.json'\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 --gate toolu_01Ximpwdbrx9cJkjARaypqZp (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01Ximpwdbrx9cJkjARaypqZp",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 --gate toolu_01Ximpwdbrx9cJkjARaypqZp"
+    }
+  ]
+}
