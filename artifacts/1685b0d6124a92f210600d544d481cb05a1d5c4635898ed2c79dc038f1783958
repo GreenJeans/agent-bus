@@ -1,0 +1,8 @@
+escalated gate toolu_01FHiCPDh2HCUYddHzY3fDEr (tool-confirmation) on ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 turn f6294024-e2a6-4736-b625-f5f6cdad175f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-4b3dad1907fb --by <hand>. command: cd ~/ahpd-spike/work/tv24-fix/agent-mesh && python3 - <<'EOF'
+p='traceview/collectors.py'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1, a
+    s=s.replace(a,b)
+rep("""    BASIS_
