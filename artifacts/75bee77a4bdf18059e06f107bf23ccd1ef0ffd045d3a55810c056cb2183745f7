@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 gate toolu_016fSAsxHyoMTfcAxqHjYb8y (tool-confirmation) turn de3ee790-1ea3-4380-82ed-bad6ff801033. opened 2026-12-17T14:15:27.140Z (2s ago). why uncovered: forbidden: gh. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/room-budget2/agent-mesh/mcp-servers/agent-mesh && python3 - <<'EOF'\np='src/room-budget.ts'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert s.count(a)==1, a\n    s=s.replace(a,b)\nrep(\"\"\"//   low-n       fewer than LOW_N\"\"\",\"\"\"//   stamp filter  (Tyler's ruling #407, 2026-12-17 05:33 PT) MACHINE-STAMPED TURNS ONLY. A sample counts only when BOTH its\n//               dispatched_at and landed_at were stamped by machinery: the instantiator (opening turns, and the pre-timing rows derived\n//               from what the instantiator wrote: the manifest's dispatchedAt and turns[].at), or the advancement watcher. A turn\n//               stamped by hand through `room-cli turn` (no --by) measures coordinator latency, not seat turn time, and is excluded and\n//               counted in basis.excluded_hand_stamped. The filter is keyed on the stamp's named source (convene-timing STAMP_SOURCES).\n//   low-n       fewer than LOW_N\"\"\")\nrep(\"\"\"import { TIMING_KIND, legacyTimingTurns, type TimingTurn } from './convene-timing.js';\"\"\",\"\"\"import { STAMP_SOURCES, TIMING_KIND, legacyTimingTurns, type TimingTurn } from './convene-timing.js';\"\"\")\nrep(\"\"\"export const FORMULA =\"\"\",\"\"\"export const STAMP_FILTER = 'machine-only';\n/** The machinery's dispatched / landed stamp sources (instantiator, pre-timing instantiator rows, advancement watcher). */\nexport const MACHINE_DISPATCH_SOURCES: readonly string[] = [STAMP_SOURCES.instantiatorDispatch, STAMP_SOURCES.legacyManifestDispatch, STAMP_SOURCES.watcherDispatched];\nexport const MACHINE_LANDED_SOURCES: readonly string[] = [STAMP_SOURCES.instantiatorLanded, STAMP_SOURCES.legacyTurnsAt, STAMP_SOURCES.watcherLanded];\n/** Both stamps of the turn came from the machine path. */\nexport const machineStamped = (t: TimingTurn): boolean => MACHINE_DISPATCH_SOURCES.includes(t.sources?.dispatched_at ?? '') && MACHINE_LANDED_SOURCES.includes(t.sources?.landed_at ?? '');\nexport const FORMULA =\"\"\")\nrep(\"\"\"  basis: { records_root: string; as_of: string; rooms: number; excluded_corr: string | null };\"\"\",\"\"\"  basis: { records_root: string; as_of: string; rooms: number; excluded_corr: string | null; stamp_filter: typeof STAMP_FILTER; excluded_hand_stamped: number };\"\"\")\nrep(\"\"\"export function collectTurnSamples(recordsRoot: string, opts: { asOf?: Date; excludeCorr?: string | null } = {}): { samples: TurnSample[]; rooms: number } {\"\"\",\"\"\"export function collectTurnSamples(recordsRoot: string, opts: { asOf?: Date; excludeCorr?: string | null } = {}): { samples: TurnSample[]; rooms: number; excludedHandStamped: number } {\"\"\")\nrep(\"\"\"  const rooms = new Set<string>();\n  for\"\"\",\"\"\"  const rooms = new Set<string>();\n  let excludedHandStamped = 0;\n  for\"\"\")\nrep(\"\"\"      if (cut !== null && l > cut) continue;\n      samples.push\"\"\",\"\"\"      if (cut !== null && l > cut) continue;\n      if (!machineStamped(t)) {\n        excludedHandStamped++;\n        continue;\n      }\n      samples.push\"\"\")\nrep(\"\"\"  return { samples, rooms: rooms.size };\"\"\",\"\"\"  return { samples, rooms: rooms.size, excludedHandStamped };\"\"\")\nrep(\"\"\"  const { samples, rooms } = collectTurnSamples(\"\"\",\"\"\"  const { samples, rooms, excludedHandStamped } = collectTurnSamples(\"\"\")\nrep(\"\"\"  else if (st.p90_s === null) note = 'no completed turns in the records root: no p90, no budget';\"\"\",\"\"\"  else if (st.p90_s === null) note = `no completed machine-stamped turns in the records root (${excludedHandStamped} hand-stamped excluded): no p90, no budget`;\"\"\")\nrep(\"\"\"excluded_corr: b.excludeCorr ?? null },\"\"\",\"\"\"excluded_corr: b.excludeCorr ?? null, stamp_filter: STAMP_FILTER, excluded_hand_stamped: excludedHandStamped },\"\"\")\nrep(\"\"\"/**\n * Every completed turn's dispatched -> landed duration across the records root, read now.\"\"\",\"\"\"/**\n * Every completed MACHINE-STAMPED turn's dispatched -> landed duration across the records root, read now (hand-stamped turns are\n * counted, not sampled).\"\"\")\nopen(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH; npx tsc -b && npx eslint src/room-budget.ts && echo ok\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_016fSAsxHyoMTfcAxqHjYb8y (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-60f2fccb9ae0",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T14:15:27.140Z",
+  "due": "2026-12-17T14:15:29.359Z",
+  "fired_at": "2026-12-17T14:15:29.360Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_016fSAsxHyoMTfcAxqHjYb8y",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "de3ee790-1ea3-4380-82ed-bad6ff801033"
+  },
+  "question": "Answer this uncovered gate? toolu_016fSAsxHyoMTfcAxqHjYb8y",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_016fSAsxHyoMTfcAxqHjYb8y"
+    }
+  ]
+}
