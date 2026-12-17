@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-b1f298d7c5f3",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7",
+    "turnId": "ff17c704-8204-4c2b-b8d5-63891ea9b121",
+    "gateId": "toolu_012NmxJSyoLUeA6tgv6Mvdfz",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\nf='src/seat-host-cli.ts'\ns=open(f).read()\ndef rep(old,new):\n    global s\n    assert s.count(old)==1,(old,s.count(old))\n    s=s.replace(old,new)\nrep(\"\"\"//   node dist/seat-host-cli.js admit     --registry <file> --seat <id> [--wakes <n>] [--floor-s <s>] [host flags]\n//                                        (admission: n (3) consecutive clean routine wakes under the seat's lock; exit 0 pass, 1 fail)\n\"\"\",\"\"\"//   node dist/seat-host-cli.js admit     --registry <file> --seat <id> [",
+  "escalated_at": "2026-12-16T21:30:32.774Z",
+  "due": "2026-12-16T21:30:32.774Z",
+  "fired_at": "2026-12-16T21:30:32.791Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_012NmxJSyoLUeA6tgv6Mvdfz (tool-confirmation) on ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7 turn ff17c704-8204-4c2b-b8d5-63891ea9b121. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-b1f298d7c5f3 --by <hand>. command: python3 - <<'EOF'\nf='src/seat-host-cli.ts'\ns=open(f).read()\ndef rep(old,new):\n    global s\n    assert s.count(old)==1,(old,s.count(old))\n    s=s.replace(old,new)\nrep(\"\"\"//   node dist/seat-host-cli.js",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
