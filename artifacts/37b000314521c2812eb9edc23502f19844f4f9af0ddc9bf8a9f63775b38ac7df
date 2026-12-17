@@ -1,0 +1,83 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a gate toolu_01HchCuWduGyphMfkSJtZQmi (tool-confirmation) turn 6afea647-bc1c-4c7e-93ae-2049914b5469. opened 2026-12-17T00:12:07.570Z (1s ago). why uncovered: command substitution: empty. exact gate text:
+python3 - <<'EOF'
+import re
+p='traceview/collectors.py'; t=open(p).read()
+t=t.replace('''def _ahp_panel(uri, s, fol, sgates, routing, tail_chars, window, ref):
+=======
+def _ahp_panel(uri, s, fol, sgates, routing, tail_chars, window, ref, classes=None):
+>>>>>>> 184ff4b
+''','''def _ahp_panel(uri, s, fol, sgates, routing, tail_chars, window, ref, classes=None):
+''')
+t=t.replace('''<<<<<<< HEAD
+def _ahp_classified(s):''','''def _ahp_classified(s):''')
+t=t.replace('''<<<<<<< HEAD
+            c = classified.get(g["gate_id"]) or {}
+            open_gates.append({"gate_id": g["gate_id"], "kind": g.get("kind"), "state": g["state"],
+=======
+            cls, cls_basis = A.answerer_class(ans, classes)
+            open_gates.append({"answerer_class": cls, "answerer_class_basis": cls_basis,"gate_id": g["gate_id"], "kind": g.get("kind"), "state": g["state"],
+>>>>>>> 184ff4b
+''','''            c = classified.get(g["gate_id"]) or {}
+            cls, cls_basis = A.answerer_class(ans, classes)
+            open_gates.append({"answerer_class": cls, "answerer_class_basis": cls_basis,"gate_id": g["gate_id"], "kind": g.get("kind"), "state": g["state"],
+''')
+t=t.replace('''<<<<<<< HEAD
+                       "class": g["class"], "command_hash": g["command_hash"],
+=======
+                       "answerer_class": g["answerer_class"],
+>>>>>>> 184ff4b
+''','''                       "class": g["class"], "command_hash": g["command_hash"],
+                       "answerer_class": g["answerer_class"],
+''')
+open(p,'w').write(t)
+p='traceview/api.py'; t=open(p).read()
+t=t.replace('''<<<<<<< HEAD
+        "capabilities": {"gate_answer": true, "ring": true} | {},
+        "actions": [action record, ...],
+        "control": {return-leg status} | null,
+=======
+        "transport": {last successful sync, F-TV-22} ,
+        "functions": [{"class", "evidence", "status", "basis"}, ...],
+        "motion_window_s": <the agent motion window>,
+>>>>>>> 184ff4b
+''','''        "capabilities": {"gate_answer": true, "ring": true} | {},
+        "actions": [action record, ...],
+        "control": {return-leg status} | null,
+        "transport": {last successful sync, F-TV-22} ,
+        "functions": [{"class", "evidence", "status", "basis"}, ...],
+        "motion_window_s": <the agent motion window>,
+''')
+t=t.replace('''<<<<<<< HEAD
+source; null otherwise.
+capabilities''','''source; null otherwise. transport, functions and motion_window_s are additive
+(F-TV-22): the sync's own freshness (split from content age), the function
+states the Agents section always names, and the window agent strata use.
+capabilities''')
+t=t.replace('''command_hash, class, at, actor, result}``.
+=======
+source; null otherwise. transport, functions and motion_window_s are additive
+(F-TV-22): the sync's own freshness (split from content age), the function
+states the Agents section always names, and the window agent strata use.
+>>>>>>> 184ff4b
+''','''command_hash, class, at, actor, result}``.
+''')
+t=t.replace('''<<<<<<< HEAD
+        "capabilities": capabilities,
+        "actions": actions,
+        "control": control,
+=======
+        "transport": transport,
+        "functions": model.function_states(rows, config.get("function_classes")),
+        "motion_window_s": window,
+>>>>>>> 184ff4b
+''','''        "capabilities": capabilities,
+        "actions": actions,
+        "control": control,
+        "transport": transport,
+        "functions": model.function_states(rows, config.get("function_classes")),
+        "motion_window_s": window,
+''')
+open(p,'w').write(t)
+EOF
+grep -n '<<<<<<<\|>>>>>>>\|^=======' traceview/api.py traceview/collectors.py; sed -n 95,150p traceview/api.py
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a --gate toolu_01HchCuWduGyphMfkSJtZQmi (keyed ticket)
