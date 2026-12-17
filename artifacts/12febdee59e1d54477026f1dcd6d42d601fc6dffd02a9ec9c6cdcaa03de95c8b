@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-747af6a732c9",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_019RhrkpEceqrHMCo6LuGYGQ",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f6294024-e2a6-4736-b625-f5f6cdad175f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /section",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv24-fix/agent-mesh && python3 - <<'EOF'\np='traceview/tests/test_ahp_client.py'\ns=open(p).read()\na='''        builds = re.search(r'<section data-section=\"builds\".*?</section>', page, re.S).group(0)\n'''\nb='''        builds = page[page.index('<section data-section=\"builds\"'):]\n        builds = builds[:builds.find('<section data-section=', 1) % (len(builds) + 1)]\n'''\nassert s.count(a)==1; s=s.replace(a,b)\nopen(p,'w').write(s)\nEOF\n/opt/homebrew/bin/python3 -m unittest discover -s traceview/tests 2>&1 | grep -E \"^(FAIL|ERROR|Ran|OK|FAILED)\" | head",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv24-fix/agent-mesh && python3 - <<'EOF'\np='traceview/tests/test_ahp_client.py'\ns=open(p).read()\na='''        builds = re.search(r'<section data-section=\"builds\".*?</section>', page, re.S).group(0)\n'''\nb='''        builds = page[page.index('<section data-section=\"builds\"'):]\n        builds = builds[:builds.find('<section data-section=', 1) % (len(builds) + 1)]\n'''\nassert s.count(a)==1; s=s.replace(a,b)\nopen(p,'w').write(s)\nEOF\n/opt/homebrew/bin/python3 -m unittest discover -s traceview/tests 2>&1 | grep -E \"^(FAIL|ERROR|Ran|OK|FAILED)\" | head",
+  "escalated_at": "2026-12-17T02:13:31.325Z",
+  "due": "2026-12-17T02:13:32.717Z",
+  "fired_at": "2026-12-17T02:13:32.720Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_019RhrkpEceqrHMCo6LuGYGQ (tool-confirmation) turn f6294024-e2a6-4736-b625-f5f6cdad175f. opened 2026-12-17T02:13:31.325Z (1s ago). why uncovered: path outside workdir: /section. exact gate text:\ncd ~/ahpd-spike/work/tv24-fix/agent-mesh && python3 - <<'EOF'\np='traceview/tests/test_ahp_client.py'\ns=open(p).read()\na='''        builds = re.search(r'<section data-section=\"builds\".*?</section>', page, re.S).group(0)\n'''\nb='''        builds = page[page.index('<section data-section=\"builds\"'):]\n        builds = builds[:builds.find('<section data-section=', 1) % (len(builds) + 1)]\n'''\nassert s.count(a)==1; s=s.replace(a,b)\nopen(p,'w').write(s)\nEOF\n/opt/homebrew/bin/python3 -m unittest discover -s traceview/tests 2>&1 | grep -E \"^(FAIL|ERROR|Ran|OK|FAILED)\" | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_019RhrkpEceqrHMCo6LuGYGQ (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
