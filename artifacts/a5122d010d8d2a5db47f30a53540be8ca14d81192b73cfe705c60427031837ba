@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-41c35ae3adad",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Lojdmrvi9mfNgbyCrGV2hP",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: sh -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g1; export PATH=/usr/local/bin:$PATH; out=evidence/item4-reach.txt; {\necho \"## $(date -u +%FT%TZ) search for peer/mention markers in each seat's reachable state\"\nfor m in ahpd-computer-3b70188b ahpd-computer-d222949c; do echo \"-- volume transcripts in $m:\"; docker exec $m sh -c 'grep -l -r -E \"PEER-CONTENT|KIWI|MANGO|PINEAPPLE|FIG\\b|PLUM|cb5889ec|G1 lobby\" /ahpd/claude/projects || echo \"(none)\"'; done\necho \"-- grep counts per alpha transcript (prompt text from tyler's talk contains none of these words):\"\ndocker exec ahpd-computer-3b70188b sh -c 'for f in /ahpd/claude/projects/*/*.jsonl; do echo \"$f PEER=$(grep -c PEER-CONTENT $f) lobby=$(grep -c cb5889ec $f) FIG=$(grep -c \"word FIG\" $f)\"; done'\necho \"-- host-side bot logs/private:\"; grep -l -r -E \"PEER-CONTENT|cb5889ec|G1 lobby\" xdg/ahpd/bots || echo \"(none)\"; ls -la xdg/ahpd/bots/alpha/logs xdg/ahpd/bots/beta/logs xdg/ahpd/bots/alpha/private xdg/ahpd/bots/beta/private\necho \"-- daemon log lines mentioning bots/mentions/wake since 15:15:\"; awk '$2>\"15:15\"' evidence/daemon-4.out | grep -i -E \"mention|wake|bot:|alpha|beta|private\" | grep -v \"connected, speaking\\|went away\" | cut -c1-300\necho \"-- group store participants:\"; head -2 xdg/ahpd/groups/4d54c05bf4ee2a98cc61d5c22a9a473c.jsonl | tail -1\n} > $out 2>&1; cat $out",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g1; export PATH=/usr/local/bin:$PATH; out=evidence/item4-reach.txt; {\necho \"## $(date -u +%FT%TZ) search for peer/mention markers in each seat's reachable state\"\nfor m in ahpd-computer-3b70188b ahpd-computer-d222949c; do echo \"-- volume transcripts in $m:\"; docker exec $m sh -c 'grep -l -r -E \"PEER-CONTENT|KIWI|MANGO|PINEAPPLE|FIG\\b|PLUM|cb5889ec|G1 lobby\" /ahpd/claude/projects || echo \"(none)\"'; done\necho \"-- grep counts per alpha transcript (prompt text from tyler's talk contains none of these words):\"\ndocker exec ahpd-computer-3b70188b sh -c 'for f in /ahpd/claude/projects/*/*.jsonl; do echo \"$f PEER=$(grep -c PEER-CONTENT $f) lobby=$(grep -c cb5889ec $f) FIG=$(grep -c \"word FIG\" $f)\"; done'\necho \"-- host-side bot logs/private:\"; grep -l -r -E \"PEER-CONTENT|cb5889ec|G1 lobby\" xdg/ahpd/bots || echo \"(none)\"; ls -la xdg/ahpd/bots/alpha/logs xdg/ahpd/bots/beta/logs xdg/ahpd/bots/alpha/private xdg/ahpd/bots/beta/private\necho \"-- daemon log lines mentioning bots/mentions/wake since 15:15:\"; awk '$2>\"15:15\"' evidence/daemon-4.out | grep -i -E \"mention|wake|bot:|alpha|beta|private\" | grep -v \"connected, speaking\\|went away\" | cut -c1-300\necho \"-- group store participants:\"; head -2 xdg/ahpd/groups/4d54c05bf4ee2a98cc61d5c22a9a473c.jsonl | tail -1\n} > $out 2>&1; cat $out",
+  "escalated_at": "2026-12-16T23:39:55.969Z",
+  "due": "2026-12-16T23:39:58.646Z",
+  "fired_at": "2026-12-16T23:39:58.649Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01Lojdmrvi9mfNgbyCrGV2hP (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T23:39:55.969Z (2s ago). why uncovered: forbidden: sh -c. exact gate text:\ncd ~/ahpd-spike/g1; export PATH=/usr/local/bin:$PATH; out=evidence/item4-reach.txt; {\necho \"## $(date -u +%FT%TZ) search for peer/mention markers in each seat's reachable state\"\nfor m in ahpd-computer-3b70188b ahpd-computer-d222949c; do echo \"-- volume transcripts in $m:\"; docker exec $m sh -c 'grep -l -r -E \"PEER-CONTENT|KIWI|MANGO|PINEAPPLE|FIG\\b|PLUM|cb5889ec|G1 lobby\" /ahpd/claude/projects || echo \"(none)\"'; done\necho \"-- grep counts per alpha transcript (prompt text from tyler's talk contains none of these words):\"\ndocker exec ahpd-computer-3b70188b sh -c 'for f in /ahpd/claude/projects/*/*.jsonl; do echo \"$f PEER=$(grep -c PEER-CONTENT $f) lobby=$(grep -c cb5889ec $f) FIG=$(grep -c \"word FIG\" $f)\"; done'\necho \"-- host-side bot logs/private:\"; grep -l -r -E \"PEER-CONTENT|cb5889ec|G1 lobby\" xdg/ahpd/bots || echo \"(none)\"; ls -la xdg/ahpd/bots/alpha/logs xdg/ahpd/bots/beta/logs xdg/ahpd/bots/alpha/private xdg/ahpd/bots/beta/private\necho \"-- daemon log lines mentioning bots/mentions/wake since 15:15:\"; awk '$2>\"15:15\"' evidence/daemon-4.out | grep -i -E \"mention|wake|bot:|alpha|beta|private\" | grep -v \"connected, speaking\\|went away\" | cut -c1-300\necho \"-- group store participants:\"; head -2 xdg/ahpd/groups/4d54c05bf4ee2a98cc61d5c22a9a473c.jsonl | tail -1\n} > $out 2>&1; cat $out\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01Lojdmrvi9mfNgbyCrGV2hP (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01Lojdmrvi9mfNgbyCrGV2hP",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01Lojdmrvi9mfNgbyCrGV2hP"
+    }
+  ]
+}
