@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/68fab88f-94ef-41de-8ae0-85d29350f0e5",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/68fab88f-94ef-41de-8ae0-85d29350f0e5 gate toolu_018EPyQjBaHsC6hwPXuCQEar (tool-confirmation) turn 9849c179-bdef-44ce-866f-7199cf5c372f. opened 2026-12-17T07:02:26.919Z (3s ago). why uncovered: forbidden: ssh. exact gate text:\ngit add tools/event-feed/receiver && git status --short && git commit -q -F - <<'EOF'\nStage T piece B: ahp-event/0 receiver + cursor endpoint\n\ntools/event-feed/receiver/: zero-dependency Node service. POST /append\n(JSONL, dedupe by event_id, per-line refusal of malformed envelopes,\nsingle fsynced append) and GET /api/v1/events?since=<cursor> over ONE\nappend-only feed.jsonl. Restart reloads with dedupe intact; a torn final\nline is kept, skipped, and newline-terminated. Pins TB-1..TB-5 (+TB-3b)\nin receiver.test.mjs. Imports node built-ins only; no control surface.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2 && GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git push -u origin build/t-b-receiver 2>&1 | tail -4\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/68fab88f-94ef-41de-8ae0-85d29350f0e5 --gate toolu_018EPyQjBaHsC6hwPXuCQEar (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-f0744b064c33",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T07:02:26.919Z",
+  "due": "2026-12-17T07:02:29.909Z",
+  "fired_at": "2026-12-17T07:02:30.481Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_018EPyQjBaHsC6hwPXuCQEar",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/68fab88f-94ef-41de-8ae0-85d29350f0e5",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "9849c179-bdef-44ce-866f-7199cf5c372f"
+  },
+  "question": "Answer this uncovered gate? toolu_018EPyQjBaHsC6hwPXuCQEar",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/68fab88f-94ef-41de-8ae0-85d29350f0e5"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/68fab88f-94ef-41de-8ae0-85d29350f0e5 --gate toolu_018EPyQjBaHsC6hwPXuCQEar"
+    }
+  ]
+}
