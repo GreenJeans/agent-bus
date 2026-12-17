@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-3a0991e35e4a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01DXpF3keF7YeegXS62T5FrF",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4a32c27-52d2-4314-b7c1-6da241636699"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: F-TV-15:",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv15-render/repo && git add traceview/skin.py traceview/cli.py traceview/README.md traceview/tests/test_tv15_render.py traceview/tests/tv15_docs.py traceview/tests/fixtures/tv15 traceview/tests/test_skin_v11.py tools/traceview-e2e/tests/render.spec.ts tools/traceview-e2e/README.md && git status --short && git -c user.name=\"$(git log -1 --format=%an)\" -c user.email=\"$(git log -1 --format=%ae)\" commit -q -F - <<'EOF'\nF-TV-15: Trace View render build (adopted VIEW-DESIGN-2026-12-16)\n\nImplements the adopted render design: Now-first page, tail-inline output for\nlive objects (collapsed for history), lifespan bars for rooms and text ages\nfor agents. The HTML skin moves to traceview/skin.py (cli.render_html\nre-exports it; render_text and serve are unchanged).\n\n- Visual system: one HSL shade scale per hue; every state tone from it;\n  every text pair WCAG-AA checked by the suite; definitions / live /\n  history as three visual registers.\n- Activity claims on every non-room row (working / gated / idle / dark /\n  held), each with its own signifier shape, evidence and age.\n- Now lead: waiting on a person, live rooms, working, held; empty groups\n  name their basis, never \"all clear\".\n- Room card: question headline, mode -> outcome chip, lifespan bar (one tick\n  per turn, window remainder / AGED overrun / close marker, numbers printed\n  beside), derivation, wake caveat in full, progress counted from verified\n  turns, venue + record, roster (role badges, descriptor tuple, participation,\n  output tail).\n- Gate answer control wired to the frozen F-TV-14 contract: renders only for\n  class != null AND capabilities.gate_answer (plus a command hash, live\n  stratum only); otherwise the gate row is unchanged. Native-disclosure\n  confirm, exact command shown, posts gate_id/session/command_hash/class.\n  No execution route added (non-GET stays 405).\n- Panel action log section + per-gate action feedback.\n- Activity feed (newest first, event time + age) on every row with activity.\n- cli render --html and --doc <saved API document>.\n\nTests: Python 161 -> 194 (test_tv15_render, 33); Playwright 63 -> 71\n(render.spec.ts V1-V8). SC1/SC6 updated for the Now-first section order.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv15-render/repo && git add traceview/skin.py traceview/cli.py traceview/README.md traceview/tests/test_tv15_render.py traceview/tests/tv15_docs.py traceview/tests/fixtures/tv15 traceview/tests/test_skin_v11.py tools/traceview-e2e/tests/render.spec.ts tools/traceview-e2e/README.md && git status --short && git -c user.name=\"$(git log -1 --format=%an)\" -c user.email=\"$(git log -1 --format=%ae)\" commit -q -F - <<'EOF'\nF-TV-15: Trace View render build (adopted VIEW-DESIGN-2026-12-16)\n\nImplements the adopted render design: Now-first page, tail-inline output for\nlive objects (collapsed for history), lifespan bars for rooms and text ages\nfor agents. The HTML skin moves to traceview/skin.py (cli.render_html\nre-exports it; render_text and serve are unchanged).\n\n- Visual system: one HSL shade scale per hue; every state tone from it;\n  every text pair WCAG-AA checked by the suite; definitions / live /\n  history as three visual registers.\n- Activity claims on every non-room row (working / gated / idle / dark /\n  held), each with its own signifier shape, evidence and age.\n- Now lead: waiting on a person, live rooms, working, held; empty groups\n  name their basis, never \"all clear\".\n- Room card: question headline, mode -> outcome chip, lifespan bar (one tick\n  per turn, window remainder / AGED overrun / close marker, numbers printed\n  beside), derivation, wake caveat in full, progress counted from verified\n  turns, venue + record, roster (role badges, descriptor tuple, participation,\n  output tail).\n- Gate answer control wired to the frozen F-TV-14 contract: renders only for\n  class != null AND capabilities.gate_answer (plus a command hash, live\n  stratum only); otherwise the gate row is unchanged. Native-disclosure\n  confirm, exact command shown, posts gate_id/session/command_hash/class.\n  No execution route added (non-GET stays 405).\n- Panel action log section + per-gate action feedback.\n- Activity feed (newest first, event time + age) on every row with activity.\n- cli render --html and --doc <saved API document>.\n\nTests: Python 161 -> 194 (test_tv15_render, 33); Playwright 63 -> 71\n(render.spec.ts V1-V8). SC1/SC6 updated for the Now-first section order.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2",
+  "escalated_at": "2026-12-16T21:19:53.610Z",
+  "due": "2026-12-16T21:20:01.192Z",
+  "fired_at": "2026-12-16T21:20:01.193Z",
+  "age_s": 7,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 gate toolu_01DXpF3keF7YeegXS62T5FrF (tool-confirmation) turn e4a32c27-52d2-4314-b7c1-6da241636699. opened 2026-12-16T21:19:53.610Z (7s ago). why uncovered: command not in envelope: F-TV-15:. exact gate text:\ncd ~/ahpd-spike/work/tv15-render/repo && git add traceview/skin.py traceview/cli.py traceview/README.md traceview/tests/test_tv15_render.py traceview/tests/tv15_docs.py traceview/tests/fixtures/tv15 traceview/tests/test_skin_v11.py tools/traceview-e2e/tests/render.spec.ts tools/traceview-e2e/README.md && git status --short && git -c user.name=\"$(git log -1 --format=%an)\" -c user.email=\"$(git log -1 --format=%ae)\" commit -q -F - <<'EOF'\nF-TV-15: Trace View render build (adopted VIEW-DESIGN-2026-12-16)\n\nImplements the adopted render design: Now-first page, tail-inline output for\nlive objects (collapsed for history), lifespan bars for rooms and text ages\nfor agents. The HTML skin moves to traceview/skin.py (cli.render_html\nre-exports it; render_text and serve are unchanged).\n\n- Visual system: one HSL shade scale per hue; every state tone from it;\n  every text pair WCAG-AA checked by the suite; definitions / live /\n  history as three visual registers.\n- Activity claims on every non-room row (working / gated / idle / dark /\n  held), each with its own signifier shape, evidence and age.\n- Now lead: waiting on a person, live rooms, working, held; empty groups\n  name their basis, never \"all clear\".\n- Room card: question headline, mode -> outcome chip, lifespan bar (one tick\n  per turn, window remainder / AGED overrun / close marker, numbers printed\n  beside), derivation, wake caveat in full, progress counted from verified\n  turns, venue + record, roster (role badges, descriptor tuple, participation,\n  output tail).\n- Gate answer control wired to the frozen F-TV-14 contract: renders only for\n  class != null AND capabilities.gate_answer (plus a command hash, live\n  stratum only); otherwise the gate row is unchanged. Native-disclosure\n  confirm, exact command shown, posts gate_id/session/command_hash/class.\n  No execution route added (non-GET stays 405).\n- Panel action log section + per-gate action feedback.\n- Activity feed (newest first, event time + age) on every row with activity.\n- cli render --html and --doc <saved API document>.\n\nTests: Python 161 -> 194 (test_tv15_render, 33); Playwright 63 -> 71\n(render.spec.ts V1-V8). SC1/SC6 updated for the Now-first section order.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_01DXpF3keF7YeegXS62T5FrF (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01DXpF3keF7YeegXS62T5FrF",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_01DXpF3keF7YeegXS62T5FrF"
+    }
+  ]
+}
