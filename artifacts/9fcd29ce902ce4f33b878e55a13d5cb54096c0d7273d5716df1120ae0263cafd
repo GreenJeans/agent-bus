@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-e3a5778b139d",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Ma6oMrFcd2aejNe6Tc7j2A",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g0/node_modules/@ahpd/computer/images; python3 -c \"\nimport json;v=json.load(open('versions.json'));\nP=v if isinstance(v,list) else v.get('parts',v)\nfor p in P: \n  if p['id'] in ('node','claude','ahpd'): print(json.dumps(p)[:400])\n\"; head -c 1500 digests.json; echo; grep -o '\"[^\"]*claude[^\"]*\"' digests.json | head",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g0/node_modules/@ahpd/computer/images; python3 -c \"\nimport json;v=json.load(open('versions.json'));\nP=v if isinstance(v,list) else v.get('parts',v)\nfor p in P: \n  if p['id'] in ('node','claude','ahpd'): print(json.dumps(p)[:400])\n\"; head -c 1500 digests.json; echo; grep -o '\"[^\"]*claude[^\"]*\"' digests.json | head",
+  "escalated_at": "2026-12-16T21:19:09.440Z",
+  "due": "2026-12-16T21:19:12.688Z",
+  "fired_at": "2026-12-16T21:19:12.690Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01Ma6oMrFcd2aejNe6Tc7j2A (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T21:19:09.440Z (3s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/g0/node_modules/@ahpd/computer/images; python3 -c \"\nimport json;v=json.load(open('versions.json'));\nP=v if isinstance(v,list) else v.get('parts',v)\nfor p in P: \n  if p['id'] in ('node','claude','ahpd'): print(json.dumps(p)[:400])\n\"; head -c 1500 digests.json; echo; grep -o '\"[^\"]*claude[^\"]*\"' digests.json | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01Ma6oMrFcd2aejNe6Tc7j2A (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
