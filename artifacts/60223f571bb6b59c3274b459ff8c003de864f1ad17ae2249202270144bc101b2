@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-a17b9beba414",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+    "turnId": "87554d25-d4ef-4fe8-99fb-065e9ac4b0be",
+    "gateId": "toolu_01HgZQzE7mmiJmKKugzmZA8D",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git show e313a17:traceview/cli.py > /tmp/tv15-main-cli.py && python3 - <<'EOF'\ns=open('/tmp/tv15-main-cli.py').read()\na=s.index(\"# ---------------------------------------------------------------- Library (F-TV-18)\")\nb=s.index(\"def render_html(doc):\")\nopen('/tmp/tv15-libblock.py','w').write(s[a:b])\nEOF\ngrep -n '_\\w*(' /tmp/tv15-libblock.py | grep -o '\\b_[a-z_]*(' | sort | uniq -c; grep -n 'def _h\\|def _coverage_block' -A6 /tmp/tv15-main-cli.py | head -20",
+  "escalated_at": "2026-12-16T21:38:40.478Z",
+  "due": "2026-12-16T21:43:40.478Z",
+  "fired_at": "2026-12-16T21:43:40.644Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01HgZQzE7mmiJmKKugzmZA8D (tool-confirmation) on ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 turn 87554d25-d4ef-4fe8-99fb-065e9ac4b0be. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-a17b9beba414 --by <hand>. command: git show e313a17:traceview/cli.py > /tmp/tv15-main-cli.py && python3 - <<'EOF'\ns=open('/tmp/tv15-main-cli.py').read()\na=s.index(\"# ---------------------------------------------------------------- Libr",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
