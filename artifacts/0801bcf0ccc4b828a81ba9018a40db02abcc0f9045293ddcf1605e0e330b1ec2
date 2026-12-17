@@ -1,0 +1,7 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 gate toolu_017G839BWyxhLk7jn1UnYhSx (tool-confirmation) turn 0a807307-fb37-4593-b505-6c3265e2e63c. opened 2026-12-17T04:56:25.231Z (2s ago). why uncovered: forbidden: python3 -c. exact gate text:
+sed -n 1955,2000p traceview/skin.py; sed -n 1320,1370p traceview/skin.py; python3 -c "
+import json;d=json.load(open('../../tv24-fix/evidence/live-entities-before.json'))
+print(d.keys()); 
+for s in d['sources']: print(s['name'], len(s.get('notes') or []), s.get('rejected') and len(s['rejected']))
+sh=[s for s in d['sources'] if s['name']=='seat_host'][0]; print(json.dumps(sh,indent=1)[:3000])"
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 --gate toolu_017G839BWyxhLk7jn1UnYhSx (keyed ticket)
