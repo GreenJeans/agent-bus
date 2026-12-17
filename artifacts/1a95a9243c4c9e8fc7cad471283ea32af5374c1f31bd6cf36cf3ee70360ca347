@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-956beb0c8e79",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Va22ZNtAiVnbLrwXfdh9KK",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "373c0051-0d40-4dcc-aa0c-4b2eac284fa5"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: (cd",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/fix-d0082 && H=$PWD/runs/home-preC; rm -rf $H; cp -Rp runs/home-current $H; cp inputs/coordinator-host/artifact-register.py.bak-20261216-d0082c $H/workspace/tools/artifact-register.py; cp inputs/coordinator-host/dispatch-register.py.bak-20261216-d0082c $H/workspace/tools/dispatch-register.py; (cd runs && HOME=$H /usr/bin/python3 -I test_c123_coverage.py > c123-run-preC-baks.txt 2>&1; echo \"exit=$?\" >> c123-run-preC-baks.txt); grep -E \"FAIL|RESULT|exit=\" runs/c123-run-preC-baks.txt",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/fix-d0082 && H=$PWD/runs/home-preC; rm -rf $H; cp -Rp runs/home-current $H; cp inputs/coordinator-host/artifact-register.py.bak-20261216-d0082c $H/workspace/tools/artifact-register.py; cp inputs/coordinator-host/dispatch-register.py.bak-20261216-d0082c $H/workspace/tools/dispatch-register.py; (cd runs && HOME=$H /usr/bin/python3 -I test_c123_coverage.py > c123-run-preC-baks.txt 2>&1; echo \"exit=$?\" >> c123-run-preC-baks.txt); grep -E \"FAIL|RESULT|exit=\" runs/c123-run-preC-baks.txt",
+  "escalated_at": "2026-12-17T14:45:41.418Z",
+  "due": "2026-12-17T14:45:42.952Z",
+  "fired_at": "2026-12-17T14:45:42.956Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a gate toolu_01Va22ZNtAiVnbLrwXfdh9KK (tool-confirmation) turn 373c0051-0d40-4dcc-aa0c-4b2eac284fa5. opened 2026-12-17T14:45:41.418Z (1s ago). why uncovered: command not in envelope: (cd. exact gate text:\ncd ~/ahpd-spike/work/fix-d0082 && H=$PWD/runs/home-preC; rm -rf $H; cp -Rp runs/home-current $H; cp inputs/coordinator-host/artifact-register.py.bak-20261216-d0082c $H/workspace/tools/artifact-register.py; cp inputs/coordinator-host/dispatch-register.py.bak-20261216-d0082c $H/workspace/tools/dispatch-register.py; (cd runs && HOME=$H /usr/bin/python3 -I test_c123_coverage.py > c123-run-preC-baks.txt 2>&1; echo \"exit=$?\" >> c123-run-preC-baks.txt); grep -E \"FAIL|RESULT|exit=\" runs/c123-run-preC-baks.txt\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a --gate toolu_01Va22ZNtAiVnbLrwXfdh9KK (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
