@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-d4a3fc239229",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+    "turnId": "bcd87c0c-2ec6-4210-b32d-dfde95b8bc88",
+    "gateId": "toolu_01Tdf5W6Ep3DWmDgvVrSFcQn",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/b3o2-bridge/agent-mesh/lanes/langgraph && cat >> README.md <<'EOF'\n\n## Driver-park bridge (`bin/driver-park-bridge`, B3 O-2)\n\nThe relay writes parks into a **spool** on the Mac. The bridge carries that spool to the coordinator VM's board\nintake, so a park lands on the board record (raised, decided, cleared) with no manual step. This retires the\nhand-carried `ssh mac-spike cat \u2026 | board-event.py emit` loop. The bridge is two scheduled, single-shot ticks.\nIt changes nothing in",
+  "escalated_at": "2026-12-17T12:51:28.272Z",
+  "due": "2026-12-17T12:56:28.272Z",
+  "fired_at": "2026-12-17T12:56:28.274Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01Tdf5W6Ep3DWmDgvVrSFcQn (tool-confirmation) on ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd turn bcd87c0c-2ec6-4210-b32d-dfde95b8bc88. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-d4a3fc239229 --by <hand>. command: cd ~/ahpd-spike/work/b3o2-bridge/agent-mesh/lanes/langgraph && cat >> README.md <<'EOF'\n\n## Driver-park bridge (`bin/driver-park-bridge`, B3 O-2)\n\nThe relay writes parks into a **spool** on the Mac. T",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
