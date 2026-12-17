@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 gate toolu_011EQYJrsrVQDLyRFDuwEvLo (tool-confirmation) turn cbd38a1d-442c-4fb5-a3b8-835fd141af03. opened 2026-12-17T15:24:45.550Z (3s ago). why uncovered: command not in envelope: if. exact gate text:\npython3 - <<'EOF'\np='src/seat-host.ts'\ns=open(p).read()\ns=s.replace(\"    if (r.code === 0 && r.json) return r.json;\\n    if (err === 'gate-disabled' && attempt < 15)\",\"    if (r.code === 0 && r.json) return keyed ? { ...r.json, ticketUsed: args[args.length - 1] } : r.json;\\n    if (err === 'gate-disabled' && attempt < 15)\")\ns=s.replace(\"ticketSha256: textSha, model: sent.model\",\"ticketSha256: sent.ticketUsed ?? null, model: sent.model\")\ns=s.replace(\"    const ticket = sha256(`${hostScope(env.url)}\\\\n${session}\\\\n${gateId}\\\\n${answer}`);\\n\",\"\")\ns=s.replace(\"answerSha256: sha256(answer), ticketSha256: ticket, by:\",\"answerSha256: sha256(answer), by:\")\ns=s.replace(\"ticketSha256: r.ticketSha256 ?? ticket });\",\"ticketSha256: r.ticketUsed ?? null });\")\ns=s.replace(\"ticketSha256: decided.ticketSha256 as string, verified\",\"ticketSha256: String(answered?.ticketSha256 ?? decided.ticketSha256 ?? ''), verified\")\nopen(p,'w').write(s)\nEOF\nsed -n 855,880p src/seat-host.ts; export PATH=/opt/homebrew/bin:$PATH; ls node_modules >/dev/null 2>&1 && echo nm\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 --gate toolu_011EQYJrsrVQDLyRFDuwEvLo (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-08ee42976462",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T15:24:45.550Z",
+  "due": "2026-12-17T15:24:48.814Z",
+  "fired_at": "2026-12-17T15:24:48.819Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_011EQYJrsrVQDLyRFDuwEvLo",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cbd38a1d-442c-4fb5-a3b8-835fd141af03"
+  },
+  "question": "Answer this uncovered gate? toolu_011EQYJrsrVQDLyRFDuwEvLo",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 --gate toolu_011EQYJrsrVQDLyRFDuwEvLo"
+    }
+  ]
+}
