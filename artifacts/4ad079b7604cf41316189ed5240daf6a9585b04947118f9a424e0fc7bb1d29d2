@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-8abdae2bf065",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01G6YVwRMU5bw85ceDRf5BAf",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv14-panel/proof && E=evidence; C=\"/opt/homebrew/bin/node $HOME/.npm/_npx/303bee86304614f6/node_modules/ahp-devtunnel-cli/dist/cli.js\"; T=\"--url ws://127.0.0.1:9191 --token-file $HOME/ahpd-spike/token.txt\"; S=ahp-session:/663406de-8f3e-402b-a953-abf4956f1051; G=toolu_01CvEqWeXso81NTKtaM5J4kX; sleep 5; AHP_DEVTUNNEL_HOME=$PWD/cli-home eval $C gates --session $S $T --json > $E/gates-after.json 2>/dev/null; python3 -c \"import json;print('open gates after:', json.load(open('$E/gates-after.json'))['gates'])\"; ls -la lane; cat lane/proof-marker.txt; AHP_DEVTUNNEL_HOME=$PWD/cli-home eval $C read --session $S --turns 1 $T --json 2>/dev/null > $E/read-after.json; python3 -c \"import json;d=json.load(open('$E/read-after.json'));print('agent:', d['turns'][-1]['agentText'])\"; grep $G \"$HOME/Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl\" > $E/attend-feed-lines.jsonl; python3 -c \"\nimport json\nfor l in open('$E/attend-feed-lines.jsonl'): d=json.loads(l); print(d['ts'], d['type'], d.get('classification'), d.get('answerer'), d.get('how'), d.get('wait_ms'))\"; grep $G ~/workspace/gate-answer-leg/out/leg-events.jsonl > $E/live-leg-lines.jsonl; python3 -c \"\nimport json\nfor l in open('$E/live-leg-lines.jsonl'): d=json.loads(l); print(d['ts'], d['type'], d['classification'], d.get('reason'))\"; grep $G \"$HOME/Library/Application Support/ahp-devtunnel-cli/.action-log.jsonl\" | cut -c1-330",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv14-panel/proof && E=evidence; C=\"/opt/homebrew/bin/node $HOME/.npm/_npx/303bee86304614f6/node_modules/ahp-devtunnel-cli/dist/cli.js\"; T=\"--url ws://127.0.0.1:9191 --token-file $HOME/ahpd-spike/token.txt\"; S=ahp-session:/663406de-8f3e-402b-a953-abf4956f1051; G=toolu_01CvEqWeXso81NTKtaM5J4kX; sleep 5; AHP_DEVTUNNEL_HOME=$PWD/cli-home eval $C gates --session $S $T --json > $E/gates-after.json 2>/dev/null; python3 -c \"import json;print('open gates after:', json.load(open('$E/gates-after.json'))['gates'])\"; ls -la lane; cat lane/proof-marker.txt; AHP_DEVTUNNEL_HOME=$PWD/cli-home eval $C read --session $S --turns 1 $T --json 2>/dev/null > $E/read-after.json; python3 -c \"import json;d=json.load(open('$E/read-after.json'));print('agent:', d['turns'][-1]['agentText'])\"; grep $G \"$HOME/Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl\" > $E/attend-feed-lines.jsonl; python3 -c \"\nimport json\nfor l in open('$E/attend-feed-lines.jsonl'): d=json.loads(l); print(d['ts'], d['type'], d.get('classification'), d.get('answerer'), d.get('how'), d.get('wait_ms'))\"; grep $G ~/workspace/gate-answer-leg/out/leg-events.jsonl > $E/live-leg-lines.jsonl; python3 -c \"\nimport json\nfor l in open('$E/live-leg-lines.jsonl'): d=json.loads(l); print(d['ts'], d['type'], d['classification'], d.get('reason'))\"; grep $G \"$HOME/Library/Application Support/ahp-devtunnel-cli/.action-log.jsonl\" | cut -c1-330",
+  "escalated_at": "2026-12-16T21:40:47.306Z",
+  "due": "2026-12-16T21:40:50.433Z",
+  "fired_at": "2026-12-16T21:40:50.434Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01G6YVwRMU5bw85ceDRf5BAf (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T21:40:47.306Z (3s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/work/tv14-panel/proof && E=evidence; C=\"/opt/homebrew/bin/node $HOME/.npm/_npx/303bee86304614f6/node_modules/ahp-devtunnel-cli/dist/cli.js\"; T=\"--url ws://127.0.0.1:9191 --token-file $HOME/ahpd-spike/token.txt\"; S=ahp-session:/663406de-8f3e-402b-a953-abf4956f1051; G=toolu_01CvEqWeXso81NTKtaM5J4kX; sleep 5; AHP_DEVTUNNEL_HOME=$PWD/cli-home eval $C gates --session $S $T --json > $E/gates-after.json 2>/dev/null; python3 -c \"import json;print('open gates after:', json.load(open('$E/gates-after.json'))['gates'])\"; ls -la lane; cat lane/proof-marker.txt; AHP_DEVTUNNEL_HOME=$PWD/cli-home eval $C read --session $S --turns 1 $T --json 2>/dev/null > $E/read-after.json; python3 -c \"import json;d=json.load(open('$E/read-after.json'));print('agent:', d['turns'][-1]['agentText'])\"; grep $G \"$HOME/Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl\" > $E/attend-feed-lines.jsonl; python3 -c \"\nimport json\nfor l in open('$E/attend-feed-lines.jsonl'): d=json.loads(l); print(d['ts'], d['type'], d.get('classification'), d.get('answerer'), d.get('how'), d.get('wait_ms'))\"; grep $G ~/workspace/gate-answer-leg/out/leg-events.jsonl > $E/live-leg-lines.jsonl; python3 -c \"\nimport json\nfor l in open('$E/live-leg-lines.jsonl'): d=json.loads(l); print(d['ts'], d['type'], d['classification'], d.get('reason'))\"; grep $G \"$HOME/Library/Application Support/ahp-devtunnel-cli/.action-log.jsonl\" | cut -c1-330\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01G6YVwRMU5bw85ceDRf5BAf (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01G6YVwRMU5bw85ceDRf5BAf",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01G6YVwRMU5bw85ceDRf5BAf"
+    }
+  ]
+}
