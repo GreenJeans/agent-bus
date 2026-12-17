@@ -1,0 +1,24 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 gate toolu_01MZxj9mVyW24CKGrJ1VbcdH (tool-confirmation) turn 2c976643-cd82-4d30-b817-7e055127f866. opened 2026-12-17T15:37:42.850Z (1s ago). why uncovered: command not in envelope: import. exact gate text:
+python3 - <<'EOF'
+import re
+p="traceview/feedskin.py"
+s=open(p).read()
+a=s.index("def _label(e):")
+b=s.index("def build_feed_doc")
+s=s[:a]+'''def _label(e):
+    p = e.get("payload") or {}
+    t = p.get("turn")
+    return p.get("turn_id") or p.get("wakeId") or (t.get("id") if isinstance(t, dict) else t)
+
+
+'''+s[b:]
+open(p,"w").write(s)
+EOF
+python3 - <<'EOF'
+from traceview import feedskin as f
+for n in ["obsleg-01","rubric-01","stage-t-run"]:
+    ev=f.load_events("../inputs/%s.feed.jsonl"%n)
+    d=f.build_feed_doc(ev, f.parse_at("2026-12-17T10:30:00Z"))
+    print(f.render_feed_text(d)[:1800] if n=="obsleg-01" else f.render_feed_text(d)[:500])
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 --gate toolu_01MZxj9mVyW24CKGrJ1VbcdH (keyed ticket)
