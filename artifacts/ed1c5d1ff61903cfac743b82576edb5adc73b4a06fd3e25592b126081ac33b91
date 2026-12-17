@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-a881ae39eb54",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f",
+    "gateId": "toolu_012WMRj69cihNzVa3YJLwcGn",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; cat > runauto.mjs <<'EOF'\nimport { connect, out, sleep, uuid } from './ahp.mjs';\nconst [resource] = process.argv.slice(2);\nconst c = await connect('tyler');\ntry { out('run', await c.call('runAutomation', { resource, requestId: uuid() }, 60000)); } catch (e) { out('run ERR', e.message); }\nc.close(); process.exit(0);\nEOF\nnode runauto.mjs ahp-automation:/wake-beta-1797459583871; sleep 60; ls -la ../xdg/ahpd/bots/beta ../xdg/ahpd/bots/be",
+  "escalated_at": "2026-12-16T22:20:02.413Z",
+  "due": "2026-12-16T22:20:02.413Z",
+  "fired_at": "2026-12-16T22:20:02.518Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_012WMRj69cihNzVa3YJLwcGn (tool-confirmation) on ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-a881ae39eb54 --by <hand>. command: cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; cat > runauto.mjs <<'EOF'\nimport { connect, out, sleep, uuid } from './ahp.mjs';\nconst [resource] = process.argv.slice(2);\nconst c = awai",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
