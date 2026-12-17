@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01PrWKB6ceRpUZg7QmGXwe1x (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T22:40:58.082Z (7s ago). why uncovered: forbidden: sh -c. exact gate text:\nexport PATH=/usr/local/bin:/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/g1; A=ahpd-computer-3b70188b; B=ahpd-computer-d222949c\nfor m in $A $B; do echo \"== $m\"; docker exec $m sh -c 'find /ahpd/claude/projects -type f | xargs ls -la'; done\nls -la bots/beta; mkdir -p evidence/transcripts\nfor m in $A $B; do docker exec $m sh -c 'tar -C /ahpd/claude -cf - projects' > evidence/transcripts/$m-projects.tar; done; ls -la evidence/transcripts\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01PrWKB6ceRpUZg7QmGXwe1x (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-f44f961273c0",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T22:40:58.082Z",
+  "due": "2026-12-16T22:41:05.547Z",
+  "fired_at": "2026-12-16T22:41:05.548Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01PrWKB6ceRpUZg7QmGXwe1x",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "question": "Answer this uncovered gate? toolu_01PrWKB6ceRpUZg7QmGXwe1x",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01PrWKB6ceRpUZg7QmGXwe1x"
+    }
+  ]
+}
