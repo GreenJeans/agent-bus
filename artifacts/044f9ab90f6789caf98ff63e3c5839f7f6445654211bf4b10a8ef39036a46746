@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-72acae3768fa",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_019BuBewTY6BcJeESJogiArb",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv14-panel/repo && git status --short && git add traceview tools/traceview-e2e/tests/ahp.spec.ts tools/traceview-e2e/README.md && git status --short | grep -v \"^A \\|^M \" ; git -c user.name=\"$(git log -1 --format=%an)\" -c user.email=\"$(git log -1 --format=%ae)\" commit -q -F - <<'EOF'\nF-TV-14: panel control tier B backend (ruling #392)\n\nMechanical classification, the guest->VM return leg, idempotent execution\nand the action log as data, per the frozen F-TV-14 x F-TV-15 contract.\nNo render (F-TV-15 owns it); tier C held; no new classes.\n\n- gateclass.py: the live standing answerer's envelope (gate-answer.py,\n  #387 revision, sha256 pinned, vendored for a parity test) ported with\n  the lane home as a parameter; the class is named mechanically from the\n  decision path (the widest standing allowance used).\n- ahpclient: `gates` (READ tier) for sessions with an open gate; each\n  exact gate classified into the ahp-activity/1 snapshot.\n- collectors: {class, command_hash} rides every gate activity event and\n  open_gates entry (null when out of class / not on record / closed).\n- panelcontrol.py: guest intake (validated against the served model,\n  one intent per gate id, ring rate limit) and the VM-side executor that\n  polls the guest, re-reads the gate live, refuses unless the live hash\n  and a fresh classification match, answers allow-once via the keyed\n  ticket, and posts the {gate_id, session, command_hash, class, at,\n  actor, result} record back. Ring = send --mode queue, fixed text.\n- api: capabilities (gate_answer/ring only while the leg is live),\n  actions, control. cli serve: the four control routes only when\n  control.guest is configured; otherwise unchanged (405).\n- tests: test_panel_control.py (30: a fixture gate per standing class\n  and per #387 exclusion, parity, producer->observation, guest, executor\n  idempotency, ring, routes); e2e AHP-C1.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2 && GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git push -u github build/tv14-panel-control 2>&1 | tail -3; GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git ls-remote github build/tv14-panel-control",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv14-panel/repo && git status --short && git add traceview tools/traceview-e2e/tests/ahp.spec.ts tools/traceview-e2e/README.md && git status --short | grep -v \"^A \\|^M \" ; git -c user.name=\"$(git log -1 --format=%an)\" -c user.email=\"$(git log -1 --format=%ae)\" commit -q -F - <<'EOF'\nF-TV-14: panel control tier B backend (ruling #392)\n\nMechanical classification, the guest->VM return leg, idempotent execution\nand the action log as data, per the frozen F-TV-14 x F-TV-15 contract.\nNo render (F-TV-15 owns it); tier C held; no new classes.\n\n- gateclass.py: the live standing answerer's envelope (gate-answer.py,\n  #387 revision, sha256 pinned, vendored for a parity test) ported with\n  the lane home as a parameter; the class is named mechanically from the\n  decision path (the widest standing allowance used).\n- ahpclient: `gates` (READ tier) for sessions with an open gate; each\n  exact gate classified into the ahp-activity/1 snapshot.\n- collectors: {class, command_hash} rides every gate activity event and\n  open_gates entry (null when out of class / not on record / closed).\n- panelcontrol.py: guest intake (validated against the served model,\n  one intent per gate id, ring rate limit) and the VM-side executor that\n  polls the guest, re-reads the gate live, refuses unless the live hash\n  and a fresh classification match, answers allow-once via the keyed\n  ticket, and posts the {gate_id, session, command_hash, class, at,\n  actor, result} record back. Ring = send --mode queue, fixed text.\n- api: capabilities (gate_answer/ring only while the leg is live),\n  actions, control. cli serve: the four control routes only when\n  control.guest is configured; otherwise unchanged (405).\n- tests: test_panel_control.py (30: a fixture gate per standing class\n  and per #387 exclusion, parity, producer->observation, guest, executor\n  idempotency, ring, routes); e2e AHP-C1.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2 && GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git push -u github build/tv14-panel-control 2>&1 | tail -3; GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git ls-remote github build/tv14-panel-control",
+  "escalated_at": "2026-12-16T22:14:24.278Z",
+  "due": "2026-12-16T22:14:26.950Z",
+  "fired_at": "2026-12-16T22:14:26.953Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_019BuBewTY6BcJeESJogiArb (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T22:14:24.278Z (2s ago). why uncovered: forbidden: ssh. exact gate text:\ncd ~/ahpd-spike/work/tv14-panel/repo && git status --short && git add traceview tools/traceview-e2e/tests/ahp.spec.ts tools/traceview-e2e/README.md && git status --short | grep -v \"^A \\|^M \" ; git -c user.name=\"$(git log -1 --format=%an)\" -c user.email=\"$(git log -1 --format=%ae)\" commit -q -F - <<'EOF'\nF-TV-14: panel control tier B backend (ruling #392)\n\nMechanical classification, the guest->VM return leg, idempotent execution\nand the action log as data, per the frozen F-TV-14 x F-TV-15 contract.\nNo render (F-TV-15 owns it); tier C held; no new classes.\n\n- gateclass.py: the live standing answerer's envelope (gate-answer.py,\n  #387 revision, sha256 pinned, vendored for a parity test) ported with\n  the lane home as a parameter; the class is named mechanically from the\n  decision path (the widest standing allowance used).\n- ahpclient: `gates` (READ tier) for sessions with an open gate; each\n  exact gate classified into the ahp-activity/1 snapshot.\n- collectors: {class, command_hash} rides every gate activity event and\n  open_gates entry (null when out of class / not on record / closed).\n- panelcontrol.py: guest intake (validated against the served model,\n  one intent per gate id, ring rate limit) and the VM-side executor that\n  polls the guest, re-reads the gate live, refuses unless the live hash\n  and a fresh classification match, answers allow-once via the keyed\n  ticket, and posts the {gate_id, session, command_hash, class, at,\n  actor, result} record back. Ring = send --mode queue, fixed text.\n- api: capabilities (gate_answer/ring only while the leg is live),\n  actions, control. cli serve: the four control routes only when\n  control.guest is configured; otherwise unchanged (405).\n- tests: test_panel_control.py (30: a fixture gate per standing class\n  and per #387 exclusion, parity, producer->observation, guest, executor\n  idempotency, ring, routes); e2e AHP-C1.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2 && GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git push -u github build/tv14-panel-control 2>&1 | tail -3; GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git ls-remote github build/tv14-panel-control\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_019BuBewTY6BcJeESJogiArb (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
