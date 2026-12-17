@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01GCWHdh4dWA6VLmpYAAAfby (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T23:45:59.045Z (4s ago). why uncovered: path outside workdir: ~/ahpd-spike/g1/probe. exact gate text:\ncd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; G=ahp-session:/66a72c15-ff31-4c08-8cb3-5ef175f7ded8; E=../evidence/item6\ndate -u +%FT%TZ > $E-posts.txt\nnode gsay.mjs peer $G - 'OBS-PEER-LINE-4410: peer text in the observe group' >> $E-posts.txt 2>&1\nnode gsay.mjs tyler $G obs '@obs please reply with the word OBS-CALLED' 40 >> $E-posts.txt 2>&1\ncat $E-posts.txt; ls -la ../xdg/ahpd/bots/obs/ ../xdg/ahpd/bots/obs/* 2>&1 | head -30; grep -E \"obs|66a72c15\" ../evidence/daemon-4.out | grep -v \"connected, speaking\\|went away\" | cut -c1-300 | tail; python3 -I -c \"\nfor l in open('/Users/tylermorita/ahpd-spike/g1/xdg/ahpd/groups/'+__import__('os').popen('grep -l 66a72c15 /Users/tylermorita/ahpd-spike/g1/xdg/ahpd/groups/*.jsonl').read().strip().split('/')[-1]): print(l.strip()[:300])\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01GCWHdh4dWA6VLmpYAAAfby (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-ca778dc36bca",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T23:45:59.045Z",
+  "due": "2026-12-16T23:46:03.762Z",
+  "fired_at": "2026-12-16T23:46:03.764Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01GCWHdh4dWA6VLmpYAAAfby",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "question": "Answer this uncovered gate? toolu_01GCWHdh4dWA6VLmpYAAAfby",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01GCWHdh4dWA6VLmpYAAAfby"
+    }
+  ]
+}
