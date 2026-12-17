@@ -1,0 +1,5 @@
+escalated gate toolu_01Y24u5GcppFXNzqPnHDLXVs (tool-confirmation) on ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-332aa28469fe --by <hand>. command: cd ~/ahpd-spike/g1/evidence; wc -l docker-events.log; python3 -I - <<'EOF' > item5a-events.txt
+import json,datetime,re
+for l in open('docker-events.log'):
+    p=l.split(' ',4)
+    if len(p)<5: continu
