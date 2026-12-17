@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-5d6b5995f2c5",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01KK9xSdT9bSR6PXLj8zhjMN",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8dc2e7b3-64d9-45c8-af99-f1ed5afab767"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: import",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\nimport re\np='src/seat-host.ts'; s=open(p).read()\ns=s.replace(\"import { EMPTY_SHA256, buildMergedReceipt, receiptHashOk, sha256, verifyPacketWake, verifyWake, type AdapterCall, type Check, type MergedReceipt,\",\n \"import { canonicalHash } from './canonical.js';\\nimport { EMPTY_SHA256, buildMergedReceipt, receiptHashOk, sha256, verifyPacketWake, verifyWake, type AdapterCall, type AmendmentClose, type Check, type MergedReceipt, type SeatReceipt,\",1)\ns=s.replace(\"      items: r.runner.items,\\n      gate: gateSummary(r),\",\"      items: r.runner.items,\\n      amendedItems: r.close?.amendment.amendedItems ?? null,\\n      gate: gateSummary(r),\",1)\ns=s.replace(\"hashOk: boolean; digestHash: string; items: string[]; gate:\",\"hashOk: boolean; digestHash: string; items: string[]; amendedItems: string[] | null; gate:\",1)\nopen(p,'w').write(s)\np='src/seat-registry.ts'; s=open(p).read()\ns=s.replace(\"  verified?: boolean;\\n\",\"  verified?: boolean;\\n  /** true when the wake was closed by amendment-close: its registration was amended to the seat's evidenced items (receipt `close`). */\\n  amended?: boolean;\\n\",1)\nopen(p,'w').write(s)\np='seats/seat-registry.schema.json'; s=open(p).read()\ns=s.replace('            \"verified\": { \"type\": \"boolean\" }\\n','            \"verified\": { \"type\": \"boolean\" },\\n            \"amended\": { \"type\": \"boolean\" }\\n',1)\nopen(p,'w').write(s)\nEOF\ngit diff --stat; grep -n \"canonical\" src/seat-host.ts | head -3",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\nimport re\np='src/seat-host.ts'; s=open(p).read()\ns=s.replace(\"import { EMPTY_SHA256, buildMergedReceipt, receiptHashOk, sha256, verifyPacketWake, verifyWake, type AdapterCall, type Check, type MergedReceipt,\",\n \"import { canonicalHash } from './canonical.js';\\nimport { EMPTY_SHA256, buildMergedReceipt, receiptHashOk, sha256, verifyPacketWake, verifyWake, type AdapterCall, type AmendmentClose, type Check, type MergedReceipt, type SeatReceipt,\",1)\ns=s.replace(\"      items: r.runner.items,\\n      gate: gateSummary(r),\",\"      items: r.runner.items,\\n      amendedItems: r.close?.amendment.amendedItems ?? null,\\n      gate: gateSummary(r),\",1)\ns=s.replace(\"hashOk: boolean; digestHash: string; items: string[]; gate:\",\"hashOk: boolean; digestHash: string; items: string[]; amendedItems: string[] | null; gate:\",1)\nopen(p,'w').write(s)\np='src/seat-registry.ts'; s=open(p).read()\ns=s.replace(\"  verified?: boolean;\\n\",\"  verified?: boolean;\\n  /** true when the wake was closed by amendment-close: its registration was amended to the seat's evidenced items (receipt `close`). */\\n  amended?: boolean;\\n\",1)\nopen(p,'w').write(s)\np='seats/seat-registry.schema.json'; s=open(p).read()\ns=s.replace('            \"verified\": { \"type\": \"boolean\" }\\n','            \"verified\": { \"type\": \"boolean\" },\\n            \"amended\": { \"type\": \"boolean\" }\\n',1)\nopen(p,'w').write(s)\nEOF\ngit diff --stat; grep -n \"canonical\" src/seat-host.ts | head -3",
+  "escalated_at": "2026-12-17T08:45:37.265Z",
+  "due": "2026-12-17T08:45:40.267Z",
+  "fired_at": "2026-12-17T08:45:40.269Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 gate toolu_01KK9xSdT9bSR6PXLj8zhjMN (tool-confirmation) turn 8dc2e7b3-64d9-45c8-af99-f1ed5afab767. opened 2026-12-17T08:45:37.265Z (3s ago). why uncovered: command not in envelope: import. exact gate text:\npython3 - <<'EOF'\nimport re\np='src/seat-host.ts'; s=open(p).read()\ns=s.replace(\"import { EMPTY_SHA256, buildMergedReceipt, receiptHashOk, sha256, verifyPacketWake, verifyWake, type AdapterCall, type Check, type MergedReceipt,\",\n \"import { canonicalHash } from './canonical.js';\\nimport { EMPTY_SHA256, buildMergedReceipt, receiptHashOk, sha256, verifyPacketWake, verifyWake, type AdapterCall, type AmendmentClose, type Check, type MergedReceipt, type SeatReceipt,\",1)\ns=s.replace(\"      items: r.runner.items,\\n      gate: gateSummary(r),\",\"      items: r.runner.items,\\n      amendedItems: r.close?.amendment.amendedItems ?? null,\\n      gate: gateSummary(r),\",1)\ns=s.replace(\"hashOk: boolean; digestHash: string; items: string[]; gate:\",\"hashOk: boolean; digestHash: string; items: string[]; amendedItems: string[] | null; gate:\",1)\nopen(p,'w').write(s)\np='src/seat-registry.ts'; s=open(p).read()\ns=s.replace(\"  verified?: boolean;\\n\",\"  verified?: boolean;\\n  /** true when the wake was closed by amendment-close: its registration was amended to the seat's evidenced items (receipt `close`). */\\n  amended?: boolean;\\n\",1)\nopen(p,'w').write(s)\np='seats/seat-registry.schema.json'; s=open(p).read()\ns=s.replace('            \"verified\": { \"type\": \"boolean\" }\\n','            \"verified\": { \"type\": \"boolean\" },\\n            \"amended\": { \"type\": \"boolean\" }\\n',1)\nopen(p,'w').write(s)\nEOF\ngit diff --stat; grep -n \"canonical\" src/seat-host.ts | head -3\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 --gate toolu_01KK9xSdT9bSR6PXLj8zhjMN (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
