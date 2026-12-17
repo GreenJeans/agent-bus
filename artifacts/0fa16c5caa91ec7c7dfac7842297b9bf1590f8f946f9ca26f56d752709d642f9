@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-97db818172b9",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01GqR9rSHikCxeHCZGFgB5B3",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /opt/homebrew/bin/python3",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH && E=../evidence && python3 -m unittest discover -s traceview/tests > $E/python.log 2>&1; /opt/homebrew/bin/python3 -m unittest discover -s traceview/tests > $E/python-3.15.log 2>&1; npm run test:docs > $E/docs.log 2>&1; npm run test:server > $E/server.log 2>&1; (cd mcp-servers/agent-mesh && npx tsc -b > ../../$E/tsc.log 2>&1; echo \"tsc exit $?\" >> ../../$E/tsc.log; npx eslint src > ../../$E/eslint.log 2>&1; echo \"eslint exit $?\" >> ../../$E/eslint.log); (cd tools/traceview-e2e && npx -y -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck --typeRoots ../../mcp-servers/agent-mesh/node_modules/@types --types node harness.config.ts playwright.config.ts tests/*.ts > ../../$E/e2e-tsc.log 2>&1; echo \"e2e tsc exit $?\" >> ../../$E/e2e-tsc.log); (cd tools/traceview-e2e && TRACE_VIEW_PYTHON=/usr/bin/python3 npx playwright test > ../../$E/playwright.log 2>&1; cp evidence/run-results.json ../../$E/playwright-run-results.json; cp evidence/console-errors.json ../../$E/console-errors.json); tail -3 $E/python.log $E/python-3.15.log; grep -E '^\u2139 (tests|pass|fail|skipped)' $E/docs.log $E/server.log; tail -1 $E/tsc.log $E/eslint.log $E/e2e-tsc.log; tail -2 $E/playwright.log; cat $E/console-errors.json",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && E=../evidence && python3 -m unittest discover -s traceview/tests > $E/python.log 2>&1; /opt/homebrew/bin/python3 -m unittest discover -s traceview/tests > $E/python-3.15.log 2>&1; npm run test:docs > $E/docs.log 2>&1; npm run test:server > $E/server.log 2>&1; (cd mcp-servers/agent-mesh && npx tsc -b > ../../$E/tsc.log 2>&1; echo \"tsc exit $?\" >> ../../$E/tsc.log; npx eslint src > ../../$E/eslint.log 2>&1; echo \"eslint exit $?\" >> ../../$E/eslint.log); (cd tools/traceview-e2e && npx -y -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck --typeRoots ../../mcp-servers/agent-mesh/node_modules/@types --types node harness.config.ts playwright.config.ts tests/*.ts > ../../$E/e2e-tsc.log 2>&1; echo \"e2e tsc exit $?\" >> ../../$E/e2e-tsc.log); (cd tools/traceview-e2e && TRACE_VIEW_PYTHON=/usr/bin/python3 npx playwright test > ../../$E/playwright.log 2>&1; cp evidence/run-results.json ../../$E/playwright-run-results.json; cp evidence/console-errors.json ../../$E/console-errors.json); tail -3 $E/python.log $E/python-3.15.log; grep -E '^\u2139 (tests|pass|fail|skipped)' $E/docs.log $E/server.log; tail -1 $E/tsc.log $E/eslint.log $E/e2e-tsc.log; tail -2 $E/playwright.log; cat $E/console-errors.json",
+  "escalated_at": "2026-12-16T23:40:38.281Z",
+  "due": "2026-12-16T23:40:40.974Z",
+  "fired_at": "2026-12-16T23:40:40.976Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01GqR9rSHikCxeHCZGFgB5B3 (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T23:40:38.281Z (2s ago). why uncovered: path outside workdir: /opt/homebrew/bin/python3. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH && E=../evidence && python3 -m unittest discover -s traceview/tests > $E/python.log 2>&1; /opt/homebrew/bin/python3 -m unittest discover -s traceview/tests > $E/python-3.15.log 2>&1; npm run test:docs > $E/docs.log 2>&1; npm run test:server > $E/server.log 2>&1; (cd mcp-servers/agent-mesh && npx tsc -b > ../../$E/tsc.log 2>&1; echo \"tsc exit $?\" >> ../../$E/tsc.log; npx eslint src > ../../$E/eslint.log 2>&1; echo \"eslint exit $?\" >> ../../$E/eslint.log); (cd tools/traceview-e2e && npx -y -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck --typeRoots ../../mcp-servers/agent-mesh/node_modules/@types --types node harness.config.ts playwright.config.ts tests/*.ts > ../../$E/e2e-tsc.log 2>&1; echo \"e2e tsc exit $?\" >> ../../$E/e2e-tsc.log); (cd tools/traceview-e2e && TRACE_VIEW_PYTHON=/usr/bin/python3 npx playwright test > ../../$E/playwright.log 2>&1; cp evidence/run-results.json ../../$E/playwright-run-results.json; cp evidence/console-errors.json ../../$E/console-errors.json); tail -3 $E/python.log $E/python-3.15.log; grep -E '^\u2139 (tests|pass|fail|skipped)' $E/docs.log $E/server.log; tail -1 $E/tsc.log $E/eslint.log $E/e2e-tsc.log; tail -2 $E/playwright.log; cat $E/console-errors.json\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01GqR9rSHikCxeHCZGFgB5B3 (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
