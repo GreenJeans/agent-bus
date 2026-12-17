@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-ba7793a5db60",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Ly1DUU1u8jLkJ4WGPpniYy",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4a32c27-52d2-4314-b7c1-6da241636699"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "git subcommand not in envelope: checkout",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv15-render/repo && export PATH=/opt/homebrew/bin:$PATH && git checkout -- tools/traceview-e2e/evidence && rm -f tools/traceview-e2e/evidence/render-*.png && E=../evidence && npm run test:docs > $E/docs.log 2>&1; echo \"docs exit $?\" >> $E/docs.log; npm run test:server > $E/server.log 2>&1; echo \"server exit $?\" >> $E/server.log; (cd mcp-servers/agent-mesh && npx tsc -b && echo tsc-ok && npx eslint src && echo eslint-ok); (cd tools/traceview-e2e && npx -y -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck --typeRoots $PWD/../../mcp-servers/agent-mesh/node_modules/@types --types node harness.config.ts playwright.config.ts tests/*.ts && echo e2e-tsc-ok); for f in $E/docs.log $E/server.log; do grep -E \"^\u2139 (tests|pass|fail|skipped)\" $f | tr '\\n' ' '; tail -1 $f; done; git status --short",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv15-render/repo && export PATH=/opt/homebrew/bin:$PATH && git checkout -- tools/traceview-e2e/evidence && rm -f tools/traceview-e2e/evidence/render-*.png && E=../evidence && npm run test:docs > $E/docs.log 2>&1; echo \"docs exit $?\" >> $E/docs.log; npm run test:server > $E/server.log 2>&1; echo \"server exit $?\" >> $E/server.log; (cd mcp-servers/agent-mesh && npx tsc -b && echo tsc-ok && npx eslint src && echo eslint-ok); (cd tools/traceview-e2e && npx -y -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck --typeRoots $PWD/../../mcp-servers/agent-mesh/node_modules/@types --types node harness.config.ts playwright.config.ts tests/*.ts && echo e2e-tsc-ok); for f in $E/docs.log $E/server.log; do grep -E \"^\u2139 (tests|pass|fail|skipped)\" $f | tr '\\n' ' '; tail -1 $f; done; git status --short",
+  "escalated_at": "2026-12-16T21:18:48.335Z",
+  "due": "2026-12-16T21:18:53.835Z",
+  "fired_at": "2026-12-16T21:18:53.836Z",
+  "age_s": 5,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 gate toolu_01Ly1DUU1u8jLkJ4WGPpniYy (tool-confirmation) turn e4a32c27-52d2-4314-b7c1-6da241636699. opened 2026-12-16T21:18:48.335Z (5s ago). why uncovered: git subcommand not in envelope: checkout. exact gate text:\ncd ~/ahpd-spike/work/tv15-render/repo && export PATH=/opt/homebrew/bin:$PATH && git checkout -- tools/traceview-e2e/evidence && rm -f tools/traceview-e2e/evidence/render-*.png && E=../evidence && npm run test:docs > $E/docs.log 2>&1; echo \"docs exit $?\" >> $E/docs.log; npm run test:server > $E/server.log 2>&1; echo \"server exit $?\" >> $E/server.log; (cd mcp-servers/agent-mesh && npx tsc -b && echo tsc-ok && npx eslint src && echo eslint-ok); (cd tools/traceview-e2e && npx -y -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck --typeRoots $PWD/../../mcp-servers/agent-mesh/node_modules/@types --types node harness.config.ts playwright.config.ts tests/*.ts && echo e2e-tsc-ok); for f in $E/docs.log $E/server.log; do grep -E \"^\u2139 (tests|pass|fail|skipped)\" $f | tr '\\n' ' '; tail -1 $f; done; git status --short\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_01Ly1DUU1u8jLkJ4WGPpniYy (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01Ly1DUU1u8jLkJ4WGPpniYy",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_01Ly1DUU1u8jLkJ4WGPpniYy"
+    }
+  ]
+}
