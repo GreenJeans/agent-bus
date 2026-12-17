@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-4eb570d0e9b5",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_012Rewu6T8Njs4Zm6vAww2gQ",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "5c53f1f2-c35e-4cd0-b3a0-0c392197622e"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /private/tmp/claude-501/-Users-tylermorita-ahpd-spike-work/50721bc8-5a05-440f-aeb9-5ab0e6914b01/tasks/bwfq8scpc.output",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cat /private/tmp/claude-501/-Users-tylermorita-ahpd-spike-work/50721bc8-5a05-440f-aeb9-5ab0e6914b01/tasks/bwfq8scpc.output; export PATH=/opt/homebrew/bin:$PATH; cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv14/agent-mesh && E=$PWD/../evidence; npm run test:docs > $E/docs.log 2>&1; echo docs $?; grep -E '^\u2139 (tests|pass|fail|skipped)' $E/docs.log; (cd mcp-servers/agent-mesh && npx tsc -b > $E/tsc.log 2>&1; echo tsc $?; npx eslint src > $E/eslint.log 2>&1; echo eslint $?)",
+  "gate_text_truncated": false,
+  "command_shape": "cat /private/tmp/claude-501/-Users-tylermorita-ahpd-spike-work/50721bc8-5a05-440f-aeb9-5ab0e6914b01/tasks/bwfq8scpc.output; export PATH=/opt/homebrew/bin:$PATH; cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv14/agent-mesh && E=$PWD/../evidence; npm run test:docs > $E/docs.log 2>&1; echo docs $?; grep -E '^\u2139 (tests|pass|fail|skipped)' $E/docs.log; (cd mcp-servers/agent-mesh && npx tsc -b > $E/tsc.log 2>&1; echo tsc $?; npx eslint src > $E/eslint.log 2>&1; echo eslint $?)",
+  "escalated_at": "2026-12-16T23:46:20.170Z",
+  "due": "2026-12-16T23:46:22.975Z",
+  "fired_at": "2026-12-16T23:46:22.976Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_012Rewu6T8Njs4Zm6vAww2gQ (tool-confirmation) turn 5c53f1f2-c35e-4cd0-b3a0-0c392197622e. opened 2026-12-16T23:46:20.170Z (2s ago). why uncovered: path outside workdir: /private/tmp/claude-501/-Users-tylermorita-ahpd-spike-work/50721bc8-5a05-440f-aeb9-5ab0e6914b01/tasks/bwfq8scpc.output. exact gate text:\ncat /private/tmp/claude-501/-Users-tylermorita-ahpd-spike-work/50721bc8-5a05-440f-aeb9-5ab0e6914b01/tasks/bwfq8scpc.output; export PATH=/opt/homebrew/bin:$PATH; cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv14/agent-mesh && E=$PWD/../evidence; npm run test:docs > $E/docs.log 2>&1; echo docs $?; grep -E '^\u2139 (tests|pass|fail|skipped)' $E/docs.log; (cd mcp-servers/agent-mesh && npx tsc -b > $E/tsc.log 2>&1; echo tsc $?; npx eslint src > $E/eslint.log 2>&1; echo eslint $?)\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_012Rewu6T8Njs4Zm6vAww2gQ (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
