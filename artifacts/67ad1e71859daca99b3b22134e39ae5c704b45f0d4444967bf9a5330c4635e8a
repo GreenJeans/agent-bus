@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-0726acd604f5",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01RwwSW356sDgnnbXDbEKZtc",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: curl",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv14-panel/proof && pkill -f \"traceview.panelcontrol run --config ../proof/config.json\"; date -u +%FT%TZ; sleep 17; curl -s http://127.0.0.1:8797/api/v1/actions > evidence/actions-after-executor-stop.json; python3 -c \"\nimport json;d=json.load(open('evidence/actions-after-executor-stop.json'));print('capabilities after executor stop:', d['capabilities'], 'records:', len(d['actions']))\"; curl -s http://127.0.0.1:8797/api/v1/entities > evidence/entities-final.json; python3 -c \"\nimport json;d=json.load(open('evidence/entities-final.json'));print(d['capabilities'], d['control'], len(d['actions']))\"; pkill -f \"traceview.cli serve --config ../proof/config.json\"; cp guest-state/actions.jsonl evidence/guest-actions.jsonl; cp vm-state/actions.jsonl evidence/vm-actions.jsonl; cp vm-state/ledger.json evidence/vm-ledger.json; cp executor.log evidence/; cp ahp-activity.json evidence/ahp-activity-proof.json; ls evidence",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv14-panel/proof && pkill -f \"traceview.panelcontrol run --config ../proof/config.json\"; date -u +%FT%TZ; sleep 17; curl -s http://127.0.0.1:8797/api/v1/actions > evidence/actions-after-executor-stop.json; python3 -c \"\nimport json;d=json.load(open('evidence/actions-after-executor-stop.json'));print('capabilities after executor stop:', d['capabilities'], 'records:', len(d['actions']))\"; curl -s http://127.0.0.1:8797/api/v1/entities > evidence/entities-final.json; python3 -c \"\nimport json;d=json.load(open('evidence/entities-final.json'));print(d['capabilities'], d['control'], len(d['actions']))\"; pkill -f \"traceview.cli serve --config ../proof/config.json\"; cp guest-state/actions.jsonl evidence/guest-actions.jsonl; cp vm-state/actions.jsonl evidence/vm-actions.jsonl; cp vm-state/ledger.json evidence/vm-ledger.json; cp executor.log evidence/; cp ahp-activity.json evidence/ahp-activity-proof.json; ls evidence",
+  "escalated_at": "2026-12-16T21:48:35.715Z",
+  "due": "2026-12-16T21:48:37.359Z",
+  "fired_at": "2026-12-16T21:48:37.360Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01RwwSW356sDgnnbXDbEKZtc (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T21:48:35.715Z (1s ago). why uncovered: forbidden: curl. exact gate text:\ncd ~/ahpd-spike/work/tv14-panel/proof && pkill -f \"traceview.panelcontrol run --config ../proof/config.json\"; date -u +%FT%TZ; sleep 17; curl -s http://127.0.0.1:8797/api/v1/actions > evidence/actions-after-executor-stop.json; python3 -c \"\nimport json;d=json.load(open('evidence/actions-after-executor-stop.json'));print('capabilities after executor stop:', d['capabilities'], 'records:', len(d['actions']))\"; curl -s http://127.0.0.1:8797/api/v1/entities > evidence/entities-final.json; python3 -c \"\nimport json;d=json.load(open('evidence/entities-final.json'));print(d['capabilities'], d['control'], len(d['actions']))\"; pkill -f \"traceview.cli serve --config ../proof/config.json\"; cp guest-state/actions.jsonl evidence/guest-actions.jsonl; cp vm-state/actions.jsonl evidence/vm-actions.jsonl; cp vm-state/ledger.json evidence/vm-ledger.json; cp executor.log evidence/; cp ahp-activity.json evidence/ahp-activity-proof.json; ls evidence\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01RwwSW356sDgnnbXDbEKZtc (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
