@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-0f53fb762ae1",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_012MAY6vDTQoddsjh5Sdbi75",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/g1",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g1; cat evidence/item5-gamma-t1.out | tail -30; grep -i \"gamma\\|refused\\|error\" evidence/daemon-4.out | awk '$2>\"15:5\"' | grep -v \"connected, speaking\\|went away\" | cut -c1-400 | tail",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g1; cat evidence/item5-gamma-t1.out | tail -30; grep -i \"gamma\\|refused\\|error\" evidence/daemon-4.out | awk '$2>\"15:5\"' | grep -v \"connected, speaking\\|went away\" | cut -c1-400 | tail",
+  "escalated_at": "2026-12-17T00:04:00.918Z",
+  "due": "2026-12-17T00:04:03.536Z",
+  "fired_at": "2026-12-17T00:04:03.540Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_012MAY6vDTQoddsjh5Sdbi75 (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-17T00:04:00.918Z (2s ago). why uncovered: path outside workdir: ~/ahpd-spike/g1. exact gate text:\ncd ~/ahpd-spike/g1; cat evidence/item5-gamma-t1.out | tail -30; grep -i \"gamma\\|refused\\|error\" evidence/daemon-4.out | awk '$2>\"15:5\"' | grep -v \"connected, speaking\\|went away\" | cut -c1-400 | tail\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_012MAY6vDTQoddsjh5Sdbi75 (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
