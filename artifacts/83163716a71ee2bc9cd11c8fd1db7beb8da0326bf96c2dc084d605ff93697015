@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-dea1c9b63348",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01M7UK5y8vWLG8t7fCn7an37",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "31d82b8c-393c-4c03-9a1b-a380333d9405"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "git config: only --get/--get-all/--list/--get-regexp are read-only",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "git status --short && git config user.name; git config user.email; git log -1 --format='%an <%ae>' origin/main",
+  "gate_text_truncated": false,
+  "command_shape": "git status --short && git config user.name; git config user.email; git log -1 --format='%an <%ae>' origin/main",
+  "escalated_at": "2026-12-17T09:24:34.445Z",
+  "due": "2026-12-17T09:24:36.323Z",
+  "fired_at": "2026-12-17T09:24:36.324Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7 gate toolu_01M7UK5y8vWLG8t7fCn7an37 (tool-confirmation) turn 31d82b8c-393c-4c03-9a1b-a380333d9405. opened 2026-12-17T09:24:34.445Z (1s ago). why uncovered: git config: only --get/--get-all/--list/--get-regexp are read-only. exact gate text:\ngit status --short && git config user.name; git config user.email; git log -1 --format='%an <%ae>' origin/main\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7 --gate toolu_01M7UK5y8vWLG8t7fCn7an37 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01M7UK5y8vWLG8t7fCn7an37",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7 --gate toolu_01M7UK5y8vWLG8t7fCn7an37"
+    }
+  ]
+}
