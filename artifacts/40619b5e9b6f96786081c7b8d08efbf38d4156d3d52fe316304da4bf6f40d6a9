@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97 gate toolu_01UE5i9UC9bKsLfscUKS4EBf (tool-confirmation) turn a37ff134-29da-4696-bc21-2125d15ce6c2. opened 2026-12-17T07:22:20.158Z (7s ago). why uncovered: forbidden: pkill. exact gate text:\ncd ~/ahpd-spike/work/d0084-fix3/work && python3 -I - <<'EOF'\nsrc = open(\"verifier_harness_fix2.py\").read()\nsubs = [\n ('def writes(ev): return [e for e in ev if e.startswith((\"WRITE\", \"COPY\", \"POPEN\", \"RUN pkill\"))]',\n  'def writes(ev): return [e for e in ev if e.startswith((\"WRITE\", \"COPY\", \"POPEN\", \"RUN pkill\")) and \"h4-force-close.log\" not in e]  # fix3: coverage writes only; the E-1 log append is checked separately'),\n ('check(\"B3 record fields\", sorted(rec), [\"actor\", \"answers\", \"gates\", \"reason\", \"ref\", \"session\", \"ts\"])',\n  'check(\"B3 record fields (+outcome, fix3 E-1)\", sorted(rec), [\"actor\", \"answers\", \"gates\", \"outcome\", \"reason\", \"ref\", \"session\", \"ts\"])'),\n ('check(\"B6 [observation] denies sent on failed drain, log written?\", any(e.startswith(\"WRITE(a)\") for e in ev), False)',\n  'check(\"B6 [fix3] denies sent on failed drain, log written\", any(e.startswith(\"WRITE(a)\") for e in ev), True)'),\n ('check(\"B7 [observation] \\'--ref --actor --reason x\\' accepted\", rc, 0)',\n  'check(\"B7 [fix3] \\'--ref --actor --reason x\\' refused -> exit 5\", rc, 5)'),\n ('check(\"C2 [observation] ledger read fails -> silent registry-only clean pass\", (rc, out.strip()), (0, \"audited=1 gaps=0\"))',\n  'check(\"C2 [fix3] ledger read fails -> LEDGER READ FAILED, exit 2\", (rc, \"LEDGER READ FAILED\" in out, \"audited=\" in out), (2, True, False))'),\n]\nfor a, b in subs:\n    assert src.count(a) == 1, a\n    src = src.replace(a, b)\nsrc = src.replace('harness for d0084-fix2:', 'harness for d0084-fix2, expectations updated for fix3 (7 rows: B1/B2/B4 coverage-writes exclude the E-1 log; B3 +outcome; B6/B7/C2 flipped):', 1)\nopen(\"verifier_harness_fix3.py\", \"w\").write(src)\nEOF\npython3 -I verifier_harness_fix3.py . | grep -E '^FAIL|failed|ALL'; python3 -I verifier_harness_fix3.py . | grep -c ^PASS; echo \"== updated harness vs fix2 baseline (should fail B3/B6/B7/C2)\"; python3 -I verifier_harness_fix3.py ../baseline | grep -E '^FAIL|failed'; diff verifier_harness_fix2.py verifier_harness_fix3.py | grep -c '^>'\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97 --gate toolu_01UE5i9UC9bKsLfscUKS4EBf (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-2543f462c97f",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T07:22:20.158Z",
+  "due": "2026-12-17T07:22:27.467Z",
+  "fired_at": "2026-12-17T07:22:27.468Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01UE5i9UC9bKsLfscUKS4EBf",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "a37ff134-29da-4696-bc21-2125d15ce6c2"
+  },
+  "question": "Answer this uncovered gate? toolu_01UE5i9UC9bKsLfscUKS4EBf",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97 --gate toolu_01UE5i9UC9bKsLfscUKS4EBf"
+    }
+  ]
+}
