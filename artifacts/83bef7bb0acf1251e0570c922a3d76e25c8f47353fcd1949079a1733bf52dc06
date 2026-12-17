@@ -1,0 +1,20 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 gate toolu_01Ba9wg3AfSJVCVuW9E3pca9 (tool-confirmation) turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. opened 2026-12-17T06:29:12.416Z (3s ago). why uncovered: command not in envelope: basis":. exact gate text:
+python3 - <<'EOF'
+p='gate_router.py'
+s=open(p).read()
+old='''                     "basis": x.get("basis") or x.get("classification"), "fired": sorted(x["fired"]), "ack": x["ack"]})
+    return {"exceptions": rows}'''
+new='''                     "basis": x.get("basis") or x.get("classification"), "fired": sorted(x["fired"]), "ack": x["ack"]})
+    out = {"exceptions": rows}
+    cov = [{"xid": s["xid"], "coverage": s["coverage"], "status": s["status"], "build": s["build"],
+            "session": s["gate"]["sessionUri"], "gateId": s["gate"]["gateId"], "kind": s["gate"]["kind"],
+            "fired": sorted(s["fired"])}
+           for s in sorted(st.get("open_surfaces", {}).values(), key=lambda e: (e["verdict_at"], e["xid"]))
+           if s.get("surface_type") == COVERAGE_RUNG]
+    if cov:
+        out["coverage_exceptions"] = cov  # B4: every coverage exception stays listed (never dropped)
+    return out'''
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+EOF
+cd .. && time python3 -m unittest discover -s gate-router/tests 2>&1 | tail -15
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01Ba9wg3AfSJVCVuW9E3pca9 (keyed ticket)
