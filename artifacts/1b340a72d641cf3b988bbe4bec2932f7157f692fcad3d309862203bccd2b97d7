@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-e665f37ab8ee",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_012VRi6HgQKeuWiaS77XjB3f",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f6294024-e2a6-4736-b625-f5f6cdad175f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: curl",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work && grep -rn \"pve.tail2ad562.ts.net:8443\" . ~/workspace 2>/dev/null | grep -v '\"text\"' | head -5; curl -s -m 10 -o /tmp/tv-live.json -w '%{http_code}\\n' https://pve.tail2ad562.ts.net:8443/api/v1/entities; ls -la /tmp/tv-live.json",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work && grep -rn \"pve.tail2ad562.ts.net:8443\" . ~/workspace 2>/dev/null | grep -v '\"text\"' | head -5; curl -s -m 10 -o /tmp/tv-live.json -w '%{http_code}\\n' https://pve.tail2ad562.ts.net:8443/api/v1/entities; ls -la /tmp/tv-live.json",
+  "escalated_at": "2026-12-17T01:53:55.488Z",
+  "due": "2026-12-17T01:53:57.067Z",
+  "fired_at": "2026-12-17T01:53:57.068Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_012VRi6HgQKeuWiaS77XjB3f (tool-confirmation) turn f6294024-e2a6-4736-b625-f5f6cdad175f. opened 2026-12-17T01:53:55.488Z (1s ago). why uncovered: forbidden: curl. exact gate text:\ncd ~/ahpd-spike/work && grep -rn \"pve.tail2ad562.ts.net:8443\" . ~/workspace 2>/dev/null | grep -v '\"text\"' | head -5; curl -s -m 10 -o /tmp/tv-live.json -w '%{http_code}\\n' https://pve.tail2ad562.ts.net:8443/api/v1/entities; ls -la /tmp/tv-live.json\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_012VRi6HgQKeuWiaS77XjB3f (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
