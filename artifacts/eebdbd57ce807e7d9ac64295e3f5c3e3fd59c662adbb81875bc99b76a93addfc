@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-0961e17604c6",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7",
+    "turnId": "ff17c704-8204-4c2b-b8d5-63891ea9b121",
+    "gateId": "toolu_01AYU9wTcBE2P3uZxfLGXoKe",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cat > /tmp/vff-verbs.ts <<'EOF'\n// ---------------------------------------------------------------- the function form: per-tasking instances (seat-function.ts)\n\n/** Runs FunctionError refusals as the runner's own, with the note that nothing was made. */\nfunction refuseFunction<T>(what: string, fn: () => T): T {\n  try {\n    return fn();\n  } catch (e) {\n    if (e instanceof FunctionError) throw new SeatHostError(`${what} refused: ${e.message}; nothing made`);\n    throw e;\n  }\n}\n\n/**\n * Resolves a ",
+  "escalated_at": "2026-12-16T21:26:35.899Z",
+  "due": "2026-12-16T21:26:35.899Z",
+  "fired_at": "2026-12-16T21:26:35.982Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01AYU9wTcBE2P3uZxfLGXoKe (tool-confirmation) on ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7 turn ff17c704-8204-4c2b-b8d5-63891ea9b121. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-0961e17604c6 --by <hand>. command: cat > /tmp/vff-verbs.ts <<'EOF'\n// ---------------------------------------------------------------- the function form: per-tasking instances (seat-function.ts)\n\n/** Runs FunctionError refusals as the ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
