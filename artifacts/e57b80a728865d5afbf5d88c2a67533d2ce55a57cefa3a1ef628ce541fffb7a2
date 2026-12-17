@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-c09ace62bebd",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Na11GWNbRJntqYr2MeLUBg",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cf1cd9ae-0726-4449-86f4-39dd90e16b60"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: hands\":",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\np='gate-router/config.example.json'\ns=open(p).read()\ni=s.index('  \"hands\": [')\ns=s[:i]+'  \"coordinator\": {\"name\": \"mesh-coordinator\", \"surface\": \"room:mesh-coordinator\", \"note\": \"B4: the coverage exception rung\\'s addressee\"},\\n'+s[i:]\nopen(p,'w').write(s)\nEOF\npython3 gate-router/bin/gate-router check-config --config gate-router/config.example.json; grep -rn \"done_marker\" lanes/langgraph/README.md lanes/langgraph/templates | head",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\np='gate-router/config.example.json'\ns=open(p).read()\ni=s.index('  \"hands\": [')\ns=s[:i]+'  \"coordinator\": {\"name\": \"mesh-coordinator\", \"surface\": \"room:mesh-coordinator\", \"note\": \"B4: the coverage exception rung\\'s addressee\"},\\n'+s[i:]\nopen(p,'w').write(s)\nEOF\npython3 gate-router/bin/gate-router check-config --config gate-router/config.example.json; grep -rn \"done_marker\" lanes/langgraph/README.md lanes/langgraph/templates | head",
+  "escalated_at": "2026-12-17T07:52:55.170Z",
+  "due": "2026-12-17T07:52:58.751Z",
+  "fired_at": "2026-12-17T07:52:58.752Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 gate toolu_01Na11GWNbRJntqYr2MeLUBg (tool-confirmation) turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. opened 2026-12-17T07:52:55.170Z (3s ago). why uncovered: command not in envelope: hands\":. exact gate text:\npython3 - <<'EOF'\np='gate-router/config.example.json'\ns=open(p).read()\ni=s.index('  \"hands\": [')\ns=s[:i]+'  \"coordinator\": {\"name\": \"mesh-coordinator\", \"surface\": \"room:mesh-coordinator\", \"note\": \"B4: the coverage exception rung\\'s addressee\"},\\n'+s[i:]\nopen(p,'w').write(s)\nEOF\npython3 gate-router/bin/gate-router check-config --config gate-router/config.example.json; grep -rn \"done_marker\" lanes/langgraph/README.md lanes/langgraph/templates | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01Na11GWNbRJntqYr2MeLUBg (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01Na11GWNbRJntqYr2MeLUBg",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01Na11GWNbRJntqYr2MeLUBg"
+    }
+  ]
+}
