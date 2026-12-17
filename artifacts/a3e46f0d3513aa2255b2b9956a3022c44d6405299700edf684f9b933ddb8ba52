@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-c84d952b0ae5",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af",
+    "turnId": "8f364ee0-2a82-48de-ae4f-7570309ac2c0",
+    "gateId": "toolu_01NBKkwXGq2qvZYi3mNwLTgU",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/seat-host-spike/seat-data && ls receipts | grep -i -E \"reed|verif\"; ls seats/reed-keel/taskings/verify-counting-d0126-rv1; ls receipts/reed-keel | tail -3; f=$(ls receipts/reed-keel/*.json | tail -1); head -c 2500 $f; echo; tail -3 trace/reed-keel.jsonl 2>/dev/null | head -c 1500; ls trace | grep -i reed",
+  "escalated_at": "2026-12-17T15:43:45.294Z",
+  "due": "2026-12-17T15:48:45.294Z",
+  "fired_at": "2026-12-17T15:48:45.296Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01NBKkwXGq2qvZYi3mNwLTgU (tool-confirmation) on ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af turn 8f364ee0-2a82-48de-ae4f-7570309ac2c0. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-c84d952b0ae5 --by <hand>. command: cd ~/ahpd-spike/work/seat-host-spike/seat-data && ls receipts | grep -i -E \"reed|verif\"; ls seats/reed-keel/taskings/verify-counting-d0126-rv1; ls receipts/reed-keel | tail -3; f=$(ls receipts/reed-ke",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
