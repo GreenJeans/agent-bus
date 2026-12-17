@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-d2f1c09b951f",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322",
+    "turnId": "7ba0f533-dcb2-4682-bc16-edb7650eab65",
+    "gateId": "toolu_01KbqC66KZMU4hN5Ah4e3ux1",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "mkdir -p /Users/tylermorita/ahpd-spike/work/s0-replay/agent-mesh/tools/event-feed/replay && cat > /Users/tylermorita/ahpd-spike/work/s0-replay/agent-mesh/tools/event-feed/replay/s0-diff.mjs <<'E'\n#!/usr/bin/env node\n// S0 replay judge: diffs a receiver feed.jsonl (derived) against the convene-record (truth),\n// runs a completeness check, and (optionally) compares against the Convening #1 timing baseline.\n// Read-only: reads the record and the feed; writes only the --out files.\n// usage: node s0-",
+  "escalated_at": "2026-12-17T12:47:00.901Z",
+  "due": "2026-12-17T12:52:00.901Z",
+  "fired_at": "2026-12-17T12:52:00.903Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01KbqC66KZMU4hN5Ah4e3ux1 (tool-confirmation) on ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 turn 7ba0f533-dcb2-4682-bc16-edb7650eab65. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-d2f1c09b951f --by <hand>. command: mkdir -p /Users/tylermorita/ahpd-spike/work/s0-replay/agent-mesh/tools/event-feed/replay && cat > /Users/tylermorita/ahpd-spike/work/s0-replay/agent-mesh/tools/event-feed/replay/s0-diff.mjs <<'E'\n#!/u",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
