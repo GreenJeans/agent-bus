@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-a3a1f944e027",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01ACiPZ4kYwMeodou6917v8o",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b648c02e-4cfd-49af-8bbd-29239ce57b8b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/convene-records/room-20261216-step3-01 && find . -maxdepth 2 -not -path './seat-data/*' | head -60; python3 -c \"\nimport json;r=json.load(open('convene-record.json'));print(r['motion_window'], r['expected_outcome']); print(json.dumps(r['turns'][0])[:400])\"; ls ../room-20261216-w0290-01 ../room-20261216-w0290-02",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/convene-records/room-20261216-step3-01 && find . -maxdepth 2 -not -path './seat-data/*' | head -60; python3 -c \"\nimport json;r=json.load(open('convene-record.json'));print(r['motion_window'], r['expected_outcome']); print(json.dumps(r['turns'][0])[:400])\"; ls ../room-20261216-w0290-01 ../room-20261216-w0290-02",
+  "escalated_at": "2026-12-17T09:22:42.576Z",
+  "due": "2026-12-17T09:22:44.503Z",
+  "fired_at": "2026-12-17T09:22:44.504Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 gate toolu_01ACiPZ4kYwMeodou6917v8o (tool-confirmation) turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. opened 2026-12-17T09:22:42.576Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/work/convene-records/room-20261216-step3-01 && find . -maxdepth 2 -not -path './seat-data/*' | head -60; python3 -c \"\nimport json;r=json.load(open('convene-record.json'));print(r['motion_window'], r['expected_outcome']); print(json.dumps(r['turns'][0])[:400])\"; ls ../room-20261216-w0290-01 ../room-20261216-w0290-02\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_01ACiPZ4kYwMeodou6917v8o (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
