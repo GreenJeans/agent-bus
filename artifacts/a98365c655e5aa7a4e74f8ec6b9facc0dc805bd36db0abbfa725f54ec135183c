@@ -1,0 +1,54 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gx-21e514118f80",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a",
+    "turnId": "df7bbbf8-e3b4-4d0a-9070-ef4f24b39686",
+    "gateId": "toolu_01U3EovhAvdKgBoEFhfCvZFH",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "E=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123/evidence-c123-20261217; shasum -a 256 $E/fb1/panel-lint.d0101.py $E/fb1/panel-lint.d0082era.py ~/ahpd-spike/work/fix-d0082/runs/fb1/panel-lint.d0101.py ~/ahpd-spike/work/fix-d0082/runs/fb1/panel-lint.d0082era.py | cut -c1-16,66- && rm $E/fb1/panel-lint.d0101.py $E/fb1/panel-lint.d0082era.py && ls $E/fb1; sed -n 30,60p ~/repos/fb1-panel-lint/REPLAY.md | grep -n \"sha\\|PASS\\|55\\|total\" | head",
+  "escalated_at": "2026-12-17T13:25:03.793Z",
+  "due": "2026-12-17T13:55:03.793Z",
+  "fired_at": "2026-12-17T13:55:03.795Z",
+  "age_s": 1800,
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_01U3EovhAvdKgBoEFhfCvZFH (tool-confirmation) on ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a turn df7bbbf8-e3b4-4d0a-9070-ef4f24b39686. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-21e514118f80 --by <hand>. command: E=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123/evidence-c123-20261217; shasum -a 256 $E/fb1/panel-lint.d0101.py $E/fb1/panel-lint.d0082era.py ~/ahpd-s",
+  "ack": null,
+  "surface": "MAIN CHAT",
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-21e514118f80 --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a"
+    }
+  ]
+}
