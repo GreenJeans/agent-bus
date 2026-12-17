@@ -1,0 +1,16 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/799c7636-a648-4878-84a0-261f35857237 gate toolu_01HoivYKJJKt1F6kWjJseL5K (tool-confirmation) turn 6b91f679-fe6e-4576-81e8-1dff0c6712cd. opened 2026-12-16T23:10:35.525Z (4s ago). why uncovered: forbidden: python3 -c. exact gate text:
+set -e; export PATH=/opt/homebrew/bin:$PATH; LIVE=/Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data; EV=/Users/tylermorita/ahpd-spike/work/merge-lane-vff/evidence; mkdir -p $EV/round1-50d2912; mv $EV/live-before.sha256 $EV/live-after.sha256 $EV/function-status-live-copy.json $EV/fixture-exercise.json $EV/seat-data-copy $EV/round1-50d2912/; mkdir -p $EV/seat-data-copy/seats $EV/seat-data-copy/receipts
+manifest() { (cd $LIVE && { echo registry.json; find seats/reed-keel receipts/reed-keel -type f; } | LC_ALL=C sort | while IFS= read -r f; do shasum -a 256 "$f"; done); }
+manifest > $EV/live-before.sha256; wc -l < $EV/live-before.sha256
+cp -p $LIVE/registry.json $EV/seat-data-copy/ && cp -Rp $LIVE/seats/reed-keel $EV/seat-data-copy/seats/ && cp -Rp $LIVE/receipts/reed-keel $EV/seat-data-copy/receipts/
+cd /Users/tylermorita/ahpd-spike/work/merge-lane-vff/agent-mesh/mcp-servers/agent-mesh && git rev-parse --short HEAD
+node dist/seat-host-cli.js function-status --registry $EV/seat-data-copy/registry.json --function functions/verification > $EV/function-status-live-copy.json; echo rc $?
+manifest > $EV/live-after.sha256; cmp $EV/live-before.sha256 $EV/live-after.sha256 && echo MANIFESTS_IDENTICAL; shasum -a 256 $EV/live-*.sha256; cmp $EV/live-before.sha256 $EV/round1-50d2912/live-before.sha256 && echo same-as-round1
+python3 -c "
+import json;s=json.load(open('$EV/function-status-live-copy.json'))['status'];l=s['surface']['legacy']
+print('ok',s['ok'],'intact',l['intact'],'problems',l['problems'],'chain',[c['wakeId'] for c in l['chain'] if c['hashOk']],'head',l['head'],'digest',l['digest']['matchesHead'],'memory',l['memory']['matchesHead'],'record',l['record'])
+for m in s['modes']: print(m['mode'],m['resolved'],(m['refusal'] or '')[:90])
+for p in s['pool']: print(p)
+print('instances',s['instances'])"
+cd /tmp && node /Users/tylermorita/ahpd-spike/work/merge-lane-vff/exercise/fixture-exercise.mjs /Users/tylermorita/ahpd-spike/work/merge-lane-vff/agent-mesh/mcp-servers/agent-mesh $EV/fixture-exercise.json
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/799c7636-a648-4878-84a0-261f35857237 --gate toolu_01HoivYKJJKt1F6kWjJseL5K (keyed ticket)
