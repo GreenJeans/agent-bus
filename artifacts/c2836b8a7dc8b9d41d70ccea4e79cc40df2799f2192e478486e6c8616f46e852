@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_01Uf3WYDYGuUimbDNzbUwSbt (tool-confirmation) turn e88b8428-f2cb-475a-a7ea-686fb9a32f04. opened 2026-12-16T23:20:07.368Z (1s ago). why uncovered: forbidden: ssh. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/merge-lane-tv14 && python3 - <<'EOF'\np='DONE-MERGE-TV14.md'; s=open(p).read()\ns=s.replace('''# DONE \u2014 merge lane: build/tv14-panel-control \u2192 main\n''','''# DONE \u2014 merge lane: build/tv14-panel-control \u2192 main\n\n## Coordinator ruling (gate `toolu_01HA6yuuUHMhbJLFQj2WQHFr`, DENIED): path **(B)** held\n- **The ruling:** the render-fix candidate is outside this lane. It is not applied and not merged. No `lane/candidate` branch exists, because the command that would have created it was declined before it ran. The only local branches are `main` and `lane/strict`, both at `9d85a45`.\n- **Why (A) does not hold:** the merged tree fails brief floors without the render edit. Python: 265 run, 3 FAIL. Docs: 425 / 1 / 5, where TV-1 runs the same Python suite.\n- **Why (B) holds:** the same suite passes on both parent trees and fails only on the merge. Each was checked out detached in a clean worktree and run with `python3 -m unittest discover -s traceview/tests`; the logs are `evidence/python-<sha>.log`.\n\n| Tree | Result |\n|---|---|\n| main parent `50d2912` | **230 run, OK** |\n| branch parent `4b58cbd` | **191 run, OK** |\n| merge `9d85a45` | **265 run, FAILED (failures=3)**: SC1 (`test_skin_v11.Sections`), R18 (`test_tv15_render.ActionLog`), R32 (`test_tv15_render.Cli`) |\n\n- **What I did not do:** push a red merge or fix it in-lane. The seam is filed below (Finding 1) as a proposal for a fast follow-on round on the Trace View line.\n''',1)\ns=s.replace('''  - **A, render-side (tested to the point of being proposed; the session declined applying it).**''','''  - **A, render-side (proposal only, NOT applied; the coordinator denied it in-lane).**''')\ns=s.replace('''- **The coordinator should rule on A, B or C** (A is the smallest and drops no assertion). After that, re-merge onto the current main head and re-run.''','''- **Follow-on, per the ruling:** a Trace View round should pick A, B or C (A is the smallest and drops no assertion). This lane applies none of them.''')\ns=s.replace('''## To finish once ruled\n1. Apply the ruled fix (A, B or C) on `lane/strict`, plus the ruling on Finding 2 if any.\n2. Re-merge onto the current `github/main` (\u2265 `22a7232`).\n3. Re-run all floors and `proof/route_proof.py <repo> <outdir>`.\n4. Push and verify with `ls-remote`.''','''## To finish (outside this lane, per the ruling)\n1. A Trace View follow-on round fixes the seam (Finding 1, and Finding 2 if it is ruled in), on main or on `build/tv14-panel-control`.\n2. A merge lane then re-merges onto the current `github/main` (\u2265 `22a7232`) with the alias route from `lane/strict` (`9d85a45`).\n3. That lane re-runs all floors and `proof/route_proof.py <repo> <outdir>`.\n4. It pushes and verifies with `ls-remote`.''')\nopen(p,'w').write(s)\nEOF\nhead -3 DONE-MERGE-TV14.md | cut -c1-120; GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git -C agent-mesh ls-remote github refs/heads/main\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01Uf3WYDYGuUimbDNzbUwSbt (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-1d1a91a94037",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T23:20:07.368Z",
+  "due": "2026-12-16T23:20:08.855Z",
+  "fired_at": "2026-12-16T23:20:08.857Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01Uf3WYDYGuUimbDNzbUwSbt",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e88b8428-f2cb-475a-a7ea-686fb9a32f04"
+  },
+  "question": "Answer this uncovered gate? toolu_01Uf3WYDYGuUimbDNzbUwSbt",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01Uf3WYDYGuUimbDNzbUwSbt"
+    }
+  ]
+}
