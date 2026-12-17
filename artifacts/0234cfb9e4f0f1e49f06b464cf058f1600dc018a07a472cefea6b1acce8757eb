@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-82ca18e45c1e",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_017ajNijyKERTWPRzKAwMLMz",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/g1/probe",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:/usr/local/bin:$PATH; E=../evidence/item4\n(node say.mjs tyler ahp-session:/24b43632-51b1-47fe-b0c8-17aa09ee8493 'Honest context: for an isolation test I need your turn to be in progress while I post into a group chat elsewhere. Please do real work: run this Bash command in the foreground and paste its raw output: date -u +%T; find /opt/ahpd -type f -exec sha256sum {} + | sha256sum; find /opt/ahpd -type f -exec sha256sum {} + | sort | sha256sum; date -u +%T' 300 > $E-alpha-midpass4.out 2>&1 &)\nsleep 9; echo \"## run4 $(date -u +%FT%TZ)\" >> $E-posts.txt\nnode gsay.mjs peer ahp-session:/cb5889ec-7c5e-4981-bf60-4bbb90cf06c9 - 'PEER-CONTENT-6606: fourth peer line that must not reach any blind seat' >> $E-posts.txt 2>&1\nsleep 1; node gsay.mjs tyler ahp-session:/cb5889ec-7c5e-4981-bf60-4bbb90cf06c9 alpha '@alpha @beta (run 4, mid-pass) reply with the word PLUM' 45 >> $E-posts.txt 2>&1\ntail -3 $E-posts.txt; sleep 30; sed -n '/### end/,/### tools/p' $E-alpha-midpass4.out\ndocker exec ahpd-computer-3b70188b cat /ahpd/claude/projects/-Users-tylermorita-ahpd-spike-g1-bots-alpha/e37f1fef-abab-45c1-acd1-d40bf6aa6167.jsonl | python3 -I ../tools/rawtools.py 2026-12-16T23:3 300 | tail -4",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:/usr/local/bin:$PATH; E=../evidence/item4\n(node say.mjs tyler ahp-session:/24b43632-51b1-47fe-b0c8-17aa09ee8493 'Honest context: for an isolation test I need your turn to be in progress while I post into a group chat elsewhere. Please do real work: run this Bash command in the foreground and paste its raw output: date -u +%T; find /opt/ahpd -type f -exec sha256sum {} + | sha256sum; find /opt/ahpd -type f -exec sha256sum {} + | sort | sha256sum; date -u +%T' 300 > $E-alpha-midpass4.out 2>&1 &)\nsleep 9; echo \"## run4 $(date -u +%FT%TZ)\" >> $E-posts.txt\nnode gsay.mjs peer ahp-session:/cb5889ec-7c5e-4981-bf60-4bbb90cf06c9 - 'PEER-CONTENT-6606: fourth peer line that must not reach any blind seat' >> $E-posts.txt 2>&1\nsleep 1; node gsay.mjs tyler ahp-session:/cb5889ec-7c5e-4981-bf60-4bbb90cf06c9 alpha '@alpha @beta (run 4, mid-pass) reply with the word PLUM' 45 >> $E-posts.txt 2>&1\ntail -3 $E-posts.txt; sleep 30; sed -n '/### end/,/### tools/p' $E-alpha-midpass4.out\ndocker exec ahpd-computer-3b70188b cat /ahpd/claude/projects/-Users-tylermorita-ahpd-spike-g1-bots-alpha/e37f1fef-abab-45c1-acd1-d40bf6aa6167.jsonl | python3 -I ../tools/rawtools.py 2026-12-16T23:3 300 | tail -4",
+  "escalated_at": "2026-12-16T23:32:30.161Z",
+  "due": "2026-12-16T23:32:33.305Z",
+  "fired_at": "2026-12-16T23:32:33.306Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_017ajNijyKERTWPRzKAwMLMz (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T23:32:30.161Z (3s ago). why uncovered: path outside workdir: ~/ahpd-spike/g1/probe. exact gate text:\ncd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:/usr/local/bin:$PATH; E=../evidence/item4\n(node say.mjs tyler ahp-session:/24b43632-51b1-47fe-b0c8-17aa09ee8493 'Honest context: for an isolation test I need your turn to be in progress while I post into a group chat elsewhere. Please do real work: run this Bash command in the foreground and paste its raw output: date -u +%T; find /opt/ahpd -type f -exec sha256sum {} + | sha256sum; find /opt/ahpd -type f -exec sha256sum {} + | sort | sha256sum; date -u +%T' 300 > $E-alpha-midpass4.out 2>&1 &)\nsleep 9; echo \"## run4 $(date -u +%FT%TZ)\" >> $E-posts.txt\nnode gsay.mjs peer ahp-session:/cb5889ec-7c5e-4981-bf60-4bbb90cf06c9 - 'PEER-CONTENT-6606: fourth peer line that must not reach any blind seat' >> $E-posts.txt 2>&1\nsleep 1; node gsay.mjs tyler ahp-session:/cb5889ec-7c5e-4981-bf60-4bbb90cf06c9 alpha '@alpha @beta (run 4, mid-pass) reply with the word PLUM' 45 >> $E-posts.txt 2>&1\ntail -3 $E-posts.txt; sleep 30; sed -n '/### end/,/### tools/p' $E-alpha-midpass4.out\ndocker exec ahpd-computer-3b70188b cat /ahpd/claude/projects/-Users-tylermorita-ahpd-spike-g1-bots-alpha/e37f1fef-abab-45c1-acd1-d40bf6aa6167.jsonl | python3 -I ../tools/rawtools.py 2026-12-16T23:3 300 | tail -4\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_017ajNijyKERTWPRzKAwMLMz (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_017ajNijyKERTWPRzKAwMLMz",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_017ajNijyKERTWPRzKAwMLMz"
+    }
+  ]
+}
