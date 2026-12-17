@@ -1,0 +1,8 @@
+escalated gate toolu_01GvZKojsnbxFuB9VjbPwnoy (tool-confirmation) on ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe turn a2b527bb-8164-4a6a-8435-8979faa8377b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-2078f4dc1965 --by <hand>. command: python3 - <<'EOF'
+f='src/convene-timing.ts'
+s=open(f).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1,a
+    s=s.replace(a,b)
+rep("""  legacyManifestDispatch: 'record-writer: instantiation-m
