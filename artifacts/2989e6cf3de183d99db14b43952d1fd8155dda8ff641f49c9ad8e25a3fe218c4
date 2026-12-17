@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-bd82b07a64a1",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01BrbfaqV1wJ1PnorFsFxLQR",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/usr/local/bin:$PATH; cd ~/ahpd-spike/g1; kill $(lsof -t -nP -iTCP:9193 -sTCP:LISTEN); sleep 5; lsof -nP -iTCP:9193 -sTCP:LISTEN || echo \"9193: no listener\"; tail -3 evidence/daemon-6.out | cut -c1-200\nH=8756e3da-228b-4a6e-b63f-3badc2da9315; for m in $(docker ps -q --filter label=ahpd.host=$H); do docker stop -t 5 $m >/dev/null; done\nkill $(cat docker-events.pid) 2>/dev/null; sleep 1; ps -p $(cat docker-events.pid) >/dev/null && echo \"events still running\" || echo \"events logger stopped\"\n{ docker ps -a --filter label=ahpd.computer=1 --format 'table {{.Names}}\\t{{.Status}}\\t{{.Label \"ahpd.keeper\"}}\\t{{.Label \"ahpd.disposable\"}}'; docker volume ls --filter name=ahpd; docker images --format '{{.Repository}}:{{.Tag}} {{.Size}}' | grep -E 'ahpd-part|g1-seatgit|buildpack'; } | tee evidence/teardown-docker.txt\npgrep -fl \"ahpd-spike/g1/node_modules\" || echo \"no g1 node processes\"; lsof -nP -iTCP:9191 -sTCP:LISTEN | tail -1",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/usr/local/bin:$PATH; cd ~/ahpd-spike/g1; kill $(lsof -t -nP -iTCP:9193 -sTCP:LISTEN); sleep 5; lsof -nP -iTCP:9193 -sTCP:LISTEN || echo \"9193: no listener\"; tail -3 evidence/daemon-6.out | cut -c1-200\nH=8756e3da-228b-4a6e-b63f-3badc2da9315; for m in $(docker ps -q --filter label=ahpd.host=$H); do docker stop -t 5 $m >/dev/null; done\nkill $(cat docker-events.pid) 2>/dev/null; sleep 1; ps -p $(cat docker-events.pid) >/dev/null && echo \"events still running\" || echo \"events logger stopped\"\n{ docker ps -a --filter label=ahpd.computer=1 --format 'table {{.Names}}\\t{{.Status}}\\t{{.Label \"ahpd.keeper\"}}\\t{{.Label \"ahpd.disposable\"}}'; docker volume ls --filter name=ahpd; docker images --format '{{.Repository}}:{{.Tag}} {{.Size}}' | grep -E 'ahpd-part|g1-seatgit|buildpack'; } | tee evidence/teardown-docker.txt\npgrep -fl \"ahpd-spike/g1/node_modules\" || echo \"no g1 node processes\"; lsof -nP -iTCP:9191 -sTCP:LISTEN | tail -1",
+  "escalated_at": "2026-12-17T00:30:04.937Z",
+  "due": "2026-12-17T00:30:06.454Z",
+  "fired_at": "2026-12-17T00:30:06.456Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01BrbfaqV1wJ1PnorFsFxLQR (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-17T00:30:04.937Z (1s ago). why uncovered: command substitution. exact gate text:\nexport PATH=/usr/local/bin:$PATH; cd ~/ahpd-spike/g1; kill $(lsof -t -nP -iTCP:9193 -sTCP:LISTEN); sleep 5; lsof -nP -iTCP:9193 -sTCP:LISTEN || echo \"9193: no listener\"; tail -3 evidence/daemon-6.out | cut -c1-200\nH=8756e3da-228b-4a6e-b63f-3badc2da9315; for m in $(docker ps -q --filter label=ahpd.host=$H); do docker stop -t 5 $m >/dev/null; done\nkill $(cat docker-events.pid) 2>/dev/null; sleep 1; ps -p $(cat docker-events.pid) >/dev/null && echo \"events still running\" || echo \"events logger stopped\"\n{ docker ps -a --filter label=ahpd.computer=1 --format 'table {{.Names}}\\t{{.Status}}\\t{{.Label \"ahpd.keeper\"}}\\t{{.Label \"ahpd.disposable\"}}'; docker volume ls --filter name=ahpd; docker images --format '{{.Repository}}:{{.Tag}} {{.Size}}' | grep -E 'ahpd-part|g1-seatgit|buildpack'; } | tee evidence/teardown-docker.txt\npgrep -fl \"ahpd-spike/g1/node_modules\" || echo \"no g1 node processes\"; lsof -nP -iTCP:9191 -sTCP:LISTEN | tail -1\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01BrbfaqV1wJ1PnorFsFxLQR (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01BrbfaqV1wJ1PnorFsFxLQR",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01BrbfaqV1wJ1PnorFsFxLQR"
+    }
+  ]
+}
