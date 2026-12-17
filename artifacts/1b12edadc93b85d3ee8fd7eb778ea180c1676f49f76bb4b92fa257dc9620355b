@@ -1,0 +1,21 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253 gate toolu_015V9V3D9Acfj6PAwAFjxbgS (tool-confirmation) turn 5a2259a5-6653-4bed-a7dd-9e0083b25b49. opened 2026-12-16T22:33:12.606Z (4s ago). why uncovered: command substitution. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/merge-lane-tt && cat > count.sh <<'EOF'
+#!/bin/sh
+# usage: count.sh <rev> -> per-suite test definitions + assertion lines
+# server: mcp-servers/agent-mesh/tests/*.test.mjs  def=^\s*test\(  assert=line containing assert. / assert(
+# docs:   tests/*.test.mjs                          same patterns
+# tvpy:   traceview/tests/*.py (run by docs TV-1)   def=^\s*def test  assert=\bassert
+rev=$1; cd "$(dirname "$0")/agent-mesh"
+cnt() { # dir glob defpat assertpat
+  t=0; a=0
+  for f in $(git ls-tree --name-only "$rev" "$1/" | grep -E "$2"); do
+    n=$(git show "$rev:$f" | grep -cE "$3"); m=$(git show "$rev:$f" | grep -cE "$4")
+    t=$((t+n)); a=$((a+m))
+  done; echo "$t $a"
+}
+echo "$rev server $(cnt mcp-servers/agent-mesh/tests '\.test\.mjs$' '^\s*test\(' '\bassert(\.|\()')"
+echo "$rev docs   $(cnt tests '\.test\.mjs$' '^\s*test\(' '\bassert(\.|\()')"
+echo "$rev tvpy   $(cnt traceview/tests '\.py$' '^\s*def test' '\bassert')"
+EOF
+chmod +x count.sh; for r in c5476d2 50d2912 7c88d5e 22a7232; do ./count.sh $r; done
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253 --gate toolu_015V9V3D9Acfj6PAwAFjxbgS (keyed ticket)
