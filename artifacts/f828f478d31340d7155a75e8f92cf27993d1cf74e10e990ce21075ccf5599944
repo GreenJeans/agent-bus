@@ -1,0 +1,5 @@
+escalated gate toolu_018ePt9mhgsztqPnAwSP8xUe (tool-confirmation) on ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-f48a51f1ffe8 --by <hand>. command: cd ~/ahpd-spike/work/convene-records; for d in room-*; do python3 -c '
+import json,sys
+d=sys.argv[1]
+r=json.load(open(d+"/convene-record.json"))
+print(d, r.get("state"), r.get("convened_at"), r.get("c
