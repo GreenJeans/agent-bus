@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 gate toolu_01HEG62it49b8AkznPpiTqit (tool-confirmation) turn 02cd9189-1241-4e05-8626-269011a9e5e4. opened 2026-12-17T00:55:49.224Z (2s ago). why uncovered: path outside workdir: ~/ahpd-spike/work. exact gate text:\ncd ~/ahpd-spike/work && grep -rIl -i -E \"red-team|skeptic|domain-expert\" --include='*.json' --include='*.md' lang-inventory/agent-mesh/mcp-servers/agent-mesh/rooms convening 2>/dev/null | head -8; echo ---; grep -rIl -i \"salvage\" --include='*.md' . 2>/dev/null | grep -v lang-inventory | head -5; echo ---; ls lang-inventory/agent-mesh/mcp-servers/agent-mesh/rooms/examples lang-inventory/agent-mesh/mcp-servers/agent-mesh/rooms/registry | head -20; echo ---; ls verify-function-form | head; head -1 verify-function-form/DONE*.md 2>/dev/null; echo ---; for d in merge-lane*/; do f=$(ls $d/DONE*.md $d/agent-mesh/DONE*.md 2>/dev/null | head -1); [ -n \"$f\" ] && echo \"$d $(head -1 $f | cut -c1-60)\"; done; python3 -I -c 'import json;r=json.load(open(\"convene-records/room-20261216-rubric-01/convene-record.json\"));print(list(r)[:15]); print(json.dumps(r.get(\"outcome\") or r.get(\"close\"))[:300])'\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_01HEG62it49b8AkznPpiTqit (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-1b3334ac6411",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T00:55:49.224Z",
+  "due": "2026-12-17T00:55:51.410Z",
+  "fired_at": "2026-12-17T00:55:51.413Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01HEG62it49b8AkznPpiTqit",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "02cd9189-1241-4e05-8626-269011a9e5e4"
+  },
+  "question": "Answer this uncovered gate? toolu_01HEG62it49b8AkznPpiTqit",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_01HEG62it49b8AkznPpiTqit"
+    }
+  ]
+}
