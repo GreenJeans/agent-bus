@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-9d59bc44e826",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_0137pVFJJJMAbKzQZmkT2Rgx",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b648c02e-4cfd-49af-8bbd-29239ce57b8b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/room-budget2/agent-mesh && git add -A mcp-servers/agent-mesh && git -c commit.gpgsign=false commit -q -F - <<'EOF'\nRoom budget: computed deadline at convening + 10-minute no-motion tripwire\n\nTyler's ruling 2026-12-16 22:06 PT, mechanics layer only.\n\n- src/room-budget.ts: median/p90 of every completed turn's dispatched->landed\n  across the records root, computed at run time (type-7 percentiles);\n  deadline = convened_at + turns x (p90 + 60) x 2; low-n under 5 samples.\n- room-instantiate: writes the room-budget/0 block into the convene record at\n  convening (turns from the convening spec, or --turns for a spec-less room;\n  neither: manual class, stats only).\n- room-cli: --turns on plan/instantiate; read-only `budget` verb.\n- src/room-tripwire.ts + room-advance: after every pass, a live room owing a\n  turn with no motion for > 600 s appends one `fired` line to\n  <state-dir>/room-tripwire.jsonl per episode; re-arms on motion. Writes only\n  its own log/state.\n- tests/room-budget.test.mjs RB-1..RB-6; RI-10 / RA-4 key lists gain `budget`.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2; git rev-parse HEAD",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/room-budget2/agent-mesh && git add -A mcp-servers/agent-mesh && git -c commit.gpgsign=false commit -q -F - <<'EOF'\nRoom budget: computed deadline at convening + 10-minute no-motion tripwire\n\nTyler's ruling 2026-12-16 22:06 PT, mechanics layer only.\n\n- src/room-budget.ts: median/p90 of every completed turn's dispatched->landed\n  across the records root, computed at run time (type-7 percentiles);\n  deadline = convened_at + turns x (p90 + 60) x 2; low-n under 5 samples.\n- room-instantiate: writes the room-budget/0 block into the convene record at\n  convening (turns from the convening spec, or --turns for a spec-less room;\n  neither: manual class, stats only).\n- room-cli: --turns on plan/instantiate; read-only `budget` verb.\n- src/room-tripwire.ts + room-advance: after every pass, a live room owing a\n  turn with no motion for > 600 s appends one `fired` line to\n  <state-dir>/room-tripwire.jsonl per episode; re-arms on motion. Writes only\n  its own log/state.\n- tests/room-budget.test.mjs RB-1..RB-6; RI-10 / RA-4 key lists gain `budget`.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2; git rev-parse HEAD",
+  "escalated_at": "2026-12-17T12:20:25.792Z",
+  "due": "2026-12-17T12:20:27.310Z",
+  "fired_at": "2026-12-17T12:20:27.311Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 gate toolu_0137pVFJJJMAbKzQZmkT2Rgx (tool-confirmation) turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. opened 2026-12-17T12:20:25.792Z (1s ago). why uncovered: command substitution. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/room-budget2/agent-mesh && git add -A mcp-servers/agent-mesh && git -c commit.gpgsign=false commit -q -F - <<'EOF'\nRoom budget: computed deadline at convening + 10-minute no-motion tripwire\n\nTyler's ruling 2026-12-16 22:06 PT, mechanics layer only.\n\n- src/room-budget.ts: median/p90 of every completed turn's dispatched->landed\n  across the records root, computed at run time (type-7 percentiles);\n  deadline = convened_at + turns x (p90 + 60) x 2; low-n under 5 samples.\n- room-instantiate: writes the room-budget/0 block into the convene record at\n  convening (turns from the convening spec, or --turns for a spec-less room;\n  neither: manual class, stats only).\n- room-cli: --turns on plan/instantiate; read-only `budget` verb.\n- src/room-tripwire.ts + room-advance: after every pass, a live room owing a\n  turn with no motion for > 600 s appends one `fired` line to\n  <state-dir>/room-tripwire.jsonl per episode; re-arms on motion. Writes only\n  its own log/state.\n- tests/room-budget.test.mjs RB-1..RB-6; RI-10 / RA-4 key lists gain `budget`.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2; git rev-parse HEAD\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_0137pVFJJJMAbKzQZmkT2Rgx (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
