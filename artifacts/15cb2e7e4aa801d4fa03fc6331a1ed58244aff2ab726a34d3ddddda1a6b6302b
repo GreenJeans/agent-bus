@@ -1,0 +1,23 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 gate toolu_01T2XefsEuDCGSVL9WCVAEdq (tool-confirmation) turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. opened 2026-12-17T11:07:49.599Z (1s ago). why uncovered: path outside workdir: /tmp/b4-demo. exact gate text:
+mkdir -p /tmp/b4-demo && cat > /tmp/b4-demo/demo.py <<'EOF'
+import json, os, sys
+T = "/Users/tylermorita/ahpd-spike/work/b4-coverage/agent-mesh/gate-router/tests"
+sys.path.insert(0, T)
+from gr_fixtures import Harness, gate
+from test_b4_coverage import b4_leg
+lh = b4_leg(inventory=("question",))
+h = Harness(extra_cfg={"coordinator": {"name": "mesh-coordinator", "surface": "room:mesh-coordinator"}},
+            sources=[{"path": lh.feed, "instance": "mac-attend"}, {"path": lh.out, "instance": "answer-leg"}])
+g = gate(gid="g-demo")
+lh.open_gate(0, g, "ls")
+lh.poll(1)
+print("REGISTRY ENTRY:", open(os.path.join(lh.registry, "build-a.json")).read().replace("\n", ""))
+print("EXECUTOR CALLS:", lh.executed)
+print("LEG LINE:", json.dumps(lh.events()[0], sort_keys=True))
+h.tick(1)
+for e in h.effects():
+    print("EFFECT:", e["xid"], e["effect"], "to", e["to"], "|", e.get("exception_type"), "|", e["text"].splitlines()[0][:400])
+print("STATUS:", json.dumps(__import__("gate_router").cmd_status(h.cfg)["coverage_exceptions"]))
+EOF
+cd /tmp && python3 -I /tmp/b4-demo/demo.py 2>&1 | tee /tmp/b4-demo/demo.out
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01T2XefsEuDCGSVL9WCVAEdq (keyed ticket)
