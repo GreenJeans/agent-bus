@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-4c1bcfc5531c",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f",
+    "gateId": "toolu_01NDa1mDmkptuZPf3hwuYGC3",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/g1; python3 - <<'EOF'\nimport json\np='xdg/ahpd/users.json'; u=json.load(open(p))\nfor r in u['roles']:\n    if r['id']=='seatowner':\n        for g in ['automation:read','automation:write']:\n            if g not in r['grants']: r['grants'].append(g)\njson.dump(u,open(p,'w'),indent=2)\nEOF\n./ahpd-g1 user list | grep tyler | cut -c1-80; sleep 2; cd probe; export PATH=/opt/homebrew/bin:$PATH; node autowake.mjs beta 'Write the line \"BETA-PRIVATE-SECRET-5521\" to ./beta-private-note.txt with",
+  "escalated_at": "2026-12-16T22:18:16.672Z",
+  "due": "2026-12-16T22:18:16.672Z",
+  "fired_at": "2026-12-16T22:18:16.776Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01NDa1mDmkptuZPf3hwuYGC3 (tool-confirmation) on ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-4c1bcfc5531c --by <hand>. command: cd ~/ahpd-spike/g1; python3 - <<'EOF'\nimport json\np='xdg/ahpd/users.json'; u=json.load(open(p))\nfor r in u['roles']:\n    if r['id']=='seatowner':\n        for g in ['automation:read','automation:write'",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
