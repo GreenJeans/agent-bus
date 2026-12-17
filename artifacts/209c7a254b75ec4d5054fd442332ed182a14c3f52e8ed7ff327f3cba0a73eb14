@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-56d61d88754c",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+    "turnId": "f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4",
+    "gateId": "toolu_013ERzazsEDtHpEirduG26W4",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/b1b-follow/cli && git add src/attend.ts test/attend-follow.test.ts && git commit -q -m \"attend B1b step 1: follow-mode loop \u2014 stream wakes drive targeted reads; alarmed poll fallback\n\nrunAttendLoop gains an optional follow input (FollowInbox + readSessions).\nWithout it the loop is byte-for-byte the poll loop it was (sleep(cadence),\nno new event fields); the heartbeat now names the mode (driverMode: poll).\n\nWith it:\n- a stream wake reads exactly the woken sessions (CycleRead.",
+  "escalated_at": "2026-12-17T09:04:32.535Z",
+  "due": "2026-12-17T09:04:32.535Z",
+  "fired_at": "2026-12-17T09:04:32.706Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_013ERzazsEDtHpEirduG26W4 (tool-confirmation) on ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 turn f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-56d61d88754c --by <hand>. command: cd ~/ahpd-spike/work/b1b-follow/cli && git add src/attend.ts test/attend-follow.test.ts && git commit -q -m \"attend B1b step 1: follow-mode loop \u2014 stream wakes drive targeted reads; alarmed poll fallb",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
