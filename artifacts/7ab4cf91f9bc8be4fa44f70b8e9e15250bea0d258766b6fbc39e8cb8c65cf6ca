@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-dce0ff221f9c",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01RytEPVnqaEojLD6ktdoDPU",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c8ac9660-4a22-4908-a4ff-7d38705f3a67"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: for",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "for ref in origin/main origin/build/foundation-f2-closeout; do echo \"== ${ref}\"; git show \"${ref}:tests/fixtures/foundation7/acceptance-ledger.json\" | python3 -I /tmp/f28-tools/ledger_rows.py; done",
+  "gate_text_truncated": false,
+  "command_shape": "for ref in origin/main origin/build/foundation-f2-closeout; do echo \"== ${ref}\"; git show \"${ref}:tests/fixtures/foundation7/acceptance-ledger.json\" | python3 -I /tmp/f28-tools/ledger_rows.py; done",
+  "escalated_at": "2026-12-17T02:37:22.443Z",
+  "due": "2026-12-17T02:37:23.765Z",
+  "fired_at": "2026-12-17T02:37:23.767Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f gate toolu_01RytEPVnqaEojLD6ktdoDPU (tool-confirmation) turn c8ac9660-4a22-4908-a4ff-7d38705f3a67. opened 2026-12-17T02:37:22.443Z (1s ago). why uncovered: command not in envelope: for. exact gate text:\nfor ref in origin/main origin/build/foundation-f2-closeout; do echo \"== ${ref}\"; git show \"${ref}:tests/fixtures/foundation7/acceptance-ledger.json\" | python3 -I /tmp/f28-tools/ledger_rows.py; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f --gate toolu_01RytEPVnqaEojLD6ktdoDPU (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
