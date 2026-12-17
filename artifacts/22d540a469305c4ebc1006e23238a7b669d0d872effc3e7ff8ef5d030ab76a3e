@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-92acd69369d4",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a",
+    "turnId": "6a43a196-fa49-48a7-bc46-8fe8dcc24d63",
+    "gateId": "toolu_01GrqbJM1Eq7QM7vMzGZLrbn",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git clone -q -o github git@github.com:GreenJeans/agent-mesh.git agent-mesh && cd agent-mesh && git checkout -q -b build/room-budget github/main && git log --oneline -5 && ls mcp-servers/agent-mesh mcp-servers/agent-mesh/src | head -100",
+  "escalated_at": "2026-12-17T06:28:28.717Z",
+  "due": "2026-12-17T06:33:28.717Z",
+  "fired_at": "2026-12-17T06:33:28.718Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01GrqbJM1Eq7QM7vMzGZLrbn (tool-confirmation) on ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a turn 6a43a196-fa49-48a7-bc46-8fe8dcc24d63. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-92acd69369d4 --by <hand>. command: GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git clone -q -o github git@github.com:GreenJeans/agent-mesh.git agent-mesh && cd agent-mesh && git ch",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
