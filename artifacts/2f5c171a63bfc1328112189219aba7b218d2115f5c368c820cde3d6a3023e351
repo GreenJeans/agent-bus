@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-8cb453967fbc",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+    "turnId": "c8ac9660-4a22-4908-a4ff-7d38705f3a67",
+    "gateId": "toolu_01MAK3aCasqCZz6DzoJ5uT9K",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git cat-file -t 73e61ed 2>&1; git log origin/main --format='%h %s' | grep -n 73e61ed; git merge-base --is-ancestor 73e61ed origin/main && echo ancestor; git log 73e61ed -1 --format='%h %cI %s' 2>&1; git log origin/main -1 --format=%T; git rev-parse 73e61ed^{tree} 2>&1; git log origin/main~1..origin/main --stat | tail -5; git log --all --format='%h %s' | grep -i 'verify_done record' | head -5; git show origin/main --stat --format='%B' | head -60",
+  "escalated_at": "2026-12-17T02:06:44.501Z",
+  "due": "2026-12-17T02:06:44.501Z",
+  "fired_at": "2026-12-17T02:06:44.627Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01MAK3aCasqCZz6DzoJ5uT9K (tool-confirmation) on ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f turn c8ac9660-4a22-4908-a4ff-7d38705f3a67. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-8cb453967fbc --by <hand>. command: git cat-file -t 73e61ed 2>&1; git log origin/main --format='%h %s' | grep -n 73e61ed; git merge-base --is-ancestor 73e61ed origin/main && echo ancestor; git log 73e61ed -1 --format='%h %cI %s' 2>&1; g",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
