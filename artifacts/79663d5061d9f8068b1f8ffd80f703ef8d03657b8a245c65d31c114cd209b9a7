@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 gate toolu_014nmrTDJCMHG4ZzMFhPBBcc (tool-confirmation) turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. opened 2026-12-16T21:36:54.763Z (1s ago). why uncovered: command not in envelope: roster_events',. exact gate text:\ncd ~/ahpd-spike/work/turn-timing/repo/mcp-servers/agent-mesh && python3 - <<'EOF'\np='tests/room-instantiator.test.mjs'\ns=open(p).read()\na=\"\"\"'roster_as_opened', 'roster_events', 'turns', 'outcome']);\"\"\"\nassert s.count(a)==1\ns=s.replace(a,\"\"\"'roster_as_opened', 'roster_events', 'turns', 'outcome', 'timing']);\"\"\")\na=\"\"\"  assert.equal(rec.turns.length, 3);\n  // the adapter surface\"\"\"\nassert s.count(a)==1\ns=s.replace(a,\"\"\"  assert.equal(rec.turns.length, 3);\n  // per-turn timing, captured at the events (convene-timing/0): one row per opening turn, every stamp sourced\n  assert.equal(rec.timing.kind, 'convene-timing/0');\n  assert.equal(rec.timing.turns.length, 3);\n  for (const t of rec.timing.turns) {\n    assert.equal(t.round, 'opening');\n    assert.match(t.session_uri, /^ahp-session:\\\\//);\n    assert.ok(t.dispatched_at && t.started_at && t.landed_at, `${t.turn_id}: all three stamps`);\n    assert.ok(t.dispatched_at <= t.started_at && t.started_at <= t.landed_at, `${t.turn_id}: dispatched <= started <= landed`);\n    assert.match(t.sources.dispatched_at, /^record-writer: instantiator/);\n    assert.match(t.sources.started_at, /^session-state: seat-host trace wake-sent/);\n    assert.match(t.sources.landed_at, /^record-writer: instantiator, wake filed/);\n    const sent = fs.readFileSync(path.join(r.dir, 'seat-data', 'trace', `${t.seat}.jsonl`), 'utf8').trim().split('\\\\n').map((l) => JSON.parse(l)).find((e) => e.op === 'wake-sent');\n    assert.equal(t.started_at, sent.at, `${t.turn_id}: started_at is the seat host's wake-sent stamp`);\n    // the fakes' state dir has no gate-events feed: the wait is unknown, never 0\n    assert.deepEqual([t.gate_wait_secs, t.sources.gate_wait_secs], [null, null]);\n  }\n  assert.equal(rec.timing.summary.kind, 'convene-timing-summary/0');\n  assert.deepEqual(rec.timing.summary.rounds.map((x) => [x.round, x.turns, x.gap_secs]), [['opening', 3, null]]);\n  assert.equal(rec.timing.summary.totals.inter_round_gap_secs, 0);\n  // the adapter surface\"\"\")\nopen(p,'w').write(s)\nEOF\ngrep -n \"trace\\b\\|stateDir\" tests/fixtures/seat-host-fakes.mjs | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 --gate toolu_014nmrTDJCMHG4ZzMFhPBBcc (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-549a938db95a",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T21:36:54.763Z",
+  "due": "2026-12-16T21:36:56.297Z",
+  "fired_at": "2026-12-16T21:36:56.298Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_014nmrTDJCMHG4ZzMFhPBBcc",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4fa41a8-655a-4d1a-9b97-1a4d5e835719"
+  },
+  "question": "Answer this uncovered gate? toolu_014nmrTDJCMHG4ZzMFhPBBcc",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 --gate toolu_014nmrTDJCMHG4ZzMFhPBBcc"
+    }
+  ]
+}
