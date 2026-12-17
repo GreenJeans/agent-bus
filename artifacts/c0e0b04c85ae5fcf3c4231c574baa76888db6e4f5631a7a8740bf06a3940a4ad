@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-2dfcfaef943c",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_019u2M4BCmXCnXbvMbTYevyy",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4fa41a8-655a-4d1a-9b97-1a4d5e835719"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/turn-timing/repo && git add -A && git status --short && git -c commit.gpgsign=false commit -q -F - <<'EOF'\nconvene-record per-turn timing: event-time stamps, gate wait, inter-round gap, timing summary\n\nAdditive on convene-record/0: a `timing` block (convene-timing/0) with one row per turn\n(dispatched_at, started_at, landed_at, gate_wait_secs, each with its source named) and a\nplain-data summary (convene-timing-summary/0): per-turn rows with inter_round_gap_secs,\nper-round rows, totals (wall clock, summed turn time, summed gate wait, summed gap) and\ngap_share_of_wall as the headline. turns[] is unchanged (the trace view derives\nACTIVE/WAITING from it); records without the block still render via room-cli timing.\n\n- src/convene-timing.ts: summary, gate wait from the gate-events feed (union of the\n  session's open->close intervals clipped to the turn; no feed = null, not 0), the\n  event-time writer (stamps now(), no time flag, a stamp once), pre-timing fallback.\n- instantiate: opening-turn rows (instantiator dispatch/landing, seat-host wake-sent\n  start, feed gate wait). close re-summarizes.\n- room-cli: `turn --event dispatched|started|landed` and `timing`.\n- tests: CT-1..CT-5 (exact fixture summary incl. zero-gate-wait turn and no-gap first\n  turn, overlap rule, feed parsing, CLI writer/reader); RI-10 asserts the opening rows.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2 && GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git push -u github build/turn-timing 2>&1 | tail -3 && GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git ls-remote github build/turn-timing",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/turn-timing/repo && git add -A && git status --short && git -c commit.gpgsign=false commit -q -F - <<'EOF'\nconvene-record per-turn timing: event-time stamps, gate wait, inter-round gap, timing summary\n\nAdditive on convene-record/0: a `timing` block (convene-timing/0) with one row per turn\n(dispatched_at, started_at, landed_at, gate_wait_secs, each with its source named) and a\nplain-data summary (convene-timing-summary/0): per-turn rows with inter_round_gap_secs,\nper-round rows, totals (wall clock, summed turn time, summed gate wait, summed gap) and\ngap_share_of_wall as the headline. turns[] is unchanged (the trace view derives\nACTIVE/WAITING from it); records without the block still render via room-cli timing.\n\n- src/convene-timing.ts: summary, gate wait from the gate-events feed (union of the\n  session's open->close intervals clipped to the turn; no feed = null, not 0), the\n  event-time writer (stamps now(), no time flag, a stamp once), pre-timing fallback.\n- instantiate: opening-turn rows (instantiator dispatch/landing, seat-host wake-sent\n  start, feed gate wait). close re-summarizes.\n- room-cli: `turn --event dispatched|started|landed` and `timing`.\n- tests: CT-1..CT-5 (exact fixture summary incl. zero-gate-wait turn and no-gap first\n  turn, overlap rule, feed parsing, CLI writer/reader); RI-10 asserts the opening rows.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2 && GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git push -u github build/turn-timing 2>&1 | tail -3 && GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git ls-remote github build/turn-timing",
+  "escalated_at": "2026-12-16T22:05:33.296Z",
+  "due": "2026-12-16T22:05:34.756Z",
+  "fired_at": "2026-12-16T22:05:34.759Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 gate toolu_019u2M4BCmXCnXbvMbTYevyy (tool-confirmation) turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. opened 2026-12-16T22:05:33.296Z (1s ago). why uncovered: command substitution. exact gate text:\ncd ~/ahpd-spike/work/turn-timing/repo && git add -A && git status --short && git -c commit.gpgsign=false commit -q -F - <<'EOF'\nconvene-record per-turn timing: event-time stamps, gate wait, inter-round gap, timing summary\n\nAdditive on convene-record/0: a `timing` block (convene-timing/0) with one row per turn\n(dispatched_at, started_at, landed_at, gate_wait_secs, each with its source named) and a\nplain-data summary (convene-timing-summary/0): per-turn rows with inter_round_gap_secs,\nper-round rows, totals (wall clock, summed turn time, summed gate wait, summed gap) and\ngap_share_of_wall as the headline. turns[] is unchanged (the trace view derives\nACTIVE/WAITING from it); records without the block still render via room-cli timing.\n\n- src/convene-timing.ts: summary, gate wait from the gate-events feed (union of the\n  session's open->close intervals clipped to the turn; no feed = null, not 0), the\n  event-time writer (stamps now(), no time flag, a stamp once), pre-timing fallback.\n- instantiate: opening-turn rows (instantiator dispatch/landing, seat-host wake-sent\n  start, feed gate wait). close re-summarizes.\n- room-cli: `turn --event dispatched|started|landed` and `timing`.\n- tests: CT-1..CT-5 (exact fixture summary incl. zero-gate-wait turn and no-gap first\n  turn, overlap rule, feed parsing, CLI writer/reader); RI-10 asserts the opening rows.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2 && GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git push -u github build/turn-timing 2>&1 | tail -3 && GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git ls-remote github build/turn-timing\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 --gate toolu_019u2M4BCmXCnXbvMbTYevyy (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_019u2M4BCmXCnXbvMbTYevyy",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 --gate toolu_019u2M4BCmXCnXbvMbTYevyy"
+    }
+  ]
+}
