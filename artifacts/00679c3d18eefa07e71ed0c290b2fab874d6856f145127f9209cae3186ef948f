@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-a169bba1881e",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01THofQsU3hcXYdZ6Ssj44G2",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "87554d25-d4ef-4fe8-99fb-065e9ac4b0be"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "git subcommand not in envelope: checkout",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "git checkout -q -B main origin/main && git diff --stat c5476d2 origin/main | tail -20; echo ---; git diff --stat c5476d2 40cc7f9 | tail -20; echo ---; git merge --no-ff --no-commit 40cc7f9; git status --short | head -40",
+  "gate_text_truncated": false,
+  "command_shape": "git checkout -q -B main origin/main && git diff --stat c5476d2 origin/main | tail -20; echo ---; git diff --stat c5476d2 40cc7f9 | tail -20; echo ---; git merge --no-ff --no-commit 40cc7f9; git status --short | head -40",
+  "escalated_at": "2026-12-16T21:35:29.405Z",
+  "due": "2026-12-16T21:35:32.774Z",
+  "fired_at": "2026-12-16T21:35:32.776Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 gate toolu_01THofQsU3hcXYdZ6Ssj44G2 (tool-confirmation) turn 87554d25-d4ef-4fe8-99fb-065e9ac4b0be. opened 2026-12-16T21:35:29.405Z (3s ago). why uncovered: git subcommand not in envelope: checkout. exact gate text:\ngit checkout -q -B main origin/main && git diff --stat c5476d2 origin/main | tail -20; echo ---; git diff --stat c5476d2 40cc7f9 | tail -20; echo ---; git merge --no-ff --no-commit 40cc7f9; git status --short | head -40\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 --gate toolu_01THofQsU3hcXYdZ6Ssj44G2 (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
