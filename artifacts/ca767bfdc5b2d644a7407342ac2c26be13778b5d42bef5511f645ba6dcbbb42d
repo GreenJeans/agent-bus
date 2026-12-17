@@ -1,0 +1,36 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_016fSAsxHyoMTfcAxqHjYb8y (tool-confirmation) on ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 turn de3ee790-1ea3-4380-82ed-bad6ff801033. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-60f2fccb9ae0 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/room-budget2/agent-mesh/mcp-servers/agent-mesh && python3 - <<'EOF'\np='src/room-budget.ts'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert s.count(a)==1, a",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gx-60f2fccb9ae0",
+  "effect": "card",
+  "exception_type": "gate",
+  "escalated_at": "2026-12-17T14:15:27.140Z",
+  "due": "2026-12-17T14:45:27.140Z",
+  "fired_at": "2026-12-17T14:45:27.141Z",
+  "ack": null,
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "turnId": "de3ee790-1ea3-4380-82ed-bad6ff801033",
+    "gateId": "toolu_016fSAsxHyoMTfcAxqHjYb8y",
+    "kind": "tool-confirmation"
+  },
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-60f2fccb9ae0 --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0"
+    }
+  ]
+}
