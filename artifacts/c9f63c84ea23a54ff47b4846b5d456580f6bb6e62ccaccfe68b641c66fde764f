@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-b36ea88ba2e6",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322",
+    "turnId": "7ba0f533-dcb2-4682-bc16-edb7650eab65",
+    "gateId": "toolu_01EP43MQKdAJAHEZAmNDC82n",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; W=/Users/tylermorita/ahpd-spike/work/s0-replay; cd $W/agent-mesh; R=/Users/tylermorita/ahpd-spike/work/convene-records\nfor n in obsleg rubric; do\n AHP_EVENT_FEED_PORT=$([ $n = obsleg ] && echo 8811 || echo 8812) AHP_EVENT_FEED_DIR=$W/scratch/recv-$n nohup node tools/event-feed/receiver/server.mjs > $W/scratch/recv-$n.log 2>&1 &\ndone\nsleep 1; cat $W/scratch/recv-*.log\nfor p in \"obsleg 8811\" \"rubric 8812\"; do set -- $p\n timeout 60 node tools/event-feed/emitter.",
+  "escalated_at": "2026-12-17T11:14:29.094Z",
+  "due": "2026-12-17T11:19:29.094Z",
+  "fired_at": "2026-12-17T11:19:29.096Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01EP43MQKdAJAHEZAmNDC82n (tool-confirmation) on ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 turn 7ba0f533-dcb2-4682-bc16-edb7650eab65. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-b36ea88ba2e6 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; W=/Users/tylermorita/ahpd-spike/work/s0-replay; cd $W/agent-mesh; R=/Users/tylermorita/ahpd-spike/work/convene-records\nfor n in obsleg rubric; do\n AHP_EVENT_FEED_P",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
