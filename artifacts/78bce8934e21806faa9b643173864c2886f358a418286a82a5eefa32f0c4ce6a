@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd gate toolu_012v3Yd48Mh38uijxjEamguX (tool-confirmation) turn bcd87c0c-2ec6-4210-b32d-dfde95b8bc88. opened 2026-12-17T09:51:51.435Z (1s ago). why uncovered: command substitution. exact gate text:\ncd ~/ahpd-spike/work/b3o2-bridge/agent-mesh && git add -A && git commit -q -m \"Driver-park bridge: Mac launchd + VM cron installers\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && lanes/langgraph/deploy/driver-park-bridge/install-mac.sh && sleep 3; launchctl print gui/$(id -u)/com.greenjeans.driver-park-relay | grep -E \"state =|last exit|runs =\"; cat ~/workspace/driver-park-relay/STATUS.json | python3 -c \"import json,sys;d=json.load(sys.stdin);print(d['ran_at'],d['ok'],d['exit'],d['error'],d['parks'],[a['id'] for a in d['appended']])\"; cat ~/workspace/driver-park-relay/logs/relay-tick.err.log\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd --gate toolu_012v3Yd48Mh38uijxjEamguX (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-17a7f13b510b",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T09:51:51.435Z",
+  "due": "2026-12-17T09:51:52.820Z",
+  "fired_at": "2026-12-17T09:51:52.821Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_012v3Yd48Mh38uijxjEamguX",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bcd87c0c-2ec6-4210-b32d-dfde95b8bc88"
+  },
+  "question": "Answer this uncovered gate? toolu_012v3Yd48Mh38uijxjEamguX",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd --gate toolu_012v3Yd48Mh38uijxjEamguX"
+    }
+  ]
+}
