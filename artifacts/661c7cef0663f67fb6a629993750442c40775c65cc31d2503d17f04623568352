@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-67434e6730b3",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f",
+    "gateId": "toolu_01EMBvVfmnZbSPYnTxAryjTv",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:/usr/local/bin:$PATH; E=../evidence/item4\nsnap(){ echo \"## $1 $(date -u +%FT%TZ)\"; for b in alpha beta; do echo \"-- $b\"; wc -l ../xdg/ahpd/bots/$b/logs/*.jsonl; ls ../xdg/ahpd/bots/$b/private/; done; docker exec ahpd-computer-3b70188b sh -c 'ls -la /ahpd/claude/projects/*/'; docker exec ahpd-computer-d222949c sh -c 'ls -la /ahpd/claude/projects/*/'; }\nsnap before > $E-snap.txt 2>&1\n(node say.mjs tyler ahp-session:/24b43632-51b1-47fe-b0c8-17",
+  "escalated_at": "2026-12-16T23:15:53.278Z",
+  "due": "2026-12-16T23:15:53.278Z",
+  "fired_at": "2026-12-16T23:15:53.390Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01EMBvVfmnZbSPYnTxAryjTv (tool-confirmation) on ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-67434e6730b3 --by <hand>. command: cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:/usr/local/bin:$PATH; E=../evidence/item4\nsnap(){ echo \"## $1 $(date -u +%FT%TZ)\"; for b in alpha beta; do echo \"-- $b\"; wc -l ../xdg/ahpd/bots/",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
