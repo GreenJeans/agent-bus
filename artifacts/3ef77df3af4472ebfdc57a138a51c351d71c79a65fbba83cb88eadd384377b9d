@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-5eb51c08bd9c",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b",
+    "turnId": "9cff936b-340b-4820-a8bf-39556e37a796",
+    "gateId": "toolu_01BHLYSba3ygzrCHhGxc7xpz",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "ls | grep -v '^SHA256SUMS.txt$' | LC_ALL=C sort | xargs shasum -a 256 > SHA256SUMS.txt.new && mv SHA256SUMS.txt.new SHA256SUMS.txt && cat SHA256SUMS.txt && shasum -a 256 -c SHA256SUMS.txt | grep -vc ': OK$'; F=D0080-REMAINDER-2026-12-15.md; wc -lc $F; md5 -q $F; diff D0080-REMAINDER-2026-12-15.md.bak-20261216-d0092r2fix $F; diff OA4-INCIDENTS-EXTRACT-2026-12-16.md.bak-20261216-d0092r2fix OA4-INCIDENTS-EXTRACT-2026-12-16.md; for p in '1 cap event' '(#374)' 'with Reed-verified evidence packets at ",
+  "escalated_at": "2026-12-17T07:06:48.211Z",
+  "due": "2026-12-17T07:11:48.211Z",
+  "fired_at": "2026-12-17T07:11:48.213Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01BHLYSba3ygzrCHhGxc7xpz (tool-confirmation) on ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b turn 9cff936b-340b-4820-a8bf-39556e37a796. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-5eb51c08bd9c --by <hand>. command: ls | grep -v '^SHA256SUMS.txt$' | LC_ALL=C sort | xargs shasum -a 256 > SHA256SUMS.txt.new && mv SHA256SUMS.txt.new SHA256SUMS.txt && cat SHA256SUMS.txt && shasum -a 256 -c SHA256SUMS.txt | grep -vc '",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
