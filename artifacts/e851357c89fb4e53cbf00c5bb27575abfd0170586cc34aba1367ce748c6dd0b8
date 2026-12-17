@@ -1,0 +1,54 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gx-5d6a679b5057",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+    "turnId": "cf1cd9ae-0726-4449-86f4-39dd90e16b60",
+    "gateId": "toolu_01XrwcEXxMoDZ2aj8Vuu7Hes",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='lg_lane/build_intake.py'\ns=open(p).read()\ns=s.replace('''        if k not in reg:\n            raise IntakeInvalid(\"missing_field\", field=f\"registry.{k}\")''','''        if k not in reg:\n            continue''')\ns=s.replace('''\"drive_file\", \"gate_inventory\", \"gate_allowlist\")''','''\"drive_file\")''')\nopen(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH; ~/ahpd-spike/work/park-graph-venv/bin/python -m unittest tests.test_replay 2>&1 | grep -E \"^(FAIL|ERROR):|^Ran|^FAILED",
+  "escalated_at": "2026-12-17T10:18:33.275Z",
+  "due": "2026-12-17T10:48:33.275Z",
+  "fired_at": "2026-12-17T10:48:33.276Z",
+  "age_s": 1800,
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_01XrwcEXxMoDZ2aj8Vuu7Hes (tool-confirmation) on ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-5d6a679b5057 --by <hand>. command: python3 - <<'EOF'\np='lg_lane/build_intake.py'\ns=open(p).read()\ns=s.replace('''        if k not in reg:\n            raise IntakeInvalid(\"missing_field\", field=f\"registry.{k}\")''','''        if k not in",
+  "ack": null,
+  "surface": "MAIN CHAT",
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-5d6a679b5057 --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88"
+    }
+  ]
+}
