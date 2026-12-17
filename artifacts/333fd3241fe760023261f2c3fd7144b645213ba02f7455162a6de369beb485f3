@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-6d8ce98ad4b4",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "turnId": "b648c02e-4cfd-49af-8bbd-29239ce57b8b",
+    "gateId": "toolu_01HV7r8mpD9atLu6ERQAPSxY",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "sed -i '' 's/delete state\\.rooms\\[corr\\];/Reflect.deleteProperty(state.rooms, corr);/g' src/room-tripwire.ts && export PATH=/opt/homebrew/bin:$PATH; npx tsc -b && npx eslint src/room-budget.ts src/room-tripwire.ts src/room-advance.ts src/room-cli.ts src/room-instantiate.ts && echo lint-ok",
+  "escalated_at": "2026-12-17T10:32:44.161Z",
+  "due": "2026-12-17T10:32:44.161Z",
+  "fired_at": "2026-12-17T10:32:44.332Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01HV7r8mpD9atLu6ERQAPSxY (tool-confirmation) on ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-6d8ce98ad4b4 --by <hand>. command: sed -i '' 's/delete state\\.rooms\\[corr\\];/Reflect.deleteProperty(state.rooms, corr);/g' src/room-tripwire.ts && export PATH=/opt/homebrew/bin:$PATH; npx tsc -b && npx eslint src/room-budget.ts src/roo",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
