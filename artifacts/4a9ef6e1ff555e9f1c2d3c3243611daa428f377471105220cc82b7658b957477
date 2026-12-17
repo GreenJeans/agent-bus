@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-16c40ba15537",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+    "turnId": "87554d25-d4ef-4fe8-99fb-065e9ac4b0be",
+    "gateId": "toolu_01L7a1ixSvFaVWD1GjKa5cjN",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv15/agent-mesh && git checkout -- tools/traceview-e2e/evidence && rm -f tools/traceview-e2e/evidence/library-1280.png tools/traceview-e2e/evidence/library-390.png && E=../evidence; (npm run test:docs > $E/docs.log 2>&1; echo docs $?); grep -E '^# (tests|pass|fail|skipped)' $E/docs.log; (npm run test:server > $E/server.log 2>&1; echo server $?); grep -E '^# (tests|pass|fail|skipped)' $E/server.log",
+  "escalated_at": "2026-12-16T21:57:45.362Z",
+  "due": "2026-12-16T21:57:45.362Z",
+  "fired_at": "2026-12-16T21:57:45.476Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01L7a1ixSvFaVWD1GjKa5cjN (tool-confirmation) on ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 turn 87554d25-d4ef-4fe8-99fb-065e9ac4b0be. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-16c40ba15537 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv15/agent-mesh && git checkout -- tools/traceview-e2e/evidence && rm -f tools/traceview-e2e/evidence/library-1280",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
