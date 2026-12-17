@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 gate toolu_01ARWcfqezqWhihEYuSmDTCP (tool-confirmation) turn 00d1290d-62ec-4376-a11e-d5c00e9da532. opened 2026-12-16T22:01:41.078Z (1s ago). why uncovered: command not in envelope: import. exact gate text:\npython3 -I - <<'EOF'\nimport json\na=json.load(open('r3/convene-record.json')); b=json.load(open('r3-delta/convene-record.json'))\nprint('entries1-2 unchanged:', a['outcome_corrections']==b['outcome_corrections'][:2])\nd={k for k in set(a)|set(b) if a.get(k)!=b.get(k)}; print('top-level keys differing:',d)\nprint('entry3 keys',sorted(b['outcome_corrections'][2]),'vs entry2',sorted(b['outcome_corrections'][1]))\nx=open('r3/OUTCOME-CORRECTION.md').read(); y=open('r3-delta/OUTCOME-CORRECTION.md').read()\nprint('prefix preserved:', y.startswith(x.rstrip('\\n')), len(x), len(y))\nEOF\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 --gate toolu_01ARWcfqezqWhihEYuSmDTCP (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-dbccde63959c",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T22:01:41.078Z",
+  "due": "2026-12-16T22:01:42.518Z",
+  "fired_at": "2026-12-16T22:01:42.519Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01ARWcfqezqWhihEYuSmDTCP",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "00d1290d-62ec-4376-a11e-d5c00e9da532"
+  },
+  "question": "Answer this uncovered gate? toolu_01ARWcfqezqWhihEYuSmDTCP",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 --gate toolu_01ARWcfqezqWhihEYuSmDTCP"
+    }
+  ]
+}
