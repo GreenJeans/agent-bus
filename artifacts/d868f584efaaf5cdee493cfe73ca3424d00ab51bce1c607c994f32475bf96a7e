@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 gate toolu_014FXvYV8w3DWLN2DcaqYGNR (tool-confirmation) turn bdc82845-9c51-4d67-b0b2-7be546f6549a. opened 2026-12-16T23:47:44.713Z (2s ago). why uncovered: path outside workdir: /Users/tylermorita/ahpd-spike/work. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work && ls -d *lang* *park* *replay* *settle* *soak* *verify-fanout* *build-driver* *fanout* 2>/dev/null; echo; ls -la ~/.agent-mesh/lanes/langgraph/ 2>&1 | head; ls ~/.agent-mesh/lanes/langgraph/volume 2>&1 | head; echo; for d in langgraph-lane build-driver verify-fanout park-graph replay-lab settle-proto-b1 soak-driver driver-park-sub; do [ -d $d ] && { echo \"== $d\"; ls $d | head -60; }; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_014FXvYV8w3DWLN2DcaqYGNR (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-ad8d435a3eb6",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T23:47:44.713Z",
+  "due": "2026-12-16T23:47:47.587Z",
+  "fired_at": "2026-12-16T23:47:47.588Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_014FXvYV8w3DWLN2DcaqYGNR",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bdc82845-9c51-4d67-b0b2-7be546f6549a"
+  },
+  "question": "Answer this uncovered gate? toolu_014FXvYV8w3DWLN2DcaqYGNR",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_014FXvYV8w3DWLN2DcaqYGNR"
+    }
+  ]
+}
