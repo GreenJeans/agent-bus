@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-984b3e83dea2",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01LLR7HavSecYNjfgMbhjwyP",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6afea647-bc1c-4c7e-93ae-2049914b5469"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git push github main 2>&1 | tail -2; git ls-remote github main build/tv22-fix-round | tee ../evidence/ls-remote-after.txt; git rev-parse HEAD",
+  "gate_text_truncated": false,
+  "command_shape": "export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git push github main 2>&1 | tail -2; git ls-remote github main build/tv22-fix-round | tee ../evidence/ls-remote-after.txt; git rev-parse HEAD",
+  "escalated_at": "2026-12-17T00:43:50.168Z",
+  "due": "2026-12-17T00:43:51.612Z",
+  "fired_at": "2026-12-17T00:43:51.617Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a gate toolu_01LLR7HavSecYNjfgMbhjwyP (tool-confirmation) turn 6afea647-bc1c-4c7e-93ae-2049914b5469. opened 2026-12-17T00:43:50.168Z (1s ago). why uncovered: forbidden: ssh. exact gate text:\nexport GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git push github main 2>&1 | tail -2; git ls-remote github main build/tv22-fix-round | tee ../evidence/ls-remote-after.txt; git rev-parse HEAD\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a --gate toolu_01LLR7HavSecYNjfgMbhjwyP (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01LLR7HavSecYNjfgMbhjwyP",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a --gate toolu_01LLR7HavSecYNjfgMbhjwyP"
+    }
+  ]
+}
