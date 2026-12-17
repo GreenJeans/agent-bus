@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-71754283c2dc",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Grj2C9EW5dqcVkKetRTke9",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "66546774-3447-444a-a2e1-4e7b93ae43ce"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: git clean",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "git clean -fdq tools/traceview-e2e/evidence; grep -n \"^def \\|^class \" traceview/collectors.py | sed -n 1,200p | grep -n \"ahp\\|collect_all\\|def collect\\|_read_json\\|SourceError\\|class Report\" ; sed -n 1280,1380p traceview/collectors.py",
+  "gate_text_truncated": false,
+  "command_shape": "git clean -fdq tools/traceview-e2e/evidence; grep -n \"^def \\|^class \" traceview/collectors.py | sed -n 1,200p | grep -n \"ahp\\|collect_all\\|def collect\\|_read_json\\|SourceError\\|class Report\" ; sed -n 1280,1380p traceview/collectors.py",
+  "escalated_at": "2026-12-17T16:23:56.999Z",
+  "due": "2026-12-17T16:24:00.417Z",
+  "fired_at": "2026-12-17T16:24:00.419Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 gate toolu_01Grj2C9EW5dqcVkKetRTke9 (tool-confirmation) turn 66546774-3447-444a-a2e1-4e7b93ae43ce. opened 2026-12-17T16:23:56.999Z (3s ago). why uncovered: forbidden: git clean. exact gate text:\ngit clean -fdq tools/traceview-e2e/evidence; grep -n \"^def \\|^class \" traceview/collectors.py | sed -n 1,200p | grep -n \"ahp\\|collect_all\\|def collect\\|_read_json\\|SourceError\\|class Report\" ; sed -n 1280,1380p traceview/collectors.py\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 --gate toolu_01Grj2C9EW5dqcVkKetRTke9 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01Grj2C9EW5dqcVkKetRTke9",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 --gate toolu_01Grj2C9EW5dqcVkKetRTke9"
+    }
+  ]
+}
