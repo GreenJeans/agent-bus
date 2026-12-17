@@ -1,0 +1,14 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01Vj8XQ7ETvCSNmnW7HdpNA5 (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T23:14:07.609Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/g1/probe. exact gate text:
+cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; cat > p6-group.mjs <<'EOF'
+import { connect, out, uuid } from './ahp.mjs';
+const [title, ...ids] = process.argv.slice(2);
+const c = await connect('tyler');
+const ch = `ahp-session:/${uuid()}`;
+const participants = ids.map(id => (id.includes('=') ? (([i, s]) => ({ id: i, speaks: s }))(id.split('=')) : { id }));
+try { out('create', await c.call('createSession', { channel: ch, provider: 'group', config: { title, participants } })); } catch (e) { out('create ERR', e.message); }
+const s = await c.call('subscribe', { channel: ch });
+out('group', { uri: ch, title: s.snapshot.state.title, chat: s.snapshot.state.defaultChat, cfg: s.snapshot.state.config?.values });
+c.close(); process.exit(0);
+EOF
+node p6-group.mjs "G1 lobby" user:tyler user:peer 2>&1 | tee ../evidence/item4-group.out | tail -30; ls ../xdg/ahpd/groups 2>/dev/null
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01Vj8XQ7ETvCSNmnW7HdpNA5 (keyed ticket)
