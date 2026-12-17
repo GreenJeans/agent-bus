@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-27bd2dab26ac",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01RMtSy5a8U6BPV1nwJE2ef4",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6b91f679-fe6e-4576-81e8-1dff0c6712cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "git subcommand not in envelope: checkout",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "git diff --stat 50d2912 github/main; git branch -f merge-attempt-1 HEAD; git checkout -q -B main github/main && git merge --no-ff --no-commit github/build/verification-function-form 2>&1 | tail -3; git status --short | grep -v '^[AM]  ' ; git diff --cached --stat | tail -1",
+  "gate_text_truncated": false,
+  "command_shape": "git diff --stat 50d2912 github/main; git branch -f merge-attempt-1 HEAD; git checkout -q -B main github/main && git merge --no-ff --no-commit github/build/verification-function-form 2>&1 | tail -3; git status --short | grep -v '^[AM]  ' ; git diff --cached --stat | tail -1",
+  "escalated_at": "2026-12-16T22:50:33.759Z",
+  "due": "2026-12-16T22:50:41.066Z",
+  "fired_at": "2026-12-16T22:50:41.068Z",
+  "age_s": 7,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/799c7636-a648-4878-84a0-261f35857237 gate toolu_01RMtSy5a8U6BPV1nwJE2ef4 (tool-confirmation) turn 6b91f679-fe6e-4576-81e8-1dff0c6712cd. opened 2026-12-16T22:50:33.759Z (7s ago). why uncovered: git subcommand not in envelope: checkout. exact gate text:\ngit diff --stat 50d2912 github/main; git branch -f merge-attempt-1 HEAD; git checkout -q -B main github/main && git merge --no-ff --no-commit github/build/verification-function-form 2>&1 | tail -3; git status --short | grep -v '^[AM]  ' ; git diff --cached --stat | tail -1\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/799c7636-a648-4878-84a0-261f35857237 --gate toolu_01RMtSy5a8U6BPV1nwJE2ef4 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01RMtSy5a8U6BPV1nwJE2ef4",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/799c7636-a648-4878-84a0-261f35857237"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/799c7636-a648-4878-84a0-261f35857237 --gate toolu_01RMtSy5a8U6BPV1nwJE2ef4"
+    }
+  ]
+}
