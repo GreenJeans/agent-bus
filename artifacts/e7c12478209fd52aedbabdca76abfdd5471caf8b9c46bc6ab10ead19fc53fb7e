@@ -1,0 +1,153 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 gate toolu_01SJ7NhQySQ3wZs2r9s79JkL (tool-confirmation) turn 98d42f8f-23fb-4a91-bd0d-daa2a595d981. opened 2026-12-17T16:48:35.524Z (1s ago). why uncovered: command substitution: unbalanced. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh/mcp-servers/agent-mesh; python3 - <<'EOF'
+p='src/seat-host.ts'
+s=open(p).read()
+s=s.replace("import { EMPTY_SHA256, buildMergedReceipt, receiptHashOk, sha256, verifyPacketWake, verifyWake, type AdapterCall, type Check, type MergedReceipt,","import { EMPTY_SHA256, buildMergedReceipt, receiptHashOk, sealReceipt, sha256, verifyOutOfBand, verifyPacketWake, verifyWake, type AdapterCall, type Check, type MergedReceipt, type OutOfBandAttestation,",1)
+s=s.replace("import fs from 'node:fs';\n","import fs from 'node:fs';\nimport os from 'node:os';\n",1)
+old="""export async function closeUnverified(env: HostEnv, p: Paths, seatId: string): Promise<SeatRecord> {
+  return withSeatLock(p.registry, seatId, async () => {
+    const seat = getSeat(p.registry, seatId);
+    const pw = seat.pendingWake;
+    if (!pw) throw new SeatHostError(`seat ${seatId} has no pending wake`);
+    const session = requireSession(seat);
+    const file = path.join(p.receipts(seatId), `${pw.wakeId}.json`);
+    if (!fs.existsSync(file)) throw new SeatHostError(`wake ${pw.wakeId} has no filed receipt; only a filed, unverified wake can be closed`);
+    const filed = JSON.parse(fs.readFileSync(file, 'utf8')) as MergedReceipt;
+    if (!receiptHashOk(filed)) throw new SeatHostError(`filed receipt ${file} fails its own hash`);
+    if (filed.verified) throw new SeatHostError(`wake ${pw.wakeId} verified; nothing to close`);
+"""
+new="""export async function closeUnverified(env: HostEnv, p: Paths, seatId: string, attest?: OutOfBandAttest): Promise<SeatRecord> {
+  if (attest !== undefined && !attest.basis?.trim()) throw new SeatHostError('an attested close needs a non-empty basis (what was verified, by whom, against what)');
+  return withSeatLock(p.registry, seatId, async () => {
+    const seat = getSeat(p.registry, seatId);
+    const pw = seat.pendingWake;
+    if (!pw) throw new SeatHostError(`seat ${seatId} has no pending wake`);
+    const session = requireSession(seat);
+    const file = path.join(p.receipts(seatId), `${pw.wakeId}.json`);
+    if (!fs.existsSync(file)) throw new SeatHostError(`wake ${pw.wakeId} has no filed receipt; only a filed, unverified wake can be closed`);
+    const filed = JSON.parse(fs.readFileSync(file, 'utf8')) as MergedReceipt;
+    if (!receiptHashOk(filed)) throw new SeatHostError(`filed receipt ${file} fails its own hash`);
+    if (filed.verified) throw new SeatHostError(`wake ${pw.wakeId} verified; nothing to close`);
+    if (attest) return closeOutOfBand(env, p, seat, pw, file, filed, attest);
+"""
+assert old in s
+s=s.replace(old,new,1)
+anchor="// ---------------------------------------------------------------- rotate\n"
+add='''/** The coordinator's attestation for an out-of-band close: the basis (required, non-empty) and who is closing (optional, recorded as declared). */
+export interface OutOfBandAttest {
+  basis: string;
+  by?: string;
+}
+
+/**
+ * `wake --close-unverified --attest-out-of-band "<basis>"`: the wake's completion happened outside the runner (the send timed out and the
+ * coordinator sent the wake text by hand; the seat finished; the work product was verified first-hand). The runner's own receipt can only
+ * ever be unverified, so this path verifies against the SEAT'S records instead (verifyOutOfBand: outbox receipt, digest lines for the
+ * wake's items, memory wakeCount) and, when they hold, closes forward. The runner's receipt is kept at receipts/<seat>/superseded/, its
+ * failed checks carried as findings in the new receipt's attestation; the new receipt is verified:false for good and says why. Only the
+ * CLI verb calls this, and only with the flag: no wake path passes an attestation.
+ */
+async function closeOutOfBand(env: HostEnv, p: Paths, seat: SeatRecord, pw: NonNullable<SeatRecord['pendingWake']>, file: string, filedNow: MergedReceipt, attest: OutOfBandAttest): Promise<SeatRecord> {
+  const seatId = seat.id;
+  const session = requireSession(seat);
+  if (pw.gateId) throw new SeatHostError(`wake ${pw.wakeId} is parked at gate ${pw.gateId}; an attested close does not take a parked gate (wake --resume --decision approve|deny)`);
+  if (filedNow.mode === 'packet') throw new SeatHostError(`wake ${pw.wakeId} is a packet wake; an attested out-of-band close is for digest-routine wakes (a packet wake's completion is the adapter's receipt)`);
+  // The runner's own receipt: the one on disk, or (a previous attested close died before the registry moved) the one it superseded.
+  let runnerReceipt = filedNow;
+  let supersededTo: string;
+  if (filedNow.attestation) {
+    supersededTo = filedNow.attestation.runnerReceipt.supersededTo;
+    if (!fs.existsSync(supersededTo)) throw new SeatHostError(`wake ${pw.wakeId} was attested but the registry did not move, and the runner's receipt ${supersededTo} is gone; needs a person`);
+    runnerReceipt = JSON.parse(fs.readFileSync(supersededTo, 'utf8')) as MergedReceipt;
+    if (!receiptHashOk(runnerReceipt) || runnerReceipt.attestation) throw new SeatHostError(`superseded receipt ${supersededTo} is not the runner's own receipt; needs a person`);
+  } else supersededTo = path.join(p.receipts(seatId), 'superseded', `${pw.wakeId}-${filedNow.receiptHash.slice(0, 12)}.json`);
+  const live = (await cliRead(env, ['sessions', '--session', session])).session as { status?: unknown; waiting?: unknown } | undefined;
+  if (live?.status !== 'idle' || live.waiting) throw new SeatHostError(`session ${session} is ${String(live?.status)}; close needs the turn over`);
+  const t = wakeTraceOf(readTrace(p, seatId), pw.wakeId);
+  const ws = chainDirOf(seat);
+  const obs: WakeObserved = {
+    receiptText: readText(path.join(ws, 'outbox', 'receipts', `${pw.wakeId}.json`)),
+    digest: fs.readFileSync(path.join(ws, 'digest.md')),
+    memoryText: readText(path.join(ws, 'memory.json')),
+    sharedAfter: fileSha(p.shared(seatId)),
+    session: { status: String(live?.status ?? 'unknown'), lastUserText: null, model: null, usage: null },
+  };
+  const v = verifyOutOfBand(t, obs, seat.wakeCount);
+  const bad = v.required.filter((c) => !c.ok);
+  if (bad.length) {
+    trace(env, p, seatId, { op: 'wake-close-attest-refused', wakeId: pw.wakeId, basis: attest.basis, missing: bad.map((c) => `${c.id}: ${c.detail}`) });
+    throw new SeatHostError(`wake ${pw.wakeId} cannot be closed out of band: the seat's own records do not show it complete: ${bad.map((c) => `${c.id} (${c.detail})`).join('; ')}`);
+  }
+  const failedChecks = runnerReceipt.checks.filter((c) => !c.ok).map((c) => ({ id: c.id, detail: c.detail }));
+  const attestation: OutOfBandAttestation = {
+    kind: 'out-of-band-close/0',
+    basis: attest.basis,
+    flag: '--attest-out-of-band',
+    closedAt: env.now().toISOString(),
+    closedBy: { declared: attest.by?.trim() || null, user: os.userInfo().username, host: os.hostname(), pid: process.pid },
+    runnerReceipt: { receiptHash: runnerReceipt.receiptHash, filedAt: runnerReceipt.filedAt, digestHash: runnerReceipt.runner.digestHash, supersededTo, failedChecks },
+    seatRecords: v.records,
+  };
+  const { receiptHash: _old, ...body } = runnerReceipt;
+  const sealed = sealReceipt({
+    ...body,
+    verified: false,
+    runner: { ...body.runner, digestHash: v.records.digest.hash },
+    seatReceipt: { sha256: v.records.outboxReceipt.sha256, body: v.seatReceipt },
+    attestation,
+  });
+  fs.mkdirSync(path.dirname(supersededTo), { recursive: true });
+  if (!fs.existsSync(supersededTo)) fs.writeFileSync(supersededTo, `${JSON.stringify(runnerReceipt, null, 2)}\\n`);
+  fs.writeFileSync(`${file}.tmp`, `${JSON.stringify(sealed, null, 2)}\\n`);
+  fs.renameSync(`${file}.tmp`, file);
+  const rec = mutateSeat(
+    p.registry,
+    seatId,
+    'wake-closed-attested',
+    (s) => ({
+      ...(s as SeatRecord),
+      state: 'active',
+      wakeCount: sealed.wakeCount,
+      pendingWake: null,
+      lastReceiptRef: { wakeId: sealed.wakeId, wakeCount: sealed.wakeCount, path: file, receiptHash: sealed.receiptHash, digestHash: sealed.runner.digestHash, session, verified: false, attested: true },
+    }),
+    env.now,
+  );
+  trace(env, p, seatId, { op: 'wake-closed-attested', wakeId: pw.wakeId, receiptHash: sealed.receiptHash, supersededReceiptHash: runnerReceipt.receiptHash, basis: attest.basis, closedBy: attestation.closedBy, failed: failedChecks.map((c) => `${c.id}: ${c.detail}`), findings: v.records.findings });
+  env.log(`wake ${pw.wakeId}: closed forward ATTESTED out-of-band (${failedChecks.length} runner check(s) failed, ${v.records.findings.length} finding(s)); registry at wake count ${sealed.wakeCount}`);
+  return rec;
+}
+
+'''
+s=s.replace(anchor,add+anchor,1)
+s=s.replace("verified: boolean; hashOk: boolean; digestHash: string; items: string[];","verified: boolean; attested: boolean; hashOk: boolean; digestHash: string; items: string[];",1)
+s=s.replace("      verified: r.verified,\n      hashOk: receiptHashOk(r),","      verified: r.verified,\n      attested: !!r.attestation,\n      hashOk: receiptHashOk(r),",1)
+open(p,'w').write(s)
+
+p='src/seat-host-cli.ts'
+s=open(p).read()
+s=s.replace("""    if (args.includes('--close-unverified')) {
+      out({ ok: true, verb, seat: await closeUnverified(env(), p, seatId) });""","""    if (args.includes('--attest-out-of-band') && !args.includes('--close-unverified')) throw new UsageError('--attest-out-of-band is only for wake --close-unverified');
+    if (args.includes('--attest-by') && !args.includes('--attest-out-of-band')) throw new UsageError('--attest-by is only for --attest-out-of-band');
+    if (args.includes('--close-unverified')) {
+      let attest: { basis: string; by?: string } | undefined;
+      if (args.includes('--attest-out-of-band')) {
+        // Never from the runner itself: a runner-launched wake carries --detached-child or packet flags; neither combines with a close.
+        for (const f of ['--detach', '--detached-child', '--packet', '--gated', '--resume']) if (args.includes(f)) throw new UsageError(`--attest-out-of-band does not combine with ${f}`);
+        const basis = flag(args, '--attest-out-of-band') as string;
+        if (!basis.trim()) throw new UsageError('--attest-out-of-band needs a non-empty basis');
+        const by = flag(args, '--attest-by');
+        attest = by === undefined ? { basis } : { basis, by };
+      }
+      out({ ok: true, verb, seat: await closeUnverified(env(), p, seatId, attest) });""",1)
+s=s.replace("'--close-unverified', '--candidate', '--wakes', '--floor-s', '--url', '--token-file', '--ahpd-agents', '--no-live', ...WAKE_ONLY, ...FUNCTION_FLAGS]);","'--close-unverified', '--attest-out-of-band', '--attest-by', '--candidate', '--wakes', '--floor-s', '--url', '--token-file', '--ahpd-agents', '--no-live', ...WAKE_ONLY, ...FUNCTION_FLAGS]);",1)
+s=s.replace("'--registry', '--seat', '--seat-def', '--decision', '--candidate', '--wakes', '--floor-s', '--url', '--token-file', '--ahpd-agents', '--packet',","'--registry', '--seat', '--seat-def', '--decision', '--attest-out-of-band', '--attest-by', '--candidate', '--wakes', '--floor-s', '--url', '--token-file', '--ahpd-agents', '--packet',",1)
+s=s.replace("for (const f of ['--gated', '--resume', '--decision', '--close-unverified', '--candidate'])","for (const f of ['--gated', '--resume', '--decision', '--close-unverified', '--attest-out-of-band', '--attest-by', '--candidate'])")
+s=s.replace("for (const f of ['--gated', '--decision', '--close-unverified'])","for (const f of ['--gated', '--decision', '--close-unverified', '--attest-out-of-band', '--attest-by'])")
+s=s.replace("'--decision', '--close-unverified', '--candidate', '--wakes', '--floor-s', ...WAKE_ONLY]) if","'--decision', '--close-unverified', '--attest-out-of-band', '--attest-by', '--candidate', '--wakes', '--floor-s', ...WAKE_ONLY]) if")
+s=s.replace("--close-unverified   (coordinator: close a failed wake forward)\n","--close-unverified   (coordinator: close a failed wake forward)\n//   node dist/seat-host-cli.js wake      --registry <file> --seat <id> --close-unverified --attest-out-of-band \"<basis>\" [--attest-by <who>]\n//                                        (coordinator: close a wake whose completion happened out of band, verified against the SEAT'S records;\n//                                        the receipt it files stays verified:false and carries the attestation)\n",1)
+s=s.replace("[--gated | --resume --decision approve|deny | --close-unverified]","[--gated | --resume --decision approve|deny | --close-unverified [--attest-out-of-band <basis> [--attest-by <who>]]]",1)
+open(p,'w').write(s)
+EOF
+grep -n "attest" src/seat-host-cli.ts | wc -l; export PATH=/opt/homebrew/bin:$PATH; ls node_modules >/dev/null 2>&1 || npm ci --silent 2>&1 | tail -3; npx tsc -b 2>&1 | head -20
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_01SJ7NhQySQ3wZs2r9s79JkL (keyed ticket)
