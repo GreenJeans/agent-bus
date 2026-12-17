@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9 gate toolu_01DGbnBqf5re6krodwramht1 (tool-confirmation) turn cac4da13-ebc0-4abc-9506-c7504724b194. opened 2026-12-17T15:37:20.239Z (2s ago). why uncovered: command substitution. exact gate text:\ncd ~/ahpd-spike/work/w0290-q8a && cat > DONE-Q8A.md <<'EOF'\nCOMPLETE\n\n# DONE \u2014 W-0290 Q8-a dependency-direction gate\n\nBranch `build/w0290-q8a` (base origin/main 3e3e475), commit 1f0da710d5f081f98b3946b1a0921ec42ede0138. Pushed with the deploy key; `git ls-remote origin build/w0290-q8a` returns the same SHA.\n\n## Runnable command\nFrom `mcp-servers/agent-mesh`: `npm run check:deps` (= `node scripts/dependency-direction-check.mjs [--root <pkg>] [--json]`). Exit 0 clean, exit 1 listing each edge. It is also appended to the server's `pretest`, beside the xdev single-emission check, so `npm test` runs it. CI is not touched (minutes exhausted until Jan 1). Files: `scripts/dependency-direction-check.mjs`, `scripts/dependency-direction.config.mjs` (partition, with a comment citing this brief), `tests/dependency-direction.test.mjs`, `package.json`.\n\nThe check is static: it parses `src/**/*.ts` with the TypeScript compiler API. It counts static import, export-from, `import type`, `import(\"lit\")`, `require(\"lit\")` and `import x = require()` with relative specifiers. It also flags core files that import into the non-src machinery homes (`seats/`, `rooms/`, `functions/`). Any src file that matches neither class fails as \"unclassified\", so a new file must be placed on purpose.\n\n## Partition as implemented\nThe settlement's Q8 text is not in this repo or on the Mac, so I used what the repo and the W-0290 packets support: the IP-boundary question (\"a client install containing the sellable core and zero fleet machinery (registries, boards, the orchestrator's harness)\") and the README component table.\n- **MACHINERY** (17 files): `src/seat-*.ts` (seat host), `src/room-*.ts`, `convene-timing.ts` and `convening-spec.ts` (room instantiator / convening). Non-src homes: `seats/`, `rooms/`, `functions/`.\n- **CORE** (162 files): all other top-level `src/*.ts` (the broker: index, register-*, broker*, mesh*, ...), `src/remote/`, `src/xdev/`.\n- **VENDORED** (5 files, unclassified, not an edge either way): `src/gates/`.\n\nAmbiguous calls I made, so you can overrule them:\n1. The `*-gate.ts` files, `gates-mount.ts` and the board/blackboard files are CORE. They back the broker's act tools, even though the README groups \"gate machinery\" as a component.\n2. `gate-router/`, `traceview/` and `lanes/` are Python and outside the TS tree, so the check does not cover them.\n3. `xdev/` is CORE, since it is the transport core. It must not import seat or room code.\n\nTo reclassify, edit `scripts/dependency-direction.config.mjs`.\n\n## Verdict on the current tree (verbatim)\n```\ndependency direction: OK (core 162, machinery 17, vendored 5; no core -> machinery import)\n```\nExit 0. There are no real core\u2192machinery edges under this partition. A grep cross-check agrees: the only files importing `seat-*`, `room-*`, `convene-timing` or `convening-spec` are themselves machinery. The result depends on the partition above; a wider machinery class (for example the gate or board files) could produce edges.\n\n## Planted-input test\n`node --test tests/dependency-direction.test.mjs`: 10 tests, 10 pass. The real src is copied to a temp package and a forbidden import is planted. Each plant must make the check fail with exactly one edge naming the planted file, and the CLI must exit 1 and print FAIL. Plants covered: static import, export-from, type import, dynamic `import()`, a plant in `xdev/`, and an import into `seats/` outside src. Also covered: a machinery\u2192core control that passes, an unclassified file that fails, the clean tree passing, and the CLI exiting 0 on the real tree.\n\n## Suites\n- Server (`npm --prefix mcp-servers/agent-mesh test`, with the new pretest check): 2599 tests, 2596 pass, 0 fail, 3 skipped.\n- Root docs suite (`node --test \"tests/*.test.mjs\"`): 431 tests, 426 pass, 0 fail, 5 skipped.\n- Nothing was fixed in any existing file.\nEOF\nhead -1 DONE-Q8A.md\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9 --gate toolu_01DGbnBqf5re6krodwramht1 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-bb9c3cb2e4bb",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T15:37:20.239Z",
+  "due": "2026-12-17T15:37:21.958Z",
+  "fired_at": "2026-12-17T15:37:22.652Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01DGbnBqf5re6krodwramht1",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cac4da13-ebc0-4abc-9506-c7504724b194"
+  },
+  "question": "Answer this uncovered gate? toolu_01DGbnBqf5re6krodwramht1",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9 --gate toolu_01DGbnBqf5re6krodwramht1"
+    }
+  ]
+}
