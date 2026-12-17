@@ -1,0 +1,158 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 gate toolu_0167B6D6DJx1Xqh9C8rWiPcS (tool-confirmation) turn 98d42f8f-23fb-4a91-bd0d-daa2a595d981. opened 2026-12-17T16:47:50.457Z (1s ago). why uncovered: path outside workdir: //. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh/mcp-servers/agent-mesh; python3 - <<'EOF'
+p='src/seat-receipt.ts'
+s=open(p).read()
+s=s.replace("""  function?: FunctionBinding;
+  checks: Check[];
+  receiptHash: string;
+}
+""","""  function?: FunctionBinding;
+  checks: Check[];
+  /** Present ONLY on a receipt closed forward by `wake --close-unverified --attest-out-of-band` (absent on every other receipt, so their
+   *  hashes are as before). `verified` stays false: an attested close is never a verified wake. See OutOfBandAttestation. */
+  attestation?: OutOfBandAttestation;
+  receiptHash: string;
+}
+
+/** What an attested out-of-band close writes into the receipt it files (the field guide is in DONE-CLOSE-UNVERIFIED.md). The runner's
+ *  own receipt is kept verbatim at runnerReceipt.supersededTo; its failed checks are carried as findings, never as vetoes. */
+export interface OutOfBandAttestation {
+  kind: 'out-of-band-close/0';
+  /** The coordinator's stated basis, verbatim. */
+  basis: string;
+  flag: '--attest-out-of-band';
+  closedAt: string;
+  closedBy: { declared: string | null; user: string; host: string; pid: number };
+  /** The runner's own unverified receipt this one replaces. */
+  runnerReceipt: { receiptHash: string; filedAt: string; digestHash: string; supersededTo: string; failedChecks: { id: string; detail: string }[] };
+  /** The seat's own records, read at close time, and the checks run on them. */
+  seatRecords: OutOfBandRecords;
+}
+
+export interface OutOfBandRecords {
+  checks: Check[];
+  /** Mismatches between the seat's records and the runner's trace that did not stop the close (recorded, not refused on). */
+  findings: string[];
+  items: { runnerTrace: string[]; seatReceipt: string[]; digestLines: { item: string; lines: number }[] };
+  digest: { bytesBefore: number; bytesNow: number; linesAdded: number; hash: string };
+  outboxReceipt: { present: boolean; sha256: string | null; digestLinesAdded: number | null; digestHash: string | null };
+  memory: { wakeCount: unknown; lastWakeId: unknown; lastDigestHash: unknown };
+  wakeCount: { registryBefore: number; wake: number };
+}
+
+export interface OutOfBandVerification {
+  ok: boolean;
+  /** Checks that must pass for the close (a failure refuses and is named). */
+  required: Check[];
+  records: OutOfBandRecords;
+  seatReceipt: SeatReceipt | null;
+}
+
+/**
+ * The attested close's own verification: the seat's records (digest, outbox receipt, memory) against the runner's wake-start trace, ignoring
+ * what the runner's filed receipt saw (it may predate the work). Required: the outbox receipt is present, schema-valid and names this
+ * wake (identity, counter, continuity); the digest before the wake is a prefix of the digest now; every added line is this wake's;
+ * every item the wake named (the runner's trace AND the seat's receipt) has a digest line; the seat receipt's digestHash is the digest
+ * now; memory.json carries this wake's count, id and the digest hash. Mismatches of COUNT (lines vs items, itemsProcessed vs the trace)
+ * are findings: the check that "partitions 1:1" is not re-run as a veto.
+ */
+export function verifyOutOfBand(trace: WakeTrace, obs: WakeObserved, registryWakeCount: number): OutOfBandVerification {
+  const required: Check[] = [];
+  const findings: string[] = [];
+  const check = (id: string, ok: boolean, detail: string): void => void required.push({ id, ok, detail });
+  const digestHash = sha256(obs.digest);
+
+  let receipt: SeatReceipt | null = null;
+  let parsed: unknown;
+  if (obs.receiptText === null) check('outbox-receipt', false, `no receipt at outbox/receipts/${trace.wakeId}.json`);
+  else {
+    try {
+      parsed = JSON.parse(obs.receiptText);
+      const problems = validateAgainstSchema(loadSchema('seat-receipt.schema.json'), parsed);
+      check('outbox-receipt', problems.length === 0, problems.length ? `outbox receipt fails seat-receipt/0: ${problems.join('; ')}` : 'outbox receipt present, seat-receipt/0');
+      if (!problems.length) receipt = parsed as SeatReceipt;
+    } catch (e) {
+      check('outbox-receipt', false, `outbox receipt is not JSON (${(e as Error).message})`);
+    }
+  }
+  if (receipt) {
+    check('identity', receipt.seat === trace.seat && receipt.wakeId === trace.wakeId && receipt.mode === trace.mode, `${receipt.seat}/${receipt.wakeId}/${receipt.mode}, runner expects ${trace.seat}/${trace.wakeId}/${trace.mode}`);
+    check('counter', receipt.wakeCount === trace.wakeCount, `outbox receipt wakeCount ${receipt.wakeCount}, the wake is count ${trace.wakeCount}`);
+    check('continuity', receipt.prev.wakeCount === trace.prev.wakeCount && receipt.prev.digestHash === trace.prev.digestHash, `outbox receipt prev ${receipt.prev.wakeCount}/${receipt.prev.digestHash.slice(0, 12)}, registry ${trace.prev.wakeCount}/${trace.prev.digestHash.slice(0, 12)}`);
+    check('digest-hash', receipt.digestHash === digestHash, `outbox receipt ${receipt.digestHash.slice(0, 12)}, digest now ${digestHash.slice(0, 12)}`);
+  }
+
+  const prefixOk = obs.digest.length >= trace.digestBefore.bytes && sha256(obs.digest.subarray(0, trace.digestBefore.bytes)) === trace.digestBefore.sha256;
+  check('digest-append-only', prefixOk, prefixOk ? `the ${trace.digestBefore.bytes} bytes before the wake are unchanged` : 'the digest before this wake was rewritten or truncated');
+  const added = prefixOk ? lines(obs.digest.subarray(trace.digestBefore.bytes)) : [];
+  const own = added.filter((l) => l.startsWith(`${trace.wakeId} | `));
+  check('digest-lines-own', prefixOk && own.length === added.length, `${added.length} line(s) added since the wake began, ${own.length} of them ${trace.wakeId}'s${own.length === added.length ? '' : ` (foreign: ${added.filter((l) => !l.startsWith(`${trace.wakeId} | `)).map((l) => l.slice(0, 40)).join(' // ')})`}`);
+
+  const wakeItems = [...new Set([...trace.items, ...(receipt?.itemsProcessed ?? [])])];
+  const perItem = wakeItems.map((item) => ({ item, lines: own.filter((l) => l.startsWith(`${trace.wakeId} | ${item} |`)).length }));
+  const missing = perItem.filter((x) => x.lines === 0).map((x) => x.item);
+  check('digest-lines-for-items', prefixOk && missing.length === 0 && wakeItems.length > 0, missing.length ? `no digest line for item(s) ${missing.join(', ')} of ${trace.wakeId} (items named: ${wakeItems.join(', ')})` : `every item of ${trace.wakeId} has a digest line (${perItem.map((x) => `${x.item}:${x.lines}`).join(', ')})`);
+
+  type Memory = { wakeCount?: unknown; lastDigestHash?: unknown; lastWakeId?: unknown };
+  const memory = ((): Memory | null => {
+    try {
+      return obs.memoryText === null ? null : (JSON.parse(obs.memoryText) as Memory);
+    } catch {
+      return null;
+    }
+  })();
+  const memOk = !!memory && memory.wakeCount === trace.wakeCount && memory.lastWakeId === trace.wakeId && memory.lastDigestHash === digestHash;
+  check('memory-wakecount', memOk, memOk ? `memory.json carries wakeCount ${trace.wakeCount}, ${trace.wakeId} and the digest hash` : `memory.json is ${obs.memoryText === null ? 'missing' : JSON.stringify(memory)}, wanted wakeCount ${trace.wakeCount}/${trace.wakeId}/${digestHash.slice(0, 12)}`);
+  check('registry-counter', registryWakeCount === trace.wakeCount - 1, `registry at wake count ${registryWakeCount}, this wake is ${trace.wakeCount}`);
+
+  // Findings: what the runner's own accounting would have vetoed on.
+  const sameItems = JSON.stringify(receipt?.itemsProcessed ?? null) === JSON.stringify(trace.items);
+  if (receipt && !sameItems) findings.push(`items: the seat's receipt names [${receipt.itemsProcessed.join(', ')}], the runner's trace [${trace.items.join(', ')}]`);
+  if (own.length !== trace.items.length) findings.push(`digest-lines: ${own.length} line(s) added for ${trace.items.length} item(s) [${trace.items.join(', ')}] in the runner's trace`);
+  if (receipt && receipt.digestLinesAdded !== own.length) findings.push(`digest-lines: the seat's receipt claims ${receipt.digestLinesAdded} line(s), the digest has ${own.length}`);
+  const multi = perItem.filter((x) => x.lines !== 1);
+  if (multi.length && !missing.length) findings.push(`digest-lines: item(s) not 1:1 with a line: ${multi.map((x) => `${x.item}=${x.lines}`).join(', ')}`);
+  if (obs.session.status !== 'idle') findings.push(`session-turn: session status ${obs.session.status}`);
+
+  return {
+    ok: required.every((c) => c.ok),
+    required,
+    seatReceipt: receipt,
+    records: {
+      checks: required,
+      findings,
+      items: { runnerTrace: trace.items, seatReceipt: receipt?.itemsProcessed ?? [], digestLines: perItem },
+      digest: { bytesBefore: trace.digestBefore.bytes, bytesNow: obs.digest.length, linesAdded: added.length, hash: digestHash },
+      outboxReceipt: { present: obs.receiptText !== null, sha256: obs.receiptText === null ? null : sha256(obs.receiptText), digestLinesAdded: receipt?.digestLinesAdded ?? null, digestHash: receipt?.digestHash ?? null },
+      memory: { wakeCount: memory?.wakeCount ?? null, lastWakeId: memory?.lastWakeId ?? null, lastDigestHash: memory?.lastDigestHash ?? null },
+      wakeCount: { registryBefore: registryWakeCount, wake: trace.wakeCount },
+    },
+  };
+}
+
+/** Seals a receipt body with its canonical hash (the attested close rewrites the receipt it supersedes). */
+export function sealReceipt(body: Omit<MergedReceipt, 'receiptHash'>): MergedReceipt {
+  return { ...body, receiptHash: canonicalHash(body) };
+}
+""",1)
+open(p,'w').write(s)
+
+p='src/seat-registry.ts'
+s=open(p).read()
+s=s.replace("""  verified?: boolean;
+}
+
+export interface PendingWake""","""  verified?: boolean;
+  /** true when the wake was closed forward by an attested out-of-band close (closeUnverified with an attestation); verified is false too. */
+  attested?: boolean;
+}
+
+export interface PendingWake""",1)
+open(p,'w').write(s)
+p='seats/seat-registry.schema.json'
+s=open(p).read()
+s=s.replace('"verified": { "type": "boolean" }\n','"verified": { "type": "boolean" },\n            "attested": { "type": "boolean" }\n',1)
+open(p,'w').write(s)
+EOF
+git diff --stat; grep -n '"attested"' -B2 seats/seat-registry.schema.json
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_0167B6D6DJx1Xqh9C8rWiPcS (keyed ticket)
