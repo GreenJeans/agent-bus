@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-97db818172b9",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "turnId": "193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2",
+    "gateId": "toolu_01GqR9rSHikCxeHCZGFgB5B3",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && E=../evidence && python3 -m unittest discover -s traceview/tests > $E/python.log 2>&1; /opt/homebrew/bin/python3 -m unittest discover -s traceview/tests > $E/python-3.15.log 2>&1; npm run test:docs > $E/docs.log 2>&1; npm run test:server > $E/server.log 2>&1; (cd mcp-servers/agent-mesh && npx tsc -b > ../../$E/tsc.log 2>&1; echo \"tsc exit $?\" >> ../../$E/tsc.log; npx eslint src > ../../$E/eslint.log 2>&1; echo \"eslint exit $?\" >> ../../$E/eslint.log); (cd t",
+  "escalated_at": "2026-12-16T23:40:38.281Z",
+  "due": "2026-12-16T23:40:38.281Z",
+  "fired_at": "2026-12-16T23:40:38.400Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01GqR9rSHikCxeHCZGFgB5B3 (tool-confirmation) on ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-97db818172b9 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH && E=../evidence && python3 -m unittest discover -s traceview/tests > $E/python.log 2>&1; /opt/homebrew/bin/python3 -m unittest discover -s traceview/tests > $E/pyt",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
