@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 gate toolu_0137LZU4qTZQmyyCnNFRGBpm (tool-confirmation) turn 87554d25-d4ef-4fe8-99fb-065e9ac4b0be. opened 2026-12-16T21:33:01.570Z (2s ago). why uncovered: forbidden: ssh. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/merge-lane-tv15 && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git clone -q git@github.com:GreenJeans/agent-mesh.git agent-mesh && cd agent-mesh && git fetch -q origin build/tv15-render && git rev-parse origin/main FETCH_HEAD && git merge-base origin/main FETCH_HEAD && git log --oneline -3 origin/main && git log --oneline c5476d2..FETCH_HEAD\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 --gate toolu_0137LZU4qTZQmyyCnNFRGBpm (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-8bec0a4d4258",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T21:33:01.570Z",
+  "due": "2026-12-16T21:33:03.724Z",
+  "fired_at": "2026-12-16T21:33:03.727Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_0137LZU4qTZQmyyCnNFRGBpm",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "87554d25-d4ef-4fe8-99fb-065e9ac4b0be"
+  },
+  "question": "Answer this uncovered gate? toolu_0137LZU4qTZQmyyCnNFRGBpm",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 --gate toolu_0137LZU4qTZQmyyCnNFRGBpm"
+    }
+  ]
+}
