@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-80e5e58da9c0",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9",
+    "turnId": "cac4da13-ebc0-4abc-9506-c7504724b194",
+    "gateId": "toolu_014wUYUitx7bhZnbhs1svU8r",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/w0290-q8a/agent-mesh/mcp-servers/agent-mesh && cat > scripts/dependency-direction.config.mjs <<'EOF'\n// Dependency-direction partition for the dependency-direction gate (W-0290 Q8-a, decision #406; BRIEF-Q8A / compile line 238).\n//\n// The rule: a CORE module must never import from a MACHINERY module. Machinery may import core.\n//\n// Sources for the partition (the settlement's Q8 text is not in this repo; the reading below follows the IP-boundary question it\n// answers, \"can ",
+  "escalated_at": "2026-12-17T14:25:54.488Z",
+  "due": "2026-12-17T14:30:54.488Z",
+  "fired_at": "2026-12-17T14:30:54.488Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_014wUYUitx7bhZnbhs1svU8r (tool-confirmation) on ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9 turn cac4da13-ebc0-4abc-9506-c7504724b194. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-80e5e58da9c0 --by <hand>. command: cd ~/ahpd-spike/work/w0290-q8a/agent-mesh/mcp-servers/agent-mesh && cat > scripts/dependency-direction.config.mjs <<'EOF'\n// Dependency-direction partition for the dependency-direction gate (W-0290 Q8",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
