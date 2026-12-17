@@ -1,0 +1,26 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/94742757-629b-4b92-8bde-471a58f6fce9 gate toolu_01TRewthMcfZyP491CS7bEQw (tool-confirmation) turn 0c625afb-d497-4358-af72-d79dcd822407. opened 2026-12-17T07:29:26.346Z (1s ago). why uncovered: forbidden: ssh. exact gate text:
+git add tools/event-feed/harness && git status --short && git commit -q -F - <<'EOF'
+Stage T piece C: ahp-event/0 latency-proof harness
+
+tools/event-feed/harness/harness.mjs drives a running tailer+receiver
+pair from outside: stages stamped/stampless sources into the tailer's
+watched (scratch) root, polls GET /api/v1/events?since=, and writes
+measurements.jsonl (one row per append), checks.jsonl and summary.{json,md}.
+
+- TC-1: >=50 stamped appends, lag = readable-at - at, full distribution
+  (min/median/p90/p99/max); at_mismatch flags arrival-time stamping.
+  The frozen 10 s p99 bound is reported for reference; no verdict.
+- TC-2: stampless sources must surface with at: null, else a failure row.
+- TC-3: mid-feed cursor drained twice -> byte-identical event_id suffixes;
+  duplicate event_ids in the run window are a failure row.
+- TC-4: watched-tree hashes before/after; any change not staged by the
+  harness is a failure row.
+
+Read-only toward the pair (never POSTs, never signals anything); refuses
+the live convene-records/builds roots. Dev stubs under stubs/ are
+clearly marked and are not pieces A/B. Self-tests: 10/10 vs stubs.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+EOF
+git log --oneline -2 && git -c core.sshCommand="ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes" push -u origin build/t-c-harness 2>&1 | tail -3 && git -c core.sshCommand="ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes" ls-remote origin build/t-c-harness
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/94742757-629b-4b92-8bde-471a58f6fce9 --gate toolu_01TRewthMcfZyP491CS7bEQw (keyed ticket)
