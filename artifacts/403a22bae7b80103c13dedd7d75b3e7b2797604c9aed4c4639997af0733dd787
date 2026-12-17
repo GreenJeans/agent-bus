@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-37e1568dcadc",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/0055e27a-47ed-4fe7-a25e-262c1eee7ab9",
+    "turnId": "cc994757-e18c-4841-afcf-cdb7f76d37fa",
+    "gateId": "toolu_01M8BELAxnmuKwHo4tT3C2pp",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cat > INVENTORY.md <<'EOF'\n# Write-lane inventory by downstream dependency (D-0102)\n\nAs of 2026-12-17. This document drives `registry.json` (the module's dependency registry; a test pins that they agree). Owner defaults to Milton, escalation to Tyler.\n\n| Dependency (registry key) | Downstream write | Lanes that write through it | Owner / escalation | Breaker status |\n|---|---|---|---|---|\n| `shared-knowledge-git` | git pushes to the shared-knowledge repo | release-watch push lane (first adopter)",
+  "escalated_at": "2026-12-17T11:36:53.246Z",
+  "due": "2026-12-17T11:36:53.246Z",
+  "fired_at": "2026-12-17T11:36:53.418Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01M8BELAxnmuKwHo4tT3C2pp (tool-confirmation) on ahp-session:/0055e27a-47ed-4fe7-a25e-262c1eee7ab9 turn cc994757-e18c-4841-afcf-cdb7f76d37fa. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-37e1568dcadc --by <hand>. command: cat > INVENTORY.md <<'EOF'\n# Write-lane inventory by downstream dependency (D-0102)\n\nAs of 2026-12-17. This document drives `registry.json` (the module's dependency registry; a test pins that they agr",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
