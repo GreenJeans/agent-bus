@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-cf267f8a5354",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95",
+    "turnId": "0a807307-fb37-4593-b505-6c3265e2e63c",
+    "gateId": "toolu_01A9ygMKEYFN2Q1NaG5yyKmF",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cat > /Users/tylermorita/ahpd-spike/work/tv25-fix/scripts/pins_live.py <<'EOF'\n\"\"\"TV25-1 / TV25-2 over the base and branch renders of a live payload.\"\"\"\nimport json, re, sys\n\npayload, base_html, branch_html = sys.argv[1:4]\ndoc = json.load(open(payload))\nbase, branch = open(base_html).read(), open(branch_html).read()\nsec = lambda p: re.search(r'<section data-section=\"sources\".*?</section>', p, re.S).group(0)\nlis = lambda p: re.findall(r\"<li[^>]*>.*?</li>\", sec(p), re.S)\nsh = next(s for s in doc[\"",
+  "escalated_at": "2026-12-17T07:58:39.646Z",
+  "due": "2026-12-17T07:58:39.646Z",
+  "fired_at": "2026-12-17T07:58:39.827Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01A9ygMKEYFN2Q1NaG5yyKmF (tool-confirmation) on ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 turn 0a807307-fb37-4593-b505-6c3265e2e63c. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-cf267f8a5354 --by <hand>. command: cat > /Users/tylermorita/ahpd-spike/work/tv25-fix/scripts/pins_live.py <<'EOF'\n\"\"\"TV25-1 / TV25-2 over the base and branch renders of a live payload.\"\"\"\nimport json, re, sys\n\npayload, base_html, branc",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
