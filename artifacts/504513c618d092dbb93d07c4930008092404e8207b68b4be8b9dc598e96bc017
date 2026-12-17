@@ -1,0 +1,115 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_01VUKg7ugRS6ZE6nQS5Dvxks (tool-confirmation) turn 5c53f1f2-c35e-4cd0-b3a0-0c392197622e. opened 2026-12-16T23:28:36.929Z (2s ago). why uncovered: command substitution: empty. exact gate text:
+python3 - <<'EOF'
+def rep(p, old, new, n=1):
+    s=open(p).read(); assert s.count(old)==n,(p,old,s.count(old)); s=s.replace(old,new); open(p,'w').write(s)
+P='traceview/panelcontrol.py'
+rep(P,'import urllib.error\n','import urllib.error\nimport urllib.parse\n')
+rep(P,'''GATE_ANSWER_ROUTE = "/api/v1/actions/gate-answer"
+''','''GATE_ANSWER_ROUTE = "/api/v1/actions/gate-answer"
+# The render's form is script-free, so a click posts urlencoded. The alias (only)
+# accepts that, from a same-origin page only (``Guest.form_origin_ok``), with
+# exactly the form's field set.
+FORM_CTYPE = "application/x-www-form-urlencoded"
+GATE_ANSWER_FIELDS = ("gate_id", "session", "command_hash", "class")
+''')
+rep(P,'''``GET /api/v1/actions`` serves the action log as data.''','''The alias alone also takes the render's native form post
+(``application/x-www-form-urlencoded``): only with an ``Origin`` header whose
+host matches the request's ``Host`` (or, when ``control.guest.public_origin``
+is configured, equal to it) -- otherwise 403, nothing stored -- and only with
+exactly the fields {gate_id, session, command_hash, class} (else 400). The
+parsed fields enter the same ``submit_gate_answer``. ``POST /api/v1/actions``
+stays JSON-only (415). ``GET /api/v1/actions`` serves the action log as data.''')
+rep(P,'''    ``{state_dir, token_file, live_window_s?, ring_min_interval_s?}``.
+    """''','''    ``{state_dir, token_file, live_window_s?, ring_min_interval_s?,
+    public_origin?}``.
+    """''')
+rep(P,'''        self.ring_min_interval_s = int(cfg.get("ring_min_interval_s") or RING_MIN_INTERVAL_S)
+        self.clock = clock''','''        self.ring_min_interval_s = int(cfg.get("ring_min_interval_s") or RING_MIN_INTERVAL_S)
+        po = cfg.get("public_origin")
+        self.public_origin = po.rstrip("/").lower() if isinstance(po, str) and po.strip() else None
+        self.clock = clock''')
+rep(P,'''    def _panel(self, doc, session):''','''    def form_origin_ok(self, origin, host):
+        """A urlencoded post to the alias is accepted only from the page this
+        server serves: the browser-set ``Origin`` must be an http(s) origin
+        whose host[:port] equals the request's ``Host`` -- or, when
+        ``public_origin`` is configured, must equal it exactly. Missing,
+        ``null`` (opaque) or foreign -> False."""
+        if not isinstance(origin, str) or not origin.strip():
+            return False
+        origin = origin.strip().rstrip("/").lower()
+        if self.public_origin is not None:
+            return origin == self.public_origin
+        u = urllib.parse.urlsplit(origin)
+        return (u.scheme in ("http", "https") and bool(u.netloc) and not u.path
+                and u.netloc == (host or "").strip().lower())
+
+    def _panel(self, doc, session):''')
+rep(P,'''def guest_for(config):''','''def parse_gate_answer_form(raw):
+    """The render's urlencoded form body -> ``(body, None)`` or ``(None, error)``.
+    The field set must be exactly ``GATE_ANSWER_FIELDS`` (an extra, missing or
+    repeated field is refused); values are handed on as posted."""
+    try:
+        text = raw.decode("utf-8")
+        pairs = urllib.parse.parse_qsl(text, keep_blank_values=True, strict_parsing=True)
+    except (UnicodeDecodeError, ValueError) as e:
+        return None, "bad form body: %s" % e
+    keys = [k for k, _ in pairs]
+    if sorted(keys) != sorted(GATE_ANSWER_FIELDS):
+        return None, "the gate-answer form takes exactly %s (got %s)" % (", ".join(GATE_ANSWER_FIELDS),
+                                                                         ", ".join(keys) or "nothing")
+    return dict(pairs), None
+
+
+def guest_for(config):''')
+C='traceview/cli.py'
+rep(C,'''        def _body(self):
+            n = int(self.headers.get("Content-Length") or 0)
+            if n <= 0 or n > panelcontrol.MAX_BODY:
+                raise ValueError("body must be 1..%d bytes" % panelcontrol.MAX_BODY)
+            return json.loads(self.rfile.read(n).decode("utf-8"))
+''','''        def _raw(self):
+            n = int(self.headers.get("Content-Length") or 0)
+            if n <= 0 or n > panelcontrol.MAX_BODY:
+                raise ValueError("body must be 1..%d bytes" % panelcontrol.MAX_BODY)
+            return self.rfile.read(n)
+
+        def _body(self):
+            return json.loads(self._raw().decode("utf-8"))
+
+        def _gate_answer_form(self):
+            """The render's native form post (urlencoded) on the alias only: a
+            same-origin Origin first (403, nothing read or stored), then exactly
+            the form's field set (400), then the same intake as the JSON path."""
+            if not control.form_origin_ok(self.headers.get("Origin"), self.headers.get("Host")):
+                return self._send(403, {"error": "a form post needs a same-origin Origin header"})
+            try:
+                raw = self._raw()
+            except ValueError as e:
+                return self._send(400, {"error": "bad body: %s" % e})
+            body, err = panelcontrol.parse_gate_answer_form(raw)
+            if err:
+                return self._send(400, {"error": err})
+            return self._send(*control.submit_gate_answer(body, api.build_snapshot(config)))
+''')
+rep(C,'''                # JSON only: a cross-origin form post cannot reach the intake without a preflight.
+''','''                ctype = (self.headers.get("Content-Type") or "").split(";")[0].strip()
+                if path == panelcontrol.GATE_ANSWER_ROUTE and ctype.lower() == panelcontrol.FORM_CTYPE:
+                    return self._gate_answer_form()
+                # JSON only: a cross-origin form post cannot reach the intake without a preflight.
+''')
+rep(C,'''                                            action log)
+''','''                                            action log). Also takes the render's
+                                            native urlencoded form post, only with
+                                            a same-origin Origin (else 403) and
+                                            exactly those four fields (else 400)
+''')
+R='traceview/README.md'
+rep(R,'''That route, the return leg, execution and the action log as data are F-TV-14's: this server still answers every non-GET with 405.''','''That route, the return leg, execution and the action log as data are F-TV-14's: with a `control.guest` block the backend serves it as an alias into the same intake as `POST /api/v1/actions` (see "Panel control, tier B"); without one every non-GET is still 405. The panel actions section renders when the log is non-empty, the capability is present, or the document carries a `control` block (`control.guest` wired); F-TV-14 serves `actions: []` on every document, so an empty log alone does not render it.''')
+rep(R,'''Nothing is logged. |
+''','''Nothing is logged. |
+| `POST /api/v1/actions/gate-answer` | the page (the F-TV-15 render's form, `skin.GATE_ANSWER_ROUTE`) | Alias: `{gate_id, session, command_hash, class}`, the answer-gate intent without its verb. It is given `verb: "answer-gate"` and handed to the same intake, so validation, idempotency (one intent per gate id, whichever route) and the action log are identical. JSON, or the form's native `application/x-www-form-urlencoded` post: urlencoded only with an `Origin` header whose host matches the request's `Host` (or equal to `control.guest.public_origin` when configured), else 403 with nothing stored, and only with exactly those four fields, else 400. A ring body is refused (400). |
+''')
+rep(R,'''The guest's config is `control.guest`: `state_dir`, `token_file`, `live_window_s`, `ring_min_interval_s`.''','''The guest's config is `control.guest`: `state_dir`, `token_file`, `live_window_s`, `ring_min_interval_s`, `public_origin` (optional: the origin the page is served from when it is not the request's `Host`, e.g. behind a proxy; when set, a form post's `Origin` must equal it).''')
+EOF
+python3 -m unittest discover -s traceview/tests 2>&1 | tail -2
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01VUKg7ugRS6ZE6nQS5Dvxks (keyed ticket)
