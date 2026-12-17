@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-d545d7e67b09",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01S1nvZq8u8ASHfdVQkXQLWe",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /tmp",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/usr/local/bin:$PATH; cd /tmp; docker run -d --name g1-cp-repro --label g1.spike=1 --user 501:20 g1-seatgit:1 sleep 300 >/dev/null; mkdir -p /tmp/g1cp && echo x > /tmp/g1cp/f; tar -C /tmp/g1cp -cf - f | docker cp -a - g1-cp-repro:/tmp/ ; echo \"cp -a rc=$?\"; tar -C /tmp/g1cp -cf - f | docker cp - g1-cp-repro:/tmp/ ; echo \"cp (no -a) rc=$?\"; docker rm -f g1-cp-repro >/dev/null; docker run -d --name g1-cp-repro2 --label g1.spike=1 --user hostuser g1-seatgit:1 sleep 300 >/dev/null; tar -C /tmp/g1cp -cf - f | docker cp -a - g1-cp-repro2:/tmp/ ; echo \"cp -a with --user hostuser rc=$?\"; docker rm -f g1-cp-repro2 >/dev/null; rm -rf /tmp/g1cp",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/usr/local/bin:$PATH; cd /tmp; docker run -d --name g1-cp-repro --label g1.spike=1 --user 501:20 g1-seatgit:1 sleep 300 >/dev/null; mkdir -p /tmp/g1cp && echo x > /tmp/g1cp/f; tar -C /tmp/g1cp -cf - f | docker cp -a - g1-cp-repro:/tmp/ ; echo \"cp -a rc=$?\"; tar -C /tmp/g1cp -cf - f | docker cp - g1-cp-repro:/tmp/ ; echo \"cp (no -a) rc=$?\"; docker rm -f g1-cp-repro >/dev/null; docker run -d --name g1-cp-repro2 --label g1.spike=1 --user hostuser g1-seatgit:1 sleep 300 >/dev/null; tar -C /tmp/g1cp -cf - f | docker cp -a - g1-cp-repro2:/tmp/ ; echo \"cp -a with --user hostuser rc=$?\"; docker rm -f g1-cp-repro2 >/dev/null; rm -rf /tmp/g1cp",
+  "escalated_at": "2026-12-17T00:16:16.645Z",
+  "due": "2026-12-17T00:16:18.065Z",
+  "fired_at": "2026-12-17T00:16:18.068Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01S1nvZq8u8ASHfdVQkXQLWe (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-17T00:16:16.645Z (1s ago). why uncovered: path outside workdir: /tmp. exact gate text:\nexport PATH=/usr/local/bin:$PATH; cd /tmp; docker run -d --name g1-cp-repro --label g1.spike=1 --user 501:20 g1-seatgit:1 sleep 300 >/dev/null; mkdir -p /tmp/g1cp && echo x > /tmp/g1cp/f; tar -C /tmp/g1cp -cf - f | docker cp -a - g1-cp-repro:/tmp/ ; echo \"cp -a rc=$?\"; tar -C /tmp/g1cp -cf - f | docker cp - g1-cp-repro:/tmp/ ; echo \"cp (no -a) rc=$?\"; docker rm -f g1-cp-repro >/dev/null; docker run -d --name g1-cp-repro2 --label g1.spike=1 --user hostuser g1-seatgit:1 sleep 300 >/dev/null; tar -C /tmp/g1cp -cf - f | docker cp -a - g1-cp-repro2:/tmp/ ; echo \"cp -a with --user hostuser rc=$?\"; docker rm -f g1-cp-repro2 >/dev/null; rm -rf /tmp/g1cp\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01S1nvZq8u8ASHfdVQkXQLWe (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
