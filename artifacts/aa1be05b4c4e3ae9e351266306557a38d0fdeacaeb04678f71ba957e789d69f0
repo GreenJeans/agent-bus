@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-11b1b757975b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01NkoccLNk2HTQyzqiaGNJu3",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b648c02e-4cfd-49af-8bbd-29239ce57b8b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/work/convene-records",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/convene-records && python3 - <<'EOF'\nimport json\nfrom datetime import datetime\ndef p(s): return datetime.fromisoformat(s.replace('Z','+00:00')).timestamp()\nfor c in ['room-20261216-proving-01','room-20261216-rubric-01']:\n    r=json.load(open(c+'/convene-record.json')); m=json.load(open(c+'/instantiation-manifest.json'))\n    for t in r['turns']:\n        ot=[x for x in m['participants'] if x.get('seat')==t['seat']][0].get('opening_turn') or {}\n        print(c,t['seat'],t['turn'],ot.get('dispatchedAt'),t['at'], round(p(t['at'])-p(ot['dispatchedAt']),1) if ot.get('dispatchedAt') else None)\nEOF\nls -la --time-style=full-iso */convene-record.json 2>/dev/null || stat -f '%Sm %N' */convene-record.json",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/convene-records && python3 - <<'EOF'\nimport json\nfrom datetime import datetime\ndef p(s): return datetime.fromisoformat(s.replace('Z','+00:00')).timestamp()\nfor c in ['room-20261216-proving-01','room-20261216-rubric-01']:\n    r=json.load(open(c+'/convene-record.json')); m=json.load(open(c+'/instantiation-manifest.json'))\n    for t in r['turns']:\n        ot=[x for x in m['participants'] if x.get('seat')==t['seat']][0].get('opening_turn') or {}\n        print(c,t['seat'],t['turn'],ot.get('dispatchedAt'),t['at'], round(p(t['at'])-p(ot['dispatchedAt']),1) if ot.get('dispatchedAt') else None)\nEOF\nls -la --time-style=full-iso */convene-record.json 2>/dev/null || stat -f '%Sm %N' */convene-record.json",
+  "escalated_at": "2026-12-17T08:47:04.850Z",
+  "due": "2026-12-17T08:47:06.480Z",
+  "fired_at": "2026-12-17T08:47:06.483Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 gate toolu_01NkoccLNk2HTQyzqiaGNJu3 (tool-confirmation) turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. opened 2026-12-17T08:47:04.850Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/work/convene-records. exact gate text:\ncd ~/ahpd-spike/work/convene-records && python3 - <<'EOF'\nimport json\nfrom datetime import datetime\ndef p(s): return datetime.fromisoformat(s.replace('Z','+00:00')).timestamp()\nfor c in ['room-20261216-proving-01','room-20261216-rubric-01']:\n    r=json.load(open(c+'/convene-record.json')); m=json.load(open(c+'/instantiation-manifest.json'))\n    for t in r['turns']:\n        ot=[x for x in m['participants'] if x.get('seat')==t['seat']][0].get('opening_turn') or {}\n        print(c,t['seat'],t['turn'],ot.get('dispatchedAt'),t['at'], round(p(t['at'])-p(ot['dispatchedAt']),1) if ot.get('dispatchedAt') else None)\nEOF\nls -la --time-style=full-iso */convene-record.json 2>/dev/null || stat -f '%Sm %N' */convene-record.json\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_01NkoccLNk2HTQyzqiaGNJu3 (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
