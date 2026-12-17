@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-a03abded132c",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2",
+    "turnId": "c1346c76-059e-4856-bb60-90cd23dfe0e3",
+    "gateId": "toolu_01AG6TWq5P2kRcWHxkZpQHgP",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "set -e; P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0126-delta; cd $P\nfiles=$(LC_ALL=C ls -1 | grep -v -x -e SHA256SUMS.txt -e VERDICT-DELTA.md)\necho \"$files\" | wc -l\nshasum -a 256 $files > SHA256SUMS.txt.new && mv SHA256SUMS.txt.new SHA256SUMS.txt\nchmod 640 SHA256SUMS.txt\ncat SHA256SUMS.txt; echo; shasum -a 256 -c SHA256SUMS.txt | grep -c ': OK$'; shasum -a 256 -c SHA256SUMS.txt | grep -v ': OK$' || echo \"no failures\"\nshasum -a 256 SHA256SUMS.txt VM104",
+  "escalated_at": "2026-12-17T09:21:57.713Z",
+  "due": "2026-12-17T09:21:57.713Z",
+  "fired_at": "2026-12-17T09:21:57.875Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01AG6TWq5P2kRcWHxkZpQHgP (tool-confirmation) on ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2 turn c1346c76-059e-4856-bb60-90cd23dfe0e3. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-a03abded132c --by <hand>. command: set -e; P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0126-delta; cd $P\nfiles=$(LC_ALL=C ls -1 | grep -v -x -e SHA256SUMS.txt -e VERDICT-DELTA.md)\necho \"$files",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
