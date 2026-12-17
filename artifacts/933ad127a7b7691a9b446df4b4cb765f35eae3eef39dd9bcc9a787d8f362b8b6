@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 gate toolu_01PMH4fGGi75c555ekdhaQg6 (tool-confirmation) turn 8dc2e7b3-64d9-45c8-af99-f1ed5afab767. opened 2026-12-17T09:22:42.585Z (5s ago). why uncovered: command not in envelope: if. exact gate text:\npython3 - <<'EOF'\np='src/seat-host.ts'; s=open(p).read()\na=\"    if (pw.gateId) return refuse(`wake ${pw.wakeId} is parked at gate ${pw.gateId}`);\\n\"\nassert s.count(a)==1; s=s.replace(a,\"\"); open(p,'w').write(s)\np='tests/seat-amend-close.test.mjs'; s=open(p).read()\ns=s.replace(r\"/outside the registration-divergence class \\(.*continuity.*memory.*\\)/\", r\"/outside the registration-divergence class \\(memory, counter, continuity\\)/\")\nopen(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH TMPDIR=/Users/tylermorita/ahpd-spike/work/amend-close/tmp && npx tsc -b && node --test tests/seat-amend-close.test.mjs 2>&1 | grep -E \"^not ok|^ok|^# (pass|fail)|expected|actual\" | head -40\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 --gate toolu_01PMH4fGGi75c555ekdhaQg6 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-8a8068858361",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T09:22:42.585Z",
+  "due": "2026-12-17T09:22:48.316Z",
+  "fired_at": "2026-12-17T09:22:48.318Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01PMH4fGGi75c555ekdhaQg6",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8dc2e7b3-64d9-45c8-af99-f1ed5afab767"
+  },
+  "question": "Answer this uncovered gate? toolu_01PMH4fGGi75c555ekdhaQg6",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 --gate toolu_01PMH4fGGi75c555ekdhaQg6"
+    }
+  ]
+}
