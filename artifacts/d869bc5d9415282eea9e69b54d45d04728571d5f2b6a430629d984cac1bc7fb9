@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-8468564a8a93",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01W5PZ6hMpbacLAcr8ZwcELX",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4fa41a8-655a-4d1a-9b97-1a4d5e835719"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: open",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/turn-timing && python3 - <<'EOF'\np='CONVENING-1-TIMING-BASELINE.md'; s=open(p).read()\na=\"\"\"    - The turn then sat **45m42.3s** on one more gate inside its window: a cosmetic `sed` opened at 18:20:36.744Z, still open when the turn completed. The transcript shows it declined at 19:06:03.763Z, and the feed has it `gate_died` at 19:06:19.056Z (`wait_ms` 2742312).\n    - The verdict was final 46 minutes before the turn landed.\"\"\"\nassert s.count(a)==1\ns=s.replace(a,\"\"\"    - The turn then sat on one more gate: a cosmetic `sed` opened at 18:20:36.744Z. The transcript shows it declined at 19:06:03.763Z, and the feed has it `gate_died` at 19:06:19.056Z (`wait_ms` 2742312, 45m42.3s). 45m37.6s of that falls inside the turn's window (18:20:36.744 \u2192 19:06:14.342). The remaining 4.6s falls in PC4's window and is counted there.\n    - The verdict was final 45m47.7s before the turn landed.\"\"\")\nopen(p,'w').write(s)\nEOF\npython3 -I -c \"\nfrom datetime import datetime as D\nf=lambda a,b:(D.fromisoformat(b)-D.fromisoformat(a)).total_seconds()\nprint(f('2026-12-16T18:20:36.744','2026-12-16T19:06:14.342'), f('2026-12-16T19:06:14.424','2026-12-16T19:06:19.056'), f('2026-12-16T18:20:26.675','2026-12-16T19:06:14.342'))\"",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/turn-timing && python3 - <<'EOF'\np='CONVENING-1-TIMING-BASELINE.md'; s=open(p).read()\na=\"\"\"    - The turn then sat **45m42.3s** on one more gate inside its window: a cosmetic `sed` opened at 18:20:36.744Z, still open when the turn completed. The transcript shows it declined at 19:06:03.763Z, and the feed has it `gate_died` at 19:06:19.056Z (`wait_ms` 2742312).\n    - The verdict was final 46 minutes before the turn landed.\"\"\"\nassert s.count(a)==1\ns=s.replace(a,\"\"\"    - The turn then sat on one more gate: a cosmetic `sed` opened at 18:20:36.744Z. The transcript shows it declined at 19:06:03.763Z, and the feed has it `gate_died` at 19:06:19.056Z (`wait_ms` 2742312, 45m42.3s). 45m37.6s of that falls inside the turn's window (18:20:36.744 \u2192 19:06:14.342). The remaining 4.6s falls in PC4's window and is counted there.\n    - The verdict was final 45m47.7s before the turn landed.\"\"\")\nopen(p,'w').write(s)\nEOF\npython3 -I -c \"\nfrom datetime import datetime as D\nf=lambda a,b:(D.fromisoformat(b)-D.fromisoformat(a)).total_seconds()\nprint(f('2026-12-16T18:20:36.744','2026-12-16T19:06:14.342'), f('2026-12-16T19:06:14.424','2026-12-16T19:06:19.056'), f('2026-12-16T18:20:26.675','2026-12-16T19:06:14.342'))\"",
+  "escalated_at": "2026-12-16T22:03:47.909Z",
+  "due": "2026-12-16T22:03:49.694Z",
+  "fired_at": "2026-12-16T22:03:49.695Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 gate toolu_01W5PZ6hMpbacLAcr8ZwcELX (tool-confirmation) turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. opened 2026-12-16T22:03:47.909Z (1s ago). why uncovered: forbidden: open. exact gate text:\ncd ~/ahpd-spike/work/turn-timing && python3 - <<'EOF'\np='CONVENING-1-TIMING-BASELINE.md'; s=open(p).read()\na=\"\"\"    - The turn then sat **45m42.3s** on one more gate inside its window: a cosmetic `sed` opened at 18:20:36.744Z, still open when the turn completed. The transcript shows it declined at 19:06:03.763Z, and the feed has it `gate_died` at 19:06:19.056Z (`wait_ms` 2742312).\n    - The verdict was final 46 minutes before the turn landed.\"\"\"\nassert s.count(a)==1\ns=s.replace(a,\"\"\"    - The turn then sat on one more gate: a cosmetic `sed` opened at 18:20:36.744Z. The transcript shows it declined at 19:06:03.763Z, and the feed has it `gate_died` at 19:06:19.056Z (`wait_ms` 2742312, 45m42.3s). 45m37.6s of that falls inside the turn's window (18:20:36.744 \u2192 19:06:14.342). The remaining 4.6s falls in PC4's window and is counted there.\n    - The verdict was final 45m47.7s before the turn landed.\"\"\")\nopen(p,'w').write(s)\nEOF\npython3 -I -c \"\nfrom datetime import datetime as D\nf=lambda a,b:(D.fromisoformat(b)-D.fromisoformat(a)).total_seconds()\nprint(f('2026-12-16T18:20:36.744','2026-12-16T19:06:14.342'), f('2026-12-16T19:06:14.424','2026-12-16T19:06:19.056'), f('2026-12-16T18:20:26.675','2026-12-16T19:06:14.342'))\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 --gate toolu_01W5PZ6hMpbacLAcr8ZwcELX (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01W5PZ6hMpbacLAcr8ZwcELX",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 --gate toolu_01W5PZ6hMpbacLAcr8ZwcELX"
+    }
+  ]
+}
