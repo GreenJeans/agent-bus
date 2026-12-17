@@ -1,0 +1,66 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 gate toolu_0133EzgWho3KNcSGecHh8PKu (tool-confirmation) turn cbd38a1d-442c-4fb5-a3b8-835fd141af03. opened 2026-12-17T15:24:00.507Z (1s ago). why uncovered: command substitution. exact gate text:
+python3 - <<'EOF'
+import re
+p='src/seat-host.ts'
+s=open(p).read()
+old_start=s.index("/**\n * One CLI write. Never blind-retried")
+old_end=s.index("// ---------------------------------------------------------------- seat definition and workspace")
+new='''/** A keyed mutation: the CLI's own `--dry-run` mints the ticket (field `field` of its JSON); the real call carries it in `flag`. */
+interface Keyed {
+  flag: '--ticket-sha256' | '--confirm-sha256';
+  field: 'ticket' | 'ticketSha256';
+}
+const KEYED_TICKET_RE = /^v1\\.\\d+\\.[0-9a-f]+\\.[0-9a-f]{64}$/;
+
+/**
+ * Q4-e: the D3 keyed-ticket flow (the coordinator's send_keyed.py pattern). A caller never computes a ticket: it runs the verb with
+ * --dry-run (nothing dispatched), takes the CLI-minted `v1.` ticket from the result, and runs the real call with it. An unkeyed sha
+ * (a CLI before 0.5.0, or a dry-run that returns none) is refused, never passed through.
+ */
+async function mintKeyedTicket(env: HostEnv, p: Paths, seat: string, args: string[], k: Keyed, wakeId?: string): Promise<string> {
+  const r = await env.cli.run([...args, '--dry-run'], WRITE_MS);
+  const ticket = r.json ? r.json[k.field] : undefined;
+  trace(env, p, seat, { op: 'cli-dry-run', wakeId, argv: args.filter((a, i) => args[i - 1] !== '--text-file'), code: r.code, ticketMinted: typeof ticket === 'string' && KEYED_TICKET_RE.test(ticket), error: r.json && typeof r.json.error === 'string' ? r.json.error : null });
+  if (r.code !== 0 || !r.json) throw new SeatHostError(`ahp-devtunnel-cli ${args[0]} --dry-run failed (exit ${r.code}): ${r.json ? `${String(r.json.error)}: ${String(r.json.message)}` : r.stderr.trim().split('\\n').pop()}`);
+  if (typeof ticket !== 'string' || !KEYED_TICKET_RE.test(ticket)) throw new SeatHostError(`ahp-devtunnel-cli ${args[0]} --dry-run returned no keyed v1. ticket in "${k.field}" (the CLI is older than 0.5.0?); refusing to send an unkeyed ticket`);
+  return ticket;
+}
+
+/**
+ * One CLI write. Never blind-retried: the only retry is a `gate-disabled` refusal, which the CLI raises before any dispatch when
+ * another writer's .write-enabled is up (attend answers on the same state dir every cadence). Every attempt lands in the trace.
+ * With `keyed`, each attempt mints a fresh ticket by dry-run first (a refused-before-dispatch attempt never consumed the last one,
+ * but a fresh mint costs one read-only call and never reuses a ticket across attempts).
+ */
+async function cliWrite(env: HostEnv, p: Paths, seat: string, baseArgs: string[], wakeId?: string, keyed?: Keyed): Promise<Record<string, unknown>> {
+  for (let attempt = 1; ; attempt++) {
+    const args = keyed ? [...baseArgs, keyed.flag, await mintKeyedTicket(env, p, seat, baseArgs, keyed, wakeId)] : baseArgs;
+    const r = await env.cli.run(args, WRITE_MS);
+    const err = r.json && typeof r.json.error === 'string' ? r.json.error : null;
+    trace(env, p, seat, { op: 'cli', wakeId, argv: args.filter((a, i) => args[i - 1] !== '--text-file'), attempt, code: r.code, error: err, result: r.code === 0 ? r.json : (r.json ?? r.stderr.slice(-400)) });
+    if (r.code === 0 && r.json) return r.json;
+    if (err === 'gate-disabled' && attempt < 15) {
+      env.log(`  ${args[0]}: refused gate-disabled (another writer holds .write-enabled), nothing dispatched; retrying`);
+      await env.sleep(2000);
+      continue;
+    }
+    throw new SeatHostError(`ahp-devtunnel-cli ${args[0]} failed (exit ${r.code}): ${err ?? 'no JSON'}: ${r.json ? String(r.json.message) : r.stderr.trim().split('\\n').pop()}`);
+  }
+}
+
+const TICKET: Keyed = { flag: '--ticket-sha256', field: 'ticket' };
+const TICKET_SHA: Keyed = { flag: '--ticket-sha256', field: 'ticketSha256' };
+const CONFIRM_SHA: Keyed = { flag: '--confirm-sha256', field: 'ticketSha256' };
+
+'''
+s=s[:old_start]+new+s[old_end:]
+s=s.replace("['spawn', '--spec-file', specFile, '--ticket-sha256', sha256(text)])","['spawn', '--spec-file', specFile], undefined, TICKET)")
+s=s.replace("'--mode', 'immediate', '--model', seat.model.id, '--effort', seat.model.effort], wakeId);","'--mode', 'immediate', '--model', seat.model.id, '--effort', seat.model.effort], wakeId, TICKET);").replace("['send', '--session', session, '--text-file', textFile, '--ticket-sha256', textSha, ","['send', '--session', session, '--text-file', textFile, ")
+s=s.replace("'--answer-file', answerFile, '--ticket-sha256', ticket], pw.wakeId);","'--answer-file', answerFile], pw.wakeId, TICKET_SHA);")
+s=s.replace("['archive', '--session', old, '--confirm-sha256', sha256(`archive\\n${old}`)]))","['archive', '--session', old], undefined, CONFIRM_SHA))")
+s=s.replace("['archive', '--session', uri, '--confirm-sha256', sha256(`archive\\n${uri}`)]))","['archive', '--session', uri], undefined, CONFIRM_SHA))")
+s=s.replace("const specSha256 = argv[argv.indexOf('--ticket-sha256') + 1] ?? null;","const specSha256 = specFile && fs.existsSync(specFile) ? fileSha(specFile) : null;")
+open(p,'w').write(s)
+EOF
+grep -n "const ticket = sha256\|ticketSha256: ticket\|ticketSha256: textSha\|--ticket-sha256\|--confirm-sha256" src/seat-host.ts
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 --gate toolu_0133EzgWho3KNcSGecHh8PKu (keyed ticket)
