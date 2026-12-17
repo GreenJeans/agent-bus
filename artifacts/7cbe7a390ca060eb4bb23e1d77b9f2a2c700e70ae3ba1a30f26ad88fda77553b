@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-0cc4980339ce",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_0131C99jb45qCY5YJYcXk6to",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: open",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\np='traceview/collectors.py'\ns=open(p).read()\nreps=[\n('''def _ahp_panel(uri, s, fol, sgates, routing, tail_chars, window, ref):''',\n '''def _ahp_panel(uri, s, fol, sgates, routing, tail_chars, window, ref, classes=None):'''),\n('''            ans, basis = A.named_answerer(g, waiting, routing)\n            open_gates.append({''',\n '''            ans, basis = A.named_answerer(g, waiting, routing)\n            cls, cls_basis = A.answerer_class(ans, classes)\n            open_gates.append({\"answerer_class\": cls, \"answerer_class_basis\": cls_basis,'''),\n('''                       \"state\": g[\"state\"], \"kind\": g[\"kind\"], \"answerer\": g[\"answerer\"], \"follow\": fol[\"state\"],\n                       \"detail\": \"OPEN %s gate''',\n '''                       \"state\": g[\"state\"], \"kind\": g[\"kind\"], \"answerer\": g[\"answerer\"], \"follow\": fol[\"state\"],\n                       \"answerer_class\": g[\"answerer_class\"],\n                       \"detail\": \"OPEN %s gate'''),\n('''        panel, events = _ahp_panel(uri, s, fol, sg, routing, tail_chars, window, ref)''',\n '''        panel, events = _ahp_panel(uri, s, fol, sg, routing, tail_chars, window, ref, cfg.get(\"answerer_classes\"))'''),\n]\nfor a,b in reps:\n    assert s.count(a)==1,a\n    s=s.replace(a,b)\nopen(p,'w').write(s)\nEOF",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\np='traceview/collectors.py'\ns=open(p).read()\nreps=[\n('''def _ahp_panel(uri, s, fol, sgates, routing, tail_chars, window, ref):''',\n '''def _ahp_panel(uri, s, fol, sgates, routing, tail_chars, window, ref, classes=None):'''),\n('''            ans, basis = A.named_answerer(g, waiting, routing)\n            open_gates.append({''',\n '''            ans, basis = A.named_answerer(g, waiting, routing)\n            cls, cls_basis = A.answerer_class(ans, classes)\n            open_gates.append({\"answerer_class\": cls, \"answerer_class_basis\": cls_basis,'''),\n('''                       \"state\": g[\"state\"], \"kind\": g[\"kind\"], \"answerer\": g[\"answerer\"], \"follow\": fol[\"state\"],\n                       \"detail\": \"OPEN %s gate''',\n '''                       \"state\": g[\"state\"], \"kind\": g[\"kind\"], \"answerer\": g[\"answerer\"], \"follow\": fol[\"state\"],\n                       \"answerer_class\": g[\"answerer_class\"],\n                       \"detail\": \"OPEN %s gate'''),\n('''        panel, events = _ahp_panel(uri, s, fol, sg, routing, tail_chars, window, ref)''',\n '''        panel, events = _ahp_panel(uri, s, fol, sg, routing, tail_chars, window, ref, cfg.get(\"answerer_classes\"))'''),\n]\nfor a,b in reps:\n    assert s.count(a)==1,a\n    s=s.replace(a,b)\nopen(p,'w').write(s)\nEOF",
+  "escalated_at": "2026-12-16T22:46:38.982Z",
+  "due": "2026-12-16T22:46:40.463Z",
+  "fired_at": "2026-12-16T22:46:40.465Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_0131C99jb45qCY5YJYcXk6to (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T22:46:38.982Z (1s ago). why uncovered: forbidden: open. exact gate text:\npython3 - <<'EOF'\np='traceview/collectors.py'\ns=open(p).read()\nreps=[\n('''def _ahp_panel(uri, s, fol, sgates, routing, tail_chars, window, ref):''',\n '''def _ahp_panel(uri, s, fol, sgates, routing, tail_chars, window, ref, classes=None):'''),\n('''            ans, basis = A.named_answerer(g, waiting, routing)\n            open_gates.append({''',\n '''            ans, basis = A.named_answerer(g, waiting, routing)\n            cls, cls_basis = A.answerer_class(ans, classes)\n            open_gates.append({\"answerer_class\": cls, \"answerer_class_basis\": cls_basis,'''),\n('''                       \"state\": g[\"state\"], \"kind\": g[\"kind\"], \"answerer\": g[\"answerer\"], \"follow\": fol[\"state\"],\n                       \"detail\": \"OPEN %s gate''',\n '''                       \"state\": g[\"state\"], \"kind\": g[\"kind\"], \"answerer\": g[\"answerer\"], \"follow\": fol[\"state\"],\n                       \"answerer_class\": g[\"answerer_class\"],\n                       \"detail\": \"OPEN %s gate'''),\n('''        panel, events = _ahp_panel(uri, s, fol, sg, routing, tail_chars, window, ref)''',\n '''        panel, events = _ahp_panel(uri, s, fol, sg, routing, tail_chars, window, ref, cfg.get(\"answerer_classes\"))'''),\n]\nfor a,b in reps:\n    assert s.count(a)==1,a\n    s=s.replace(a,b)\nopen(p,'w').write(s)\nEOF\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_0131C99jb45qCY5YJYcXk6to (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_0131C99jb45qCY5YJYcXk6to",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_0131C99jb45qCY5YJYcXk6to"
+    }
+  ]
+}
