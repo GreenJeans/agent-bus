@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-9c10a50932d5",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924",
+    "turnId": "55ab5742-2ffa-4027-bb29-1573ec823d37",
+    "gateId": "toolu_01TQ7QXJYRm5SgYGZLuLk1fa",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/convene-records && ls room-20261216-obsleg-01 && python3 -c \"\nimport json;m=json.load(open('room-20261216-obsleg-01/instantiation-manifest.json'));print(json.dumps(m,indent=1)[:3500])\"",
+  "escalated_at": "2026-12-17T09:22:42.583Z",
+  "due": "2026-12-17T09:27:42.583Z",
+  "fired_at": "2026-12-17T09:27:43.084Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01TQ7QXJYRm5SgYGZLuLk1fa (tool-confirmation) on ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924 turn 55ab5742-2ffa-4027-bb29-1573ec823d37. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-9c10a50932d5 --by <hand>. command: cd ~/ahpd-spike/work/convene-records && ls room-20261216-obsleg-01 && python3 -c \"\nimport json;m=json.load(open('room-20261216-obsleg-01/instantiation-manifest.json'));print(json.dumps(m,indent=1)[:35",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
