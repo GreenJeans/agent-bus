@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd gate toolu_01XcidfwA6kzUPDKqhMhSEPn (tool-confirmation) turn bcd87c0c-2ec6-4210-b32d-dfde95b8bc88. opened 2026-12-17T07:02:26.926Z (9s ago). why uncovered: forbidden: ssh. exact gate text:\ncd ~/ahpd-spike/work/b3o2-bridge/agent-mesh/lanes/langgraph && python3 - <<'EOF'\np='lg_lane/park_bridge.py'\ns=open(p).read()\ns=s.replace('''def remote_read(remote, reader, wm, timeout=90):\n    \"\"\"-> (doc, error). One mac-ssh call; any failure is `unreachable`, never an exception.\"\"\"\n    remote_argv = shlex.split(remote)\n    cmd = \"%s spool-read --offset %d%s\" % (reader, int(wm.get(\"offset\") or 0),''','''def remote_read(remote, reader, wm, timeout=90, reader_args=\"\"):\n    \"\"\"-> (doc, error). One mac-ssh call; any failure is `unreachable`, never an exception.\"\"\"\n    remote_argv = shlex.split(remote)\n    cmd = \"%s spool-read %s--offset %d%s\" % (reader, (reader_args + \" \") if reader_args else \"\",\n                                            int(wm.get(\"offset\") or 0),''')\ns=s.replace('''         lane=\"build-driver\", stale_after_s=STALE_AFTER_S, now=None, reader_fn=None):''','''         lane=\"build-driver\", stale_after_s=STALE_AFTER_S, now=None, reader_fn=None, reader_args=\"\"):''')\ns=s.replace('''else remote_read(remote, reader, wm)''','''else remote_read(remote, reader, wm,\n                                                                                    reader_args=reader_args)''')\ns=s.replace('''    pl.add_argument(\"--host-label\", default=\"mac-spike\")\n    pl.add_argument(\"--stale-after-s\"''','''    pl.add_argument(\"--reader-args\", default=\"\", help=\"extra spool-read args, e.g. --spool P --status S\")\n    pl.add_argument(\"--host-label\", default=\"mac-spike\")\n    pl.add_argument(\"--stale-after-s\"''')\ns=s.replace('''stale_after_s=a.stale_after_s)''','''stale_after_s=a.stale_after_s, reader_args=a.reader_args)''')\nopen(p,'w').write(s)\nEOF\ngrep -n \"reader_args\" lg_lane/park_bridge.py; grep -n \"def resolve\\|def tick\\|def intake\\|def events\\|def ago\\|self.tid\\b =\" tests/test_build_driver.py | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd --gate toolu_01XcidfwA6kzUPDKqhMhSEPn (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-6756c27cfb0a",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T07:02:26.926Z",
+  "due": "2026-12-17T07:02:36.739Z",
+  "fired_at": "2026-12-17T07:02:36.742Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01XcidfwA6kzUPDKqhMhSEPn",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bcd87c0c-2ec6-4210-b32d-dfde95b8bc88"
+  },
+  "question": "Answer this uncovered gate? toolu_01XcidfwA6kzUPDKqhMhSEPn",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd --gate toolu_01XcidfwA6kzUPDKqhMhSEPn"
+    }
+  ]
+}
