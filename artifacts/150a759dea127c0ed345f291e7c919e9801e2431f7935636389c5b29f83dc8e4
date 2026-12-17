@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-9f21944ee657",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01QuNTbUoRJWkpqndPBZjtuZ",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8f364ee0-2a82-48de-ae4f-7570309ac2c0"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/work/seat-host-spike/seat-data",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/seat-host-spike/seat-data && ls seats/reed-keel/inbox/reed-keel-w0009 seats/reed-keel/inbox/reed-keel-w0007; head -c 700 seats/reed-keel/inbox/reed-keel-w0009/* | head -40; python3 -I - <<'E'\nimport json,collections\nc=collections.Counter()\nfor l in open('trace/reed-keel.jsonl'):\n    try:c[json.loads(l).get('op')]+=1\n    except: pass\nprint(c)\nE\ntail -2 trace/reed-keel.jsonl | cut -c1-300; ls trace/answers | head -3; ls seats/reed-keel/taskings | wc -l; ls seats/reed-keel/taskings/*/inbox | head",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/seat-host-spike/seat-data && ls seats/reed-keel/inbox/reed-keel-w0009 seats/reed-keel/inbox/reed-keel-w0007; head -c 700 seats/reed-keel/inbox/reed-keel-w0009/* | head -40; python3 -I - <<'E'\nimport json,collections\nc=collections.Counter()\nfor l in open('trace/reed-keel.jsonl'):\n    try:c[json.loads(l).get('op')]+=1\n    except: pass\nprint(c)\nE\ntail -2 trace/reed-keel.jsonl | cut -c1-300; ls trace/answers | head -3; ls seats/reed-keel/taskings | wc -l; ls seats/reed-keel/taskings/*/inbox | head",
+  "escalated_at": "2026-12-17T16:06:28.726Z",
+  "due": "2026-12-17T16:06:30.390Z",
+  "fired_at": "2026-12-17T16:06:30.391Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af gate toolu_01QuNTbUoRJWkpqndPBZjtuZ (tool-confirmation) turn 8f364ee0-2a82-48de-ae4f-7570309ac2c0. opened 2026-12-17T16:06:28.726Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/work/seat-host-spike/seat-data. exact gate text:\ncd ~/ahpd-spike/work/seat-host-spike/seat-data && ls seats/reed-keel/inbox/reed-keel-w0009 seats/reed-keel/inbox/reed-keel-w0007; head -c 700 seats/reed-keel/inbox/reed-keel-w0009/* | head -40; python3 -I - <<'E'\nimport json,collections\nc=collections.Counter()\nfor l in open('trace/reed-keel.jsonl'):\n    try:c[json.loads(l).get('op')]+=1\n    except: pass\nprint(c)\nE\ntail -2 trace/reed-keel.jsonl | cut -c1-300; ls trace/answers | head -3; ls seats/reed-keel/taskings | wc -l; ls seats/reed-keel/taskings/*/inbox | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af --gate toolu_01QuNTbUoRJWkpqndPBZjtuZ (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01QuNTbUoRJWkpqndPBZjtuZ",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af --gate toolu_01QuNTbUoRJWkpqndPBZjtuZ"
+    }
+  ]
+}
