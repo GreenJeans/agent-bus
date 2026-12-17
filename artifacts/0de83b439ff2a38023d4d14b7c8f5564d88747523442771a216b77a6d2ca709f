@@ -1,0 +1,5 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01CjqRtRHARjHfyutFQtY9Cu (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T21:30:32.777Z (5s ago). why uncovered: forbidden: python3 -c. exact gate text:
+cd ~/ahpd-spike/work/tv14-panel/proof && C="/opt/homebrew/bin/node $HOME/.npm/_npx/303bee86304614f6/node_modules/ahp-devtunnel-cli/dist/cli.js"; T="--url ws://127.0.0.1:9191 --token-file $HOME/ahpd-spike/token.txt"; S=ahp-session:/663406de-8f3e-402b-a953-abf4956f1051; AHP_DEVTUNNEL_HOME=$PWD/cli-home eval $C read --session $S --turns 2 $T --json 2>/dev/null > read1.json; python3 -c "
+import json;d=json.load(open('read1.json'))
+for t in d['turns']: print({k:(str(v)[:600]) for k,v in t.items() if k in ('userText','agentText','openInputText','state','toolCalls')}); print(list(t.keys()))"
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01CjqRtRHARjHfyutFQtY9Cu (keyed ticket)
