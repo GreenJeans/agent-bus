@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-8166c961dfaa",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/756027d6-eec5-457f-8802-b4c4743f383f",
+    "turnId": "12fc09e3-8ed0-4cab-9c30-adbd1b73ccf2",
+    "gateId": "toolu_017k5SjqBzH67hxdvX4hd4Zp",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work/ && grep -l 'one of three parallel stage-T pieces' *.jsonl | while read f; do echo \"$f $(stat -f '%SB' $f) size=$(wc -c <$f)\"; done",
+  "escalated_at": "2026-12-17T04:56:46.929Z",
+  "due": "2026-12-17T05:01:46.929Z",
+  "fired_at": "2026-12-17T05:01:46.931Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_017k5SjqBzH67hxdvX4hd4Zp (tool-confirmation) on ahp-session:/756027d6-eec5-457f-8802-b4c4743f383f turn 12fc09e3-8ed0-4cab-9c30-adbd1b73ccf2. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-8166c961dfaa --by <hand>. command: cd /Users/tylermorita/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work/ && grep -l 'one of three parallel stage-T pieces' *.jsonl | while read f; do echo \"$f $(stat -f '%SB' $f) si",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
