@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-5533f5605dad",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Cv258PLm2DCY6sYKBypEfD",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "7ba0f533-dcb2-4682-bc16-edb7650eab65"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work; cat turn-timing/CONVENING-1-TIMING-BASELINE.md | head -150; python3 -c \"\nimport json;d=json.load(open('convene-records/room-20261216-obsleg-01/convene-record.json'));print(json.dumps({k:(v if k not in('turns',) else '...') for k,v in d.items()},indent=1)[:3500]);print(len(d['turns']))\"",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work; cat turn-timing/CONVENING-1-TIMING-BASELINE.md | head -150; python3 -c \"\nimport json;d=json.load(open('convene-records/room-20261216-obsleg-01/convene-record.json'));print(json.dumps({k:(v if k not in('turns',) else '...') for k,v in d.items()},indent=1)[:3500]);print(len(d['turns']))\"",
+  "escalated_at": "2026-12-17T10:15:57.150Z",
+  "due": "2026-12-17T10:15:58.916Z",
+  "fired_at": "2026-12-17T10:15:58.918Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 gate toolu_01Cv258PLm2DCY6sYKBypEfD (tool-confirmation) turn 7ba0f533-dcb2-4682-bc16-edb7650eab65. opened 2026-12-17T10:15:57.150Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work; cat turn-timing/CONVENING-1-TIMING-BASELINE.md | head -150; python3 -c \"\nimport json;d=json.load(open('convene-records/room-20261216-obsleg-01/convene-record.json'));print(json.dumps({k:(v if k not in('turns',) else '...') for k,v in d.items()},indent=1)[:3500]);print(len(d['turns']))\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 --gate toolu_01Cv258PLm2DCY6sYKBypEfD (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
