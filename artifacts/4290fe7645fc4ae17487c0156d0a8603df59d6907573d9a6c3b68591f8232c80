@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-a0cfdb95728b",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7",
+    "turnId": "ff17c704-8204-4c2b-b8d5-63891ea9b121",
+    "gateId": "toolu_01TgM2GijbLq7nvXkHu3WXvJ",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\nf='src/seat-host-cli.ts'\ns=open(f).read()\nold=s[s.index(\"    const env = (): HostEnv => {\"):s.index(\"    if (verb === 'provision') {\\n      out(\")]\nnew=\"\"\"    const env = (): HostEnv => {\n      if (!url) throw new UsageError('no host: pass --url or provision a seat whose lane names one');\n      return hostEnv(url, laneHosts(), args, inject);\n    };\n\"\"\"\ns=s.replace(old,new)\nhelper='''\n/** The HostEnv of one run on `url`, which must be exactly the lane origin of a seat in scope (",
+  "escalated_at": "2026-12-16T21:31:58.197Z",
+  "due": "2026-12-16T21:31:58.197Z",
+  "fired_at": "2026-12-16T21:31:58.290Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01TgM2GijbLq7nvXkHu3WXvJ (tool-confirmation) on ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7 turn ff17c704-8204-4c2b-b8d5-63891ea9b121. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-a0cfdb95728b --by <hand>. command: python3 - <<'EOF'\nf='src/seat-host-cli.ts'\ns=open(f).read()\nold=s[s.index(\"    const env = (): HostEnv => {\"):s.index(\"    if (verb === 'provision') {\\n      out(\")]\nnew=\"\"\"    const env = (): HostEnv",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
