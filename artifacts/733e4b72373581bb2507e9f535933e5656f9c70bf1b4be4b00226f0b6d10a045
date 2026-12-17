@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-26bd08fd125a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01LyPwChV9iTGy9wN6udeLdM",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bcd87c0c-2ec6-4210-b32d-dfde95b8bc88"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/b3o2-bridge && GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git clone -q -o github git@github.com:GreenJeans/agent-mesh.git agent-mesh && cd agent-mesh && git log --oneline -8 github/main && ls lanes/langgraph/lg_lane/ | head -40; ls lanes/langgraph/bin; git branch -r --contains ed070af 2>&1 | head",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/b3o2-bridge && GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git clone -q -o github git@github.com:GreenJeans/agent-mesh.git agent-mesh && cd agent-mesh && git log --oneline -8 github/main && ls lanes/langgraph/lg_lane/ | head -40; ls lanes/langgraph/bin; git branch -r --contains ed070af 2>&1 | head",
+  "escalated_at": "2026-12-17T06:28:50.863Z",
+  "due": "2026-12-17T06:29:02.794Z",
+  "fired_at": "2026-12-17T06:29:02.795Z",
+  "age_s": 11,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd gate toolu_01LyPwChV9iTGy9wN6udeLdM (tool-confirmation) turn bcd87c0c-2ec6-4210-b32d-dfde95b8bc88. opened 2026-12-17T06:28:50.863Z (11s ago). why uncovered: forbidden: ssh. exact gate text:\ncd ~/ahpd-spike/work/b3o2-bridge && GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git clone -q -o github git@github.com:GreenJeans/agent-mesh.git agent-mesh && cd agent-mesh && git log --oneline -8 github/main && ls lanes/langgraph/lg_lane/ | head -40; ls lanes/langgraph/bin; git branch -r --contains ed070af 2>&1 | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd --gate toolu_01LyPwChV9iTGy9wN6udeLdM (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
