@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-9a711a03d18f",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95",
+    "turnId": "0a807307-fb37-4593-b505-6c3265e2e63c",
+    "gateId": "toolu_01Dxy7tE8ZLMizwsL1ieq6Tn",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='traceview/tests/test_truth_fix.py'; s=open(p).read()\nold='''        self.assertTrue(any(\"petrel is archived\" in n for n in src(doc, \"seat_host\")[\"notes\"]))'''\nnew='''        # F-TV-25: said once, as a roll-up entry, not as a per-seat live note.\n        self.assertIn({\"entity\": \"petrel\", \"file\": \"seat-registry.json\", \"state\": \"archived\"},\n                      src(doc, \"seat_host\")[\"archived\"])\n        self.assertFalse(any(\"petrel\" in n for n in src(doc, \"seat_host\")[\"notes\"]",
+  "escalated_at": "2026-12-17T06:41:06.026Z",
+  "due": "2026-12-17T06:46:06.026Z",
+  "fired_at": "2026-12-17T06:46:06.893Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01Dxy7tE8ZLMizwsL1ieq6Tn (tool-confirmation) on ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 turn 0a807307-fb37-4593-b505-6c3265e2e63c. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-9a711a03d18f --by <hand>. command: python3 - <<'EOF'\np='traceview/tests/test_truth_fix.py'; s=open(p).read()\nold='''        self.assertTrue(any(\"petrel is archived\" in n for n in src(doc, \"seat_host\")[\"notes\"]))'''\nnew='''        # F-T",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
