@@ -1,0 +1,8 @@
+escalated gate toolu_0189JWySH5HCQABi1M9cFZZU (tool-confirmation) on ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 turn de3ee790-1ea3-4380-82ed-bad6ff801033. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-f66b312ea371 --by <hand>. command: python3 - <<'EOF'
+p='tests/room-budget.test.mjs'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1, a
+    s=s.replace(a,b)
+rep("""import { collectTurnSamples, computeBudget, quantil
