@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-a4c92b3e33db",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "turnId": "b648c02e-4cfd-49af-8bbd-29239ce57b8b",
+    "gateId": "toolu_01G6P86jpU2vEegMZ6qKSSrd",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/convene-records && python3 - <<'EOF'\nimport json,os,glob,statistics\nfrom datetime import datetime\ndef p(s): return datetime.fromisoformat(s.replace('Z','+00:00')).timestamp()\nds=[]\nfor f in sorted(glob.glob('*/convene-record.json')):\n    r=json.load(open(f))\n    t=r.get('timing') or {}\n    rows=t.get('turns',[])\n    print(f, r['state'], 'timing' in r, len(rows), len(r.get('turns',[])), os.path.exists(os.path.dirname(f)+'/convening-spec.json'))\n    for x in rows:\n        if x",
+  "escalated_at": "2026-12-17T08:12:37.412Z",
+  "due": "2026-12-17T08:12:37.412Z",
+  "fired_at": "2026-12-17T08:12:37.457Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01G6P86jpU2vEegMZ6qKSSrd (tool-confirmation) on ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-a4c92b3e33db --by <hand>. command: cd ~/ahpd-spike/work/convene-records && python3 - <<'EOF'\nimport json,os,glob,statistics\nfrom datetime import datetime\ndef p(s): return datetime.fromisoformat(s.replace('Z','+00:00')).timestamp()\nds=[",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
