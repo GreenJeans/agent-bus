@@ -1,0 +1,101 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 gate toolu_01KbqC66KZMU4hN5Ah4e3ux1 (tool-confirmation) turn 7ba0f533-dcb2-4682-bc16-edb7650eab65. opened 2026-12-17T12:47:00.901Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:
+mkdir -p /Users/tylermorita/ahpd-spike/work/s0-replay/agent-mesh/tools/event-feed/replay && cat > /Users/tylermorita/ahpd-spike/work/s0-replay/agent-mesh/tools/event-feed/replay/s0-diff.mjs <<'E'
+#!/usr/bin/env node
+// S0 replay judge: diffs a receiver feed.jsonl (derived) against the convene-record (truth),
+// runs a completeness check, and (optionally) compares against the Convening #1 timing baseline.
+// Read-only: reads the record and the feed; writes only the --out files.
+// usage: node s0-diff.mjs --feed feed.jsonl --record convene-record.json --out report.json [--baseline-gap-share 0.8875 --baseline-gap-secs 9093.7]
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+const a = Object.fromEntries(process.argv.slice(2).reduce((r, x, i, v) => (x.startsWith('--') ? [...r, [x.slice(2), v[i + 1]]] : r), []));
+const rec = JSON.parse(fs.readFileSync(a.record, 'utf8'));
+const ev = fs.readFileSync(a.feed, 'utf8').split('\n').filter(Boolean).map(JSON.parse);
+const T = (s) => (s ? Date.parse(s) : null);
+
+// ---- truth: events the record itself implies (independent of the tailer's code)
+const truth = [];
+truth.push({ k: 'rooms/CONVENED', at: rec.convened_at, key: 'room' });
+for (const t of rec.turns || []) truth.push({ k: 'timeline/filed', at: t.at, key: t.seat });
+for (const t of rec.timing?.turns || []) for (const p of ['dispatched', 'started', 'landed']) truth.push({ k: 'timeline/' + p, at: t[p + '_at'], key: t.turn_id, nullable: p === 'started' && t.started_at == null });
+if (rec.closed_at || rec.state === 'CLOSED') truth.push({ k: 'rooms/CLOSED', at: rec.closed_at, key: 'room' });
+
+const rec_ev = ev.filter((e) => e.source?.path?.endsWith('convene-record.json'));
+const sig = (k, at, key) => `${k}|${at}|${key}`;
+const dkey = (e) => (e.group === 'rooms' ? 'room' : e.payload?.turn_id ?? e.seat);
+const derived = new Map();
+for (const e of rec_ev) derived.set(sig(`${e.group}/${e.kind}`, e.at, dkey(e)), e);
+const tsig = new Set(truth.map((t) => sig(t.k, t.at ?? null, t.key)));
+const missing = truth.filter((t) => !derived.has(sig(t.k, t.at ?? null, t.key)));
+const extra = [...derived.keys()].filter((k) => !tsig.has(k));
+
+const phases = {};
+for (const e of ev) phases[`${e.group}/${e.kind}`] = (phases[`${e.group}/${e.kind}`] || 0) + 1;
+const truthPhases = {};
+for (const t of truth) truthPhases[t.k] = (truthPhases[t.k] || 0) + 1;
+const nullAt = ev.filter((e) => e.at == null).map((e) => ({ kind: `${e.group}/${e.kind}`, turn_id: e.payload?.turn_id ?? null, path: e.source?.path?.split('/').slice(-2).join('/') }));
+
+// ---- S0-2: terminal event
+const closed = ev.find((e) => e.kind === 'CLOSED' && e.group === 'rooms');
+const stamped = ev.filter((e) => e.at != null);
+const lastStamped = stamped.reduce((m, e) => (T(e.at) >= T(m.at) ? e : m), stamped[0]);
+const s02 = {
+  closed_event_id: closed?.event_id ?? null,
+  closed_outcome: closed?.payload?.outcome ?? null,
+  record_outcome: rec.outcome ? { kind: rec.outcome.kind, ref: rec.outcome.ref, sha256: rec.outcome.sha256 } : null,
+  outcome_matches_record: !!closed && closed.payload?.outcome?.kind === rec.outcome?.kind && closed.payload?.outcome?.ref === rec.outcome?.ref && closed.payload?.outcome?.sha256 === rec.outcome?.sha256,
+  terminal_by_at: lastStamped && `${lastStamped.group}/${lastStamped.kind}@${lastStamped.at}`,
+  closed_is_terminal_by_at: lastStamped?.event_id === closed?.event_id,
+  literal_feed_tail: ev.slice(-3).map((e) => `${e.group}/${e.kind}@${e.at}:${e.payload?.turn_id ?? ''}`),
+  closed_is_literal_feed_tail: ev.at(-1)?.event_id === closed?.event_id,
+};
+
+// ---- completeness check (per turn: all three phases present; at null only where the source stamp is absent)
+const findings = [];
+const roster = new Set((rec.roster_as_opened || []).map((r) => r.seat));
+for (const s of roster) if (!ev.some((e) => e.kind === 'filed' && e.seat === s && e.source.path.endsWith('convene-record.json'))) findings.push(`opening wake for seat ${s}: no filed event`);
+for (const t of rec.timing?.turns || []) for (const p of ['dispatched', 'started', 'landed']) {
+  const e = ev.find((x) => x.group === 'timeline' && x.kind === p && x.payload?.turn_id === t.turn_id);
+  if (!e) findings.push(`turn ${t.turn_id}: phase ${p} MISSING from feed`);
+  else if (e.at == null) findings.push(`turn ${t.turn_id}: phase ${p} present with at:null (source stamp ${p}_at absent in record) — named hole`);
+}
+if (!closed && rec.state === 'CLOSED') findings.push('record CLOSED but no rooms/CLOSED event');
+if (!rec.timing) findings.push('record carries no timing block: no dispatched/started/landed phases are derivable from the landing files for any round after the opening (transcript-only stamps; not a tailed surface)');
+const missingPhase = findings.filter((f) => /MISSING|no timing block|no filed|no rooms/.test(f));
+
+// ---- timing: gap analysis from FEED stamps only
+const tl = ev.filter((e) => e.group === 'timeline' && e.at && ['dispatched', 'landed'].includes(e.kind));
+const disp = tl.filter((e) => e.kind === 'dispatched'), land = tl.filter((e) => e.kind === 'landed');
+let timing = { derivable: false, reason: 'no dispatched/landed events in feed' };
+if (disp.length && land.length) {
+  const t0 = Math.min(...disp.map((e) => T(e.at))), t1 = Math.max(...land.map((e) => T(e.at)));
+  const roundsOf = (rec.timing.turns || []).reduce((m, t) => ((m[t.round] ||= []).push(t.turn_id), m), {});
+  const gaps = []; let prevLand = null;
+  for (const [r, ids] of Object.entries(roundsOf)) {
+    const d = Math.min(...disp.filter((e) => ids.includes(e.payload.turn_id)).map((e) => T(e.at)));
+    const l = Math.max(...land.filter((e) => ids.includes(e.payload.turn_id)).map((e) => T(e.at)));
+    if (prevLand != null) gaps.push({ before_round: r, gap_secs: Math.max(0, (d - prevLand) / 1000) });
+    prevLand = Math.max(prevLand ?? 0, l);
+  }
+  const sum = gaps.reduce((s, g) => s + g.gap_secs, 0);
+  timing = { derivable: true, wall_secs: (t1 - t0) / 1000, gaps, gap_secs_total: sum, gap_share: +(sum / ((t1 - t0) / 1000)).toFixed(4) };
+}
+const report = { feed_sha256: crypto.createHash('sha256').update(fs.readFileSync(a.feed)).digest('hex'), derived_total: ev.length, derived_by_phase: phases, truth_record_events: truth.length, truth_by_phase: truthPhases, missing_from_feed: missing, extra_in_feed_vs_record_truth: extra, null_at_events: nullAt, S0_2: s02, completeness_findings: findings, missing_phase_findings: missingPhase, timing };
+if (a['baseline-gap-share']) {
+  const stampedMid = stamped.filter((e) => e.kind !== 'CONVENED' && e.kind !== 'CLOSED').map((e) => T(e.at));
+  const sorted = stamped.map((e) => T(e.at)).sort((x, y) => x - y);
+  let big = { secs: 0 };
+  for (let i = 1; i < sorted.length; i++) if (sorted[i] - sorted[i - 1] > big.secs * 1000) big = { secs: (sorted[i] - sorted[i - 1]) / 1000, from: new Date(sorted[i - 1]).toISOString(), to: new Date(sorted[i]).toISOString() };
+  report.baseline_compare = { baseline_gap_share: +a['baseline-gap-share'], baseline_r3_r4_gap_secs: +a['baseline-gap-secs'], derived_gap_share: timing.gap_share ?? null, gap_share_reproduced: timing.gap_share === +a['baseline-gap-share'], largest_silent_span_in_feed: big, r3_r4_gap_visible_as_landed_to_next_dispatch: timing.derivable && timing.gaps.some((g) => Math.abs(g.gap_secs - +a['baseline-gap-secs']) < 1), n_stamped_events_between_open_and_close: stampedMid.length };
+}
+fs.writeFileSync(a.out, JSON.stringify(report, null, 2) + '\n');
+console.log(JSON.stringify({ derived_total: ev.length, truth_record_events: truth.length, missing: missing.length, extra: extra.length, null_at: nullAt.length, missing_phase: missingPhase.length, S0_2: s02.outcome_matches_record, timing }, null, 1));
+E
+cd /Users/tylermorita/ahpd-spike/work/s0-replay; export PATH=/opt/homebrew/bin:$PATH
+S=agent-mesh/tools/event-feed/replay/s0-diff.mjs; R=/Users/tylermorita/ahpd-spike/work/convene-records
+node $S --feed scratch/recv-obsleg/feed.jsonl --record $R/room-20261216-obsleg-01/convene-record.json --out evidence/obsleg-report.json
+node $S --feed scratch/recv-rubric/feed.jsonl --record $R/room-20261216-rubric-01/convene-record.json --out evidence/rubric-report.json --baseline-gap-share 0.8875 --baseline-gap-secs 9093.7
+python3 -c "
+import json
+for n in ['obsleg','rubric']:
+  d=json.load(open(f'evidence/{n}-report.json'));print(n,json.dumps({k:d[k] for k in ['S0_2','completeness_findings','extra_in_feed_vs_record_truth','missing_from_feed']+(['baseline_compare'] if n=='rubric' else [])},indent=1))"
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 --gate toolu_01KbqC66KZMU4hN5Ah4e3ux1 (keyed ticket)
