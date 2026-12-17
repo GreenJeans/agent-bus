@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-f6e11a762337",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+    "turnId": "2c976643-cd82-4d30-b817-7e055127f866",
+    "gateId": "toolu_018maU8A4fzkx8SNm4WnGHRn",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "ls tests/live; grep -rl \"playwright\" --include=*.json --include=*.mjs --include=*.md . 2>/dev/null | grep -v node_modules | head; ls tools/event-feed/harness; sed -n 1,80p tools/event-feed/README.md; cd ../inputs; for n in 13 14 23 24 36 37; do sed -n \"$((n+1))p\" obsleg-01.feed.jsonl; done | cut -c1-900",
+  "escalated_at": "2026-12-17T14:46:04.144Z",
+  "due": "2026-12-17T14:51:04.144Z",
+  "fired_at": "2026-12-17T14:51:04.819Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_018maU8A4fzkx8SNm4WnGHRn (tool-confirmation) on ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 turn 2c976643-cd82-4d30-b817-7e055127f866. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-f6e11a762337 --by <hand>. command: ls tests/live; grep -rl \"playwright\" --include=*.json --include=*.mjs --include=*.md . 2>/dev/null | grep -v node_modules | head; ls tools/event-feed/harness; sed -n 1,80p tools/event-feed/README.md; ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
