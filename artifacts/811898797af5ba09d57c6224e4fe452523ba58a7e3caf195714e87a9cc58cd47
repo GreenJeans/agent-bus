@@ -1,0 +1,36 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_01X47qp8qzmsFGvSYRG8DYm2 (tool-confirmation) on ahp-session:/39029510-4577-473a-9631-a5f131f1d687 turn fa9ecf6c-0533-4978-bfc1-e9b3a82a688c. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-ebb6b8318eee --by <hand>. command: {\n  \"limit\": 10\n}",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gx-ebb6b8318eee",
+  "effect": "card",
+  "exception_type": "gate",
+  "escalated_at": "2026-12-17T05:47:08.166Z",
+  "due": "2026-12-17T06:17:08.166Z",
+  "fired_at": "2026-12-17T06:17:08.729Z",
+  "ack": null,
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/39029510-4577-473a-9631-a5f131f1d687",
+    "turnId": "fa9ecf6c-0533-4978-bfc1-e9b3a82a688c",
+    "gateId": "toolu_01X47qp8qzmsFGvSYRG8DYm2",
+    "kind": "tool-confirmation"
+  },
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-ebb6b8318eee --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/39029510-4577-473a-9631-a5f131f1d687"
+    }
+  ]
+}
