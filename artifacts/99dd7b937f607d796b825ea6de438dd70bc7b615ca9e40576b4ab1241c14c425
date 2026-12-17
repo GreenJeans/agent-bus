@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-f93fdb21c55d",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01CyuXxGDwWtHsB9SYj8wPzV",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "grep -n -E '^def |^[A-Z_]+ =' traceview/tests/tv_fixtures.py traceview/tests/tv15_docs.py; sed -n 1,40p traceview/tests/test_ahp_client.py | grep -n -E 'import|def cfg|AHP' ; python3 -c \"\nimport json;d=json.load(open('traceview/tests/fixtures/ahp/seat-registry.json'));print([ (s['id'],s.get('state'),bool(s.get('pendingWake'))) for s in d['seats']])\"; cat traceview/tests/fixtures/ahp/config.json | head -40",
+  "gate_text_truncated": false,
+  "command_shape": "grep -n -E '^def |^[A-Z_]+ =' traceview/tests/tv_fixtures.py traceview/tests/tv15_docs.py; sed -n 1,40p traceview/tests/test_ahp_client.py | grep -n -E 'import|def cfg|AHP' ; python3 -c \"\nimport json;d=json.load(open('traceview/tests/fixtures/ahp/seat-registry.json'));print([ (s['id'],s.get('state'),bool(s.get('pendingWake'))) for s in d['seats']])\"; cat traceview/tests/fixtures/ahp/config.json | head -40",
+  "escalated_at": "2026-12-16T23:19:03.885Z",
+  "due": "2026-12-16T23:19:06.822Z",
+  "fired_at": "2026-12-16T23:19:06.826Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01CyuXxGDwWtHsB9SYj8wPzV (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T23:19:03.885Z (2s ago). why uncovered: forbidden: python3 -c. exact gate text:\ngrep -n -E '^def |^[A-Z_]+ =' traceview/tests/tv_fixtures.py traceview/tests/tv15_docs.py; sed -n 1,40p traceview/tests/test_ahp_client.py | grep -n -E 'import|def cfg|AHP' ; python3 -c \"\nimport json;d=json.load(open('traceview/tests/fixtures/ahp/seat-registry.json'));print([ (s['id'],s.get('state'),bool(s.get('pendingWake'))) for s in d['seats']])\"; cat traceview/tests/fixtures/ahp/config.json | head -40\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01CyuXxGDwWtHsB9SYj8wPzV (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
