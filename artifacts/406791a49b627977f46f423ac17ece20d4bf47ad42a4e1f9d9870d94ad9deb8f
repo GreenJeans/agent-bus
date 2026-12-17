@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-696b3d8eb618",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_0127GLzu1kqHnBSgkSgqsxXR",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "5a2259a5-6653-4bed-a7dd-9e0083b25b49"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: names()",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tt/agent-mesh && names() { git grep -hoE \"^\\s*test\\((\\\"[^\\\"]*\\\"|'[^']*'|\\`[^\\`]*\\`)\" $1 -- 'mcp-servers/agent-mesh/tests/*.test.mjs' 'tests/*.test.mjs' | sed 's/^\\s*//' | sort; }; for r in 50d2912 7c88d5e; do echo \"$r missing in merged: $(comm -23 <(names $r) <(names 22a7232) | wc -l)\"; done; git diff 7c88d5e 22a7232 --stat -- mcp-servers README.md reference tests | tail -1; git diff 50d2912 22a7232 --stat -- traceview tools | tail -1; grep -n \"outcome', 'timing'\\|outcome\\\", \\\"timing\\\"\\|'outcome',\\s*'timing'\" mcp-servers/agent-mesh/tests/room-instantiator.test.mjs",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tt/agent-mesh && names() { git grep -hoE \"^\\s*test\\((\\\"[^\\\"]*\\\"|'[^']*'|\\`[^\\`]*\\`)\" $1 -- 'mcp-servers/agent-mesh/tests/*.test.mjs' 'tests/*.test.mjs' | sed 's/^\\s*//' | sort; }; for r in 50d2912 7c88d5e; do echo \"$r missing in merged: $(comm -23 <(names $r) <(names 22a7232) | wc -l)\"; done; git diff 7c88d5e 22a7232 --stat -- mcp-servers README.md reference tests | tail -1; git diff 50d2912 22a7232 --stat -- traceview tools | tail -1; grep -n \"outcome', 'timing'\\|outcome\\\", \\\"timing\\\"\\|'outcome',\\s*'timing'\" mcp-servers/agent-mesh/tests/room-instantiator.test.mjs",
+  "escalated_at": "2026-12-16T22:34:58.497Z",
+  "due": "2026-12-16T22:34:59.994Z",
+  "fired_at": "2026-12-16T22:34:59.996Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253 gate toolu_0127GLzu1kqHnBSgkSgqsxXR (tool-confirmation) turn 5a2259a5-6653-4bed-a7dd-9e0083b25b49. opened 2026-12-16T22:34:58.497Z (1s ago). why uncovered: command not in envelope: names(). exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/merge-lane-tt/agent-mesh && names() { git grep -hoE \"^\\s*test\\((\\\"[^\\\"]*\\\"|'[^']*'|\\`[^\\`]*\\`)\" $1 -- 'mcp-servers/agent-mesh/tests/*.test.mjs' 'tests/*.test.mjs' | sed 's/^\\s*//' | sort; }; for r in 50d2912 7c88d5e; do echo \"$r missing in merged: $(comm -23 <(names $r) <(names 22a7232) | wc -l)\"; done; git diff 7c88d5e 22a7232 --stat -- mcp-servers README.md reference tests | tail -1; git diff 50d2912 22a7232 --stat -- traceview tools | tail -1; grep -n \"outcome', 'timing'\\|outcome\\\", \\\"timing\\\"\\|'outcome',\\s*'timing'\" mcp-servers/agent-mesh/tests/room-instantiator.test.mjs\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253 --gate toolu_0127GLzu1kqHnBSgkSgqsxXR (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
