@@ -1,0 +1,19 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 gate toolu_01G6P86jpU2vEegMZ6qKSSrd (tool-confirmation) turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. opened 2026-12-17T08:12:37.412Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/work/convene-records. exact gate text:
+cd ~/ahpd-spike/work/convene-records && python3 - <<'EOF'
+import json,os,glob,statistics
+from datetime import datetime
+def p(s): return datetime.fromisoformat(s.replace('Z','+00:00')).timestamp()
+ds=[]
+for f in sorted(glob.glob('*/convene-record.json')):
+    r=json.load(open(f))
+    t=r.get('timing') or {}
+    rows=t.get('turns',[])
+    print(f, r['state'], 'timing' in r, len(rows), len(r.get('turns',[])), os.path.exists(os.path.dirname(f)+'/convening-spec.json'))
+    for x in rows:
+        if x.get('dispatched_at') and x.get('landed_at'):
+            ds.append(p(x['landed_at'])-p(x['dispatched_at']))
+            print('   ',x['turn_id'],x.get('round'),round(ds[-1],1))
+        else: print('   ',x['turn_id'],x.get('round'),'OPEN')
+ds.sort();print(len(ds),statistics.median(ds))
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_01G6P86jpU2vEegMZ6qKSSrd (keyed ticket)
