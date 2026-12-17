@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-1110a2248adc",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01AQwtQF1LHMfcXv35qNzBxU",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "aa3a25b7-8e8c-404e-a5ee-8cbe0991e026"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/repos/",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "shasum -a 256 ~/ahpd-spike/work/queue-impl/QUEUE-BRIEF.md ~/ahpd-spike/work/convene-records/room-20261216-queue-01/turns/BRIEF.md; for d in ~/repos/*/ ~/ahpd-spike/work/*/ ~/ahpd-spike/work/*/*/; do [ -d \"$d/.git\" ] && echo \"$d $(git -C $d remote get-url origin 2>/dev/null)\"; done 2>/dev/null | grep -i \"platform\\|panel\" | head",
+  "gate_text_truncated": false,
+  "command_shape": "shasum -a 256 ~/ahpd-spike/work/queue-impl/QUEUE-BRIEF.md ~/ahpd-spike/work/convene-records/room-20261216-queue-01/turns/BRIEF.md; for d in ~/repos/*/ ~/ahpd-spike/work/*/ ~/ahpd-spike/work/*/*/; do [ -d \"$d/.git\" ] && echo \"$d $(git -C $d remote get-url origin 2>/dev/null)\"; done 2>/dev/null | grep -i \"platform\\|panel\" | head",
+  "escalated_at": "2026-12-17T04:56:03.515Z",
+  "due": "2026-12-17T04:56:05.345Z",
+  "fired_at": "2026-12-17T04:56:05.346Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a gate toolu_01AQwtQF1LHMfcXv35qNzBxU (tool-confirmation) turn aa3a25b7-8e8c-404e-a5ee-8cbe0991e026. opened 2026-12-17T04:56:03.515Z (1s ago). why uncovered: path outside workdir: ~/repos/. exact gate text:\nshasum -a 256 ~/ahpd-spike/work/queue-impl/QUEUE-BRIEF.md ~/ahpd-spike/work/convene-records/room-20261216-queue-01/turns/BRIEF.md; for d in ~/repos/*/ ~/ahpd-spike/work/*/ ~/ahpd-spike/work/*/*/; do [ -d \"$d/.git\" ] && echo \"$d $(git -C $d remote get-url origin 2>/dev/null)\"; done 2>/dev/null | grep -i \"platform\\|panel\" | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a --gate toolu_01AQwtQF1LHMfcXv35qNzBxU (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01AQwtQF1LHMfcXv35qNzBxU",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a --gate toolu_01AQwtQF1LHMfcXv35qNzBxU"
+    }
+  ]
+}
