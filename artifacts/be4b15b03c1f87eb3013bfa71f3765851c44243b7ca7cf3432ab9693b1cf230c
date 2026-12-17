@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-52036169ede8",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01QvGhFgs93cT7qsyFFSmMdC",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g1; python3 - <<'EOF'\nimport json\np='xdg/ahpd/config.json'; c=json.load(open(p))\nfor pl in c['plugins']:\n    if isinstance(pl,dict) and pl['name'].endswith('/@ahpd/bot'): pl['grants']=['computer:write']\njson.dump(c,open(p,'w'),indent=2)\nEOF\ngrep -n -B2 -A3 '\"grants\"' xdg/ahpd/config.json; kill $(lsof -t -nP -iTCP:9193 -sTCP:LISTEN); sleep 4; lsof -nP -iTCP:9193 -sTCP:LISTEN || echo stopped; export PATH=/usr/local/bin:$PATH; docker ps --filter label=ahpd.computer=1 --format '{{.Names}} {{.Status}} {{.Label \"ahpd.keeper\"}}'",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g1; python3 - <<'EOF'\nimport json\np='xdg/ahpd/config.json'; c=json.load(open(p))\nfor pl in c['plugins']:\n    if isinstance(pl,dict) and pl['name'].endswith('/@ahpd/bot'): pl['grants']=['computer:write']\njson.dump(c,open(p,'w'),indent=2)\nEOF\ngrep -n -B2 -A3 '\"grants\"' xdg/ahpd/config.json; kill $(lsof -t -nP -iTCP:9193 -sTCP:LISTEN); sleep 4; lsof -nP -iTCP:9193 -sTCP:LISTEN || echo stopped; export PATH=/usr/local/bin:$PATH; docker ps --filter label=ahpd.computer=1 --format '{{.Names}} {{.Status}} {{.Label \"ahpd.keeper\"}}'",
+  "escalated_at": "2026-12-16T22:27:51.036Z",
+  "due": "2026-12-16T22:27:52.791Z",
+  "fired_at": "2026-12-16T22:27:52.793Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01QvGhFgs93cT7qsyFFSmMdC (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T22:27:51.036Z (1s ago). why uncovered: command substitution. exact gate text:\ncd ~/ahpd-spike/g1; python3 - <<'EOF'\nimport json\np='xdg/ahpd/config.json'; c=json.load(open(p))\nfor pl in c['plugins']:\n    if isinstance(pl,dict) and pl['name'].endswith('/@ahpd/bot'): pl['grants']=['computer:write']\njson.dump(c,open(p,'w'),indent=2)\nEOF\ngrep -n -B2 -A3 '\"grants\"' xdg/ahpd/config.json; kill $(lsof -t -nP -iTCP:9193 -sTCP:LISTEN); sleep 4; lsof -nP -iTCP:9193 -sTCP:LISTEN || echo stopped; export PATH=/usr/local/bin:$PATH; docker ps --filter label=ahpd.computer=1 --format '{{.Names}} {{.Status}} {{.Label \"ahpd.keeper\"}}'\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01QvGhFgs93cT7qsyFFSmMdC (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
