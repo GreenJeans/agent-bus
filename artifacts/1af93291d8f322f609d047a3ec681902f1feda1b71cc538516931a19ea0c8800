@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-63b0b0006dc2",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b",
+    "gateId": "toolu_011k17RzhRiEL1GERCZjd6tT",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/gate-sitter && sed -n 36,66p gate_sitter.py; sed -n 433,460p gate_sitter.py; diff <(sed -n 1,2000p gate_sitter.py.bak-20261217-fleetread) gate_sitter.py | head -5; ls *.py *.bak* | head -30",
+  "escalated_at": "2026-12-17T16:23:57.002Z",
+  "due": "2026-12-17T16:23:57.002Z",
+  "fired_at": "2026-12-17T16:23:57.225Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_011k17RzhRiEL1GERCZjd6tT (tool-confirmation) on ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-63b0b0006dc2 --by <hand>. command: cd ~/ahpd-spike/work/gate-sitter && sed -n 36,66p gate_sitter.py; sed -n 433,460p gate_sitter.py; diff <(sed -n 1,2000p gate_sitter.py.bak-20261217-fleetread) gate_sitter.py | head -5; ls *.py *.bak* ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
