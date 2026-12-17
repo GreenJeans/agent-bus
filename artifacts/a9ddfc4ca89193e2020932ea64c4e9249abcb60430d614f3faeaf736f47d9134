@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_01TWB4dXxVZNHXGLKZUjHb12 (tool-confirmation) turn f6294024-e2a6-4736-b625-f5f6cdad175f. opened 2026-12-17T01:50:00.564Z (3s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/work && ls -la traceview-truth-fix/; python3 -c \"\nimport json;d=json.load(open('traceview-truth-fix/snapshot-2026-12-15-2219.json'))\nprint(d.get('generated_at'), [ (s.get('name'), s.get('paths')) for s in d['sources']][:12])\nfor r in d['entities']:\n  if r['entity'] in ('kit-foundation-cont','d0016-exhibit2','merge-lane-round4','merge-lane-round2','flint') or r['state'] in('BLOCKED','DONE-UNCLOSED','CAPPED'):\n    print(r['kind'],r['entity'],r['state'],r['state_detail'],r['sources'])\n\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01TWB4dXxVZNHXGLKZUjHb12 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-abf3873f3e64",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T01:50:00.564Z",
+  "due": "2026-12-17T01:50:03.772Z",
+  "fired_at": "2026-12-17T01:50:03.773Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01TWB4dXxVZNHXGLKZUjHb12",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f6294024-e2a6-4736-b625-f5f6cdad175f"
+  },
+  "question": "Answer this uncovered gate? toolu_01TWB4dXxVZNHXGLKZUjHb12",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/177bed45-ba91-4648-86da-c0730b80e210"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01TWB4dXxVZNHXGLKZUjHb12"
+    }
+  ]
+}
