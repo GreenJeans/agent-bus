@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-e24845459b9c",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_019weNi3zXzX3ojcVUesFpJj",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8dc2e7b3-64d9-45c8-af99-f1ed5afab767"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "git worktree: only list is read-only",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/amend-close/agent-mesh && git worktree add -q ../base origin/main 2>&1 | tail -2; cd ../base && export PATH=/opt/homebrew/bin:$PATH TMPDIR=/Users/tylermorita/ahpd-spike/work/amend-close/tmp COPYFILE_DISABLE=1 && (cd mcp-servers/agent-mesh && npm ci --silent >/dev/null 2>&1); npm run test:server > ../base-server.log 2>&1; echo server=$?; npm run test:docs > ../base-docs.log 2>&1; echo docs=$?",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/amend-close/agent-mesh && git worktree add -q ../base origin/main 2>&1 | tail -2; cd ../base && export PATH=/opt/homebrew/bin:$PATH TMPDIR=/Users/tylermorita/ahpd-spike/work/amend-close/tmp COPYFILE_DISABLE=1 && (cd mcp-servers/agent-mesh && npm ci --silent >/dev/null 2>&1); npm run test:server > ../base-server.log 2>&1; echo server=$?; npm run test:docs > ../base-docs.log 2>&1; echo docs=$?",
+  "escalated_at": "2026-12-17T10:43:50.868Z",
+  "due": "2026-12-17T10:43:52.506Z",
+  "fired_at": "2026-12-17T10:43:52.507Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 gate toolu_019weNi3zXzX3ojcVUesFpJj (tool-confirmation) turn 8dc2e7b3-64d9-45c8-af99-f1ed5afab767. opened 2026-12-17T10:43:50.868Z (1s ago). why uncovered: git worktree: only list is read-only. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/amend-close/agent-mesh && git worktree add -q ../base origin/main 2>&1 | tail -2; cd ../base && export PATH=/opt/homebrew/bin:$PATH TMPDIR=/Users/tylermorita/ahpd-spike/work/amend-close/tmp COPYFILE_DISABLE=1 && (cd mcp-servers/agent-mesh && npm ci --silent >/dev/null 2>&1); npm run test:server > ../base-server.log 2>&1; echo server=$?; npm run test:docs > ../base-docs.log 2>&1; echo docs=$?\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 --gate toolu_019weNi3zXzX3ojcVUesFpJj (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_019weNi3zXzX3ojcVUesFpJj",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 --gate toolu_019weNi3zXzX3ojcVUesFpJj"
+    }
+  ]
+}
