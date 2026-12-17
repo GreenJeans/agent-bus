@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-a646af95e88d",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "turnId": "b648c02e-4cfd-49af-8bbd-29239ce57b8b",
+    "gateId": "toolu_01KJgBUrZmSxNNeZDSvDRfnP",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; R=/Users/tylermorita/ahpd-spike/work/convene-records; for c in $(ls $R); do [ -f $R/$c/convene-record.json ] && shasum -a 256 $R/$c/convene-record.json; done > evidence/live-shas-before.txt; node --input-type=module -e \"\nimport { tripwireCheck, roomView } from '$PWD/agent-mesh/mcp-servers/agent-mesh/dist/room-tripwire.js';\nimport fs from 'node:fs';\nconst R='$R';\nfor (const c of fs.readdirSync(R).sort()) { const v=roomView(R+'/'+c,c); if (v && v.live) console.",
+  "escalated_at": "2026-12-17T12:45:31.509Z",
+  "due": "2026-12-17T12:50:31.509Z",
+  "fired_at": "2026-12-17T12:50:31.511Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01KJgBUrZmSxNNeZDSvDRfnP (tool-confirmation) on ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-a646af95e88d --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; R=/Users/tylermorita/ahpd-spike/work/convene-records; for c in $(ls $R); do [ -f $R/$c/convene-record.json ] && shasum -a 256 $R/$c/convene-record.json; done > evi",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
