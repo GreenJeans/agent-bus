@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-0e632b2dcb32",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+    "turnId": "bdc82845-9c51-4d67-b0b2-7be546f6549a",
+    "gateId": "toolu_012Hqwu8mPMBKPPL8DB2BuVz",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/workspace/build-driver && cat index.json; echo; python3 -I -c '\nimport json,sys\nd=json.load(open(\"runs/build-bf3057cd28601e4fdd8e8386/intake.json\"))\nprint(json.dumps({k:d.get(k) for k in [\"registry_name\",\"room\",\"workdir\",\"artifact\",\"done_condition\",\"repo\",\"branch\",\"base\",\"source_branch\",\"integration\",\"outcomes\"]},indent=1)[:2500])'; echo; python3 -I -c '\nimport json\nfor l in open(\"trace.jsonl\"):\n  e=json.loads(l); print(e.get(\"at\",\"\")[:19], e.get(\"event\") or e.get(\"kind\") or e.get(\"type\"), ",
+  "escalated_at": "2026-12-16T23:54:06.015Z",
+  "due": "2026-12-16T23:54:06.015Z",
+  "fired_at": "2026-12-16T23:54:06.122Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_012Hqwu8mPMBKPPL8DB2BuVz (tool-confirmation) on ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 turn bdc82845-9c51-4d67-b0b2-7be546f6549a. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-0e632b2dcb32 --by <hand>. command: cd ~/workspace/build-driver && cat index.json; echo; python3 -I -c '\nimport json,sys\nd=json.load(open(\"runs/build-bf3057cd28601e4fdd8e8386/intake.json\"))\nprint(json.dumps({k:d.get(k) for k in [\"regist",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
