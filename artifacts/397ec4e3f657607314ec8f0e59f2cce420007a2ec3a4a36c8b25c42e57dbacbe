@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-7ed0106110b7",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Tax3NUdVRfMbH5KoTU3ng2",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6b91f679-fe6e-4576-81e8-1dff0c6712cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: tee",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-vff/logs; python3 - <<'EOF' | tee union-arithmetic.txt\nimport re\ndef names(f):\n    out=[]\n    for l in open(f,encoding='utf-8'):\n        m=re.match(r'^\\s*(\u2714|\u2716|\ufe63)\\s+(.*)$',l.rstrip('\\n'))\n        if m: out.append(re.sub(r' \\([\\d.]+m?s\\)( # .*)?$','',m.group(2)))\n    return out\nfor s in ['docs','server']:\n    b,m,g=[names(f'{t}-{s}.log') for t in ('branch-head','main-base','agent-mesh')]\n    B,M,G=set(b),set(m),set(g)\n    print(f\"{s}: branch {len(B)} + main {len(M)} - shared {len(B&M)} = union {len(B|M)}; merged {len(G)}; merged==union {G==(B|M)}; lost {len((B|M)-G)}; extra {len(G-(B|M))}; dup-names b/m/g {len(b)-len(B)}/{len(m)-len(M)}/{len(g)-len(G)}\")\n    print(f\"  branch-only ({len(B-M)}): \" + '; '.join(sorted(x[:6] for x in B-M)))\n    print(f\"  main-only ({len(M-B)}): \" + '; '.join(sorted(x[:60] for x in M-B)))\nEOF",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-vff/logs; python3 - <<'EOF' | tee union-arithmetic.txt\nimport re\ndef names(f):\n    out=[]\n    for l in open(f,encoding='utf-8'):\n        m=re.match(r'^\\s*(\u2714|\u2716|\ufe63)\\s+(.*)$',l.rstrip('\\n'))\n        if m: out.append(re.sub(r' \\([\\d.]+m?s\\)( # .*)?$','',m.group(2)))\n    return out\nfor s in ['docs','server']:\n    b,m,g=[names(f'{t}-{s}.log') for t in ('branch-head','main-base','agent-mesh')]\n    B,M,G=set(b),set(m),set(g)\n    print(f\"{s}: branch {len(B)} + main {len(M)} - shared {len(B&M)} = union {len(B|M)}; merged {len(G)}; merged==union {G==(B|M)}; lost {len((B|M)-G)}; extra {len(G-(B|M))}; dup-names b/m/g {len(b)-len(B)}/{len(m)-len(M)}/{len(g)-len(G)}\")\n    print(f\"  branch-only ({len(B-M)}): \" + '; '.join(sorted(x[:6] for x in B-M)))\n    print(f\"  main-only ({len(M-B)}): \" + '; '.join(sorted(x[:60] for x in M-B)))\nEOF",
+  "escalated_at": "2026-12-16T22:44:53.183Z",
+  "due": "2026-12-16T22:44:59.002Z",
+  "fired_at": "2026-12-16T22:44:59.003Z",
+  "age_s": 5,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/799c7636-a648-4878-84a0-261f35857237 gate toolu_01Tax3NUdVRfMbH5KoTU3ng2 (tool-confirmation) turn 6b91f679-fe6e-4576-81e8-1dff0c6712cd. opened 2026-12-16T22:44:53.183Z (5s ago). why uncovered: command not in envelope: tee. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/merge-lane-vff/logs; python3 - <<'EOF' | tee union-arithmetic.txt\nimport re\ndef names(f):\n    out=[]\n    for l in open(f,encoding='utf-8'):\n        m=re.match(r'^\\s*(\u2714|\u2716|\ufe63)\\s+(.*)$',l.rstrip('\\n'))\n        if m: out.append(re.sub(r' \\([\\d.]+m?s\\)( # .*)?$','',m.group(2)))\n    return out\nfor s in ['docs','server']:\n    b,m,g=[names(f'{t}-{s}.log') for t in ('branch-head','main-base','agent-mesh')]\n    B,M,G=set(b),set(m),set(g)\n    print(f\"{s}: branch {len(B)} + main {len(M)} - shared {len(B&M)} = union {len(B|M)}; merged {len(G)}; merged==union {G==(B|M)}; lost {len((B|M)-G)}; extra {len(G-(B|M))}; dup-names b/m/g {len(b)-len(B)}/{len(m)-len(M)}/{len(g)-len(G)}\")\n    print(f\"  branch-only ({len(B-M)}): \" + '; '.join(sorted(x[:6] for x in B-M)))\n    print(f\"  main-only ({len(M-B)}): \" + '; '.join(sorted(x[:60] for x in M-B)))\nEOF\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/799c7636-a648-4878-84a0-261f35857237 --gate toolu_01Tax3NUdVRfMbH5KoTU3ng2 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01Tax3NUdVRfMbH5KoTU3ng2",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/799c7636-a648-4878-84a0-261f35857237"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/799c7636-a648-4878-84a0-261f35857237 --gate toolu_01Tax3NUdVRfMbH5KoTU3ng2"
+    }
+  ]
+}
