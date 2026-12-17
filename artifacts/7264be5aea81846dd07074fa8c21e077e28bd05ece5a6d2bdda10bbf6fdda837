@@ -1,0 +1,13 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_01BA5fXE9UFi6ZtXXJWhmTPA (tool-confirmation) turn f6294024-e2a6-4736-b625-f5f6cdad175f. opened 2026-12-17T02:17:47.767Z (1s ago). why uncovered: path outside workdir: ~/workspace/builds. exact gate text:
+cd ~/ahpd-spike/work/tv24-fix && python3 -I -c "
+import json
+d=json.load(open('evidence/live-entities-before.json'))
+for r in d['entities']:
+  if r['entity'] in ('merge-lane-round4','merge-lane-round2','d0016-exhibit2','kit-foundation-cont'):
+    print(r['entity'],r['state'],r['state_detail'],r['also'],r['last_motion_at'],(r.get('why') or {}))
+s=json.load(open('../traceview-truth-fix/snapshot-2026-12-15-2219.json'))
+for r in s['entities']:
+  if r['entity'] in ('kit-foundation-cont','merge-lane-round2','merge-lane-round4'):
+    print('1215',r['entity'],r['state'],r['state_detail'],r['also'],r['last_motion_at'])
+"; ls ~/workspace/builds | grep -i "kit-foundation\b\|cont"
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01BA5fXE9UFi6ZtXXJWhmTPA (keyed ticket)
