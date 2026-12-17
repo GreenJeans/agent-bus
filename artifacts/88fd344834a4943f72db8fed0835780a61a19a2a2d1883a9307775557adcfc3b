@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-f916519b2544",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7",
+    "turnId": "ff17c704-8204-4c2b-b8d5-63891ea9b121",
+    "gateId": "toolu_01B6yUeBrNCe1E2Exhda9q7B",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd mcp-servers/agent-mesh; python3 - <<'EOF'\nf='src/seat-receipt.ts'\ns=open(f).read()\ns=s.replace(\"import { loadSchema, validateAgainstSchema, type WakeMode } from './seat-registry.js';\",\"import { loadSchema, validateAgainstSchema, type FunctionBinding, type WakeMode } from './seat-registry.js';\")\ns=s.replace(\"\"\"  packet?: PacketIdentity | null;\n  /** Every gate round\"\"\",\"\"\"  packet?: PacketIdentity | null;\n  /** A function instance's wake (seat-function.ts): the function, mode and tasking it wo",
+  "escalated_at": "2026-12-16T21:19:53.607Z",
+  "due": "2026-12-16T21:19:53.607Z",
+  "fired_at": "2026-12-16T21:19:53.699Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01B6yUeBrNCe1E2Exhda9q7B (tool-confirmation) on ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7 turn ff17c704-8204-4c2b-b8d5-63891ea9b121. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-f916519b2544 --by <hand>. command: cd mcp-servers/agent-mesh; python3 - <<'EOF'\nf='src/seat-receipt.ts'\ns=open(f).read()\ns=s.replace(\"import { loadSchema, validateAgainstSchema, type WakeMode } from './seat-registry.js';\",\"import { loa",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
