@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-a3a25866cfb5",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01GUNMH8E4FEfQMM7cPXYS5k",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/01df893f-e515-45e2-ae41-e119374079ce",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "9e1572fa-bb5e-4f8b-b5a9-5584dc55c0e8"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: for",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "for d in t-a-tailer t-b-receiver t-c-harness; do echo \"== $d\"; cat $d/spawn.json; echo; done; cat t-transport/standdown.txt t-transport/note.txt t-transport/kickoff.txt",
+  "gate_text_truncated": false,
+  "command_shape": "for d in t-a-tailer t-b-receiver t-c-harness; do echo \"== $d\"; cat $d/spawn.json; echo; done; cat t-transport/standdown.txt t-transport/note.txt t-transport/kickoff.txt",
+  "escalated_at": "2026-12-17T04:50:39.617Z",
+  "due": "2026-12-17T04:50:44.596Z",
+  "fired_at": "2026-12-17T04:50:44.599Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/01df893f-e515-45e2-ae41-e119374079ce",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/01df893f-e515-45e2-ae41-e119374079ce gate toolu_01GUNMH8E4FEfQMM7cPXYS5k (tool-confirmation) turn 9e1572fa-bb5e-4f8b-b5a9-5584dc55c0e8. opened 2026-12-17T04:50:39.617Z (4s ago). why uncovered: command not in envelope: for. exact gate text:\nfor d in t-a-tailer t-b-receiver t-c-harness; do echo \"== $d\"; cat $d/spawn.json; echo; done; cat t-transport/standdown.txt t-transport/note.txt t-transport/kickoff.txt\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/01df893f-e515-45e2-ae41-e119374079ce --gate toolu_01GUNMH8E4FEfQMM7cPXYS5k (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01GUNMH8E4FEfQMM7cPXYS5k",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/01df893f-e515-45e2-ae41-e119374079ce"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/01df893f-e515-45e2-ae41-e119374079ce --gate toolu_01GUNMH8E4FEfQMM7cPXYS5k"
+    }
+  ]
+}
