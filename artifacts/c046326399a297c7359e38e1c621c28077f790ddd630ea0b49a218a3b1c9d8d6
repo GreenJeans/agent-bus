@@ -1,0 +1,53 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01L3dJYAgCSEv4okmKv6qAxc (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T23:33:33.575Z (1s ago). why uncovered: command not in envelope: def. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/tv22-fix/repo && python3 - <<'EOF'
+def sub(p, a, b):
+    s=open(p).read(); assert s.count(a)==1,(p,a[:60]); s=s.replace(a,b); open(p,'w').write(s)
+sub('traceview/skin.py','''    st = r.get("stratum") or {}
+    return ('<div class="claim" data-claim="registration">%s<b>registration</b> — %s</div>'
+            '<div class="detail" data-recorded-claim>claim on record: <code>%s</code>%s</div>' % (
+                sig("registration"), _h(st.get("basis") or NR), _h(r["state"]),
+                (" " + _h(r["state_detail"])) if r.get("state_detail") else ""))''','''    st = r.get("stratum") or {}
+    also = r.get("also") or []
+    return ('<div class="claim" data-claim="registration">%s<b>registration</b> — %s</div>'
+            '<div class="detail" data-recorded-claim>claim on record: <code>%s</code>%s</div>%s' % (
+                sig("registration"), _h(st.get("basis") or NR), _h(r["state"]),
+                (" " + _h(r["state_detail"])) if r.get("state_detail") else "",
+                ('<div class="also">also on record: %s</div>' % _h("; ".join(
+                    a["state"] + ((" " + a["detail"]) if a.get("detail") else "") for a in also))) if also else ""))''')
+sub('tools/traceview-e2e/tests/truth.spec.ts','''  test('T16 F-TV-10: property sheet renders every registry axis, defaults marked, observed block separate', async ({ page }) => {
+    await openDashboard(page, P);
+    const sheet = page.locator('[data-properties-for="tern"] details[data-properties]');
+    await sheet.locator('summary').click();
+    const inv = sheet.locator('[data-block="invoked-with"]');
+    const live = sheet.locator('[data-block="observed"]');
+    await expect(inv).toBeVisible();
+    await expect(live).toBeVisible();
+    await expect(inv.locator('[data-axis]')).toHaveCount(28);
+    await expect(inv.locator('[data-axis="effort"]')).toContainText('(default)');
+    await expect(inv.locator('[data-memory-set]')).toHaveCount(2);
+    await expect(live).toContainText('WAITING-GATE');
+    // F-TV-12: tern sits in no convened room; seat->agent links are T18's (and Python TV12-9's).
+    await expect(live).toContainText('room participations');''','''  test('T16 F-TV-10: property sheet renders every registry axis, defaults marked, observed block separate', async ({ page, request }) => {
+    // F-TV-22 item 2 (pin update): the served fixture runs on a real clock, so tern's fixed-time evidence
+    // (a wake parked on a gate) is past the motion window and tern is a REGISTRATION: its sheet keeps
+    // every recorded axis and the evidence on record, and carries no live block. An instantiation keeps
+    // the observed block (Python TV22-2d / R-series pin both halves).
+    const tern = (await apiDoc(request, P)).entities.find((r) => r.kind === 'agent' && r.entity === 'tern')!;
+    const registration = (tern.stratum as { tier: string }).tier === 'registration';
+    await openDashboard(page, P);
+    const sheet = page.locator('[data-properties-for="tern"] details[data-properties]');
+    await sheet.locator('summary').click();
+    const inv = sheet.locator('[data-block="invoked-with"]');
+    const live = sheet.locator(registration ? '[data-block="evidence"]' : '[data-block="observed"]');
+    await expect(inv).toBeVisible();
+    await expect(live).toBeVisible();
+    if (registration) await expect(sheet.locator('[data-block="observed"]')).toHaveCount(0);
+    await expect(inv.locator('[data-axis]')).toHaveCount(28);
+    await expect(inv.locator('[data-axis="effort"]')).toContainText('(default)');
+    await expect(inv.locator('[data-memory-set]')).toHaveCount(2);
+    await expect(registration ? entityRow(page, 'tern', 'agent') : live).toContainText('WAITING-GATE');
+    // F-TV-12: tern sits in no convened room; seat->agent links are T18's (and Python TV12-9's).
+    if (!registration) await expect(live).toContainText('room participations');''')
+EOF
+cd tools/traceview-e2e && export PATH=/opt/homebrew/bin:$PATH && TRACE_VIEW_PYTHON=/usr/bin/python3 npx playwright test > ../../../evidence/playwright.log 2>&1; tail -4 ../../../evidence/playwright.log; cat evidence/console-errors.json
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01L3dJYAgCSEv4okmKv6qAxc (keyed ticket)
