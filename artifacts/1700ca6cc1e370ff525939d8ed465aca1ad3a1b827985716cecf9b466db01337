@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-d8b78b5a4a3a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01QCNQ4kGGqyarZJRck4GTgt",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6b91f679-fe6e-4576-81e8-1dff0c6712cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: for",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; L=/Users/tylermorita/ahpd-spike/work/merge-lane-vff/logs; mkdir -p $L; for t in agent-mesh main-base; do (cd /Users/tylermorita/ahpd-spike/work/merge-lane-vff/$t && npm run test:docs >$L/$t-docs.log 2>&1; echo \"docs $?\" >>$L/$t-rc; npm run test:server >$L/$t-server.log 2>&1; echo \"server $?\" >>$L/$t-rc; cd mcp-servers/agent-mesh && npx tsc -b >$L/$t-tsc.log 2>&1; echo \"tsc $?\" >>$L/$t-rc; npx eslint src >$L/$t-eslint.log 2>&1; echo \"eslint $?\" >>$L/$t-rc) & done; wait; for t in agent-mesh main-base; do echo == $t; cat $L/$t-rc; for s in docs server; do grep -E '^# (tests|suites|pass|fail|skip|todo|cancelled)' $L/$t-$s.log | tr '\\n' ' '; echo; done; done",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; L=/Users/tylermorita/ahpd-spike/work/merge-lane-vff/logs; mkdir -p $L; for t in agent-mesh main-base; do (cd /Users/tylermorita/ahpd-spike/work/merge-lane-vff/$t && npm run test:docs >$L/$t-docs.log 2>&1; echo \"docs $?\" >>$L/$t-rc; npm run test:server >$L/$t-server.log 2>&1; echo \"server $?\" >>$L/$t-rc; cd mcp-servers/agent-mesh && npx tsc -b >$L/$t-tsc.log 2>&1; echo \"tsc $?\" >>$L/$t-rc; npx eslint src >$L/$t-eslint.log 2>&1; echo \"eslint $?\" >>$L/$t-rc) & done; wait; for t in agent-mesh main-base; do echo == $t; cat $L/$t-rc; for s in docs server; do grep -E '^# (tests|suites|pass|fail|skip|todo|cancelled)' $L/$t-$s.log | tr '\\n' ' '; echo; done; done",
+  "escalated_at": "2026-12-16T22:21:05.655Z",
+  "due": "2026-12-16T22:21:08.671Z",
+  "fired_at": "2026-12-16T22:21:08.676Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/799c7636-a648-4878-84a0-261f35857237 gate toolu_01QCNQ4kGGqyarZJRck4GTgt (tool-confirmation) turn 6b91f679-fe6e-4576-81e8-1dff0c6712cd. opened 2026-12-16T22:21:05.655Z (3s ago). why uncovered: command not in envelope: for. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; L=/Users/tylermorita/ahpd-spike/work/merge-lane-vff/logs; mkdir -p $L; for t in agent-mesh main-base; do (cd /Users/tylermorita/ahpd-spike/work/merge-lane-vff/$t && npm run test:docs >$L/$t-docs.log 2>&1; echo \"docs $?\" >>$L/$t-rc; npm run test:server >$L/$t-server.log 2>&1; echo \"server $?\" >>$L/$t-rc; cd mcp-servers/agent-mesh && npx tsc -b >$L/$t-tsc.log 2>&1; echo \"tsc $?\" >>$L/$t-rc; npx eslint src >$L/$t-eslint.log 2>&1; echo \"eslint $?\" >>$L/$t-rc) & done; wait; for t in agent-mesh main-base; do echo == $t; cat $L/$t-rc; for s in docs server; do grep -E '^# (tests|suites|pass|fail|skip|todo|cancelled)' $L/$t-$s.log | tr '\\n' ' '; echo; done; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/799c7636-a648-4878-84a0-261f35857237 --gate toolu_01QCNQ4kGGqyarZJRck4GTgt (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01QCNQ4kGGqyarZJRck4GTgt",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/799c7636-a648-4878-84a0-261f35857237"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/799c7636-a648-4878-84a0-261f35857237 --gate toolu_01QCNQ4kGGqyarZJRck4GTgt"
+    }
+  ]
+}
