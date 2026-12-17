@@ -1,0 +1,8 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_013jqjFSioxmHyokGazBqwRB (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T16:28:02.352Z (1s ago). why uncovered: command not in envelope: file_path":. exact gate text:
+{
+  "file_path": "/Users/tylermorita/repos/cb-seats-live-convenings/convenings-collector.py",
+  "old_string": "        st[\"read_status\"] = {\"ok\": False, \"error\": err, \"read_at\": iso(now),\n                             \"last_ok_at\": prs.get(\"last_ok_at\") if prs.get(\"ok\") is not False\n                             else prs.get(\"last_ok_at\"),\n                             \"consecutive_failures\": fails, \"failing_since\": streak}\n        if prs.get(\"ok\"):\n            st[\"read_status\"][\"last_ok_at\"] = prs.get(\"read_at\")\n        st[\"convenings\"] = []   # never serve a stale convening as live",
+  "new_string": "        last_ok = prs.get(\"read_at\") if prs.get(\"ok\") else prs.get(\"last_ok_at\")\n        st[\"read_status\"] = {\"ok\": False, \"error\": err, \"read_at\": iso(now),\n                             \"last_ok_at\": last_ok,\n                             \"consecutive_failures\": fails, \"failing_since\": streak}\n        st[\"convenings\"] = []   # never serve a stale convening as live",
+  "replace_all": false
+}
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_013jqjFSioxmHyokGazBqwRB (keyed ticket)
