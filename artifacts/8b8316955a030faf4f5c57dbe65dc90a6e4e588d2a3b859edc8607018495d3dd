@@ -1,0 +1,10 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 gate toolu_014JWcNuWmhdbGvgAkstdZsP (tool-confirmation) turn cbd38a1d-442c-4fb5-a3b8-835fd141af03. opened 2026-12-17T15:35:26.057Z (1s ago). why uncovered: command not in envelope: (args[0]. exact gate text:
+export PATH=/opt/homebrew/bin:$PATH COPYFILE_DISABLE=1; python3 - <<'EOF'
+p='tests/seat-host.test.mjs'
+s=open(p).read()
+s=s.replace("if (args[0] === 'send') host.die();","if (args[0] === 'send' && !args.includes('--dry-run')) host.die();")
+s=s.replace("  const r = await wake(w.env, p, 'keel', 'routine');\n  assert.notEqual(r.kind, 'filed');\n","  await assert.rejects(wake(w.env, p, 'keel', 'routine'), /returned no keyed v1\\. ticket.*refusing to send an unkeyed ticket/);\n")
+open(p,'w').write(s)
+EOF
+node --test tests/seat-host.test.mjs 2>&1 | grep -E "^✖|^# (tests|pass|fail)"; grep -n "SH-12" -A22 tests/seat-host.test.mjs | head -40
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 --gate toolu_014JWcNuWmhdbGvgAkstdZsP (keyed ticket)
