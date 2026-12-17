@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-0140a8eb1035",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "turnId": "5c53f1f2-c35e-4cd0-b3a0-0c392197622e",
+    "gateId": "toolu_01VUKg7ugRS6ZE6nQS5Dvxks",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\ndef rep(p, old, new, n=1):\n    s=open(p).read(); assert s.count(old)==n,(p,old,s.count(old)); s=s.replace(old,new); open(p,'w').write(s)\nP='traceview/panelcontrol.py'\nrep(P,'import urllib.error\\n','import urllib.error\\nimport urllib.parse\\n')\nrep(P,'''GATE_ANSWER_ROUTE = \"/api/v1/actions/gate-answer\"\n''','''GATE_ANSWER_ROUTE = \"/api/v1/actions/gate-answer\"\n# The render's form is script-free, so a click posts urlencoded. The alias (only)\n# accepts that, from a same-origin page o",
+  "escalated_at": "2026-12-16T23:28:36.929Z",
+  "due": "2026-12-16T23:28:36.929Z",
+  "fired_at": "2026-12-16T23:28:37.043Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01VUKg7ugRS6ZE6nQS5Dvxks (tool-confirmation) on ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 turn 5c53f1f2-c35e-4cd0-b3a0-0c392197622e. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-0140a8eb1035 --by <hand>. command: python3 - <<'EOF'\ndef rep(p, old, new, n=1):\n    s=open(p).read(); assert s.count(old)==n,(p,old,s.count(old)); s=s.replace(old,new); open(p,'w').write(s)\nP='traceview/panelcontrol.py'\nrep(P,'import u",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
