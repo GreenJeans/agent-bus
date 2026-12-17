@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-6756c27cfb0a",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+    "turnId": "bcd87c0c-2ec6-4210-b32d-dfde95b8bc88",
+    "gateId": "toolu_01XcidfwA6kzUPDKqhMhSEPn",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/b3o2-bridge/agent-mesh/lanes/langgraph && python3 - <<'EOF'\np='lg_lane/park_bridge.py'\ns=open(p).read()\ns=s.replace('''def remote_read(remote, reader, wm, timeout=90):\n    \"\"\"-> (doc, error). One mac-ssh call; any failure is `unreachable`, never an exception.\"\"\"\n    remote_argv = shlex.split(remote)\n    cmd = \"%s spool-read --offset %d%s\" % (reader, int(wm.get(\"offset\") or 0),''','''def remote_read(remote, reader, wm, timeout=90, reader_args=\"\"):\n    \"\"\"-> (doc, error). One ",
+  "escalated_at": "2026-12-17T07:02:26.926Z",
+  "due": "2026-12-17T07:07:26.926Z",
+  "fired_at": "2026-12-17T07:07:27.467Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01XcidfwA6kzUPDKqhMhSEPn (tool-confirmation) on ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd turn bcd87c0c-2ec6-4210-b32d-dfde95b8bc88. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-6756c27cfb0a --by <hand>. command: cd ~/ahpd-spike/work/b3o2-bridge/agent-mesh/lanes/langgraph && python3 - <<'EOF'\np='lg_lane/park_bridge.py'\ns=open(p).read()\ns=s.replace('''def remote_read(remote, reader, wm, timeout=90):\n    \"\"\"-> (",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
