@@ -1,0 +1,52 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 gate toolu_014kVUbxKzVje7NBPxJXzjoe (tool-confirmation) turn e4a32c27-52d2-4314-b7c1-6da241636699. opened 2026-12-16T20:57:11.379Z (3s ago). why uncovered: command not in envelope: tails. exact gate text:
+cd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'
+p='traceview/skin.py'
+s=open(p).read()
+old='''    tails = "" if hist else "".join(tail_html(p, ctx) for p in sess if p.get("follow") != "history")'''
+new='''    tails = "" if hist else "".join(tail_html(p, ctx) for p in sess if p.get("follow") != "history")
+    # The row's activity feed (newest first, event times + ages). Agents carry
+    # it on their property sheet and rooms in their record panel; every other
+    # row with activity carries it here, so no activity is left without a feed.
+    feed = "" if (r.get("properties") or r.get("room") or not r.get("activity")) else (
+        '<section data-activity-feed><b>Activity, newest first</b>%s</section>' % activity_html(r, ctx))'''
+assert old in s; s=s.replace(old,new)
+old='''                "".join(_ahp_session(p) for p in sess)))'''
+new='''                feed + "".join(_ahp_session(p) for p in sess)))'''
+assert old in s; s=s.replace(old,new)
+open(p,'w').write(s)
+
+p='traceview/tests/test_tv15_render.py'
+s=open(p).read()
+old='''class Existence(unittest.TestCase):'''
+new='''class ActivityFeed(unittest.TestCase):
+    def test_R33_every_row_with_activity_has_a_newest_first_feed_with_ages(self):
+        doc = D.base_doc()
+        page = cli.render_html(doc)
+        now = model.parse_ts(doc["generated_at"])
+        for r in doc["entities"]:
+            if not r["activity"]:
+                continue
+            if r.get("properties"):
+                where = re.search(r'<tr class="sub" data-properties-for="%s">.*?</tr>' % re.escape(r["entity"]), page, re.S)
+            elif r.get("room"):
+                where = re.search(r'<tr class="sub" data-room-for="%s">.*?data-activity>.*?</p>' % re.escape(r["entity"]),
+                                  page, re.S)
+            else:
+                where = re.search(r'<tr class="sub" data-ahp-for="%s">.*?<section data-activity-feed>(.*?)</section>'
+                                  % re.escape(r["entity"]), page, re.S)
+            self.assertIsNotNone(where, r["entity"])
+            stamps = re.findall(r'<li data-activity-type="[^"]+">([^<]+?)(?: <span class="kind">\\((\\S+) ago\\)</span>)?\\s',
+                                where.group(0))
+            ats = [a for a, _ in stamps if a != "time"]
+            self.assertEqual(ats, sorted(ats, reverse=True), r["entity"])  # newest first
+            for at, age in stamps:
+                if at != "time":
+                    self.assertEqual(age, skin.fmt_age(int((now - model.parse_ts(at)).total_seconds())), (r["entity"], at))
+
+
+class Existence(unittest.TestCase):'''
+assert old in s; s=s.replace(old,new)
+open(p,'w').write(s)
+EOF
+python3 -m unittest discover -s traceview/tests 2>&1 | tail -4
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_014kVUbxKzVje7NBPxJXzjoe (keyed ticket)
