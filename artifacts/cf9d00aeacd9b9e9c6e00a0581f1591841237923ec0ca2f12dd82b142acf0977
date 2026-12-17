@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-9a55a5f6beeb",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01BmdrxxuMLZAjAi1v5em2q8",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f6294024-e2a6-4736-b625-f5f6cdad175f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv24-fix/agent-mesh && git add -A traceview && git -c user.name=\"$(git log -1 --format=%an cc3180d)\" -c user.email=\"$(git log -1 --format=%ae cc3180d)\" commit -q -F - <<'EOF'\nF-TV-24: the Held premise pass (fault claims consult the terminal computation)\n\nFix 1  builds + seat run-state: dead_turn / blocked_on -> BLOCKED only while the\n       record is open (not closed, not stopped); a closed record's dead_turn\n       rides its CLOSED history detail (\"dead-turn on record\").\nFix 2  stopped AND reported=True resolves to CLOSED history; an unreported (or\n       reported-missing) stop stays DONE-UNCLOSED stop-report.\nFix 3  session error (sessions + ahp unowned sessions): BLOCKED while fresh;\n       newest motion past the motion window (agents_motion_window_s /\n       AGENT_MOTION_WINDOW_S, now passed to derive_row) -> CLOSED closed-error.\nFix 4  Now Held excludes registrations; Now counts them with the registrations.\n\nNon-goal pinned: kit-foundation-cont (closed, reported False) stays in Held as\nDONE-UNCLOSED. New pins: traceview/tests/test_tv24_held_premise.py (17) over\nfixtures/tv24 exhibit records. Pin changes forced by fix 3: AH15, AH9, and the\nregenerated tv15 gate-contract-doc fixture (Antigravity's aged error).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2 && git -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" push -u github build/tv24-held-premise 2>&1 | tail -3 && git -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" ls-remote github refs/heads/build/tv24-held-premise; git rev-parse HEAD; git worktree remove --force /tmp/tv24-base",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv24-fix/agent-mesh && git add -A traceview && git -c user.name=\"$(git log -1 --format=%an cc3180d)\" -c user.email=\"$(git log -1 --format=%ae cc3180d)\" commit -q -F - <<'EOF'\nF-TV-24: the Held premise pass (fault claims consult the terminal computation)\n\nFix 1  builds + seat run-state: dead_turn / blocked_on -> BLOCKED only while the\n       record is open (not closed, not stopped); a closed record's dead_turn\n       rides its CLOSED history detail (\"dead-turn on record\").\nFix 2  stopped AND reported=True resolves to CLOSED history; an unreported (or\n       reported-missing) stop stays DONE-UNCLOSED stop-report.\nFix 3  session error (sessions + ahp unowned sessions): BLOCKED while fresh;\n       newest motion past the motion window (agents_motion_window_s /\n       AGENT_MOTION_WINDOW_S, now passed to derive_row) -> CLOSED closed-error.\nFix 4  Now Held excludes registrations; Now counts them with the registrations.\n\nNon-goal pinned: kit-foundation-cont (closed, reported False) stays in Held as\nDONE-UNCLOSED. New pins: traceview/tests/test_tv24_held_premise.py (17) over\nfixtures/tv24 exhibit records. Pin changes forced by fix 3: AH15, AH9, and the\nregenerated tv15 gate-contract-doc fixture (Antigravity's aged error).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2 && git -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" push -u github build/tv24-held-premise 2>&1 | tail -3 && git -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" ls-remote github refs/heads/build/tv24-held-premise; git rev-parse HEAD; git worktree remove --force /tmp/tv24-base",
+  "escalated_at": "2026-12-17T03:00:11.666Z",
+  "due": "2026-12-17T03:00:13.292Z",
+  "fired_at": "2026-12-17T03:00:13.294Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_01BmdrxxuMLZAjAi1v5em2q8 (tool-confirmation) turn f6294024-e2a6-4736-b625-f5f6cdad175f. opened 2026-12-17T03:00:11.666Z (1s ago). why uncovered: forbidden: ssh. exact gate text:\ncd ~/ahpd-spike/work/tv24-fix/agent-mesh && git add -A traceview && git -c user.name=\"$(git log -1 --format=%an cc3180d)\" -c user.email=\"$(git log -1 --format=%ae cc3180d)\" commit -q -F - <<'EOF'\nF-TV-24: the Held premise pass (fault claims consult the terminal computation)\n\nFix 1  builds + seat run-state: dead_turn / blocked_on -> BLOCKED only while the\n       record is open (not closed, not stopped); a closed record's dead_turn\n       rides its CLOSED history detail (\"dead-turn on record\").\nFix 2  stopped AND reported=True resolves to CLOSED history; an unreported (or\n       reported-missing) stop stays DONE-UNCLOSED stop-report.\nFix 3  session error (sessions + ahp unowned sessions): BLOCKED while fresh;\n       newest motion past the motion window (agents_motion_window_s /\n       AGENT_MOTION_WINDOW_S, now passed to derive_row) -> CLOSED closed-error.\nFix 4  Now Held excludes registrations; Now counts them with the registrations.\n\nNon-goal pinned: kit-foundation-cont (closed, reported False) stays in Held as\nDONE-UNCLOSED. New pins: traceview/tests/test_tv24_held_premise.py (17) over\nfixtures/tv24 exhibit records. Pin changes forced by fix 3: AH15, AH9, and the\nregenerated tv15 gate-contract-doc fixture (Antigravity's aged error).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2 && git -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" push -u github build/tv24-held-premise 2>&1 | tail -3 && git -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" ls-remote github refs/heads/build/tv24-held-premise; git rev-parse HEAD; git worktree remove --force /tmp/tv24-base\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01BmdrxxuMLZAjAi1v5em2q8 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01BmdrxxuMLZAjAi1v5em2q8",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/177bed45-ba91-4648-86da-c0730b80e210"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01BmdrxxuMLZAjAi1v5em2q8"
+    }
+  ]
+}
