@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-79197c0b2743",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01AAQZfB4HhAE7thkKQrjuyr",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; cat > dispose.mjs <<'EOF'\nimport { connect, out } from './ahp.mjs';\nconst [who, ...chs] = process.argv.slice(2);\nconst c = await connect(who);\nfor (const channel of chs) { try { out(`dispose ${channel}`, await c.call('disposeSession', { channel }, 120000)); } catch (e) { out(`dispose ${channel} ERR`, e.message); } }\nc.close(); process.exit(0);\nEOF\nnode dispose.mjs tyler ahp-session:/fd4b1759-ef27-40af-b213-495a715d25a5\nnode say.mjs tyler new:bot-chat:alpha 'Run this exact Bash command and paste its raw output verbatim, nothing else: echo \"HOST=$(hostname) ID=$(id -u):$(id -g) CCD=$CLAUDE_CONFIG_DIR HOME=$HOME PWD=$PWD\"; ls -la /ahpd; mount | grep -E \"/ahpd|/Users|/opt/ahpd\"' 900 2>&1 | tee ../evidence/alpha-t1.out | tail -40",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; cat > dispose.mjs <<'EOF'\nimport { connect, out } from './ahp.mjs';\nconst [who, ...chs] = process.argv.slice(2);\nconst c = await connect(who);\nfor (const channel of chs) { try { out(`dispose ${channel}`, await c.call('disposeSession', { channel }, 120000)); } catch (e) { out(`dispose ${channel} ERR`, e.message); } }\nc.close(); process.exit(0);\nEOF\nnode dispose.mjs tyler ahp-session:/fd4b1759-ef27-40af-b213-495a715d25a5\nnode say.mjs tyler new:bot-chat:alpha 'Run this exact Bash command and paste its raw output verbatim, nothing else: echo \"HOST=$(hostname) ID=$(id -u):$(id -g) CCD=$CLAUDE_CONFIG_DIR HOME=$HOME PWD=$PWD\"; ls -la /ahpd; mount | grep -E \"/ahpd|/Users|/opt/ahpd\"' 900 2>&1 | tee ../evidence/alpha-t1.out | tail -40",
+  "escalated_at": "2026-12-16T22:06:37.134Z",
+  "due": "2026-12-16T22:06:43.976Z",
+  "fired_at": "2026-12-16T22:06:43.981Z",
+  "age_s": 6,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01AAQZfB4HhAE7thkKQrjuyr (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T22:06:37.134Z (6s ago). why uncovered: command substitution. exact gate text:\ncd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; cat > dispose.mjs <<'EOF'\nimport { connect, out } from './ahp.mjs';\nconst [who, ...chs] = process.argv.slice(2);\nconst c = await connect(who);\nfor (const channel of chs) { try { out(`dispose ${channel}`, await c.call('disposeSession', { channel }, 120000)); } catch (e) { out(`dispose ${channel} ERR`, e.message); } }\nc.close(); process.exit(0);\nEOF\nnode dispose.mjs tyler ahp-session:/fd4b1759-ef27-40af-b213-495a715d25a5\nnode say.mjs tyler new:bot-chat:alpha 'Run this exact Bash command and paste its raw output verbatim, nothing else: echo \"HOST=$(hostname) ID=$(id -u):$(id -g) CCD=$CLAUDE_CONFIG_DIR HOME=$HOME PWD=$PWD\"; ls -la /ahpd; mount | grep -E \"/ahpd|/Users|/opt/ahpd\"' 900 2>&1 | tee ../evidence/alpha-t1.out | tail -40\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01AAQZfB4HhAE7thkKQrjuyr (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01AAQZfB4HhAE7thkKQrjuyr",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01AAQZfB4HhAE7thkKQrjuyr"
+    }
+  ]
+}
