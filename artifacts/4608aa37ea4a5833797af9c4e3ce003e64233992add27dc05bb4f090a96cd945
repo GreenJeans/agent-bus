@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-5e6b222a36f8",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+    "turnId": "bdc82845-9c51-4d67-b0b2-7be546f6549a",
+    "gateId": "toolu_019dNpMfCANANVqNixe2EDDo",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/verify-fanout && python3 -I -c '\nimport json\nc=json.load(open(\"e2e-config.json\"))\ndef walk(d,p=\"\"):\n  for k,v in d.items():\n    if isinstance(v,dict): walk(v,p+k+\".\")\n    elif any(s in k.lower() for s in (\"token\",\"key\",\"secret\")) and not k.endswith(\"_id\"): print(p+k,\"=<redacted>\")\n    else: print(p+k,\"=\",json.dumps(v)[:140])\nwalk(c)' | head -50; grep -n -iE \"build.driver|driver drove|the driver|did not push|hand|ferr\" DONE.md drive-verify-fanout.txt | head -",
+  "escalated_at": "2026-12-17T00:10:42.811Z",
+  "due": "2026-12-17T00:10:42.811Z",
+  "fired_at": "2026-12-17T00:10:42.924Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_019dNpMfCANANVqNixe2EDDo (tool-confirmation) on ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 turn bdc82845-9c51-4d67-b0b2-7be546f6549a. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-5e6b222a36f8 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/verify-fanout && python3 -I -c '\nimport json\nc=json.load(open(\"e2e-config.json\"))\ndef walk(d,p=\"\"):\n  for k,v in d.items():\n    if isinstance(v,dict): walk(v,p+k+",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
