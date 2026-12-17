@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-9ea244e8643e",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01MnhjGHmL8n5pkybCrd4MSR",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "485eb97c-34a3-4894-81ba-c1ef91d8b586"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: Merge",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "git add -A && git status --short | grep -v '^[AM] ' ; git commit -q -F - <<'EOF'\nMerge branch 'build/tv14-panel-control' (F-TV-14 panel control backend) onto main with the F-TV-15 render\n\nUnion of both sides (README, api.py, cli.py conflicts kept both). Reconcile\nbeyond union: the backend serves the F-TV-15 render's route\nPOST /api/v1/actions/gate-answer ({gate_id, session, command_hash, class})\nas an alias into the same intake as POST /api/v1/actions {verb: \"answer-gate\"}\n(panelcontrol.Guest.submit_gate_answer); tests PC31-PC35.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit branch lane/strict; git log --oneline -1; git rev-parse HEAD^1 HEAD^2",
+  "gate_text_truncated": false,
+  "command_shape": "git add -A && git status --short | grep -v '^[AM] ' ; git commit -q -F - <<'EOF'\nMerge branch 'build/tv14-panel-control' (F-TV-14 panel control backend) onto main with the F-TV-15 render\n\nUnion of both sides (README, api.py, cli.py conflicts kept both). Reconcile\nbeyond union: the backend serves the F-TV-15 render's route\nPOST /api/v1/actions/gate-answer ({gate_id, session, command_hash, class})\nas an alias into the same intake as POST /api/v1/actions {verb: \"answer-gate\"}\n(panelcontrol.Guest.submit_gate_answer); tests PC31-PC35.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit branch lane/strict; git log --oneline -1; git rev-parse HEAD^1 HEAD^2",
+  "escalated_at": "2026-12-16T22:42:23.120Z",
+  "due": "2026-12-16T22:42:24.756Z",
+  "fired_at": "2026-12-16T22:42:24.758Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_01MnhjGHmL8n5pkybCrd4MSR (tool-confirmation) turn 485eb97c-34a3-4894-81ba-c1ef91d8b586. opened 2026-12-16T22:42:23.120Z (1s ago). why uncovered: command not in envelope: Merge. exact gate text:\ngit add -A && git status --short | grep -v '^[AM] ' ; git commit -q -F - <<'EOF'\nMerge branch 'build/tv14-panel-control' (F-TV-14 panel control backend) onto main with the F-TV-15 render\n\nUnion of both sides (README, api.py, cli.py conflicts kept both). Reconcile\nbeyond union: the backend serves the F-TV-15 render's route\nPOST /api/v1/actions/gate-answer ({gate_id, session, command_hash, class})\nas an alias into the same intake as POST /api/v1/actions {verb: \"answer-gate\"}\n(panelcontrol.Guest.submit_gate_answer); tests PC31-PC35.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit branch lane/strict; git log --oneline -1; git rev-parse HEAD^1 HEAD^2\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01MnhjGHmL8n5pkybCrd4MSR (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01MnhjGHmL8n5pkybCrd4MSR",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01MnhjGHmL8n5pkybCrd4MSR"
+    }
+  ]
+}
