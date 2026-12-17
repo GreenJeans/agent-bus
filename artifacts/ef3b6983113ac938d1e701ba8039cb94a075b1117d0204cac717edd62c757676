@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-faefe871019a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01DFVMZbo64KKv3DSvYJX2hT",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f6294024-e2a6-4736-b625-f5f6cdad175f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: def",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv24-fix/agent-mesh && python3 - <<'EOF'\np='traceview/tests/test_tv24_held_premise.py'\ns=open(p).read()\ndef rep(a,b,n=1):\n    global s\n    assert s.count(a)==n,(a,s.count(a)); s=s.replace(a,b)\nrep('''        c = F.fixture_config()\n        with open''','''        with open''')\nrep('''def held_entities(page):''','''def flint_capped(test):\n    \"\"\"An availability record shaped like the live flint row (#389 marking): a cap, nothing else.\"\"\"\n    d = tempfile.mkdtemp()\n    test.addCleanup(shutil.rmtree, d)\n    p = os.path.join(d, \"seat-availability.json\")\n    with open(p, \"w\") as fh:\n        json.dump({\"version\": 1, \"updated_at\": \"2026-12-16T20:00:00Z\", \"history\": [], \"watch\": [],\n                   \"seats\": [{\"seat\": \"flint\", \"status\": \"out\", \"kind\": \"cap\", \"reset_at\": \"2026-12-19T04:05:00Z\",\n                              \"set_by\": \"tyler\", \"at\": \"2026-12-16T20:00:00Z\"}]}, fh)\n    return {\"roster\": \"dispositions.yaml\", \"availability\": p}\n\n\ndef held_entities(page):''')\nrep('''        doc = api.build_snapshot(F.config(seats={\"roster\": \"dispositions.yaml\",\n                                                 \"availability\": \"synthetic/seat-availability-flint.json\"}), now=NOW)\n''','''        doc = api.build_snapshot(F.config(seats=flint_capped(self)), now=NOW)\n''',2)\nrep('''                         seats={\"roster\": \"dispositions.yaml\",\n                                \"availability\": \"synthetic/seat-availability-flint.json\"})''','''                         seats=flint_capped(self))''')\nopen(p,'w').write(s)\nEOF\ncd traceview/tests && /opt/homebrew/bin/python3 -m unittest test_tv24_held_premise 2>&1 | tail -20",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv24-fix/agent-mesh && python3 - <<'EOF'\np='traceview/tests/test_tv24_held_premise.py'\ns=open(p).read()\ndef rep(a,b,n=1):\n    global s\n    assert s.count(a)==n,(a,s.count(a)); s=s.replace(a,b)\nrep('''        c = F.fixture_config()\n        with open''','''        with open''')\nrep('''def held_entities(page):''','''def flint_capped(test):\n    \"\"\"An availability record shaped like the live flint row (#389 marking): a cap, nothing else.\"\"\"\n    d = tempfile.mkdtemp()\n    test.addCleanup(shutil.rmtree, d)\n    p = os.path.join(d, \"seat-availability.json\")\n    with open(p, \"w\") as fh:\n        json.dump({\"version\": 1, \"updated_at\": \"2026-12-16T20:00:00Z\", \"history\": [], \"watch\": [],\n                   \"seats\": [{\"seat\": \"flint\", \"status\": \"out\", \"kind\": \"cap\", \"reset_at\": \"2026-12-19T04:05:00Z\",\n                              \"set_by\": \"tyler\", \"at\": \"2026-12-16T20:00:00Z\"}]}, fh)\n    return {\"roster\": \"dispositions.yaml\", \"availability\": p}\n\n\ndef held_entities(page):''')\nrep('''        doc = api.build_snapshot(F.config(seats={\"roster\": \"dispositions.yaml\",\n                                                 \"availability\": \"synthetic/seat-availability-flint.json\"}), now=NOW)\n''','''        doc = api.build_snapshot(F.config(seats=flint_capped(self)), now=NOW)\n''',2)\nrep('''                         seats={\"roster\": \"dispositions.yaml\",\n                                \"availability\": \"synthetic/seat-availability-flint.json\"})''','''                         seats=flint_capped(self))''')\nopen(p,'w').write(s)\nEOF\ncd traceview/tests && /opt/homebrew/bin/python3 -m unittest test_tv24_held_premise 2>&1 | tail -20",
+  "escalated_at": "2026-12-17T02:25:36.914Z",
+  "due": "2026-12-17T02:25:38.155Z",
+  "fired_at": "2026-12-17T02:25:38.158Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_01DFVMZbo64KKv3DSvYJX2hT (tool-confirmation) turn f6294024-e2a6-4736-b625-f5f6cdad175f. opened 2026-12-17T02:25:36.914Z (1s ago). why uncovered: command not in envelope: def. exact gate text:\ncd ~/ahpd-spike/work/tv24-fix/agent-mesh && python3 - <<'EOF'\np='traceview/tests/test_tv24_held_premise.py'\ns=open(p).read()\ndef rep(a,b,n=1):\n    global s\n    assert s.count(a)==n,(a,s.count(a)); s=s.replace(a,b)\nrep('''        c = F.fixture_config()\n        with open''','''        with open''')\nrep('''def held_entities(page):''','''def flint_capped(test):\n    \"\"\"An availability record shaped like the live flint row (#389 marking): a cap, nothing else.\"\"\"\n    d = tempfile.mkdtemp()\n    test.addCleanup(shutil.rmtree, d)\n    p = os.path.join(d, \"seat-availability.json\")\n    with open(p, \"w\") as fh:\n        json.dump({\"version\": 1, \"updated_at\": \"2026-12-16T20:00:00Z\", \"history\": [], \"watch\": [],\n                   \"seats\": [{\"seat\": \"flint\", \"status\": \"out\", \"kind\": \"cap\", \"reset_at\": \"2026-12-19T04:05:00Z\",\n                              \"set_by\": \"tyler\", \"at\": \"2026-12-16T20:00:00Z\"}]}, fh)\n    return {\"roster\": \"dispositions.yaml\", \"availability\": p}\n\n\ndef held_entities(page):''')\nrep('''        doc = api.build_snapshot(F.config(seats={\"roster\": \"dispositions.yaml\",\n                                                 \"availability\": \"synthetic/seat-availability-flint.json\"}), now=NOW)\n''','''        doc = api.build_snapshot(F.config(seats=flint_capped(self)), now=NOW)\n''',2)\nrep('''                         seats={\"roster\": \"dispositions.yaml\",\n                                \"availability\": \"synthetic/seat-availability-flint.json\"})''','''                         seats=flint_capped(self))''')\nopen(p,'w').write(s)\nEOF\ncd traceview/tests && /opt/homebrew/bin/python3 -m unittest test_tv24_held_premise 2>&1 | tail -20\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01DFVMZbo64KKv3DSvYJX2hT (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01DFVMZbo64KKv3DSvYJX2hT",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/177bed45-ba91-4648-86da-c0730b80e210"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01DFVMZbo64KKv3DSvYJX2hT"
+    }
+  ]
+}
