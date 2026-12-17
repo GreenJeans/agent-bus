@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-9432596d4c34",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/39029510-4577-473a-9631-a5f131f1d687",
+    "turnId": "fa9ecf6c-0533-4978-bfc1-e9b3a82a688c",
+    "gateId": "toolu_01Jwi3rHWPKjPZ3i8Lv9n9zG",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work && date; for f in 537a3210-95e4-457e-a65d-41b6d6befa6a 01df893f-e515-45e2-ae41-e119374079ce 36b60c8c-d1f8-46a5-9c01-ca60b0a27957 0226f47a-874d-45d1-bfa7-f72ab9db3f95; do echo \"== $f\"; grep -m3 -o '\"cwd\":\"[^\"]*\"' -- $f.jsonl | sort -u; grep -o 'Execute BRIEF.md[^\"]\\{0,200\\}' -- $f.jsonl | head -1; grep -o 'build/t-[a-z-]*' -- $f.jsonl | sort | uniq -c | head; done",
+  "escalated_at": "2026-12-17T06:28:28.726Z",
+  "due": "2026-12-17T06:33:28.726Z",
+  "fired_at": "2026-12-17T06:33:29.268Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01Jwi3rHWPKjPZ3i8Lv9n9zG (tool-confirmation) on ahp-session:/39029510-4577-473a-9631-a5f131f1d687 turn fa9ecf6c-0533-4978-bfc1-e9b3a82a688c. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-9432596d4c34 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work && date; for f in 537a3210-95e4-457e-a65d-41b6d6befa6a 01df893f-e515-45e2-ae41-e119374079ce 36b60c8c-d1f8-46a",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
