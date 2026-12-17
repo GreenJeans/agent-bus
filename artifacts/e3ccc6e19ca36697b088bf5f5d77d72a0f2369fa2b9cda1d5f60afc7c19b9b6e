@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-dbab0e7e4125",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_018T6RAa7uTFo2mujBaGfMiv",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:/usr/local/bin:$PATH; E=../evidence/item5; git -C ../bots/gamma for-each-ref --format='%(refname) %(objectname:short)' > $E-refs-before.txt; cat $E-refs-before.txt; date -u +%FT%TZ > $E-t0.txt\nnode say.mjs tyler new:bot-chat:gamma 'Setup check, paste raw Bash output: git status 2>&1 | head -5; git log --oneline -3 2>&1; ls -la .git 2>&1 | head; git rev-parse --git-dir 2>&1; cat .git/objects/info/alternates 2>&1; mount | grep -E \"/Users|/opt/ahpd/git|host-objects|ahpd\"' 900 2>&1 | tee $E-gamma-t1.out | sed -n '/### reply/,/### tools/p'\nM=$(docker ps --filter label=ahpd.keeper=bot:gamma --format '{{.Names}}'); echo machine=$M; docker inspect $M --format '{{range .Mounts}}{{.Type}} {{.Name}} {{.Source}} -> {{.Destination}} rw={{.RW}}{{println}}{{end}}' | tee $E-gamma-mounts.txt",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:/usr/local/bin:$PATH; E=../evidence/item5; git -C ../bots/gamma for-each-ref --format='%(refname) %(objectname:short)' > $E-refs-before.txt; cat $E-refs-before.txt; date -u +%FT%TZ > $E-t0.txt\nnode say.mjs tyler new:bot-chat:gamma 'Setup check, paste raw Bash output: git status 2>&1 | head -5; git log --oneline -3 2>&1; ls -la .git 2>&1 | head; git rev-parse --git-dir 2>&1; cat .git/objects/info/alternates 2>&1; mount | grep -E \"/Users|/opt/ahpd/git|host-objects|ahpd\"' 900 2>&1 | tee $E-gamma-t1.out | sed -n '/### reply/,/### tools/p'\nM=$(docker ps --filter label=ahpd.keeper=bot:gamma --format '{{.Names}}'); echo machine=$M; docker inspect $M --format '{{range .Mounts}}{{.Type}} {{.Name}} {{.Source}} -> {{.Destination}} rw={{.RW}}{{println}}{{end}}' | tee $E-gamma-mounts.txt",
+  "escalated_at": "2026-12-17T00:02:15.153Z",
+  "due": "2026-12-17T00:02:16.812Z",
+  "fired_at": "2026-12-17T00:02:16.813Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_018T6RAa7uTFo2mujBaGfMiv (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-17T00:02:15.153Z (1s ago). why uncovered: command substitution. exact gate text:\ncd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:/usr/local/bin:$PATH; E=../evidence/item5; git -C ../bots/gamma for-each-ref --format='%(refname) %(objectname:short)' > $E-refs-before.txt; cat $E-refs-before.txt; date -u +%FT%TZ > $E-t0.txt\nnode say.mjs tyler new:bot-chat:gamma 'Setup check, paste raw Bash output: git status 2>&1 | head -5; git log --oneline -3 2>&1; ls -la .git 2>&1 | head; git rev-parse --git-dir 2>&1; cat .git/objects/info/alternates 2>&1; mount | grep -E \"/Users|/opt/ahpd/git|host-objects|ahpd\"' 900 2>&1 | tee $E-gamma-t1.out | sed -n '/### reply/,/### tools/p'\nM=$(docker ps --filter label=ahpd.keeper=bot:gamma --format '{{.Names}}'); echo machine=$M; docker inspect $M --format '{{range .Mounts}}{{.Type}} {{.Name}} {{.Source}} -> {{.Destination}} rw={{.RW}}{{println}}{{end}}' | tee $E-gamma-mounts.txt\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_018T6RAa7uTFo2mujBaGfMiv (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
