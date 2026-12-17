@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-10b78ef71f07",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6",
+    "turnId": "8dc2e7b3-64d9-45c8-af99-f1ed5afab767",
+    "gateId": "toolu_01FXjkNkjswYXNbhWEYj6Wog",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && mkdir -p ../../../tmp && export TMPDIR=$(cd ../../../tmp && pwd) && npx tsc -b 2>&1 | tail; node --test tests/seat-amend-close.test.mjs 2>&1 | grep -E \"^not ok|^ok|^# (pass|fail)|error|expected|actual|message\" | head -60",
+  "escalated_at": "2026-12-17T08:49:38.587Z",
+  "due": "2026-12-17T08:54:38.587Z",
+  "fired_at": "2026-12-17T08:54:38.589Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01FXjkNkjswYXNbhWEYj6Wog (tool-confirmation) on ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 turn 8dc2e7b3-64d9-45c8-af99-f1ed5afab767. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-10b78ef71f07 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH && mkdir -p ../../../tmp && export TMPDIR=$(cd ../../../tmp && pwd) && npx tsc -b 2>&1 | tail; node --test tests/seat-amend-close.test.mjs 2>&1 | grep -E \"^not ok|^",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
