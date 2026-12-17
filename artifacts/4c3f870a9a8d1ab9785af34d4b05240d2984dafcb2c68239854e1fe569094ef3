@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-0d4ddafcaaa6",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01LxVM3SX9Eo2vfSQRYbXD9r",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f6294024-e2a6-4736-b625-f5f6cdad175f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "ls ~/workspace/builds/ | head -80; cd ~/workspace/builds && for f in d0016-exhibit2 merge-lane-round4 merge-lane-round2 kit-foundation-cont; do echo \"== $f\"; python3 -c \"import json,sys;d=json.load(open('$f.json'));print({k:d.get(k) for k in ('state','reported','dead_turn','dead_turn_at','blocked_on','stop_report','finished_at','last_progress_at','name')})\"; done",
+  "gate_text_truncated": false,
+  "command_shape": "ls ~/workspace/builds/ | head -80; cd ~/workspace/builds && for f in d0016-exhibit2 merge-lane-round4 merge-lane-round2 kit-foundation-cont; do echo \"== $f\"; python3 -c \"import json,sys;d=json.load(open('$f.json'));print({k:d.get(k) for k in ('state','reported','dead_turn','dead_turn_at','blocked_on','stop_report','finished_at','last_progress_at','name')})\"; done",
+  "escalated_at": "2026-12-17T01:48:14.290Z",
+  "due": "2026-12-17T01:48:15.659Z",
+  "fired_at": "2026-12-17T01:48:15.664Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_01LxVM3SX9Eo2vfSQRYbXD9r (tool-confirmation) turn f6294024-e2a6-4736-b625-f5f6cdad175f. opened 2026-12-17T01:48:14.290Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\nls ~/workspace/builds/ | head -80; cd ~/workspace/builds && for f in d0016-exhibit2 merge-lane-round4 merge-lane-round2 kit-foundation-cont; do echo \"== $f\"; python3 -c \"import json,sys;d=json.load(open('$f.json'));print({k:d.get(k) for k in ('state','reported','dead_turn','dead_turn_at','blocked_on','stop_report','finished_at','last_progress_at','name')})\"; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01LxVM3SX9Eo2vfSQRYbXD9r (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
