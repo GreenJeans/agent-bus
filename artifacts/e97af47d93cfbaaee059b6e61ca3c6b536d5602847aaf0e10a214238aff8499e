@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-6828a08deb5f",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "turnId": "de3ee790-1ea3-4380-82ed-bad6ff801033",
+    "gateId": "toolu_01JgQHNMKaBoALw3Ub9tXq8z",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='rooms/README.md'\ns=open(p).read()\na=\"\"\"- **Stats.** `median_s` and `p90_s` are computed at convening from every completed turn in the records root, as the records stand then.\"\"\"\nassert s.count(a)==1\ns=s.replace(a,\"\"\"- **Stats.** `median_s` and `p90_s` are computed at convening from every completed **machine-stamped** turn in the records root, as the records stand then.\n  - Machine-stamped means both stamps came from machinery: the instantiator, its pre-timing rows, or the ad",
+  "escalated_at": "2026-12-17T14:57:36.908Z",
+  "due": "2026-12-17T14:57:36.908Z",
+  "fired_at": "2026-12-17T14:57:36.913Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01JgQHNMKaBoALw3Ub9tXq8z (tool-confirmation) on ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 turn de3ee790-1ea3-4380-82ed-bad6ff801033. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-6828a08deb5f --by <hand>. command: python3 - <<'EOF'\np='rooms/README.md'\ns=open(p).read()\na=\"\"\"- **Stats.** `median_s` and `p90_s` are computed at convening from every completed turn in the records root, as the records stand then.\"\"\"\na",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
