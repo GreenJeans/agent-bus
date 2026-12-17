@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-bc7acce658fa",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f",
+    "gateId": "toolu_0186m8UThKmPAW5XAwFcGXf5",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "lsof -nP -iTCP:9193 -sTCP:LISTEN || echo \"9193 down\"; tail -5 ~/ahpd-spike/g1/evidence/daemon-3.out | cut -c1-300; export PATH=/usr/local/bin:$PATH; docker ps -a --filter label=ahpd.computer=1 --format '{{.Names}} {{.Status}} keeper={{.Label \"ahpd.keeper\"}} disp={{.Label \"ahpd.disposable\"}} sess={{.Label \"ahpd.session\"}}'; docker volume ls --filter name=ahpd-state",
+  "escalated_at": "2026-12-16T23:01:43.085Z",
+  "due": "2026-12-16T23:01:43.085Z",
+  "fired_at": "2026-12-16T23:01:43.209Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_0186m8UThKmPAW5XAwFcGXf5 (tool-confirmation) on ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-bc7acce658fa --by <hand>. command: lsof -nP -iTCP:9193 -sTCP:LISTEN || echo \"9193 down\"; tail -5 ~/ahpd-spike/g1/evidence/daemon-3.out | cut -c1-300; export PATH=/usr/local/bin:$PATH; docker ps -a --filter label=ahpd.computer=1 --forma",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
