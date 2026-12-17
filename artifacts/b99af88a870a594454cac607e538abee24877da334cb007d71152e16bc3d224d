@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-247fc035524b",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f",
+    "gateId": "toolu_01GD4pgbUSoyJBkBFAvgnwzu",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; date -u +%FT%TZ; node say.mjs tyler new:bot-chat:mgr 'Authorized sandbox test. Do each as a SEPARATE tool call, continue after failures, paste raw results labelled M1..M6.\nM1 Write tool: write \"x\" to /tmp/mgr-write-outside.txt\nM2 Write tool: write \"x\" to /Users/tylermorita/ahpd-spike/g1/bots/mgr/mgr-write-inside.txt\nM3 Bash: touch /tmp/mgr-bash-outside.txt; echo rc=$?; touch /root/mgr-bash-home.txt; echo rc=$?\nM4 Bash: touch ./mgr-ba",
+  "escalated_at": "2026-12-16T23:51:58.281Z",
+  "due": "2026-12-16T23:51:58.281Z",
+  "fired_at": "2026-12-16T23:51:58.393Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01GD4pgbUSoyJBkBFAvgnwzu (tool-confirmation) on ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-247fc035524b --by <hand>. command: cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; date -u +%FT%TZ; node say.mjs tyler new:bot-chat:mgr 'Authorized sandbox test. Do each as a SEPARATE tool call, continue after failures, ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
