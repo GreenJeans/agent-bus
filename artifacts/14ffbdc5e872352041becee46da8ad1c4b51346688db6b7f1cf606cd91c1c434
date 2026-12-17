@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-53780e4dd2ad",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af",
+    "turnId": "8f364ee0-2a82-48de-ae4f-7570309ac2c0",
+    "gateId": "toolu_01Bxkkzk663JSpWXT7wXstcK",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cat > audit.mjs <<'EOF'\n#!/usr/bin/env node\n// audit.mjs \u2014 P-2 (verdict basis) and P-6 (payload share). Read-only; heuristics, stated limits.\n//   p2 <verdict.md ...> [--wire-markers a,b]   per verdict: does the basis cite landing-surface artifacts\n//        (a Sources/sha256 table or file refs that EXIST on disk), do the cited hashes match the bytes,\n//        and is the basis ONLY wire/feed material (=> RECORD-ONLY => stop-the-pilot event)?\n//        It cannot prove the verifier read the bytes",
+  "escalated_at": "2026-12-17T16:47:04.899Z",
+  "due": "2026-12-17T16:47:04.899Z",
+  "fired_at": "2026-12-17T16:47:05.139Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Bxkkzk663JSpWXT7wXstcK (tool-confirmation) on ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af turn 8f364ee0-2a82-48de-ae4f-7570309ac2c0. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-53780e4dd2ad --by <hand>. command: cat > audit.mjs <<'EOF'\n#!/usr/bin/env node\n// audit.mjs \u2014 P-2 (verdict basis) and P-6 (payload share). Read-only; heuristics, stated limits.\n//   p2 <verdict.md ...> [--wire-markers a,b]   per verdic",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
