@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-af29d059b09f",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01QPLL8VqohmPuW9rXyecskd",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "eed740e7-5aec-44cd-9d90-1e409ae7d8ee"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123; cd $P; cat PACKET.md SHA256SUMS.txt; shasum -a 256 -c SHA256SUMS.txt; cat D0082-BUILD-2026-12-16.md; ls -la .claude; find .claude",
+  "gate_text_truncated": false,
+  "command_shape": "P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123; cd $P; cat PACKET.md SHA256SUMS.txt; shasum -a 256 -c SHA256SUMS.txt; cat D0082-BUILD-2026-12-16.md; ls -la .claude; find .claude",
+  "escalated_at": "2026-12-17T06:41:06.021Z",
+  "due": "2026-12-17T06:41:09.702Z",
+  "fired_at": "2026-12-17T06:41:09.742Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a gate toolu_01QPLL8VqohmPuW9rXyecskd (tool-confirmation) turn eed740e7-5aec-44cd-9d90-1e409ae7d8ee. opened 2026-12-17T06:41:06.021Z (3s ago). why uncovered: path outside workdir: /ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123. exact gate text:\nP=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123; cd $P; cat PACKET.md SHA256SUMS.txt; shasum -a 256 -c SHA256SUMS.txt; cat D0082-BUILD-2026-12-16.md; ls -la .claude; find .claude\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a --gate toolu_01QPLL8VqohmPuW9rXyecskd (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01QPLL8VqohmPuW9rXyecskd",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a --gate toolu_01QPLL8VqohmPuW9rXyecskd"
+    }
+  ]
+}
