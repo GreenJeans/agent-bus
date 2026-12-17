@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-2f5cd610f9f7",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_014wqsAojQcwGEnZFZ3AifqW",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "a2b527bb-8164-4a6a-8435-8979faa8377b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ../../../baseline",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; mkdir -p ../../../baseline; (cd /Users/tylermorita/ahpd-spike/work/turn-advancement/agent-mesh && TMPDIR=/Users/tylermorita/ahpd-spike/work/turn-advancement/tmp; mkdir -p $TMPDIR; export TMPDIR; npm run test:server > ../baseline/server.log 2>&1; node --test \"tests/*.test.mjs\" > ../baseline/docs.log 2>&1; echo done) ",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; mkdir -p ../../../baseline; (cd /Users/tylermorita/ahpd-spike/work/turn-advancement/agent-mesh && TMPDIR=/Users/tylermorita/ahpd-spike/work/turn-advancement/tmp; mkdir -p $TMPDIR; export TMPDIR; npm run test:server > ../baseline/server.log 2>&1; node --test \"tests/*.test.mjs\" > ../baseline/docs.log 2>&1; echo done) ",
+  "escalated_at": "2026-12-16T22:56:16.465Z",
+  "due": "2026-12-16T22:56:17.958Z",
+  "fired_at": "2026-12-16T22:56:17.958Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe gate toolu_014wqsAojQcwGEnZFZ3AifqW (tool-confirmation) turn a2b527bb-8164-4a6a-8435-8979faa8377b. opened 2026-12-16T22:56:16.465Z (1s ago). why uncovered: path outside workdir: ../../../baseline. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; mkdir -p ../../../baseline; (cd /Users/tylermorita/ahpd-spike/work/turn-advancement/agent-mesh && TMPDIR=/Users/tylermorita/ahpd-spike/work/turn-advancement/tmp; mkdir -p $TMPDIR; export TMPDIR; npm run test:server > ../baseline/server.log 2>&1; node --test \"tests/*.test.mjs\" > ../baseline/docs.log 2>&1; echo done) \nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe --gate toolu_014wqsAojQcwGEnZFZ3AifqW (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_014wqsAojQcwGEnZFZ3AifqW",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe --gate toolu_014wqsAojQcwGEnZFZ3AifqW"
+    }
+  ]
+}
