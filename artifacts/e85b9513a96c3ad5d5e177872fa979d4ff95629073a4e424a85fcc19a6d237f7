@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-9f973ae2a044",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01GjwPJoSy44fSfGzm3hSqzp",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: //127.0.0.1",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv14-panel/proof && C=\"/opt/homebrew/bin/node $HOME/.npm/_npx/303bee86304614f6/node_modules/ahp-devtunnel-cli/dist/cli.js\"; T=\"--url ws://127.0.0.1:9191 --token-file $HOME/ahpd-spike/token.txt\"; eval $C spawn --spec-file spec.json --ticket-sha256 x $T --dry-run --json > spawn-dry.json 2>spawn-dry.err; cat spawn-dry.json | head -c 1500; echo; tail -3 spawn-dry.err",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv14-panel/proof && C=\"/opt/homebrew/bin/node $HOME/.npm/_npx/303bee86304614f6/node_modules/ahp-devtunnel-cli/dist/cli.js\"; T=\"--url ws://127.0.0.1:9191 --token-file $HOME/ahpd-spike/token.txt\"; eval $C spawn --spec-file spec.json --ticket-sha256 x $T --dry-run --json > spawn-dry.json 2>spawn-dry.err; cat spawn-dry.json | head -c 1500; echo; tail -3 spawn-dry.err",
+  "escalated_at": "2026-12-16T20:58:36.039Z",
+  "due": "2026-12-16T20:58:37.461Z",
+  "fired_at": "2026-12-16T20:58:37.463Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01GjwPJoSy44fSfGzm3hSqzp (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T20:58:36.039Z (1s ago). why uncovered: path outside workdir: //127.0.0.1. exact gate text:\ncd ~/ahpd-spike/work/tv14-panel/proof && C=\"/opt/homebrew/bin/node $HOME/.npm/_npx/303bee86304614f6/node_modules/ahp-devtunnel-cli/dist/cli.js\"; T=\"--url ws://127.0.0.1:9191 --token-file $HOME/ahpd-spike/token.txt\"; eval $C spawn --spec-file spec.json --ticket-sha256 x $T --dry-run --json > spawn-dry.json 2>spawn-dry.err; cat spawn-dry.json | head -c 1500; echo; tail -3 spawn-dry.err\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01GjwPJoSy44fSfGzm3hSqzp (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
