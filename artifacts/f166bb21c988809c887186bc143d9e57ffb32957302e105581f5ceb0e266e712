@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-b0d4ff8207f8",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af",
+    "turnId": "8f364ee0-2a82-48de-ae4f-7570309ac2c0",
+    "gateId": "toolu_01PwQMrjacDVRFBTcDuz2tq7",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cat > pilot/pilot.test.mjs <<'EOF'\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport fs from 'node:fs';\nimport os from 'node:os';\nimport path from 'node:path';\nimport { deriveLane } from './lane.mjs';\nimport { measure } from './measure.mjs';\nimport { reconcile } from './reconcile.mjs';\nimport { p2, p6 } from './audit.mjs';\n\nfunction fixture() {\n  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'pilot-'));\n  const seat = 'reed-keel';\n  for (const s of ['trace', `receip",
+  "escalated_at": "2026-12-17T16:47:27.562Z",
+  "due": "2026-12-17T16:52:27.562Z",
+  "fired_at": "2026-12-17T16:52:27.563Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01PwQMrjacDVRFBTcDuz2tq7 (tool-confirmation) on ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af turn 8f364ee0-2a82-48de-ae4f-7570309ac2c0. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-b0d4ff8207f8 --by <hand>. command: cat > pilot/pilot.test.mjs <<'EOF'\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport fs from 'node:fs';\nimport os from 'node:os';\nimport path from 'node:path';\nimport { der",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
