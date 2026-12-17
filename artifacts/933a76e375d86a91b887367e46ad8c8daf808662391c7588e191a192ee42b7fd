@@ -1,0 +1,9 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 gate toolu_015PAip2YnJpfp4R3U9zQmgK (tool-confirmation) turn 0a807307-fb37-4593-b505-6c3265e2e63c. opened 2026-12-17T06:23:25.257Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/tv25-fix && python3 -c "
+import json;d=json.load(open('../tv24-fix/evidence/live-entities-before.json'))
+print(d['generated_at'])
+for e in d['entities']:
+  m=e.get('manifest') or (e.get('properties') or {}).get('manifest')
+  if e['kind']=='agent': print(e['entity'], e['state'], list(e.keys())[:40]); break
+"
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 --gate toolu_015PAip2YnJpfp4R3U9zQmgK (keyed ticket)
