@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-f42d8ca0a348",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_0186gLLgYhivzDFBwus5PPCK",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4fa41a8-655a-4d1a-9b97-1a4d5e835719"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/claude-config/projects",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/claude-config/projects && python3 -I ~/ahpd-spike/work/turn-timing/scratch/turns.py -- 2>/dev/null; python3 -I ~/ahpd-spike/work/turn-timing/scratch/turns.py ./-Users-tylermorita-ahpd-spike-work/e98e9438-*.jsonl ./-Users-tylermorita-ahpd-spike-work/9d9b7231-*.jsonl; for f in ./*rubric-01*/*.jsonl; do echo $f | sed 's/.*seats-//'; grep -o '\"model\":\"[^\"]*\"' -- \"$f\" | sort | uniq -c; done",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/claude-config/projects && python3 -I ~/ahpd-spike/work/turn-timing/scratch/turns.py -- 2>/dev/null; python3 -I ~/ahpd-spike/work/turn-timing/scratch/turns.py ./-Users-tylermorita-ahpd-spike-work/e98e9438-*.jsonl ./-Users-tylermorita-ahpd-spike-work/9d9b7231-*.jsonl; for f in ./*rubric-01*/*.jsonl; do echo $f | sed 's/.*seats-//'; grep -o '\"model\":\"[^\"]*\"' -- \"$f\" | sort | uniq -c; done",
+  "escalated_at": "2026-12-16T21:22:00.978Z",
+  "due": "2026-12-16T21:22:02.604Z",
+  "fired_at": "2026-12-16T21:22:02.607Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 gate toolu_0186gLLgYhivzDFBwus5PPCK (tool-confirmation) turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. opened 2026-12-16T21:22:00.978Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/claude-config/projects. exact gate text:\ncd ~/ahpd-spike/claude-config/projects && python3 -I ~/ahpd-spike/work/turn-timing/scratch/turns.py -- 2>/dev/null; python3 -I ~/ahpd-spike/work/turn-timing/scratch/turns.py ./-Users-tylermorita-ahpd-spike-work/e98e9438-*.jsonl ./-Users-tylermorita-ahpd-spike-work/9d9b7231-*.jsonl; for f in ./*rubric-01*/*.jsonl; do echo $f | sed 's/.*seats-//'; grep -o '\"model\":\"[^\"]*\"' -- \"$f\" | sort | uniq -c; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 --gate toolu_0186gLLgYhivzDFBwus5PPCK (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
