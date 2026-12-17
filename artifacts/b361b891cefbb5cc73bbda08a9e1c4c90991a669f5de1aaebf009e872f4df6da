@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-eb6ac8718a9f",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01BnAxb3juz72NRCFvXqdpRf",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: kill",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "pkill -f \"traceview.panelcontrol run --config ../proof/config.json\"; sleep 1; lsof -nP -iTCP:8790 -sTCP:LISTEN | head -3; for p in 8797 8798 8799; do lsof -nP -iTCP:$p -sTCP:LISTEN >/dev/null || { echo free $p; break; }; done",
+  "gate_text_truncated": false,
+  "command_shape": "pkill -f \"traceview.panelcontrol run --config ../proof/config.json\"; sleep 1; lsof -nP -iTCP:8790 -sTCP:LISTEN | head -3; for p in 8797 8798 8799; do lsof -nP -iTCP:$p -sTCP:LISTEN >/dev/null || { echo free $p; break; }; done",
+  "escalated_at": "2026-12-16T21:14:13.026Z",
+  "due": "2026-12-16T21:14:17.754Z",
+  "fired_at": "2026-12-16T21:14:17.755Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01BnAxb3juz72NRCFvXqdpRf (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T21:14:13.026Z (4s ago). why uncovered: forbidden: kill. exact gate text:\npkill -f \"traceview.panelcontrol run --config ../proof/config.json\"; sleep 1; lsof -nP -iTCP:8790 -sTCP:LISTEN | head -3; for p in 8797 8798 8799; do lsof -nP -iTCP:$p -sTCP:LISTEN >/dev/null || { echo free $p; break; }; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01BnAxb3juz72NRCFvXqdpRf (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01BnAxb3juz72NRCFvXqdpRf",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01BnAxb3juz72NRCFvXqdpRf"
+    }
+  ]
+}
