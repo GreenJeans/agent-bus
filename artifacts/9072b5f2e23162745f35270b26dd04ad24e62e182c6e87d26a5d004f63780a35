@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01S41SXxKniSYwJo8f3ZgeNX (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T23:51:16.144Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/g1. exact gate text:\ncd ~/ahpd-spike/g1; python3 -I tools/rawtools.py \"\" 900 < home/.claude/projects/-Users-tylermorita-ahpd-spike-g1-bots-obs/d483fc4e-216e-4c5f-9c31-b13ba0a3440f.jsonl | tee evidence/item6-obs-raw-tools.txt; echo; f=$(grep -l 66a72c15 xdg/ahpd/groups/*.jsonl); tail -n +5 $f | cut -c1-400; grep -E \"obs|66a72c15|post_message|access\" evidence/daemon-4.out | awk '$2>\"15:49\"' | grep -v \"connected, speaking\\|went away\" | cut -c1-350\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01S41SXxKniSYwJo8f3ZgeNX (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-c682bf5510ee",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T23:51:16.144Z",
+  "due": "2026-12-16T23:51:17.650Z",
+  "fired_at": "2026-12-16T23:51:17.653Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01S41SXxKniSYwJo8f3ZgeNX",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "question": "Answer this uncovered gate? toolu_01S41SXxKniSYwJo8f3ZgeNX",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01S41SXxKniSYwJo8f3ZgeNX"
+    }
+  ]
+}
