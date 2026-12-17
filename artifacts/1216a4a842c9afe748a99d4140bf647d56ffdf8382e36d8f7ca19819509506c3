@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-a15c2cdc7d6e",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Q1ki1FnYN5ngns88L3E8AX",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "09172c4c-25b4-4a46-893a-a09dde20c530"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "redirect outside workdir: ../evidence/server.log",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH && npm run test:server >../evidence/server.log 2>&1; echo rc=$?; tail -12 ../evidence/server.log",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && npm run test:server >../evidence/server.log 2>&1; echo rc=$?; tail -12 ../evidence/server.log",
+  "escalated_at": "2026-12-17T00:59:20.565Z",
+  "due": "2026-12-17T00:59:21.978Z",
+  "fired_at": "2026-12-17T00:59:21.979Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e gate toolu_01Q1ki1FnYN5ngns88L3E8AX (tool-confirmation) turn 09172c4c-25b4-4a46-893a-a09dde20c530. opened 2026-12-17T00:59:20.565Z (1s ago). why uncovered: redirect outside workdir: ../evidence/server.log. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH && npm run test:server >../evidence/server.log 2>&1; echo rc=$?; tail -12 ../evidence/server.log\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e --gate toolu_01Q1ki1FnYN5ngns88L3E8AX (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
