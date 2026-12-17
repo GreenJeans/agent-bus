@@ -1,0 +1,200 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 gate toolu_016sCSJn1Zb3sJQRt5k3rp2s (tool-confirmation) turn 66546774-3447-444a-a2e1-4e7b93ae43ce. opened 2026-12-17T16:32:15.362Z (1s ago). why uncovered: forbidden: git push. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh && cat > traceview/tests/test_tv27_dwell_labels.py <<'EOF'
+"""F-TV-27: WAITING-GATE is gated on current disposition; dwell splits actionable from closed.
+
+TV27-1  a session with a gate event in the panel cache AND a stood-down disposition renders
+        history (CLOSED, basis stood-down), never WAITING-GATE; the same session without the
+        disposition renders WAITING-GATE
+TV27-2  closed-state rows (any age) are in the history stratum of Dwell and absent from the
+        actionable dwell list; open rows are unaffected
+TV27-3  the disposition source is the census's stood-down registry, READ each pass: removing a
+        session from the registry returns it to normal derivation on the next pass
+
+The registry is pinned by SHAPE (kind stood-down-sessions/1, sessions[].session), not by the
+contents of the VM snapshot: the fixtures here are written to a temp dir per test.
+"""
+
+import json
+import os
+import re
+import shutil
+import tempfile
+import unittest
+from datetime import datetime, timezone
+
+import tv_fixtures as F
+from traceview import api, collectors, skin
+
+NOW = datetime(2026, 12, 17, 15, 0, 0, tzinfo=timezone.utc)
+ORIGINALS = [
+    "ahp-session:/39029510-4577-473a-9631-a5f131f1d687",
+    "ahp-session:/756027d6-eec5-457f-8802-b4c4743f383f",
+    "ahp-session:/01df893f-e515-45e2-ae41-e119374079ce",
+]
+LIVE = "ahp-session:/aaaaaaaa-1111-2222-3333-444444444444"
+
+
+def gate_line(uri, gid, ts="2026-12-16T22:00:00.000Z"):
+    return json.dumps({"v": 1, "ts": ts, "type": "gate_opened", "gate": {
+        "target": "ws://127.0.0.1:9191/", "sessionUri": uri, "turnId": "t-" + gid, "gateId": gid,
+        "kind": "tool-confirmation"}, "command_shape": "git push"})
+
+
+def registry(entries):
+    return {"kind": "stood-down-sessions/1", "written_by": "test", "note": "fixture",
+            "sessions": [{"session": u, "build": "b-" + u[-4:], "stood_down_at": "2026-12-16T22:05:00-08:00",
+                          "reason": "fixture stand-down"} for u in entries]}
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.d)
+        self.feed = os.path.join(self.d, "gate-events.jsonl")
+        self.reg = os.path.join(self.d, "stood-down-sessions.json")
+        with open(self.feed, "w") as fh:
+            for i, u in enumerate(ORIGINALS + [LIVE]):
+                fh.write(gate_line(u, "toolu_%d" % i) + "\n")
+
+    def write_reg(self, uris, doc=None):
+        with open(self.reg, "w") as fh:
+            json.dump(doc if doc is not None else registry(uris), fh)
+
+    def snap(self, with_registry=True):
+        c = F.config(ahp={"gate_events": self.feed})
+        if with_registry:
+            c["sources"]["stood_down"] = {"enabled": True, "path": self.reg}
+        c["_base_dir"] = self.d
+        self.cfg = c
+        return api.build_snapshot(c, now=NOW)
+
+    def row(self, doc, uri):
+        return next(r for r in doc["entities"] if r["kind"] == "session" and r["entity"] == uri)
+
+
+class TV27_1(Base):
+    def test_stood_down_session_renders_history_never_waiting_gate(self):
+        self.write_reg(ORIGINALS)
+        doc = self.snap()
+        for u in ORIGINALS:
+            r = self.row(doc, u)
+            self.assertEqual(r["state"], "CLOSED")
+            self.assertIn("stood down", r["state_detail"])
+            self.assertNotIn("WAITING-GATE", [a["state"] for a in r["also"]])
+            p = r["ahp"]["sessions"][0]
+            self.assertEqual(p["open_gates"], [])  # not counted open
+            self.assertEqual(len(p["stood_down"]["parked_gates"]), 1)  # the observation is kept, labeled
+            self.assertEqual(r["ahp"]["open_gates"], 0)
+        # a session that is NOT stood down still claims WAITING-GATE (the claim fires when true)
+        self.assertEqual(self.row(doc, LIVE)["state"], "WAITING-GATE")
+
+    def test_same_fixture_without_the_disposition_renders_waiting_gate(self):
+        self.write_reg([])
+        doc = self.snap()
+        for u in ORIGINALS:
+            self.assertEqual(self.row(doc, u)["state"], "WAITING-GATE")
+        self.assertEqual({r["state"] for r in doc["entities"] if r["kind"] == "session"}, {"WAITING-GATE"})
+        # and with no stood_down source configured at all
+        doc = self.snap(with_registry=False)
+        self.assertEqual(self.row(doc, ORIGINALS[0])["state"], "WAITING-GATE")
+        self.assertNotIn("stood_down", [s["name"] for s in doc["sources"]])
+
+    def test_census_sessions_source_gate_claim_is_gated_too(self):
+        sp = os.path.join(self.d, "sessions.json")
+        with open(sp, "w") as fh:
+            json.dump({"sessions": [{"id": ORIGINALS[0], "status": "input_needed", "gate_id": "g9",
+                                     "gate_since": "2026-12-16T22:00:00Z"},
+                                    {"id": LIVE, "status": "input_needed", "gate_id": "g8",
+                                     "gate_since": "2026-12-16T22:00:00Z"}]}, fh)
+        self.write_reg([ORIGINALS[0]])
+        c = F.config(sessions={"path": sp}, stood_down={"path": self.reg})
+        c["_base_dir"] = self.d
+        doc = api.build_snapshot(c, now=NOW)
+        rows = F.rows_by(doc, "session")
+        self.assertEqual((rows[ORIGINALS[0]]["state"], rows[LIVE]["state"]), ("CLOSED", "WAITING-GATE"))
+
+    def test_unreadable_registry_leaves_the_claim_and_says_so(self):
+        doc = self.snap()  # no registry file written
+        r = self.row(doc, ORIGINALS[0])
+        self.assertEqual(r["state"], "WAITING-GATE")
+        self.assertIn("stood_down", r["degraded_sources"])
+        s = next(s for s in doc["sources"] if s["name"] == "stood_down")
+        self.assertEqual(s["status"], "degraded")
+
+
+class TV27_2(Base):
+    def dwell_html(self, html):
+        sec = re.search(r'<section data-section="dwell".*?</section>', html, re.S).group(0)
+        hist = re.search(r"<details data-history data-dwell-history>.*?</details>", sec, re.S)
+        actionable = sec.replace(hist.group(0), "") if hist else sec
+        return actionable, hist.group(0) if hist else ""
+
+    def test_closed_rows_leave_the_actionable_dwell_list_for_history(self):
+        self.write_reg(ORIGINALS)
+        doc = self.snap()
+        html = skin.render_html(doc)
+        actionable, hist = self.dwell_html(html)
+        for u in ORIGINALS:
+            short = u.rsplit("/", 1)[-1][:8]
+            self.assertNotIn(short, actionable)
+            self.assertIn(short, hist)
+        self.assertEqual(actionable.count("data-dwell-entry"), 1)  # the open LIVE gate only
+        self.assertIn("aaaaaaaa", actionable)
+        self.assertEqual(hist.count("data-dwell-history-entry"), 3)
+
+    def test_closed_row_of_any_age_is_history_and_open_rows_are_unaffected(self):
+        bd = os.path.join(self.d, "builds")
+        os.makedirs(bd)
+        for name, st, since in (("closed-old", "closed", "2026-12-10T00:00:00Z"),
+                                ("closed-new", "closed", "2026-12-17T14:59:00Z")):
+            with open(os.path.join(bd, name + ".json"), "w") as fh:
+                json.dump({"name": name, "state": st, "reported": True, "closed_at": since,
+                           "declared_wait": {"on": "x", "question": "q", "since": since}}, fh)
+        with open(os.path.join(bd, "open.json"), "w") as fh:
+            json.dump({"name": "open-one", "state": "running", "declared_wait": {
+                "on": "x", "question": "q", "since": "2026-12-17T10:00:00Z"}}, fh)
+        c = F.config(builds={"dir": bd})
+        c["_base_dir"] = self.d
+        doc = api.build_snapshot(c, now=NOW)
+        rows = F.rows_by(doc, "build")
+        html = skin.render_html(doc)
+        actionable, hist = self.dwell_html(html)
+        for n in ("closed-old", "closed-new"):
+            if rows[n].get("dwell_s") is not None:
+                self.assertEqual(rows[n]["state"], "CLOSED")
+                self.assertNotIn(n, actionable)
+                self.assertIn(n, hist)
+        self.assertEqual(rows["open-one"]["state"], "WAITING-RULING")
+        self.assertIn("open-one", actionable)
+        self.assertNotIn("open-one", hist)
+
+
+class TV27_3(Base):
+    def test_registry_is_read_each_pass_removal_restores_normal_derivation(self):
+        self.write_reg(ORIGINALS)
+        self.assertEqual(self.row(self.snap(), ORIGINALS[1])["state"], "CLOSED")
+        self.write_reg([u for u in ORIGINALS if u != ORIGINALS[1]])  # same config, next pass
+        doc = api.build_snapshot(self.cfg, now=NOW)
+        self.assertEqual(self.row(doc, ORIGINALS[1])["state"], "WAITING-GATE")
+        self.assertEqual(self.row(doc, ORIGINALS[0])["state"], "CLOSED")
+
+    def test_membership_is_the_session_field_and_shape_is_pinned(self):
+        # only the registry's own shape counts: wrong kind is a read failure, not a membership
+        self.write_reg(None, doc={"kind": "something-else/1", "sessions": registry(ORIGINALS)["sessions"]})
+        doc = self.snap()
+        self.assertEqual(self.row(doc, ORIGINALS[0])["state"], "WAITING-GATE")
+        # an entry for a URI no gate names changes nothing; a bare-uuid entry is not the URI
+        self.write_reg(["ahp-session:/zzzz", ORIGINALS[0].rsplit("/", 1)[-1]])
+        self.assertEqual(self.row(self.snap(), ORIGINALS[0])["state"], "WAITING-GATE")
+
+    def test_nothing_is_copied_into_the_app_tree(self):
+        app = os.path.dirname(os.path.abspath(collectors.__file__))
+        found = [os.path.join(dp, f) for dp, _, fs in os.walk(app) for f in fs if f == "stood-down-sessions.json"]
+        self.assertEqual(found, [])
+
+
+if __name__ == "__main__":
+    unittest.main()
+EOF
+cd traceview/tests && python3 -m unittest test_tv27_dwell_labels 2>&1 | tail -40
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 --gate toolu_016sCSJn1Zb3sJQRt5k3rp2s (keyed ticket)
