@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-e4bf4675da27",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01N7qeCYZfrC4uE4AQ8ZkhcW",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "9cff936b-340b-4820-a8bf-39556e37a796"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: for",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "for f in D0080-REMAINDER-2026-12-15.md OA4-INCIDENTS-EXTRACT-2026-12-16.md SHA256SUMS.txt; do cp -p $f $f.bak-20261216-d0092r2fix; done; shasum -a 256 *.bak-20261216-d0092r2fix",
+  "gate_text_truncated": false,
+  "command_shape": "for f in D0080-REMAINDER-2026-12-15.md OA4-INCIDENTS-EXTRACT-2026-12-16.md SHA256SUMS.txt; do cp -p $f $f.bak-20261216-d0092r2fix; done; shasum -a 256 *.bak-20261216-d0092r2fix",
+  "escalated_at": "2026-12-17T07:06:04.940Z",
+  "due": "2026-12-17T07:06:10.123Z",
+  "fired_at": "2026-12-17T07:06:10.127Z",
+  "age_s": 5,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b gate toolu_01N7qeCYZfrC4uE4AQ8ZkhcW (tool-confirmation) turn 9cff936b-340b-4820-a8bf-39556e37a796. opened 2026-12-17T07:06:04.940Z (5s ago). why uncovered: command not in envelope: for. exact gate text:\nfor f in D0080-REMAINDER-2026-12-15.md OA4-INCIDENTS-EXTRACT-2026-12-16.md SHA256SUMS.txt; do cp -p $f $f.bak-20261216-d0092r2fix; done; shasum -a 256 *.bak-20261216-d0092r2fix\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b --gate toolu_01N7qeCYZfrC4uE4AQ8ZkhcW (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01N7qeCYZfrC4uE4AQ8ZkhcW",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b --gate toolu_01N7qeCYZfrC4uE4AQ8ZkhcW"
+    }
+  ]
+}
