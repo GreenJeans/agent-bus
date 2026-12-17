@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-8e76fe6cfdfb",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01NgTAYG6VLp78P9SrPiqagL",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c8ac9660-4a22-4908-a4ff-7d38705f3a67"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "T2=$(mktemp -d /tmp/f28-tree.XXXX); cd /Users/tylermorita/ahpd-spike/work/kit-foundation/repo && git archive origin/main modules/18-engineering-foundation | tar -x -C $T2 && python3 -I -c '\nimport os,hashlib,sys\npack=sys.argv[1]\ndef sha(p): return hashlib.sha256(open(p,\"rb\").read()).hexdigest()\npairs=[]\nfor d,dirs,files in os.walk(pack):\n    dirs[:]=[x for x in dirs if x!=\"__pycache__\"]\n    for f in files:\n        if f.endswith(\".pyc\"): continue\n        p=os.path.join(d,f); pairs.append((os.path.relpath(p,pack).replace(os.sep,\"/\"),sha(p)))\nh=hashlib.sha256()\nfor r,s in sorted(pairs): h.update(f\"{r}\\0{s}\\n\".encode())\nprint(h.hexdigest())' $T2/modules/18-engineering-foundation; git merge-base --is-ancestor e456a1e origin/main && echo e456a1e-ancestor || echo \"e456a1e NOT ancestor of main (squash)\"; git cat-file -t e456a1e; git status --porcelain | wc -l",
+  "gate_text_truncated": false,
+  "command_shape": "T2=$(mktemp -d /tmp/f28-tree.XXXX); cd /Users/tylermorita/ahpd-spike/work/kit-foundation/repo && git archive origin/main modules/18-engineering-foundation | tar -x -C $T2 && python3 -I -c '\nimport os,hashlib,sys\npack=sys.argv[1]\ndef sha(p): return hashlib.sha256(open(p,\"rb\").read()).hexdigest()\npairs=[]\nfor d,dirs,files in os.walk(pack):\n    dirs[:]=[x for x in dirs if x!=\"__pycache__\"]\n    for f in files:\n        if f.endswith(\".pyc\"): continue\n        p=os.path.join(d,f); pairs.append((os.path.relpath(p,pack).replace(os.sep,\"/\"),sha(p)))\nh=hashlib.sha256()\nfor r,s in sorted(pairs): h.update(f\"{r}\\0{s}\\n\".encode())\nprint(h.hexdigest())' $T2/modules/18-engineering-foundation; git merge-base --is-ancestor e456a1e origin/main && echo e456a1e-ancestor || echo \"e456a1e NOT ancestor of main (squash)\"; git cat-file -t e456a1e; git status --porcelain | wc -l",
+  "escalated_at": "2026-12-17T02:24:11.627Z",
+  "due": "2026-12-17T02:24:13.251Z",
+  "fired_at": "2026-12-17T02:24:13.252Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f gate toolu_01NgTAYG6VLp78P9SrPiqagL (tool-confirmation) turn c8ac9660-4a22-4908-a4ff-7d38705f3a67. opened 2026-12-17T02:24:11.627Z (1s ago). why uncovered: command substitution. exact gate text:\nT2=$(mktemp -d /tmp/f28-tree.XXXX); cd /Users/tylermorita/ahpd-spike/work/kit-foundation/repo && git archive origin/main modules/18-engineering-foundation | tar -x -C $T2 && python3 -I -c '\nimport os,hashlib,sys\npack=sys.argv[1]\ndef sha(p): return hashlib.sha256(open(p,\"rb\").read()).hexdigest()\npairs=[]\nfor d,dirs,files in os.walk(pack):\n    dirs[:]=[x for x in dirs if x!=\"__pycache__\"]\n    for f in files:\n        if f.endswith(\".pyc\"): continue\n        p=os.path.join(d,f); pairs.append((os.path.relpath(p,pack).replace(os.sep,\"/\"),sha(p)))\nh=hashlib.sha256()\nfor r,s in sorted(pairs): h.update(f\"{r}\\0{s}\\n\".encode())\nprint(h.hexdigest())' $T2/modules/18-engineering-foundation; git merge-base --is-ancestor e456a1e origin/main && echo e456a1e-ancestor || echo \"e456a1e NOT ancestor of main (squash)\"; git cat-file -t e456a1e; git status --porcelain | wc -l\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f --gate toolu_01NgTAYG6VLp78P9SrPiqagL (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
