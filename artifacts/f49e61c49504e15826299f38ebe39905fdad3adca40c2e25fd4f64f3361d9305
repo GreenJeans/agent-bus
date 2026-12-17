@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd gate toolu_01DVX71wWusKME9TwdP1zW62 (tool-confirmation) turn bcd87c0c-2ec6-4210-b32d-dfde95b8bc88. opened 2026-12-17T07:53:18.160Z (10s ago). why uncovered: command substitution. exact gate text:\ncd ~/ahpd-spike/work/b3o2-bridge/agent-mesh && git add -A && git commit -q -m \"Driver-park bridge: DPB-1..DPB-10 over real driver parks, two intakes, real subprocess remote\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && git log --oneline -1; launchctl print gui/$(id -u)/com.greenjeans.room-advance 2>/dev/null | grep -E \"path =|program|arguments\" -A3 | head -20; ls ~/Library/LaunchAgents | grep greenjeans\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd --gate toolu_01DVX71wWusKME9TwdP1zW62 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-9acde3f87e6d",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T07:53:18.160Z",
+  "due": "2026-12-17T07:53:28.270Z",
+  "fired_at": "2026-12-17T07:53:28.271Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01DVX71wWusKME9TwdP1zW62",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bcd87c0c-2ec6-4210-b32d-dfde95b8bc88"
+  },
+  "question": "Answer this uncovered gate? toolu_01DVX71wWusKME9TwdP1zW62",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd --gate toolu_01DVX71wWusKME9TwdP1zW62"
+    }
+  ]
+}
