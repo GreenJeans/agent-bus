@@ -1,0 +1,36 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_0115sQiAT3DKzrmM7bC9RNQB (tool-confirmation) on ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 turn 1a7eaf40-d6a4-480a-98ed-507a105ff82d. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-d74bc5225adc --by <hand>. command: cd ~/ahpd-spike/work/tv24-fix && python3 - <<'EOF'\np='DONE-FTV24.md'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert s.count(a)==1,a; s=s.replace(a,b)\nrep('''COMPLETE \u2014 F-TV-24 Held premise pas",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gx-d74bc5225adc",
+  "effect": "card",
+  "exception_type": "gate",
+  "escalated_at": "2026-12-17T04:10:38.852Z",
+  "due": "2026-12-17T04:40:38.852Z",
+  "fired_at": "2026-12-17T04:40:38.853Z",
+  "ack": null,
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "turnId": "1a7eaf40-d6a4-480a-98ed-507a105ff82d",
+    "gateId": "toolu_0115sQiAT3DKzrmM7bC9RNQB",
+    "kind": "tool-confirmation"
+  },
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-d74bc5225adc --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/177bed45-ba91-4648-86da-c0730b80e210"
+    }
+  ]
+}
