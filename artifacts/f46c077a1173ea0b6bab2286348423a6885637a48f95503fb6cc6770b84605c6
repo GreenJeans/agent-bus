@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-87cb81078a84",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01HMfvN2az35i2YeZuuqyCdf",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: sed -i",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/b1b-follow/scratch && sed -i '' 's/protocolVersions: \\[\"1\"\\]/protocolVersions: [\"1.1.0\",\"1.0.0\",\"0.9.0\"]/' probe-root.ts && cd ../cli && export PATH=/opt/homebrew/bin:$PATH && cp ../scratch/probe-root.ts ./.probe-root.ts && timeout 60 node --import tsx ./.probe-root.ts \"$PWD\" ws://127.0.0.1:9191 45 ~/ahpd-spike/token.txt 2>&1 | tail -40; rm -f .probe-root.ts",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/b1b-follow/scratch && sed -i '' 's/protocolVersions: \\[\"1\"\\]/protocolVersions: [\"1.1.0\",\"1.0.0\",\"0.9.0\"]/' probe-root.ts && cd ../cli && export PATH=/opt/homebrew/bin:$PATH && cp ../scratch/probe-root.ts ./.probe-root.ts && timeout 60 node --import tsx ./.probe-root.ts \"$PWD\" ws://127.0.0.1:9191 45 ~/ahpd-spike/token.txt 2>&1 | tail -40; rm -f .probe-root.ts",
+  "escalated_at": "2026-12-17T07:49:33.910Z",
+  "due": "2026-12-17T07:49:35.241Z",
+  "fired_at": "2026-12-17T07:49:35.242Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 gate toolu_01HMfvN2az35i2YeZuuqyCdf (tool-confirmation) turn f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4. opened 2026-12-17T07:49:33.910Z (1s ago). why uncovered: forbidden: sed -i. exact gate text:\ncd ~/ahpd-spike/work/b1b-follow/scratch && sed -i '' 's/protocolVersions: \\[\"1\"\\]/protocolVersions: [\"1.1.0\",\"1.0.0\",\"0.9.0\"]/' probe-root.ts && cd ../cli && export PATH=/opt/homebrew/bin:$PATH && cp ../scratch/probe-root.ts ./.probe-root.ts && timeout 60 node --import tsx ./.probe-root.ts \"$PWD\" ws://127.0.0.1:9191 45 ~/ahpd-spike/token.txt 2>&1 | tail -40; rm -f .probe-root.ts\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 --gate toolu_01HMfvN2az35i2YeZuuqyCdf (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01HMfvN2az35i2YeZuuqyCdf",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 --gate toolu_01HMfvN2az35i2YeZuuqyCdf"
+    }
+  ]
+}
