@@ -1,0 +1,10 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_015CbwY12omP66yCYoxADGBS (tool-confirmation) turn f6294024-e2a6-4736-b625-f5f6cdad175f. opened 2026-12-17T01:56:46.218Z (1s ago). why uncovered: path outside workdir: /tmp/tv-live.json. exact gate text:
+mkdir -p ~/ahpd-spike/work/tv24-fix/evidence && cp /tmp/tv-live.json ~/ahpd-spike/work/tv24-fix/evidence/live-entities-before.json && cd ~/ahpd-spike/work/tv24-fix && python3 -I -c "
+import json;d=json.load(open('evidence/live-entities-before.json'))
+print(d.keys() if isinstance(d,dict) else type(d)); print(d.get('generated_at'))
+ents=d.get('entities') or d
+for r in ents:
+  if r['state'] in ('BLOCKED','DONE-UNCLOSED','CAPPED','CREDENTIAL-FAULT','WAITING-RULING','WAITING') :
+    print(r['kind'],r['entity'],r['state'],'|',r['state_detail'],'|',[a['state'] for a in r['also']],r['sources'],(r.get('stratum') or {}).get('tier'),r.get('age_s'))
+"; grep -n "def \|/api\|route\|path ==" agent-mesh/traceview/cli.py | head -40
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_015CbwY12omP66yCYoxADGBS (keyed ticket)
