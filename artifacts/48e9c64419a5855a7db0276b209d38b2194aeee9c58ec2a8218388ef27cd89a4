@@ -1,0 +1,152 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9 gate toolu_014wUYUitx7bhZnbhs1svU8r (tool-confirmation) turn cac4da13-ebc0-4abc-9506-c7504724b194. opened 2026-12-17T14:25:54.488Z (2s ago). why uncovered: path outside workdir: //. exact gate text:
+cd ~/ahpd-spike/work/w0290-q8a/agent-mesh/mcp-servers/agent-mesh && cat > scripts/dependency-direction.config.mjs <<'EOF'
+// Dependency-direction partition for the dependency-direction gate (W-0290 Q8-a, decision #406; BRIEF-Q8A / compile line 238).
+//
+// The rule: a CORE module must never import from a MACHINERY module. Machinery may import core.
+//
+// Sources for the partition (the settlement's Q8 text is not in this repo; the reading below follows the IP-boundary question it
+// answers, "can a client install be cut that contains the sellable core and zero fleet machinery (registries, boards, the
+// orchestrator's harness)?", and README.md's component table):
+//   MACHINERY = the fleet's own substrate programs layered on the broker: the seat host (seat-*.ts) and the room instantiator /
+//               convening (room-*.ts, convene-timing, convening-spec), plus their non-code homes (seats/, rooms/, functions/).
+//   CORE      = the rest of the server package: the broker (index, register-*, broker*, mesh*, ...), remote/, and the xdev
+//               transport core (xdev/), i.e. everything a client install ships.
+//   VENDORED  = src/gates/ (a vendored module with its own tsconfig): not classified, importing it is not an edge either way.
+// AMBIGUOUS choices (stated in DONE-Q8A.md): the gate machinery *-gate.ts / gates-mount.ts files and the board/blackboard files
+// are BROKER features (they back agent-mesh-act tools), so they are CORE. Move a line below to reclassify. Any src file that is
+// neither listed nor matched fails the check ("unclassified"), so a new file must be placed on purpose.
+//
+// Patterns are paths relative to the package's src/ (forward slashes). A trailing "/" matches a directory prefix; "*" matches
+// within one path segment.
+
+export const MACHINERY = [
+  'seat-*.ts',
+  'room-*.ts',
+  'convene-timing.ts',
+  'convening-spec.ts',
+];
+
+export const CORE = [
+  'xdev/',
+  'remote/',
+  '*.ts', // everything else at the top level of src/ (the broker) — MACHINERY wins when both match
+];
+
+export const VENDORED = ['gates/'];
+
+/** Machinery homes OUTSIDE src/ (package-relative). A core file's relative import resolving into one of these is also an edge. */
+export const MACHINERY_OUTSIDE_SRC = ['seats/', 'rooms/', 'functions/'];
+EOF
+cat > scripts/dependency-direction-check.mjs <<'EOF'
+#!/usr/bin/env node
+// Dependency-direction gate (W-0290 Q8-a). STATIC: parses src/**/*.ts with the TypeScript compiler API, never runs it.
+// Fails (exit 1) if a CORE module imports a MACHINERY module, or if a src file is not classified. Partition: dependency-direction.config.mjs.
+//
+// Usage (from mcp-servers/agent-mesh):  node scripts/dependency-direction-check.mjs [--root <pkgDir>] [--json]
+//   npm run check:deps
+// Counts every static import / export-from / import type / dynamic import("lit") / require("lit") with a relative specifier.
+// Non-relative (package) specifiers cannot reach a machinery file and are ignored.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import ts from 'typescript';
+import * as config from './dependency-direction.config.mjs';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+export const DEFAULT_PKG = path.resolve(here, '..');
+
+function globToRe(p) {
+  if (p.endsWith('/')) return new RegExp('^' + p.slice(0, -1).replace(/[.+^${}()|[\]\\]/g, '\\$&') + '/');
+  return new RegExp('^' + p.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '[^/]*') + '$');
+}
+const matcher = (pats) => { const res = pats.map(globToRe); return (rel) => res.some((r) => r.test(rel)); };
+const isMachinery = matcher(config.MACHINERY);
+const isCore = matcher(config.CORE);
+const isVendored = matcher(config.VENDORED);
+
+export function classify(rel) {
+  if (isVendored(rel)) return 'vendored';
+  if (isMachinery(rel)) return 'machinery';
+  if (isCore(rel)) return 'core';
+  return 'unclassified';
+}
+
+function walk(dir, out = []) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) walk(p, out);
+    else if (e.isFile() && e.name.endsWith('.ts') && !e.name.endsWith('.d.ts')) out.push(p);
+  }
+  return out;
+}
+
+function specifiers(sf) {
+  const found = [];
+  const add = (node, spec) => { if (spec) found.push({ spec, line: sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1 }); };
+  const visit = (n) => {
+    if ((ts.isImportDeclaration(n) || ts.isExportDeclaration(n)) && n.moduleSpecifier && ts.isStringLiteral(n.moduleSpecifier)) add(n, n.moduleSpecifier.text);
+    else if (ts.isImportEqualsDeclaration(n) && ts.isExternalModuleReference(n.moduleReference) && ts.isStringLiteral(n.moduleReference.expression)) add(n, n.moduleReference.expression.text);
+    else if (ts.isImportTypeNode(n) && ts.isLiteralTypeNode(n.argument) && ts.isStringLiteral(n.argument.literal)) add(n, n.argument.literal.text);
+    else if (ts.isCallExpression(n) && n.arguments.length >= 1 && ts.isStringLiteralLike(n.arguments[0])
+      && (n.expression.kind === ts.SyntaxKind.ImportKeyword || (ts.isIdentifier(n.expression) && n.expression.text === 'require'))) add(n, n.arguments[0].text);
+    ts.forEachChild(n, visit);
+  };
+  visit(sf);
+  return found;
+}
+
+/** Resolve a relative specifier from a src file to a package-relative path; returns { rel, inSrc } or null. */
+function resolve(pkg, fromAbs, spec) {
+  if (!spec.startsWith('.')) return null;
+  const srcRoot = path.join(pkg, 'src');
+  let target = path.resolve(path.dirname(fromAbs), spec);
+  const cands = [target.replace(/\.(m|c)?js$/, '.ts'), target + '.ts', path.join(target, 'index.ts'), target];
+  const hit = cands.find((c) => fs.existsSync(c) && fs.statSync(c).isFile()) ?? cands[0];
+  const inSrc = hit.startsWith(srcRoot + path.sep);
+  return { abs: hit, inSrc, rel: path.relative(inSrc ? srcRoot : pkg, hit).split(path.sep).join('/') };
+}
+
+export function check(pkg = DEFAULT_PKG) {
+  const srcRoot = path.join(pkg, 'src');
+  const files = walk(srcRoot).sort();
+  const edges = [];
+  const unclassified = [];
+  const counts = { core: 0, machinery: 0, vendored: 0 };
+  for (const abs of files) {
+    const rel = path.relative(srcRoot, abs).split(path.sep).join('/');
+    const cls = classify(rel);
+    if (cls === 'unclassified') { unclassified.push(rel); continue; }
+    counts[cls]++;
+    if (cls !== 'core') continue;
+    const sf = ts.createSourceFile(abs, fs.readFileSync(abs, 'utf8'), ts.ScriptTarget.ES2022, true);
+    for (const { spec, line } of specifiers(sf)) {
+      const r = resolve(pkg, abs, spec);
+      if (!r) continue;
+      const toMachinery = r.inSrc ? classify(r.rel) === 'machinery' : config.MACHINERY_OUTSIDE_SRC.some((d) => (r.rel + '/').startsWith(d) || r.rel.startsWith(d));
+      if (toMachinery) edges.push({ from: `src/${rel}`, line, spec, to: r.inSrc ? `src/${r.rel}` : r.rel });
+    }
+  }
+  return { ok: edges.length === 0 && unclassified.length === 0, counts, edges, unclassified };
+}
+
+export function format(res) {
+  const lines = [];
+  if (res.ok) lines.push(`dependency direction: OK (core ${res.counts.core}, machinery ${res.counts.machinery}, vendored ${res.counts.vendored}; no core -> machinery import)`);
+  else {
+    lines.push(`dependency direction: FAIL (core ${res.counts.core}, machinery ${res.counts.machinery}, vendored ${res.counts.vendored})`);
+    for (const e of res.edges) lines.push(`  core->machinery  ${e.from}:${e.line}  imports '${e.spec}'  ->  ${e.to}`);
+    for (const u of res.unclassified) lines.push(`  unclassified     src/${u}  (add it to MACHINERY or CORE in scripts/dependency-direction.config.mjs)`);
+  }
+  return lines.join('\n');
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const a = process.argv.slice(2);
+  const ri = a.indexOf('--root');
+  const res = check(ri >= 0 ? path.resolve(a[ri + 1]) : DEFAULT_PKG);
+  console.log(a.includes('--json') ? JSON.stringify(res, null, 2) : format(res));
+  process.exit(res.ok ? 0 : 1);
+}
+EOF
+export PATH=/opt/homebrew/bin:$PATH; ls node_modules >/dev/null 2>&1 && echo hasnm; node scripts/dependency-direction-check.mjs; echo exit $?
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9 --gate toolu_014wUYUitx7bhZnbhs1svU8r (keyed ticket)
