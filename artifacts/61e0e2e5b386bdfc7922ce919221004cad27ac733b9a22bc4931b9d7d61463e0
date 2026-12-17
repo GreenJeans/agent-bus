@@ -1,0 +1,41 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 gate toolu_01A9ygMKEYFN2Q1NaG5yyKmF (tool-confirmation) turn 0a807307-fb37-4593-b505-6c3265e2e63c. opened 2026-12-17T07:58:39.646Z (4s ago). why uncovered: command not in envelope: TV25-1. exact gate text:
+cat > /Users/tylermorita/ahpd-spike/work/tv25-fix/scripts/pins_live.py <<'EOF'
+"""TV25-1 / TV25-2 over the base and branch renders of a live payload."""
+import json, re, sys
+
+payload, base_html, branch_html = sys.argv[1:4]
+doc = json.load(open(payload))
+base, branch = open(base_html).read(), open(branch_html).read()
+sec = lambda p: re.search(r'<section data-section="sources".*?</section>', p, re.S).group(0)
+lis = lambda p: re.findall(r"<li[^>]*>.*?</li>", sec(p), re.S)
+sh = next(s for s in doc["sources"] if s["name"] == "seat_host")
+archived = [re.match(r"seat (\S+) is archived", n).group(1) for n in sh["notes"] if " is archived in " in n]
+print("payload generated_at", doc["generated_at"], "| archived seats in deployed seat_host notes:", len(archived))
+print(" ", ", ".join(archived))
+for label, page in (("base fdb539b", base), ("branch", branch)):
+    L = lis(page)
+    indiv = [l for l in L if any(re.search(r"\bseat %s is archived" % re.escape(a), l) for a in archived)]
+    arch = re.findall(r'data-source-archive="([^"]+)" data-archived-count="(\d+)"', sec(page))
+    print("TV25-1 %-13s Sources <li> lines %3d | individual archived-seat lines %2d | archive roll-up lines %s" % (
+        label, len(L), len(indiv), arch))
+# TV25-2: every other Sources line, every active seat row, and the seat_host freshness item are unchanged.
+other = lambda p: [l for l in lis(p) if " is archived in " not in l and "data-source-archive" not in l]
+print("TV25-2 non-archive Sources lines identical base vs branch:", other(base) == other(branch), len(other(base)))
+seats = [r["entity"] for r in doc["entities"] if r.get("kind") == "agent"
+         and (r.get("existence") or {}).get("basis") == "seat registry record"]
+for s in seats:
+    row = lambda p: re.search(r'<tr data-entity="%s".*?</tr>\s*(?:<tr class="sub"[^>]*data-[a-z-]+-for="%s".*?</tr>\s*)*'
+                              % (re.escape(s), re.escape(s)), p, re.S)
+    a, b = row(base), row(branch)
+    state = next(r["state"] for r in doc["entities"] if r["entity"] == s and r["kind"] == "agent")
+    print("TV25-2 active seat %-28s state %-6s row+subrows identical: %s (%d chars)" % (
+        s, state, a is not None and b is not None and a.group(0) == b.group(0), len(a.group(0)) if a else 0))
+fr = lambda p: re.search(r'<li data-source-age="seat_host".*?</li>', p, re.S).group(0)
+print("TV25-2 seat_host freshness item identical:", fr(base) == fr(branch))
+print("--- branch roll-up line ---")
+print([l for l in lis(branch) if "data-source-archive" in l][0])
+nb = base.replace(sec(base), ""); nr = branch.replace(sec(branch), "")
+print("page outside the Sources section identical:", nb == nr)
+EOF
+cd /Users/tylermorita/ahpd-spike/work/tv25-fix && for t in 0156Z 0543Z; do /usr/bin/python3 scripts/pins_live.py evidence/live-entities-$t.json evidence/page-base-$t.html evidence/page-branch-$t.html | tee evidence/pins-live-$t.txt; echo; done
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 --gate toolu_01A9ygMKEYFN2Q1NaG5yyKmF (keyed ticket)
