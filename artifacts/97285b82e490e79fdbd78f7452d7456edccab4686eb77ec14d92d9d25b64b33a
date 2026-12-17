@@ -1,0 +1,83 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_016R3fcFuJnvcQdMYoCSW9vn (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T16:47:04.902Z (4s ago). why uncovered: command not in envelope: def. exact gate text:
+cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'
+p='gate_router.py'
+s=open(p).read()
+def rep(a,b,c=1):
+    global s
+    assert s.count(a)>=1,(a)
+    s=s.replace(a,b,c)
+rep('LEG_TYPES = ("gate_standing_answered", "gate_uncovered")','LEG_TYPES = ("gate_standing_answered", "gate_uncovered", "gate_refused")')
+rep('CLEARED_AFTER_ESCALATION_HOWS = ("escalated", "session-surface")','''CLEARED_AFTER_ESCALATION_HOWS = ("escalated", "session-surface")
+# D-0177 item 3: attend's gate_resolved says every resolution was "escalated"/"session-surface" because attend only
+# knows what IT answered. The answer ledger (and the leg's own receipt line) says who actually answered; the router
+# corrects the record with these hows and keeps the feed's claim as feed_answerer/feed_how.
+HOW_STANDING = "standing-answered"
+HOW_REFUSED = "refused-steered"''')
+rep('''"ladder_unescalated_dead_turns", "effects")''','''"ladder_unescalated_dead_turns", "effects", "ledger")''')
+rep('''    out["state_dir"] = rel(cfg["state_dir"])
+''','''    out["state_dir"] = rel(cfg["state_dir"])
+    if "ledger" in cfg:
+        if not isinstance(cfg["ledger"], str) or not cfg["ledger"]:
+            raise RouterError("config.ledger must be a non-empty path (the single answer ledger, answers.jsonl)")
+        out["ledger"] = rel(cfg["ledger"])
+''')
+# validation of gate_refused
+rep('''        if ev["type"] == "gate_standing_answered":''','''        if ev["type"] == "gate_refused":
+            for k in ("steer", "reason", "refusal_shape"):
+                if not _nonempty_str(ev.get(k)):
+                    return "%s must be a non-empty string" % k
+            return None
+        if ev["type"] == "gate_standing_answered":''')
+# resolved attribution
+rep('''        G, rec = self._gate_rec(ev)
+        how = ev.get("how")
+        rec["closed"] = {"ts": ev["ts"], "end": "gate_resolved", "how": how, "answerer": ev.get("answerer"), "wait_ms": ev.get("wait_ms")}
+        x = self.state["exceptions"].get(gate_xid(G))
+        escalated = x is not None or rec["escalated_at"] is not None or is_escalated_classification(ev.get("classification"))
+        self._close_gate(G, ev["ts"], "gate_resolved", how, ev.get("answerer"))''','''        G, rec = self._gate_rec(ev)
+        how, answerer = ev.get("how"), ev.get("answerer")
+        feed_claim = {"feed_how": how, "feed_answerer": answerer}
+        by, how2 = self._carrier_of(ev, rec)
+        if by:
+            how, answerer = how2, by
+        rec["closed"] = {"ts": ev["ts"], "end": "gate_resolved", "how": how, "answerer": answerer, "wait_ms": ev.get("wait_ms")}
+        if by:
+            rec["closed"].update(feed_claim)
+            self.log("resolution-attributed", gate=ev["gate"], answerer=by, how=how, **feed_claim)
+        x = self.state["exceptions"].get(gate_xid(G))
+        escalated = x is not None or rec["escalated_at"] is not None or is_escalated_classification(ev.get("classification"))
+        self._close_gate(G, ev["ts"], "gate_resolved", how, answerer)''')
+rep('''    def _on_gate_died(self, ev, instance):''','''    def _carrier_of(self, ev, rec):
+        """(carrier, how) when a standing carrier answered or refused this gate, else (None, None). The leg's own
+        receipt line wins (this source); otherwise the single ledger when the config names one."""
+        if rec.get("standing_answered"):
+            return "leg", HOW_STANDING
+        if rec.get("refused"):
+            return "leg", HOW_REFUSED
+        led = self.cfg.get("ledger")
+        if led:
+            if getattr(self, "_attr", None) is None:
+                import gate_ledger
+                self._attr = gate_ledger.Attribution(led)
+            r = self._attr.lookup(ev["gate"]["gateId"])
+            if r:
+                return r["answered_by"], HOW_STANDING
+        return None, None
+
+    def _on_gate_refused(self, ev, instance):
+        """The leg refused-and-steered the gate (L7). Record once; the gate's close still comes from attend."""
+        G, rec = self._gate_rec(ev)
+        if rec.get("refused"):
+            return
+        rec["refused"] = {"ts": ev["ts"], "class": ev["classification"], "shape": ev["refusal_shape"]}
+        self.log("refusal-receipt", gate=ev["gate"], cls=ev["classification"], shape=ev["refusal_shape"],
+                 steer=ev["steer"], steer_delivered=ev.get("steer_delivered"), opened_at=ev["opened_ts"])
+
+    def _on_gate_died(self, ev, instance):''')
+rep('''                      else "answered-by-attend" if how == "answered-by-attend"''','''                      else "answered-by-attend" if how == "answered-by-attend"
+                      else "answered-by-" + answerer if how == HOW_STANDING and isinstance(answerer, str)
+                      else "refused-by-leg" if how == HOW_REFUSED''')
+open(p,'w').write(s)
+E
+sed -n '/def _close_gate/,/self._close(x/p' gate_router.py | head -20
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_016R3fcFuJnvcQdMYoCSW9vn (keyed ticket)
