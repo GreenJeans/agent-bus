@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-332aa28469fe",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Y24u5GcppFXNzqPnHDLXVs",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/g1/evidence",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g1/evidence; wc -l docker-events.log; python3 -I - <<'EOF' > item5a-events.txt\nimport json,datetime,re\nfor l in open('docker-events.log'):\n    p=l.split(' ',4)\n    if len(p)<5: continue\n    t,typ,act,aid,attrs=p\n    try: a=json.loads(attrs)\n    except Exception: a={}\n    name=a.get('name','')\n    if typ=='image' or 'langfuse' in name: continue\n    if typ=='container' and act.startswith(('exec_create','exec_start','exec_die')):\n        cmd=a.get('execID','')\n    ts=datetime.datetime.utcfromtimestamp(int(t)).strftime('%H:%M:%S')\n    keep={k:v for k,v in a.items() if k in('name','image','ahpd.keeper','ahpd.disposable','ahpd.session','ahpd.profile','ahpd.state','container','destination','driver','exitCode','execID')}\n    print(ts,typ,act[:60],aid[:12],json.dumps(keep)[:300])\nEOF\nwc -l item5a-events.txt; awk '$1>=\"22:07:40\" && $1<=\"22:08:30\"' item5a-events.txt | head -40",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g1/evidence; wc -l docker-events.log; python3 -I - <<'EOF' > item5a-events.txt\nimport json,datetime,re\nfor l in open('docker-events.log'):\n    p=l.split(' ',4)\n    if len(p)<5: continue\n    t,typ,act,aid,attrs=p\n    try: a=json.loads(attrs)\n    except Exception: a={}\n    name=a.get('name','')\n    if typ=='image' or 'langfuse' in name: continue\n    if typ=='container' and act.startswith(('exec_create','exec_start','exec_die')):\n        cmd=a.get('execID','')\n    ts=datetime.datetime.utcfromtimestamp(int(t)).strftime('%H:%M:%S')\n    keep={k:v for k,v in a.items() if k in('name','image','ahpd.keeper','ahpd.disposable','ahpd.session','ahpd.profile','ahpd.state','container','destination','driver','exitCode','execID')}\n    print(ts,typ,act[:60],aid[:12],json.dumps(keep)[:300])\nEOF\nwc -l item5a-events.txt; awk '$1>=\"22:07:40\" && $1<=\"22:08:30\"' item5a-events.txt | head -40",
+  "escalated_at": "2026-12-17T00:18:23.691Z",
+  "due": "2026-12-17T00:18:26.701Z",
+  "fired_at": "2026-12-17T00:18:26.704Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01Y24u5GcppFXNzqPnHDLXVs (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-17T00:18:23.691Z (3s ago). why uncovered: path outside workdir: ~/ahpd-spike/g1/evidence. exact gate text:\ncd ~/ahpd-spike/g1/evidence; wc -l docker-events.log; python3 -I - <<'EOF' > item5a-events.txt\nimport json,datetime,re\nfor l in open('docker-events.log'):\n    p=l.split(' ',4)\n    if len(p)<5: continue\n    t,typ,act,aid,attrs=p\n    try: a=json.loads(attrs)\n    except Exception: a={}\n    name=a.get('name','')\n    if typ=='image' or 'langfuse' in name: continue\n    if typ=='container' and act.startswith(('exec_create','exec_start','exec_die')):\n        cmd=a.get('execID','')\n    ts=datetime.datetime.utcfromtimestamp(int(t)).strftime('%H:%M:%S')\n    keep={k:v for k,v in a.items() if k in('name','image','ahpd.keeper','ahpd.disposable','ahpd.session','ahpd.profile','ahpd.state','container','destination','driver','exitCode','execID')}\n    print(ts,typ,act[:60],aid[:12],json.dumps(keep)[:300])\nEOF\nwc -l item5a-events.txt; awk '$1>=\"22:07:40\" && $1<=\"22:08:30\"' item5a-events.txt | head -40\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01Y24u5GcppFXNzqPnHDLXVs (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01Y24u5GcppFXNzqPnHDLXVs",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01Y24u5GcppFXNzqPnHDLXVs"
+    }
+  ]
+}
