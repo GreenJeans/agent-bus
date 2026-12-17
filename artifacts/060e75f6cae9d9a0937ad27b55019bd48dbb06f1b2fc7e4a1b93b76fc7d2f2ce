@@ -1,0 +1,11 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2 gate toolu_01AG6TWq5P2kRcWHxkZpQHgP (tool-confirmation) turn c1346c76-059e-4856-bb60-90cd23dfe0e3. opened 2026-12-17T09:21:57.713Z (1s ago). why uncovered: command not in envelope: set. exact gate text:
+set -e; P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0126-delta; cd $P
+files=$(LC_ALL=C ls -1 | grep -v -x -e SHA256SUMS.txt -e VERDICT-DELTA.md)
+echo "$files" | wc -l
+shasum -a 256 $files > SHA256SUMS.txt.new && mv SHA256SUMS.txt.new SHA256SUMS.txt
+chmod 640 SHA256SUMS.txt
+cat SHA256SUMS.txt; echo; shasum -a 256 -c SHA256SUMS.txt | grep -c ': OK$'; shasum -a 256 -c SHA256SUMS.txt | grep -v ': OK$' || echo "no failures"
+shasum -a 256 SHA256SUMS.txt VM104-DEPLOYMENT.txt
+diff <(cut -c67- ~/ahpd-spike/work/fix-d0126/prefix-staged-copies/SHA256SUMS.txt | sort) <(cut -c67- SHA256SUMS.txt | sort) || true
+ls -la
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2 --gate toolu_01AG6TWq5P2kRcWHxkZpQHgP (keyed ticket)
