@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-7b7f952caaf7",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+    "turnId": "6b91f679-fe6e-4576-81e8-1dff0c6712cd",
+    "gateId": "toolu_01HSX4WeRCEQ1Jdo494ZtpqJ",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; cd /Users/tylermorita/ahpd-spike/work/merge-lane-vff/agent-mesh/mcp-servers/agent-mesh && for i in 1 2 3 4 5; do node --test tests/topic-single-owner.test.mjs 2>&1 | grep -E '\u2139 (pass|fail)' | tr '\\n' ' '; echo; done; sed -n 251,266p tests/topic-single-owner.test.mjs; git -C /Users/tylermorita/ahpd-spike/work/merge-lane-vff/agent-mesh log --oneline -1 -- mcp-servers/agent-mesh/tests/topic-single-owner.test.mjs",
+  "escalated_at": "2026-12-16T23:03:07.484Z",
+  "due": "2026-12-16T23:03:07.484Z",
+  "fired_at": "2026-12-16T23:03:07.554Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01HSX4WeRCEQ1Jdo494ZtpqJ (tool-confirmation) on ahp-session:/799c7636-a648-4878-84a0-261f35857237 turn 6b91f679-fe6e-4576-81e8-1dff0c6712cd. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-7b7f952caaf7 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; cd /Users/tylermorita/ahpd-spike/work/merge-lane-vff/agent-mesh/mcp-servers/agent-mesh && for i in 1 2 3 4 5; do node --test tests/topic-single-owner.test.mjs 2>&1",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
