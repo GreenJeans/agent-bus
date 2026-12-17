@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/799c7636-a648-4878-84a0-261f35857237 gate toolu_018SjbGtUAy6EdNJRqFkLFVf (tool-confirmation) turn 6b91f679-fe6e-4576-81e8-1dff0c6712cd. opened 2026-12-16T22:19:41.248Z (4s ago). why uncovered: command not in envelope: for. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; for t in /Users/tylermorita/ahpd-spike/work/merge-lane-vff/agent-mesh /Users/tylermorita/ahpd-spike/work/merge-lane-vff/main-base; do (cd $t && npm ci --silent >/tmp/ci-root-$(basename $t).log 2>&1; echo \"$t root $?\"; cd mcp-servers/agent-mesh && npm ci --silent >/tmp/ci-srv-$(basename $t).log 2>&1; echo \"$t srv $?\") & done; wait\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/799c7636-a648-4878-84a0-261f35857237 --gate toolu_018SjbGtUAy6EdNJRqFkLFVf (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-44251a947cf5",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T22:19:41.248Z",
+  "due": "2026-12-16T22:19:45.615Z",
+  "fired_at": "2026-12-16T22:19:45.617Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_018SjbGtUAy6EdNJRqFkLFVf",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6b91f679-fe6e-4576-81e8-1dff0c6712cd"
+  },
+  "question": "Answer this uncovered gate? toolu_018SjbGtUAy6EdNJRqFkLFVf",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/799c7636-a648-4878-84a0-261f35857237"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/799c7636-a648-4878-84a0-261f35857237 --gate toolu_018SjbGtUAy6EdNJRqFkLFVf"
+    }
+  ]
+}
