@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_01EW67cTCSS5QKh9tEMmB9dy (tool-confirmation) turn 485eb97c-34a3-4894-81ba-c1ef91d8b586. opened 2026-12-16T23:08:28.343Z (3s ago). why uncovered: command not in envelope: names(){. exact gate text:\ngit diff 4b58cbd HEAD -- traceview/tests/test_panel_control.py | grep '^[-+]' | grep -v '^+++\\|^---' | grep -E '^-'; git diff 4b58cbd HEAD -- traceview/tests/test_panel_control.py | grep '^+' | grep -cE '\\bassert'; names(){ for f in $(git ls-tree -r --name-only $1 -- traceview/tests tools/traceview-e2e/tests | grep -E '\\.(py|ts)$'); do git show $1:$f | grep -oE \"^\\s*def test\\w+|^\\s*test\\('[^']+\" | sed -E \"s/^\\s*(def |test\\(')//;s|^|$f:|\"; done; }; for s in 50d2912 4b58cbd; do echo \"missing from $s: $(comm -23 <(names $s|sort) <(names HEAD|sort) | wc -l)\"; done; echo new:; comm -13 <( (names 50d2912; names 4b58cbd) |sort -u) <(names HEAD|sort)\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01EW67cTCSS5QKh9tEMmB9dy (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-de0ea244577a",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T23:08:28.343Z",
+  "due": "2026-12-16T23:08:31.828Z",
+  "fired_at": "2026-12-16T23:08:31.830Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01EW67cTCSS5QKh9tEMmB9dy",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "485eb97c-34a3-4894-81ba-c1ef91d8b586"
+  },
+  "question": "Answer this uncovered gate? toolu_01EW67cTCSS5QKh9tEMmB9dy",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01EW67cTCSS5QKh9tEMmB9dy"
+    }
+  ]
+}
