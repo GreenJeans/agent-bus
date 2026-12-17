@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-7909f41ad62f",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01EAYtBxVWNSCx1bPEL2WoEr",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/g1",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/usr/local/bin:$PATH; cd ~/ahpd-spike/g1; docker exec ahpd-computer-3b70188b cat /ahpd/claude/projects/-Users-tylermorita-ahpd-spike-g1-bots-alpha/4d9b15a4-fe25-4fbe-a3f2-6c853429900d.jsonl | python3 -I tools/rawtools.py 2026-12-16T22:45 20000 | grep 'RESULT\\[mcp__host__list_sessions' | python3 -I -c \"\nimport sys,json\nl=sys.stdin.read(); j=json.loads(json.loads(l.split(' ',3)[3])) \nfor s in j['sessions']: print(s['session'], s['agent'], s.get('title'), s['workingDirectory'])\"",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/usr/local/bin:$PATH; cd ~/ahpd-spike/g1; docker exec ahpd-computer-3b70188b cat /ahpd/claude/projects/-Users-tylermorita-ahpd-spike-g1-bots-alpha/4d9b15a4-fe25-4fbe-a3f2-6c853429900d.jsonl | python3 -I tools/rawtools.py 2026-12-16T22:45 20000 | grep 'RESULT\\[mcp__host__list_sessions' | python3 -I -c \"\nimport sys,json\nl=sys.stdin.read(); j=json.loads(json.loads(l.split(' ',3)[3])) \nfor s in j['sessions']: print(s['session'], s['agent'], s.get('title'), s['workingDirectory'])\"",
+  "escalated_at": "2026-12-16T22:48:03.764Z",
+  "due": "2026-12-16T22:48:06.785Z",
+  "fired_at": "2026-12-16T22:48:06.788Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01EAYtBxVWNSCx1bPEL2WoEr (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T22:48:03.764Z (3s ago). why uncovered: path outside workdir: ~/ahpd-spike/g1. exact gate text:\nexport PATH=/usr/local/bin:$PATH; cd ~/ahpd-spike/g1; docker exec ahpd-computer-3b70188b cat /ahpd/claude/projects/-Users-tylermorita-ahpd-spike-g1-bots-alpha/4d9b15a4-fe25-4fbe-a3f2-6c853429900d.jsonl | python3 -I tools/rawtools.py 2026-12-16T22:45 20000 | grep 'RESULT\\[mcp__host__list_sessions' | python3 -I -c \"\nimport sys,json\nl=sys.stdin.read(); j=json.loads(json.loads(l.split(' ',3)[3])) \nfor s in j['sessions']: print(s['session'], s['agent'], s.get('title'), s['workingDirectory'])\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01EAYtBxVWNSCx1bPEL2WoEr (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01EAYtBxVWNSCx1bPEL2WoEr",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01EAYtBxVWNSCx1bPEL2WoEr"
+    }
+  ]
+}
