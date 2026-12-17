@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-f6451a011236",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_012Bz1TJ6XTfqF7bKZacv42R",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "09172c4c-25b4-4a46-893a-a09dde20c530"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution: unbalanced",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tadv && cat > count.sh <<'EOF'\n#!/bin/sh\n# usage: count.sh <rev> [namesfile] -> test defs (lines starting test( / it() and assertion lines (assert) over\n# mcp-servers/agent-mesh/tests/**/*.mjs + tests/*.mjs; writes one \"file::defline\" per test to namesfile\nrev=$1; out=${2:-/dev/null}; cd \"$(dirname \"$0\")/agent-mesh\"\nfiles=$(git ls-tree -r --name-only \"$rev\" -- mcp-servers/agent-mesh/tests tests | grep -E '\\.m?[jt]s$')\nt=0; a=0; : > \"$out\"\nfor f in $files; do\n  body=$(git show \"$rev:$f\")\n  n=$(printf '%s\\n' \"$body\" | grep -cE '^\\s*(test|it)\\(')\n  m=$(printf '%s\\n' \"$body\" | grep -cE '\\bassert\\b|\\bassert\\.')\n  printf '%s\\n' \"$body\" | grep -E '^\\s*(test|it)\\(' | sed \"s|^ *|$f::|\" >> \"$out\"\n  t=$((t+n)); a=$((a+m))\ndone\necho \"$rev defs=$t assertions=$a\"\nEOF\nchmod +x count.sh; E=evidence; for r in 22a7232 7bc2c8a b80c2b2 cc3180d; do ./count.sh $r $E/names-$r.txt; done\nfor p in 7bc2c8a b80c2b2; do echo \"missing from merged vs $p: $(comm -23 <(sort $E/names-$p.txt) <(sort $E/names-cc3180d.txt) | wc -l)\"; done\necho \"new in merged vs union: $(comm -13 <(sort -u $E/names-7bc2c8a.txt $E/names-b80c2b2.txt) <(sort $E/names-cc3180d.txt) | wc -l)\"\ncd agent-mesh && for r in 7bc2c8a b80c2b2 cc3180d; do git show $r:mcp-servers/agent-mesh/tests/room-instantiator.test.mjs | awk '/^test\\(.RI-10 /{p=1} p&&/^test\\(.RI-11 /{exit} p' | shasum | cut -c1-12; done; git diff 7bc2c8a cc3180d --stat -- mcp-servers/agent-mesh/tests tests | tail -1; git diff b80c2b2 cc3180d --stat -- mcp-servers/agent-mesh/tests tests | tail -1",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tadv && cat > count.sh <<'EOF'\n#!/bin/sh\n# usage: count.sh <rev> [namesfile] -> test defs (lines starting test( / it() and assertion lines (assert) over\n# mcp-servers/agent-mesh/tests/**/*.mjs + tests/*.mjs; writes one \"file::defline\" per test to namesfile\nrev=$1; out=${2:-/dev/null}; cd \"$(dirname \"$0\")/agent-mesh\"\nfiles=$(git ls-tree -r --name-only \"$rev\" -- mcp-servers/agent-mesh/tests tests | grep -E '\\.m?[jt]s$')\nt=0; a=0; : > \"$out\"\nfor f in $files; do\n  body=$(git show \"$rev:$f\")\n  n=$(printf '%s\\n' \"$body\" | grep -cE '^\\s*(test|it)\\(')\n  m=$(printf '%s\\n' \"$body\" | grep -cE '\\bassert\\b|\\bassert\\.')\n  printf '%s\\n' \"$body\" | grep -E '^\\s*(test|it)\\(' | sed \"s|^ *|$f::|\" >> \"$out\"\n  t=$((t+n)); a=$((a+m))\ndone\necho \"$rev defs=$t assertions=$a\"\nEOF\nchmod +x count.sh; E=evidence; for r in 22a7232 7bc2c8a b80c2b2 cc3180d; do ./count.sh $r $E/names-$r.txt; done\nfor p in 7bc2c8a b80c2b2; do echo \"missing from merged vs $p: $(comm -23 <(sort $E/names-$p.txt) <(sort $E/names-cc3180d.txt) | wc -l)\"; done\necho \"new in merged vs union: $(comm -13 <(sort -u $E/names-7bc2c8a.txt $E/names-b80c2b2.txt) <(sort $E/names-cc3180d.txt) | wc -l)\"\ncd agent-mesh && for r in 7bc2c8a b80c2b2 cc3180d; do git show $r:mcp-servers/agent-mesh/tests/room-instantiator.test.mjs | awk '/^test\\(.RI-10 /{p=1} p&&/^test\\(.RI-11 /{exit} p' | shasum | cut -c1-12; done; git diff 7bc2c8a cc3180d --stat -- mcp-servers/agent-mesh/tests tests | tail -1; git diff b80c2b2 cc3180d --stat -- mcp-servers/agent-mesh/tests tests | tail -1",
+  "escalated_at": "2026-12-17T01:08:10.010Z",
+  "due": "2026-12-17T01:08:11.947Z",
+  "fired_at": "2026-12-17T01:08:11.949Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e gate toolu_012Bz1TJ6XTfqF7bKZacv42R (tool-confirmation) turn 09172c4c-25b4-4a46-893a-a09dde20c530. opened 2026-12-17T01:08:10.010Z (1s ago). why uncovered: command substitution: unbalanced. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/merge-lane-tadv && cat > count.sh <<'EOF'\n#!/bin/sh\n# usage: count.sh <rev> [namesfile] -> test defs (lines starting test( / it() and assertion lines (assert) over\n# mcp-servers/agent-mesh/tests/**/*.mjs + tests/*.mjs; writes one \"file::defline\" per test to namesfile\nrev=$1; out=${2:-/dev/null}; cd \"$(dirname \"$0\")/agent-mesh\"\nfiles=$(git ls-tree -r --name-only \"$rev\" -- mcp-servers/agent-mesh/tests tests | grep -E '\\.m?[jt]s$')\nt=0; a=0; : > \"$out\"\nfor f in $files; do\n  body=$(git show \"$rev:$f\")\n  n=$(printf '%s\\n' \"$body\" | grep -cE '^\\s*(test|it)\\(')\n  m=$(printf '%s\\n' \"$body\" | grep -cE '\\bassert\\b|\\bassert\\.')\n  printf '%s\\n' \"$body\" | grep -E '^\\s*(test|it)\\(' | sed \"s|^ *|$f::|\" >> \"$out\"\n  t=$((t+n)); a=$((a+m))\ndone\necho \"$rev defs=$t assertions=$a\"\nEOF\nchmod +x count.sh; E=evidence; for r in 22a7232 7bc2c8a b80c2b2 cc3180d; do ./count.sh $r $E/names-$r.txt; done\nfor p in 7bc2c8a b80c2b2; do echo \"missing from merged vs $p: $(comm -23 <(sort $E/names-$p.txt) <(sort $E/names-cc3180d.txt) | wc -l)\"; done\necho \"new in merged vs union: $(comm -13 <(sort -u $E/names-7bc2c8a.txt $E/names-b80c2b2.txt) <(sort $E/names-cc3180d.txt) | wc -l)\"\ncd agent-mesh && for r in 7bc2c8a b80c2b2 cc3180d; do git show $r:mcp-servers/agent-mesh/tests/room-instantiator.test.mjs | awk '/^test\\(.RI-10 /{p=1} p&&/^test\\(.RI-11 /{exit} p' | shasum | cut -c1-12; done; git diff 7bc2c8a cc3180d --stat -- mcp-servers/agent-mesh/tests tests | tail -1; git diff b80c2b2 cc3180d --stat -- mcp-servers/agent-mesh/tests tests | tail -1\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e --gate toolu_012Bz1TJ6XTfqF7bKZacv42R (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
