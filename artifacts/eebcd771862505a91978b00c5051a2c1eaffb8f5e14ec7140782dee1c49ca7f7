@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-42d3cbd8965b",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95",
+    "turnId": "0a807307-fb37-4593-b505-6c3265e2e63c",
+    "gateId": "toolu_018NnXsinQixr2tD3kZF3yM3",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='traceview/tests/test_skin_v11.py'; s=open(p).read()\nold='''                                            \"expected_age_s\", \"freshness\"})  # + F-TV-22 item 4'''\nnew='''                                            \"expected_age_s\", \"freshness\",  # + F-TV-22 item 4\n                                            \"archived\"})  # + F-TV-25'''\nassert old in s; open(p,'w').write(s.replace(old,new))\nEOF\ncd traceview/tests && /usr/bin/python3 -c 'import tv15_docs; tv15_docs.write_fixture()'",
+  "escalated_at": "2026-12-17T07:22:20.156Z",
+  "due": "2026-12-17T07:27:20.156Z",
+  "fired_at": "2026-12-17T07:27:20.699Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_018NnXsinQixr2tD3kZF3yM3 (tool-confirmation) on ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 turn 0a807307-fb37-4593-b505-6c3265e2e63c. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-42d3cbd8965b --by <hand>. command: python3 - <<'EOF'\np='traceview/tests/test_skin_v11.py'; s=open(p).read()\nold='''                                            \"expected_age_s\", \"freshness\"})  # + F-TV-22 item 4'''\nnew='''              ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
