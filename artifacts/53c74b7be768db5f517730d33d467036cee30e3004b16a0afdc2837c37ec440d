@@ -1,0 +1,23 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd gate toolu_01428PLcJumFUkqoDcbCanrq (tool-confirmation) turn bcd87c0c-2ec6-4210-b32d-dfde95b8bc88. opened 2026-12-17T06:42:33.133Z (1s ago). why uncovered: command substitution. exact gate text:
+cd ~/ahpd-spike/work/b3o2-bridge/agent-mesh/lanes/langgraph && python3 - <<'EOF'
+p='lg_lane/park_bridge.py'
+s=open(p).read()
+s=s.replace('doc, err = (reader_fn or remote_read)(remote, reader, wm) if reader_fn is None else reader_fn(wm)',
+ 'doc, err = reader_fn(wm) if reader_fn is not None else remote_read(remote, reader, wm)')
+s=s.replace('if inode is not None and int(inode) != st["inode"] or off > st["size"]:',
+ 'if (inode is not None and int(inode) != st["inode"]) or off > st["size"]:')
+open(p,'w').write(s)
+EOF
+cat > bin/driver-park-bridge <<'EOF'
+#!/bin/zsh
+# Driver-park bridge (B3 O-2, lane `langgraph`): the standing spool -> board-intake bridge.
+# Usage: lanes/langgraph/bin/driver-park-bridge relay-tick|spool-read|pull [...]   (see lg_lane/park_bridge.py).
+# Stdlib only, Python 3.9+: the lane venv if present, else python3.
+here=${0:A:h}
+venv=${LANE_LANGGRAPH_VENV:-$here/../.venv}
+py="$venv/bin/python"
+[[ -x "$py" ]] || py=python3
+exec "$py" -I "$here/../lg_lane/park_bridge.py" "$@"
+EOF
+chmod +x bin/driver-park-bridge; ls -la bin/driver-park-relay bin/driver-park-bridge; head -1 bin/verify-fanout
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd --gate toolu_01428PLcJumFUkqoDcbCanrq (keyed ticket)
