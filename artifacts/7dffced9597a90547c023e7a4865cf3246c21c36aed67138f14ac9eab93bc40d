@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-25e728b52980",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7",
+    "turnId": "31d82b8c-393c-4c03-9a1b-a380333d9405",
+    "gateId": "toolu_01JCF5hvyqZ4SwSpdZDTjgWk",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='emitter.mjs'; s=open(p).read()\ns=s.replace(\"\"\"    try { for (const id of JSON.parse(fs.readFileSync(this.ackedFile, 'utf8')).event_ids ?? []) this.acked.add(id); } catch { /* fresh */ }\"\"\",\"\"\"    this.lastEmittedBySurface = {};\n    try {\n      const st = JSON.parse(fs.readFileSync(this.ackedFile, 'utf8'));\n      for (const id of st.event_ids ?? []) this.acked.add(id);\n      this.lastEmittedBySurface = st.last_event_emitted_at ?? {};\n    } catch { /* fresh */ }\"\"\")\ns=s.replac",
+  "escalated_at": "2026-12-17T08:14:50.665Z",
+  "due": "2026-12-17T08:14:50.665Z",
+  "fired_at": "2026-12-17T08:14:50.834Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01JCF5hvyqZ4SwSpdZDTjgWk (tool-confirmation) on ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7 turn 31d82b8c-393c-4c03-9a1b-a380333d9405. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-25e728b52980 --by <hand>. command: python3 - <<'EOF'\np='emitter.mjs'; s=open(p).read()\ns=s.replace(\"\"\"    try { for (const id of JSON.parse(fs.readFileSync(this.ackedFile, 'utf8')).event_ids ?? []) this.acked.add(id); } catch { /* fres",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
