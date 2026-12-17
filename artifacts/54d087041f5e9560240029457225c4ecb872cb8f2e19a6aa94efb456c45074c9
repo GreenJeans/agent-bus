@@ -1,0 +1,59 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01A5wYgAWPfg9oL1Xmjr4AUs (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T23:29:19.153Z (2s ago). why uncovered: command not in envelope: _note":. exact gate text:
+mkdir -p scenarios/owed && cat > scenarios/owed/seat-registry.json <<'EOF'
+{
+ "_note": "F-TV-22 e2e fixture (SYNTHETIC, seat-registry/0 schema): wren is a registration whose only live evidence is a pending routine wake (the F-TV-19 pass's wren-keel case); kite is an active registry seat with no wake. Timestamps are fixed, so under a real clock both read as registrations past the motion window.",
+ "kind": "seat-registry/0",
+ "seats": [
+  {
+   "id": "wren",
+   "name": "Wren",
+   "charterPath": "/srv/seat-host/seat-data/seats/wren/CHARTER.md",
+   "model": {"id": "sonnet", "effort": "medium"},
+   "lane": {"name": "lane-a", "provider": "claude"},
+   "sessionUri": null,
+   "state": "active",
+   "wakeCount": 7,
+   "pendingWake": {"wakeId": "wren-w0008", "mode": "routine", "startedAt": "2026-12-16T21:42:00Z"},
+   "previousSessions": [],
+   "provisionedAt": "2026-12-15T10:00:00Z",
+   "updatedAt": "2026-12-16T21:42:00Z"
+  },
+  {
+   "id": "kite",
+   "name": "Kite",
+   "model": {"id": "sonnet", "effort": "low"},
+   "lane": {"name": "lane-a", "provider": "claude"},
+   "sessionUri": null,
+   "state": "active",
+   "wakeCount": 2,
+   "pendingWake": null,
+   "previousSessions": [],
+   "provisionedAt": "2026-12-15T10:00:00Z",
+   "updatedAt": "2026-12-15T11:00:00Z"
+  }
+ ]
+}
+EOF
+cat > scenarios/owed.json <<'EOF'
+{
+ "_note": "F-TV-22 surface: a pending wake (OWED, a registration), the function-state block, and a declared host nothing is observed on. Fixture data in scenarios/owed/ (synthetic, seat-registry/0).",
+ "deployment": "e2e-owed",
+ "hosts": [{"name": "lane-host"}, {"name": "declared-only"}],
+ "sources": {
+  "seat_host": {"enabled": true, "paths": ["owed/seat-registry.json"], "host_map": {"lane-a": "lane-host"}}
+ }
+}
+EOF
+python3 - <<'EOF'
+def sub(p, a, b):
+    s=open(p).read(); assert s.count(a)==1,(p,a[:60]); s=s.replace(a,b); open(p,'w').write(s)
+H='harness.config.ts'
+sub(H," *   TRACE_VIEW_LIBRARY_URL  Library section (F-TV-18; default: scenarios/library.json)\n",
+      " *   TRACE_VIEW_LIBRARY_URL  Library section (F-TV-18; default: scenarios/library.json)\n *   TRACE_VIEW_OWED_URL     F-TV-22 surface: a pending wake (OWED), registrations, function states,\n *                           a declared-unobserved host (default: scenarios/owed.json)\n")
+sub(H,"type SurfaceName = 'primary' | 'flint' | 'f2' | 'stamps' | 'truth' | 'ahp';","type SurfaceName = 'primary' | 'flint' | 'f2' | 'stamps' | 'truth' | 'ahp' | 'owed';")
+sub(H,"  { name: 'ahp', envVar: 'TRACE_VIEW_AHP_URL', port: 8745, config: 'traceview/tests/fixtures/ahp/config.json' },\n",
+      "  { name: 'ahp', envVar: 'TRACE_VIEW_AHP_URL', port: 8745, config: 'traceview/tests/fixtures/ahp/config.json' },\n  { name: 'owed', envVar: 'TRACE_VIEW_OWED_URL', port: 8747, config: 'tools/traceview-e2e/scenarios/owed.json' },\n")
+sub(H,"  'WORKING',\n  'ACTIVE',","  'WORKING',\n  'OWED',\n  'ACTIVE',")
+EOF
+cd ../.. && python3 -m traceview.cli render --config tools/traceview-e2e/scenarios/owed.json | head -12
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01A5wYgAWPfg9oL1Xmjr4AUs (keyed ticket)
