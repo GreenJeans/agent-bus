@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-d75e2f2eb97d",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f",
+    "gateId": "toolu_011hayRvRQMRGRAEsYxbqQEX",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "set -e; G=~/ahpd-spike/g1; cd $G\ncat > xdg/ahpd/users.json <<'EOF'\n{ \"roles\": [ { \"id\": \"seatowner\", \"grants\": [\"computer:read\", \"computer:write\", \"computer:get\", \"computer:put\", \"computer:delete\"] } ], \"users\": [] }\nEOF\n./ahpd-g1 user add tyler --role member --role seatowner\n./ahpd-g1 user add peer --role member\numask 077; ./ahpd-g1 user token tyler > tyler.token; ./ahpd-g1 user token peer > peer.token\nopenssl rand -hex 20 > token.txt; chmod 600 token.txt tyler.token peer.token\n./ahpd-g1 user l",
+  "escalated_at": "2026-12-16T21:30:32.773Z",
+  "due": "2026-12-16T21:30:32.773Z",
+  "fired_at": "2026-12-16T21:30:32.791Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_011hayRvRQMRGRAEsYxbqQEX (tool-confirmation) on ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-d75e2f2eb97d --by <hand>. command: set -e; G=~/ahpd-spike/g1; cd $G\ncat > xdg/ahpd/users.json <<'EOF'\n{ \"roles\": [ { \"id\": \"seatowner\", \"grants\": [\"computer:read\", \"computer:write\", \"computer:get\", \"computer:put\", \"computer:delete\"] } ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
