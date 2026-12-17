@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-1c612a86384b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_0139b7RLzi1FWME9frbB1wyC",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "09172c4c-25b4-4a46-893a-a09dde20c530"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: sort)",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "diff <(git diff 22a7232 7bc2c8a -- mcp-servers/agent-mesh/tests tests | grep -E '^-[^-]' | sort) <(git diff b80c2b2 cc3180d -- mcp-servers/agent-mesh/tests tests | grep -E '^-[^-]' | sort) && echo IDENTICAL; git diff 22a7232 7bc2c8a --stat -- mcp-servers/agent-mesh/tests tests; git diff cc3180d --stat; git status --short | head",
+  "gate_text_truncated": false,
+  "command_shape": "diff <(git diff 22a7232 7bc2c8a -- mcp-servers/agent-mesh/tests tests | grep -E '^-[^-]' | sort) <(git diff b80c2b2 cc3180d -- mcp-servers/agent-mesh/tests tests | grep -E '^-[^-]' | sort) && echo IDENTICAL; git diff 22a7232 7bc2c8a --stat -- mcp-servers/agent-mesh/tests tests; git diff cc3180d --stat; git status --short | head",
+  "escalated_at": "2026-12-17T01:11:14.551Z",
+  "due": "2026-12-17T01:11:16.570Z",
+  "fired_at": "2026-12-17T01:11:16.572Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e gate toolu_0139b7RLzi1FWME9frbB1wyC (tool-confirmation) turn 09172c4c-25b4-4a46-893a-a09dde20c530. opened 2026-12-17T01:11:14.551Z (2s ago). why uncovered: command not in envelope: sort). exact gate text:\ndiff <(git diff 22a7232 7bc2c8a -- mcp-servers/agent-mesh/tests tests | grep -E '^-[^-]' | sort) <(git diff b80c2b2 cc3180d -- mcp-servers/agent-mesh/tests tests | grep -E '^-[^-]' | sort) && echo IDENTICAL; git diff 22a7232 7bc2c8a --stat -- mcp-servers/agent-mesh/tests tests; git diff cc3180d --stat; git status --short | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e --gate toolu_0139b7RLzi1FWME9frbB1wyC (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
