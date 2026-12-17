@@ -1,0 +1,6 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01HdU7K2HfzqnVh9mMjJdJoH (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T21:36:32.824Z (1s ago). why uncovered: path outside workdir: /ahpd-spike/g1. exact gate text:
+G=~/ahpd-spike/g1; cd $G/evidence; export PATH=/usr/local/bin:$PATH
+{ date -u +%FT%TZ; echo "real ~/.claude/projects entries:"; ls /Users/tylermorita/.claude/projects | wc -l; echo "entries matching g1:"; ls /Users/tylermorita/.claude/projects | grep -c 'ahpd-spike-g1' ; echo "9191:"; lsof -nP -iTCP:9191 -sTCP:LISTEN; } > baseline-host.txt 2>&1; cat baseline-host.txt
+nohup docker events --format '{{.Time}} {{.Type}} {{.Action}} {{.Actor.ID}} {{json .Actor.Attributes}}' > docker-events.log 2>&1 &
+echo $! > ../docker-events.pid; echo events pid $(cat ../docker-events.pid)
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01HdU7K2HfzqnVh9mMjJdJoH (keyed ticket)

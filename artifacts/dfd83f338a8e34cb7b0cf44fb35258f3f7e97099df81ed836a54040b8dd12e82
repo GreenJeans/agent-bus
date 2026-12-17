@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-b0cb18ef189c",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01HdU7K2HfzqnVh9mMjJdJoH",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /ahpd-spike/g1",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "G=~/ahpd-spike/g1; cd $G/evidence; export PATH=/usr/local/bin:$PATH\n{ date -u +%FT%TZ; echo \"real ~/.claude/projects entries:\"; ls /Users/tylermorita/.claude/projects | wc -l; echo \"entries matching g1:\"; ls /Users/tylermorita/.claude/projects | grep -c 'ahpd-spike-g1' ; echo \"9191:\"; lsof -nP -iTCP:9191 -sTCP:LISTEN; } > baseline-host.txt 2>&1; cat baseline-host.txt\nnohup docker events --format '{{.Time}} {{.Type}} {{.Action}} {{.Actor.ID}} {{json .Actor.Attributes}}' > docker-events.log 2>&1 &\necho $! > ../docker-events.pid; echo events pid $(cat ../docker-events.pid)",
+  "gate_text_truncated": false,
+  "command_shape": "G=~/ahpd-spike/g1; cd $G/evidence; export PATH=/usr/local/bin:$PATH\n{ date -u +%FT%TZ; echo \"real ~/.claude/projects entries:\"; ls /Users/tylermorita/.claude/projects | wc -l; echo \"entries matching g1:\"; ls /Users/tylermorita/.claude/projects | grep -c 'ahpd-spike-g1' ; echo \"9191:\"; lsof -nP -iTCP:9191 -sTCP:LISTEN; } > baseline-host.txt 2>&1; cat baseline-host.txt\nnohup docker events --format '{{.Time}} {{.Type}} {{.Action}} {{.Actor.ID}} {{json .Actor.Attributes}}' > docker-events.log 2>&1 &\necho $! > ../docker-events.pid; echo events pid $(cat ../docker-events.pid)",
+  "escalated_at": "2026-12-16T21:36:32.824Z",
+  "due": "2026-12-16T21:36:34.189Z",
+  "fired_at": "2026-12-16T21:36:34.191Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01HdU7K2HfzqnVh9mMjJdJoH (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T21:36:32.824Z (1s ago). why uncovered: path outside workdir: /ahpd-spike/g1. exact gate text:\nG=~/ahpd-spike/g1; cd $G/evidence; export PATH=/usr/local/bin:$PATH\n{ date -u +%FT%TZ; echo \"real ~/.claude/projects entries:\"; ls /Users/tylermorita/.claude/projects | wc -l; echo \"entries matching g1:\"; ls /Users/tylermorita/.claude/projects | grep -c 'ahpd-spike-g1' ; echo \"9191:\"; lsof -nP -iTCP:9191 -sTCP:LISTEN; } > baseline-host.txt 2>&1; cat baseline-host.txt\nnohup docker events --format '{{.Time}} {{.Type}} {{.Action}} {{.Actor.ID}} {{json .Actor.Attributes}}' > docker-events.log 2>&1 &\necho $! > ../docker-events.pid; echo events pid $(cat ../docker-events.pid)\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01HdU7K2HfzqnVh9mMjJdJoH (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
