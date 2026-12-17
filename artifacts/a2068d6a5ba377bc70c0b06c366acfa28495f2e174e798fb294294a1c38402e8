@@ -1,0 +1,9 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01NQ9DGJnCKfZ9RtEPkHddhk (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-17T00:12:07.572Z (2s ago). why uncovered: forbidden: sed -i. exact gate text:
+export PATH=/usr/local/bin:$PATH; mkdir -p ~/ahpd-spike/g1/tools/image; cd ~/ahpd-spike/g1/tools/image; cat > Dockerfile <<'EOF'
+FROM buildpack-deps:bookworm-scm
+# G1 spike: give the Mac host uid:gid (501:20) a passwd entry so ahpd's `docker cp -a` / exec --user 501:20 resolve.
+RUN getent group 20 || groupadd -g 20 staff; useradd -u 501 -g 20 -m -d /home/hostuser -s /bin/bash hostuser && chmod 1777 /tmp
+EOF
+docker build -q -t g1-seatgit:1 . && docker run --rm --user 501:20 g1-seatgit:1 sh -c 'id; git --version; echo HOME=$HOME'
+cd ~/ahpd-spike/g1; sed -i '' 's#"image": "buildpack-deps:bookworm-scm"#"image": "g1-seatgit:1"#' xdg/ahpd/config.json; grep -n '"image"' xdg/ahpd/config.json; docker ps -a --filter label=ahpd.computer=1 --format '{{.Names}} {{.Label "ahpd.keeper"}}'
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01NQ9DGJnCKfZ9RtEPkHddhk (keyed ticket)
