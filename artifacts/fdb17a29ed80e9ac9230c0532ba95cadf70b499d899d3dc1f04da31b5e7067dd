@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 gate toolu_01JtM3nBWVyZQCUXjmwwfKLP (tool-confirmation) turn 7ba0f533-dcb2-4682-bc16-edb7650eab65. opened 2026-12-17T12:21:54.877Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\nW=/Users/tylermorita/ahpd-spike/work/s0-replay; cd $W\nR=/Users/tylermorita/ahpd-spike/work/convene-records\n(cd $R && find room-20261216-obsleg-01 room-20261216-rubric-01 -type f -not -path '*/.git/*' -print0 | sort -z | xargs -0 shasum -a 256) > evidence/records-after.sha256\ncmp evidence/records-before.sha256 evidence/records-after.sha256 && echo HASH-IDENTICAL\n(cd $R/room-20261216-obsleg-01/packets && git status --porcelain | wc -l; git rev-parse HEAD)\npython3 - <<'E'\nimport json\nW='/Users/tylermorita/ahpd-spike/work/s0-replay/scratch'\nfor n in ['obsleg','rubric']:\n    print('=====',n)\n    for l in open(f'{W}/recv-{n}/feed.jsonl'):\n        e=json.loads(l)\n        print(e['at'],e['group'],e['kind'],e.get('seat'),(e.get('payload') or {}).get('turn_id'), e['source'].get('path','').split('convene-records/')[-1][-45:])\nE\npython3 -c \"\nimport json;d=json.load(open('$R/room-20261216-obsleg-01/convene-record.json'))\nprint(d['roster_events'],[ (t['turn_id'],t['round'],t['dispatched_at'],t['started_at'],t['landed_at']) for t in d['timing']['turns']]);print([k for k in d['timing'] if k!='turns'])\nprint([(t['seat'],t['at'],t['outcome']) for t in d['turns']])\"\ncat scratch/state-obsleg-run1/liveness.json | head -80\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 --gate toolu_01JtM3nBWVyZQCUXjmwwfKLP (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-1e6002d7eca8",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T12:21:54.877Z",
+  "due": "2026-12-17T12:21:56.531Z",
+  "fired_at": "2026-12-17T12:21:56.532Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01JtM3nBWVyZQCUXjmwwfKLP",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "7ba0f533-dcb2-4682-bc16-edb7650eab65"
+  },
+  "question": "Answer this uncovered gate? toolu_01JtM3nBWVyZQCUXjmwwfKLP",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 --gate toolu_01JtM3nBWVyZQCUXjmwwfKLP"
+    }
+  ]
+}
