@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-e9dae8c25acd",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_011aTfbVjV3YGo5Cn81yG8e9",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8dc2e7b3-64d9-45c8-af99-f1ed5afab767"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /ahpd-spike/work/seat-host-spike/seat-data",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/amend-close && mkdir -p evidence/after && D=~/ahpd-spike/work/seat-host-spike/seat-data && cp -p $D/registry.json $D/receipts/wren-keel/wren-keel-w0007.json $D/trace/wren-keel.jsonl evidence/after/ && tail -1 $D/registry.json.log.jsonl > evidence/after/journal-last.json && ls $D/receipts/wren-keel/superseded/ && cmp $D/receipts/wren-keel/superseded/wren-keel-w0007-21be5f6954f2.json evidence/before/wren-keel-w0007.json && echo SUPERSEDED_BYTE_EQUAL; python3 -I - <<'EOF'\nimport json\ndef rec(f): return [s for s in json.load(open(f))['seats'] if s['id']=='wren-keel'][0]\nfor k,f in [('BEFORE','evidence/before/registry.json'),('AFTER','evidence/after/registry.json')]:\n    s=rec(f); print(k, json.dumps({'wakeCount':s['wakeCount'],'pendingWake':s['pendingWake'],'lastReceiptRef':{x:s['lastReceiptRef'].get(x) for x in ['wakeId','wakeCount','receiptHash','verified','amended']}}))\nb=json.load(open('evidence/before/registry.json'));a=json.load(open('evidence/after/registry.json'))\nprint('other seats unchanged:', [s for s in b['seats'] if s['id']!='wren-keel']==[s for s in a['seats'] if s['id']!='wren-keel'])\nr=json.load(open('evidence/after/wren-keel-w0007.json'))\nc=dict(r['close']); checks=c['recheck'].pop('checks')\nprint(json.dumps(c,indent=1))\nprint('recheck:', ', '.join(('PASS ' if x['ok'] else 'FAIL ')+x['id'] for x in checks), len(checks))\nprint('runner.items still', r['runner']['items'], 'verified', r['verified'], 'receiptHash', r['receiptHash'])\nEOF\ncat evidence/after/journal-last.json; tail -1 evidence/after/wren-keel.jsonl | head -c 900; echo; diff <(head -n 37 evidence/after/wren-keel.jsonl) evidence/before/wren-keel.jsonl && echo TRACE_PREFIX_UNCHANGED",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/amend-close && mkdir -p evidence/after && D=~/ahpd-spike/work/seat-host-spike/seat-data && cp -p $D/registry.json $D/receipts/wren-keel/wren-keel-w0007.json $D/trace/wren-keel.jsonl evidence/after/ && tail -1 $D/registry.json.log.jsonl > evidence/after/journal-last.json && ls $D/receipts/wren-keel/superseded/ && cmp $D/receipts/wren-keel/superseded/wren-keel-w0007-21be5f6954f2.json evidence/before/wren-keel-w0007.json && echo SUPERSEDED_BYTE_EQUAL; python3 -I - <<'EOF'\nimport json\ndef rec(f): return [s for s in json.load(open(f))['seats'] if s['id']=='wren-keel'][0]\nfor k,f in [('BEFORE','evidence/before/registry.json'),('AFTER','evidence/after/registry.json')]:\n    s=rec(f); print(k, json.dumps({'wakeCount':s['wakeCount'],'pendingWake':s['pendingWake'],'lastReceiptRef':{x:s['lastReceiptRef'].get(x) for x in ['wakeId','wakeCount','receiptHash','verified','amended']}}))\nb=json.load(open('evidence/before/registry.json'));a=json.load(open('evidence/after/registry.json'))\nprint('other seats unchanged:', [s for s in b['seats'] if s['id']!='wren-keel']==[s for s in a['seats'] if s['id']!='wren-keel'])\nr=json.load(open('evidence/after/wren-keel-w0007.json'))\nc=dict(r['close']); checks=c['recheck'].pop('checks')\nprint(json.dumps(c,indent=1))\nprint('recheck:', ', '.join(('PASS ' if x['ok'] else 'FAIL ')+x['id'] for x in checks), len(checks))\nprint('runner.items still', r['runner']['items'], 'verified', r['verified'], 'receiptHash', r['receiptHash'])\nEOF\ncat evidence/after/journal-last.json; tail -1 evidence/after/wren-keel.jsonl | head -c 900; echo; diff <(head -n 37 evidence/after/wren-keel.jsonl) evidence/before/wren-keel.jsonl && echo TRACE_PREFIX_UNCHANGED",
+  "escalated_at": "2026-12-17T10:54:44.806Z",
+  "due": "2026-12-17T10:54:46.965Z",
+  "fired_at": "2026-12-17T10:54:46.968Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 gate toolu_011aTfbVjV3YGo5Cn81yG8e9 (tool-confirmation) turn 8dc2e7b3-64d9-45c8-af99-f1ed5afab767. opened 2026-12-17T10:54:44.806Z (2s ago). why uncovered: path outside workdir: /ahpd-spike/work/seat-host-spike/seat-data. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/amend-close && mkdir -p evidence/after && D=~/ahpd-spike/work/seat-host-spike/seat-data && cp -p $D/registry.json $D/receipts/wren-keel/wren-keel-w0007.json $D/trace/wren-keel.jsonl evidence/after/ && tail -1 $D/registry.json.log.jsonl > evidence/after/journal-last.json && ls $D/receipts/wren-keel/superseded/ && cmp $D/receipts/wren-keel/superseded/wren-keel-w0007-21be5f6954f2.json evidence/before/wren-keel-w0007.json && echo SUPERSEDED_BYTE_EQUAL; python3 -I - <<'EOF'\nimport json\ndef rec(f): return [s for s in json.load(open(f))['seats'] if s['id']=='wren-keel'][0]\nfor k,f in [('BEFORE','evidence/before/registry.json'),('AFTER','evidence/after/registry.json')]:\n    s=rec(f); print(k, json.dumps({'wakeCount':s['wakeCount'],'pendingWake':s['pendingWake'],'lastReceiptRef':{x:s['lastReceiptRef'].get(x) for x in ['wakeId','wakeCount','receiptHash','verified','amended']}}))\nb=json.load(open('evidence/before/registry.json'));a=json.load(open('evidence/after/registry.json'))\nprint('other seats unchanged:', [s for s in b['seats'] if s['id']!='wren-keel']==[s for s in a['seats'] if s['id']!='wren-keel'])\nr=json.load(open('evidence/after/wren-keel-w0007.json'))\nc=dict(r['close']); checks=c['recheck'].pop('checks')\nprint(json.dumps(c,indent=1))\nprint('recheck:', ', '.join(('PASS ' if x['ok'] else 'FAIL ')+x['id'] for x in checks), len(checks))\nprint('runner.items still', r['runner']['items'], 'verified', r['verified'], 'receiptHash', r['receiptHash'])\nEOF\ncat evidence/after/journal-last.json; tail -1 evidence/after/wren-keel.jsonl | head -c 900; echo; diff <(head -n 37 evidence/after/wren-keel.jsonl) evidence/before/wren-keel.jsonl && echo TRACE_PREFIX_UNCHANGED\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 --gate toolu_011aTfbVjV3YGo5Cn81yG8e9 (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
