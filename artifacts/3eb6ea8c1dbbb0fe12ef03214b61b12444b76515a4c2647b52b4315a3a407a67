@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 gate toolu_01PM5EAneqEoMeV7JDr6KEHH (tool-confirmation) turn 87554d25-d4ef-4fe8-99fb-065e9ac4b0be. opened 2026-12-16T21:44:41.742Z (4s ago). why uncovered: path outside workdir: ../wt-tv15. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/merge-lane-tv15 && rm -rf wt-tv15 && git -C agent-mesh worktree add -q --detach ../wt-tv15 40cc7f9 && cd wt-tv15 && python3 -m unittest discover -s traceview/tests 2>&1 | tail -4; cd .. && git -C agent-mesh worktree remove --force ../wt-tv15\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 --gate toolu_01PM5EAneqEoMeV7JDr6KEHH (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-e421191ce55a",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T21:44:41.742Z",
+  "due": "2026-12-16T21:44:45.793Z",
+  "fired_at": "2026-12-16T21:44:45.796Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01PM5EAneqEoMeV7JDr6KEHH",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "87554d25-d4ef-4fe8-99fb-065e9ac4b0be"
+  },
+  "question": "Answer this uncovered gate? toolu_01PM5EAneqEoMeV7JDr6KEHH",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 --gate toolu_01PM5EAneqEoMeV7JDr6KEHH"
+    }
+  ]
+}
