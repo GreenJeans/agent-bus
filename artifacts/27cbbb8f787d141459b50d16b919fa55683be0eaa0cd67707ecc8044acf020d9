@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-9e8185c15488",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+    "turnId": "02cd9189-1241-4e05-8626-269011a9e5e4",
+    "gateId": "toolu_01Rt4TnRaJzoUWRs8g3VuSMp",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/lang-inventory/agent-mesh && ls -R mcp-servers/agent-mesh/functions | head; grep -n -E '\"mode\"|\"independentOf\"|\"familyTier\"' -r mcp-servers/agent-mesh/functions | head -8; grep -n -E \"^\\s+(if|case).*'(instantiate|turn|close|record|status|stamp)'\" mcp-servers/agent-mesh/src/room-cli.ts | head -10 | cut -c1-140; python3 -I -c '\nimport json;d=json.load(open(\"traceview/descriptor-registry.json\"))\nfor g in d[\"groups\"]: print(\"group:\", {k:(v if not isinstance(v,(list,dict)) else l",
+  "escalated_at": "2026-12-17T00:47:42.838Z",
+  "due": "2026-12-17T00:47:42.838Z",
+  "fired_at": "2026-12-17T00:47:42.957Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Rt4TnRaJzoUWRs8g3VuSMp (tool-confirmation) on ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 turn 02cd9189-1241-4e05-8626-269011a9e5e4. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-9e8185c15488 --by <hand>. command: cd ~/ahpd-spike/work/lang-inventory/agent-mesh && ls -R mcp-servers/agent-mesh/functions | head; grep -n -E '\"mode\"|\"independentOf\"|\"familyTier\"' -r mcp-servers/agent-mesh/functions | head -8; grep -n",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
