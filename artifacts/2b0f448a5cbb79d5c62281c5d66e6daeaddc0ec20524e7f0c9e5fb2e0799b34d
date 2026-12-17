@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-5e10d696db75",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01XUyjCoDegHNZznNzeMGKGp",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/convene-records/room-20261216-w0290-02 && find seat-data/seats/book-load-claude-sonnet seat-data/fixtures/book-load-claude-sonnet -maxdepth 3 | head -40; /usr/bin/python3 -c \"\nimport json\nr=json.load(open('seat-data/registry.json'))\nprint(json.dumps(r,indent=1)[:2500])\"; cat seat-data/trace/book-load-claude-sonnet.jsonl | cut -c1-400",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/convene-records/room-20261216-w0290-02 && find seat-data/seats/book-load-claude-sonnet seat-data/fixtures/book-load-claude-sonnet -maxdepth 3 | head -40; /usr/bin/python3 -c \"\nimport json\nr=json.load(open('seat-data/registry.json'))\nprint(json.dumps(r,indent=1)[:2500])\"; cat seat-data/trace/book-load-claude-sonnet.jsonl | cut -c1-400",
+  "escalated_at": "2026-12-17T12:01:07.386Z",
+  "due": "2026-12-17T12:01:08.924Z",
+  "fired_at": "2026-12-17T12:01:08.925Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b gate toolu_01XUyjCoDegHNZznNzeMGKGp (tool-confirmation) turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. opened 2026-12-17T12:01:07.386Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/work/convene-records/room-20261216-w0290-02 && find seat-data/seats/book-load-claude-sonnet seat-data/fixtures/book-load-claude-sonnet -maxdepth 3 | head -40; /usr/bin/python3 -c \"\nimport json\nr=json.load(open('seat-data/registry.json'))\nprint(json.dumps(r,indent=1)[:2500])\"; cat seat-data/trace/book-load-claude-sonnet.jsonl | cut -c1-400\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01XUyjCoDegHNZznNzeMGKGp (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
