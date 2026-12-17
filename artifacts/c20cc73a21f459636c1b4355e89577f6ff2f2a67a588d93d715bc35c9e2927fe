@@ -1,0 +1,8 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_017E7wFzGUY8y8JUNEnqic9x (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T23:23:39.446Z (3s ago). why uncovered: path outside workdir: ~/ahpd-spike/g1/probe. exact gate text:
+cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; cat > whoami.mjs <<'EOF'
+import { connect, out } from './ahp.mjs';
+for (const who of ['tyler','peer']) { const c = await connect(who, { log: null }); out(who, { principal: c.init._meta?.['ahpd.principal'] ?? Object.keys(c.init._meta ?? {}).filter(k => /princ|user|who/i.test(k)) }); c.close(); }
+process.exit(0);
+EOF
+node whoami.mjs; grep -n "g1-peer" ../evidence/daemon-4.out | head -5 | cut -c1-200; sed -n 36,40p ../evidence/daemon-4.out | cut -c1-260
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_017E7wFzGUY8y8JUNEnqic9x (keyed ticket)
