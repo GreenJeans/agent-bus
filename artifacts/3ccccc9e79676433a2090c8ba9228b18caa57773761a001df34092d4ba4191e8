@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-ac39e14fc086",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924",
+    "turnId": "55ab5742-2ffa-4027-bb29-1573ec823d37",
+    "gateId": "toolu_01WpbDnKC97Lb79c68RgjMbK",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "{\n  \"url\": \"https://a2a-protocol.org/latest/specification/\",\n  \"prompt\": \"Summarize with section numbers: Part, Artifact, TaskStatusUpdateEvent, TaskArtifactUpdateEvent fields; push notification payload; AgentCard fields incl. AgentSkill, AgentCapabilities, AgentExtension, AgentCardSignature; extensions mechanism (URI, required, params); section 7.6 In-Task Authorization text; any statement about who approves actions or human-in-the-loop consent; any multi-party/group semantics.\",\n  \"offset\": 10",
+  "escalated_at": "2026-12-17T10:57:46.486Z",
+  "due": "2026-12-17T11:02:46.486Z",
+  "fired_at": "2026-12-17T11:02:46.486Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01WpbDnKC97Lb79c68RgjMbK (tool-confirmation) on ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924 turn 55ab5742-2ffa-4027-bb29-1573ec823d37. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-ac39e14fc086 --by <hand>. command: {\n  \"url\": \"https://a2a-protocol.org/latest/specification/\",\n  \"prompt\": \"Summarize with section numbers: Part, Artifact, TaskStatusUpdateEvent, TaskArtifactUpdateEvent fields; push notification paylo",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
