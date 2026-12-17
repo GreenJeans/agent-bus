@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-fd03e7927286",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01XnD7fQ3cbLR3YEwkoFYaDe",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b648c02e-4cfd-49af-8bbd-29239ce57b8b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: import",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - > evidence/stats-breakdown.txt <<'EOF'\nimport json,glob,os\nfrom datetime import datetime\nR='/Users/tylermorita/ahpd-spike/work/convene-records'\ncut=datetime.fromisoformat('2026-12-17T03:57:01.418+00:00').timestamp()\ndef p(s): return datetime.fromisoformat(s.replace('Z','+00:00')).timestamp()\ndef q(xs,f):\n    xs=sorted(xs); k=(len(xs)-1)*f; lo=int(k); hi=min(lo+1,len(xs)-1); return xs[lo]+(xs[hi]-xs[lo])*(k-lo)\nrows=[]\nfor f in sorted(glob.glob(R+'/*/convene-record.json')):\n    corr=f.split('/')[-2]\n    if corr=='room-20261216-step3-01': continue\n    r=json.load(open(f))\n    for t in (r.get('timing') or {}).get('turns',[]):\n        if t.get('dispatched_at') and t.get('landed_at'):\n            l=p(t['landed_at'])\n            if l>cut: continue\n            src=(t.get('sources') or {}).get('landed_at') or ''\n            kind='machine (instantiator/watcher)' if src.startswith('record-writer: instantiator') or 'advancement-watcher' in src else 'manual (room-cli turn by hand)'\n            rows.append((corr,t['turn_id'],t.get('round'),round(l-p(t['dispatched_at']),1),kind))\nprint('History as of step3-01 convened_at 2026-12-17T03:57:01.418Z, step3-01 excluded (timing-block rooms only; +legacy proving-01/rubric-01 rows 73.7-77.2 s add 9 more in the tool)')\nfor k in sorted(set(r[4] for r in rows)):\n    xs=[r[3] for r in rows if r[4]==k]\n    print(f'{k}: n={len(xs)} median={q(xs,.5):.1f} p90={q(xs,.9):.1f} min={min(xs)} max={max(xs)}')\nfor r in rows: print('  ',*r)\nEOF\ncat evidence/stats-breakdown.txt",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - > evidence/stats-breakdown.txt <<'EOF'\nimport json,glob,os\nfrom datetime import datetime\nR='/Users/tylermorita/ahpd-spike/work/convene-records'\ncut=datetime.fromisoformat('2026-12-17T03:57:01.418+00:00').timestamp()\ndef p(s): return datetime.fromisoformat(s.replace('Z','+00:00')).timestamp()\ndef q(xs,f):\n    xs=sorted(xs); k=(len(xs)-1)*f; lo=int(k); hi=min(lo+1,len(xs)-1); return xs[lo]+(xs[hi]-xs[lo])*(k-lo)\nrows=[]\nfor f in sorted(glob.glob(R+'/*/convene-record.json')):\n    corr=f.split('/')[-2]\n    if corr=='room-20261216-step3-01': continue\n    r=json.load(open(f))\n    for t in (r.get('timing') or {}).get('turns',[]):\n        if t.get('dispatched_at') and t.get('landed_at'):\n            l=p(t['landed_at'])\n            if l>cut: continue\n            src=(t.get('sources') or {}).get('landed_at') or ''\n            kind='machine (instantiator/watcher)' if src.startswith('record-writer: instantiator') or 'advancement-watcher' in src else 'manual (room-cli turn by hand)'\n            rows.append((corr,t['turn_id'],t.get('round'),round(l-p(t['dispatched_at']),1),kind))\nprint('History as of step3-01 convened_at 2026-12-17T03:57:01.418Z, step3-01 excluded (timing-block rooms only; +legacy proving-01/rubric-01 rows 73.7-77.2 s add 9 more in the tool)')\nfor k in sorted(set(r[4] for r in rows)):\n    xs=[r[3] for r in rows if r[4]==k]\n    print(f'{k}: n={len(xs)} median={q(xs,.5):.1f} p90={q(xs,.9):.1f} min={min(xs)} max={max(xs)}')\nfor r in rows: print('  ',*r)\nEOF\ncat evidence/stats-breakdown.txt",
+  "escalated_at": "2026-12-17T12:22:16.956Z",
+  "due": "2026-12-17T12:22:18.540Z",
+  "fired_at": "2026-12-17T12:22:18.542Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 gate toolu_01XnD7fQ3cbLR3YEwkoFYaDe (tool-confirmation) turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. opened 2026-12-17T12:22:16.956Z (1s ago). why uncovered: command not in envelope: import. exact gate text:\npython3 - > evidence/stats-breakdown.txt <<'EOF'\nimport json,glob,os\nfrom datetime import datetime\nR='/Users/tylermorita/ahpd-spike/work/convene-records'\ncut=datetime.fromisoformat('2026-12-17T03:57:01.418+00:00').timestamp()\ndef p(s): return datetime.fromisoformat(s.replace('Z','+00:00')).timestamp()\ndef q(xs,f):\n    xs=sorted(xs); k=(len(xs)-1)*f; lo=int(k); hi=min(lo+1,len(xs)-1); return xs[lo]+(xs[hi]-xs[lo])*(k-lo)\nrows=[]\nfor f in sorted(glob.glob(R+'/*/convene-record.json')):\n    corr=f.split('/')[-2]\n    if corr=='room-20261216-step3-01': continue\n    r=json.load(open(f))\n    for t in (r.get('timing') or {}).get('turns',[]):\n        if t.get('dispatched_at') and t.get('landed_at'):\n            l=p(t['landed_at'])\n            if l>cut: continue\n            src=(t.get('sources') or {}).get('landed_at') or ''\n            kind='machine (instantiator/watcher)' if src.startswith('record-writer: instantiator') or 'advancement-watcher' in src else 'manual (room-cli turn by hand)'\n            rows.append((corr,t['turn_id'],t.get('round'),round(l-p(t['dispatched_at']),1),kind))\nprint('History as of step3-01 convened_at 2026-12-17T03:57:01.418Z, step3-01 excluded (timing-block rooms only; +legacy proving-01/rubric-01 rows 73.7-77.2 s add 9 more in the tool)')\nfor k in sorted(set(r[4] for r in rows)):\n    xs=[r[3] for r in rows if r[4]==k]\n    print(f'{k}: n={len(xs)} median={q(xs,.5):.1f} p90={q(xs,.9):.1f} min={min(xs)} max={max(xs)}')\nfor r in rows: print('  ',*r)\nEOF\ncat evidence/stats-breakdown.txt\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_01XnD7fQ3cbLR3YEwkoFYaDe (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01XnD7fQ3cbLR3YEwkoFYaDe",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_01XnD7fQ3cbLR3YEwkoFYaDe"
+    }
+  ]
+}
