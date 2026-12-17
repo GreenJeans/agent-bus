@@ -1,0 +1,73 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 gate toolu_011qGD6b4CsRwzTf6YzRVU9Z (tool-confirmation) turn 2c976643-cd82-4d30-b817-7e055127f866. opened 2026-12-17T15:38:05.236Z (2s ago). why uncovered: command not in envelope: %s. exact gate text:
+python3 - <<'EOF'
+p="traceview/feedskin.py"
+s=open(p).read()
+s=s.replace('SILENT %s past expectation','silent for %s, past expectation')
+open(p,"w").write(s)
+p="traceview/cli.py"
+s=open(p).read()
+s=s.replace("from . import api, library, model, panelcontrol","from . import api, feedskin, library, model, panelcontrol")
+s=s.replace('''    a = p.parse_args(argv)
+''','''    f = sub.add_parser("feed", help="S1: render a sitting from the ahp-event/0 feed alone (file or receiver URL)")
+    f.add_argument("--feed", required=True, help="feed.jsonl path, or the receiver base URL (GET /api/v1/events)")
+    fo = f.add_mutually_exclusive_group()
+    fo.add_argument("--json", action="store_true")
+    fo.add_argument("--html", action="store_true")
+    fo.add_argument("--serve", type=int, metavar="PORT", help="serve the page at / (re-pulls the feed per request)")
+    f.add_argument("--now", help="evaluate liveness at this ISO time")
+    f.add_argument("--expect-s", type=int, default=feedskin.DEFAULT_EXPECT_S, help="producer expectation, seconds")
+    a = p.parse_args(argv)
+    if a.cmd == "feed":
+        return _feed_main(a)
+''',1)
+s=s.replace('''# ---------------------------------------------------------------- main
+''','''# ---------------------------------------------------------------- main
+
+
+def _feed_doc(a):
+    now = feedskin.parse_at(a.now) if a.now else None
+    if a.now and now is None:
+        raise ValueError("bad --now %r" % a.now)
+    return feedskin.build_feed_doc(feedskin.load_events(a.feed), now, a.expect_s)
+
+
+def _feed_main(a):
+    try:
+        if a.serve is not None:
+            class H(BaseHTTPRequestHandler):
+                def do_GET(self):
+                    try:
+                        body = feedskin.render_feed_html(_feed_doc(a)).encode("utf-8")
+                        code = 200 if self.path.split("?")[0] == "/" else 404
+                    except (OSError, ValueError, KeyError) as e:
+                        body, code = ("feed unavailable: %s" % e).encode("utf-8"), 502
+                    self.send_response(code)
+                    self.send_header("content-type", "text/html; charset=utf-8")
+                    self.send_header("content-length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+
+                def log_message(self, *args):
+                    pass
+
+            srv = ThreadingHTTPServer(("127.0.0.1", a.serve), H)
+            print("traceview feed skin on http://127.0.0.1:%d/" % srv.server_address[1], flush=True)
+            try:
+                srv.serve_forever()
+            except KeyboardInterrupt:
+                pass
+            finally:
+                srv.server_close()
+            return 0
+        doc = _feed_doc(a)
+    except (OSError, ValueError, KeyError) as e:
+        print("traceview: cannot read feed %s: %s" % (a.feed, e), file=sys.stderr)
+        return 2
+    sys.stdout.write(json.dumps(doc, indent=1, default=list) + "\\n" if a.json else feedskin.render_feed_html(doc)
+                     if a.html else feedskin.render_feed_text(doc))
+    return 0
+''',1)
+open(p,"w").write(s)
+EOF
+python3 -m traceview.cli feed --feed ../inputs/obsleg-01.feed.jsonl --now 2026-12-17T03:40:00Z | sed -n '/HOLES/,$p'
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 --gate toolu_011qGD6b4CsRwzTf6YzRVU9Z (keyed ticket)
