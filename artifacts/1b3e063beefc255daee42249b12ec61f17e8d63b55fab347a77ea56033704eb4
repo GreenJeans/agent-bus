@@ -1,0 +1,12 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 gate toolu_01ASCpAtwttTgHNZaZPFHMv9 (tool-confirmation) turn bdc82845-9c51-4d67-b0b2-7be546f6549a. opened 2026-12-17T00:00:08.358Z (1s ago). why uncovered: path outside workdir: /Users/tylermorita/ahpd-spike/work/verify-fanout/evidence/real-round/volume. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/verify-fanout/evidence/real-round/volume && python3 -I -c '
+import json
+v=json.load(open("receipts/vf-684dc1893c198d9a932d1511/verdict.json"))
+print(list(v.keys()))
+for k in ("verdict","status","round_state_hash","outcome","pr","decisions","resolutions"):
+  if k in v: print(k, json.dumps(v[k])[:400])
+'; python3 -I -c '
+import json
+f=json.load(open("bus/vf-684dc1893c198d9a932d1511/004-fold-d4ca3ade9399.json")); p=f.get("payload",f)
+print(json.dumps(p)[:1800])'
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_01ASCpAtwttTgHNZaZPFHMv9 (keyed ticket)
