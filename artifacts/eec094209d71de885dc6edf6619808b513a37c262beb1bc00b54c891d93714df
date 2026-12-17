@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe gate toolu_0138HrenV9gotKCcSFVzq36Y (tool-confirmation) turn a2b527bb-8164-4a6a-8435-8979faa8377b. opened 2026-12-16T22:59:57.003Z (1s ago). why uncovered: command not in envelope: import. exact gate text:\npython3 - <<'EOF'\nimport re\nf='src/room-instantiate.ts'\ns=open(f).read()\ndef rep(a,b,cnt=1):\n    global s\n    assert s.count(a)==cnt,(a,s.count(a))\n    s=s.replace(a,b)\nrep(\"import { STAMP_SOURCES, TIMING_KIND, gateFeedPath, gateWaitFromFeed, timingBlock, type TimingTurn } from './convene-timing.js';\",\n\"import { STAMP_SOURCES, TIMING_KIND, gateFeedPath, gateWaitFromFeed, timingBlock, type TimingTurn } from './convene-timing.js';\\nimport { SPEC_FILE, SpecError, filedPacket, packetSource, readConveningSpec, roomProblems, specTurns, type ReadSpec } from './convening-spec.js';\")\nrep(\"\"\"  wake: { value: WakeProfile; file: string; sha256: string } | null;\n  participants: Participant[];\n}\"\"\",\"\"\"  wake: { value: WakeProfile; file: string; sha256: string } | null;\n  participants: Participant[];\n  /** the room's turn chain (convening-spec/0), when one was given at convene time; null: manual rounds, exactly as before */\n  conveningSpec: ReadSpec | null;\n}\"\"\")\nrep(\"\"\"  wakeProfile?: string;\n  now?: () => Date;\n}\"\"\",\"\"\"  wakeProfile?: string;\n  /** optional convening-spec/0 file: the room's turn chain, filed beside the convene record (room-advance.ts executes it) */\n  conveningSpec?: string;\n  now?: () => Date;\n}\"\"\")\nrep(\"\"\"  if (typeof s.note_taker === 'string' && !keys.includes(s.note_taker)) gaps.push(`room spec: note_taker ${s.note_taker} is not a given descriptor`);\n  if (gaps.length) throw\"\"\",\"\"\"  if (typeof s.note_taker === 'string' && !keys.includes(s.note_taker)) gaps.push(`room spec: note_taker ${s.note_taker} is not a given descriptor`);\n  // The convening spec (optional, additive): hash verified, structure and room binding checked here, with every other gap.\n  let conveningSpec: ReadSpec | null = null;\n  if (inp.conveningSpec !== undefined) {\n    try {\n      conveningSpec = readConveningSpec(inp.conveningSpec);\n    } catch (e) {\n      if (!(e instanceof SpecError)) throw e;\n      gaps.push(...(e.problems.length ? e.problems.map((x) => `convening spec: ${x}`) : [`convening spec: ${e.message}`]));\n    }\n    if (conveningSpec) {\n      if (typeof s.corr !== 'string') gaps.push('convening spec: the room spec must state its corr when a convening spec is given (the spec is bound to one convening id)');\n      else for (const x of roomProblems(conveningSpec.spec, { corr: s.corr, descriptors: keys }, (t) => packetSource(conveningSpec?.file as string, t))) gaps.push(`convening spec: ${x}`);\n    }\n  }\n  if (gaps.length) throw\"\"\")\nrep(\"\"\"  return { corr, corrSource: s.corr ? 'spec' : 'generated', registry, store, spec, host, wake: wakeP, participants };\"\"\",\n\"\"\"  return { corr, corrSource: s.corr ? 'spec' : 'generated', registry, store, spec, host, wake: wakeP, participants, conveningSpec };\"\"\")\nrep(\"\"\"    inputs: { spec: { file: plan.spec.file, sha256: plan.spec.sha256 }, descriptors: plan.participants.map((p) => ({ key: p.key, file: p.descriptor.file, sha256: p.descriptor.sha256 })) },\"\"\",\n\"\"\"    inputs: {\n      spec: { file: plan.spec.file, sha256: plan.spec.sha256 },\n      descriptors: plan.participants.map((p) => ({ key: p.key, file: p.descriptor.file, sha256: p.descriptor.sha256 })),\n      // additive: present only when the room was convened with a turn chain\n      ...(plan.conveningSpec ? { convening_spec: { file: plan.conveningSpec.file, sha256: plan.conveningSpec.sha256, file_sha256: plan.conveningSpec.fileSha256, rounds: plan.conveningSpec.spec.rounds.map((r) => r.id) } } : {}),\n    },\"\"\")\nrep(\"\"\"  for (const p of plan.participants) fs.copyFileSync(p.descriptor.file, path.join(dir, 'inputs', 'descriptors', `${p.key}.json`));\n\"\"\",\"\"\"  for (const p of plan.participants) fs.copyFileSync(p.descriptor.file, path.join(dir, 'inputs', 'descriptors', `${p.key}.json`));\n  if (plan.conveningSpec) {\n    // Filed verbatim (its own hash still verifies), with its packets, before the record exists: the watcher acts only on a room\n    // whose convene record and spec are both on the record path.\n    const cs = plan.conveningSpec;\n    fs.copyFileSync(cs.file, path.join(dir, SPEC_FILE));\n    for (const { turn } of specTurns(cs.spec)) {\n      fs.mkdirSync(path.dirname(filedPacket(dir, turn.turn_id)), { recursive: true });\n      fs.copyFileSync(packetSource(cs.file, turn), filedPacket(dir, turn.turn_id));\n    }\n  }\n\"\"\")\nopen(f,'w').write(s)\nEOF\ngrep -n \"planRoom(inputs)\\|instantiateRoom({\" src/room-cli.ts\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe --gate toolu_0138HrenV9gotKCcSFVzq36Y (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-79757d5a9233",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T22:59:57.003Z",
+  "due": "2026-12-16T22:59:58.889Z",
+  "fired_at": "2026-12-16T22:59:58.890Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_0138HrenV9gotKCcSFVzq36Y",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "a2b527bb-8164-4a6a-8435-8979faa8377b"
+  },
+  "question": "Answer this uncovered gate? toolu_0138HrenV9gotKCcSFVzq36Y",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe --gate toolu_0138HrenV9gotKCcSFVzq36Y"
+    }
+  ]
+}
