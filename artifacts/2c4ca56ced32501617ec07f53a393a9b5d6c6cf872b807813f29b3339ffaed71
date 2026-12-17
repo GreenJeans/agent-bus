@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-2c9fa69a741c",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_018vMecLz7WwfP2ccGGZPLoE",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c8ac9660-4a22-4908-a4ff-7d38705f3a67"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: cmp(){",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cmp(){ echo \"$1 -> $2: [$(git diff --shortstat $1 $2)]\"; }; cmp 5432d8d c383384; cmp d443c17 5432d8d; cmp d0b4dcf 24f6c27; cmp 5b6774d 79ff0b6; cmp e2a655e 36a4bf0; cmp 4505b05 b7daa6f; cmp 2d95f34 15eaae6; cmp f2c75e9 9537f44",
+  "gate_text_truncated": false,
+  "command_shape": "cmp(){ echo \"$1 -> $2: [$(git diff --shortstat $1 $2)]\"; }; cmp 5432d8d c383384; cmp d443c17 5432d8d; cmp d0b4dcf 24f6c27; cmp 5b6774d 79ff0b6; cmp e2a655e 36a4bf0; cmp 4505b05 b7daa6f; cmp 2d95f34 15eaae6; cmp f2c75e9 9537f44",
+  "escalated_at": "2026-12-17T02:12:48.691Z",
+  "due": "2026-12-17T02:12:50.365Z",
+  "fired_at": "2026-12-17T02:12:50.367Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f gate toolu_018vMecLz7WwfP2ccGGZPLoE (tool-confirmation) turn c8ac9660-4a22-4908-a4ff-7d38705f3a67. opened 2026-12-17T02:12:48.691Z (1s ago). why uncovered: command not in envelope: cmp(){. exact gate text:\ncmp(){ echo \"$1 -> $2: [$(git diff --shortstat $1 $2)]\"; }; cmp 5432d8d c383384; cmp d443c17 5432d8d; cmp d0b4dcf 24f6c27; cmp 5b6774d 79ff0b6; cmp e2a655e 36a4bf0; cmp 4505b05 b7daa6f; cmp 2d95f34 15eaae6; cmp f2c75e9 9537f44\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f --gate toolu_018vMecLz7WwfP2ccGGZPLoE (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_018vMecLz7WwfP2ccGGZPLoE",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f --gate toolu_018vMecLz7WwfP2ccGGZPLoE"
+    }
+  ]
+}
