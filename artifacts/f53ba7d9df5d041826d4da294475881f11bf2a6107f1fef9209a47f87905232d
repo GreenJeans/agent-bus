@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-baa74cee9909",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_015CbwY12omP66yCYoxADGBS",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f6294024-e2a6-4736-b625-f5f6cdad175f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /tmp/tv-live.json",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "mkdir -p ~/ahpd-spike/work/tv24-fix/evidence && cp /tmp/tv-live.json ~/ahpd-spike/work/tv24-fix/evidence/live-entities-before.json && cd ~/ahpd-spike/work/tv24-fix && python3 -I -c \"\nimport json;d=json.load(open('evidence/live-entities-before.json'))\nprint(d.keys() if isinstance(d,dict) else type(d)); print(d.get('generated_at'))\nents=d.get('entities') or d\nfor r in ents:\n  if r['state'] in ('BLOCKED','DONE-UNCLOSED','CAPPED','CREDENTIAL-FAULT','WAITING-RULING','WAITING') :\n    print(r['kind'],r['entity'],r['state'],'|',r['state_detail'],'|',[a['state'] for a in r['also']],r['sources'],(r.get('stratum') or {}).get('tier'),r.get('age_s'))\n\"; grep -n \"def \\|/api\\|route\\|path ==\" agent-mesh/traceview/cli.py | head -40",
+  "gate_text_truncated": false,
+  "command_shape": "mkdir -p ~/ahpd-spike/work/tv24-fix/evidence && cp /tmp/tv-live.json ~/ahpd-spike/work/tv24-fix/evidence/live-entities-before.json && cd ~/ahpd-spike/work/tv24-fix && python3 -I -c \"\nimport json;d=json.load(open('evidence/live-entities-before.json'))\nprint(d.keys() if isinstance(d,dict) else type(d)); print(d.get('generated_at'))\nents=d.get('entities') or d\nfor r in ents:\n  if r['state'] in ('BLOCKED','DONE-UNCLOSED','CAPPED','CREDENTIAL-FAULT','WAITING-RULING','WAITING') :\n    print(r['kind'],r['entity'],r['state'],'|',r['state_detail'],'|',[a['state'] for a in r['also']],r['sources'],(r.get('stratum') or {}).get('tier'),r.get('age_s'))\n\"; grep -n \"def \\|/api\\|route\\|path ==\" agent-mesh/traceview/cli.py | head -40",
+  "escalated_at": "2026-12-17T01:56:46.218Z",
+  "due": "2026-12-17T01:56:47.860Z",
+  "fired_at": "2026-12-17T01:56:47.861Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_015CbwY12omP66yCYoxADGBS (tool-confirmation) turn f6294024-e2a6-4736-b625-f5f6cdad175f. opened 2026-12-17T01:56:46.218Z (1s ago). why uncovered: path outside workdir: /tmp/tv-live.json. exact gate text:\nmkdir -p ~/ahpd-spike/work/tv24-fix/evidence && cp /tmp/tv-live.json ~/ahpd-spike/work/tv24-fix/evidence/live-entities-before.json && cd ~/ahpd-spike/work/tv24-fix && python3 -I -c \"\nimport json;d=json.load(open('evidence/live-entities-before.json'))\nprint(d.keys() if isinstance(d,dict) else type(d)); print(d.get('generated_at'))\nents=d.get('entities') or d\nfor r in ents:\n  if r['state'] in ('BLOCKED','DONE-UNCLOSED','CAPPED','CREDENTIAL-FAULT','WAITING-RULING','WAITING') :\n    print(r['kind'],r['entity'],r['state'],'|',r['state_detail'],'|',[a['state'] for a in r['also']],r['sources'],(r.get('stratum') or {}).get('tier'),r.get('age_s'))\n\"; grep -n \"def \\|/api\\|route\\|path ==\" agent-mesh/traceview/cli.py | head -40\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_015CbwY12omP66yCYoxADGBS (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
