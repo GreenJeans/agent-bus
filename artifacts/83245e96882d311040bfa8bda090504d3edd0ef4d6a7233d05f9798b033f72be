@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-0a6b9085089f",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+    "turnId": "2ec75c0d-7e42-443f-abe5-99a385d94812",
+    "gateId": "toolu_01FNghXh1uWPRVsg1N9LAFG8",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git status --short | wc -l; git rev-parse HEAD; GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git ls-remote github refs/heads/build/b4-coverage-join; git grep -c \"test_BD_3d\" HEAD -- lanes/langgraph/tests/test_build_driver.py; cd .. && head -1 DONE-B4.md; grep -n \"^## \\|^| RL_\" DONE-B4.md",
+  "escalated_at": "2026-12-17T13:04:58.119Z",
+  "due": "2026-12-17T13:04:58.119Z",
+  "fired_at": "2026-12-17T13:04:58.298Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01FNghXh1uWPRVsg1N9LAFG8 (tool-confirmation) on ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 turn 2ec75c0d-7e42-443f-abe5-99a385d94812. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-0a6b9085089f --by <hand>. command: git status --short | wc -l; git rev-parse HEAD; GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git ls-remote github refs/heads/build/b4-coverage-joi",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
