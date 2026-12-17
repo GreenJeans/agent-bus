@@ -1,0 +1,12 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 gate toolu_016i6HQJEFHCR9iCzziq897e (tool-confirmation) turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. opened 2026-12-17T06:34:58.061Z (2s ago). why uncovered: command not in envelope: no-workdir":. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/b4-coverage/agent-mesh/gate-router && python3 - <<'EOF'
+p='tests/test_gate_event_leg.py'
+s=open(p).read()
+old='''            "no-workdir": dict(registry={}),'''
+new='''            # B4: an UNREGISTERED session is now a coverage exception (test_b4_coverage); a registered legacy entry
+            # with no workdir is still uncovered:no-workdir, as before.
+            "no-workdir": dict(registry={"b": {"ahpd_session": "ahp://s/build-a", "state": "running"}}),'''
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+EOF
+sed -n 1,80p tests/gr_fixtures.py
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_016i6HQJEFHCR9iCzziq897e (keyed ticket)
