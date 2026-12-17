@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-f8a9cf09d5f5",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7",
+    "turnId": "ff17c704-8204-4c2b-b8d5-63891ea9b121",
+    "gateId": "toolu_01U9dvNUJFEokB51SLaignb7",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "S=~/ahpd-spike/work/seat-host-spike/seat-data; shasum -a 256 $S/seats/reed-keel/digest.md; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('$S/receipts/reed-keel/*.json')):\n  r=json.load(open(f)); print(r['wakeId'],r['wakeCount'],r['verified'],r['continuity']['prev'],r['runner']['digestHash'][:12],r['session']['uri'][-6:], bool(r['continuity'].get('rotatedFrom')))\n\"; ls $S/receipts/reed-keel/; ls $S/trace | head; ls $S/trace | grep reed",
+  "escalated_at": "2026-12-16T21:14:34.589Z",
+  "due": "2026-12-16T21:14:34.589Z",
+  "fired_at": "2026-12-16T21:14:34.685Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01U9dvNUJFEokB51SLaignb7 (tool-confirmation) on ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7 turn ff17c704-8204-4c2b-b8d5-63891ea9b121. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-f8a9cf09d5f5 --by <hand>. command: S=~/ahpd-spike/work/seat-host-spike/seat-data; shasum -a 256 $S/seats/reed-keel/digest.md; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('$S/receipts/reed-keel/*.json')):\n  r=json.load(open(",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
