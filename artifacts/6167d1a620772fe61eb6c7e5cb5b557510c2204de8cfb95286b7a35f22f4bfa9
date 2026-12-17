@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-c8cd620fd523",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01BUf7tHHpufrJCugK3gmbxp",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "ff17c704-8204-4c2b-b8d5-63891ea9b121"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "redirect outside workdir: /tmp/vff-docs.log",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; cd mcp-servers/agent-mesh && npx tsc -b && npx eslint src && echo LINT-CLEAN; cd ../.. && (npm run test:docs > /tmp/vff-docs.log 2>&1; echo docs=$? >> /tmp/vff-docs.log; npm run test:server > /tmp/vff-server.log 2>&1; echo server=$? >> /tmp/vff-server.log); grep -E \"^\u2139 (tests|pass|fail|skipped)|^(docs|server)=\" /tmp/vff-docs.log /tmp/vff-server.log",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; cd mcp-servers/agent-mesh && npx tsc -b && npx eslint src && echo LINT-CLEAN; cd ../.. && (npm run test:docs > /tmp/vff-docs.log 2>&1; echo docs=$? >> /tmp/vff-docs.log; npm run test:server > /tmp/vff-server.log 2>&1; echo server=$? >> /tmp/vff-server.log); grep -E \"^\u2139 (tests|pass|fail|skipped)|^(docs|server)=\" /tmp/vff-docs.log /tmp/vff-server.log",
+  "escalated_at": "2026-12-16T21:45:45.107Z",
+  "due": "2026-12-16T21:45:49.174Z",
+  "fired_at": "2026-12-16T21:45:49.179Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7 gate toolu_01BUf7tHHpufrJCugK3gmbxp (tool-confirmation) turn ff17c704-8204-4c2b-b8d5-63891ea9b121. opened 2026-12-16T21:45:45.107Z (4s ago). why uncovered: redirect outside workdir: /tmp/vff-docs.log. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; cd mcp-servers/agent-mesh && npx tsc -b && npx eslint src && echo LINT-CLEAN; cd ../.. && (npm run test:docs > /tmp/vff-docs.log 2>&1; echo docs=$? >> /tmp/vff-docs.log; npm run test:server > /tmp/vff-server.log 2>&1; echo server=$? >> /tmp/vff-server.log); grep -E \"^\u2139 (tests|pass|fail|skipped)|^(docs|server)=\" /tmp/vff-docs.log /tmp/vff-server.log\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7 --gate toolu_01BUf7tHHpufrJCugK3gmbxp (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01BUf7tHHpufrJCugK3gmbxp",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7 --gate toolu_01BUf7tHHpufrJCugK3gmbxp"
+    }
+  ]
+}
