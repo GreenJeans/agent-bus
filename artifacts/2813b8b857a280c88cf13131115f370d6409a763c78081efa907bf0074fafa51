@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-9c2c701d351b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01UsMvqxADVwrWFR6vzBMWhe",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "5a2259a5-6653-4bed-a7dd-9e0083b25b49"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: comm",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "git diff --stat c5476d2 github/main | tail -3; echo ---; git diff --stat c5476d2 7c88d5e; echo; comm -12 <(git diff --name-only c5476d2 github/main|sort) <(git diff --name-only c5476d2 7c88d5e|sort)",
+  "gate_text_truncated": false,
+  "command_shape": "git diff --stat c5476d2 github/main | tail -3; echo ---; git diff --stat c5476d2 7c88d5e; echo; comm -12 <(git diff --name-only c5476d2 github/main|sort) <(git diff --name-only c5476d2 7c88d5e|sort)",
+  "escalated_at": "2026-12-16T22:20:44.586Z",
+  "due": "2026-12-16T22:20:45.870Z",
+  "fired_at": "2026-12-16T22:20:45.873Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253 gate toolu_01UsMvqxADVwrWFR6vzBMWhe (tool-confirmation) turn 5a2259a5-6653-4bed-a7dd-9e0083b25b49. opened 2026-12-16T22:20:44.586Z (1s ago). why uncovered: command not in envelope: comm. exact gate text:\ngit diff --stat c5476d2 github/main | tail -3; echo ---; git diff --stat c5476d2 7c88d5e; echo; comm -12 <(git diff --name-only c5476d2 github/main|sort) <(git diff --name-only c5476d2 7c88d5e|sort)\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253 --gate toolu_01UsMvqxADVwrWFR6vzBMWhe (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
