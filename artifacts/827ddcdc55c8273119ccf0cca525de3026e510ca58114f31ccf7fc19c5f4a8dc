@@ -1,0 +1,63 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 gate toolu_01CRLvqfWwSJ7SN7e5XKGvCQ (tool-confirmation) turn 02cd9189-1241-4e05-8626-269011a9e5e4. opened 2026-12-17T00:54:24.686Z (2s ago). why uncovered: command substitution. exact gate text:
+cat >> /Users/tylermorita/ahpd-spike/work/lang-inventory/INVENTORY-LANG.md <<'EOF'
+
+---
+
+## 4. Convention-still-doing-the-job map
+
+**Scope note.** The subagent sweep that was meant to deepen this section did not land. The rows below rest on this session's own reads: file listings, function anchors, greps and DONE records. Coordinator-VM mechanics (the board, hooks, journal tail) cannot be read from the Mac and are marked **UNVERIFIED**.
+
+**The negative result that governs this section.** No file outside `lanes/langgraph/` on main imports `langgraph` or `lg_lane` (grep over `gate-router`, `traceview`, `tools`, `hooks` and `mcp-servers`: rc=1). The same holds for the live gate-router install and for the unmerged `build/turn-advancement` branch. The only "LangGraph" strings on the convening path are design-inheritance comments: `seat-host.ts:27` and `seat-receipt.ts:2` cite spike constraints F6/F8, and `seats/README.md` cites them in prose.
+
+| Mechanism | Carried by | Code path / record | Notes |
+|---|---|---|---|
+| Descriptor instantiation (room spec + descriptors → seated room) | **Other code (TS)** | `mcp-servers/agent-mesh/src/room-instantiate.ts:169` `planRoom`, `:468` `instantiateRoom`, `:713` `closeRoom`; `room-cli.ts`; `rooms/README.md:3` | Built by room-instantiator (merged). Convening #1's record: `convene-records/room-20261216-rubric-01/{instantiation-manifest.json,convene-record.json}`. |
+| Opening-turn dispatch (wake) | **Other code**, synthetic transport | `room-instantiate.ts:387-404` builds a tpc/0 `openingTurnPacket`; `rooms/wake/synthetic.json:4` | The transport is "EXERCISED, not PROVEN" (`README.md:59`). This is the tpc/0 contract, not the lane. |
+| Turn advancement (landing → next turn) | **Convention on main.** Other code (TS) is built but **unmerged** | `room-cli.ts:88-92` has `turn`/`timing` verbs (stamping, invoked per turn). The watcher is `src/room-advance.ts` (+803) and `convening-spec.ts` (+260) on `build/turn-advancement` @ `b80c2b2`, **not merged**. | Per `turn-advancement/DONE-TURN-ADVANCEMENT.md:1-6, 34, 139`: COMPLETE, with proofs on scratch roots only; the launchd plist is **not installed**. Convening #1's R1→R4 chain ran on coordinator visits (`DESIGN-ORCHESTRATOR-OFFLOAD.md`, Item 1 "Today"). |
+| Per-turn timing / record path stamps | **Other code (TS)** | `convene-timing.ts:131` `timingSummary`, `:211` `timingBlock`, `:358` `stampTurn` (turn-timing, merged `22a7232`) | The record is `convene-record/0`. traceview reads it (tv12-convene-reconcile, merged `b319bd6`). |
+| Gate answering / sweeps | **Other code (Python, no langgraph)** plus **convention** for out-of-class rulings | `gate-router/gate_router.py`, `gate_answer_leg.py` (launchd `com.greenjeans.gate-router`, `…gate-answer-leg`) | Per-build polling hooks are coordinator-created (census row). Their code is **UNVERIFIED** (VM). The lane's tokens are explicitly not wired to the mesh gate service (`lanes/langgraph/README.md:102-104`). |
+| Landing checks / completion events | **Convention**, plus other code for the build class | The census says the build-terminal emit + receipt consumer landed 2026-12-16. Its code location is **UNVERIFIED** from the Mac: no matching file was found on main by this session. | The lane has its own emit shape (`build_graph.emit`, hash without `at`). It covers only lane threads, and only one live thread ever existed. |
+| Dispatch-liveness probing | **Convention** (coordinator probes at ~10 min) | Census row; `traceview/tests/fixtures/dispatch-liveness-state.json` shows traceview *reads* a liveness state | Producer is **UNVERIFIED** (VM). |
+| Verdict routing / copy-back | **Convention** | Census Item 3 | verify-fanout's verdicts land in reviewer workdirs and a local bus (DR-10). They do not route either. |
+| Verification-function seating (counting / independent-sample) | **Other code (TS)** | `src/seat-function.ts:125-237`; `functions/verification/function.json:17-32` (modes `counting` / `independent-sample`, `independentOf` enforced at `seat-function.ts:133-136`) | Merged at `a979445`. |
+| R5 wake duty | **Other mechanism** (journal tail, "MOVED" per census) | **UNVERIFIED** (VM) | — |
+
+### Cross-reference: the #398 census MOVE list
+
+"lang*-shaped" here means a multi-step procedure whose value is checkpointed resume across process death, with an intent → observation ledger. A single-event reaction is not lang*-shaped.
+
+| Census MOVE item | lang*-shaped? | Reason |
+|---|---|---|
+| Round relay between panel turns (Item 1) | **Partly.** As built it is **not** lang* | A landing → dispatch reaction is a stateless, offset-based watcher (`room-advance.ts`, TS). A whole convening, as an ordered chain with parks for chair judgment and exceptions, *is* lang*-shaped: that is queue #4's design (`DESIGN-COMPILE.md` E-2 makes judgment a chair-gated turn). It has not been built, and the in-flight build chose the watcher. |
+| Landing harvest (Item 2) | **No** | Event → record is an emit/consume pattern, with nothing to resume mid-procedure. The lane's `EffectLedger` idempotency is a useful idea, but a graph adds nothing here. |
+| Gate sweeps → gate service | **No** | It is a feed classifier plus a return leg (gate-router). The lane must never answer gates (README:248; park `successor_not_allowed`). |
+| Dispatch-liveness probing | **No** (consumer) / **Yes** (as a node) | Liveness of a build is exactly the build driver's `watch` node (`progress_nudge_due`, `probe_outage`). If the build driver carried dispatches, probing would be subsumed. As a standalone service it is a watcher. |
+| Verdict copy-back → record home (Item 3) | **No** | It is a write-surface rule (where files land), not a procedure. verify-fanout's collect node would need to adopt the record home as its landing surface. |
+| Status compilation feeding | **No** | It is a projection or view. |
+| (Not on the census) the multi-reviewer verification round | **Yes**, and it has already been built | verify-fanout is exactly this, and has one real round (LB-4). The census does not list §17.7 review-round orchestration, but it is the most lang*-shaped coordinator duty, with a working implementation. |
+| (Not on the census) long waits / endorsements | **Yes** | The park graph (#5), fixture-only. |
+
+**Convention entries counted in this section: 5** (turn advancement on main, landing checks beyond the build class, liveness probing, verdict routing, out-of-class gate rulings/per-build sweep hooks).
+
+---
+
+## 5. The claim, section by section
+
+> Claim (Tyler): *"lang\* provides the deterministic backbone for the shapes of our convened groups."*
+
+| Area | Verdict | Paragraph |
+|---|---|---|
+| Convening mechanics | **other mechanism + convention** | Rooms are planned, seated, opened and closed by TS code: `room-instantiate.ts:169/468/713` driven by `room-cli.ts`. Between turns, the coordinator carries the room. No lang* file is imported or exec'd on this path (grep rc=1). The panel graph that would have made convenings a LangGraph thread (#4) exists only as a SHIP-AFTER-EDITS design. |
+| Turn advancement | **convention** today; **other mechanism** (TS, unmerged) next | On main, turns advance when the coordinator visits. `room-cli turn` (`room-cli.ts:88-92`) only stamps. The replacement is the event-driven TS watcher `room-advance.ts` on `build/turn-advancement` @ `b80c2b2`: unmerged, launchd not installed, proven on scratch roots only. It uses no LangGraph. |
+| Gates | **other mechanism** | Gate events are routed and answered by `gate-router/gate_router.py` and `gate_answer_leg.py`, which are plain Python under launchd. The lane's gate (content-hash ticket + HMAC token, `graph.py:177-179`) is lane-internal, and its tokens are explicitly not wired to the mesh gate service (`README.md:102-104`). Lane graphs *park on* gates. They never answer them, by design. |
+| Record path | **other mechanism** | `convene-record/0` is written via `room-instantiate.ts` and stamped by `convene-timing.ts:358`, and traceview's collector reads it. lang* has its own record surfaces (receipts, local bus) that no convening reads. |
+| Descriptor instantiation | **other mechanism** | Specialist descriptors and room specs are resolved by `planRoom` (`room-instantiate.ts:169`). The verification function's def is resolved by `seat-function.ts:149-222`. lang* has no descriptor concept. Its nearest analogue is verify-fanout's `ahp-verify-round/0` roster/charter input (`README.md:359`), which nothing else consumes. |
+| Build driving | **lang\* (latent)**, convention in practice | The build driver is the lane's largest artifact (`build_graph.py`, 1712 lines, merged `d68ce26`). It has carried one live build, only to the watch stage, at pre-merge code. That thread is stranded, and no wake path invokes `tick` (LB-3, DR-4). Builds this week were dispatched and harvested by the coordinator (e.g. Q5/Q7 sessions, turn-advancement, verification-function-form). |
+| Verification | **lang\* (one real round)**; otherwise other mechanism + convention | verify-fanout ran one real two-reviewer round to a PASS-WITH verdict, with a real kill/resume (LB-4). That is the strongest live evidence the lane has. Day-to-day verification (merge-lane verifier rounds, the rubric verifier-of-record, the verification function's two modes) runs on ahpd sessions, `seat-function.ts` and coordinator dispatch, not on the graph. |
+| Long waits | **convention** (lang* built, fixture-only) | The park graph is merged (`38b9491`) but explicitly fixture-only (`README.md:415-418`). It has no live registry wiring and no state root anywhere. Endorsements, decision-queue items and PTO waits are still held as prose and coordinator memory. |
+
+**Overall verdict.** The claim **does not hold as a description of today**. No convened group's shape (instantiation, seating, turn order, gates, records) is carried by lang* code. The convening path is TS (instantiator, timing, the coming advancement watcher), plain-Python gate routing, and coordinator convention, and a repo-wide grep finds zero runtime imports of the lane outside `lanes/langgraph/`.
+
+What lang* *has* demonstrated, live but once each, is a different property: **durable, kill-safe, ledgered procedures around single-shot work**. These were a gated edit (LB-1), a verification round (LB-4), and a partial build drive (LB-3). The claim is closest to true for **verification rounds**, where verify-fanout is a working deterministic backbone for one group shape: N independent reviewers, a mechanical fold and a severity-map verdict. It is also arguable as an **aspiration** for convenings, via the unbuilt panel graph (#4). It is false for convening mechanics, turn advancement, gates, record path and descriptor instantiation.
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_01CRLvqfWwSJ7SN7e5XKGvCQ (keyed ticket)
