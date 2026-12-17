@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-1174e350f383",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01JbXGhsBjfbYjDaeuuJx1fD",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "24ae3339-2d30-4779-a3e3-83fd6cb9e71c"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/b4-coverage && cat note-evidence-repos.txt; ls; cd agent-mesh && git status --short; git log --oneline -4; GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git ls-remote github refs/heads/build/b4-coverage-join; git show --stat HEAD | tail -8; git grep -n \"test_BD_3d\" HEAD -- lanes/langgraph/tests/test_build_driver.py",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/b4-coverage && cat note-evidence-repos.txt; ls; cd agent-mesh && git status --short; git log --oneline -4; GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git ls-remote github refs/heads/build/b4-coverage-join; git show --stat HEAD | tail -8; git grep -n \"test_BD_3d\" HEAD -- lanes/langgraph/tests/test_build_driver.py",
+  "escalated_at": "2026-12-17T11:48:58.684Z",
+  "due": "2026-12-17T11:49:00.116Z",
+  "fired_at": "2026-12-17T11:49:00.117Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 gate toolu_01JbXGhsBjfbYjDaeuuJx1fD (tool-confirmation) turn 24ae3339-2d30-4779-a3e3-83fd6cb9e71c. opened 2026-12-17T11:48:58.684Z (1s ago). why uncovered: forbidden: ssh. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/b4-coverage && cat note-evidence-repos.txt; ls; cd agent-mesh && git status --short; git log --oneline -4; GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git ls-remote github refs/heads/build/b4-coverage-join; git show --stat HEAD | tail -8; git grep -n \"test_BD_3d\" HEAD -- lanes/langgraph/tests/test_build_driver.py\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01JbXGhsBjfbYjDaeuuJx1fD (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01JbXGhsBjfbYjDaeuuJx1fD",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01JbXGhsBjfbYjDaeuuJx1fD"
+    }
+  ]
+}
