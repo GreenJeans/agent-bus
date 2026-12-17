@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-4a0f9f3c9384",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01VHy6yeLPQk7Y7Xa4UhGEXo",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "sed -n 19,60p traceview/tests/tv_fixtures.py; python3 -c \"\nimport json;d=json.load(open('traceview/tests/fixtures/synthetic/seat-registry.json'));print(json.dumps(d,indent=1)[:2500])\"; ls traceview/tests/fixtures/synthetic",
+  "gate_text_truncated": false,
+  "command_shape": "sed -n 19,60p traceview/tests/tv_fixtures.py; python3 -c \"\nimport json;d=json.load(open('traceview/tests/fixtures/synthetic/seat-registry.json'));print(json.dumps(d,indent=1)[:2500])\"; ls traceview/tests/fixtures/synthetic",
+  "escalated_at": "2026-12-16T23:20:28.516Z",
+  "due": "2026-12-16T23:20:31.658Z",
+  "fired_at": "2026-12-16T23:20:31.660Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01VHy6yeLPQk7Y7Xa4UhGEXo (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T23:20:28.516Z (3s ago). why uncovered: forbidden: python3 -c. exact gate text:\nsed -n 19,60p traceview/tests/tv_fixtures.py; python3 -c \"\nimport json;d=json.load(open('traceview/tests/fixtures/synthetic/seat-registry.json'));print(json.dumps(d,indent=1)[:2500])\"; ls traceview/tests/fixtures/synthetic\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01VHy6yeLPQk7Y7Xa4UhGEXo (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01VHy6yeLPQk7Y7Xa4UhGEXo",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01VHy6yeLPQk7Y7Xa4UhGEXo"
+    }
+  ]
+}
