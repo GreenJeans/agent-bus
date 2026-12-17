@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01RwwSW356sDgnnbXDbEKZtc (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T21:48:35.715Z (1s ago). why uncovered: forbidden: curl. exact gate text:\ncd ~/ahpd-spike/work/tv14-panel/proof && pkill -f \"traceview.panelcontrol run --config ../proof/config.json\"; date -u +%FT%TZ; sleep 17; curl -s http://127.0.0.1:8797/api/v1/actions > evidence/actions-after-executor-stop.json; python3 -c \"\nimport json;d=json.load(open('evidence/actions-after-executor-stop.json'));print('capabilities after executor stop:', d['capabilities'], 'records:', len(d['actions']))\"; curl -s http://127.0.0.1:8797/api/v1/entities > evidence/entities-final.json; python3 -c \"\nimport json;d=json.load(open('evidence/entities-final.json'));print(d['capabilities'], d['control'], len(d['actions']))\"; pkill -f \"traceview.cli serve --config ../proof/config.json\"; cp guest-state/actions.jsonl evidence/guest-actions.jsonl; cp vm-state/actions.jsonl evidence/vm-actions.jsonl; cp vm-state/ledger.json evidence/vm-ledger.json; cp executor.log evidence/; cp ahp-activity.json evidence/ahp-activity-proof.json; ls evidence\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01RwwSW356sDgnnbXDbEKZtc (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-0726acd604f5",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T21:48:35.715Z",
+  "due": "2026-12-16T21:48:37.359Z",
+  "fired_at": "2026-12-16T21:48:37.360Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01RwwSW356sDgnnbXDbEKZtc",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee"
+  },
+  "question": "Answer this uncovered gate? toolu_01RwwSW356sDgnnbXDbEKZtc",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01RwwSW356sDgnnbXDbEKZtc"
+    }
+  ]
+}
