@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-696b3d8eb618",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253",
+    "turnId": "5a2259a5-6653-4bed-a7dd-9e0083b25b49",
+    "gateId": "toolu_0127GLzu1kqHnBSgkSgqsxXR",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tt/agent-mesh && names() { git grep -hoE \"^\\s*test\\((\\\"[^\\\"]*\\\"|'[^']*'|\\`[^\\`]*\\`)\" $1 -- 'mcp-servers/agent-mesh/tests/*.test.mjs' 'tests/*.test.mjs' | sed 's/^\\s*//' | sort; }; for r in 50d2912 7c88d5e; do echo \"$r missing in merged: $(comm -23 <(names $r) <(names 22a7232) | wc -l)\"; done; git diff 7c88d5e 22a7232 --stat -- mcp-servers README.md reference tests | tail -1; git diff 50d2912 22a7232 --stat -- traceview tools | tail -1; grep -n \"ou",
+  "escalated_at": "2026-12-16T22:34:58.497Z",
+  "due": "2026-12-16T22:34:58.497Z",
+  "fired_at": "2026-12-16T22:34:58.604Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_0127GLzu1kqHnBSgkSgqsxXR (tool-confirmation) on ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253 turn 5a2259a5-6653-4bed-a7dd-9e0083b25b49. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-696b3d8eb618 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/merge-lane-tt/agent-mesh && names() { git grep -hoE \"^\\s*test\\((\\\"[^\\\"]*\\\"|'[^']*'|\\`[^\\`]*\\`)\" $1 -- 'mcp-servers/agent-mesh/tests/*.test.mjs' 'tests/*.test.mjs'",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
