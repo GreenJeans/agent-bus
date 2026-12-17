@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_01PG1q78H93fpW6Y1Ti9MGVL (tool-confirmation) turn e88b8428-f2cb-475a-a7ea-686fb9a32f04. opened 2026-12-16T23:15:32.087Z (1s ago). why uncovered: command not in envelope: for. exact gate text:\ngit branch --list; E=../evidence; for r in 50d2912 4b58cbd 9d85a45; do git worktree add -q --detach ../wt-$r $r && (cd ../wt-$r && python3 -m unittest discover -s traceview/tests > $E/python-$r.log 2>&1; echo \"$r: $(grep -E '^Ran ' $E/python-$r.log) $(tail -1 $E/python-$r.log)\"; grep '^FAIL:' $E/python-$r.log); git worktree remove --force ../wt-$r; done; git worktree list\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01PG1q78H93fpW6Y1Ti9MGVL (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-8bd260ca832e",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T23:15:32.087Z",
+  "due": "2026-12-16T23:15:33.439Z",
+  "fired_at": "2026-12-16T23:15:33.441Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01PG1q78H93fpW6Y1Ti9MGVL",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e88b8428-f2cb-475a-a7ea-686fb9a32f04"
+  },
+  "question": "Answer this uncovered gate? toolu_01PG1q78H93fpW6Y1Ti9MGVL",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01PG1q78H93fpW6Y1Ti9MGVL"
+    }
+  ]
+}
