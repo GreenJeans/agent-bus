@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-df2b5975d282",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01CE4JfgoPi6A4KEt23s2GzR",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "373c0051-0d40-4dcc-aa0c-4b2eac284fa5"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123/evidence-c123-20261217",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/fix-d0082 && E=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123/evidence-c123-20261217; mkdir -p $E/coordinator-host $E/delta-c123 $E/replay-14\ncp -Rp inputs/coordinator-host/. $E/coordinator-host/\ndiff -rq inputs/coordinator-host $E/coordinator-host && echo copy-identical\ncp runs/delta/*.diff $E/delta-c123/\ncp runs/c123-run-preC-baks.txt $E/c3-35/c123-run-preC-baks-NEGATIVE-CONTROL.txt\ncp runs/replay/replay-mac-d0082era.txt $E/replay-14/replay-mac-rerun-lint-bdc41253.txt\ncp runs/replay/replay-mac-d0101.txt $E/replay-14/replay-mac-rerun-lint-cfb40836.txt\nfind $E -name .DS_Store -delete; find $E -type f | wc -l",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/fix-d0082 && E=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123/evidence-c123-20261217; mkdir -p $E/coordinator-host $E/delta-c123 $E/replay-14\ncp -Rp inputs/coordinator-host/. $E/coordinator-host/\ndiff -rq inputs/coordinator-host $E/coordinator-host && echo copy-identical\ncp runs/delta/*.diff $E/delta-c123/\ncp runs/c123-run-preC-baks.txt $E/c3-35/c123-run-preC-baks-NEGATIVE-CONTROL.txt\ncp runs/replay/replay-mac-d0082era.txt $E/replay-14/replay-mac-rerun-lint-bdc41253.txt\ncp runs/replay/replay-mac-d0101.txt $E/replay-14/replay-mac-rerun-lint-cfb40836.txt\nfind $E -name .DS_Store -delete; find $E -type f | wc -l",
+  "escalated_at": "2026-12-17T14:59:29.777Z",
+  "due": "2026-12-17T14:59:31.558Z",
+  "fired_at": "2026-12-17T14:59:31.559Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a gate toolu_01CE4JfgoPi6A4KEt23s2GzR (tool-confirmation) turn 373c0051-0d40-4dcc-aa0c-4b2eac284fa5. opened 2026-12-17T14:59:29.777Z (1s ago). why uncovered: path outside workdir: /ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123/evidence-c123-20261217. exact gate text:\ncd ~/ahpd-spike/work/fix-d0082 && E=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123/evidence-c123-20261217; mkdir -p $E/coordinator-host $E/delta-c123 $E/replay-14\ncp -Rp inputs/coordinator-host/. $E/coordinator-host/\ndiff -rq inputs/coordinator-host $E/coordinator-host && echo copy-identical\ncp runs/delta/*.diff $E/delta-c123/\ncp runs/c123-run-preC-baks.txt $E/c3-35/c123-run-preC-baks-NEGATIVE-CONTROL.txt\ncp runs/replay/replay-mac-d0082era.txt $E/replay-14/replay-mac-rerun-lint-bdc41253.txt\ncp runs/replay/replay-mac-d0101.txt $E/replay-14/replay-mac-rerun-lint-cfb40836.txt\nfind $E -name .DS_Store -delete; find $E -type f | wc -l\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a --gate toolu_01CE4JfgoPi6A4KEt23s2GzR (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
