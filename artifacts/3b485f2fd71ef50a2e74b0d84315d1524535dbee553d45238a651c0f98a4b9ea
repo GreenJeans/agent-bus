@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-23aa5d4c7c6b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_0143vcPm1wLHi1UFUwtfmCUB",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "1a7eaf40-d6a4-480a-98ed-507a105ff82d"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv24-fix/agent-mesh && git add traceview/tests/test_tv24_held_premise.py && git commit -q -F - <<'EOF'\nF-TV-24: pin kit-foundation-cont's current record (closed, reported) out of Held\n\nPremise update (coordinator, 2026-12-16 17:50 PT): the live record now reads\nstate=closed, reported=true. TV24_N3 pins the discrimination: closed + reported\nresolves to CLOSED history and is not Held; closed + unreported (N1/N2) stays\nHeld as DONE-UNCLOSED, side by side in one document. Test-only change.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" push -q github build/tv24-held-premise 2>&1 | tail -2; git -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" ls-remote github refs/heads/build/tv24-held-premise refs/heads/main; git rev-parse HEAD; git status --short",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv24-fix/agent-mesh && git add traceview/tests/test_tv24_held_premise.py && git commit -q -F - <<'EOF'\nF-TV-24: pin kit-foundation-cont's current record (closed, reported) out of Held\n\nPremise update (coordinator, 2026-12-16 17:50 PT): the live record now reads\nstate=closed, reported=true. TV24_N3 pins the discrimination: closed + reported\nresolves to CLOSED history and is not Held; closed + unreported (N1/N2) stays\nHeld as DONE-UNCLOSED, side by side in one document. Test-only change.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" push -q github build/tv24-held-premise 2>&1 | tail -2; git -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" ls-remote github refs/heads/build/tv24-held-premise refs/heads/main; git rev-parse HEAD; git status --short",
+  "escalated_at": "2026-12-17T03:41:51.653Z",
+  "due": "2026-12-17T03:41:54.425Z",
+  "fired_at": "2026-12-17T03:41:54.427Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_0143vcPm1wLHi1UFUwtfmCUB (tool-confirmation) turn 1a7eaf40-d6a4-480a-98ed-507a105ff82d. opened 2026-12-17T03:41:51.653Z (2s ago). why uncovered: forbidden: ssh. exact gate text:\ncd ~/ahpd-spike/work/tv24-fix/agent-mesh && git add traceview/tests/test_tv24_held_premise.py && git commit -q -F - <<'EOF'\nF-TV-24: pin kit-foundation-cont's current record (closed, reported) out of Held\n\nPremise update (coordinator, 2026-12-16 17:50 PT): the live record now reads\nstate=closed, reported=true. TV24_N3 pins the discrimination: closed + reported\nresolves to CLOSED history and is not Held; closed + unreported (N1/N2) stays\nHeld as DONE-UNCLOSED, side by side in one document. Test-only change.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" push -q github build/tv24-held-premise 2>&1 | tail -2; git -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" ls-remote github refs/heads/build/tv24-held-premise refs/heads/main; git rev-parse HEAD; git status --short\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_0143vcPm1wLHi1UFUwtfmCUB (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_0143vcPm1wLHi1UFUwtfmCUB",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/177bed45-ba91-4648-86da-c0730b80e210"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_0143vcPm1wLHi1UFUwtfmCUB"
+    }
+  ]
+}
