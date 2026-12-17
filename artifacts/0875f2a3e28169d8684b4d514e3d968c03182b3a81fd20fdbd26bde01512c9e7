@@ -1,0 +1,115 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af gate toolu_01SJsRXi7GvkAxb3acwCb7me (tool-confirmation) turn 8f364ee0-2a82-48de-ae4f-7570309ac2c0. opened 2026-12-17T16:46:19.073Z (1s ago). why uncovered: command substitution. exact gate text:
+cat > measure.mjs <<'EOF'
+#!/usr/bin/env node
+// measure.mjs — P-3: dispatch -> landed, native vs wire, same wakes. Read-only.
+// Native sources (named per measurement):
+//   N-trace    trace/<seat>.jsonl            wake-sent.at (dispatch) / wake-filed.at
+//   N-receipt  receipts/<seat>/<wake>.json   filedAt  (the lane's landing surface)
+//   N-registry registry.json.log.jsonl       wake-start.set.pendingWake.startedAt
+// Wire sources: feed events (GET /api/v1/events or feed.jsonl) + arrivals.jsonl (connector ack stamp).
+//   native latency  = N-receipt.filedAt  - N-trace.wake-sent.at
+//   wire (source)   = feed `filed`.at    - feed `wake-sent`.at          (same stamps, carried)
+//   wire (observed) = ack(feed `filed`)  - feed `wake-sent`.at          (when a feed consumer could know)
+// started is NOT measured: no producer stamps it for seat wakes (finding F-3 in the DONE).
+import fs from 'node:fs';
+import path from 'node:path';
+import { parseArgs } from 'node:util';
+
+const ms = (a, b) => (a && b ? Date.parse(b) - Date.parse(a) : null);
+const readJsonl = (p) => (fs.existsSync(p) ? fs.readFileSync(p, 'utf8').split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean) : []);
+export function pct(arr, p) { const v = arr.filter((x) => x != null).sort((x, y) => x - y); if (!v.length) return null; return v[Math.min(v.length - 1, Math.ceil(p * v.length) - 1)]; }
+
+export function measure({ seatDataDir, seat, feedEvents, arrivals, sinceAt }) {
+  const trace = readJsonl(path.join(seatDataDir, 'trace', `${seat}.jsonl`)).filter((r) => r.at >= sinceAt);
+  const reg = readJsonl(path.join(seatDataDir, 'registry.json.log.jsonl')).filter((r) => r.seat === seat && r.op === 'wake-start');
+  const arr = new Map(arrivals.map((r) => [r.event_id, r.acked_at]));
+  const wakes = {};
+  for (const r of trace) if (r.op === 'wake-sent' || r.op === 'wake-filed') (wakes[r.wakeId] ??= {})[r.op] = r;
+  const rows = [];
+  for (const [wakeId, t] of Object.entries(wakes)) {
+    const rp = path.join(seatDataDir, 'receipts', seat, `${wakeId}.json`);
+    const rc = fs.existsSync(rp) ? JSON.parse(fs.readFileSync(rp, 'utf8')) : null;
+    const fe = feedEvents.filter((e) => e.payload?.wakeId === wakeId);
+    const wsent = fe.find((e) => e.kind === 'wake-sent'); const wfil = fe.find((e) => e.kind === 'wake-filed'); const rfil = fe.find((e) => e.kind === 'filed');
+    const regStart = reg.find((r) => r.set?.pendingWake?.wakeId === wakeId)?.set.pendingWake.startedAt ?? null;
+    rows.push({
+      wakeId, items: rc?.seatReceipt?.body?.itemsProcessed ?? null,
+      native: { dispatch: t['wake-sent']?.at ?? null, landed_receipt: rc?.filedAt ?? null, landed_trace: t['wake-filed']?.at ?? null, registry_wake_start: regStart,
+        latency_ms: ms(t['wake-sent']?.at, rc?.filedAt), latency_trace_ms: ms(t['wake-sent']?.at, t['wake-filed']?.at) },
+      wire: { dispatch: wsent?.at ?? null, landed_filed: rfil?.at ?? null, landed_wake_filed: wfil?.at ?? null,
+        ack_dispatch: wsent ? arr.get(wsent.event_id) ?? null : null, ack_landed: rfil ? arr.get(rfil.event_id) ?? null : null,
+        latency_source_ms: ms(wsent?.at, rfil?.at), latency_observed_ms: ms(wsent?.at, rfil ? arr.get(rfil.event_id) : null) },
+      complete_on_wire: !!(wsent && wfil && rfil),
+    });
+  }
+  const lag = feedEvents.map((e) => (e.at && arr.get(e.event_id) ? Date.parse(arr.get(e.event_id)) - Date.parse(e.at) : null)).filter((x) => x != null);
+  const col = (f) => rows.map(f).filter((x) => x != null);
+  const sum = (v) => ({ n: v.length, median: pct(v, 0.5), p90: pct(v, 0.9), max: v.length ? Math.max(...v) : null });
+  return { rows, summary: { native_ms: sum(col((r) => r.native.latency_ms)), wire_source_ms: sum(col((r) => r.wire.latency_source_ms)), wire_observed_ms: sum(col((r) => r.wire.latency_observed_ms)),
+    ack_lag_ms: { ...sum(lag), p99: pct(lag, 0.99), bound_ms: 10000, note: 'ack − source stamp; lag is only honest for events acked while live (a backfilled event shows its backlog age, not the tail cadence)' } } };
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const { values: a } = parseArgs({ options: { 'seat-data': { type: 'string' }, seat: { type: 'string', default: 'reed-keel' }, feed: { type: 'string' }, 'state-dir': { type: 'string' }, out: { type: 'string' } } });
+  const pilot = JSON.parse(fs.readFileSync(path.join(a['state-dir'], 'pilot.json'), 'utf8'));
+  const res = measure({ seatDataDir: a['seat-data'], seat: a.seat, feedEvents: readJsonl(a.feed), arrivals: readJsonl(path.join(a['state-dir'], 'arrivals.jsonl')), sinceAt: pilot.since_at });
+  const s = JSON.stringify(res, null, 1); if (a.out) fs.writeFileSync(a.out, s); else console.log(s);
+}
+EOF
+cat > reconcile.mjs <<'EOF'
+#!/usr/bin/env node
+// reconcile.mjs — P-4 (Q-6-style sweep over the pilot lane's wire records).
+// Checks, native record -> wire and wire -> native. Any divergence is listed; the pilot FAILS
+// on any unreconciled one at close. Nothing is auto-allowed.
+//  R1 every native wake in the window has wake-sent + wake-filed + filed on the wire (completeness)
+//  R2 every wire event re-derives from the CURRENT native files with the same event_id (no orphan,
+//     no mutated fact; event_id is content-addressed, so a changed source fact = a new id)
+//  R3 identity cross-source: wire wake-filed.receiptHash == registry log lastReceiptRef.receiptHash;
+//     wire wake-filed.receipt path == the receipt file that exists; receipt.session.turnId == wake-sent.turnId
+//  R4 stamps cross-source: receipt filedAt within 1 s of trace wake-filed.at
+//  R5 wire events not in window (stray) / duplicates in feed
+import fs from 'node:fs';
+import path from 'node:path';
+import { parseArgs } from 'node:util';
+import { deriveLane } from './lane.mjs';
+
+const readJsonl = (p) => (fs.existsSync(p) ? fs.readFileSync(p, 'utf8').split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean) : []);
+
+export function reconcile({ seatDataDir, seat, feedEvents, sinceAt }) {
+  const div = []; const note = (rule, detail) => div.push({ rule, ...detail });
+  const native = deriveLane(seatDataDir, seat, { sinceAt });
+  const nativeIds = new Map(native.events.map((e) => [e.event_id, e]));
+  const wireIds = new Map(); for (const e of feedEvents) { if (wireIds.has(e.event_id)) note('R5-duplicate-in-feed', { event_id: e.event_id }); wireIds.set(e.event_id, e); }
+  for (const e of native.events) if (!wireIds.has(e.event_id)) note('R1/R2-native-missing-on-wire', { kind: e.kind, wakeId: e.payload?.wakeId, at: e.at });
+  for (const e of feedEvents) if (!nativeIds.has(e.event_id)) note('R2-wire-not-rederivable', { kind: e.kind, wakeId: e.payload?.wakeId, at: e.at, hint: 'source fact changed or event is not in the native record' });
+  const reg = readJsonl(path.join(seatDataDir, 'registry.json.log.jsonl')).filter((r) => r.seat === seat && r.op === 'wake-verified');
+  const byWake = {}; for (const e of feedEvents) (byWake[e.payload?.wakeId] ??= {})[e.kind] = e;
+  for (const [wakeId, k] of Object.entries(byWake)) {
+    if (!wakeId || wakeId === 'undefined') continue;
+    if (!k['wake-sent'] || !k['wake-filed'] || !k.filed) { if (k['wake-sent'] && !k['wake-filed'] && !k.filed) continue; note('R1-incomplete-wake', { wakeId, has: Object.keys(k) }); }
+    const rp = path.join(seatDataDir, 'receipts', seat, `${wakeId}.json`);
+    if (k['wake-filed']) {
+      if (k['wake-filed'].payload.receipt !== rp) note('R3-receipt-path', { wakeId, wire: k['wake-filed'].payload.receipt, native: rp });
+      if (!fs.existsSync(rp)) { note('R3-receipt-missing', { wakeId }); continue; }
+      const rc = JSON.parse(fs.readFileSync(rp, 'utf8'));
+      if (k['wake-sent'] && rc.session?.turnId !== k['wake-sent'].payload.turnId) note('R3-turnId', { wakeId, receipt: rc.session?.turnId, wire: k['wake-sent'].payload.turnId });
+      const lr = reg.filter((r) => r.set?.lastReceiptRef?.wakeId === wakeId).map((r) => r.set.lastReceiptRef.receiptHash);
+      if (lr.length && !lr.includes(k['wake-filed'].payload.receiptHash)) note('R3-receiptHash', { wakeId, registry: lr, wire: k['wake-filed'].payload.receiptHash });
+      if (!lr.length) note('R3-info-no-registry-wake-verified', { wakeId, info: true, detail: 'wake not verified in registry log (verified:false wake); hash not cross-checkable' });
+      const dt = Math.abs(Date.parse(rc.filedAt) - Date.parse(k['wake-filed'].at));
+      if (!(dt <= 1000)) note('R4-stamp-skew', { wakeId, ms: dt });
+    }
+  }
+  const hard = div.filter((d) => !d.info);
+  return { window_since: sinceAt, native_events: native.events.length, wire_events: feedEvents.length, divergences: div, unreconciled: hard.length, clean: hard.length === 0 };
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const { values: a } = parseArgs({ options: { 'seat-data': { type: 'string' }, seat: { type: 'string', default: 'reed-keel' }, feed: { type: 'string' }, 'state-dir': { type: 'string' }, out: { type: 'string' } } });
+  const pilot = JSON.parse(fs.readFileSync(path.join(a['state-dir'], 'pilot.json'), 'utf8'));
+  const res = reconcile({ seatDataDir: a['seat-data'], seat: a.seat, feedEvents: readJsonl(a.feed), sinceAt: pilot.since_at });
+  const s = JSON.stringify(res, null, 1); if (a.out) fs.writeFileSync(a.out, s); else console.log(s);
+  process.exit(res.clean ? 0 : 1);
+}
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af --gate toolu_01SJsRXi7GvkAxb3acwCb7me (keyed ticket)
