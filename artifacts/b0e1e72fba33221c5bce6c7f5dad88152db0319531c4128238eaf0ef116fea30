@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-5e651e40abcc",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95",
+    "turnId": "0a807307-fb37-4593-b505-6c3265e2e63c",
+    "gateId": "toolu_016GzRtzMXLhESihZFUva5Wx",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='traceview/collectors.py'; s=open(p).read()\ns=s.replace('''\"rejected\": [], \"notes\": [], \"files\": []}''','''\"rejected\": [], \"notes\": [], \"files\": [], \"archived\": []}''',1)\ns=s.replace('''    def note(self, msg):\n        self.d[\"notes\"].append(msg)\n''','''    def note(self, msg):\n        self.d[\"notes\"].append(msg)\n\n    def archive(self, entity, path, state):\n        \"\"\"A record its own source says is retired (F-TV-25).\n\n        Not a note: the Sources section rolls these up in",
+  "escalated_at": "2026-12-17T05:43:52.705Z",
+  "due": "2026-12-17T05:43:52.705Z",
+  "fired_at": "2026-12-17T05:43:52.857Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_016GzRtzMXLhESihZFUva5Wx (tool-confirmation) on ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 turn 0a807307-fb37-4593-b505-6c3265e2e63c. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-5e651e40abcc --by <hand>. command: python3 - <<'EOF'\np='traceview/collectors.py'; s=open(p).read()\ns=s.replace('''\"rejected\": [], \"notes\": [], \"files\": []}''','''\"rejected\": [], \"notes\": [], \"files\": [], \"archived\": []}''',1)\ns=s.repla",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
