@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-4b6b6df5f4c7",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01HwN4CVqZFRNtSgf2YivSB3",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f6294024-e2a6-4736-b625-f5f6cdad175f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv24-fix/agent-mesh && git -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" ls-remote github refs/heads/build/tv24-held-premise refs/heads/main; git rev-parse HEAD; git diff --stat cc3180d HEAD | tail -1; git worktree remove --force /tmp/tv24-base && git worktree list",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv24-fix/agent-mesh && git -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" ls-remote github refs/heads/build/tv24-held-premise refs/heads/main; git rev-parse HEAD; git diff --stat cc3180d HEAD | tail -1; git worktree remove --force /tmp/tv24-base && git worktree list",
+  "escalated_at": "2026-12-17T03:27:39.869Z",
+  "due": "2026-12-17T03:27:42.561Z",
+  "fired_at": "2026-12-17T03:27:42.563Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_01HwN4CVqZFRNtSgf2YivSB3 (tool-confirmation) turn f6294024-e2a6-4736-b625-f5f6cdad175f. opened 2026-12-17T03:27:39.869Z (2s ago). why uncovered: forbidden: ssh. exact gate text:\ncd ~/ahpd-spike/work/tv24-fix/agent-mesh && git -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" ls-remote github refs/heads/build/tv24-held-premise refs/heads/main; git rev-parse HEAD; git diff --stat cc3180d HEAD | tail -1; git worktree remove --force /tmp/tv24-base && git worktree list\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01HwN4CVqZFRNtSgf2YivSB3 (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
