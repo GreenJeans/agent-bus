@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-681226a7423c",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Kc5pEfDxZRNJBGYZ9JYkKj",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bdc82845-9c51-4d67-b0b2-7be546f6549a"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: sh -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~ && find ahpd-spike .agent-mesh workspace -name 'checkpoints.sqlite' -not -path '*/node_modules/*' -not -path '*/lang-inventory/*' 2>/dev/null | grep -v '/tmp/' | xargs -I{} sh -c 'echo \"$(stat -f \"%Sm\" -t \"%m-%d %H:%M\" \"{}\") {}\"' | sort | head -80",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~ && find ahpd-spike .agent-mesh workspace -name 'checkpoints.sqlite' -not -path '*/node_modules/*' -not -path '*/lang-inventory/*' 2>/dev/null | grep -v '/tmp/' | xargs -I{} sh -c 'echo \"$(stat -f \"%Sm\" -t \"%m-%d %H:%M\" \"{}\") {}\"' | sort | head -80",
+  "escalated_at": "2026-12-16T23:51:58.278Z",
+  "due": "2026-12-16T23:51:59.657Z",
+  "fired_at": "2026-12-16T23:51:59.659Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 gate toolu_01Kc5pEfDxZRNJBGYZ9JYkKj (tool-confirmation) turn bdc82845-9c51-4d67-b0b2-7be546f6549a. opened 2026-12-16T23:51:58.278Z (1s ago). why uncovered: forbidden: sh -c. exact gate text:\ncd ~ && find ahpd-spike .agent-mesh workspace -name 'checkpoints.sqlite' -not -path '*/node_modules/*' -not -path '*/lang-inventory/*' 2>/dev/null | grep -v '/tmp/' | xargs -I{} sh -c 'echo \"$(stat -f \"%Sm\" -t \"%m-%d %H:%M\" \"{}\") {}\"' | sort | head -80\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_01Kc5pEfDxZRNJBGYZ9JYkKj (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01Kc5pEfDxZRNJBGYZ9JYkKj",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_01Kc5pEfDxZRNJBGYZ9JYkKj"
+    }
+  ]
+}
