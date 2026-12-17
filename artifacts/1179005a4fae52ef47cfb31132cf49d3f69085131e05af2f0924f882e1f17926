@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-659146e9f93b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01DC7Sw7qMeMCqxFZp92vwep",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4a32c27-52d2-4314-b7c1-6da241636699"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: kill",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "pkill -f \"port 8790\"; cd ~/ahpd-spike/work/tv15-render/repo && export PATH=/opt/homebrew/bin:$PATH && E=../evidence && python3 -m unittest discover -s traceview/tests > $E/python.log 2>&1; tail -3 $E/python.log; (cd tools/traceview-e2e && npx playwright test > ../../$E/playwright.log 2>&1; echo \"pw exit $?\" >> ../../$E/playwright.log; cp evidence/console-errors.json ../../$E/; cp evidence/render-*.png ../../$E/; cp evidence/run-results.json ../../$E/playwright-run-results.json); tail -4 $E/playwright.log; cat $E/console-errors.json",
+  "gate_text_truncated": false,
+  "command_shape": "pkill -f \"port 8790\"; cd ~/ahpd-spike/work/tv15-render/repo && export PATH=/opt/homebrew/bin:$PATH && E=../evidence && python3 -m unittest discover -s traceview/tests > $E/python.log 2>&1; tail -3 $E/python.log; (cd tools/traceview-e2e && npx playwright test > ../../$E/playwright.log 2>&1; echo \"pw exit $?\" >> ../../$E/playwright.log; cp evidence/console-errors.json ../../$E/; cp evidence/render-*.png ../../$E/; cp evidence/run-results.json ../../$E/playwright-run-results.json); tail -4 $E/playwright.log; cat $E/console-errors.json",
+  "escalated_at": "2026-12-16T21:15:59.227Z",
+  "due": "2026-12-16T21:16:03.603Z",
+  "fired_at": "2026-12-16T21:16:03.607Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 gate toolu_01DC7Sw7qMeMCqxFZp92vwep (tool-confirmation) turn e4a32c27-52d2-4314-b7c1-6da241636699. opened 2026-12-16T21:15:59.227Z (4s ago). why uncovered: forbidden: kill. exact gate text:\npkill -f \"port 8790\"; cd ~/ahpd-spike/work/tv15-render/repo && export PATH=/opt/homebrew/bin:$PATH && E=../evidence && python3 -m unittest discover -s traceview/tests > $E/python.log 2>&1; tail -3 $E/python.log; (cd tools/traceview-e2e && npx playwright test > ../../$E/playwright.log 2>&1; echo \"pw exit $?\" >> ../../$E/playwright.log; cp evidence/console-errors.json ../../$E/; cp evidence/render-*.png ../../$E/; cp evidence/run-results.json ../../$E/playwright-run-results.json); tail -4 $E/playwright.log; cat $E/console-errors.json\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_01DC7Sw7qMeMCqxFZp92vwep (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
