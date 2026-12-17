@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-cc600d816dd6",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322",
+    "turnId": "7ba0f533-dcb2-4682-bc16-edb7650eab65",
+    "gateId": "toolu_01XKiN4rHzXKVSXEdz53132g",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/s0-replay; mkdir -p feeds; cp scratch/recv-obsleg/feed.jsonl feeds/obsleg-01.feed.jsonl; cp scratch/recv-rubric/feed.jsonl feeds/rubric-01.feed.jsonl; shasum -a 256 feeds/*; \nW=$PWD\ncat > DONE-S0.md <<E\nCOMPLETE\nReplays ran end to end on the assembly surface. **obsleg-01: S0-1, S0-3, S0-4 PASS; S0-2 PASS on outcome content but with a feed-order finding. Convening #1 baseline pins FAIL (gap share 0.8875 and the R3\u2192R4 gap are NOT derivable from the landing fil",
+  "escalated_at": "2026-12-17T13:45:30.168Z",
+  "due": "2026-12-17T13:45:30.168Z",
+  "fired_at": "2026-12-17T13:45:30.346Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01XKiN4rHzXKVSXEdz53132g (tool-confirmation) on ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 turn 7ba0f533-dcb2-4682-bc16-edb7650eab65. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-cc600d816dd6 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/s0-replay; mkdir -p feeds; cp scratch/recv-obsleg/feed.jsonl feeds/obsleg-01.feed.jsonl; cp scratch/recv-rubric/feed.jsonl feeds/rubric-01.feed.jsonl; shasum -a 2",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
