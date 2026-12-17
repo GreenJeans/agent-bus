@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-7e0f00316fb9",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01CeXEEYQqVYfR1PfKJzxE8j",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "1a7eaf40-d6a4-480a-98ed-507a105ff82d"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: f",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv24-fix && python3 - <<'EOF'\np='scripts/exhibits.py'\ns=open(p).read()\ns=s.replace('''for f in os.listdir(os.path.join(fix, \"builds\")):\n    shutil.copy(os.path.join(fix, \"builds\", f), d)\n''','''for f in os.listdir(os.path.join(fix, \"builds\")):\n    shutil.copy(os.path.join(fix, \"builds\", f), d)\n# kit-foundation-cont at its CURRENT state (coordinator-verified 17:50 PT): closed, reported=true.\ncur = json.load(open(os.path.join(fix, \"builds\", \"kit-foundation-cont.json\")))\ncur.update(name=\"kit-foundation-cont (current: reported=true)\", reported=True, finished_at=\"2026-12-14T19:49:20+00:00\")\njson.dump(cur, open(os.path.join(d, \"kit-foundation-cont-current.json\"), \"w\"))\n''')\ns=s.replace('''want = (\"d0016-exhibit2\",''','''want = (\"kit-foundation-cont (current: reported=true)\", \"d0016-exhibit2\",''')\nopen(p,'w').write(s)\nEOF\nFX=agent-mesh/traceview/tests/fixtures/tv24; /opt/homebrew/bin/python3 -I scripts/exhibits.py agent-mesh $FX | tee evidence/exhibits-branch.txt; cd agent-mesh && for py in /usr/bin/python3 /opt/homebrew/bin/python3; do $py -m unittest discover -s traceview/tests 2>&1 | grep -E \"^(FAIL|ERROR):|^Ran|^FAILED|^OK\"; done",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv24-fix && python3 - <<'EOF'\np='scripts/exhibits.py'\ns=open(p).read()\ns=s.replace('''for f in os.listdir(os.path.join(fix, \"builds\")):\n    shutil.copy(os.path.join(fix, \"builds\", f), d)\n''','''for f in os.listdir(os.path.join(fix, \"builds\")):\n    shutil.copy(os.path.join(fix, \"builds\", f), d)\n# kit-foundation-cont at its CURRENT state (coordinator-verified 17:50 PT): closed, reported=true.\ncur = json.load(open(os.path.join(fix, \"builds\", \"kit-foundation-cont.json\")))\ncur.update(name=\"kit-foundation-cont (current: reported=true)\", reported=True, finished_at=\"2026-12-14T19:49:20+00:00\")\njson.dump(cur, open(os.path.join(d, \"kit-foundation-cont-current.json\"), \"w\"))\n''')\ns=s.replace('''want = (\"d0016-exhibit2\",''','''want = (\"kit-foundation-cont (current: reported=true)\", \"d0016-exhibit2\",''')\nopen(p,'w').write(s)\nEOF\nFX=agent-mesh/traceview/tests/fixtures/tv24; /opt/homebrew/bin/python3 -I scripts/exhibits.py agent-mesh $FX | tee evidence/exhibits-branch.txt; cd agent-mesh && for py in /usr/bin/python3 /opt/homebrew/bin/python3; do $py -m unittest discover -s traceview/tests 2>&1 | grep -E \"^(FAIL|ERROR):|^Ran|^FAILED|^OK\"; done",
+  "escalated_at": "2026-12-17T03:31:14.656Z",
+  "due": "2026-12-17T03:31:16.439Z",
+  "fired_at": "2026-12-17T03:31:16.440Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_01CeXEEYQqVYfR1PfKJzxE8j (tool-confirmation) turn 1a7eaf40-d6a4-480a-98ed-507a105ff82d. opened 2026-12-17T03:31:14.656Z (1s ago). why uncovered: command not in envelope: f. exact gate text:\ncd ~/ahpd-spike/work/tv24-fix && python3 - <<'EOF'\np='scripts/exhibits.py'\ns=open(p).read()\ns=s.replace('''for f in os.listdir(os.path.join(fix, \"builds\")):\n    shutil.copy(os.path.join(fix, \"builds\", f), d)\n''','''for f in os.listdir(os.path.join(fix, \"builds\")):\n    shutil.copy(os.path.join(fix, \"builds\", f), d)\n# kit-foundation-cont at its CURRENT state (coordinator-verified 17:50 PT): closed, reported=true.\ncur = json.load(open(os.path.join(fix, \"builds\", \"kit-foundation-cont.json\")))\ncur.update(name=\"kit-foundation-cont (current: reported=true)\", reported=True, finished_at=\"2026-12-14T19:49:20+00:00\")\njson.dump(cur, open(os.path.join(d, \"kit-foundation-cont-current.json\"), \"w\"))\n''')\ns=s.replace('''want = (\"d0016-exhibit2\",''','''want = (\"kit-foundation-cont (current: reported=true)\", \"d0016-exhibit2\",''')\nopen(p,'w').write(s)\nEOF\nFX=agent-mesh/traceview/tests/fixtures/tv24; /opt/homebrew/bin/python3 -I scripts/exhibits.py agent-mesh $FX | tee evidence/exhibits-branch.txt; cd agent-mesh && for py in /usr/bin/python3 /opt/homebrew/bin/python3; do $py -m unittest discover -s traceview/tests 2>&1 | grep -E \"^(FAIL|ERROR):|^Ran|^FAILED|^OK\"; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01CeXEEYQqVYfR1PfKJzxE8j (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}

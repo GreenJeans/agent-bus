@@ -1,0 +1,18 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_01CeXEEYQqVYfR1PfKJzxE8j (tool-confirmation) turn 1a7eaf40-d6a4-480a-98ed-507a105ff82d. opened 2026-12-17T03:31:14.656Z (1s ago). why uncovered: command not in envelope: f. exact gate text:
+cd ~/ahpd-spike/work/tv24-fix && python3 - <<'EOF'
+p='scripts/exhibits.py'
+s=open(p).read()
+s=s.replace('''for f in os.listdir(os.path.join(fix, "builds")):
+    shutil.copy(os.path.join(fix, "builds", f), d)
+''','''for f in os.listdir(os.path.join(fix, "builds")):
+    shutil.copy(os.path.join(fix, "builds", f), d)
+# kit-foundation-cont at its CURRENT state (coordinator-verified 17:50 PT): closed, reported=true.
+cur = json.load(open(os.path.join(fix, "builds", "kit-foundation-cont.json")))
+cur.update(name="kit-foundation-cont (current: reported=true)", reported=True, finished_at="2026-12-14T19:49:20+00:00")
+json.dump(cur, open(os.path.join(d, "kit-foundation-cont-current.json"), "w"))
+''')
+s=s.replace('''want = ("d0016-exhibit2",''','''want = ("kit-foundation-cont (current: reported=true)", "d0016-exhibit2",''')
+open(p,'w').write(s)
+EOF
+FX=agent-mesh/traceview/tests/fixtures/tv24; /opt/homebrew/bin/python3 -I scripts/exhibits.py agent-mesh $FX | tee evidence/exhibits-branch.txt; cd agent-mesh && for py in /usr/bin/python3 /opt/homebrew/bin/python3; do $py -m unittest discover -s traceview/tests 2>&1 | grep -E "^(FAIL|ERROR):|^Ran|^FAILED|^OK"; done
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01CeXEEYQqVYfR1PfKJzxE8j (keyed ticket)
