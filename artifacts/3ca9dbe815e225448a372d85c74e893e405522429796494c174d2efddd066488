@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/68fab88f-94ef-41de-8ae0-85d29350f0e5",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/68fab88f-94ef-41de-8ae0-85d29350f0e5 gate toolu_01Pwh2fa7a9xVC8AT1ACiuum (tool-confirmation) turn 9849c179-bdef-44ce-866f-7199cf5c372f. opened 2026-12-17T06:30:17.258Z (1s ago). why uncovered: forbidden: curl. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH && D=$(mktemp -d) && (AHP_EVENT_FEED_DIR=$D node tools/event-feed/receiver/server.mjs > /tmp/tb-smoke.log 2>&1 &) && sleep 1 && cat /tmp/tb-smoke.log &&\nprintf '%s\\n' '{\"event_id\":\"e1\",\"corr\":\"c\",\"group\":\"rooms\",\"kind\":\"room.opened\",\"at\":null,\"source\":{\"path\":\"/p\",\"sha256\":\"x\"},\"payload\":{}}' '{\"event_id\":\"e2\",\"corr\":\"c\",\"group\":\"rooms\",\"kind\":\"room.closed\",\"at\":\"2026-12-16T22:00:00Z\",\"source\":{\"path\":\"/p\",\"sha256\":\"x\"},\"payload\":{}}' '{\"corr\":\"c\"}' > /tmp/tb-body.jsonl &&\ncurl -s -X POST --data-binary @/tmp/tb-body.jsonl http://127.0.0.1:8791/append; echo; curl -s -X POST --data-binary @/tmp/tb-body.jsonl http://127.0.0.1:8791/append; echo; curl -s \"http://127.0.0.1:8791/api/v1/events?since=e1\"; echo; wc -l $D/feed.jsonl; pkill -f \"tools/event-feed/receiver/server.mjs\"; echo ---; grep -nE \"^import|require\\(|import\\(\" tools/event-feed/receiver/*.mjs; echo ---; grep -niE \"child_process|process\\.kill|token|credential|ssh|secret|Authorization|agent-mesh-act|mcp\" tools/event-feed/receiver/feed.mjs tools/event-feed/receiver/server.mjs || echo \"no matches in service sources\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/68fab88f-94ef-41de-8ae0-85d29350f0e5 --gate toolu_01Pwh2fa7a9xVC8AT1ACiuum (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-f9427b726c9b",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T06:30:17.258Z",
+  "due": "2026-12-17T06:30:18.937Z",
+  "fired_at": "2026-12-17T06:30:18.939Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01Pwh2fa7a9xVC8AT1ACiuum",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/68fab88f-94ef-41de-8ae0-85d29350f0e5",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "9849c179-bdef-44ce-866f-7199cf5c372f"
+  },
+  "question": "Answer this uncovered gate? toolu_01Pwh2fa7a9xVC8AT1ACiuum",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/68fab88f-94ef-41de-8ae0-85d29350f0e5"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/68fab88f-94ef-41de-8ae0-85d29350f0e5 --gate toolu_01Pwh2fa7a9xVC8AT1ACiuum"
+    }
+  ]
+}
