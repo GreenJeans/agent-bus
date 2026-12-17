@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01L3dJYAgCSEv4okmKv6qAxc (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T23:33:33.575Z (1s ago). why uncovered: command not in envelope: def. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/tv22-fix/repo && python3 - <<'EOF'\ndef sub(p, a, b):\n    s=open(p).read(); assert s.count(a)==1,(p,a[:60]); s=s.replace(a,b); open(p,'w').write(s)\nsub('traceview/skin.py','''    st = r.get(\"stratum\") or {}\n    return ('<div class=\"claim\" data-claim=\"registration\">%s<b>registration</b> \u2014 %s</div>'\n            '<div class=\"detail\" data-recorded-claim>claim on record: <code>%s</code>%s</div>' % (\n                sig(\"registration\"), _h(st.get(\"basis\") or NR), _h(r[\"state\"]),\n                (\" \" + _h(r[\"state_detail\"])) if r.get(\"state_detail\") else \"\"))''','''    st = r.get(\"stratum\") or {}\n    also = r.get(\"also\") or []\n    return ('<div class=\"claim\" data-claim=\"registration\">%s<b>registration</b> \u2014 %s</div>'\n            '<div class=\"detail\" data-recorded-claim>claim on record: <code>%s</code>%s</div>%s' % (\n                sig(\"registration\"), _h(st.get(\"basis\") or NR), _h(r[\"state\"]),\n                (\" \" + _h(r[\"state_detail\"])) if r.get(\"state_detail\") else \"\",\n                ('<div class=\"also\">also on record: %s</div>' % _h(\"; \".join(\n                    a[\"state\"] + ((\" \" + a[\"detail\"]) if a.get(\"detail\") else \"\") for a in also))) if also else \"\"))''')\nsub('tools/traceview-e2e/tests/truth.spec.ts','''  test('T16 F-TV-10: property sheet renders every registry axis, defaults marked, observed block separate', async ({ page }) => {\n    await openDashboard(page, P);\n    const sheet = page.locator('[data-properties-for=\"tern\"] details[data-properties]');\n    await sheet.locator('summary').click();\n    const inv = sheet.locator('[data-block=\"invoked-with\"]');\n    const live = sheet.locator('[data-block=\"observed\"]');\n    await expect(inv).toBeVisible();\n    await expect(live).toBeVisible();\n    await expect(inv.locator('[data-axis]')).toHaveCount(28);\n    await expect(inv.locator('[data-axis=\"effort\"]')).toContainText('(default)');\n    await expect(inv.locator('[data-memory-set]')).toHaveCount(2);\n    await expect(live).toContainText('WAITING-GATE');\n    // F-TV-12: tern sits in no convened room; seat->agent links are T18's (and Python TV12-9's).\n    await expect(live).toContainText('room participations');''','''  test('T16 F-TV-10: property sheet renders every registry axis, defaults marked, observed block separate', async ({ page, request }) => {\n    // F-TV-22 item 2 (pin update): the served fixture runs on a real clock, so tern's fixed-time evidence\n    // (a wake parked on a gate) is past the motion window and tern is a REGISTRATION: its sheet keeps\n    // every recorded axis and the evidence on record, and carries no live block. An instantiation keeps\n    // the observed block (Python TV22-2d / R-series pin both halves).\n    const tern = (await apiDoc(request, P)).entities.find((r) => r.kind === 'agent' && r.entity === 'tern')!;\n    const registration = (tern.stratum as { tier: string }).tier === 'registration';\n    await openDashboard(page, P);\n    const sheet = page.locator('[data-properties-for=\"tern\"] details[data-properties]');\n    await sheet.locator('summary').click();\n    const inv = sheet.locator('[data-block=\"invoked-with\"]');\n    const live = sheet.locator(registration ? '[data-block=\"evidence\"]' : '[data-block=\"observed\"]');\n    await expect(inv).toBeVisible();\n    await expect(live).toBeVisible();\n    if (registration) await expect(sheet.locator('[data-block=\"observed\"]')).toHaveCount(0);\n    await expect(inv.locator('[data-axis]')).toHaveCount(28);\n    await expect(inv.locator('[data-axis=\"effort\"]')).toContainText('(default)');\n    await expect(inv.locator('[data-memory-set]')).toHaveCount(2);\n    await expect(registration ? entityRow(page, 'tern', 'agent') : live).toContainText('WAITING-GATE');\n    // F-TV-12: tern sits in no convened room; seat->agent links are T18's (and Python TV12-9's).\n    if (!registration) await expect(live).toContainText('room participations');''')\nEOF\ncd tools/traceview-e2e && export PATH=/opt/homebrew/bin:$PATH && TRACE_VIEW_PYTHON=/usr/bin/python3 npx playwright test > ../../../evidence/playwright.log 2>&1; tail -4 ../../../evidence/playwright.log; cat evidence/console-errors.json\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01L3dJYAgCSEv4okmKv6qAxc (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-5b8ac228a82d",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T23:33:33.575Z",
+  "due": "2026-12-16T23:33:35.037Z",
+  "fired_at": "2026-12-16T23:33:35.039Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01L3dJYAgCSEv4okmKv6qAxc",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2"
+  },
+  "question": "Answer this uncovered gate? toolu_01L3dJYAgCSEv4okmKv6qAxc",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01L3dJYAgCSEv4okmKv6qAxc"
+    }
+  ]
+}
