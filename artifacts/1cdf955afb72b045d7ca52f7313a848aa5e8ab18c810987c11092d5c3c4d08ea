@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01W1kUZPsCNhEL4JfKLpnsBr (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T22:34:37.275Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\nsed -n 25,60p ~/workspace/gate-router/config.json; cd /Users/tylermorita/ahpd-spike/work/tv15-render/live && python3 -c \"\nimport json;d=json.load(open('live-served-doc.json'))\nfor r in d['entities']:\n  for s in (r.get('ahp') or {}).get('sessions',[]):\n    for g in s['open_gates']: print(r['entity'],g['state'],g.get('classification'),g['answerer'],g['answerer_basis'])\n\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01W1kUZPsCNhEL4JfKLpnsBr (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-bb1b9b2bff0f",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T22:34:37.275Z",
+  "due": "2026-12-16T22:34:38.911Z",
+  "fired_at": "2026-12-16T22:34:38.913Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01W1kUZPsCNhEL4JfKLpnsBr",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2"
+  },
+  "question": "Answer this uncovered gate? toolu_01W1kUZPsCNhEL4JfKLpnsBr",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01W1kUZPsCNhEL4JfKLpnsBr"
+    }
+  ]
+}
