@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-445041002635",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Hz8Dxg3f9auaajpx3gQACf",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f6294024-e2a6-4736-b625-f5f6cdad175f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv24-fix/agent-mesh/traceview/tests && /opt/homebrew/bin/python3 -c 'import tv15_docs; tv15_docs.write_fixture()' && cd ../.. && git diff --stat traceview/tests/fixtures && git diff traceview/tests/fixtures | grep '^[-+]' | grep -v '^+++\\|^---' | head -40",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv24-fix/agent-mesh/traceview/tests && /opt/homebrew/bin/python3 -c 'import tv15_docs; tv15_docs.write_fixture()' && cd ../.. && git diff --stat traceview/tests/fixtures && git diff traceview/tests/fixtures | grep '^[-+]' | grep -v '^+++\\|^---' | head -40",
+  "escalated_at": "2026-12-17T02:09:57.212Z",
+  "due": "2026-12-17T02:09:58.505Z",
+  "fired_at": "2026-12-17T02:09:58.506Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_01Hz8Dxg3f9auaajpx3gQACf (tool-confirmation) turn f6294024-e2a6-4736-b625-f5f6cdad175f. opened 2026-12-17T02:09:57.212Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/work/tv24-fix/agent-mesh/traceview/tests && /opt/homebrew/bin/python3 -c 'import tv15_docs; tv15_docs.write_fixture()' && cd ../.. && git diff --stat traceview/tests/fixtures && git diff traceview/tests/fixtures | grep '^[-+]' | grep -v '^+++\\|^---' | head -40\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01Hz8Dxg3f9auaajpx3gQACf (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
