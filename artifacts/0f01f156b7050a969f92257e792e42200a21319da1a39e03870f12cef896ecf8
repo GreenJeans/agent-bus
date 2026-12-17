@@ -1,0 +1,88 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9 gate toolu_01ECYpPRUD34ny3sVFNMSnqj (tool-confirmation) turn cac4da13-ebc0-4abc-9506-c7504724b194. opened 2026-12-17T14:46:26.877Z (2s ago). why uncovered: command substitution. exact gate text:
+cd ~/ahpd-spike/work/w0290-q8a/agent-mesh/mcp-servers/agent-mesh && cat > tests/dependency-direction.test.mjs <<'EOF'
+// Planted-input test for the dependency-direction gate (W-0290 Q8-a). The real tree is copied to a temp package; a forbidden import
+// (core file -> machinery module) is planted and the check must FAIL on exactly that edge. The clean copy must pass.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { check, DEFAULT_PKG } from '../scripts/dependency-direction-check.mjs';
+
+const SCRIPT = path.join(DEFAULT_PKG, 'scripts', 'dependency-direction-check.mjs');
+
+function tempPkg() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'depdir-'));
+  fs.cpSync(path.join(DEFAULT_PKG, 'src'), path.join(dir, 'src'), { recursive: true });
+  return dir;
+}
+function plant(pkg, file, text) { fs.appendFileSync(path.join(pkg, 'src', file), `\n${text}\n`); }
+
+test('clean tree: no core -> machinery edge, every file classified', () => {
+  const r = check(DEFAULT_PKG);
+  assert.deepEqual(r.edges, [], `real edges: ${JSON.stringify(r.edges)}`);
+  assert.deepEqual(r.unclassified, []);
+  assert.ok(r.counts.core > 0 && r.counts.machinery > 0, 'both classes are non-empty (the check is not blind)');
+});
+
+test('control: machinery -> core imports are allowed (the direction the architecture permits)', () => {
+  const pkg = tempPkg();
+  try {
+    plant(pkg, 'seat-host.ts', "import './mesh.js';");
+    assert.equal(check(pkg).ok, true);
+  } finally { fs.rmSync(pkg, { recursive: true, force: true }); }
+});
+
+for (const [name, file, text, to] of [
+  ['static import', 'mesh.ts', "import { x } from './seat-host.js';", 'src/seat-host.ts'],
+  ['export-from', 'broker.ts', "export * from './room-cli.js';", 'src/room-cli.ts'],
+  ['type import', 'mesh-state.ts', "import type { T } from './seat-registry.js';", 'src/seat-registry.ts'],
+  ['dynamic import', 'remote/hub.ts', "void import('../room-instantiate.js');", 'src/room-instantiate.ts'],
+  ['xdev core file', 'xdev/lane.ts', "import '../convening-spec.js';", 'src/convening-spec.ts'],
+  ['into machinery home outside src', 'mesh.ts', "import './../seats/seat-registry.schema.json';", null],
+]) {
+  test(`planted ${name}: check FAILS on the plant`, () => {
+    const pkg = tempPkg();
+    try {
+      plant(pkg, file, text);
+      const r = check(pkg);
+      assert.equal(r.ok, false);
+      assert.equal(r.edges.length, 1, JSON.stringify(r.edges));
+      assert.equal(r.edges[0].from, `src/${file}`);
+      if (to) assert.equal(r.edges[0].to, to);
+      // CLI contract: exit 1 and the edge is named
+      const p = spawnSync(process.execPath, [SCRIPT, '--root', pkg], { encoding: 'utf8' });
+      assert.equal(p.status, 1);
+      assert.match(p.stdout, /FAIL/);
+      assert.match(p.stdout, new RegExp(`src/${file.replace('.', '\\.')}:\\d+`));
+    } finally { fs.rmSync(pkg, { recursive: true, force: true }); }
+  });
+}
+
+test('an unclassified src file fails (new files must be placed on purpose)', () => {
+  const pkg = tempPkg();
+  try {
+    fs.mkdirSync(path.join(pkg, 'src', 'newdir'));
+    fs.writeFileSync(path.join(pkg, 'src', 'newdir', 'a.ts'), 'export {};\n');
+    const r = check(pkg);
+    assert.equal(r.ok, false);
+    assert.deepEqual(r.unclassified, ['newdir/a.ts']);
+  } finally { fs.rmSync(pkg, { recursive: true, force: true }); }
+});
+
+test('CLI on the real tree exits 0', () => {
+  const p = spawnSync(process.execPath, [SCRIPT], { encoding: 'utf8' });
+  assert.equal(p.status, 0, p.stdout);
+  assert.match(p.stdout, /^dependency direction: OK/);
+});
+EOF
+python3 - <<'EOF'
+import re
+p='package.json';s=open(p).read()
+s=s.replace('"pretest": "tsc -b && node tests/xdev-single-emission-check.mjs",','"pretest": "tsc -b && node tests/xdev-single-emission-check.mjs && node scripts/dependency-direction-check.mjs",')
+s=s.replace('"lint": "eslint src",','"lint": "eslint src",\n    "check:deps": "node scripts/dependency-direction-check.mjs",')
+open(p,'w').write(s)
+EOF
+export PATH=/opt/homebrew/bin:$PATH; node --test tests/dependency-direction.test.mjs 2>&1 | tail -25
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9 --gate toolu_01ECYpPRUD34ny3sVFNMSnqj (keyed ticket)
