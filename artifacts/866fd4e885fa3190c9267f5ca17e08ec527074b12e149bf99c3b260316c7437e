@@ -1,0 +1,78 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 gate toolu_01CpDKo6WjGGiUZTTyvoSDni (tool-confirmation) turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. opened 2026-12-17T04:56:25.254Z (8s ago). why uncovered: command substitution. exact gate text:
+python3 - <<'EOF'
+p='lg_lane/build_intake.py'
+s=open(p).read()
+old='''    if reg["lane"] != "ahpd":'''
+new='''    # B4 (D-0047): every registration declares the gate classes the build may raise and the standing-answer
+    # classes that cover them. [] is the explicit empty value; an omission is refused, naming the field.
+    for k in COVERAGE_FIELDS:
+        if k not in reg:
+            raise IntakeInvalid("missing_field", field=f"registry.{k}")
+        v = reg[k]
+        if (not isinstance(v, list) or not all(isinstance(x, str) and x.strip() for x in v)
+                or len(set(v)) != len(v)):
+            raise IntakeInvalid("bad_coverage_field", field=f"registry.{k}",
+                                need="a list of distinct non-empty strings ([] declares none)")
+    if reg["lane"] != "ahpd":'''
+assert old in s; s=s.replace(old,new,1)
+old='''DRIVER_IDENTITY = ('''
+new='''# B4 (D-0047): the coverage join's registration fields (gate-router/build_registry.py is the schema of record).
+COVERAGE_FIELDS = ("gate_inventory", "gate_allowlist")
+DRIVER_IDENTITY = ('''
+s=s.replace(old,new,1)
+old='''def make_link('''
+new='''    def stamp_coverage(self, name, coverage):
+        """B4: copy the intake's coverage declaration (gate_inventory, gate_allowlist) onto the registry entry the
+        driver's own spawn registered. Only absent fields are written (a declaration already on the entry is never
+        overwritten); returns the fields written ([] when none), or None when the entry does not exist."""
+        with self._locked(name):
+            entry = self.read(name)
+            if entry is None:
+                return None
+            add = {k: list(v) for k, v in coverage.items() if k in COVERAGE_FIELDS and k not in entry}
+            if add:
+                entry.update(add)
+                write_json_atomic(self.path(name), entry)
+            return sorted(add)
+
+
+def make_link('''
+s=s.replace(old,new,1)
+s=s.replace('''WRITES only the `build_driver` link object, through an atomic, lock-guarded read-modify-write."""''','''WRITES only the `build_driver` link object, through an atomic, lock-guarded read-modify-write, and (B4) the
+    coverage declaration onto an entry its own spawn registered (`stamp_coverage`, absent fields only)."""''')
+open(p,'w').write(s)
+
+p='lg_lane/build_graph.py'
+s=open(p).read()
+old='''        st = {**state, "session": {"uri": uri}}
+        base = {"session": {"uri": uri}, "effects": effects_with(state, key, "spawn")}'''
+new='''        st = {**state, "session": {"uri": uri}}
+        if not adopted:
+            stamp_coverage(st)
+        base = {"session": {"uri": uri}, "effects": effects_with(state, key, "spawn")}'''
+assert old in s; s=s.replace(old,new,1)
+old='''    def escalate_to(state, kind,'''
+new='''    def stamp_coverage(state):
+        """B4: the spawn registered the build; the registry entry gains the intake's coverage declaration (absent
+        fields only). An adopted session's pre-existing entry is never rewritten (B4 census-only legacy)."""
+        r = reg(state)
+        try:
+            out = ctx.registry.stamp_coverage(r["name"], {k: r[k] for k in BI.COVERAGE_FIELDS if k in r})
+            t("registry_coverage", state, written=out)
+        except OSError as e:
+            t("registry_coverage_failed", state, error=str(e))
+
+    def escalate_to(state, kind,'''
+assert old in s; s=s.replace(old,new,1)
+open(p,'w').write(s)
+
+p='tests/build_fixtures.py'
+s=open(p).read()
+old='''"ahpd_session": adopted_session, "ahpd_host": "mac", "drive_file": str(drive)},'''
+new='''"ahpd_session": adopted_session, "ahpd_host": "mac", "drive_file": str(drive),
+                     "gate_inventory": ["tool-confirmation"], "gate_allowlist": ["read-only recon", "the brief's own steps"]},'''
+assert old in s; s=s.replace(old,new,1)
+open(p,'w').write(s)
+EOF
+grep -n "admit(" lg_lane/build_graph.py | head
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01CpDKo6WjGGiUZTTyvoSDni (keyed ticket)
