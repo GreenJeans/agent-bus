@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01UN19ChSDywYniw7vj16HyX (tool-confirmation) turn turn-1797464840556. opened 2026-12-16T23:50:33.970Z (2s ago). why uncovered: path outside workdir: /opt/homebrew/bin/python3. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH && E=../evidence && python3 -m unittest discover -s traceview/tests > $E/python.log 2>&1; /opt/homebrew/bin/python3 -m unittest discover -s traceview/tests > $E/python-3.15.log 2>&1; npm run test:docs > $E/docs.log 2>&1; npm run test:server > $E/server.log 2>&1; (cd mcp-servers/agent-mesh && npx tsc -b > ../../$E/tsc.log 2>&1; echo \"tsc exit $?\" >> ../../$E/tsc.log; npx eslint src > ../../$E/eslint.log 2>&1; echo \"eslint exit $?\" >> ../../$E/eslint.log); (cd tools/traceview-e2e && npx -y -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck --typeRoots ../../mcp-servers/agent-mesh/node_modules/@types --types node harness.config.ts playwright.config.ts tests/*.ts > ../../$E/e2e-tsc.log 2>&1; echo \"e2e tsc exit $?\" >> ../../$E/e2e-tsc.log; TRACE_VIEW_PYTHON=/usr/bin/python3 npx playwright test > ../../$E/playwright.log 2>&1; cp evidence/run-results.json ../../$E/playwright-run-results.json; cp evidence/console-errors.json ../../$E/console-errors.json; mkdir -p ../../$E/screens; cp evidence/*.png ../../$E/screens/); grep -h '^Ran' $E/python*.log; grep -E '^\u2139 (tests|pass|fail|skipped)' $E/docs.log $E/server.log; tail -qn1 $E/tsc.log $E/eslint.log $E/e2e-tsc.log; tail -1 $E/playwright.log; cat $E/console-errors.json\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01UN19ChSDywYniw7vj16HyX (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-13c1c5bd4389",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T23:50:33.970Z",
+  "due": "2026-12-16T23:50:36.524Z",
+  "fired_at": "2026-12-16T23:50:36.526Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01UN19ChSDywYniw7vj16HyX",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "turn-1797464840556"
+  },
+  "question": "Answer this uncovered gate? toolu_01UN19ChSDywYniw7vj16HyX",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01UN19ChSDywYniw7vj16HyX"
+    }
+  ]
+}
