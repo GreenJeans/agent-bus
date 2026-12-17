@@ -1,0 +1,11 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 gate toolu_01ARWcfqezqWhihEYuSmDTCP (tool-confirmation) turn 00d1290d-62ec-4376-a11e-d5c00e9da532. opened 2026-12-16T22:01:41.078Z (1s ago). why uncovered: command not in envelope: import. exact gate text:
+python3 -I - <<'EOF'
+import json
+a=json.load(open('r3/convene-record.json')); b=json.load(open('r3-delta/convene-record.json'))
+print('entries1-2 unchanged:', a['outcome_corrections']==b['outcome_corrections'][:2])
+d={k for k in set(a)|set(b) if a.get(k)!=b.get(k)}; print('top-level keys differing:',d)
+print('entry3 keys',sorted(b['outcome_corrections'][2]),'vs entry2',sorted(b['outcome_corrections'][1]))
+x=open('r3/OUTCOME-CORRECTION.md').read(); y=open('r3-delta/OUTCOME-CORRECTION.md').read()
+print('prefix preserved:', y.startswith(x.rstrip('\n')), len(x), len(y))
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 --gate toolu_01ARWcfqezqWhihEYuSmDTCP (keyed ticket)
