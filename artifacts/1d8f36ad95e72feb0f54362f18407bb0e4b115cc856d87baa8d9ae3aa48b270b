@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-d97213c6cb66",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01KGDQmTPpaHgPKULdmdqcJx",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: //",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/b1b-follow/cli && export PATH=/opt/homebrew/bin:$PATH && npx tsc --noEmit && npm test > ../scratch/step3-full.txt 2>&1; grep -E \"^\u2139 (tests|pass|fail|skipped)\" ../scratch/step3-full.txt; diff <(grep -E \"^\u2716\" ../scratch/baseline-full.txt | sed 's/ ([0-9.]*ms)//' | sort -u) <(grep -E \"^\u2716\" ../scratch/step3-full.txt | sed 's/ ([0-9.]*ms)//' | sort -u) && echo SAME-FAILSET-AS-MAIN; git status --short",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/b1b-follow/cli && export PATH=/opt/homebrew/bin:$PATH && npx tsc --noEmit && npm test > ../scratch/step3-full.txt 2>&1; grep -E \"^\u2139 (tests|pass|fail|skipped)\" ../scratch/step3-full.txt; diff <(grep -E \"^\u2716\" ../scratch/baseline-full.txt | sed 's/ ([0-9.]*ms)//' | sort -u) <(grep -E \"^\u2716\" ../scratch/step3-full.txt | sed 's/ ([0-9.]*ms)//' | sort -u) && echo SAME-FAILSET-AS-MAIN; git status --short",
+  "escalated_at": "2026-12-17T16:45:10.795Z",
+  "due": "2026-12-17T16:45:12.408Z",
+  "fired_at": "2026-12-17T16:45:12.409Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 gate toolu_01KGDQmTPpaHgPKULdmdqcJx (tool-confirmation) turn f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4. opened 2026-12-17T16:45:10.795Z (1s ago). why uncovered: path outside workdir: //. exact gate text:\ncd ~/ahpd-spike/work/b1b-follow/cli && export PATH=/opt/homebrew/bin:$PATH && npx tsc --noEmit && npm test > ../scratch/step3-full.txt 2>&1; grep -E \"^\u2139 (tests|pass|fail|skipped)\" ../scratch/step3-full.txt; diff <(grep -E \"^\u2716\" ../scratch/baseline-full.txt | sed 's/ ([0-9.]*ms)//' | sort -u) <(grep -E \"^\u2716\" ../scratch/step3-full.txt | sed 's/ ([0-9.]*ms)//' | sort -u) && echo SAME-FAILSET-AS-MAIN; git status --short\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 --gate toolu_01KGDQmTPpaHgPKULdmdqcJx (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
