@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-383a2186f412",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "turnId": "b648c02e-4cfd-49af-8bbd-29239ce57b8b",
+    "gateId": "toolu_017gx3vne3U7jd8hAAqA6Vow",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; npm test > /tmp/rb2-fulltest.log 2>&1; echo exit=$?; grep -E '^\u2139 (tests|pass|fail|skipped|cancelled)' /tmp/rb2-fulltest.log; grep -E '^\u2716' /tmp/rb2-fulltest.log | sort -u | head -20",
+  "escalated_at": "2026-12-17T11:47:52.550Z",
+  "due": "2026-12-17T11:52:52.550Z",
+  "fired_at": "2026-12-17T11:52:52.550Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_017gx3vne3U7jd8hAAqA6Vow (tool-confirmation) on ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-383a2186f412 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; npm test > /tmp/rb2-fulltest.log 2>&1; echo exit=$?; grep -E '^\u2139 (tests|pass|fail|skipped|cancelled)' /tmp/rb2-fulltest.log; grep -E '^\u2716' /tmp/rb2-fulltest.log | s",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
