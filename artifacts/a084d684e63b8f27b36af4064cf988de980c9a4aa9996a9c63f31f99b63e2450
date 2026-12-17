@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-c10b7850dde3",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_017oTzLf3c2yzN8nzwErJ5He",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/da527c5a-060a-450e-83c2-2b4579c6013e",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "dd0c513a-4745-40b3-9514-22b0ad792d72"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/work/convene-records",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/convene-records && python3 -I - room-20261216-step3-01/convene-record.json <<'EOF'\nimport json,sys,hashlib,os\nd=json.load(open(sys.argv[1]))\nmp=d['manifest']['path']\nfa={\"version\":1,\"id\":d['corr'],\n \"produced_by\":{\"descriptor\":\"<closing shape roster entry>\",\"host_id\":None,\n   \"manifest_ref\":{\"kind\":\"manifest\",\"path\":mp,\"sha256\":hashlib.sha256(open(mp,'rb').read()).hexdigest()}},\n \"correlation\":{\"room_corr\":d['corr']},\n \"outcome\":{\"status\":\"done\",\"reason\":None},\n \"created_at\":d['outcome']['closed_at'],\n \"evidence\":[{\"type\":\"receipt\",\"ref\":t['receipt'],\"sha256\":t['receipt_hash'],\"exists\":os.path.exists(t['receipt'])} for t in d['turns']]+[{\"type\":\"file\",\"ref\":d['outcome']['ref'],\"sha256\":d['outcome']['sha256']}]}\nprint(json.dumps(fa,indent=1)[:1500])\nimport re\nprint(\"id slug ok:\", bool(re.match(r'^[a-z0-9]+(-[a-z0-9]+)*$',fa['id'])))\nprint(\"created_at has \u00b1hh:mm offset:\", bool(re.search(r'[+-]\\d\\d:\\d\\d$',fa['created_at'])))\nEOF",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/convene-records && python3 -I - room-20261216-step3-01/convene-record.json <<'EOF'\nimport json,sys,hashlib,os\nd=json.load(open(sys.argv[1]))\nmp=d['manifest']['path']\nfa={\"version\":1,\"id\":d['corr'],\n \"produced_by\":{\"descriptor\":\"<closing shape roster entry>\",\"host_id\":None,\n   \"manifest_ref\":{\"kind\":\"manifest\",\"path\":mp,\"sha256\":hashlib.sha256(open(mp,'rb').read()).hexdigest()}},\n \"correlation\":{\"room_corr\":d['corr']},\n \"outcome\":{\"status\":\"done\",\"reason\":None},\n \"created_at\":d['outcome']['closed_at'],\n \"evidence\":[{\"type\":\"receipt\",\"ref\":t['receipt'],\"sha256\":t['receipt_hash'],\"exists\":os.path.exists(t['receipt'])} for t in d['turns']]+[{\"type\":\"file\",\"ref\":d['outcome']['ref'],\"sha256\":d['outcome']['sha256']}]}\nprint(json.dumps(fa,indent=1)[:1500])\nimport re\nprint(\"id slug ok:\", bool(re.match(r'^[a-z0-9]+(-[a-z0-9]+)*$',fa['id'])))\nprint(\"created_at has \u00b1hh:mm offset:\", bool(re.search(r'[+-]\\d\\d:\\d\\d$',fa['created_at'])))\nEOF",
+  "escalated_at": "2026-12-17T08:11:53.580Z",
+  "due": "2026-12-17T08:11:55.263Z",
+  "fired_at": "2026-12-17T08:11:55.264Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/da527c5a-060a-450e-83c2-2b4579c6013e",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/da527c5a-060a-450e-83c2-2b4579c6013e gate toolu_017oTzLf3c2yzN8nzwErJ5He (tool-confirmation) turn dd0c513a-4745-40b3-9514-22b0ad792d72. opened 2026-12-17T08:11:53.580Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/work/convene-records. exact gate text:\ncd ~/ahpd-spike/work/convene-records && python3 -I - room-20261216-step3-01/convene-record.json <<'EOF'\nimport json,sys,hashlib,os\nd=json.load(open(sys.argv[1]))\nmp=d['manifest']['path']\nfa={\"version\":1,\"id\":d['corr'],\n \"produced_by\":{\"descriptor\":\"<closing shape roster entry>\",\"host_id\":None,\n   \"manifest_ref\":{\"kind\":\"manifest\",\"path\":mp,\"sha256\":hashlib.sha256(open(mp,'rb').read()).hexdigest()}},\n \"correlation\":{\"room_corr\":d['corr']},\n \"outcome\":{\"status\":\"done\",\"reason\":None},\n \"created_at\":d['outcome']['closed_at'],\n \"evidence\":[{\"type\":\"receipt\",\"ref\":t['receipt'],\"sha256\":t['receipt_hash'],\"exists\":os.path.exists(t['receipt'])} for t in d['turns']]+[{\"type\":\"file\",\"ref\":d['outcome']['ref'],\"sha256\":d['outcome']['sha256']}]}\nprint(json.dumps(fa,indent=1)[:1500])\nimport re\nprint(\"id slug ok:\", bool(re.match(r'^[a-z0-9]+(-[a-z0-9]+)*$',fa['id'])))\nprint(\"created_at has \u00b1hh:mm offset:\", bool(re.search(r'[+-]\\d\\d:\\d\\d$',fa['created_at'])))\nEOF\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/da527c5a-060a-450e-83c2-2b4579c6013e --gate toolu_017oTzLf3c2yzN8nzwErJ5He (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
