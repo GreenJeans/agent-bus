@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-e5a0a44e05fc",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01VjEeVEpp1sgzBeVJFzreMX",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bdc82845-9c51-4d67-b0b2-7be546f6549a"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: for",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/lang-inventory/agent-mesh && for f in verify_fanout build_graph build_cli soak_graph park_graph replay cli graph tokens; do echo \"$f: $(git log --format=%h github/main -- lanes/langgraph/lg_lane/$f.py | head -4 | tr '\\n' ' ')\"; done; git diff --stat ebb748b github/main -- lanes/langgraph/lg_lane/verify_fanout.py; git diff --stat 1162f18 github/main -- lanes/langgraph/lg_lane/ | tail -3; git diff --stat ca2b42e 1162f18 -- lanes/langgraph/lg_lane/build_graph.py lanes/langgraph/lg_lane/build_cli.py | tail -2",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/lang-inventory/agent-mesh && for f in verify_fanout build_graph build_cli soak_graph park_graph replay cli graph tokens; do echo \"$f: $(git log --format=%h github/main -- lanes/langgraph/lg_lane/$f.py | head -4 | tr '\\n' ' ')\"; done; git diff --stat ebb748b github/main -- lanes/langgraph/lg_lane/verify_fanout.py; git diff --stat 1162f18 github/main -- lanes/langgraph/lg_lane/ | tail -3; git diff --stat ca2b42e 1162f18 -- lanes/langgraph/lg_lane/build_graph.py lanes/langgraph/lg_lane/build_cli.py | tail -2",
+  "escalated_at": "2026-12-17T00:26:31.108Z",
+  "due": "2026-12-17T00:26:34.103Z",
+  "fired_at": "2026-12-17T00:26:34.106Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 gate toolu_01VjEeVEpp1sgzBeVJFzreMX (tool-confirmation) turn bdc82845-9c51-4d67-b0b2-7be546f6549a. opened 2026-12-17T00:26:31.108Z (2s ago). why uncovered: command not in envelope: for. exact gate text:\ncd ~/ahpd-spike/work/lang-inventory/agent-mesh && for f in verify_fanout build_graph build_cli soak_graph park_graph replay cli graph tokens; do echo \"$f: $(git log --format=%h github/main -- lanes/langgraph/lg_lane/$f.py | head -4 | tr '\\n' ' ')\"; done; git diff --stat ebb748b github/main -- lanes/langgraph/lg_lane/verify_fanout.py; git diff --stat 1162f18 github/main -- lanes/langgraph/lg_lane/ | tail -3; git diff --stat ca2b42e 1162f18 -- lanes/langgraph/lg_lane/build_graph.py lanes/langgraph/lg_lane/build_cli.py | tail -2\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_01VjEeVEpp1sgzBeVJFzreMX (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
