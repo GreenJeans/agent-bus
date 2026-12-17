@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-f1ea35c761f7",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01X9vUmfBEDvDWG8zLu5V9Tk",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/.npm/_npx/303bee86304614f6/node_modules/ahp-devtunnel-cli",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/.npm/_npx/303bee86304614f6/node_modules/ahp-devtunnel-cli 2>/dev/null && ls; grep -rhoE \"approve[^;]{0,160}\" --include=*.js . 2>/dev/null | grep -i \"reason\\|message\\|steer\\|feedback\" | head -8; grep -rhoE \"option[\\\"']?: ?[\\\"'](skip|deny|allow-once)[^;]{0,80}\" --include=*.js . | sort | uniq -c | head",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/.npm/_npx/303bee86304614f6/node_modules/ahp-devtunnel-cli 2>/dev/null && ls; grep -rhoE \"approve[^;]{0,160}\" --include=*.js . 2>/dev/null | grep -i \"reason\\|message\\|steer\\|feedback\" | head -8; grep -rhoE \"option[\\\"']?: ?[\\\"'](skip|deny|allow-once)[^;]{0,80}\" --include=*.js . | sort | uniq -c | head",
+  "escalated_at": "2026-12-17T15:25:07.852Z",
+  "due": "2026-12-17T15:25:09.872Z",
+  "fired_at": "2026-12-17T15:25:09.873Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01X9vUmfBEDvDWG8zLu5V9Tk (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T15:25:07.852Z (2s ago). why uncovered: path outside workdir: ~/.npm/_npx/303bee86304614f6/node_modules/ahp-devtunnel-cli. exact gate text:\ncd ~/.npm/_npx/303bee86304614f6/node_modules/ahp-devtunnel-cli 2>/dev/null && ls; grep -rhoE \"approve[^;]{0,160}\" --include=*.js . 2>/dev/null | grep -i \"reason\\|message\\|steer\\|feedback\" | head -8; grep -rhoE \"option[\\\"']?: ?[\\\"'](skip|deny|allow-once)[^;]{0,80}\" --include=*.js . | sort | uniq -c | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01X9vUmfBEDvDWG8zLu5V9Tk (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01X9vUmfBEDvDWG8zLu5V9Tk",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01X9vUmfBEDvDWG8zLu5V9Tk"
+    }
+  ]
+}
