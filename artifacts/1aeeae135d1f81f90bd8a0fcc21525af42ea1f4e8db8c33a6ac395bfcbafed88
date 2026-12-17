@@ -1,0 +1,113 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7 gate toolu_01KcsSW9gzL1WnJG4MwG7jqq (tool-confirmation) turn ff17c704-8204-4c2b-b8d5-63891ea9b121. opened 2026-12-16T21:25:10.979Z (1s ago). why uncovered: forbidden: gh. exact gate text:
+python3 - <<'EOF'
+f='src/seat-host.ts'
+s=open(f).read()
+def rep(old,new,count=1):
+    global s
+    assert s.count(old)==count, (old, s.count(old))
+    s=s.replace(old,new)
+
+# seatDefOf: function instances synthesize their def from the function def + mode
+rep("""function seatDefOf(p: Paths, seatId: string): SeatDef {
+  const start = readTrace(p, seatId).find((e) => e.op === 'provision-start');
+  if (!start || typeof start.seatDef !== 'string') throw new SeatHostError(`no provision record for ${seatId} in its trace`);
+  return readSeatDef(start.seatDef);
+}""","""function seatDefOf(p: Paths, seatId: string): SeatDef {
+  const start = readTrace(p, seatId).find((e) => e.op === 'provision-start');
+  if (start && typeof start.functionDef === 'string') return instanceDefOf(start, seatId);
+  if (!start || typeof start.seatDef !== 'string') throw new SeatHostError(`no provision record for ${seatId} in its trace`);
+  return readSeatDef(start.seatDef);
+}
+
+/** A function instance's def: its function def's mode row, resolved through the host profile its provision recorded (as they stand). */
+function instanceDefOf(start: TraceEntry, seatId: string): SeatDef {
+  const { fd, resolved } = modeAsProvisioned(start);
+  return { id: seatId, name: `${fd.def.id} ${resolved.mode} ${String(start.tasking)}`, model: resolved.model, lane: resolved.lane, itemsPerWake: fd.def.itemsPerWake, grants: fd.def.grants, routeClass: fd.def.routeClass };
+}
+
+/** The function def and the mode row a function instance was provisioned from, re-read and re-resolved now (fail closed). */
+function modeAsProvisioned(start: TraceEntry): { fd: LoadedFunctionDef; resolved: ReturnType<typeof resolveMode> } {
+  try {
+    const fd = readFunctionDef(String(start.functionDef));
+    return { fd, resolved: resolveMode(fd.def, String(start.mode), readHostProfile(String(start.hostProfile))) };
+  } catch (e) {
+    if (e instanceof FunctionError) throw new SeatHostError(e.message);
+    throw e;
+  }
+}
+
+/**
+ * The family-lock guard before a function instance's turn (no provider-axis work on a wrong-family record): its mode must still resolve
+ * through the def and host profile it was provisioned from, to the family@tier its record is bound to, and the record must run exactly
+ * that row's model, effort and lane. Anything else refuses the wake before anything changes.
+ */
+function assertFamilyLock(p: Paths, seat: SeatRecord): void {
+  const f = seat.function as FunctionBinding;
+  const start = readTrace(p, seat.id).find((e) => e.op === 'provision-start');
+  if (!start || typeof start.functionDef !== 'string') throw new SeatHostError(`instance ${seat.id} has no function provision record in its trace; no turn sent`);
+  let resolved: ReturnType<typeof resolveMode>;
+  try {
+    resolved = modeAsProvisioned(start).resolved;
+  } catch (e) {
+    throw new SeatHostError(`family-lock: instance ${seat.id} (${f.id}/${f.mode}) no longer resolves: ${(e as Error).message}; no turn sent`);
+  }
+  const problems = familyLockProblems(seat, resolved);
+  if (resolved.familyTier !== f.familyTier) problems.unshift(`${seat.id} is bound to ${f.familyTier}; mode ${f.mode} now names ${resolved.familyTier}`);
+  if (problems.length) throw new SeatHostError(`family-lock: instance ${seat.id} is not on its mode's family (${problems.join('; ')}); no turn sent`);
+}""")
+
+# wakeLocked: function instances
+rep("""  if ((mode === 'packet') !== !!opts.packet) throw new SeatHostError(mode === 'packet' ? 'a packet wake needs its packet (--packet)' : `a ${mode} wake takes no packet`);
+  const session = requireSession(seat);
+  assertConfined(env, p, seat);""","""  if ((mode === 'packet') !== !!opts.packet) throw new SeatHostError(mode === 'packet' ? 'a packet wake needs its packet (--packet)' : `a ${mode} wake takes no packet`);
+  if (seat.function) {
+    if (mode !== 'routine') throw new SeatHostError(`seat ${seatId} is a function instance (${seat.function.id}/${seat.function.mode}, tasking ${seat.function.tasking}); it works its tasking as a routine wake, not ${mode}`);
+    assertFamilyLock(p, seat);
+  }
+  const session = requireSession(seat);
+  assertConfined(env, p, seat);""")
+rep("""  const wakeId = wakeIdFor(seatId, n);
+  const ws = seat.workspacePath;
+  const fixtureFiles""","""  const wakeId = wakeIdFor(seatId, n);
+  // The chain folder: the workspace root for a seat, taskings/<instance>/ inside the function's workspace for a function instance.
+  const ws = chainDirOf(seat);
+  const fixtureFiles""")
+rep("""  const text = pk ? packetTurnText(wakeId, pk.id) : turnText(mode, wakeId, items.length, target);""","""  const text = pk ? packetTurnText(wakeId, pk.id) : seat.function ? functionTurnText(seat, wakeId, items.length) : turnText(mode, wakeId, items.length, target);""")
+rep("""    textSha256: textSha,
+    ...(pk ? { packet: pk.id } : {}),
+  });""","""    textSha256: textSha,
+    ...(pk ? { packet: pk.id } : {}),
+    ...(seat.function ? { function: seat.function } : {}),
+  });""")
+rep("""function turnText(mode: WakeMode, wakeId: string, n: number, target: string): string {""","""/** A function instance's turn: its function, mode and tasking, and its chain folder inside the function's workspace (its working directory). */
+function functionTurnText(seat: SeatRecord, wakeId: string, n: number): string {
+  const f = seat.function as FunctionBinding;
+  return `Wake ${wakeId} (routine). Function ${f.id}, mode ${f.mode}, tasking ${f.tasking}; instance ${seat.id}. Chain folder: ${f.chain}/. Read ${f.chain}/CHARTER.md and follow "Tasking wake" for wakeId ${wakeId}. Inbox: ${f.chain}/inbox/${wakeId}/ (${n} item${n === 1 ? '' : 's'}). Keep it brief.\\n`;
+}
+
+function turnText(mode: WakeMode, wakeId: string, n: number, target: string): string {""")
+# adapterGate inbox
+rep("""  fs.rmSync(path.join(seat.workspacePath, 'inbox', wakeId), { recursive: true, force: true });""","""  fs.rmSync(path.join(chainDirOf(seat), 'inbox', wakeId), { recursive: true, force: true });""")
+# wakeTraceOf
+rep("""    ...(start.packet ? { packet: start.packet as PacketIdentity } : {}),
+    gates,""","""    ...(start.packet ? { packet: start.packet as PacketIdentity } : {}),
+    ...(start.function ? { function: start.function as FunctionBinding } : {}),
+    gates,""")
+# fileWake
+rep("""  const t = wakeTraceOf(readTrace(p, seatId), wakeId);
+  const ws = seat.workspacePath;""","""  const t = wakeTraceOf(readTrace(p, seatId), wakeId);
+  const ws = chainDirOf(seat);""")
+# closeUnverified
+rep("""    const digestNow = sha256(fs.readFileSync(path.join(seat.workspacePath, 'digest.md')));""","""    const digestNow = sha256(fs.readFileSync(path.join(chainDirOf(seat), 'digest.md')));""")
+# admit refuses function instances
+rep("""    const refuse = start.pendingWake ?""","""    const refuse = start.function ? `seat ${seatId} is a function instance (${start.function.id}/${start.function.mode}); admission is for standing seats, an instance works one tasking` : start.pendingWake ?""")
+# status
+rep("""  routeClass: RouteClass | null;
+  live: Record<string, unknown> | null;""","""  routeClass: RouteClass | null;
+  /** A function instance's binding (function, mode, tasking, family@tier, chain); null for every other seat. */
+  function: FunctionBinding | null;
+  live: Record<string, unknown> | null;""")
+rep("""    seats.push({ record, routeClass: record.routeClass ?? null, live,""","""    seats.push({ record, routeClass: record.routeClass ?? null, function: record.function ?? null, live,""")
+open(f,'w').write(s)
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7 --gate toolu_01KcsSW9gzL1WnJG4MwG7jqq (keyed ticket)
