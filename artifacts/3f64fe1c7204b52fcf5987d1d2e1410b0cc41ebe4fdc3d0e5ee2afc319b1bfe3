@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-84df1b8c2f5c",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+    "turnId": "e4fa41a8-655a-4d1a-9b97-1a4d5e835719",
+    "gateId": "toolu_01VRZbDp47xbn6x9mtxfsAuX",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "mkdir -p ~/ahpd-spike/work/turn-timing/scratch && cat > ~/ahpd-spike/work/turn-timing/scratch/profile.py <<'EOF'\nimport json,sys,collections\nfor f in sys.argv[1:]:\n    print(\"=====\",f.split('/')[-2][-40:],f.split('/')[-1][:8])\n    types=collections.Counter()\n    for ln in open(f):\n        try:o=json.loads(ln)\n        except Exception: continue\n        t=o.get('type'); st=o.get('subtype')\n        types[(t,st)]+=1\n        ts=o.get('timestamp')\n        if t=='user':\n            c=o.get('message',{}",
+  "escalated_at": "2026-12-16T21:13:06.904Z",
+  "due": "2026-12-16T21:13:06.904Z",
+  "fired_at": "2026-12-16T21:13:07.005Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01VRZbDp47xbn6x9mtxfsAuX (tool-confirmation) on ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-84df1b8c2f5c --by <hand>. command: mkdir -p ~/ahpd-spike/work/turn-timing/scratch && cat > ~/ahpd-spike/work/turn-timing/scratch/profile.py <<'EOF'\nimport json,sys,collections\nfor f in sys.argv[1:]:\n    print(\"=====\",f.split('/')[-2][-",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
