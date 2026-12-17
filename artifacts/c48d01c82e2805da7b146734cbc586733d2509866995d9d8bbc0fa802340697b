@@ -1,0 +1,23 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 gate toolu_014we3aAfqEBJnwnAV3Be3Fz (tool-confirmation) turn 8dc2e7b3-64d9-45c8-af99-f1ed5afab767. opened 2026-12-17T10:43:06.399Z (1s ago). why uncovered: redirect outside workdir: /registry.json. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/amend-close/agent-mesh/mcp-servers/agent-mesh && python3 - <<'EOF'
+p='seats/README.md'; s=open(p).read()
+a="node dist/seat-host-cli.js wake      --registry <data>/registry.json --seat keel --close-unverified --token-file <host token>  # coordinator: close a failed wake forward\n"
+b=a+"node dist/seat-host-cli.js wake      --registry <data>/registry.json --seat keel --amend-close --items <id,id,...> --ref <ruling> --actor <who> --reason <why> --token-file <host token>  # coordinator (D-0152): close an over-delivered wake by amending its registration\n"
+assert s.count(a)==1; s=s.replace(a,b)
+tail="""In that case only an effect or the gate record failed. The registry then advances to the seat's state, and `lastReceiptRef.verified` is set to `false`. Anything else needs a person."""
+assert s.count(tail)==1
+s=s.replace(tail, tail+"""
+
+### Amendment-close (registration divergence, D-0152)
+
+A wake can fail only because its **registration** was wrong: the seat worked an item that reached its inbox without the runner registering it (SEATHOST-CLOSE-OVERDELIVERY: wren-keel-w0007 worked `[d01, w01]` against a registered `[w01]`). Its receipt then fails `items` and `digest-lines`, and close-unverified refuses it, as it should.
+
+`wake --amend-close --items <ids> --ref <ruling> --actor <who> --reason <why>` closes such a wake in three steps. Every refusal changes nothing.
+
+1. **Amend.** The registration is reconciled *to* the seat's evidenced work, never the reverse: `--items` must equal the seat receipt's `itemsProcessed` exactly, in order. `--ref`, `--actor` and `--reason` are mandatory and are checked before anything is read. The wake must be pending, with a filed, unverified, non-provisional receipt whose only failing checks are in the divergence class (`items`, `digest-lines`). Any other failing check (digest-hash, continuity, memory, an effect, `runner-observed`) keeps the ordinary path.
+2. **Re-check.** The full check suite re-runs against the amended item list, on the seat's files and the session as they are now. The seat's receipt and digest must still be what was filed. No check is waived, and any failure refuses.
+3. **Close.** The registry advances exactly as for a verified wake: `wakeCount`, `pendingWake: null`, and `lastReceiptRef` with `verified: true` and `amended: true`. The filed receipt gains a `close` block (`amendment-close/0`). The block holds the original and amended items, the ref, actor and reason, the prior receipt hash and failed checks, and the re-run checks. Every field of the receipt as first filed stays unchanged, including `runner.items` and `verified: false`. The receipt hash is recomputed over the body with the block, and the first-filed bytes are kept under `receipts/<seat>/superseded/`. The trace gets a `wake-amendment-closed` line and the journal gets a `wake-amendment-closed` op.""")
+open(p,'w').write(s)
+EOF
+git status --short
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 --gate toolu_014we3aAfqEBJnwnAV3Be3Fz (keyed ticket)
