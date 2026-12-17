@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2 gate toolu_012vsbfpxTgdZeyi3dvGeyUF (tool-confirmation) turn 29e3c2fc-f9f8-405d-a7e3-7a52a6195320. opened 2026-12-17T07:02:26.923Z (7s ago). why uncovered: command not in envelope: mdfind. exact gate text:\ncd ~/ahpd-spike/work/fix-d0126; mdfind -name rb_post.py 2>/dev/null | head; mdfind -name rb_gated.py 2>/dev/null | head; find ~ \\( -path ~/Library -prune \\) -o \\( -name rb_post.py -o -name rb_gated.py -o -name approval_check.py -o -name approval_tokens.py -o -name 'VM104-*' \\) -print 2>/dev/null | head -50\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2 --gate toolu_012vsbfpxTgdZeyi3dvGeyUF (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-5e6634594af1",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T07:02:26.923Z",
+  "due": "2026-12-17T07:02:33.935Z",
+  "fired_at": "2026-12-17T07:02:33.936Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_012vsbfpxTgdZeyi3dvGeyUF",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "29e3c2fc-f9f8-405d-a7e3-7a52a6195320"
+  },
+  "question": "Answer this uncovered gate? toolu_012vsbfpxTgdZeyi3dvGeyUF",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2 --gate toolu_012vsbfpxTgdZeyi3dvGeyUF"
+    }
+  ]
+}
