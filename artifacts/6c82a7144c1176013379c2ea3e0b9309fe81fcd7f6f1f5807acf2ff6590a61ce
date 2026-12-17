@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-bf3e3dbd9296",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01QFyQfAPhCBrgzaLhS143Qp",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6afea647-bc1c-4c7e-93ae-2049914b5469"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: Merge",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "git status --short | grep -v '^[MA] ' ; git commit -q -F - <<'EOF'\nMerge branch 'build/tv22-fix-round' (F-TV-22 fix round) onto main with the F-TV-14 panel control\n\nUnion resolution: api.py docstring and build_snapshot keep tv14's\ncapabilities/actions/control keys and tv22's transport/functions/\nmotion_window_s; collectors.py open-gate entries and gate events carry\nboth tv14's class/command_hash and tv22's answerer_class. The tv15\ngate-contract fixture is regenerated via tv15_docs.write_fixture() on the\nmerged tree (identical to git's auto-merge).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --format='%H %P' -1; cd .. && for r in 50d2912 bc0f7c8 184ff4b HEAD; do sh count.sh $r; done",
+  "gate_text_truncated": false,
+  "command_shape": "git status --short | grep -v '^[MA] ' ; git commit -q -F - <<'EOF'\nMerge branch 'build/tv22-fix-round' (F-TV-22 fix round) onto main with the F-TV-14 panel control\n\nUnion resolution: api.py docstring and build_snapshot keep tv14's\ncapabilities/actions/control keys and tv22's transport/functions/\nmotion_window_s; collectors.py open-gate entries and gate events carry\nboth tv14's class/command_hash and tv22's answerer_class. The tv15\ngate-contract fixture is regenerated via tv15_docs.write_fixture() on the\nmerged tree (identical to git's auto-merge).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --format='%H %P' -1; cd .. && for r in 50d2912 bc0f7c8 184ff4b HEAD; do sh count.sh $r; done",
+  "escalated_at": "2026-12-17T00:18:23.689Z",
+  "due": "2026-12-17T00:18:25.420Z",
+  "fired_at": "2026-12-17T00:18:25.422Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a gate toolu_01QFyQfAPhCBrgzaLhS143Qp (tool-confirmation) turn 6afea647-bc1c-4c7e-93ae-2049914b5469. opened 2026-12-17T00:18:23.689Z (1s ago). why uncovered: command not in envelope: Merge. exact gate text:\ngit status --short | grep -v '^[MA] ' ; git commit -q -F - <<'EOF'\nMerge branch 'build/tv22-fix-round' (F-TV-22 fix round) onto main with the F-TV-14 panel control\n\nUnion resolution: api.py docstring and build_snapshot keep tv14's\ncapabilities/actions/control keys and tv22's transport/functions/\nmotion_window_s; collectors.py open-gate entries and gate events carry\nboth tv14's class/command_hash and tv22's answerer_class. The tv15\ngate-contract fixture is regenerated via tv15_docs.write_fixture() on the\nmerged tree (identical to git's auto-merge).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --format='%H %P' -1; cd .. && for r in 50d2912 bc0f7c8 184ff4b HEAD; do sh count.sh $r; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a --gate toolu_01QFyQfAPhCBrgzaLhS143Qp (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01QFyQfAPhCBrgzaLhS143Qp",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a --gate toolu_01QFyQfAPhCBrgzaLhS143Qp"
+    }
+  ]
+}
