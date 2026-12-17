@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-086f97e71a56",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+    "turnId": "f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4",
+    "gateId": "toolu_01MqKetLtKHJRYLTba4BgZhZ",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/b1b-follow/cli && export PATH=/opt/homebrew/bin:$PATH && sed -i '' 's|^import { acquireLock, assertHeartbeatFree, ATTEND_ACTIONS_FILE, commandShapeOf, EXCLUDED_KINDS, isHumanTicketed,|import { acquireLock, assertHeartbeatFree, ATTEND_ACTIONS_FILE, commandShapeOf, EXCLUDED_KINDS, FollowInbox, isHumanTicketed,|' src/cli.ts && sed -i '' '/^import { acquireLock, assertHeartbeatFree/a\\\nimport { runRootFollower, type FollowConnection } from \"./attend-follow.js\";\n' src/cli.ts && np",
+  "escalated_at": "2026-12-17T09:06:44.131Z",
+  "due": "2026-12-17T09:11:44.131Z",
+  "fired_at": "2026-12-17T09:11:44.132Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01MqKetLtKHJRYLTba4BgZhZ (tool-confirmation) on ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 turn f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-086f97e71a56 --by <hand>. command: cd ~/ahpd-spike/work/b1b-follow/cli && export PATH=/opt/homebrew/bin:$PATH && sed -i '' 's|^import { acquireLock, assertHeartbeatFree, ATTEND_ACTIONS_FILE, commandShapeOf, EXCLUDED_KINDS, isHumanTicke",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
