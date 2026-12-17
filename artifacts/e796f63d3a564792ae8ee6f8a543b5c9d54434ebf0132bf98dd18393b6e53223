@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-db5407622528",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01VwALmprt4dyubxrfZa2fto",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/g1/evidence",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g1/evidence; awk '$1>\"22:08:18\" && $1<=\"22:08:25\"' item5a-events.txt | grep -v \"network \\|attach\" | cut -c1-230; echo ----; awk '$1>=\"22:53:30\" && $1<=\"22:53:46\"' item5a-events.txt | grep -v \"network \\|attach\" | cut -c1-230",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g1/evidence; awk '$1>\"22:08:18\" && $1<=\"22:08:25\"' item5a-events.txt | grep -v \"network \\|attach\" | cut -c1-230; echo ----; awk '$1>=\"22:53:30\" && $1<=\"22:53:46\"' item5a-events.txt | grep -v \"network \\|attach\" | cut -c1-230",
+  "escalated_at": "2026-12-17T00:19:48.837Z",
+  "due": "2026-12-17T00:19:55.233Z",
+  "fired_at": "2026-12-17T00:19:55.235Z",
+  "age_s": 6,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01VwALmprt4dyubxrfZa2fto (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-17T00:19:48.837Z (6s ago). why uncovered: path outside workdir: ~/ahpd-spike/g1/evidence. exact gate text:\ncd ~/ahpd-spike/g1/evidence; awk '$1>\"22:08:18\" && $1<=\"22:08:25\"' item5a-events.txt | grep -v \"network \\|attach\" | cut -c1-230; echo ----; awk '$1>=\"22:53:30\" && $1<=\"22:53:46\"' item5a-events.txt | grep -v \"network \\|attach\" | cut -c1-230\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01VwALmprt4dyubxrfZa2fto (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
