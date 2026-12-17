@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-f1ea35c761f7",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b",
+    "gateId": "toolu_01X9vUmfBEDvDWG8zLu5V9Tk",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/.npm/_npx/303bee86304614f6/node_modules/ahp-devtunnel-cli 2>/dev/null && ls; grep -rhoE \"approve[^;]{0,160}\" --include=*.js . 2>/dev/null | grep -i \"reason\\|message\\|steer\\|feedback\" | head -8; grep -rhoE \"option[\\\"']?: ?[\\\"'](skip|deny|allow-once)[^;]{0,80}\" --include=*.js . | sort | uniq -c | head",
+  "escalated_at": "2026-12-17T15:25:07.852Z",
+  "due": "2026-12-17T15:30:07.852Z",
+  "fired_at": "2026-12-17T15:30:07.854Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01X9vUmfBEDvDWG8zLu5V9Tk (tool-confirmation) on ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-f1ea35c761f7 --by <hand>. command: cd ~/.npm/_npx/303bee86304614f6/node_modules/ahp-devtunnel-cli 2>/dev/null && ls; grep -rhoE \"approve[^;]{0,160}\" --include=*.js . 2>/dev/null | grep -i \"reason\\|message\\|steer\\|feedback\" | head -8; g",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
