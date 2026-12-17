@@ -1,0 +1,10 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 gate toolu_01WXfT7L5FpC9nAkP2zdDTeV (tool-confirmation) turn bdc82845-9c51-4d67-b0b2-7be546f6549a. opened 2026-12-17T00:24:02.847Z (1s ago). why uncovered: path outside workdir: /tmp. exact gate text:
+cd /tmp && python3 -I -c '
+import sqlite3
+c=sqlite3.connect("file:/Users/tylermorita/workspace/build-driver/effects.sqlite?mode=ro",uri=True)
+for t, in c.execute("select name from sqlite_master where type=\"table\""):
+  cols=[r[1] for r in c.execute(f"pragma table_info({t})")]
+  print(t, cols)
+  for r in c.execute(f"select * from {t}"): print("  ", [str(x)[:50] for x in r])
+'
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_01WXfT7L5FpC9nAkP2zdDTeV (keyed ticket)
