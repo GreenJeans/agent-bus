@@ -1,0 +1,20 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 gate toolu_01L32BSXP1UXxP6aNcXr7Hon (tool-confirmation) turn c8191e61-b2b1-4950-b73a-44af537aece1. opened 2026-12-17T14:10:25.667Z (1s ago). why uncovered: command not in envelope: def. exact gate text:
+git -C agent-mesh log --oneline -3 && python3 - <<'EOF'
+p='DONE-ROOM-BUDGET.md'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1, a
+    s=s.replace(a,b)
+rep("- **Head:** `443335f9563adf19b05d847eb8cc7165e6b568c3`, two commits: `4d687b0` (the build) and `443335f` (reads a pre-timing record's manifest from beside the record; see the staged-snapshot section).",
+"- **Head:** `4d687b083178fe8f8b79f52ea4f6582e3fab8cc1`, one commit.")
+rep(", rerun at head `443335f` with the same result. `npm run lint` is clean.", ". `npm run lint` is clean.")
+start=s.index("## Rerun on the staged snapshot (coordinator supplement)")
+end=s.index("## Other evidence (`evidence/`)")
+staged=s[start:end]
+s=s[:start]+s[end:]
+open(p,'w').write(s)
+open('/tmp/staged-section.md','w').write(staged)
+EOF
+grep -c "443335f" DONE-ROOM-BUDGET.md; tail -5 DONE-ROOM-BUDGET.md
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_01L32BSXP1UXxP6aNcXr7Hon (keyed ticket)
