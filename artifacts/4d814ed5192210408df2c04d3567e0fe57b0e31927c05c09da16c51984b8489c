@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-cf58135ba4d9",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_012VTaAuTV4RpCzSzJAL4gft",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "7ba0f533-dcb2-4682-bc16-edb7650eab65"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /Users/tylermorita/ahpd-spike/work/convene-records",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/convene-records; python3 - <<'E'\nimport json\nfor r in ['obsleg','rubric']:\n    d=json.load(open(f'room-20261216-{r}-01/convene-record.json'))\n    print(r,list(d.keys()))\n    print(json.dumps(d.get('timing'),indent=0)[:2500])\n    print('turns',json.dumps(d['turns'])[:1500])\n    print('roster_events',json.dumps(d.get('roster_events'))[:800])\n    for k in ('outcome','closed_at','outcome_ref','outcome_corrections'):\n        print(k,json.dumps(d.get(k))[:600])\nE\nls room-20261216-rubric-01 room-20261216-rubric-01/turns room-20261216-obsleg-01/seat-data/receipts/*",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/convene-records; python3 - <<'E'\nimport json\nfor r in ['obsleg','rubric']:\n    d=json.load(open(f'room-20261216-{r}-01/convene-record.json'))\n    print(r,list(d.keys()))\n    print(json.dumps(d.get('timing'),indent=0)[:2500])\n    print('turns',json.dumps(d['turns'])[:1500])\n    print('roster_events',json.dumps(d.get('roster_events'))[:800])\n    for k in ('outcome','closed_at','outcome_ref','outcome_corrections'):\n        print(k,json.dumps(d.get(k))[:600])\nE\nls room-20261216-rubric-01 room-20261216-rubric-01/turns room-20261216-obsleg-01/seat-data/receipts/*",
+  "escalated_at": "2026-12-17T10:16:41.461Z",
+  "due": "2026-12-17T10:16:43.251Z",
+  "fired_at": "2026-12-17T10:16:43.252Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 gate toolu_012VTaAuTV4RpCzSzJAL4gft (tool-confirmation) turn 7ba0f533-dcb2-4682-bc16-edb7650eab65. opened 2026-12-17T10:16:41.461Z (1s ago). why uncovered: path outside workdir: /Users/tylermorita/ahpd-spike/work/convene-records. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/convene-records; python3 - <<'E'\nimport json\nfor r in ['obsleg','rubric']:\n    d=json.load(open(f'room-20261216-{r}-01/convene-record.json'))\n    print(r,list(d.keys()))\n    print(json.dumps(d.get('timing'),indent=0)[:2500])\n    print('turns',json.dumps(d['turns'])[:1500])\n    print('roster_events',json.dumps(d.get('roster_events'))[:800])\n    for k in ('outcome','closed_at','outcome_ref','outcome_corrections'):\n        print(k,json.dumps(d.get(k))[:600])\nE\nls room-20261216-rubric-01 room-20261216-rubric-01/turns room-20261216-obsleg-01/seat-data/receipts/*\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 --gate toolu_012VTaAuTV4RpCzSzJAL4gft (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
