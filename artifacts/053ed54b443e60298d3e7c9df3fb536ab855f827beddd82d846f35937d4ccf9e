@@ -1,0 +1,59 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b gate toolu_01KGQy9BEZNzEB11rbcCRBs8 (tool-confirmation) turn 45d18783-a8e3-4483-bb91-dbf26b6b48f0. opened 2026-12-17T09:34:33.225Z (1s ago). why uncovered: command substitution. exact gate text:
+cat > /Users/tylermorita/ahpd-spike/work/d0092-r2/DONE-D0092-R3.md <<'EOF'
+COMPLETE
+
+# DONE — D-0092 R3 fix round (items B + C), 2026-12-17
+
+Item A (surface sync) is the coordinator's VM lane and was not touched.
+Searches and edits stayed inside the packet dir and this workdir.
+
+## Item B — PACKET.md stale quote
+
+The stale quote was where the verdict implied: PACKET.md:15. It was the only line containing `51922274` or `22,933`.
+
+Refreshed line (PACKET.md:15):
+
+    edited file 409 lines / 22,932 B, sha256 4e0d22414f75eaff52588d30a21c0ae436d2c454369806b3ac2cdad8ce0011cc)
+
+Before: `edited file 409 lines / 22,933 B, sha256 51922274…)`.
+Backup: `PACKET.md.bak-20261217-d0092r3`. The diff is that one line only.
+The live remainder file is 409 L / 22,932 B, sha256 `4e0d22414f75eaff52588d30a21c0ae436d2c454369806b3ac2cdad8ce0011cc` (matches the SHA256SUMS entry).
+
+## Item C — staged Reed verdict
+
+The workdir copy `D0080-VERIFY-VERDICT.md` was checked before copying: sha256
+`ab38ba587f7f8323d00e86b91069a97db15fe8830d29fdcdd3c69b513c7a9558`, matching the coordinator's pin.
+It was copied unchanged into the packet dir. As it sits in the packet:
+
+    ab38ba587f7f8323d00e86b91069a97db15fe8830d29fdcdd3c69b513c7a9558  D0080-VERIFY-VERDICT.md
+
+The OA4 extract was not edited, so its "(staged in this packet)" line is now true.
+
+## SHA256SUMS (final state, covers B + C)
+
+Regenerated once after both changes. Backup: `SHA256SUMS.txt.bak-20261217-d0092r3`.
+It lists all files in the packet dir except itself (14 entries), including the `.bak` files and `VERDICT-DELTA-R2.md`.
+`shasum -a 256 -c SHA256SUMS.txt`:
+
+    D0080-REMAINDER-2026-12-15.md: OK
+    D0080-REMAINDER-2026-12-15.md.bak-20261216-d0092r2: OK
+    D0080-REMAINDER-2026-12-15.md.bak-20261216-d0092r2fix: OK
+    D0080-VERIFY-VERDICT.md: OK
+    D0092-DELTA-REVERIFY-VERDICT.md: OK
+    DP8-GROK-PROVISIONING-2026-12-15.md: OK
+    OA2-LEDGER-EXTRACT-2026-12-16.md: OK
+    OA4-INCIDENTS-EXTRACT-2026-12-16.md: OK
+    OA4-INCIDENTS-EXTRACT-2026-12-16.md.bak-20261216-d0092r2fix: OK
+    PACKET.md: OK
+    PACKET.md.bak-20261217-d0092r3: OK
+    SHA256SUMS.txt.bak-20261216-d0092r2fix: OK
+    SHA256SUMS.txt.bak-20261217-d0092r3: OK
+    VERDICT-DELTA-R2.md: OK
+
+## Bounds
+
+Packet files changed: PACKET.md (line 15), D0080-VERIFY-VERDICT.md (added), SHA256SUMS.txt (regenerated), plus the two new `.bak-20261217-d0092r3` backups. No other packet file was modified.
+No content edits; the remainder doc and the OA4 extract are unchanged this round.
+EOF
+head -1 /Users/tylermorita/ahpd-spike/work/d0092-r2/DONE-D0092-R3.md
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b --gate toolu_01KGQy9BEZNzEB11rbcCRBs8 (keyed ticket)
