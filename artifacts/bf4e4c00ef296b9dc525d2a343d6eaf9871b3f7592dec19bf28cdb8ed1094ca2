@@ -1,0 +1,36 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_019UJ7pVbfCW1GvANpc1rBTD (tool-confirmation) on ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 turn f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-c35d172b364c --by <hand>. command: cd ~/ahpd-spike/work/b1b-follow/cli && export PATH=/opt/homebrew/bin:$PATH && npm test > ../scratch/step2-full.txt 2>&1; grep -E \"^\u2139 (tests|pass|fail|skipped)\" ../scratch/step2-full.txt ../scratch/bas",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gx-c35d172b364c",
+  "effect": "card",
+  "exception_type": "gate",
+  "escalated_at": "2026-12-17T10:29:15.794Z",
+  "due": "2026-12-17T10:59:15.794Z",
+  "fired_at": "2026-12-17T10:59:15.796Z",
+  "ack": null,
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+    "turnId": "f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4",
+    "gateId": "toolu_019UJ7pVbfCW1GvANpc1rBTD",
+    "kind": "tool-confirmation"
+  },
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-c35d172b364c --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6"
+    }
+  ]
+}
