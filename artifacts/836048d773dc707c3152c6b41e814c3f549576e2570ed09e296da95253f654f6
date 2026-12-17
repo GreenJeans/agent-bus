@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-c50b2cf15a25",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_0127Sz15YuSyMcLXV3AMradA",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4fa41a8-655a-4d1a-9b97-1a4d5e835719"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~ && shasum -a 256 ahpd-spike/work/convene-records/room-20261216-rubric-01/convene-record.json ahpd-spike/work/convene-records/room-20261216-rubric-01/instantiation-manifest.json \"Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl\" ahpd-spike/claude-config/projects/*rubric-01*/*.jsonl ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work/e98e9438-*.jsonl ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work/9d9b7231-*.jsonl 2>&1 | sed 's|ahpd-spike/claude-config/projects/||' | awk '{print substr($1,1,16), $2, $3, $4}'; git -C ~/ahpd-spike/work/convene-records/room-20261216-rubric-01/packets status --short | head -3",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~ && shasum -a 256 ahpd-spike/work/convene-records/room-20261216-rubric-01/convene-record.json ahpd-spike/work/convene-records/room-20261216-rubric-01/instantiation-manifest.json \"Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl\" ahpd-spike/claude-config/projects/*rubric-01*/*.jsonl ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work/e98e9438-*.jsonl ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work/9d9b7231-*.jsonl 2>&1 | sed 's|ahpd-spike/claude-config/projects/||' | awk '{print substr($1,1,16), $2, $3, $4}'; git -C ~/ahpd-spike/work/convene-records/room-20261216-rubric-01/packets status --short | head -3",
+  "escalated_at": "2026-12-16T21:59:32.102Z",
+  "due": "2026-12-16T21:59:33.998Z",
+  "fired_at": "2026-12-16T21:59:33.999Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 gate toolu_0127Sz15YuSyMcLXV3AMradA (tool-confirmation) turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. opened 2026-12-16T21:59:32.102Z (1s ago). why uncovered: path outside workdir: ~. exact gate text:\ncd ~ && shasum -a 256 ahpd-spike/work/convene-records/room-20261216-rubric-01/convene-record.json ahpd-spike/work/convene-records/room-20261216-rubric-01/instantiation-manifest.json \"Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl\" ahpd-spike/claude-config/projects/*rubric-01*/*.jsonl ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work/e98e9438-*.jsonl ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work/9d9b7231-*.jsonl 2>&1 | sed 's|ahpd-spike/claude-config/projects/||' | awk '{print substr($1,1,16), $2, $3, $4}'; git -C ~/ahpd-spike/work/convene-records/room-20261216-rubric-01/packets status --short | head -3\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 --gate toolu_0127Sz15YuSyMcLXV3AMradA (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
