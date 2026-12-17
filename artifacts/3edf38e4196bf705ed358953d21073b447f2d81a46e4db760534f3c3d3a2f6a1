@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-ea093042da86",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_011LjhJAQ17LpKJTCcWMxNgt",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6a43a196-fa49-48a7-bc46-8fe8dcc24d63"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike && find . -name convene-record.json -not -path '*/node_modules/*' 2>/dev/null | grep -v '/tests/' | sed 's|/[^/]*/convene-record.json||' | sort | uniq -c | sort -rn | head -30",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike && find . -name convene-record.json -not -path '*/node_modules/*' 2>/dev/null | grep -v '/tests/' | sed 's|/[^/]*/convene-record.json||' | sort | uniq -c | sort -rn | head -30",
+  "escalated_at": "2026-12-17T07:39:14.629Z",
+  "due": "2026-12-17T07:39:16.767Z",
+  "fired_at": "2026-12-17T07:39:16.768Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a gate toolu_011LjhJAQ17LpKJTCcWMxNgt (tool-confirmation) turn 6a43a196-fa49-48a7-bc46-8fe8dcc24d63. opened 2026-12-17T07:39:14.629Z (2s ago). why uncovered: path outside workdir: ~/ahpd-spike. exact gate text:\ncd ~/ahpd-spike && find . -name convene-record.json -not -path '*/node_modules/*' 2>/dev/null | grep -v '/tests/' | sed 's|/[^/]*/convene-record.json||' | sort | uniq -c | sort -rn | head -30\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a --gate toolu_011LjhJAQ17LpKJTCcWMxNgt (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
