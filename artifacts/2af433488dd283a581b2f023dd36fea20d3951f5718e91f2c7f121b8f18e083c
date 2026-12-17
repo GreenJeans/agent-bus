@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-1069f8ef371e",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01HvarQ3MJ6xMPh6kT8rfhp6",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bdc82845-9c51-4d67-b0b2-7be546f6549a"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "git branch -r | sed 's/^ *//' | while read b; do [ \"$b\" = \"github/HEAD -> github/main\" ] && continue; h=$(git rev-parse --short \"$b\"); m=$(git merge-base --is-ancestor \"$b\" github/main && echo MERGED || echo notmerged); d=$(git log -1 --format=%cI \"$b\"); echo \"$b $h $m $d\"; done",
+  "gate_text_truncated": false,
+  "command_shape": "git branch -r | sed 's/^ *//' | while read b; do [ \"$b\" = \"github/HEAD -> github/main\" ] && continue; h=$(git rev-parse --short \"$b\"); m=$(git merge-base --is-ancestor \"$b\" github/main && echo MERGED || echo notmerged); d=$(git log -1 --format=%cI \"$b\"); echo \"$b $h $m $d\"; done",
+  "escalated_at": "2026-12-16T23:41:41.728Z",
+  "due": "2026-12-16T23:41:43.232Z",
+  "fired_at": "2026-12-16T23:41:43.235Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 gate toolu_01HvarQ3MJ6xMPh6kT8rfhp6 (tool-confirmation) turn bdc82845-9c51-4d67-b0b2-7be546f6549a. opened 2026-12-16T23:41:41.728Z (1s ago). why uncovered: command substitution. exact gate text:\ngit branch -r | sed 's/^ *//' | while read b; do [ \"$b\" = \"github/HEAD -> github/main\" ] && continue; h=$(git rev-parse --short \"$b\"); m=$(git merge-base --is-ancestor \"$b\" github/main && echo MERGED || echo notmerged); d=$(git log -1 --format=%cI \"$b\"); echo \"$b $h $m $d\"; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_01HvarQ3MJ6xMPh6kT8rfhp6 (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
