@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-b4d24a798304",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01JogXSn9ZGa3MhVH9ebwZK5",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bdc82845-9c51-4d67-b0b2-7be546f6549a"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/workspace/build-driver",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/workspace/build-driver && python3 -I -c '\nimport json\nd=json.load(open(\"runs/build-bf3057cd28601e4fdd8e8386/intake.json\")); print(list(d.keys())); print(json.dumps(d)[:1500])'; echo; tail -c 3000 trace.jsonl; echo; wc -l trace.jsonl; head -c 600 trace.jsonl",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/workspace/build-driver && python3 -I -c '\nimport json\nd=json.load(open(\"runs/build-bf3057cd28601e4fdd8e8386/intake.json\")); print(list(d.keys())); print(json.dumps(d)[:1500])'; echo; tail -c 3000 trace.jsonl; echo; wc -l trace.jsonl; head -c 600 trace.jsonl",
+  "escalated_at": "2026-12-16T23:55:30.561Z",
+  "due": "2026-12-16T23:55:32.334Z",
+  "fired_at": "2026-12-16T23:55:32.336Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 gate toolu_01JogXSn9ZGa3MhVH9ebwZK5 (tool-confirmation) turn bdc82845-9c51-4d67-b0b2-7be546f6549a. opened 2026-12-16T23:55:30.561Z (1s ago). why uncovered: path outside workdir: ~/workspace/build-driver. exact gate text:\ncd ~/workspace/build-driver && python3 -I -c '\nimport json\nd=json.load(open(\"runs/build-bf3057cd28601e4fdd8e8386/intake.json\")); print(list(d.keys())); print(json.dumps(d)[:1500])'; echo; tail -c 3000 trace.jsonl; echo; wc -l trace.jsonl; head -c 600 trace.jsonl\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_01JogXSn9ZGa3MhVH9ebwZK5 (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
