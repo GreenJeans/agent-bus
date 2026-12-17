@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-88fa8c3d2ef6",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+    "turnId": "c8ac9660-4a22-4908-a4ff-7d38705f3a67",
+    "gateId": "toolu_01BBu3NWJ1HXsEiNkT316J1C",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "{\n  \"file_path\": \"/tmp/f28-tools/ledger_rows.py\",\n  \"content\": \"import json\\nimport sys\\n\\nd = json.load(sys.stdin)\\nprint(\\\"check16_recorded\\\", d[\\\"check16_recorded\\\"], d[\\\"check16_probe_artifact\\\"])\\nfor c in d[\\\"checks\\\"]:\\n    if c[\\\"id\\\"] == \\\"CHECK 16\\\":\\n        print(c)\\nfor r in d[\\\"rows\\\"] + d[\\\"branches\\\"]:\\n    m = r[\\\"hosts\\\"][\\\"muse\\\"]\\n    cc = r[\\\"hosts\\\"][\\\"claude-code\\\"]\\n    owner = str(m.get(\\\"owner\\\", \\\"\\\"))[:100]\\n    print(\\\"%-28s cc=%-8s muse=%-8s owner=%s\\\" % (r[\\\"id\\\"],",
+  "escalated_at": "2026-12-17T02:34:53.170Z",
+  "due": "2026-12-17T02:34:53.170Z",
+  "fired_at": "2026-12-17T02:34:53.301Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01BBu3NWJ1HXsEiNkT316J1C (tool-confirmation) on ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f turn c8ac9660-4a22-4908-a4ff-7d38705f3a67. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-88fa8c3d2ef6 --by <hand>. command: {\n  \"file_path\": \"/tmp/f28-tools/ledger_rows.py\",\n  \"content\": \"import json\\nimport sys\\n\\nd = json.load(sys.stdin)\\nprint(\\\"check16_recorded\\\", d[\\\"check16_recorded\\\"], d[\\\"check16_probe_artifact\\\"])",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
