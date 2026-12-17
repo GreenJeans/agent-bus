@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-1c612a86384b",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e",
+    "turnId": "09172c4c-25b4-4a46-893a-a09dde20c530",
+    "gateId": "toolu_0139b7RLzi1FWME9frbB1wyC",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "diff <(git diff 22a7232 7bc2c8a -- mcp-servers/agent-mesh/tests tests | grep -E '^-[^-]' | sort) <(git diff b80c2b2 cc3180d -- mcp-servers/agent-mesh/tests tests | grep -E '^-[^-]' | sort) && echo IDENTICAL; git diff 22a7232 7bc2c8a --stat -- mcp-servers/agent-mesh/tests tests; git diff cc3180d --stat; git status --short | head",
+  "escalated_at": "2026-12-17T01:11:14.551Z",
+  "due": "2026-12-17T01:11:14.551Z",
+  "fired_at": "2026-12-17T01:11:14.672Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_0139b7RLzi1FWME9frbB1wyC (tool-confirmation) on ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e turn 09172c4c-25b4-4a46-893a-a09dde20c530. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-1c612a86384b --by <hand>. command: diff <(git diff 22a7232 7bc2c8a -- mcp-servers/agent-mesh/tests tests | grep -E '^-[^-]' | sort) <(git diff b80c2b2 cc3180d -- mcp-servers/agent-mesh/tests tests | grep -E '^-[^-]' | sort) && echo IDE",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
