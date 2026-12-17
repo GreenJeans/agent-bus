@@ -1,0 +1,9 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9 gate toolu_01HvkNqPfAh9soKwD71Jt2Ev (tool-confirmation) turn cac4da13-ebc0-4abc-9506-c7504724b194. opened 2026-12-17T15:33:32.902Z (2s ago). why uncovered: forbidden: ssh. exact gate text:
+cd ~/ahpd-spike/work/w0290-q8a/agent-mesh && git add -A mcp-servers/agent-mesh/scripts mcp-servers/agent-mesh/tests/dependency-direction.test.mjs mcp-servers/agent-mesh/package.json && git status --short && git commit -q -m "W-0290 Q8-a: dependency-direction gate (core must not import machinery) + planted-input test
+
+Static TS-API check (scripts/dependency-direction-check.mjs, partition in
+dependency-direction.config.mjs), npm run check:deps, wired into server pretest.
+Planted-input test: tests/dependency-direction.test.mjs.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>" && GIT_SSH_COMMAND="ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes" git -c core.sshCommand= push origin build/w0290-q8a 2>&1 | tail -3; GIT_SSH_COMMAND="ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes" git -c core.sshCommand= ls-remote origin build/w0290-q8a; git rev-parse HEAD
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9 --gate toolu_01HvkNqPfAh9soKwD71Jt2Ev (keyed ticket)
