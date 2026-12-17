@@ -1,0 +1,21 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01UjU2wGCksNEQ5U6EsirwsP (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T21:34:04.953Z (1s ago). why uncovered: path outside workdir: /ahpd-spike/g1. exact gate text:
+G=~/ahpd-spike/g1; cd $G
+cat > run-daemon-g1.sh <<'EOF'
+#!/bin/zsh
+# G1 ISOLATED ahpd 0.17.0 instance. Port 9193. Never 9191 / ~/ahpd-spike/xdg.
+G=/Users/tylermorita/ahpd-spike/g1
+cd $G || exit 1
+export XDG_CONFIG_HOME=$G/xdg
+export CLAUDE_CONFIG_DIR=$G/claude-config
+export HOME=$G/home
+export DOCKER_CONFIG=/Users/tylermorita/.docker
+export PATH=/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin
+export NO_UPDATE_NOTIFIER=1
+exec /opt/homebrew/bin/node $G/node_modules/@ahpd/server/dist/main.js --host 127.0.0.1 --port 9193 \
+  --connection-token-file $G/token.txt \
+  --path $G/work --no-update-check "$@"
+EOF
+chmod 700 run-daemon-g1.sh
+for f in ahp.mjs say.mjs gsay.mjs chats.mjs; do sed -e 's#ahpd-spike/g0#ahpd-spike/g1#g' -e 's/9192/9193/g' -e 's/G0/G1/g' -e "s/'g0-/'g1-/g" -e 's/`g0-/`g1-/g' ~/ahpd-spike/g0/probe/$f > probe/$f; done
+grep -n "9193\|g1" probe/ahp.mjs | head; grep -c g0 probe/*.mjs
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01UjU2wGCksNEQ5U6EsirwsP (keyed ticket)
