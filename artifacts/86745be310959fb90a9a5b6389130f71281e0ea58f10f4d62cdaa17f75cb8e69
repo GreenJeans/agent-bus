@@ -1,0 +1,54 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gx-57e0f584019d",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a",
+    "turnId": "eed740e7-5aec-44cd-9d90-1e409ae7d8ee",
+    "gateId": "toolu_01RwFn9UDyBgJXG1WAT2o1PN",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/fix-d0082 && M=~/workspace/lane-trials/trial3/t3-26b; P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123\nfor tag in current ws3bak; do H=$PWD/runs/home-$tag; for f in $M/*.py; do b=$(basename $f); [ $b = coordinator-board.py ] && continue; cp -p $f $H/workspace/coordinator-board/; done; done\ncp $P/test_c123_coverage.py runs/test_c123_coverage.py\nshasum -a 256 $P/test_c123_coverage.py runs/test_c123_coverage.py\nfor tag in current ",
+  "escalated_at": "2026-12-17T09:37:03.531Z",
+  "due": "2026-12-17T10:07:03.531Z",
+  "fired_at": "2026-12-17T10:07:03.533Z",
+  "age_s": 1800,
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_01RwFn9UDyBgJXG1WAT2o1PN (tool-confirmation) on ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a turn eed740e7-5aec-44cd-9d90-1e409ae7d8ee. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-57e0f584019d --by <hand>. command: cd ~/ahpd-spike/work/fix-d0082 && M=~/workspace/lane-trials/trial3/t3-26b; P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123\nfor tag in current ws3bak; d",
+  "ack": null,
+  "surface": "MAIN CHAT",
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-57e0f584019d --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a"
+    }
+  ]
+}
