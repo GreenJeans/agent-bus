@@ -1,0 +1,60 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 gate toolu_01XDUF9k8rLWTLRXv1ewJPQt (tool-confirmation) turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. opened 2026-12-17T10:05:13.099Z (1s ago). why uncovered: exec path outside workdir: /**. exact gate text:
+python3 - <<'EOF'
+p='src/room-tripwire.ts'
+s=open(p).read()
+a="""  /** fired only: the new motion instant that ended the episode is in `detail.motion_at` for rearmed */
+  detail"""
+assert s.count(a)==1
+s=s.replace(a,"""  /** fired: {budget_deadline, past_deadline} from the record's budget block (reported, never acted on). rearmed: {motion_at,
+   *  motion_source, fired_at} — the motion that ended the episode */
+  detail""")
+open(p,'w').write(s)
+p='src/room-advance.ts'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1, a
+    s=s.replace(a,b)
+rep("""// The send goes to the lane host named""","""// The no-motion tripwire (room-tripwire.ts) rides the same loop: after every pass (run and once) it checks every live room under the
+// records root — spec or not — and appends to <state-dir>/room-tripwire.jsonl when a room owing a turn has had no motion for > 600 s,
+// once per episode. It is isolated from advancement: it reads records, writes only its own log/state, and its failure is logged, never
+// fatal to the pass.
+//
+// The send goes to the lane host named""")
+rep("""import { redact } from './discovery.js';
+""","""import { redact } from './discovery.js';
+import { tripwireCheck, tripwireLogPath, type TripwireEvent } from './room-tripwire.js';
+""")
+rep("""      try {
+        await advancePass(o);
+      } catch (e) {
+        o.log?.(`pass failed: ${(e as Error).message}`);
+      }
+""","""      try {
+        await advancePass(o);
+      } catch (e) {
+        o.log?.(`pass failed: ${(e as Error).message}`);
+      }
+      guardPass(o);
+""")
+rep("""/** Stops the running watcher:""","""/** The tripwire check after a pass: never throws into the advancement loop. */
+export function guardPass(o: AdvanceDeps): TripwireEvent[] {
+  try {
+    const ev = tripwireCheck({ recordsRoot: o.recordsRoot, stateDir: o.stateDir, ...(o.now ? { now: o.now } : {}) });
+    for (const e of ev) o.log?.(`tripwire ${e.event}: ${e.corr} (last motion ${e.last_motion_at}, ${e.owed.length} owed) -> ${tripwireLogPath(o.stateDir)}`);
+    return ev;
+  } catch (e) {
+    o.log?.(`tripwire check failed: ${(e as Error).message}`);
+    return [];
+  }
+}
+
+/** Stops the running watcher:""")
+rep("""      const passes = await advancePass({ recordsRoot, stateDir, send, stamp, log });
+      out({ ok: true, verb, rooms: passes });""","""      const passes = await advancePass({ recordsRoot, stateDir, send, stamp, log });
+      const tripwire = guardPass({ recordsRoot, stateDir, send, stamp, log });
+      out({ ok: true, verb, rooms: passes, tripwire: { log: tripwireLogPath(stateDir), events: tripwire } });""")
+open(p,'w').write(s)
+EOF
+export PATH=/opt/homebrew/bin:$PATH; npx tsc -b && echo ok && npx eslint src/room-budget.ts src/room-tripwire.ts src/room-advance.ts src/room-cli.ts src/room-instantiate.ts
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_01XDUF9k8rLWTLRXv1ewJPQt (keyed ticket)
