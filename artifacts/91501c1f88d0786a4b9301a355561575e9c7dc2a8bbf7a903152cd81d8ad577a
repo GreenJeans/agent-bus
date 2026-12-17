@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-23aa5d4c7c6b",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "turnId": "1a7eaf40-d6a4-480a-98ed-507a105ff82d",
+    "gateId": "toolu_0143vcPm1wLHi1UFUwtfmCUB",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv24-fix/agent-mesh && git add traceview/tests/test_tv24_held_premise.py && git commit -q -F - <<'EOF'\nF-TV-24: pin kit-foundation-cont's current record (closed, reported) out of Held\n\nPremise update (coordinator, 2026-12-16 17:50 PT): the live record now reads\nstate=closed, reported=true. TV24_N3 pins the discrimination: closed + reported\nresolves to CLOSED history and is not Held; closed + unreported (N1/N2) stays\nHeld as DONE-UNCLOSED, side by side in one document. Test-o",
+  "escalated_at": "2026-12-17T03:41:51.653Z",
+  "due": "2026-12-17T03:46:51.653Z",
+  "fired_at": "2026-12-17T03:46:51.655Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_0143vcPm1wLHi1UFUwtfmCUB (tool-confirmation) on ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 turn 1a7eaf40-d6a4-480a-98ed-507a105ff82d. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-23aa5d4c7c6b --by <hand>. command: cd ~/ahpd-spike/work/tv24-fix/agent-mesh && git add traceview/tests/test_tv24_held_premise.py && git commit -q -F - <<'EOF'\nF-TV-24: pin kit-foundation-cont's current record (closed, reported) out of ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
