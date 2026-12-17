@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253 gate toolu_01VEV2M2zbQSp73UQksjdX86 (tool-confirmation) turn 5a2259a5-6653-4bed-a7dd-9e0083b25b49. opened 2026-12-16T22:42:45.357Z (2s ago). why uncovered: forbidden: ssh. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/merge-lane-tt/agent-mesh && git status --porcelain | head; git rev-parse HEAD; export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git ls-remote github refs/heads/main && git -c core.sshCommand= push github main 2>&1 | tail -2; git ls-remote github refs/heads/main refs/heads/build/turn-timing | tee ../evidence/ls-remote-after.txt\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253 --gate toolu_01VEV2M2zbQSp73UQksjdX86 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-d44960ac2524",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T22:42:45.357Z",
+  "due": "2026-12-16T22:42:47.453Z",
+  "fired_at": "2026-12-16T22:42:47.454Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01VEV2M2zbQSp73UQksjdX86",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "5a2259a5-6653-4bed-a7dd-9e0083b25b49"
+  },
+  "question": "Answer this uncovered gate? toolu_01VEV2M2zbQSp73UQksjdX86",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253 --gate toolu_01VEV2M2zbQSp73UQksjdX86"
+    }
+  ]
+}
