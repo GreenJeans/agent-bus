@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01UVQmh1WMKzxY481rbdKc5z (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-17T00:06:07.568Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/g1. exact gate text:\nexport PATH=/usr/local/bin:$PATH; cd ~/ahpd-spike/g1; docker ps -a --filter label=ahpd.computer=1 --format '{{.Names}} {{.Status}} {{.Label \"ahpd.keeper\"}}'; docker volume ls --filter name=ahpd-git; docker pull -q buildpack-deps:bookworm-scm && docker run --rm buildpack-deps:bookworm-scm git --version\npython3 - <<'EOF'\nimport json\np='xdg/ahpd/config.json'; c=json.load(open(p))\nfor pl in c['plugins']:\n    if isinstance(pl,dict) and pl['name'].endswith('computer'):\n        pr=pl['options']['profiles']; pr['seatgit']=dict(pr['seat'], title='G1 seat+git', image='buildpack-deps:bookworm-scm')\njson.dump(c,open(p,'w'),indent=2)\nEOF\ngrep -A3 seatgit xdg/ahpd/config.json | head -5\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01UVQmh1WMKzxY481rbdKc5z (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-f77fb0aef812",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T00:06:07.568Z",
+  "due": "2026-12-17T00:06:09.049Z",
+  "fired_at": "2026-12-17T00:06:09.050Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01UVQmh1WMKzxY481rbdKc5z",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "question": "Answer this uncovered gate? toolu_01UVQmh1WMKzxY481rbdKc5z",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01UVQmh1WMKzxY481rbdKc5z"
+    }
+  ]
+}
