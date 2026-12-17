@@ -1,0 +1,32 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_01DFVMZbo64KKv3DSvYJX2hT (tool-confirmation) turn f6294024-e2a6-4736-b625-f5f6cdad175f. opened 2026-12-17T02:25:36.914Z (1s ago). why uncovered: command not in envelope: def. exact gate text:
+cd ~/ahpd-spike/work/tv24-fix/agent-mesh && python3 - <<'EOF'
+p='traceview/tests/test_tv24_held_premise.py'
+s=open(p).read()
+def rep(a,b,n=1):
+    global s
+    assert s.count(a)==n,(a,s.count(a)); s=s.replace(a,b)
+rep('''        c = F.fixture_config()
+        with open''','''        with open''')
+rep('''def held_entities(page):''','''def flint_capped(test):
+    """An availability record shaped like the live flint row (#389 marking): a cap, nothing else."""
+    d = tempfile.mkdtemp()
+    test.addCleanup(shutil.rmtree, d)
+    p = os.path.join(d, "seat-availability.json")
+    with open(p, "w") as fh:
+        json.dump({"version": 1, "updated_at": "2026-12-16T20:00:00Z", "history": [], "watch": [],
+                   "seats": [{"seat": "flint", "status": "out", "kind": "cap", "reset_at": "2026-12-19T04:05:00Z",
+                              "set_by": "tyler", "at": "2026-12-16T20:00:00Z"}]}, fh)
+    return {"roster": "dispositions.yaml", "availability": p}
+
+
+def held_entities(page):''')
+rep('''        doc = api.build_snapshot(F.config(seats={"roster": "dispositions.yaml",
+                                                 "availability": "synthetic/seat-availability-flint.json"}), now=NOW)
+''','''        doc = api.build_snapshot(F.config(seats=flint_capped(self)), now=NOW)
+''',2)
+rep('''                         seats={"roster": "dispositions.yaml",
+                                "availability": "synthetic/seat-availability-flint.json"})''','''                         seats=flint_capped(self))''')
+open(p,'w').write(s)
+EOF
+cd traceview/tests && /opt/homebrew/bin/python3 -m unittest test_tv24_held_premise 2>&1 | tail -20
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01DFVMZbo64KKv3DSvYJX2hT (keyed ticket)
