@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-6887216579e1",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01FJicVEdgBx58eDr5UwpRyz",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "df7bbbf8-e3b4-4d0a-9070-ef4f24b39686"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/repos/fb1-panel-lint",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "find ~/repos/fb1-panel-lint ~/workspace/lane-trials/trial3 ~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/d0101-full-reverify ~/ahpd-spike/work/verify-function-form/evidence ~/ahpd-spike/work/merge-lane-vff/evidence -name 'panel-lint*' -type f 2>/dev/null | while read f; do echo \"$(shasum -a 256 \"$f\" | cut -c1-16)  $(stat -f '%Sm' -t '%m-%d %H:%M' \"$f\")  $f\"; done; grep -n \"panel-lint\\|sha256\\|c3f5168b\\|cfb4083\\|9f66950\" ~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/openbot-verdict-archive/D0082-VERIFY-VERDICT-R2.md | grep -i \"sha\\|[0-9a-f]\\{8\\}\" | head -15",
+  "gate_text_truncated": false,
+  "command_shape": "find ~/repos/fb1-panel-lint ~/workspace/lane-trials/trial3 ~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/d0101-full-reverify ~/ahpd-spike/work/verify-function-form/evidence ~/ahpd-spike/work/merge-lane-vff/evidence -name 'panel-lint*' -type f 2>/dev/null | while read f; do echo \"$(shasum -a 256 \"$f\" | cut -c1-16)  $(stat -f '%Sm' -t '%m-%d %H:%M' \"$f\")  $f\"; done; grep -n \"panel-lint\\|sha256\\|c3f5168b\\|cfb4083\\|9f66950\" ~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/openbot-verdict-archive/D0082-VERIFY-VERDICT-R2.md | grep -i \"sha\\|[0-9a-f]\\{8\\}\" | head -15",
+  "escalated_at": "2026-12-17T13:23:57.273Z",
+  "due": "2026-12-17T13:23:59.875Z",
+  "fired_at": "2026-12-17T13:23:59.877Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a gate toolu_01FJicVEdgBx58eDr5UwpRyz (tool-confirmation) turn df7bbbf8-e3b4-4d0a-9070-ef4f24b39686. opened 2026-12-17T13:23:57.273Z (2s ago). why uncovered: path outside workdir: ~/repos/fb1-panel-lint. exact gate text:\nfind ~/repos/fb1-panel-lint ~/workspace/lane-trials/trial3 ~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/d0101-full-reverify ~/ahpd-spike/work/verify-function-form/evidence ~/ahpd-spike/work/merge-lane-vff/evidence -name 'panel-lint*' -type f 2>/dev/null | while read f; do echo \"$(shasum -a 256 \"$f\" | cut -c1-16)  $(stat -f '%Sm' -t '%m-%d %H:%M' \"$f\")  $f\"; done; grep -n \"panel-lint\\|sha256\\|c3f5168b\\|cfb4083\\|9f66950\" ~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/openbot-verdict-archive/D0082-VERIFY-VERDICT-R2.md | grep -i \"sha\\|[0-9a-f]\\{8\\}\" | head -15\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a --gate toolu_01FJicVEdgBx58eDr5UwpRyz (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
