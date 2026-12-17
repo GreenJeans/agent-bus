@@ -1,0 +1,10 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 gate toolu_01AnoKfP5zD3g9fdKaYBDXZc (tool-confirmation) turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. opened 2026-12-17T05:20:14.989Z (2s ago). why uncovered: command not in envelope: done_marker",. exact gate text:
+python3 - <<'EOF'
+p='lg_lane/build_intake.py'
+s=open(p).read()
+old='''                     "done_marker", "done_values", "ahpd_host", "drive_file")'''
+new='''                     "done_marker", "done_values", "ahpd_host", "drive_file", "gate_inventory", "gate_allowlist")'''
+assert old in s; s=s.replace(old,new,1); open(p,'w').write(s)
+EOF
+export PATH=/opt/homebrew/bin:$PATH; V=~/ahpd-spike/work/park-graph-venv; ls $V/bin/python && time $V/bin/python -m unittest discover -s tests -p 'test_build_driver*.py' 2>&1 | tail -15
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01AnoKfP5zD3g9fdKaYBDXZc (keyed ticket)
