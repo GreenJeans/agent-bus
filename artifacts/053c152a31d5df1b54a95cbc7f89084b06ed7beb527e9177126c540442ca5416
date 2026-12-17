@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_01NqMnKNsGyhzzmTKRWo59eN (tool-confirmation) turn 5c53f1f2-c35e-4cd0-b3a0-0c392197622e. opened 2026-12-16T23:36:02.458Z (1s ago). why uncovered: command substitution. exact gate text:\nM=a979445202c5c394e8bc4318dd8e7713e61c712b && C=$(git commit-tree d78ef0745fe5c9847791a0fa61149c7a72f88838 -p $M -p 4b58cbdaf95d812dd772e135446e3242d5fe986f -F - <<'EOF'\nMerge branch 'build/tv14-panel-control' (F-TV-14 panel control backend) onto main with the F-TV-15 render\n\nUnion of both sides (README, api.py, cli.py conflicts kept both).\nReconcile beyond union: the backend serves the F-TV-15 render's route\nPOST /api/v1/actions/gate-answer ({gate_id, session, command_hash, class})\nas an alias into the same intake as POST /api/v1/actions {verb: \"answer-gate\"}\n(panelcontrol.Guest.submit_gate_answer); tests PC31-PC35.\n\nPer coordinator ruling (merge-tv14 seam):\n- Finding 1, candidate A: skin._actions_section renders when actions is\n  non-empty, the capability is present, or control is not null; R18 gains\n  one setup line (doc[\"control\"]); tv15 gate-contract-doc.json regenerated\n  with tv15_docs.write_fixture() (adds control: null and the collector's\n  class/command_hash nulls).\n- Finding 2: the alias alone also accepts the render's urlencoded form post,\n  same-origin Origin only (else 403, nothing stored), exact field set (else\n  400); /api/v1/actions stays JSON-only. Tests PC36-PC40.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\n) && git checkout -q main && git reset -q --hard $C && git log --oneline -3 && git rev-parse HEAD HEAD^1 HEAD^2 && git status --short\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01NqMnKNsGyhzzmTKRWo59eN (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-2cb6707c2ac8",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T23:36:02.458Z",
+  "due": "2026-12-16T23:36:04.422Z",
+  "fired_at": "2026-12-16T23:36:04.423Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01NqMnKNsGyhzzmTKRWo59eN",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "5c53f1f2-c35e-4cd0-b3a0-0c392197622e"
+  },
+  "question": "Answer this uncovered gate? toolu_01NqMnKNsGyhzzmTKRWo59eN",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01NqMnKNsGyhzzmTKRWo59eN"
+    }
+  ]
+}
