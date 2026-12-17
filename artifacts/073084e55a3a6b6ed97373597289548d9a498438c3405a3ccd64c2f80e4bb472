@@ -1,0 +1,92 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01D7pGh4o5fyYj54Ab2dZKtB (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T23:02:46.375Z (2s ago). why uncovered: forbidden: open. exact gate text:
+python3 - <<'EOF'
+p='traceview/skin.py'
+s=open(p).read()
+reps=[
+('''def _link(r):
+    return '<a href="#%s">%s</a>' % (_anchor(r["kind"], r["entity"]), _h(_clip(r["entity"], 60)))''',
+'''def _link(r):
+    return '<a href="#%s">%s</a>' % (_anchor(r["kind"], r["entity"]), _h(_clip(display_name(r), 60)))'''),
+('''        for p, g in gates:
+            items.append('<li data-now-item="gated" data-now-for="%s">%s%s · %s gate open %s · answerer <b>%s</b>%s</li>' % (
+                _h(r["entity"]), sig("gated"), _link(r), _h(g.get("kind") or "kind not on record"),
+                _h(fmt_age(g.get("age_s")) if g.get("age_s") is not None else "(age not on record)"),
+                _h(g.get("answerer") or NR),
+                ('<div class="kind">%s</div>' % _h(_clip(g["question"], 140))) if g.get("question") else ""))
+        if not gates and r["state"] == "WAITING-GATE":
+            items.append('<li data-now-item="gated" data-now-for="%s">%s%s · %s%s</li>' % (
+                _h(r["entity"]), sig("gated"), _link(r), _h(r.get("state_detail") or "gate on record"),
+                (" · open %s" % _h(fmt_age(r["dwell_s"]))) if r.get("dwell_s") is not None else ""))''',
+'''        # F-TV-22 item 3: who the person is leads the line -- the answerer
+        # class, or the gap ("answerer not on record") as the headline.
+        for p, g in gates:
+            items.append('<li data-now-item="gated" data-now-for="%s">%s%s · %s · %s gate open %s · answerer %s '
+                         '<span class="kind">(%s)</span>%s</li>' % (
+                             _h(r["entity"]), sig("gated"), _answerer_html(g), _link(r),
+                             _h(g.get("kind") or "kind not on record"),
+                             _h(fmt_age(g.get("age_s")) if g.get("age_s") is not None else "(age not on record)"),
+                             _h(g.get("answerer") or NR), _h(g.get("answerer_basis") or NR),
+                             ('<div class="kind">%s</div>' % _h(_clip(g["question"], 140))) if g.get("question") else ""))
+        if not gates and r["state"] == "WAITING-GATE":
+            # No structured gate on the row: the answerer is not on record here.
+            items.append('<li data-now-item="gated" data-now-for="%s">%s%s · %s · %s%s</li>' % (
+                _h(r["entity"]), sig("gated"), _answerer_html({}), _link(r),
+                _h(r.get("state_detail") or "gate on record"),
+                (" · open %s" % _h(fmt_age(r["dwell_s"]))) if r.get("dwell_s") is not None else ""))'''),
+('''    working = [r for r in live if r["kind"] != "room" and r["state"] == "WORKING"]
+    held = [r for r in live if r["kind"] != "room" and activity_claim(r)[0] in ("held", "waiting")]
+    rooms = [r for r in live if r["kind"] == "room"]
+    quiet = [r for r in live if r["kind"] != "room" and activity_claim(r)[0] in ("idle", "dark")]''',
+'''    working = [r for r in live if r["kind"] != "room" and r["state"] == "WORKING"]
+    owed = [r for r in live if r["kind"] != "room" and r["state"] == "OWED"]
+    held = [r for r in live if r["kind"] != "room" and activity_claim(r)[0] in ("held", "waiting")]
+    rooms = [r for r in live if r["kind"] == "room"]
+    regs_n = sum(1 for r in live if is_registration(r) and activity_claim(r)[0] in ("idle", "dark"))
+    quiet = [r for r in live if r["kind"] != "room" and not is_registration(r)
+             and activity_claim(r)[0] in ("idle", "dark")]'''),
+('''    held_items = ['<li data-now-item="held" ''',
+'''    owed_items = ['<li data-now-item="owed" data-now-for="%s">%s%s · %s%s</li>' % (
+        _h(r["entity"]), sig("owed"), _link(r), _h(activity_claim(r)[2]),
+        ' <span class="kind" data-registration>(registration)</span>' if is_registration(r) else "")
+        for r in sorted(owed, key=_row_order)]
+    held_items = ['<li data-now-item="held" '''),
+('''           group("working", "Working (a turn or run in flight)", "working", work_items,
+                 empty("nothing observed in flight", "WORKING needs motion inside its window")),''',
+'''           group("working", "Working (a turn or run in flight)", "working", work_items,
+                 empty("nothing observed in flight", "WORKING needs motion inside its window")),
+           group("owed", "Owed (wake pending, no turn running)", "owed", owed_items,
+                 empty("no wake pending", "OWED needs a pending wake on record")),'''),
+('''           '<p class="meta" data-now-quiet>Quiet: %d idle (alive, nothing owed) · %d dark or aged (not evidence of work) · '
+           '%d in history — each in its section below with its last-motion age.</p>' % (idle_n, dark_n, hist_n),''',
+'''           '<p class="meta" data-now-quiet>Quiet: %d idle (alive, nothing owed) · %d dark or aged (not evidence of work) · '
+           '%d registrations (no live evidence in the motion window) · '
+           '%d in history — each in its section below.</p>' % (idle_n, dark_n, regs_n, hist_n),'''),
+('''           'A specialist is an agent in a role inside a room: role badge, then its descriptor tuple. Activity claims:'
+           '%s working (turn running) %s gated (waiting on the named person) %s idle (alive, nothing owed)'
+           '%s dark/aged (not evidence of work) %s held. Definitions (muted, dotted) are reference, never live; '
+           'history (dashed, collapsed) is closed.</p>' % (sig("working"), sig("gated"), sig("idle"), sig("dark"),
+                                                           sig("held")),''',
+'''           'A specialist is an agent in a role inside a room: role badge, then its descriptor tuple. Activity claims:'
+           '%s working (turn running) %s owed (wake pending, no turn running) %s gated (waiting on the named person) '
+           '%s idle (alive, nothing owed) %s dark/aged (not evidence of work) %s held. Definitions and registrations '
+           '(muted, dotted) are reference, never live; history (dashed, collapsed) is closed.</p>' % (
+               sig("working"), sig("owed"), sig("gated"), sig("idle"), sig("dark"), sig("held")),'''),
+# ctx
+('''        "capable": gate_answer_capable(doc),
+        "actions": actions,
+    }''','''        "capable": gate_answer_capable(doc),
+        "actions": actions,
+        "functions": doc.get("functions") if isinstance(doc.get("functions"), list) else None,
+    }'''),
+('''        if of_kind or cov:
+            out.extend(_entity_section(kind, slug, heading, of_kind, states, cov, ctx))''',
+'''        if of_kind or cov or (kind == "agent" and ctx["functions"] is not None):
+            out.extend(_entity_section(kind, slug, heading, of_kind, states, cov, ctx))'''),
+('''        _freshness_line(doc.get("sources") or []),''','''        _freshness_line(doc.get("sources") or [], doc.get("transport")),'''),
+]
+for a,b in reps:
+    assert s.count(a)==1,a[:70]
+    s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01D7pGh4o5fyYj54Ab2dZKtB (keyed ticket)
