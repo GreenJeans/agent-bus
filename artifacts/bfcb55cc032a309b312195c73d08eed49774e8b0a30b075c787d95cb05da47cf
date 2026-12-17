@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-d0eb4e12d1d6",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b",
+    "turnId": "9cff936b-340b-4820-a8bf-39556e37a796",
+    "gateId": "toolu_01MNheanqUzpKPKmd5C5G6qN",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "T=$(mktemp) && ls | grep -v '^SHA256SUMS.txt$' | LC_ALL=C sort | xargs shasum -a 256 > $T && mv $T SHA256SUMS.txt && chmod 640 SHA256SUMS.txt && shasum -a 256 -c SHA256SUMS.txt && wc -l SHA256SUMS.txt && shasum -a 256 SHA256SUMS.txt && ls -la",
+  "escalated_at": "2026-12-17T07:22:20.157Z",
+  "due": "2026-12-17T07:27:20.157Z",
+  "fired_at": "2026-12-17T07:27:20.699Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01MNheanqUzpKPKmd5C5G6qN (tool-confirmation) on ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b turn 9cff936b-340b-4820-a8bf-39556e37a796. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-d0eb4e12d1d6 --by <hand>. command: T=$(mktemp) && ls | grep -v '^SHA256SUMS.txt$' | LC_ALL=C sort | xargs shasum -a 256 > $T && mv $T SHA256SUMS.txt && chmod 640 SHA256SUMS.txt && shasum -a 256 -c SHA256SUMS.txt && wc -l SHA256SUMS.txt",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
