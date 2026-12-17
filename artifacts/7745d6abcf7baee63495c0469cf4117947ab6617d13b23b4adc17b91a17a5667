@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe gate toolu_0186iZMTmwCtqSyTrTnABzwD (tool-confirmation) turn a2b527bb-8164-4a6a-8435-8979faa8377b. opened 2026-12-16T23:12:42.552Z (1s ago). why uncovered: command not in envelope: fileReceipt. exact gate text:\npython3 - <<'EOF'\nf='tests/room-advance.test.mjs'\ns=open(f).read()\na=\"\"\"const fileReceipt = (room, rel, body = '{\"done\":true}') => {\n  const ws = JSON.parse(fs.readFileSync(path.join(room.dir, 'instantiation-manifest.json'), 'utf8')).participants.find((p) => rel.includes(p.participant === 'chair' ? 'r1-' : 'r2-')).workspace;\"\"\"\nb=\"\"\"/** The seat files a turn receipt in its workspace (r1-* receipts are the chair's, r2-* the compiler's, as twoRounds declares). */\nconst fileReceipt = (room, rel, body = '{\"done\":true}') => {\n  const who = path.basename(rel).startsWith('r1-') ? 'chair' : 'compiler';\n  const ws = JSON.parse(fs.readFileSync(path.join(room.dir, 'instantiation-manifest.json'), 'utf8')).participants.find((p) => p.participant === who).workspace;\"\"\"\nassert s.count(a)==1; s=s.replace(a,b)\nopen(f,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH TMPDIR=/tmp/ta-build; mkdir -p $TMPDIR; npx tsc -b && node --test tests/room-advance.test.mjs 2>&1 | grep -E \"^(\u2714|\u2716|\u2139)|Error|assert|expected|actual\" | head -60\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe --gate toolu_0186iZMTmwCtqSyTrTnABzwD (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-71d8bd10ac3c",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T23:12:42.552Z",
+  "due": "2026-12-16T23:12:43.985Z",
+  "fired_at": "2026-12-16T23:12:43.986Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_0186iZMTmwCtqSyTrTnABzwD",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "a2b527bb-8164-4a6a-8435-8979faa8377b"
+  },
+  "question": "Answer this uncovered gate? toolu_0186iZMTmwCtqSyTrTnABzwD",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe --gate toolu_0186iZMTmwCtqSyTrTnABzwD"
+    }
+  ]
+}
