@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-143d10494d10",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+    "turnId": "c8ac9660-4a22-4908-a4ff-7d38705f3a67",
+    "gateId": "toolu_01GB7cmwthoLGnos2PCbQbPH",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /tmp/f28-v7.DS9Q/kit && export PYTHONDONTWRITEBYTECODE=1 PACK_BUILDER_TOOLS=/Users/tylermorita/ahpd-spike/work/kit-foundation/pack-builder/tools FOUNDATION7_DONE=/Users/tylermorita/ahpd-spike/work/kit-foundation/DONE.md && python3 -m unittest tests.test_foundation7_ledger.C13Ledger.test_base_matches_done 2>&1 | tail -3; git status --porcelain | wc -l",
+  "escalated_at": "2026-12-17T03:00:32.933Z",
+  "due": "2026-12-17T03:05:32.933Z",
+  "fired_at": "2026-12-17T03:05:32.935Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01GB7cmwthoLGnos2PCbQbPH (tool-confirmation) on ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f turn c8ac9660-4a22-4908-a4ff-7d38705f3a67. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-143d10494d10 --by <hand>. command: cd /tmp/f28-v7.DS9Q/kit && export PYTHONDONTWRITEBYTECODE=1 PACK_BUILDER_TOOLS=/Users/tylermorita/ahpd-spike/work/kit-foundation/pack-builder/tools FOUNDATION7_DONE=/Users/tylermorita/ahpd-spike/work/",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
