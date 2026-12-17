@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01LxNLRrd8qjHVNw8NTFQvnK (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T23:24:43.011Z (2s ago). why uncovered: command not in envelope: def. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/tv22-fix/repo && python3 - <<'EOF'\ndef sub(p, a, b):\n    s=open(p).read(); assert s.count(a)==1,(p,a[:60]); s=s.replace(a,b); open(p,'w').write(s)\nsub('traceview/skin.py','''def _session_why(r):\n    \"\"\"The why cell of an unowned session: provenance, then the full title in a disclosure.\"\"\"\n    w = r.get(\"why\") or {}\n    parts = [x for x in ((\"by %s\" % w[\"created_by\"]) if w.get(\"created_by\") else None,\n                         (\"at %s\" % w[\"created_at\"]) if w.get(\"created_at\") else None) if x]\n    title = _unowned_panel(r).get(\"title\") or (str(w.get(\"charter\") or \"\")[len(\"title: \"):]\n                                               if str(w.get(\"charter\") or \"\").startswith(\"title: \") else w.get(\"charter\"))''',\n'''def _session_title(r):\n    w = r.get(\"why\") or {}\n    charter = str(w.get(\"charter\") or \"\")\n    return _unowned_panel(r).get(\"title\") or (charter[len(\"title: \"):] if charter.startswith(\"title: \") else\n                                              (charter or None))\n\n\ndef session_why_text(r):\n    \"\"\"The text skin's why for an unowned session: provenance, the title only by length.\"\"\"\n    w = r.get(\"why\") or {}\n    parts = [x for x in ((\"by %s\" % w[\"created_by\"]) if w.get(\"created_by\") else None,\n                         (\"at %s\" % w[\"created_at\"]) if w.get(\"created_at\") else None) if x]\n    title = _session_title(r)\n    if title:\n        parts.append(\"title on record (%d chars, in the row detail)\" % len(title))\n    return \" \u00b7 \".join(parts) or \"WHY MISSING\"\n\n\ndef _session_why(r):\n    \"\"\"The why cell of an unowned session: provenance, then the full title in a disclosure.\"\"\"\n    w = r.get(\"why\") or {}\n    parts = [x for x in ((\"by %s\" % w[\"created_by\"]) if w.get(\"created_by\") else None,\n                         (\"at %s\" % w[\"created_at\"]) if w.get(\"created_at\") else None) if x]\n    title = _session_title(r)''')\nsub('traceview/cli.py','''from .skin import answerer_head, display_name, host_unobserved, is_registration  # noqa: E402''',\n'''from .skin import (answerer_head, display_name, host_unobserved, is_registration, is_unowned_session,  # noqa: E402\n                   session_why_text)''')\nsub('traceview/cli.py','''                      state, age, _clip(why_line(r), 90)))''','''                      state, age, _clip(session_why_text(r) if is_unowned_session(r) else why_line(r), 90)))''')\nsub('traceview/tests/test_tv22_fix.py','''            self.assertIn(skin.session_label(r)[:40], text)''','''            self.assertIn(skin._clip(skin.session_label(r), 40), text)\n            if title:\n                self.assertNotIn(title[:30], text)''')\nEOF\ncd traceview/tests && python3 -m unittest test_tv22_fix 2>&1 | tail -2; cd ../.. && python3 -m unittest discover -s traceview/tests 2>&1 | tail -2\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01LxNLRrd8qjHVNw8NTFQvnK (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-54df81cde998",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T23:24:43.011Z",
+  "due": "2026-12-16T23:24:45.739Z",
+  "fired_at": "2026-12-16T23:24:45.741Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01LxNLRrd8qjHVNw8NTFQvnK",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2"
+  },
+  "question": "Answer this uncovered gate? toolu_01LxNLRrd8qjHVNw8NTFQvnK",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01LxNLRrd8qjHVNw8NTFQvnK"
+    }
+  ]
+}
