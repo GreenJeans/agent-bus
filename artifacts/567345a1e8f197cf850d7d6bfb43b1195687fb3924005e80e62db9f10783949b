@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-22ad313e61bc",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924",
+    "turnId": "55ab5742-2ffa-4027-bb29-1573ec823d37",
+    "gateId": "toolu_01H6k4Wd7tFFEFQmMoASxkGX",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/merge-lane-vff/agent-mesh/mcp-servers/agent-mesh && node -e \"const p=require('./node_modules/@modelcontextprotocol/sdk/package.json');console.log(p.version)\" 2>&1; grep -rhoE \"LATEST_PROTOCOL_VERSION ?= ?['\\\"][0-9-]+['\\\"]\" node_modules/@modelcontextprotocol/sdk/dist/esm/types.js 2>/dev/null | head -2; echo \"AHP_XDEV_CORE_PATH=${AHP_XDEV_CORE_PATH:-unset}\"; T=$(mktemp -d); AHP_DEVTUNNEL_HOME=$T ~/.npm/_npx/303bee86304614f6/node_modules/.bi",
+  "escalated_at": "2026-12-17T11:08:11.674Z",
+  "due": "2026-12-17T11:08:11.674Z",
+  "fired_at": "2026-12-17T11:08:11.848Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01H6k4Wd7tFFEFQmMoASxkGX (tool-confirmation) on ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924 turn 55ab5742-2ffa-4027-bb29-1573ec823d37. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-22ad313e61bc --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/merge-lane-vff/agent-mesh/mcp-servers/agent-mesh && node -e \"const p=require('./node_modules/@modelcontextprotocol/sdk/package.json');console.",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
