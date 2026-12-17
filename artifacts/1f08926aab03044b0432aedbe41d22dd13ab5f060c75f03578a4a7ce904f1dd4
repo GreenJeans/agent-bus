@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-9e8185c15488",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Rt4TnRaJzoUWRs8g3VuSMp",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "02cd9189-1241-4e05-8626-269011a9e5e4"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /ahpd-spike/work/turn-advancement/DONE-TURN-ADVANCEMENT.md",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/lang-inventory/agent-mesh && ls -R mcp-servers/agent-mesh/functions | head; grep -n -E '\"mode\"|\"independentOf\"|\"familyTier\"' -r mcp-servers/agent-mesh/functions | head -8; grep -n -E \"^\\s+(if|case).*'(instantiate|turn|close|record|status|stamp)'\" mcp-servers/agent-mesh/src/room-cli.ts | head -10 | cut -c1-140; python3 -I -c '\nimport json;d=json.load(open(\"traceview/descriptor-registry.json\"))\nfor g in d[\"groups\"]: print(\"group:\", {k:(v if not isinstance(v,(list,dict)) else len(v)) for k,v in g.items()} if isinstance(g,dict) else g)' | head -12; T=~/ahpd-spike/work/turn-advancement/DONE-TURN-ADVANCEMENT.md; sed -n 1,20p $T | cut -c1-230; grep -n -i -E \"langgraph|lane|branch|head|merged|live\" $T | head -10 | cut -c1-200; R=~/ahpd-spike/work/convene-records/room-20261216-rubric-01; head -12 $R/DISSOLVE-NOTE.md | cut -c1-220; head -8 $R/OUTCOME-CORRECTION.md | cut -c1-220",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/lang-inventory/agent-mesh && ls -R mcp-servers/agent-mesh/functions | head; grep -n -E '\"mode\"|\"independentOf\"|\"familyTier\"' -r mcp-servers/agent-mesh/functions | head -8; grep -n -E \"^\\s+(if|case).*'(instantiate|turn|close|record|status|stamp)'\" mcp-servers/agent-mesh/src/room-cli.ts | head -10 | cut -c1-140; python3 -I -c '\nimport json;d=json.load(open(\"traceview/descriptor-registry.json\"))\nfor g in d[\"groups\"]: print(\"group:\", {k:(v if not isinstance(v,(list,dict)) else len(v)) for k,v in g.items()} if isinstance(g,dict) else g)' | head -12; T=~/ahpd-spike/work/turn-advancement/DONE-TURN-ADVANCEMENT.md; sed -n 1,20p $T | cut -c1-230; grep -n -i -E \"langgraph|lane|branch|head|merged|live\" $T | head -10 | cut -c1-200; R=~/ahpd-spike/work/convene-records/room-20261216-rubric-01; head -12 $R/DISSOLVE-NOTE.md | cut -c1-220; head -8 $R/OUTCOME-CORRECTION.md | cut -c1-220",
+  "escalated_at": "2026-12-17T00:47:42.838Z",
+  "due": "2026-12-17T00:47:45.171Z",
+  "fired_at": "2026-12-17T00:47:45.173Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 gate toolu_01Rt4TnRaJzoUWRs8g3VuSMp (tool-confirmation) turn 02cd9189-1241-4e05-8626-269011a9e5e4. opened 2026-12-17T00:47:42.838Z (2s ago). why uncovered: path outside workdir: /ahpd-spike/work/turn-advancement/DONE-TURN-ADVANCEMENT.md. exact gate text:\ncd ~/ahpd-spike/work/lang-inventory/agent-mesh && ls -R mcp-servers/agent-mesh/functions | head; grep -n -E '\"mode\"|\"independentOf\"|\"familyTier\"' -r mcp-servers/agent-mesh/functions | head -8; grep -n -E \"^\\s+(if|case).*'(instantiate|turn|close|record|status|stamp)'\" mcp-servers/agent-mesh/src/room-cli.ts | head -10 | cut -c1-140; python3 -I -c '\nimport json;d=json.load(open(\"traceview/descriptor-registry.json\"))\nfor g in d[\"groups\"]: print(\"group:\", {k:(v if not isinstance(v,(list,dict)) else len(v)) for k,v in g.items()} if isinstance(g,dict) else g)' | head -12; T=~/ahpd-spike/work/turn-advancement/DONE-TURN-ADVANCEMENT.md; sed -n 1,20p $T | cut -c1-230; grep -n -i -E \"langgraph|lane|branch|head|merged|live\" $T | head -10 | cut -c1-200; R=~/ahpd-spike/work/convene-records/room-20261216-rubric-01; head -12 $R/DISSOLVE-NOTE.md | cut -c1-220; head -8 $R/OUTCOME-CORRECTION.md | cut -c1-220\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_01Rt4TnRaJzoUWRs8g3VuSMp (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
