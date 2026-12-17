@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-59bb6425c5b0",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe",
+    "turnId": "a2b527bb-8164-4a6a-8435-8979faa8377b",
+    "gateId": "toolu_01MHjYunxWisMGHMDp9HKJ27",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/turn-advancement/agent-mesh/mcp-servers/agent-mesh && python3 - <<'EOF'\nf='src/room-advance.ts'\ns=open(f).read()\na=\"\"\"      const recSha = fileSha(path.join(dir, 'convene-record.json'));\"\"\"\nb=\"\"\"      // the hash state covers the record and the spec file (a spec edited after filing must be seen, and refused)\n      const recSha = `${fileSha(path.join(dir, 'convene-record.json')) ?? '-'}+${fileSha(path.join(dir, SPEC_FILE)) ?? '-'}`;\"\"\"\nassert s.count(a)==1; s",
+  "escalated_at": "2026-12-16T23:08:49.493Z",
+  "due": "2026-12-16T23:08:49.493Z",
+  "fired_at": "2026-12-16T23:08:49.601Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01MHjYunxWisMGHMDp9HKJ27 (tool-confirmation) on ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe turn a2b527bb-8164-4a6a-8435-8979faa8377b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-59bb6425c5b0 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/turn-advancement/agent-mesh/mcp-servers/agent-mesh && python3 - <<'EOF'\nf='src/room-advance.ts'\ns=open(f).read()\na=\"\"\"      const recSha = fileSha(path.join(dir, ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
