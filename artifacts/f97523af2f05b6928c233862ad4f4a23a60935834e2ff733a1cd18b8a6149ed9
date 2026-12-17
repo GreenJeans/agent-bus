@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-2c347e754201",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950",
+    "turnId": "6ace89f7-996d-4c4b-ab28-4e8349dd5114",
+    "gateId": "toolu_01T74MwnbzkEPqdupEo2gdrw",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/rubric-verify-r2 && ls -la r3-delta && shasum -a 256 r3-delta/* /Users/tylermorita/ahpd-spike/work/convening/RUBRIC-V1.md && wc -c r3-delta/RUBRIC-V1.1-R1FIX.md && cat r3-delta/R1-FIX-DIFF.diff && echo ---- && diff r3/RUBRIC-V1.1-FINAL.md r3-delta/RUBRIC-V1.1-R1FIX.md; echo \"diff exit $?\"; mkdir -p /tmp/v4 && cp r3/RUBRIC-V1.1-FINAL.md /tmp/v4/a.md && patch -s /tmp/v4/a.md < r3-delta/R1-FIX-DIFF.diff && shasum -a 256 /tmp/v4/a.md; sed -n 336p r3-delta/RUBRIC",
+  "escalated_at": "2026-12-16T21:00:02.000Z",
+  "due": "2026-12-16T21:05:02.000Z",
+  "fired_at": "2026-12-16T21:05:02.001Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01T74MwnbzkEPqdupEo2gdrw (tool-confirmation) on ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 turn 6ace89f7-996d-4c4b-ab28-4e8349dd5114. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-2c347e754201 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/rubric-verify-r2 && ls -la r3-delta && shasum -a 256 r3-delta/* /Users/tylermorita/ahpd-spike/work/convening/RUBRIC-V1.md && wc -c r3-delta/RUBRIC-V1.1-R1FIX.md &",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
