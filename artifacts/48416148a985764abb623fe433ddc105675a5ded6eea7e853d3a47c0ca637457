@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-a618e750192b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_011HsfWZmhqpVo6zuNVJSWw1",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cf1cd9ae-0726-4449-86f4-39dd90e16b60"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: sed -i",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "sed -i '' 's/if k not in self.STRIP + (\"workdir\",)}/if k not in self.STRIP + (\"workdir\", \"tool_sha256\")}/g' gate-router/tests/test_b4_coverage.py && python3 -m unittest discover -s gate-router/tests 2>&1 | tail -3 && python3 gate-router/tests/fleet_run.py 2>&1 | tail -5; cat package.json | grep -n test; ls tests | head",
+  "gate_text_truncated": false,
+  "command_shape": "sed -i '' 's/if k not in self.STRIP + (\"workdir\",)}/if k not in self.STRIP + (\"workdir\", \"tool_sha256\")}/g' gate-router/tests/test_b4_coverage.py && python3 -m unittest discover -s gate-router/tests 2>&1 | tail -3 && python3 gate-router/tests/fleet_run.py 2>&1 | tail -5; cat package.json | grep -n test; ls tests | head",
+  "escalated_at": "2026-12-17T06:42:54.875Z",
+  "due": "2026-12-17T06:42:56.212Z",
+  "fired_at": "2026-12-17T06:42:56.213Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 gate toolu_011HsfWZmhqpVo6zuNVJSWw1 (tool-confirmation) turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. opened 2026-12-17T06:42:54.875Z (1s ago). why uncovered: forbidden: sed -i. exact gate text:\nsed -i '' 's/if k not in self.STRIP + (\"workdir\",)}/if k not in self.STRIP + (\"workdir\", \"tool_sha256\")}/g' gate-router/tests/test_b4_coverage.py && python3 -m unittest discover -s gate-router/tests 2>&1 | tail -3 && python3 gate-router/tests/fleet_run.py 2>&1 | tail -5; cat package.json | grep -n test; ls tests | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_011HsfWZmhqpVo6zuNVJSWw1 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_011HsfWZmhqpVo6zuNVJSWw1",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_011HsfWZmhqpVo6zuNVJSWw1"
+    }
+  ]
+}
