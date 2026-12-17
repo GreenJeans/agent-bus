@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-0bc476edcc66",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01LFP5brRSvBzVJXMHcDy7JY",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "98d42f8f-23fb-4a91-bd0d-daa2a595d981"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work; git -C trace-view/repo remote -v; git -C trace-view/repo log --oneline -1; export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git -c core.sshCommand= ls-remote git@github.com:GreenJeans/agent-mesh.git main 2>&1 | head",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work; git -C trace-view/repo remote -v; git -C trace-view/repo log --oneline -1; export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git -c core.sshCommand= ls-remote git@github.com:GreenJeans/agent-mesh.git main 2>&1 | head",
+  "escalated_at": "2026-12-17T16:12:00.017Z",
+  "due": "2026-12-17T16:12:01.578Z",
+  "fired_at": "2026-12-17T16:12:01.579Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 gate toolu_01LFP5brRSvBzVJXMHcDy7JY (tool-confirmation) turn 98d42f8f-23fb-4a91-bd0d-daa2a595d981. opened 2026-12-17T16:12:00.017Z (1s ago). why uncovered: forbidden: ssh. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work; git -C trace-view/repo remote -v; git -C trace-view/repo log --oneline -1; export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git -c core.sshCommand= ls-remote git@github.com:GreenJeans/agent-mesh.git main 2>&1 | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_01LFP5brRSvBzVJXMHcDy7JY (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01LFP5brRSvBzVJXMHcDy7JY",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_01LFP5brRSvBzVJXMHcDy7JY"
+    }
+  ]
+}
