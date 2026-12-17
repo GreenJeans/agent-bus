@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-dcffdc1b3652",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01T8TuNTw6GvKRycrAirJfoJ",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/g1",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g1; python3 -I -c \"\nimport json,sys\nfor l in open('xdg/ahpd/groups/4d54c05bf4ee2a98cc61d5c22a9a473c.jsonl'):\n    s=l.strip()\n    print(s[:420]); print()\n\" | head -40",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g1; python3 -I -c \"\nimport json,sys\nfor l in open('xdg/ahpd/groups/4d54c05bf4ee2a98cc61d5c22a9a473c.jsonl'):\n    s=l.strip()\n    print(s[:420]); print()\n\" | head -40",
+  "escalated_at": "2026-12-16T23:26:07.593Z",
+  "due": "2026-12-16T23:26:12.442Z",
+  "fired_at": "2026-12-16T23:26:12.445Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01T8TuNTw6GvKRycrAirJfoJ (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T23:26:07.593Z (4s ago). why uncovered: path outside workdir: ~/ahpd-spike/g1. exact gate text:\ncd ~/ahpd-spike/g1; python3 -I -c \"\nimport json,sys\nfor l in open('xdg/ahpd/groups/4d54c05bf4ee2a98cc61d5c22a9a473c.jsonl'):\n    s=l.strip()\n    print(s[:420]); print()\n\" | head -40\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01T8TuNTw6GvKRycrAirJfoJ (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01T8TuNTw6GvKRycrAirJfoJ",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01T8TuNTw6GvKRycrAirJfoJ"
+    }
+  ]
+}
