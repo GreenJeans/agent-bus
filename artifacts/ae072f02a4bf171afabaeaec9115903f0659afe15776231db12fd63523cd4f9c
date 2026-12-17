@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-2c62a786be41",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d",
+    "gateId": "toolu_012yK8TU9xA9Fa63Zqq6EY4M",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/convene-records/room-20261216-w0290-02 && head -c 1500 seat-data/receipts/compile-claude-sonnet/compile-claude-sonnet-w0001.json; echo; shasum -a 256 seat-data/seats/compile-claude-sonnet/turns/compile.md; ls seat-data/seats/*/turns/; du -sh seat-data/seats/*/turns",
+  "escalated_at": "2026-12-17T14:46:49.576Z",
+  "due": "2026-12-17T14:51:49.576Z",
+  "fired_at": "2026-12-17T14:51:49.577Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_012yK8TU9xA9Fa63Zqq6EY4M (tool-confirmation) on ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-2c62a786be41 --by <hand>. command: cd ~/ahpd-spike/work/convene-records/room-20261216-w0290-02 && head -c 1500 seat-data/receipts/compile-claude-sonnet/compile-claude-sonnet-w0001.json; echo; shasum -a 256 seat-data/seats/compile-claud",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
