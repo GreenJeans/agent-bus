@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-8c8793a8312a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01WY1J8NnkT3BwNFFd8yZR8g",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "09172c4c-25b4-4a46-893a-a09dde20c530"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git ls-remote github refs/heads/main refs/heads/build/turn-advancement | tee ../evidence/ls-remote-before.txt && git push github main 2>&1 | tee ../evidence/push.log && git ls-remote github refs/heads/main refs/heads/build/turn-advancement | tee ../evidence/ls-remote-after.txt",
+  "gate_text_truncated": false,
+  "command_shape": "export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git ls-remote github refs/heads/main refs/heads/build/turn-advancement | tee ../evidence/ls-remote-before.txt && git push github main 2>&1 | tee ../evidence/push.log && git ls-remote github refs/heads/main refs/heads/build/turn-advancement | tee ../evidence/ls-remote-after.txt",
+  "escalated_at": "2026-12-17T01:13:00.554Z",
+  "due": "2026-12-17T01:13:02.479Z",
+  "fired_at": "2026-12-17T01:13:02.480Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e gate toolu_01WY1J8NnkT3BwNFFd8yZR8g (tool-confirmation) turn 09172c4c-25b4-4a46-893a-a09dde20c530. opened 2026-12-17T01:13:00.554Z (1s ago). why uncovered: forbidden: ssh. exact gate text:\nexport GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git ls-remote github refs/heads/main refs/heads/build/turn-advancement | tee ../evidence/ls-remote-before.txt && git push github main 2>&1 | tee ../evidence/push.log && git ls-remote github refs/heads/main refs/heads/build/turn-advancement | tee ../evidence/ls-remote-after.txt\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e --gate toolu_01WY1J8NnkT3BwNFFd8yZR8g (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01WY1J8NnkT3BwNFFd8yZR8g",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e --gate toolu_01WY1J8NnkT3BwNFFd8yZR8g"
+    }
+  ]
+}
