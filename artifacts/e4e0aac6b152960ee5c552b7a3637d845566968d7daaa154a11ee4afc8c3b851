@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-1292740b9768",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+    "turnId": "cf1cd9ae-0726-4449-86f4-39dd90e16b60",
+    "gateId": "toolu_01GWycAiUueARzBdqX3HYxbX",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "R=~/workspace/builds; B=/Users/tylermorita/ahpd-spike/work/b4-coverage/agent-mesh; (cd $R && ls -la; shasum -a 256 *.json) > /tmp/b4-demo/before.txt 2>&1; python3 -I $B/gate-router/bin/gate-router census --registry $R > /tmp/b4-demo/census.json; echo rc=$?; (cd $R && ls -la; shasum -a 256 *.json) > /tmp/b4-demo/after.txt 2>&1; cmp /tmp/b4-demo/before.txt /tmp/b4-demo/after.txt && echo \"REGISTRY UNCHANGED (ls -la + sha256 of every entry identical)\"; python3 -c \"\nimport json;c=json.load(open('/tmp",
+  "escalated_at": "2026-12-17T11:46:00.247Z",
+  "due": "2026-12-17T11:46:00.247Z",
+  "fired_at": "2026-12-17T11:46:00.425Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01GWycAiUueARzBdqX3HYxbX (tool-confirmation) on ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-1292740b9768 --by <hand>. command: R=~/workspace/builds; B=/Users/tylermorita/ahpd-spike/work/b4-coverage/agent-mesh; (cd $R && ls -la; shasum -a 256 *.json) > /tmp/b4-demo/before.txt 2>&1; python3 -I $B/gate-router/bin/gate-router cen",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
