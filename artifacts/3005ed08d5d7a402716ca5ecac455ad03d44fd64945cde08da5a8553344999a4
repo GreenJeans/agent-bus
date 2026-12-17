@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e gate toolu_01NWDSPeVhkwphXpRvgimx4F (tool-confirmation) turn 09172c4c-25b4-4a46-893a-a09dde20c530. opened 2026-12-17T01:19:01.730Z (2s ago). why uncovered: command substitution. exact gate text:\nset -e; cd /Users/tylermorita/ahpd-spike/work/merge-lane-tadv/agent-mesh/mcp-servers/agent-mesh; DIST=$PWD/dist; RR=/Users/tylermorita/ahpd-spike/work/convene-records; SD=/Users/tylermorita/ahpd-spike/work/room-advance-state; P=$HOME/Library/LaunchAgents/com.greenjeans.room-advance.plist\nls -la $P 2>&1 || true; mkdir -p $SD\nsed -e \"s|@DIST@|$DIST|g\" -e \"s|@RECORDS_ROOT@|$RR|g\" -e \"s|@STATE_DIR@|$SD|g\" rooms/advancement/com.greenjeans.room-advance.plist > $P\ngrep -c '@' $P | xargs echo \"remaining-@-lines:\"; grep -n '@' $P || true; plutil -lint $P\ncp $P ../../../evidence/com.greenjeans.room-advance.plist\nlaunchctl bootstrap gui/$(id -u) $P; echo bootstrap_rc=$?\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e --gate toolu_01NWDSPeVhkwphXpRvgimx4F (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-57b94cae7b7d",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T01:19:01.730Z",
+  "due": "2026-12-17T01:19:04.130Z",
+  "fired_at": "2026-12-17T01:19:04.132Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01NWDSPeVhkwphXpRvgimx4F",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "09172c4c-25b4-4a46-893a-a09dde20c530"
+  },
+  "question": "Answer this uncovered gate? toolu_01NWDSPeVhkwphXpRvgimx4F",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e --gate toolu_01NWDSPeVhkwphXpRvgimx4F"
+    }
+  ]
+}
