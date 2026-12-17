@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-e3da8940299b",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97",
+    "turnId": "a37ff134-29da-4696-bc21-2125d15ce6c2",
+    "gateId": "toolu_01E14Fxi4E2f2evk1BWd6cQV",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "ls -la *BRIEF* ; find . -maxdepth 3 -name 'BRIEF.md' -newermt '2026-12-16 00:00' -exec ls -la {} \\; 2>/dev/null; ls -la d0084-fix3 d0092-r2 t-a-tailer t-b-receiver t-c-harness b1b-follow b3o2-bridge b4-coverage",
+  "escalated_at": "2026-12-17T04:32:20.470Z",
+  "due": "2026-12-17T04:37:20.470Z",
+  "fired_at": "2026-12-17T04:37:21.000Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01E14Fxi4E2f2evk1BWd6cQV (tool-confirmation) on ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97 turn a37ff134-29da-4696-bc21-2125d15ce6c2. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-e3da8940299b --by <hand>. command: ls -la *BRIEF* ; find . -maxdepth 3 -name 'BRIEF.md' -newermt '2026-12-16 00:00' -exec ls -la {} \\; 2>/dev/null; ls -la d0084-fix3 d0092-r2 t-a-tailer t-b-receiver t-c-harness b1b-follow b3o2-bridge b",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
