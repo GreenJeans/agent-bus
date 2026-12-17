@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-dbab0e7e4125",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f",
+    "gateId": "toolu_018T6RAa7uTFo2mujBaGfMiv",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:/usr/local/bin:$PATH; E=../evidence/item5; git -C ../bots/gamma for-each-ref --format='%(refname) %(objectname:short)' > $E-refs-before.txt; cat $E-refs-before.txt; date -u +%FT%TZ > $E-t0.txt\nnode say.mjs tyler new:bot-chat:gamma 'Setup check, paste raw Bash output: git status 2>&1 | head -5; git log --oneline -3 2>&1; ls -la .git 2>&1 | head; git rev-parse --git-dir 2>&1; cat .git/objects/info/alternates 2>&1; mount | grep -E \"/Users|/opt",
+  "escalated_at": "2026-12-17T00:02:15.153Z",
+  "due": "2026-12-17T00:02:15.153Z",
+  "fired_at": "2026-12-17T00:02:15.275Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_018T6RAa7uTFo2mujBaGfMiv (tool-confirmation) on ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-dbab0e7e4125 --by <hand>. command: cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:/usr/local/bin:$PATH; E=../evidence/item5; git -C ../bots/gamma for-each-ref --format='%(refname) %(objectname:short)' > $E-refs-before.txt; cat",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
