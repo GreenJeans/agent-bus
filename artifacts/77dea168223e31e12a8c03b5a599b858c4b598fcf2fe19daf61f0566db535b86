@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-651ff1f1a641",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Cje5kWiW97yqvdX578t2MV",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/tv28-live-sitting && git -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" clone -q git@github.com:GreenJeans/agent-mesh.git repo 2>&1 | tail -3; cd repo && git checkout -q -b build/tv28-live-sitting origin/main && git log --oneline -3 && ls; ls ~/workspace/agent-platforms ~/workspace/traceview-audit 2>&1 | head",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/tv28-live-sitting && git -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" clone -q git@github.com:GreenJeans/agent-mesh.git repo 2>&1 | tail -3; cd repo && git checkout -q -b build/tv28-live-sitting origin/main && git log --oneline -3 && ls; ls ~/workspace/agent-platforms ~/workspace/traceview-audit 2>&1 | head",
+  "escalated_at": "2026-12-17T07:36:21.044Z",
+  "due": "2026-12-17T07:36:22.491Z",
+  "fired_at": "2026-12-17T07:36:22.492Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b gate toolu_01Cje5kWiW97yqvdX578t2MV (tool-confirmation) turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. opened 2026-12-17T07:36:21.044Z (1s ago). why uncovered: forbidden: ssh. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/tv28-live-sitting && git -c core.sshCommand=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" clone -q git@github.com:GreenJeans/agent-mesh.git repo 2>&1 | tail -3; cd repo && git checkout -q -b build/tv28-live-sitting origin/main && git log --oneline -3 && ls; ls ~/workspace/agent-platforms ~/workspace/traceview-audit 2>&1 | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01Cje5kWiW97yqvdX578t2MV (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01Cje5kWiW97yqvdX578t2MV",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01Cje5kWiW97yqvdX578t2MV"
+    }
+  ]
+}
