@@ -1,0 +1,95 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 gate toolu_01QZQJeCajrcqGiN4dPFSB9c (tool-confirmation) turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. opened 2026-12-17T05:40:58.827Z (1s ago). why uncovered: command not in envelope: gate_router. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/b4-coverage/agent-mesh/gate-router && python3 - <<'EOF'
+p='gate_answer_leg.py'
+s=open(p).read()
+old='''import gate_router as gr  # noqa: E402
+'''
+new='''import gate_router as gr  # noqa: E402
+import build_registry as br  # noqa: E402  (B4: the registry coverage join)
+'''
+s=s.replace(old,new,1)
+
+old='''        if ev.get("classification") == "in-envelope":
+            self.state["seen"][key] = {"at": gr.iso(self.clock()), "verdict": "attend-answers"}
+            return  # attend answers its own in-envelope gates; a second answer would only race it
+        sess = g["sessionUri"]
+        if not any(fnmatch.fnmatchcase(sess, p) for p in self.cfg["sessions_allow"]):
+            self.state["seen"][key] = {"at": gr.iso(self.clock()), "verdict": "out-of-scope"}
+            self.log("out-of-scope", gate=g)
+            return
+'''
+new='''        sess = g["sessionUri"]
+        in_scope = any(fnmatch.fnmatchcase(sess, p) for p in self.cfg["sessions_allow"])
+        if ev.get("classification") == "in-envelope":
+            # attend answers its own in-envelope gates (the producer's path, outside B4's bounds); a second answer
+            # would only race it. B4: a registered build's out-of-inventory gate is still raised as a coverage
+            # exception so it is never silently answered; an unregistered session's is recorded in the leg log.
+            if in_scope:
+                cov = br.coverage(self.cfg["registry_dir"], sess, g["kind"])
+                if cov["verdict"] == br.OUT_OF_INVENTORY:
+                    self._coverage_exception(ev, cov, attend_answers=True)
+                elif cov["verdict"] != br.COVERED:
+                    self.log("coverage-" + cov["verdict"], gate=g, build=cov["build"], answered_by="attend")
+            self.state["seen"][key] = {"at": gr.iso(self.clock()), "verdict": "attend-answers"}
+            return
+        if not in_scope:
+            self.state["seen"][key] = {"at": gr.iso(self.clock()), "verdict": "out-of-scope"}
+            self.log("out-of-scope", gate=g)
+            return
+        # B4 first-gate registry check (D-0047 step 3), before anything can answer: the session's registry entry
+        # must exist and the gate's kind must be in its gate_inventory. Out-of-inventory or unregistered is a
+        # coverage exception: never answered from the allowlist, never dropped. A legacy entry (pre-B4, census-only)
+        # and a covered gate proceed exactly as before B4.
+        cov = br.coverage(self.cfg["registry_dir"], sess, g["kind"])
+        if self.state.setdefault("coverage_first", {}).get(sess) is None:
+            self.state["coverage_first"][sess] = {"at": gr.iso(self.clock()), "gate": g["gateId"],
+                                                  "verdict": cov["verdict"], "build": cov["build"].get("name")}
+            self.log("coverage-first-gate", gate=g, verdict=cov["verdict"], build=cov["build"])
+        if cov["verdict"] in br.EXCEPTION_VERDICTS:
+            return self._coverage_exception(ev, cov, attend_answers=False)
+        if cov["verdict"] == br.LEGACY:
+            self.log("coverage-legacy", gate=g, build=cov["build"], missing=cov.get("missing"))
+        elif not cov["gate_allowlist"]:
+            # Registered, in inventory, and the build declared that no standing class covers it: nothing to answer
+            # from. Surfaced as uncovered exactly like any gate outside the standing answers.
+            return self._uncovered(ev, "allowlist-empty", "build %s declares gate_allowlist [] (no standing class "
+                                   "covers it)" % cov["build"].get("name"), ev.get("command_shape") or "", "command_shape")
+'''
+assert old in s; s=s.replace(old,new,1)
+
+old='''               "tool_sha256": hashlib.sha256(json.dumps(ti, sort_keys=True).encode()).hexdigest()}
+        self.emit(out)'''
+new='''               "tool_sha256": hashlib.sha256(json.dumps(ti, sort_keys=True).encode()).hexdigest(),
+               "coverage": {"verdict": cov["verdict"], "build": cov["build"].get("name"),
+                            "gate_inventory": cov["gate_inventory"], "gate_allowlist": cov["gate_allowlist"]}}
+        self.emit(out)'''
+assert old in s; s=s.replace(old,new,1)
+
+old='''    def _uncovered(self, ev, code, reason, text, text_source):'''
+new='''    def _coverage_exception(self, ev, cov, attend_answers):
+        """B4 step 4: an out-of-inventory or unregistered gate goes to the coordinator as a coverage exception with
+        the build's identity. The leg answers nothing here; the router routes it on the exception rung."""
+        g = ev["gate"]
+        text = ev.get("command_shape") or ""
+        trunc = len(text) > GATE_TEXT_MAX
+        inv = cov["gate_inventory"]
+        if cov["verdict"] == br.OUT_OF_INVENTORY:
+            reason = "gate kind %s is not in build %s's gate_inventory %s" % (g["kind"], cov["build"].get("name"), json.dumps(inv))
+        else:
+            reason = "no build registry entry names session %s%s" % (g["sessionUri"], (" (%s)" % cov["problem"]) if cov.get("problem") else "")
+        if attend_answers:
+            reason += "; attend answers it in-envelope (producer path): raised so the answer is not silent"
+        out = {"v": 1, "ts": gr.iso(self.clock()), "type": "gate_coverage_exception", "gate": g, "leg": LEG_KIND,
+               "classification": "coverage:%s" % cov["verdict"], "coverage": cov["verdict"], "reason": reason,
+               "build": cov["build"], "gate_inventory": inv, "gate_allowlist": cov["gate_allowlist"],
+               "opened_ts": ev["ts"], "answered": False, "attend_answers": bool(attend_answers),
+               "gate_text": text[:GATE_TEXT_MAX], "gate_text_truncated": trunc, "gate_text_source": "command_shape"}
+        self.emit(out)
+        self.state["seen"][gr.gate_identity(g)] = {"at": out["ts"], "verdict": "coverage:" + cov["verdict"]}
+        self.log("coverage-exception", gate=g, coverage=cov["verdict"], build=cov["build"], attend_answers=bool(attend_answers))
+
+    def _uncovered(self, ev, code, reason, text, text_source):'''
+assert old in s; s=s.replace(old,new,1)
+open(p,'w').write(s)
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01QZQJeCajrcqGiN4dPFSB9c (keyed ticket)
