@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-50cc9ccd6044",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_016aw5kBxjfW7VHimCkMez9k",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/01df893f-e515-45e2-ae41-e119374079ce",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "9e1572fa-bb5e-4f8b-b5a9-5584dc55c0e8"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: scope\":",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "{\n  \"scope\": \"active\",\n  \"limit\": 30\n}",
+  "gate_text_truncated": false,
+  "command_shape": "{\n  \"scope\": \"active\",\n  \"limit\": 30\n}",
+  "escalated_at": "2026-12-17T05:23:29.805Z",
+  "due": "2026-12-17T05:23:34.859Z",
+  "fired_at": "2026-12-17T05:23:34.860Z",
+  "age_s": 5,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/01df893f-e515-45e2-ae41-e119374079ce",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/01df893f-e515-45e2-ae41-e119374079ce gate toolu_016aw5kBxjfW7VHimCkMez9k (tool-confirmation) turn 9e1572fa-bb5e-4f8b-b5a9-5584dc55c0e8. opened 2026-12-17T05:23:29.805Z (5s ago). why uncovered: command not in envelope: scope\":. exact gate text:\n{\n  \"scope\": \"active\",\n  \"limit\": 30\n}\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/01df893f-e515-45e2-ae41-e119374079ce --gate toolu_016aw5kBxjfW7VHimCkMez9k (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_016aw5kBxjfW7VHimCkMez9k",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/01df893f-e515-45e2-ae41-e119374079ce"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/01df893f-e515-45e2-ae41-e119374079ce --gate toolu_016aw5kBxjfW7VHimCkMez9k"
+    }
+  ]
+}
