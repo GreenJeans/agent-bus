@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-d4de9e9faee2",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Ef9wQ49gfhpqDc3VP4LBaF",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b648c02e-4cfd-49af-8bbd-29239ce57b8b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; R=~/ahpd-spike/work/convene-records; shasum $R/room-20261216-step3-01/convene-record.json; for a in convened now; do node dist/room-cli.js budget --records-root $R --corr room-20261216-step3-01 --turns 5 --as-of $a | python3 -c \"import json,sys;d=json.load(sys.stdin);b=d['budget'];print(d['as_of'],{k:b[k] for k in ['n','median_s','p90_s','turns','budget_s','deadline','mark']}, b['basis'])\"; done; shasum $R/room-20261216-step3-01/convene-record.json",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; R=~/ahpd-spike/work/convene-records; shasum $R/room-20261216-step3-01/convene-record.json; for a in convened now; do node dist/room-cli.js budget --records-root $R --corr room-20261216-step3-01 --turns 5 --as-of $a | python3 -c \"import json,sys;d=json.load(sys.stdin);b=d['budget'];print(d['as_of'],{k:b[k] for k in ['n','median_s','p90_s','turns','budget_s','deadline','mark']}, b['basis'])\"; done; shasum $R/room-20261216-step3-01/convene-record.json",
+  "escalated_at": "2026-12-17T10:03:44.983Z",
+  "due": "2026-12-17T10:03:46.434Z",
+  "fired_at": "2026-12-17T10:03:46.437Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 gate toolu_01Ef9wQ49gfhpqDc3VP4LBaF (tool-confirmation) turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. opened 2026-12-17T10:03:44.983Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; R=~/ahpd-spike/work/convene-records; shasum $R/room-20261216-step3-01/convene-record.json; for a in convened now; do node dist/room-cli.js budget --records-root $R --corr room-20261216-step3-01 --turns 5 --as-of $a | python3 -c \"import json,sys;d=json.load(sys.stdin);b=d['budget'];print(d['as_of'],{k:b[k] for k in ['n','median_s','p90_s','turns','budget_s','deadline','mark']}, b['basis'])\"; done; shasum $R/room-20261216-step3-01/convene-record.json\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_01Ef9wQ49gfhpqDc3VP4LBaF (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01Ef9wQ49gfhpqDc3VP4LBaF",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_01Ef9wQ49gfhpqDc3VP4LBaF"
+    }
+  ]
+}
