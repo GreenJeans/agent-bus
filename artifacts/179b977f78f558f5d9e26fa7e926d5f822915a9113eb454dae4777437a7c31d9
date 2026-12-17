@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-698edc8802df",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "turnId": "4d904275-50d8-4db5-bc31-8b1ce580ca73",
+    "gateId": "toolu_01AzYqDfT4rVkzPRN8tHwKvt",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/room-budget2/agent-mesh/mcp-servers/agent-mesh && python3 - <<'EOF'\np='src/room-budget.ts'\ns=open(p).read()\na=\"\"\"/** The turn rows a record carries: its timing block, else the pre-timing rows convene-timing derives. */\nfunction recordTurns(rec: Record<string, unknown>): TimingTurn[] {\n  const tb = rec.timing as { kind?: unknown; turns?: unknown } | undefined;\n  if (tb && tb.kind === TIMING_KIND && Array.isArray(tb.turns)) return tb.turns as TimingTurn[];\n  c",
+  "escalated_at": "2026-12-17T13:16:32.979Z",
+  "due": "2026-12-17T13:21:32.979Z",
+  "fired_at": "2026-12-17T13:21:32.981Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01AzYqDfT4rVkzPRN8tHwKvt (tool-confirmation) on ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 turn 4d904275-50d8-4db5-bc31-8b1ce580ca73. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-698edc8802df --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/room-budget2/agent-mesh/mcp-servers/agent-mesh && python3 - <<'EOF'\np='src/room-budget.ts'\ns=open(p).read()\na=\"\"\"/** The turn rows a record carries: its timing bl",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
