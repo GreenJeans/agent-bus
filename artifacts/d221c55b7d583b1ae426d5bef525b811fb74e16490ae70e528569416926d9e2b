@@ -1,0 +1,8 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/0055e27a-47ed-4fe7-a25e-262c1eee7ab9 gate toolu_014SV3GWyv1iVVUMqmrcsiRm (tool-confirmation) turn cc994757-e18c-4841-afcf-cdb7f76d37fa. opened 2026-12-17T12:24:52.491Z (2s ago). why uncovered: command not in envelope: open(p,"w").write("COMPLETE\n\nCaveat:. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/d0102-breaker && python3 - <<'EOF'
+p="DONE-D0102.md"
+l=open(p).read().split("\n",1)
+open(p,"w").write("COMPLETE\n\nCaveat: both adopters' lane code is external, so those wirings are guard-ready in-repo but not yet called by the lanes (see \"Adopter wiring\").\n"+l[1])
+EOF
+head -4 DONE-D0102.md
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/0055e27a-47ed-4fe7-a25e-262c1eee7ab9 --gate toolu_014SV3GWyv1iVVUMqmrcsiRm (keyed ticket)
