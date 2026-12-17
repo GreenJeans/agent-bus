@@ -1,0 +1,54 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gx-56467f596087",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+    "turnId": "f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4",
+    "gateId": "toolu_01Aw5ZwyJXFuQ3u5FvgP1Zyj",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/b1b-follow/cli && P=node_modules/@microsoft/agent-host-protocol/src/types; ls $P/channels-root; grep -n -B2 -A25 \"sessionSummaryChanged\\|interface SessionSummary\\b\\|SessionStatus\" $P/channels-root/*.ts | head -150",
+  "escalated_at": "2026-12-17T07:47:23.645Z",
+  "due": "2026-12-17T08:17:23.645Z",
+  "fired_at": "2026-12-17T08:17:23.647Z",
+  "age_s": 1800,
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_01Aw5ZwyJXFuQ3u5FvgP1Zyj (tool-confirmation) on ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 turn f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-56467f596087 --by <hand>. command: cd ~/ahpd-spike/work/b1b-follow/cli && P=node_modules/@microsoft/agent-host-protocol/src/types; ls $P/channels-root; grep -n -B2 -A25 \"sessionSummaryChanged\\|interface SessionSummary\\b\\|SessionStatus\"",
+  "ack": null,
+  "surface": "MAIN CHAT",
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-56467f596087 --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6"
+    }
+  ]
+}
