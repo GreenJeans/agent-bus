@@ -1,0 +1,43 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 gate toolu_01VKXofYan3RB4wbzobzqqEq (tool-confirmation) turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. opened 2026-12-16T21:52:07.223Z (1s ago). why uncovered: forbidden: open. exact gate text:
+cd ~/ahpd-spike/work/turn-timing/repo/mcp-servers/agent-mesh && python3 - <<'EOF'
+def rep(p,a,b):
+    s=open(p).read(); assert s.count(a)==1,(p,a[:60]); open(p,'w').write(s.replace(a,b))
+P='src/convene-timing.ts'
+rep(P,"""  rounds.forEach((r, i) => {
+    const prev = i === 0 ? 'first' : (rounds[i - 1] as { landedMs: number | null }).landedMs;
+    prevLanded.set(r.round, prev);
+    const d = ms(r.dispatched_at);
+    if (prev === 'first') return;
+    if (prev === null) incomplete.push(`round ${r.round}: inter-round gap not computable (previous round ${(rounds[i - 1] as RoundRow).round} has no landing)`);""","""  // The gap is measured from the LATEST landing of every earlier round (rounds can overlap: a round dispatched while an earlier one is
+  // still out does not open a gap, and the idle time after both is counted once). Sequential rounds: exactly the previous landing.
+  rounds.forEach((r, i) => {
+    const earlier = rounds.slice(0, i);
+    const open = earlier.find((x) => x.landedMs === null);
+    const prev = i === 0 ? 'first' : open ? null : Math.max(...earlier.map((x) => x.landedMs as number));
+    prevLanded.set(r.round, prev);
+    const d = ms(r.dispatched_at);
+    if (prev === 'first') return;
+    if (prev === null) incomplete.push(`round ${r.round}: inter-round gap not computable (earlier round ${open?.round ?? '?'} has no landing)`);""")
+rep(P,"""//   inter_round_gap_secs  (derived) this turn's dispatched_at − the previous round's landed_at (the last landing of the previous
+//                   round). With no round labels every turn is its own round, so this is exactly "dispatched − previous turn's
+//                   landed". The first round has no gap (null).""","""//   inter_round_gap_secs  (derived) this turn's dispatched_at − the previous round's landed_at (the last landing of the previous
+//                   round; when rounds overlap, the latest landing of every earlier round, so idle time is never counted twice).
+//                   With no round labels every turn is its own round, so for sequential turns this is exactly "dispatched −
+//                   previous turn's landed". The first round has no gap (null).""")
+T='tests/convene-timing.test.mjs'
+rep(T,"""function feedFile(lines) {""","""test('CT-2b overlapping rounds: the gap runs from the latest landing of every earlier round, so idle time is counted once', () => {
+  const s = timingSummary([
+    turn('a', 'x', 'A', '10:00:00.000', '10:00:00.000', '10:30:00.000', 0),
+    turn('b', 'y', 'B', '10:10:00.000', '10:10:00.000', '10:20:00.000', 0),
+    turn('c', 'z', 'C', '10:35:00.000', '10:35:00.000', '10:40:00.000', 0),
+  ]);
+  assert.deepEqual(s.rounds.map((r) => [r.round, r.gap_secs]), [['A', null], ['B', -1200], ['C', 300]]);
+  assert.deepEqual(s.turns.map((r) => r.inter_round_gap_secs), [null, -1200, 300]);
+  assert.deepEqual([s.totals.wall_clock_secs, s.totals.inter_round_gap_secs, s.totals.gap_share_of_wall], [2400, 300, 0.125]);
+  assert.deepEqual(s.incomplete, ['round B: dispatched 1200s before the previous round landed (overlap, not a gap; counted 0)']);
+});
+
+function feedFile(lines) {""")
+EOF
+export PATH=/opt/homebrew/bin:$PATH && npx tsc -b && npx eslint src && node --test tests/convene-timing.test.mjs 2>&1 | grep -E "^ℹ (pass|fail)|✖"; cd ~/ahpd-spike/work/turn-timing/scratch && python3 -I baseline_turns.py turns.json && node summarize.mjs ~/ahpd-spike/work/turn-timing/repo/mcp-servers/agent-mesh/dist turns.json summary.json | head -26
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 --gate toolu_01VKXofYan3RB4wbzobzqqEq (keyed ticket)
