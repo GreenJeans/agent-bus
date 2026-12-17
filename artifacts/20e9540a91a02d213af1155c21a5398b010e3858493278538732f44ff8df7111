@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-6713c5361631",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe",
+    "turnId": "a2b527bb-8164-4a6a-8435-8979faa8377b",
+    "gateId": "toolu_01UHMSsToGZfKBgNGB9y2YRB",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd mcp-servers/agent-mesh && mkdir -p rooms/advancement && cat > rooms/advancement/com.greenjeans.room-advance.plist <<'EOF'\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<!-- The advancement watcher (orchestrator offload item 1; src/room-advance.ts). Template: install under ~/Library/LaunchAgents at\n     deploy (merge lane), with the three @...@ paths filled in: the installed server's dist/, the conv",
+  "escalated_at": "2026-12-16T23:18:00.472Z",
+  "due": "2026-12-16T23:18:00.472Z",
+  "fired_at": "2026-12-16T23:18:00.585Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01UHMSsToGZfKBgNGB9y2YRB (tool-confirmation) on ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe turn a2b527bb-8164-4a6a-8435-8979faa8377b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-6713c5361631 --by <hand>. command: cd mcp-servers/agent-mesh && mkdir -p rooms/advancement && cat > rooms/advancement/com.greenjeans.room-advance.plist <<'EOF'\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DT",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
