@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-8016e4c57589",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01HFNoY8H3XesyA127yindpD",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "87554d25-d4ef-4fe8-99fb-065e9ac4b0be"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\np='traceview/tests/tv15_docs.py'\ns=open(p).read()\nold='''def write_fixture():\n    doc = contract_doc()\n'''\nnew='''def portable(doc):\n    \"\"\"The document with this clone's absolute repo prefix stripped from every\n    string (source paths), so the committed fixture compares equal in any clone.\"\"\"\n    root = F.REPO.rstrip(os.sep) + os.sep\n\n    def walk(v):\n        if isinstance(v, str):\n            return v.replace(root, \"\")\n        if isinstance(v, list):\n            return [walk(x) for x in v]\n        if isinstance(v, dict):\n            return {k: walk(x) for k, x in v.items()}\n        return v\n    return walk(doc)\n\n\ndef write_fixture():\n    doc = portable(contract_doc())\n'''\nassert old in s; s=s.replace(old,new); open(p,'w').write(s)\np='traceview/tests/test_tv15_render.py'\ns=open(p).read()\nold='''        fresh = D.contract_doc()\n'''\nnew='''        fresh = D.portable(D.contract_doc())  # repo-relative paths: the fixture is clone-independent\n'''\nassert old in s; s=s.replace(old,new); open(p,'w').write(s)\nEOF\ncd traceview/tests && python3 -c 'import tv15_docs; print(tv15_docs.write_fixture())' && cd ../.. && git diff --stat -- traceview/tests/fixtures/tv15/ && grep -c '/Users/' traceview/tests/fixtures/tv15/gate-contract-doc.json; git diff traceview/tests/fixtures/tv15/ | grep '^[-+]' | grep -v '/Users/\\|\"traceview/\\|\"_note\"' | head; python3 -m unittest discover -s traceview/tests 2>&1 | tail -3",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\np='traceview/tests/tv15_docs.py'\ns=open(p).read()\nold='''def write_fixture():\n    doc = contract_doc()\n'''\nnew='''def portable(doc):\n    \"\"\"The document with this clone's absolute repo prefix stripped from every\n    string (source paths), so the committed fixture compares equal in any clone.\"\"\"\n    root = F.REPO.rstrip(os.sep) + os.sep\n\n    def walk(v):\n        if isinstance(v, str):\n            return v.replace(root, \"\")\n        if isinstance(v, list):\n            return [walk(x) for x in v]\n        if isinstance(v, dict):\n            return {k: walk(x) for k, x in v.items()}\n        return v\n    return walk(doc)\n\n\ndef write_fixture():\n    doc = portable(contract_doc())\n'''\nassert old in s; s=s.replace(old,new); open(p,'w').write(s)\np='traceview/tests/test_tv15_render.py'\ns=open(p).read()\nold='''        fresh = D.contract_doc()\n'''\nnew='''        fresh = D.portable(D.contract_doc())  # repo-relative paths: the fixture is clone-independent\n'''\nassert old in s; s=s.replace(old,new); open(p,'w').write(s)\nEOF\ncd traceview/tests && python3 -c 'import tv15_docs; print(tv15_docs.write_fixture())' && cd ../.. && git diff --stat -- traceview/tests/fixtures/tv15/ && grep -c '/Users/' traceview/tests/fixtures/tv15/gate-contract-doc.json; git diff traceview/tests/fixtures/tv15/ | grep '^[-+]' | grep -v '/Users/\\|\"traceview/\\|\"_note\"' | head; python3 -m unittest discover -s traceview/tests 2>&1 | tail -3",
+  "escalated_at": "2026-12-16T21:47:10.150Z",
+  "due": "2026-12-16T21:47:13.250Z",
+  "fired_at": "2026-12-16T21:47:13.256Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 gate toolu_01HFNoY8H3XesyA127yindpD (tool-confirmation) turn 87554d25-d4ef-4fe8-99fb-065e9ac4b0be. opened 2026-12-16T21:47:10.150Z (3s ago). why uncovered: forbidden: python3 -c. exact gate text:\npython3 - <<'EOF'\np='traceview/tests/tv15_docs.py'\ns=open(p).read()\nold='''def write_fixture():\n    doc = contract_doc()\n'''\nnew='''def portable(doc):\n    \"\"\"The document with this clone's absolute repo prefix stripped from every\n    string (source paths), so the committed fixture compares equal in any clone.\"\"\"\n    root = F.REPO.rstrip(os.sep) + os.sep\n\n    def walk(v):\n        if isinstance(v, str):\n            return v.replace(root, \"\")\n        if isinstance(v, list):\n            return [walk(x) for x in v]\n        if isinstance(v, dict):\n            return {k: walk(x) for k, x in v.items()}\n        return v\n    return walk(doc)\n\n\ndef write_fixture():\n    doc = portable(contract_doc())\n'''\nassert old in s; s=s.replace(old,new); open(p,'w').write(s)\np='traceview/tests/test_tv15_render.py'\ns=open(p).read()\nold='''        fresh = D.contract_doc()\n'''\nnew='''        fresh = D.portable(D.contract_doc())  # repo-relative paths: the fixture is clone-independent\n'''\nassert old in s; s=s.replace(old,new); open(p,'w').write(s)\nEOF\ncd traceview/tests && python3 -c 'import tv15_docs; print(tv15_docs.write_fixture())' && cd ../.. && git diff --stat -- traceview/tests/fixtures/tv15/ && grep -c '/Users/' traceview/tests/fixtures/tv15/gate-contract-doc.json; git diff traceview/tests/fixtures/tv15/ | grep '^[-+]' | grep -v '/Users/\\|\"traceview/\\|\"_note\"' | head; python3 -m unittest discover -s traceview/tests 2>&1 | tail -3\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 --gate toolu_01HFNoY8H3XesyA127yindpD (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}

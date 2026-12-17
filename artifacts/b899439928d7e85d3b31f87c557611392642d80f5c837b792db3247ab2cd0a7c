@@ -1,0 +1,37 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 gate toolu_01HFNoY8H3XesyA127yindpD (tool-confirmation) turn 87554d25-d4ef-4fe8-99fb-065e9ac4b0be. opened 2026-12-16T21:47:10.150Z (3s ago). why uncovered: forbidden: python3 -c. exact gate text:
+python3 - <<'EOF'
+p='traceview/tests/tv15_docs.py'
+s=open(p).read()
+old='''def write_fixture():
+    doc = contract_doc()
+'''
+new='''def portable(doc):
+    """The document with this clone's absolute repo prefix stripped from every
+    string (source paths), so the committed fixture compares equal in any clone."""
+    root = F.REPO.rstrip(os.sep) + os.sep
+
+    def walk(v):
+        if isinstance(v, str):
+            return v.replace(root, "")
+        if isinstance(v, list):
+            return [walk(x) for x in v]
+        if isinstance(v, dict):
+            return {k: walk(x) for k, x in v.items()}
+        return v
+    return walk(doc)
+
+
+def write_fixture():
+    doc = portable(contract_doc())
+'''
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+p='traceview/tests/test_tv15_render.py'
+s=open(p).read()
+old='''        fresh = D.contract_doc()
+'''
+new='''        fresh = D.portable(D.contract_doc())  # repo-relative paths: the fixture is clone-independent
+'''
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+EOF
+cd traceview/tests && python3 -c 'import tv15_docs; print(tv15_docs.write_fixture())' && cd ../.. && git diff --stat -- traceview/tests/fixtures/tv15/ && grep -c '/Users/' traceview/tests/fixtures/tv15/gate-contract-doc.json; git diff traceview/tests/fixtures/tv15/ | grep '^[-+]' | grep -v '/Users/\|"traceview/\|"_note"' | head; python3 -m unittest discover -s traceview/tests 2>&1 | tail -3
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 --gate toolu_01HFNoY8H3XesyA127yindpD (keyed ticket)
