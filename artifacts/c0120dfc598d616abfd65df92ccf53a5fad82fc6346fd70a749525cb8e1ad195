@@ -1,0 +1,68 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe gate toolu_0138HrenV9gotKCcSFVzq36Y (tool-confirmation) turn a2b527bb-8164-4a6a-8435-8979faa8377b. opened 2026-12-16T22:59:57.003Z (1s ago). why uncovered: command not in envelope: import. exact gate text:
+python3 - <<'EOF'
+import re
+f='src/room-instantiate.ts'
+s=open(f).read()
+def rep(a,b,cnt=1):
+    global s
+    assert s.count(a)==cnt,(a,s.count(a))
+    s=s.replace(a,b)
+rep("import { STAMP_SOURCES, TIMING_KIND, gateFeedPath, gateWaitFromFeed, timingBlock, type TimingTurn } from './convene-timing.js';",
+"import { STAMP_SOURCES, TIMING_KIND, gateFeedPath, gateWaitFromFeed, timingBlock, type TimingTurn } from './convene-timing.js';\nimport { SPEC_FILE, SpecError, filedPacket, packetSource, readConveningSpec, roomProblems, specTurns, type ReadSpec } from './convening-spec.js';")
+rep("""  wake: { value: WakeProfile; file: string; sha256: string } | null;
+  participants: Participant[];
+}""","""  wake: { value: WakeProfile; file: string; sha256: string } | null;
+  participants: Participant[];
+  /** the room's turn chain (convening-spec/0), when one was given at convene time; null: manual rounds, exactly as before */
+  conveningSpec: ReadSpec | null;
+}""")
+rep("""  wakeProfile?: string;
+  now?: () => Date;
+}""","""  wakeProfile?: string;
+  /** optional convening-spec/0 file: the room's turn chain, filed beside the convene record (room-advance.ts executes it) */
+  conveningSpec?: string;
+  now?: () => Date;
+}""")
+rep("""  if (typeof s.note_taker === 'string' && !keys.includes(s.note_taker)) gaps.push(`room spec: note_taker ${s.note_taker} is not a given descriptor`);
+  if (gaps.length) throw""","""  if (typeof s.note_taker === 'string' && !keys.includes(s.note_taker)) gaps.push(`room spec: note_taker ${s.note_taker} is not a given descriptor`);
+  // The convening spec (optional, additive): hash verified, structure and room binding checked here, with every other gap.
+  let conveningSpec: ReadSpec | null = null;
+  if (inp.conveningSpec !== undefined) {
+    try {
+      conveningSpec = readConveningSpec(inp.conveningSpec);
+    } catch (e) {
+      if (!(e instanceof SpecError)) throw e;
+      gaps.push(...(e.problems.length ? e.problems.map((x) => `convening spec: ${x}`) : [`convening spec: ${e.message}`]));
+    }
+    if (conveningSpec) {
+      if (typeof s.corr !== 'string') gaps.push('convening spec: the room spec must state its corr when a convening spec is given (the spec is bound to one convening id)');
+      else for (const x of roomProblems(conveningSpec.spec, { corr: s.corr, descriptors: keys }, (t) => packetSource(conveningSpec?.file as string, t))) gaps.push(`convening spec: ${x}`);
+    }
+  }
+  if (gaps.length) throw""")
+rep("""  return { corr, corrSource: s.corr ? 'spec' : 'generated', registry, store, spec, host, wake: wakeP, participants };""",
+"""  return { corr, corrSource: s.corr ? 'spec' : 'generated', registry, store, spec, host, wake: wakeP, participants, conveningSpec };""")
+rep("""    inputs: { spec: { file: plan.spec.file, sha256: plan.spec.sha256 }, descriptors: plan.participants.map((p) => ({ key: p.key, file: p.descriptor.file, sha256: p.descriptor.sha256 })) },""",
+"""    inputs: {
+      spec: { file: plan.spec.file, sha256: plan.spec.sha256 },
+      descriptors: plan.participants.map((p) => ({ key: p.key, file: p.descriptor.file, sha256: p.descriptor.sha256 })),
+      // additive: present only when the room was convened with a turn chain
+      ...(plan.conveningSpec ? { convening_spec: { file: plan.conveningSpec.file, sha256: plan.conveningSpec.sha256, file_sha256: plan.conveningSpec.fileSha256, rounds: plan.conveningSpec.spec.rounds.map((r) => r.id) } } : {}),
+    },""")
+rep("""  for (const p of plan.participants) fs.copyFileSync(p.descriptor.file, path.join(dir, 'inputs', 'descriptors', `${p.key}.json`));
+""","""  for (const p of plan.participants) fs.copyFileSync(p.descriptor.file, path.join(dir, 'inputs', 'descriptors', `${p.key}.json`));
+  if (plan.conveningSpec) {
+    // Filed verbatim (its own hash still verifies), with its packets, before the record exists: the watcher acts only on a room
+    // whose convene record and spec are both on the record path.
+    const cs = plan.conveningSpec;
+    fs.copyFileSync(cs.file, path.join(dir, SPEC_FILE));
+    for (const { turn } of specTurns(cs.spec)) {
+      fs.mkdirSync(path.dirname(filedPacket(dir, turn.turn_id)), { recursive: true });
+      fs.copyFileSync(packetSource(cs.file, turn), filedPacket(dir, turn.turn_id));
+    }
+  }
+""")
+open(f,'w').write(s)
+EOF
+grep -n "planRoom(inputs)\|instantiateRoom({" src/room-cli.ts
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe --gate toolu_0138HrenV9gotKCcSFVzq36Y (keyed ticket)
