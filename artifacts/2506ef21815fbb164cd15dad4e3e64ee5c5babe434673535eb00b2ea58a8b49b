@@ -1,0 +1,37 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 gate toolu_01Fp9pCzHvipXDpwmNX1vgzR (tool-confirmation) turn 8dc2e7b3-64d9-45c8-af99-f1ed5afab767. opened 2026-12-17T08:46:20.911Z (2s ago). why uncovered: command not in envelope: def. exact gate text:
+python3 - <<'EOF'
+p='src/seat-host-cli.ts'; s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1, a
+    s=s.replace(a,b)
+rep("const WAKE_ONLY = ['--packet', ...PACKET_FLAGS, '--runner-config', '--detach', '--detached-child'];",
+"/** Amendment-close (D-0152): wake --amend-close --items <id,id,...> --ref <ruling> --actor <who> --reason <why>. */\nconst AMEND_FLAGS = ['--items', '--ref', '--actor', '--reason'];\nconst WAKE_ONLY = ['--packet', ...PACKET_FLAGS, '--runner-config', '--detach', '--detached-child', '--amend-close', ...AMEND_FLAGS];")
+rep("import { admit, closeUnverified,","import { admit, amendClose, closeUnverified,")
+rep("'--packet', ...PACKET_FLAGS, '--runner-config', '--detached-child', ...FUNCTION_FLAGS]);","'--packet', ...PACKET_FLAGS, '--runner-config', '--detached-child', ...AMEND_FLAGS, ...FUNCTION_FLAGS]);")
+rep("""    if (args.includes('--close-unverified')) {
+      out({ ok: true, verb, seat: await closeUnverified(env(), p, seatId) });""",
+"""    if (args.includes('--amend-close')) {
+      for (const f of ['--close-unverified', '--gated', '--resume', '--decision', '--packet', ...PACKET_FLAGS, '--runner-config', '--detach', '--detached-child']) if (args.includes(f)) throw new UsageError(`${f} is not an --amend-close flag`);
+      // The authority inputs are checked by amendClose itself (before the lock and before any read or write), so a missing one
+      // refuses with nothing touched whichever way the path is reached; the refusal exits nonzero.
+      const items = flag(args, '--items');
+      const r = await amendClose(env(), p, seatId, {
+        items: items === undefined ? undefined : items.split(',').map((i) => i.trim()),
+        ref: flag(args, '--ref'),
+        actor: flag(args, '--actor'),
+        reason: flag(args, '--reason'),
+      });
+      out({ ok: true, verb, disposition: 'amendment-closed', ...r });
+      return 0;
+    }
+    for (const f of AMEND_FLAGS) if (args.includes(f)) throw new UsageError(`${f} is only for wake --amend-close`);
+    if (args.includes('--close-unverified')) {
+      out({ ok: true, verb, seat: await closeUnverified(env(), p, seatId) });""")
+rep("//   node dist/seat-host-cli.js wake      --registry <file> --seat <id> --close-unverified   (coordinator: close a failed wake forward)\n",
+"//   node dist/seat-host-cli.js wake      --registry <file> --seat <id> --close-unverified   (coordinator: close a failed wake forward)\n//   node dist/seat-host-cli.js wake      --registry <file> --seat <id> --amend-close --items <id,id,...> --ref <ruling> --actor <who>\n//                                        --reason <why>   (coordinator, D-0152: a wake failing ONLY items/digest-lines against its\n//                                        registration: amend the registration to the seat receipt's itemsProcessed, re-run every check,\n//                                        close forward; ref/actor/reason mandatory; any refusal changes nothing)\n")
+rep("| --close-unverified]","| --close-unverified | --amend-close --items <ids> --ref <r> --actor <a> --reason <why>]")
+open(p,'w').write(s)
+EOF
+sed -n 66,90p src/seat-host-cli.ts
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 --gate toolu_01Fp9pCzHvipXDpwmNX1vgzR (keyed ticket)
