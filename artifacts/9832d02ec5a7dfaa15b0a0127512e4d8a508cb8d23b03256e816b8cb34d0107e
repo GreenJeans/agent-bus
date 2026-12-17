@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-b70b19a756dc",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_016xeTYAocSRyJRX1Q5PAxPY",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4a32c27-52d2-4314-b7c1-6da241636699"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: curl",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "L=~/ahpd-spike/work/tv15-render/live; cat >> $L/verify_live.py <<'EOF'\n\n# ---- gates: every open gate line's \"since\" is the gate's first gate_opened event in attend's feed\nfeed = os.path.expanduser(\"~/Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl\")\nfirst = {}\nfor line in open(feed, encoding=\"utf-8\"):\n    try:\n        e = json.loads(line)\n    except ValueError:\n        continue\n    if e.get(\"type\") == \"gate_opened\" and not e.get(\"dry_run\"):\n        gid = (e.get(\"gate\") or {}).get(\"gateId\")\n        first.setdefault(gid, e[\"ts\"])\ngfails, gchecks = [], 0\nfor gid, since, basis in re.findall(r'<div data-gate=\"([^\"]+)\"[^>]*>.*?\\(since ([^,]+), ([^)]*)\\)', page):\n    gchecks += 1\n    if \"gate_opened\" in basis and first.get(gid) != since:\n        gfails.append(\"gate %s since %s, feed first gate_opened %s\" % (gid, since, first.get(gid)))\nprint(\"open gate lines %d, checked against the feed, failures %d\" % (gchecks, len(gfails)))\nfor f in gfails: print(\"FAIL\", f)\nsys.exit(1 if (fails or gfails) else 0)\nEOF\ncd ~/ahpd-spike/work/tv15-render/repo && python3 -m traceview.cli render --config $L/live-config.json --json > $L/live-doc.json && (python3 -m traceview.cli serve --config $L/live-config.json --port 8790 > $L/serve.log 2>&1 &) ; sleep 2; curl -s http://127.0.0.1:8790/ > $L/live-page.html; curl -s http://127.0.0.1:8790/api/v1/entities > $L/live-served-doc.json; python3 $L/verify_live.py $L/live-page.html; echo \"verify exit $?\"",
+  "gate_text_truncated": false,
+  "command_shape": "L=~/ahpd-spike/work/tv15-render/live; cat >> $L/verify_live.py <<'EOF'\n\n# ---- gates: every open gate line's \"since\" is the gate's first gate_opened event in attend's feed\nfeed = os.path.expanduser(\"~/Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl\")\nfirst = {}\nfor line in open(feed, encoding=\"utf-8\"):\n    try:\n        e = json.loads(line)\n    except ValueError:\n        continue\n    if e.get(\"type\") == \"gate_opened\" and not e.get(\"dry_run\"):\n        gid = (e.get(\"gate\") or {}).get(\"gateId\")\n        first.setdefault(gid, e[\"ts\"])\ngfails, gchecks = [], 0\nfor gid, since, basis in re.findall(r'<div data-gate=\"([^\"]+)\"[^>]*>.*?\\(since ([^,]+), ([^)]*)\\)', page):\n    gchecks += 1\n    if \"gate_opened\" in basis and first.get(gid) != since:\n        gfails.append(\"gate %s since %s, feed first gate_opened %s\" % (gid, since, first.get(gid)))\nprint(\"open gate lines %d, checked against the feed, failures %d\" % (gchecks, len(gfails)))\nfor f in gfails: print(\"FAIL\", f)\nsys.exit(1 if (fails or gfails) else 0)\nEOF\ncd ~/ahpd-spike/work/tv15-render/repo && python3 -m traceview.cli render --config $L/live-config.json --json > $L/live-doc.json && (python3 -m traceview.cli serve --config $L/live-config.json --port 8790 > $L/serve.log 2>&1 &) ; sleep 2; curl -s http://127.0.0.1:8790/ > $L/live-page.html; curl -s http://127.0.0.1:8790/api/v1/entities > $L/live-served-doc.json; python3 $L/verify_live.py $L/live-page.html; echo \"verify exit $?\"",
+  "escalated_at": "2026-12-16T21:03:34.262Z",
+  "due": "2026-12-16T21:03:37.041Z",
+  "fired_at": "2026-12-16T21:03:37.043Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 gate toolu_016xeTYAocSRyJRX1Q5PAxPY (tool-confirmation) turn e4a32c27-52d2-4314-b7c1-6da241636699. opened 2026-12-16T21:03:34.262Z (2s ago). why uncovered: forbidden: curl. exact gate text:\nL=~/ahpd-spike/work/tv15-render/live; cat >> $L/verify_live.py <<'EOF'\n\n# ---- gates: every open gate line's \"since\" is the gate's first gate_opened event in attend's feed\nfeed = os.path.expanduser(\"~/Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl\")\nfirst = {}\nfor line in open(feed, encoding=\"utf-8\"):\n    try:\n        e = json.loads(line)\n    except ValueError:\n        continue\n    if e.get(\"type\") == \"gate_opened\" and not e.get(\"dry_run\"):\n        gid = (e.get(\"gate\") or {}).get(\"gateId\")\n        first.setdefault(gid, e[\"ts\"])\ngfails, gchecks = [], 0\nfor gid, since, basis in re.findall(r'<div data-gate=\"([^\"]+)\"[^>]*>.*?\\(since ([^,]+), ([^)]*)\\)', page):\n    gchecks += 1\n    if \"gate_opened\" in basis and first.get(gid) != since:\n        gfails.append(\"gate %s since %s, feed first gate_opened %s\" % (gid, since, first.get(gid)))\nprint(\"open gate lines %d, checked against the feed, failures %d\" % (gchecks, len(gfails)))\nfor f in gfails: print(\"FAIL\", f)\nsys.exit(1 if (fails or gfails) else 0)\nEOF\ncd ~/ahpd-spike/work/tv15-render/repo && python3 -m traceview.cli render --config $L/live-config.json --json > $L/live-doc.json && (python3 -m traceview.cli serve --config $L/live-config.json --port 8790 > $L/serve.log 2>&1 &) ; sleep 2; curl -s http://127.0.0.1:8790/ > $L/live-page.html; curl -s http://127.0.0.1:8790/api/v1/entities > $L/live-served-doc.json; python3 $L/verify_live.py $L/live-page.html; echo \"verify exit $?\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 --gate toolu_016xeTYAocSRyJRX1Q5PAxPY (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
