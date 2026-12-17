@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-2768b69f285a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01GhaZo6Eve77udYb8UZxT3K",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cf1cd9ae-0726-4449-86f4-39dd90e16b60"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "exec path outside workdir: /usr/bin/python3",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/b4-coverage/agent-mesh && python3 -m unittest discover -s gate-router/tests 2>&1 | tail -3; /usr/bin/python3 -m unittest discover -s gate-router/tests 2>&1 | tail -1; python3 -m unittest discover -s traceview/tests 2>&1 | tail -3; export PATH=/opt/homebrew/bin:$PATH; node --test tests/gate-router.test.mjs 2>&1 | grep -E \"^\u2139 (pass|fail)\"",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/b4-coverage/agent-mesh && python3 -m unittest discover -s gate-router/tests 2>&1 | tail -3; /usr/bin/python3 -m unittest discover -s gate-router/tests 2>&1 | tail -1; python3 -m unittest discover -s traceview/tests 2>&1 | tail -3; export PATH=/opt/homebrew/bin:$PATH; node --test tests/gate-router.test.mjs 2>&1 | grep -E \"^\u2139 (pass|fail)\"",
+  "escalated_at": "2026-12-17T11:05:13.284Z",
+  "due": "2026-12-17T11:05:14.791Z",
+  "fired_at": "2026-12-17T11:05:14.793Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 gate toolu_01GhaZo6Eve77udYb8UZxT3K (tool-confirmation) turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. opened 2026-12-17T11:05:13.284Z (1s ago). why uncovered: exec path outside workdir: /usr/bin/python3. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/b4-coverage/agent-mesh && python3 -m unittest discover -s gate-router/tests 2>&1 | tail -3; /usr/bin/python3 -m unittest discover -s gate-router/tests 2>&1 | tail -1; python3 -m unittest discover -s traceview/tests 2>&1 | tail -3; export PATH=/opt/homebrew/bin:$PATH; node --test tests/gate-router.test.mjs 2>&1 | grep -E \"^\u2139 (pass|fail)\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01GhaZo6Eve77udYb8UZxT3K (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
