@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-9b63a7dcc0aa",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7",
+    "turnId": "31d82b8c-393c-4c03-9a1b-a380333d9405",
+    "gateId": "toolu_01EQa3adwh4uwE8ZVtwxjU21",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git add tools/event-feed && git status --short tools/event-feed && git commit -q -F - <<'EOF'\nT-A: ahp-event/0 tailer/emitter (stage T piece A) under tools/event-feed\n\nMac-side, read-only derive-at-tail emitter for the frozen ahp-event/0\nenvelope. Tails convene-records (record, convene-timing, receipts, turn\nfiles) and build records; POSTs JSONL to the receiver's /append\n(AHP_EVENT_RECEIVER_URL, default http://127.0.0.1:8791).\n\n- at = the source's own write-once stamp, or null as a named hole\n- ",
+  "escalated_at": "2026-12-17T09:25:00.513Z",
+  "due": "2026-12-17T09:25:00.513Z",
+  "fired_at": "2026-12-17T09:25:00.694Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01EQa3adwh4uwE8ZVtwxjU21 (tool-confirmation) on ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7 turn 31d82b8c-393c-4c03-9a1b-a380333d9405. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-9b63a7dcc0aa --by <hand>. command: git add tools/event-feed && git status --short tools/event-feed && git commit -q -F - <<'EOF'\nT-A: ahp-event/0 tailer/emitter (stage T piece A) under tools/event-feed\n\nMac-side, read-only derive-at-ta",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
