@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-5c0579cf6ebc",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+    "turnId": "c611a153-15c5-4d2f-b84e-f17c61b16577",
+    "gateId": "toolu_01Ximpwdbrx9cJkjARaypqZp",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "F=tools/traceview-e2e/harness.config.ts && /usr/bin/perl -0pi -e 's/^<<<<<<< HEAD\\n(.*?)^=======\\n.*?scenarios\\/truth\\.json\\)\\n(.*?)^>>>>>>> ae07a0b\\n/$1$2/ms' $F && /usr/bin/perl -pi -e \"s/(name: 'library'.*port: )8745/\\${1}8746/\" $F && R=traceview/README.md && /usr/bin/perl -0pi -e 's/^<<<<<<< HEAD\\n(.*?)^=======\\n(.*?)^>>>>>>> ae07a0b\\n/$1$2/ms' $R && grep -c -E '^(<<<<<<<|=======|>>>>>>>)' $F $R; sed -n 5,16p $F; grep -n \"name: 'library'\" $F; sed -n 17,22p $R; git diff -U0 HEAD -- tools/trac",
+  "escalated_at": "2026-12-16T20:56:29.134Z",
+  "due": "2026-12-16T20:56:29.134Z",
+  "fired_at": "2026-12-16T20:56:29.227Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Ximpwdbrx9cJkjARaypqZp (tool-confirmation) on ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 turn c611a153-15c5-4d2f-b84e-f17c61b16577. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-5c0579cf6ebc --by <hand>. command: F=tools/traceview-e2e/harness.config.ts && /usr/bin/perl -0pi -e 's/^<<<<<<< HEAD\\n(.*?)^=======\\n.*?scenarios\\/truth\\.json\\)\\n(.*?)^>>>>>>> ae07a0b\\n/$1$2/ms' $F && /usr/bin/perl -pi -e \"s/(name: 'li",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
