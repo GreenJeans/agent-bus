@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 gate toolu_01BxzoyoekdCCj92PTrcty8L (tool-confirmation) turn c611a153-15c5-4d2f-b84e-f17c61b16577. opened 2026-12-16T21:04:37.787Z (1s ago). why uncovered: command not in envelope: (cd. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH && L=../merged && mkdir -p $L && python3 -m unittest discover -s traceview/tests > $L/python.log 2>&1; tail -3 $L/python.log; (cd tools/traceview-e2e && npx playwright test > ../../$L/e2e.log 2>&1; echo \"pw exit=$?\"; tail -2 ../../$L/e2e.log; echo \"console-errors: $(cat evidence/console-errors.json)\"); git checkout -- tools/traceview-e2e/evidence; git status --short | head; R=$PWD; (cd tools/traceview-e2e && npx -y -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck --typeRoots $R/mcp-servers/agent-mesh/node_modules/@types --types node harness.config.ts playwright.config.ts tests/*.ts; echo \"e2e tsc exit=$?\"); grep -nE '\"(build|lint|typecheck)\"' mcp-servers/agent-mesh/package.json\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 --gate toolu_01BxzoyoekdCCj92PTrcty8L (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-81fb8646d640",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T21:04:37.787Z",
+  "due": "2026-12-16T21:04:39.301Z",
+  "fired_at": "2026-12-16T21:04:39.303Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01BxzoyoekdCCj92PTrcty8L",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c611a153-15c5-4d2f-b84e-f17c61b16577"
+  },
+  "question": "Answer this uncovered gate? toolu_01BxzoyoekdCCj92PTrcty8L",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 --gate toolu_01BxzoyoekdCCj92PTrcty8L"
+    }
+  ]
+}
