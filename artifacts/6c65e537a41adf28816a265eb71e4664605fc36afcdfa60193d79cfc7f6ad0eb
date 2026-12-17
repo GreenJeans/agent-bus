@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-3028bc681890",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01D7xaDzAAFGnTtvwBAXr781",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: await",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv14-panel/repo/tools/traceview-e2e && grep -n \"activity\" tests/fixtures.ts | head -3; python3 - <<'EOF'\np='tests/ahp.spec.ts'; s=open(p).read()\nold='''    await page.screenshot({ path: path.join(EVIDENCE_DIR, 'ahp-activity-1280.png'), fullPage: true });\n  });\n});\n'''\nnew='''    await page.screenshot({ path: path.join(EVIDENCE_DIR, 'ahp-activity-1280.png'), fullPage: true });\n  });\n\n  test('AHP-C1 F-TV-14 contract: no return leg, no flag; gate observations carry {class, command_hash}; nothing but GET', async ({ request }) => {\n    const doc = (await apiDoc(request, U)) as unknown as { capabilities: Record<string, unknown>; actions: unknown[]; control: unknown; entities: Row[] };\n    // This surface configures no control: the flag is absent, the log is empty, and the server stays read-only.\n    expect(doc.capabilities, 'capabilities without a live return leg').toEqual({});\n    expect(doc.actions).toEqual([]);\n    expect(doc.control).toBeNull();\n    const events = doc.entities.flatMap((r) => ((r.activity as { type: string }[] | undefined) ?? []).filter((e) => e.type === 'gate')) as unknown as\n      { state: string; class: string | null; command_hash: string | null }[];\n    expect(events.length, 'gate activity on the ahp surface').toBeGreaterThan(0);\n    for (const e of events) {\n      expect(e, 'class key on every gate observation').toHaveProperty('class');\n      expect(e, 'command_hash key on every gate observation').toHaveProperty('command_hash');\n      if (e.state !== 'open' && e.state !== 'escalated') expect([e.class, e.command_hash], 'a closed gate offers no control').toEqual([null, null]);\n    }\n    const post = await request.post(`${U}/api/v1/actions`, { data: { verb: 'ring', session: 'x' } });\n    expect(post.status(), 'no control block: POST is 405').toBe(405);\n  });\n});\n'''\nassert s.count(old)==1; s=s.replace(old,new); open(p,'w').write(s)\nEOF\ngrep -n \"activity\" tests/fixtures.ts | head",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv14-panel/repo/tools/traceview-e2e && grep -n \"activity\" tests/fixtures.ts | head -3; python3 - <<'EOF'\np='tests/ahp.spec.ts'; s=open(p).read()\nold='''    await page.screenshot({ path: path.join(EVIDENCE_DIR, 'ahp-activity-1280.png'), fullPage: true });\n  });\n});\n'''\nnew='''    await page.screenshot({ path: path.join(EVIDENCE_DIR, 'ahp-activity-1280.png'), fullPage: true });\n  });\n\n  test('AHP-C1 F-TV-14 contract: no return leg, no flag; gate observations carry {class, command_hash}; nothing but GET', async ({ request }) => {\n    const doc = (await apiDoc(request, U)) as unknown as { capabilities: Record<string, unknown>; actions: unknown[]; control: unknown; entities: Row[] };\n    // This surface configures no control: the flag is absent, the log is empty, and the server stays read-only.\n    expect(doc.capabilities, 'capabilities without a live return leg').toEqual({});\n    expect(doc.actions).toEqual([]);\n    expect(doc.control).toBeNull();\n    const events = doc.entities.flatMap((r) => ((r.activity as { type: string }[] | undefined) ?? []).filter((e) => e.type === 'gate')) as unknown as\n      { state: string; class: string | null; command_hash: string | null }[];\n    expect(events.length, 'gate activity on the ahp surface').toBeGreaterThan(0);\n    for (const e of events) {\n      expect(e, 'class key on every gate observation').toHaveProperty('class');\n      expect(e, 'command_hash key on every gate observation').toHaveProperty('command_hash');\n      if (e.state !== 'open' && e.state !== 'escalated') expect([e.class, e.command_hash], 'a closed gate offers no control').toEqual([null, null]);\n    }\n    const post = await request.post(`${U}/api/v1/actions`, { data: { verb: 'ring', session: 'x' } });\n    expect(post.status(), 'no control block: POST is 405').toBe(405);\n  });\n});\n'''\nassert s.count(old)==1; s=s.replace(old,new); open(p,'w').write(s)\nEOF\ngrep -n \"activity\" tests/fixtures.ts | head",
+  "escalated_at": "2026-12-16T22:03:26.794Z",
+  "due": "2026-12-16T22:03:31.368Z",
+  "fired_at": "2026-12-16T22:03:31.375Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01D7xaDzAAFGnTtvwBAXr781 (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T22:03:26.794Z (4s ago). why uncovered: command not in envelope: await. exact gate text:\ncd ~/ahpd-spike/work/tv14-panel/repo/tools/traceview-e2e && grep -n \"activity\" tests/fixtures.ts | head -3; python3 - <<'EOF'\np='tests/ahp.spec.ts'; s=open(p).read()\nold='''    await page.screenshot({ path: path.join(EVIDENCE_DIR, 'ahp-activity-1280.png'), fullPage: true });\n  });\n});\n'''\nnew='''    await page.screenshot({ path: path.join(EVIDENCE_DIR, 'ahp-activity-1280.png'), fullPage: true });\n  });\n\n  test('AHP-C1 F-TV-14 contract: no return leg, no flag; gate observations carry {class, command_hash}; nothing but GET', async ({ request }) => {\n    const doc = (await apiDoc(request, U)) as unknown as { capabilities: Record<string, unknown>; actions: unknown[]; control: unknown; entities: Row[] };\n    // This surface configures no control: the flag is absent, the log is empty, and the server stays read-only.\n    expect(doc.capabilities, 'capabilities without a live return leg').toEqual({});\n    expect(doc.actions).toEqual([]);\n    expect(doc.control).toBeNull();\n    const events = doc.entities.flatMap((r) => ((r.activity as { type: string }[] | undefined) ?? []).filter((e) => e.type === 'gate')) as unknown as\n      { state: string; class: string | null; command_hash: string | null }[];\n    expect(events.length, 'gate activity on the ahp surface').toBeGreaterThan(0);\n    for (const e of events) {\n      expect(e, 'class key on every gate observation').toHaveProperty('class');\n      expect(e, 'command_hash key on every gate observation').toHaveProperty('command_hash');\n      if (e.state !== 'open' && e.state !== 'escalated') expect([e.class, e.command_hash], 'a closed gate offers no control').toEqual([null, null]);\n    }\n    const post = await request.post(`${U}/api/v1/actions`, { data: { verb: 'ring', session: 'x' } });\n    expect(post.status(), 'no control block: POST is 405').toBe(405);\n  });\n});\n'''\nassert s.count(old)==1; s=s.replace(old,new); open(p,'w').write(s)\nEOF\ngrep -n \"activity\" tests/fixtures.ts | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01D7xaDzAAFGnTtvwBAXr781 (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
