@@ -1,0 +1,13 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01CQY31ya53sCsR4Mw4Baem4 (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T22:38:51.020Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/tv15-render/live && python3 -c "
+import json;d=json.load(open('ahp-activity-live.json'))
+print(d.keys()); s=d['sessions'][0]; print(sorted(s.keys()))
+print({k:(str(v)[:80]) for k,v in s.items() if k not in ('transcript',)})
+d2=json.load(open('live-served-doc.json'))
+for r in d2['entities']:
+  if r['kind']=='session': print(r['entity'], r['model'], r['host'], (r['why'] or {}).get('charter','')[:100]); break
+for r in d2['entities']:
+  if r['kind']=='agent': print(r['entity'], r['state'], r['age_s'], r['window_s'], r['state_detail'][:80])
+print([ (s['name'], s.get('data_age_s'), s.get('stale')) for s in d2['sources']])
+"
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01CQY31ya53sCsR4Mw4Baem4 (keyed ticket)
