@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-de0ea244577a",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "turnId": "485eb97c-34a3-4894-81ba-c1ef91d8b586",
+    "gateId": "toolu_01EW67cTCSS5QKh9tEMmB9dy",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git diff 4b58cbd HEAD -- traceview/tests/test_panel_control.py | grep '^[-+]' | grep -v '^+++\\|^---' | grep -E '^-'; git diff 4b58cbd HEAD -- traceview/tests/test_panel_control.py | grep '^+' | grep -cE '\\bassert'; names(){ for f in $(git ls-tree -r --name-only $1 -- traceview/tests tools/traceview-e2e/tests | grep -E '\\.(py|ts)$'); do git show $1:$f | grep -oE \"^\\s*def test\\w+|^\\s*test\\('[^']+\" | sed -E \"s/^\\s*(def |test\\(')//;s|^|$f:|\"; done; }; for s in 50d2912 4b58cbd; do echo \"missing from ",
+  "escalated_at": "2026-12-16T23:08:28.343Z",
+  "due": "2026-12-16T23:08:28.343Z",
+  "fired_at": "2026-12-16T23:08:28.456Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01EW67cTCSS5QKh9tEMmB9dy (tool-confirmation) on ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 turn 485eb97c-34a3-4894-81ba-c1ef91d8b586. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-de0ea244577a --by <hand>. command: git diff 4b58cbd HEAD -- traceview/tests/test_panel_control.py | grep '^[-+]' | grep -v '^+++\\|^---' | grep -E '^-'; git diff 4b58cbd HEAD -- traceview/tests/test_panel_control.py | grep '^+' | grep -",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
