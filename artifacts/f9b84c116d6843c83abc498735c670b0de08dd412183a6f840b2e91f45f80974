@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-bdc1c69a9050",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01B5vVvq8XXgqJpR5D9bs2Dh",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "aa3a25b7-8e8c-404e-a5ee-8cbe0991e026"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/convene-records; ls archive | head; for r in room-*; do echo \"== $r\"; python3 -c \"\nimport json,sys;d=json.load(open('$r/convene-record.json'));print(list(d.keys()) if isinstance(d,dict) else type(d))\n\"; done; python3 -m json.tool room-20261216-queue-01/convene-record.json | head -80",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/convene-records; ls archive | head; for r in room-*; do echo \"== $r\"; python3 -c \"\nimport json,sys;d=json.load(open('$r/convene-record.json'));print(list(d.keys()) if isinstance(d,dict) else type(d))\n\"; done; python3 -m json.tool room-20261216-queue-01/convene-record.json | head -80",
+  "escalated_at": "2026-12-17T04:08:57.222Z",
+  "due": "2026-12-17T04:08:59.643Z",
+  "fired_at": "2026-12-17T04:08:59.645Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a gate toolu_01B5vVvq8XXgqJpR5D9bs2Dh (tool-confirmation) turn aa3a25b7-8e8c-404e-a5ee-8cbe0991e026. opened 2026-12-17T04:08:57.222Z (2s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/work/convene-records; ls archive | head; for r in room-*; do echo \"== $r\"; python3 -c \"\nimport json,sys;d=json.load(open('$r/convene-record.json'));print(list(d.keys()) if isinstance(d,dict) else type(d))\n\"; done; python3 -m json.tool room-20261216-queue-01/convene-record.json | head -80\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a --gate toolu_01B5vVvq8XXgqJpR5D9bs2Dh (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01B5vVvq8XXgqJpR5D9bs2Dh",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a --gate toolu_01B5vVvq8XXgqJpR5D9bs2Dh"
+    }
+  ]
+}
