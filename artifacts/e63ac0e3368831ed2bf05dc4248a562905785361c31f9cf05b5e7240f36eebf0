@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-44ca9dc6cabf",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "turnId": "193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2",
+    "gateId": "toolu_01EhM1LN73AprKfmqyusF9Su",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='traceview/skin.py'\ns=open(p).read()\nreps=[\n('''def _entity_section(kind, slug, heading, rows, states, coverage, ctx):\n    out = ['<section data-section=\"%s\" data-kind=\"%s\" class=\"tier-live\" aria-labelledby=\"h-%s\">' % (slug, _h(kind), slug),\n           '<h2 id=\"h-%s\">%s <span class=\"n\" data-count>%d</span></h2>' % (slug, _h(heading), len(rows)),\n           _coverage_block(coverage)]\n    if rows:\n        out.append(_chips(rows, states, \"%s per state\" % heading.lower()))\n    if",
+  "escalated_at": "2026-12-16T23:01:21.931Z",
+  "due": "2026-12-16T23:01:21.931Z",
+  "fired_at": "2026-12-16T23:01:22.074Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01EhM1LN73AprKfmqyusF9Su (tool-confirmation) on ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-44ca9dc6cabf --by <hand>. command: python3 - <<'EOF'\np='traceview/skin.py'\ns=open(p).read()\nreps=[\n('''def _entity_section(kind, slug, heading, rows, states, coverage, ctx):\n    out = ['<section data-section=\"%s\" data-kind=\"%s\" class=\"",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
