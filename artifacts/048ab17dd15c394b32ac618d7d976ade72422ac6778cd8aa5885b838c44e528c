@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-ed226b05a65c",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01ARJsyfQ3AHXau2tpTcyfX3",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:/usr/local/bin:$PATH\ncp ../evidence/daemon.out ../evidence/daemon-1.out\ncat > rmmachine.mjs <<'EOF'\nimport { connect, out } from './ahp.mjs';\nconst c = await connect('root');\nfor (const name of process.argv.slice(2)) { try { out(`remove ${name}`, await c.call('x-ahpd/computers/remove', { name }, 300000)); } catch (e) { out(`remove ${name} ERR`, e.message); } }\nc.close(); process.exit(0);\nEOF\nnode rmmachine.mjs ahpd-computer-0704d62e; docker ps -a --filter label=ahpd.computer=1 --format '{{.Names}} {{.Status}}'",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:/usr/local/bin:$PATH\ncp ../evidence/daemon.out ../evidence/daemon-1.out\ncat > rmmachine.mjs <<'EOF'\nimport { connect, out } from './ahp.mjs';\nconst c = await connect('root');\nfor (const name of process.argv.slice(2)) { try { out(`remove ${name}`, await c.call('x-ahpd/computers/remove', { name }, 300000)); } catch (e) { out(`remove ${name} ERR`, e.message); } }\nc.close(); process.exit(0);\nEOF\nnode rmmachine.mjs ahpd-computer-0704d62e; docker ps -a --filter label=ahpd.computer=1 --format '{{.Names}} {{.Status}}'",
+  "escalated_at": "2026-12-16T21:58:06.437Z",
+  "due": "2026-12-16T21:58:07.884Z",
+  "fired_at": "2026-12-16T21:58:07.887Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01ARJsyfQ3AHXau2tpTcyfX3 (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T21:58:06.437Z (1s ago). why uncovered: command substitution. exact gate text:\ncd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:/usr/local/bin:$PATH\ncp ../evidence/daemon.out ../evidence/daemon-1.out\ncat > rmmachine.mjs <<'EOF'\nimport { connect, out } from './ahp.mjs';\nconst c = await connect('root');\nfor (const name of process.argv.slice(2)) { try { out(`remove ${name}`, await c.call('x-ahpd/computers/remove', { name }, 300000)); } catch (e) { out(`remove ${name} ERR`, e.message); } }\nc.close(); process.exit(0);\nEOF\nnode rmmachine.mjs ahpd-computer-0704d62e; docker ps -a --filter label=ahpd.computer=1 --format '{{.Names}} {{.Status}}'\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01ARJsyfQ3AHXau2tpTcyfX3 (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
