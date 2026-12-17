@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-be03713fd723",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_0192BmCNqyHRocEhfRSK8GYu",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f6294024-e2a6-4736-b625-f5f6cdad175f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: git clean",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH && cd ~/ahpd-spike/work/tv24-fix/agent-mesh/tools/traceview-e2e && npx playwright test 2>&1 | grep -E \"passed|failed|flaky\" | tail -3; cat evidence/console-errors.json; cd ../.. && git checkout -- tools/traceview-e2e/evidence && git clean -fq tools/traceview-e2e/evidence && git status --short",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && cd ~/ahpd-spike/work/tv24-fix/agent-mesh/tools/traceview-e2e && npx playwright test 2>&1 | grep -E \"passed|failed|flaky\" | tail -3; cat evidence/console-errors.json; cd ../.. && git checkout -- tools/traceview-e2e/evidence && git clean -fq tools/traceview-e2e/evidence && git status --short",
+  "escalated_at": "2026-12-17T02:58:23.533Z",
+  "due": "2026-12-17T02:58:26.314Z",
+  "fired_at": "2026-12-17T02:58:26.317Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_0192BmCNqyHRocEhfRSK8GYu (tool-confirmation) turn f6294024-e2a6-4736-b625-f5f6cdad175f. opened 2026-12-17T02:58:23.533Z (2s ago). why uncovered: forbidden: git clean. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH && cd ~/ahpd-spike/work/tv24-fix/agent-mesh/tools/traceview-e2e && npx playwright test 2>&1 | grep -E \"passed|failed|flaky\" | tail -3; cat evidence/console-errors.json; cd ../.. && git checkout -- tools/traceview-e2e/evidence && git clean -fq tools/traceview-e2e/evidence && git status --short\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_0192BmCNqyHRocEhfRSK8GYu (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_0192BmCNqyHRocEhfRSK8GYu",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/177bed45-ba91-4648-86da-c0730b80e210"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_0192BmCNqyHRocEhfRSK8GYu"
+    }
+  ]
+}
