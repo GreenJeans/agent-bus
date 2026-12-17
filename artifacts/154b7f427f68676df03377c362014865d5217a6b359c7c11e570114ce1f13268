@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-9db07a98676a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_0197ZPEDyajnpjcEQVK8F82p",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bdc82845-9c51-4d67-b0b2-7be546f6549a"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /Users/tylermorita/ahpd-spike/work/verify-fanout",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/verify-fanout && find evidence/real-round/volume -type f | xargs ls -la -T | awk '{print $6,$7,$8,$9,$10}'; ls -la -T decision-*.json resolve-wait.log; tail -30 resolve-wait.log",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/verify-fanout && find evidence/real-round/volume -type f | xargs ls -la -T | awk '{print $6,$7,$8,$9,$10}'; ls -la -T decision-*.json resolve-wait.log; tail -30 resolve-wait.log",
+  "escalated_at": "2026-12-16T23:58:01.473Z",
+  "due": "2026-12-16T23:58:04.619Z",
+  "fired_at": "2026-12-16T23:58:04.620Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 gate toolu_0197ZPEDyajnpjcEQVK8F82p (tool-confirmation) turn bdc82845-9c51-4d67-b0b2-7be546f6549a. opened 2026-12-16T23:58:01.473Z (3s ago). why uncovered: path outside workdir: /Users/tylermorita/ahpd-spike/work/verify-fanout. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/verify-fanout && find evidence/real-round/volume -type f | xargs ls -la -T | awk '{print $6,$7,$8,$9,$10}'; ls -la -T decision-*.json resolve-wait.log; tail -30 resolve-wait.log\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_0197ZPEDyajnpjcEQVK8F82p (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
