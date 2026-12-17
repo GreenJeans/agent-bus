@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 gate toolu_01ASCpAtwttTgHNZaZPFHMv9 (tool-confirmation) turn bdc82845-9c51-4d67-b0b2-7be546f6549a. opened 2026-12-17T00:00:08.358Z (1s ago). why uncovered: path outside workdir: /Users/tylermorita/ahpd-spike/work/verify-fanout/evidence/real-round/volume. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/verify-fanout/evidence/real-round/volume && python3 -I -c '\nimport json\nv=json.load(open(\"receipts/vf-684dc1893c198d9a932d1511/verdict.json\"))\nprint(list(v.keys()))\nfor k in (\"verdict\",\"status\",\"round_state_hash\",\"outcome\",\"pr\",\"decisions\",\"resolutions\"):\n  if k in v: print(k, json.dumps(v[k])[:400])\n'; python3 -I -c '\nimport json\nf=json.load(open(\"bus/vf-684dc1893c198d9a932d1511/004-fold-d4ca3ade9399.json\")); p=f.get(\"payload\",f)\nprint(json.dumps(p)[:1800])'\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_01ASCpAtwttTgHNZaZPFHMv9 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-988914a0b7aa",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T00:00:08.358Z",
+  "due": "2026-12-17T00:00:09.794Z",
+  "fired_at": "2026-12-17T00:00:09.795Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01ASCpAtwttTgHNZaZPFHMv9",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bdc82845-9c51-4d67-b0b2-7be546f6549a"
+  },
+  "question": "Answer this uncovered gate? toolu_01ASCpAtwttTgHNZaZPFHMv9",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_01ASCpAtwttTgHNZaZPFHMv9"
+    }
+  ]
+}
