@@ -1,0 +1,141 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 gate toolu_01Ehz5ybTBwc9EXXVPkcSVmn (tool-confirmation) turn 2c976643-cd82-4d30-b817-7e055127f866. opened 2026-12-17T16:29:11.848Z (3s ago). why uncovered: path outside workdir: ../inputs. exact gate text:
+cat > traceview/tests/test_s1_feed_intake.py <<'EOF'
+"""S1 skin intake render cases, run ONLY against the feeds of record.
+
+The three feeds (obsleg-01, rubric-01, stage-t-run) are read from TV_FEEDS_DIR
+(default: ../inputs next to the repo clone) and checked against their recorded
+sha256. Nothing here assembles an event by hand: cases 1 and 2 are mechanical
+transforms (doubling, reversing) of a feed of record; case 3 moves only the
+evaluation clock; case 5 is the obsleg-01 feed as recorded. If the feeds are not
+staged the module skips (the merged base suite has no inputs/).
+"""
+import hashlib
+import os
+import re
+import unittest
+
+from traceview import feedskin as fs
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+FEEDS = os.environ.get("TV_FEEDS_DIR") or os.path.join(os.path.dirname(ROOT), "inputs")
+SHA = {
+    "obsleg-01": "8ab0e1c506225c04aa023238e3208cf1bce6594beeee3b85e9c570c1c0e6ddde",
+    "rubric-01": "3d1e268c722a51d8eadabfcf645cd83175bf3f655a535c0bf482b41599fad1c8",
+    "stage-t-run": "2b497eb027e73e71541d4f87aa4e3f12fe66f60cb1b5e1b0debae6e1b184f251",
+}
+
+
+def feed(name):
+    p = os.path.join(FEEDS, name + ".feed.jsonl")
+    with open(p, "rb") as fh:
+        raw = fh.read()
+    assert hashlib.sha256(raw).hexdigest() == SHA[name], "feed of record %s does not match its recorded sha256" % name
+    return fs.parse_jsonl(raw.decode("utf-8"))
+
+
+@unittest.skipUnless(os.path.isdir(FEEDS), "feeds of record not staged (TV_FEEDS_DIR / ../inputs)")
+class S1FeedIntake(unittest.TestCase):
+    NOW_OBS = fs.parse_at("2026-12-17T03:40:00Z")
+
+    def doc(self, events, now=None):
+        return fs.build_feed_doc(events, now or self.NOW_OBS)
+
+    # S1-2: rooms + timeline groups from the feed alone
+    def test_rooms_and_timeline_groups(self):
+        d = self.doc(feed("obsleg-01"))
+        self.assertEqual([r["corr"] for r in d["rooms"]], ["room-20261216-obsleg-01"])
+        r = d["rooms"][0]
+        self.assertEqual((r["mode"], r["expected_outcome"], len(r["seats"])), ("Decision", "Ruling", 6))
+        self.assertEqual(len(r["timeline"]), 39 - 1 - 13)         # minus CONVENED/CLOSED (rooms group) and the 13 null-at holes... see holes test
+        d2 = self.doc(feed("stage-t-run"))
+        self.assertEqual(len(d2["rooms"]), 51)
+        self.assertEqual(self.doc(feed("rubric-01"))["rooms"][0]["state"], "CLOSED")
+
+    # Case 1: duplicates in the feed
+    def test_case1_duplicates_fold(self):
+        ev = feed("obsleg-01")
+        a, b = self.doc(ev), self.doc(ev + ev)
+        self.assertEqual((b["events"], b["unique"], b["duplicates"]), (78, 39, 39))
+        for k in ("rooms", "liveness", "holes"):
+            self.assertEqual(a[k], b[k], k)
+        ha, hb = fs.render_feed_html(a), fs.render_feed_html(b)
+        self.assertEqual(len(re.findall("data-event=", ha)), len(re.findall("data-event=", hb)))
+        self.assertIn('<span data-duplicates>39</span>', hb)
+        self.assertIn('<span data-duplicates>0</span>', ha)
+
+    # Case 2: out-of-order arrival
+    def test_case2_out_of_order(self):
+        ev = feed("obsleg-01")
+        a, b = self.doc(ev), self.doc(list(reversed(ev)))
+        ta = [(x["at"], x["event_id"]) for x in a["rooms"][0]["timeline"]]
+        tb = [(x["at"], x["event_id"]) for x in b["rooms"][0]["timeline"]]
+        self.assertEqual([t[0] for t in ta], sorted(t[0] for t in ta))
+        self.assertEqual([t[0] for t in tb], sorted(t[0] for t in tb))
+        self.assertEqual(sorted(ta), sorted(tb))
+        self.assertEqual(a["rooms"][0]["state"], b["rooms"][0]["state"], "CLOSED")
+        self.assertEqual(sorted(h["event_id"] for h in a["holes"]), sorted(h["event_id"] for h in b["holes"]))
+
+    # Case 3: killed producer (stage-t-run stops at 09:54:25.426Z with every room still open)
+    def test_case3_killed_producer(self):
+        ev = feed("stage-t-run")
+        live = self.doc(ev, fs.parse_at("2026-12-17T09:54:35Z"))["liveness"]
+        dead = self.doc(ev, fs.parse_at("2026-12-17T10:30:00Z"))["liveness"]
+        self.assertEqual([p["status"] for p in live], ["live"])
+        self.assertEqual([p["status"] for p in dead], ["hole"])
+        self.assertEqual(dead[0]["expected_s"], 300)
+        line = fs.liveness_line(dead[0])
+        self.assertIn("producer convene-record/0: last event at 2026-12-17T09:54:25.426Z, expected ≤ 300 s", line)
+        html = fs.render_feed_html(self.doc(ev, fs.parse_at("2026-12-17T10:30:00Z")))
+        self.assertRegex(html, r"data-producer='convene-record/0' data-status='hole' data-hole")
+
+    # Case 4: an answered gate. The feeds of record carry no gate event.
+    def test_case4_no_gate_in_feeds_of_record(self):
+        for n in SHA:
+            for e in feed(n):
+                self.assertNotIn("gate", e["kind"].lower())
+                self.assertEqual((e.get("payload") or {}).get("gates", []), [], n)
+
+    # Case 5 + S1-4 (F-TV-29): obsleg-01, CLOSED followed by parentless null-at turn-files
+    def test_case5_terminality_obsleg(self):
+        ev = feed("obsleg-01")
+        kinds = [e["kind"] for e in ev]
+        ci = kinds.index("CLOSED")
+        tail = ev[ci + 1:]
+        self.assertEqual([(e["kind"], e["at"], e.get("causal")) for e in tail], [("turn-file", None, None)] * 2)
+        d = self.doc(ev, fs.parse_at("2026-12-18T00:00:00Z"))
+        r = d["rooms"][0]
+        self.assertEqual(r["state"], "CLOSED")
+        self.assertEqual(r["closed_at"], "2026-12-17T03:31:05.426Z")
+        tl = r["timeline"]
+        self.assertTrue(all(x["at"] is not None for x in tl))
+        self.assertEqual([x["at"] for x in tl], sorted(x["at"] for x in tl))
+        self.assertEqual(tl[-1]["kind"], "landed")                       # last timeline event is the compile landing
+        self.assertNotIn("turn-file", [x["kind"] for x in tl])
+        holes = {h["event_id"]: h for h in d["holes"]}
+        self.assertEqual(len(holes), 13)
+        for e in tail:
+            h = holes[e["event_id"]]
+            self.assertTrue(h["after_close"])
+            self.assertIsNone(h["parent"])
+        # no producer is reported silent: the room is terminal
+        self.assertTrue(all(p["status"] != "hole" for p in d["liveness"]))
+        html = fs.render_feed_html(d)
+        self.assertIn("data-room='room-20261216-obsleg-01' data-state='CLOSED'", html)
+        self.assertEqual(len(re.findall("data-hole-event=", html)), 13)
+        self.assertEqual(len(re.findall("data-after-close", html)), 2)
+        self.assertLess(html.index("data-timeline"), html.index("data-section=holes"))
+        # holes never appear inside the timeline list
+        tl_html = html[html.index("<ol data-timeline>"):html.index("</ol>")]
+        self.assertNotIn("turn-file", tl_html)
+
+    def test_null_at_room_is_hole_not_timeline(self):
+        d = self.doc(feed("stage-t-run"), fs.parse_at("2026-12-17T09:55:00Z"))
+        self.assertEqual([h["kind"] for h in d["holes"]], ["CONVENED"])
+        self.assertIn("0025", d["holes"][0]["corr"])
+
+
+if __name__ == "__main__":
+    unittest.main()
+EOF
+python3 -m unittest traceview.tests.test_s1_feed_intake 2>&1 | tail -20
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 --gate toolu_01Ehz5ybTBwc9EXXVPkcSVmn (keyed ticket)
