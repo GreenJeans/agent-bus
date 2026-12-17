@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-b31ef4203bf0",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916",
+    "turnId": "e4a32c27-52d2-4314-b7c1-6da241636699",
+    "gateId": "toolu_01XuhNnZFmE8k58iiHozk1qa",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'\np='traceview/skin.py'; s=open(p).read()\nold=\".bar{position:relative;flex:1 1 280px;min-width:160px;height:14px;background:var(--grey-100);border-radius:7px;overflow:hidden}\"\nnew=\".bar{position:relative;flex:1 1 280px;min-width:160px;height:14px;background:var(--grey-100);border-radius:3px;box-shadow:inset 0 0 0 1px var(--grey-200)}\"\nassert old in s; s=s.replace(old,new)\ns=s.replace(\".bar .tick{width:2px;background:var(--ok-700);top:2px;b",
+  "escalated_at": "2026-12-16T21:13:51.254Z",
+  "due": "2026-12-16T21:13:51.254Z",
+  "fired_at": "2026-12-16T21:13:51.360Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01XuhNnZFmE8k58iiHozk1qa (tool-confirmation) on ahp-session:/95545aab-5eae-4b54-91d7-2d7d584b9916 turn e4a32c27-52d2-4314-b7c1-6da241636699. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-b31ef4203bf0 --by <hand>. command: cd ~/ahpd-spike/work/tv15-render/repo && python3 - <<'EOF'\np='traceview/skin.py'; s=open(p).read()\nold=\".bar{position:relative;flex:1 1 280px;min-width:160px;height:14px;background:var(--grey-100);bor",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
