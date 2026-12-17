@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-1ec856ecdd1c",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01TSBBH3qjcqdJjzADUrJsFv",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 -c \"import json;h=json.load(open('/Users/tylermorita/ahpd-spike/work/b1b-follow/demo/state/attend-heartbeat.json'));print('demo stopped lastBeat',h['lastBeat'])\"; grep -n \"\" ~/ahpd-spike/work/attend.log | sed -n 6160,6168p | cut -c1-160",
+  "gate_text_truncated": false,
+  "command_shape": "python3 -c \"import json;h=json.load(open('/Users/tylermorita/ahpd-spike/work/b1b-follow/demo/state/attend-heartbeat.json'));print('demo stopped lastBeat',h['lastBeat'])\"; grep -n \"\" ~/ahpd-spike/work/attend.log | sed -n 6160,6168p | cut -c1-160",
+  "escalated_at": "2026-12-17T16:42:53.203Z",
+  "due": "2026-12-17T16:42:54.988Z",
+  "fired_at": "2026-12-17T16:42:54.991Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 gate toolu_01TSBBH3qjcqdJjzADUrJsFv (tool-confirmation) turn f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4. opened 2026-12-17T16:42:53.203Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\npython3 -c \"import json;h=json.load(open('/Users/tylermorita/ahpd-spike/work/b1b-follow/demo/state/attend-heartbeat.json'));print('demo stopped lastBeat',h['lastBeat'])\"; grep -n \"\" ~/ahpd-spike/work/attend.log | sed -n 6160,6168p | cut -c1-160\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 --gate toolu_01TSBBH3qjcqdJjzADUrJsFv (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
