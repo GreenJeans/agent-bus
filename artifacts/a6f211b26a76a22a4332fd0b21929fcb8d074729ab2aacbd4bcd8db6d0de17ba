@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-d7370890ebb2",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/0055e27a-47ed-4fe7-a25e-262c1eee7ab9",
+    "turnId": "cc994757-e18c-4841-afcf-cdb7f76d37fa",
+    "gateId": "toolu_01HFcemwiLAfxCwdsFxcvsK7",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cat > adopters.py <<'EOF'\n\"\"\"First adopters' in-repo half: each lane's write path calls its guard here, behind the module's API.\nThe lanes themselves (release-watch push, Linear projection) are NOT in this repo; see README.md \"Adopters\".\"\"\"\nfrom write_breaker import Breaker\n\nRELEASE_WATCH_PUSH = \"shared-knowledge-git\"\nLINEAR_PROJECTION = \"linear-projection\"\n\n\ndef release_watch_push(push_fn, *args, breaker=None, **kw):\n    \"\"\"Wrap the release-watch lane's git push: refused locally at stop-writing",
+  "escalated_at": "2026-12-17T11:00:00.878Z",
+  "due": "2026-12-17T11:05:00.878Z",
+  "fired_at": "2026-12-17T11:05:00.880Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01HFcemwiLAfxCwdsFxcvsK7 (tool-confirmation) on ahp-session:/0055e27a-47ed-4fe7-a25e-262c1eee7ab9 turn cc994757-e18c-4841-afcf-cdb7f76d37fa. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-d7370890ebb2 --by <hand>. command: cat > adopters.py <<'EOF'\n\"\"\"First adopters' in-repo half: each lane's write path calls its guard here, behind the module's API.\nThe lanes themselves (release-watch push, Linear projection) are NOT in",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
