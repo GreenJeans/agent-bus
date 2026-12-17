@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-9ba1da49b5ad",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+    "turnId": "36c98097-6768-4388-abf8-6fca3028e2cd",
+    "gateId": "toolu_01VgJxaSctjrrgima7e2uo9D",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && ls /opt/homebrew/bin | grep -i python | head; grep -n \"traceview\" -r README.md package.json 2>/dev/null | head; sed -n 1,30p traceview/tests/test_skin.py | head -30; (cd traceview/tests && python3 -m unittest discover -s . -t .. 2>&1 | tail -5)",
+  "escalated_at": "2026-12-17T16:39:03.937Z",
+  "due": "2026-12-17T16:39:03.937Z",
+  "fired_at": "2026-12-17T16:39:04.142Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01VgJxaSctjrrgima7e2uo9D (tool-confirmation) on ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 turn 36c98097-6768-4388-abf8-6fca3028e2cd. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-9ba1da49b5ad --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH && ls /opt/homebrew/bin | grep -i python | head; grep -n \"traceview\" -r README.md package.json 2>/dev/null | head; sed -n 1,30p traceview/tests/test_skin.py | head ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
