@@ -1,0 +1,148 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 gate toolu_011zZ7LoL3AfcTazAMbKYKAi (tool-confirmation) turn 87554d25-d4ef-4fe8-99fb-065e9ac4b0be. opened 2026-12-16T21:41:29.348Z (1s ago). why uncovered: command substitution: empty. exact gate text:
+python3 - <<'EOF'
+p='traceview/skin.py'
+s=open(p).read()
+blk=open('/tmp/tv15-libblock.py').read()
+# 1. route the Library section through definitions_section
+a=blk.index("def _library_section(lib, coverage):")
+b=blk.index("def render_add_creator_page")
+old=blk[a:b]
+new='''def _library_section(lib, coverage):
+    """The Library section: books by index domain class, creators, ONE guarded group.
+
+    Rendered through ``definitions_section`` (F-TV-15 x F-TV-18 merge): the
+    definitions-tier register (muted, dotted, no liveness word, no age, no
+    action, no ``data-entity``). The section's own shelf tables are its body."""
+    ok = lib.get("status") == "ok"
+    c = lib.get("counts") or {}
+    n = (c.get("book", 0) + c.get("creator", 0)) if ok else 0
+    lead = _coverage_block(coverage)
+    if lib.get("status") == "disabled":
+        return definitions_section("library", "Library", "Library source disabled: the shelves are not shown.", [],
+                                   intro_attr="", count=n, lead=lead)
+    if not ok:
+        return definitions_section("library", "Library", "Library catalog DARK: %s. The shelves are not shown; this "
+                                   "is not an empty library." % _h(lib.get("error")), [],
+                                   intro_attr="data-library-dark", count=n, lead=lead)
+    gen = lib.get("generated_at")
+    intro = ('Catalog %s from %s, generated %s by the shelf walk: %s books (%s guarded), %s creators. Entries are '
+             'definitions (timeless); a status shows only with the dated record behind it, and &ldquo;not '
+             'recorded&rdquo; means no artifact is on the shelf. Management is prepare + card only: nothing here '
+             'runs.' % (_h(lib.get("kind")), _h(lib.get("path")), _h(gen), _h(c.get("book", 0)),
+                        _h(c.get("guarded", 0)), _h(c.get("creator", 0))))
+    out = []
+    shelf_notes = list(lib.get("errors") or []) + list(lib.get("notes") or [])
+    if shelf_notes:
+        out.append('<ul class="notes" data-library-notes>%s</ul>' % "".join("<li>%s</li>" % _h(x) for x in shelf_notes))
+    groups = lib.get("book_groups") or []
+    out.append('<h3>Books <span class="n">%d</span></h3>' % sum(len(g["entries"]) for g in groups))
+    for g in groups:
+        out.append('<details open data-library-group="%s" data-collection="book"><summary>%s <span class="n">%d</span>'
+                   '</summary>' % (_h(g["id"]), _h(g.get("label")), len(g["entries"])))
+        if g.get("note"):
+            out.append('<p class="meta" data-group-note>%s</p>' % _h(g["note"]))
+        out.extend(_lib_table(g["entries"], gen))
+        out.append("</details>")
+    cr = lib.get("creators") or {"entries": []}
+    out.append('<h3>Creators: living sources <span class="n">%d</span></h3>' % len(cr["entries"]))
+    out.append('<div data-library-group="creators" data-collection="creator">')
+    if cr["entries"]:
+        out.extend(_lib_table(cr["entries"], gen))
+    else:
+        out.append('<p class="meta">No creator homes under the creators root.</p>')
+    out.append('<p class="meta"><a href="/library/prepare/add-creator" data-prepare-link="add-creator">Prepare: add a '
+               'creator</a> (form &rarr; creator-distill Phase 1 dispatch + %s card; nothing runs)</p></div>' % _h(
+                   library.CARD_REF))
+    gd = lib.get("guarded") or {"entries": []}
+    if gd["entries"] or gd.get("classes"):
+        out.append('<h3>Guarded <span class="n">%d</span></h3>' % len(gd["entries"]))
+        out.append('<div data-library-group="guarded" data-guarded>')
+        out.append('<p class="meta" data-guard-rule>Listed and marked guarded (index class: %s). Not on the open shelf '
+                   'of either collection; no instantiation from the panel.%s</p>' % (
+                       _h(", ".join(gd.get("classes") or []) or library.NOT_RECORDED),
+                       "".join(" %s" % _h(n_) for n_ in gd.get("notes") or [])))
+        if gd["entries"]:
+            out.extend(_lib_table(gd["entries"], gen))
+        out.append("</div>")
+    return definitions_section("library", "Library", intro, [], attr="data-library-entry", count=n, lead=lead,
+                               body=out)
+
+
+'''
+blk=blk[:a]+new+blk[b:]
+# 2. definitions_section: optional count / lead / body (existing callers render byte-identically)
+olddef='''def definitions_section(slug, heading, intro, entries, attr="data-shape", summary=None, intro_attr="data-definitions"):
+    """The definitions-tier grammar (shapes; the Library section renders in
+    the same register): timeless reference, muted and compact, no liveness
+    word, no age, no action. ``entries`` = [(name, fields text)]."""
+    out = ['<section data-section="%s" data-tier="definitions" class="tier-definitions" aria-labelledby="h-%s">'
+           % (_h(slug), _h(slug)),
+           '<h2 id="h-%s">%s <span class="n" data-count>%d</span></h2>' % (_h(slug), _h(heading), len(entries)),
+           '<p class="meta" %s>%s</p>' % (intro_attr, intro)]
+'''
+newdef='''def definitions_section(slug, heading, intro, entries, attr="data-shape", summary=None, intro_attr="data-definitions",
+                        count=None, lead="", body=()):
+    """The definitions-tier grammar (shapes; the Library section renders in
+    the same register): timeless reference, muted and compact, no liveness
+    word, no age, no action. ``entries`` = [(name, fields text)].
+
+    For a section whose definitions carry more structure than (name, fields)
+    -- the Library's shelf tables -- ``body`` is appended inside the section
+    after the entries, ``count`` overrides the header count (default
+    ``len(entries)``) and ``lead`` (e.g. a coverage block) goes before the
+    intro. With the defaults the output is unchanged."""
+    out = ['<section data-section="%s" data-tier="definitions" class="tier-definitions" aria-labelledby="h-%s">'
+           % (_h(slug), _h(slug)),
+           '<h2 id="h-%s">%s <span class="n" data-count>%d</span></h2>' % (
+               _h(slug), _h(heading), len(entries) if count is None else count)]
+    if lead:
+        out.append(lead)
+    out.append('<p class="meta"%s>%s</p>' % ((" " + intro_attr) if intro_attr else "", intro))
+'''
+assert olddef in s
+s=s.replace(olddef,newdef)
+oldtail='''        out.append("</tbody></table></details>")
+    out.append("</section>")
+    return out
+
+
+def _shapes_section(shapes):'''
+assert oldtail in s
+s=s.replace(oldtail,'''        out.append("</tbody></table></details>")
+    out.extend(body)
+    out.append("</section>")
+    return out
+
+
+def _shapes_section(shapes):''')
+# 3. insert Library block before the Now lead
+anchor="# ---------------------------------------------------------------- the Now lead"
+s=s.replace(anchor, blk+"\n"+anchor,1)
+# 4. render_html wiring
+oldr='''        if kind == "source" and doc.get("shapes"):
+            out.extend(_shapes_section(doc["shapes"]))
+'''
+assert oldr in s
+s=s.replace(oldr, oldr+'''        lib_cov = [c for c in coverage if c.get("section") == "library"]
+        if kind == "source" and (doc.get("library") or lib_cov):
+            out.extend(_library_section(doc.get("library") or {"status": "disabled", "error": "library source disabled"},
+                                        lib_cov))
+''')
+s=s.replace("from . import model\n","from . import library, model\n",1)
+# 5. CSS (main's Library rules, on the skin's scale variables)
+oldcss="table.log td{font-size:var(--t-sm)}\n"
+assert oldcss in s
+s=s.replace(oldcss, oldcss+'''/* the Library section (F-TV-18), inside the definitions register */
+table.lib td{font-size:var(--t-sm);word-break:break-word}
+table.lib td.c-entity{font-size:var(--t-base)}
+.guard{font:600 var(--t-xs) var(--mono);color:var(--bad-700);background:var(--bad-50);padding:0 6px;border-radius:3px}
+.tag{font:600 var(--t-xs) var(--mono);color:var(--grey-700);background:var(--grey-100);padding:0 6px;border-radius:3px}
+div[data-library-group="guarded"]{border-left:3px solid var(--bad-600);padding-left:10px;margin-top:var(--s2)}
+pre.prep{white-space:pre-wrap;word-break:break-word;font:var(--t-sm)/1.4 var(--mono);background:var(--grey-50);padding:var(--s2);margin:var(--s1) 0;border:1px solid var(--grey-200)}
+form.prep label{display:block;margin:6px 0 2px;font-size:var(--t-sm);color:var(--grey-600)}
+form.prep input,form.prep textarea{width:100%%;max-width:640px;font:inherit;padding:var(--s1) 6px}
+''')
+open(p,'w').write(s)
+EOF
+python3 -c "import ast,sys;ast.parse(open('traceview/skin.py').read())" && grep -n 'section.tier-definitions{\|def _h\b' -A2 traceview/skin.py | head
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 --gate toolu_011zZ7LoL3AfcTazAMbKYKAi (keyed ticket)
