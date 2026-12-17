@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-f0986ee083a2",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01H7cc4koCugUaWAzborqHRU",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bcd87c0c-2ec6-4210-b32d-dfde95b8bc88"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /Applications/Tailscale.app/Contents/MacOS/Tailscale",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "/Applications/Tailscale.app/Contents/MacOS/Tailscale status 2>&1 | grep -iE \"proxmox|coord|hatch|vm\" ; ls -la ~/workspace/build-driver/runs/; tail -c 300 ~/workspace/build-driver/trace.jsonl",
+  "gate_text_truncated": false,
+  "command_shape": "/Applications/Tailscale.app/Contents/MacOS/Tailscale status 2>&1 | grep -iE \"proxmox|coord|hatch|vm\" ; ls -la ~/workspace/build-driver/runs/; tail -c 300 ~/workspace/build-driver/trace.jsonl",
+  "escalated_at": "2026-12-17T14:02:13.148Z",
+  "due": "2026-12-17T14:02:15.926Z",
+  "fired_at": "2026-12-17T14:02:15.928Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd gate toolu_01H7cc4koCugUaWAzborqHRU (tool-confirmation) turn bcd87c0c-2ec6-4210-b32d-dfde95b8bc88. opened 2026-12-17T14:02:13.148Z (2s ago). why uncovered: path outside workdir: /Applications/Tailscale.app/Contents/MacOS/Tailscale. exact gate text:\n/Applications/Tailscale.app/Contents/MacOS/Tailscale status 2>&1 | grep -iE \"proxmox|coord|hatch|vm\" ; ls -la ~/workspace/build-driver/runs/; tail -c 300 ~/workspace/build-driver/trace.jsonl\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd --gate toolu_01H7cc4koCugUaWAzborqHRU (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
