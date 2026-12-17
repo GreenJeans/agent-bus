@@ -1,0 +1,15 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01U2WxaySacpZd41ZZptVqJk (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T21:55:38.447Z (2s ago). why uncovered: command not in envelope: import. exact gate text:
+cd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'
+import json, collections
+p='config.example.json'
+d=json.load(open(p), object_pairs_hook=collections.OrderedDict)
+d["_control_example"] = collections.OrderedDict([
+ ("_note", "Panel control tier B (F-TV-14). Rename to \"control\" to enable. The guest (traceview serve) needs only \"guest\"; the VM-side executor (python3 -m traceview.panelcontrol run) needs only \"executor\". Both read the same token. See README, \"Panel control, tier B\"."),
+ ("guest", collections.OrderedDict([("state_dir", "/path/to/panel-guest-state"), ("token_file", "/path/to/panel-executor-token"), ("live_window_s", 15), ("ring_min_interval_s", 60)])),
+ ("executor", collections.OrderedDict([("guest_url", "http://<guest tailnet address>:8740"), ("token_file", "/path/to/panel-executor-token"), ("state_dir", "/path/to/panel-executor-state"), ("mode", "observe"), ("poll_s", 1),
+   ("targets", [collections.OrderedDict([("name", "mac-spike"), ("flags", ["--url", "ws://127.0.0.1:9191", "--token-file", "/path/on/the/lane/token.txt"]), ("home", "/Users/<lane user>"), ("answer_file", "/path/on/the/lane/allow-once.json"), ("ring_text_file", "/path/on/the/lane/ring.txt")])])]))])
+with open(p,'w') as fh:
+    json.dump(d, fh, indent=1, ensure_ascii=False); fh.write("\n")
+EOF
+git -C .. diff --stat
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01U2WxaySacpZd41ZZptVqJk (keyed ticket)
