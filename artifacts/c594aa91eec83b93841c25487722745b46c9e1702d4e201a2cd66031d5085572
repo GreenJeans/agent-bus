@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-e71e716b6702",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de",
+    "gateId": "toolu_01EVr9zE9Q1Nbf1fQWLkEtWi",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/convene-records; for d in room-*; do python3 -c '\nimport json,sys,os\nd=sys.argv[1]\nr=json.load(open(d+\"/convene-record.json\"))\nprint(d, r[\"state\"], [(x.get(\"seat\"), x[\"descriptor\"].split(\" / \")[0], x.get(\"session_uri\")) for x in r.get(\"roster_as_opened\",[])])\nsp=d+\"/convening-spec.json\"\nif os.path.exists(sp):\n  s=json.load(open(sp)); print(\"   spec keys\", list(s.keys()))\n' $d; done; ls -la ~/ahpd-spike/work/verify-function-form/; wc -l ~/ahpd-spike/work/verify-function-form/",
+  "escalated_at": "2026-12-17T15:45:19.272Z",
+  "due": "2026-12-17T15:50:19.272Z",
+  "fired_at": "2026-12-17T15:50:19.273Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01EVr9zE9Q1Nbf1fQWLkEtWi (tool-confirmation) on ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-e71e716b6702 --by <hand>. command: cd ~/ahpd-spike/work/convene-records; for d in room-*; do python3 -c '\nimport json,sys,os\nd=sys.argv[1]\nr=json.load(open(d+\"/convene-record.json\"))\nprint(d, r[\"state\"], [(x.get(\"seat\"), x[\"descriptor\"",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
