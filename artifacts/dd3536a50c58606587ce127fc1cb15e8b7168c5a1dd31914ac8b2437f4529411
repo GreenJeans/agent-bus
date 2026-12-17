@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2 gate toolu_01TxvFoAo3CjaZDx4nY7J6ii (tool-confirmation) turn c1346c76-059e-4856-bb60-90cd23dfe0e3. opened 2026-12-17T09:52:57.664Z (1s ago). why uncovered: command not in envelope: set. exact gate text:\nset -e; P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0126-delta; cd $P\nrm -f SHA256SUMS.txt.new\nfiles=( ${(f)\"$(LC_ALL=C ls -1 | grep -v -x -e SHA256SUMS.txt -e VERDICT-DELTA.md)\"} )\necho ${#files}\nshasum -a 256 \"${files[@]}\" > SHA256SUMS.txt.new\nmv SHA256SUMS.txt.new SHA256SUMS.txt; chmod 640 SHA256SUMS.txt\ncat SHA256SUMS.txt; echo\nshasum -a 256 -c SHA256SUMS.txt | grep -c ': OK$'; shasum -a 256 -c SHA256SUMS.txt | grep -v ': OK$' || echo \"no failures\"\nshasum -a 256 SHA256SUMS.txt VM104-DEPLOYMENT.txt\nls -la | grep -c new || true\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2 --gate toolu_01TxvFoAo3CjaZDx4nY7J6ii (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-6449f0d85932",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T09:52:57.664Z",
+  "due": "2026-12-17T09:52:59.544Z",
+  "fired_at": "2026-12-17T09:52:59.546Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01TxvFoAo3CjaZDx4nY7J6ii",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c1346c76-059e-4856-bb60-90cd23dfe0e3"
+  },
+  "question": "Answer this uncovered gate? toolu_01TxvFoAo3CjaZDx4nY7J6ii",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2 --gate toolu_01TxvFoAo3CjaZDx4nY7J6ii"
+    }
+  ]
+}
