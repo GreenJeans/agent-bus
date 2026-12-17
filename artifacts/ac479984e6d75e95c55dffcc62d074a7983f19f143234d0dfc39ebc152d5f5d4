@@ -1,0 +1,26 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_0131C99jb45qCY5YJYcXk6to (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T22:46:38.982Z (1s ago). why uncovered: forbidden: open. exact gate text:
+python3 - <<'EOF'
+p='traceview/collectors.py'
+s=open(p).read()
+reps=[
+('''def _ahp_panel(uri, s, fol, sgates, routing, tail_chars, window, ref):''',
+ '''def _ahp_panel(uri, s, fol, sgates, routing, tail_chars, window, ref, classes=None):'''),
+('''            ans, basis = A.named_answerer(g, waiting, routing)
+            open_gates.append({''',
+ '''            ans, basis = A.named_answerer(g, waiting, routing)
+            cls, cls_basis = A.answerer_class(ans, classes)
+            open_gates.append({"answerer_class": cls, "answerer_class_basis": cls_basis,'''),
+('''                       "state": g["state"], "kind": g["kind"], "answerer": g["answerer"], "follow": fol["state"],
+                       "detail": "OPEN %s gate''',
+ '''                       "state": g["state"], "kind": g["kind"], "answerer": g["answerer"], "follow": fol["state"],
+                       "answerer_class": g["answerer_class"],
+                       "detail": "OPEN %s gate'''),
+('''        panel, events = _ahp_panel(uri, s, fol, sg, routing, tail_chars, window, ref)''',
+ '''        panel, events = _ahp_panel(uri, s, fol, sg, routing, tail_chars, window, ref, cfg.get("answerer_classes"))'''),
+]
+for a,b in reps:
+    assert s.count(a)==1,a
+    s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_0131C99jb45qCY5YJYcXk6to (keyed ticket)
