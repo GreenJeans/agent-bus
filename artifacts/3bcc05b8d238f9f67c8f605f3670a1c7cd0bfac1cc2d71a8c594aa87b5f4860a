@@ -1,0 +1,8 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01T8TuNTw6GvKRycrAirJfoJ (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T23:26:07.593Z (4s ago). why uncovered: path outside workdir: ~/ahpd-spike/g1. exact gate text:
+cd ~/ahpd-spike/g1; python3 -I -c "
+import json,sys
+for l in open('xdg/ahpd/groups/4d54c05bf4ee2a98cc61d5c22a9a473c.jsonl'):
+    s=l.strip()
+    print(s[:420]); print()
+" | head -40
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01T8TuNTw6GvKRycrAirJfoJ (keyed ticket)
