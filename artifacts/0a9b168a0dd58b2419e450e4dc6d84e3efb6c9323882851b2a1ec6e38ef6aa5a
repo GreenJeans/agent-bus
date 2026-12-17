@@ -1,0 +1,150 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 gate toolu_01KXeCrkr5bP3tJQHFCcQvW4 (tool-confirmation) turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. opened 2026-12-17T05:48:13.785Z (3s ago). why uncovered: forbidden: gh. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/b4-coverage/agent-mesh/gate-router && python3 - <<'EOF'
+p='gate_router.py'
+s=open(p).read()
+def rep(old,new):
+    global s
+    assert s.count(old)==1, old[:60]
+    s=s.replace(old,new)
+
+rep('''LEG_TYPES = ("gate_standing_answered", "gate_uncovered")''',
+'''LEG_TYPES = ("gate_standing_answered", "gate_uncovered", "gate_coverage_exception")
+# B4 (D-0047) coverage exception rung: an out-of-inventory or unregistered gate (the answer leg's first-gate registry
+# check, build_registry.coverage) goes to the coordinator as an exception with the build's identity attached. It is
+# open-time, outside the timed RUNGS (attend's gate_escalated still drives the ladder for the same gate), delivered
+# through the route transport (to the coordinator) and the card transport (MAIN CHAT). Never moot: a gate that closed
+# before the rung fired was still raised outside its build's coverage, so the coordinator still gets it.
+COVERAGE_RUNG = "coverage-exception"
+COVERAGE_VERDICTS = ("out-of-inventory", "unregistered")''')
+
+rep('''        if not _nonempty_str(ev.get("reason")):
+            return "reason must be a non-empty string"
+        if not isinstance(ev.get("gate_text"), str):''',
+'''        if not _nonempty_str(ev.get("reason")):
+            return "reason must be a non-empty string"
+        if ev["type"] == "gate_coverage_exception":
+            if ev.get("coverage") not in COVERAGE_VERDICTS:
+                return "coverage must be one of %s" % ", ".join(COVERAGE_VERDICTS)
+            b = ev.get("build")
+            if not isinstance(b, dict) or not _nonempty_str(b.get("session")):
+                return "build must be an object carrying the build identity (at least session)"
+            if ev.get("answered") is not False:
+                return "answered must be false (a coverage exception is never answered by the leg)"
+        if not isinstance(ev.get("gate_text"), str):''')
+
+rep('''    def _fire_open_surfaces(self, now):''',
+'''    def _on_gate_coverage_exception(self, ev, instance):
+        """B4 step 4, the exception rung: queue the coverage exception to the coordinator with the build's identity.
+        One per gate identity (replay-safe). Unlike an uncovered surface it is never moot and never skipped after
+        close: the gate was raised outside its build's coverage whether or not something later cleared it."""
+        G, rec = self._gate_rec(ev)
+        sx = "ce-" + _h(G)
+        surf = self.state.setdefault("open_surfaces", {})
+        if sx in surf:
+            return
+        surf[sx] = {"xid": sx, "surface_type": COVERAGE_RUNG, "key": G, "gate": ev["gate"], "instance": instance,
+                    "opened_at": ev["opened_ts"], "verdict_at": ev["ts"], "classification": ev["classification"],
+                    "coverage": ev["coverage"], "reason": ev["reason"], "build": ev["build"],
+                    "gate_inventory": ev.get("gate_inventory"), "gate_allowlist": ev.get("gate_allowlist"),
+                    "attend_answers": bool(ev.get("attend_answers")),
+                    "gate_text": ev["gate_text"], "gate_text_truncated": bool(ev.get("gate_text_truncated")),
+                    "gate_text_source": ev.get("gate_text_source"), "status": "pending", "fired": {}, "delivered": {}}
+        self.log("coverage-exception-queued", xid=sx, gate=ev["gate"], coverage=ev["coverage"], build=ev["build"],
+                 reason=ev["reason"], gate_closed=rec["closed"] is not None)
+
+    def coordinator(self):
+        """The coverage exception's addressee: config.coordinator, else every hand (F1: the hands include the Mesh
+        coordinator), so the rung can never be unaddressed."""
+        c = self.cfg.get("coordinator")
+        return [dict(c)] if c else [dict(h) for h in self.cfg["hands"]]
+
+    def _fire_open_surfaces(self, now):''')
+
+rep('''            if rec.get("closed") is not None and not s["fired"]:''',
+'''            coverage = s.get("surface_type") == COVERAGE_RUNG
+            if rec.get("closed") is not None and not s["fired"] and not coverage:''')
+
+rep('''                self.log("uncovered-surfaced", xid=s["xid"], gate=s["gate"], reason=s["reason"], opened_at=s["opened_at"],
+                         surfaced_at=s["surfaced_at"], open_to_surface_ms=s["open_to_surface_ms"],
+                         to=[h["name"] for h in self.cfg["hands"]] + ["MAIN CHAT"])''',
+'''                if coverage:
+                    self.log("coverage-exception-surfaced", xid=s["xid"], gate=s["gate"], coverage=s["coverage"],
+                             build=s["build"], reason=s["reason"], opened_at=s["opened_at"], surfaced_at=s["surfaced_at"],
+                             open_to_surface_ms=s["open_to_surface_ms"],
+                             to=[p["name"] for p in self.coordinator()] + ["MAIN CHAT"])
+                else:
+                    self.log("uncovered-surfaced", xid=s["xid"], gate=s["gate"], reason=s["reason"], opened_at=s["opened_at"],
+                             surfaced_at=s["surfaced_at"], open_to_surface_ms=s["open_to_surface_ms"],
+                             to=[h["name"] for h in self.cfg["hands"]] + ["MAIN CHAT"])''')
+
+rep('''    def open_surface_effect(self, s, eff_kind, now):
+        g = s["gate"]''',
+'''    def open_surface_effect(self, s, eff_kind, now):
+        if s.get("surface_type") == COVERAGE_RUNG:
+            return self.coverage_effect(s, eff_kind, now)
+        g = s["gate"]''')
+
+rep('''    # -- T1-3: shape-a waits for the joined turn record''',
+'''    def coverage_effect(self, s, eff_kind, now):
+        g, b = s["gate"], s["build"]
+        recipients = self.coordinator()
+        age = int(now - parse_ts(s["opened_at"]))
+        name = b.get("name") or "(unregistered)"
+        trunc = " [TRUNCATED by the answer leg]" if s.get("gate_text_truncated") else ""
+        text = ("COVERAGE EXCEPTION (%s) - not answered by the standing answers, needs the coordinator. build %s "
+                "(record %s, room %s) session %s gate %s (%s) turn %s. opened %s (%ds ago). why: %s. "
+                "gate_inventory %s, gate_allowlist %s. gate text%s:\\n%s\\n"
+                "answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session %s --gate %s (keyed ticket)"
+                % (s["coverage"], name, b.get("record"), b.get("room_chat_id"), g["sessionUri"], g["gateId"], g["kind"],
+                   g["turnId"], s["opened_at"], age, s["reason"], json.dumps(s.get("gate_inventory")),
+                   json.dumps(s.get("gate_allowlist")), trunc, s["gate_text"], g["sessionUri"], g["gateId"]))
+        eff = {
+            "kind": EFFECT_KIND, "effect": eff_kind, "xid": s["xid"], "exception_type": COVERAGE_RUNG,
+            "rung": COVERAGE_RUNG, "coverage": s["coverage"], "build": b,
+            "gate_inventory": s.get("gate_inventory"), "gate_allowlist": s.get("gate_allowlist"),
+            "attend_answers": s.get("attend_answers", False),
+            "to": [p["name"] for p in recipients], "recipients": recipients, "gate": g, "target": g["target"],
+            "why": s["reason"], "classification": s["classification"], "gate_text": s["gate_text"],
+            "gate_text_truncated": bool(s.get("gate_text_truncated")), "command_shape": s["gate_text"],
+            "escalated_at": s["opened_at"], "due": s["verdict_at"], "fired_at": iso(now), "age_s": age, "ack": None,
+            "title": "Coverage exception (%s): build %s" % (s["coverage"], name), "text": text,
+        }
+        if eff_kind == "card":
+            eff["surface"] = "MAIN CHAT"
+            eff["question"] = "Coverage exception for build %s: answer gate %s and amend the registration?" % (name, g["gateId"])
+            eff["options"] = [
+                {"label": "Answer on the session surface", "do": "open %s" % g["sessionUri"]},
+                {"label": "Answer via CLI", "do": "npx -y ahp-devtunnel-cli answer --session %s --gate %s" % (g["sessionUri"], g["gateId"])},
+            ]
+        return eff
+
+    # -- T1-3: shape-a waits for the joined turn record''')
+
+rep('''CONFIG_KEYS = ("kind", "sources", "state_dir", "hands", "ackers", "routing",
+               "ladder_unescalated_dead_turns", "effects")''',
+'''CONFIG_KEYS = ("kind", "sources", "state_dir", "hands", "ackers", "routing",
+               "ladder_unescalated_dead_turns", "effects", "coordinator")''')
+
+rep('''    ackers = cfg.get("ackers", [])''',
+'''    # B4: the coverage exception rung's addressee (a principal). Optional: absent, the rung goes to every hand.
+    out["coordinator"] = _principal(cfg["coordinator"], "coordinator") if "coordinator" in cfg else None
+    ackers = cfg.get("ackers", [])''')
+
+rep('''    for p in cfg["hands"] + [cfg["routing"]["default"]] + [r["answerer"] for r in cfg["routing"]["sessions"]] \\
+            + cfg.get("acker_principals", []):''',
+'''    for p in cfg["hands"] + [cfg["routing"]["default"]] + [r["answerer"] for r in cfg["routing"]["sessions"]] \\
+            + cfg.get("acker_principals", []) + ([cfg["coordinator"]] if cfg.get("coordinator") else []):''')
+
+# receipt copies coverage
+rep('''        for k in ("workdir", "workdir_source", "bucket"):
+            if isinstance(ev.get(k), str):
+                receipt[k] = ev[k]''',
+'''        for k in ("workdir", "workdir_source", "bucket"):
+            if isinstance(ev.get(k), str):
+                receipt[k] = ev[k]
+        if isinstance(ev.get("coverage"), dict):
+            receipt["coverage"] = ev["coverage"]  # B4: the build's coverage verdict + declaration at answer time''')
+open(p,'w').write(s)
+EOF
+grep -n "OPEN_SURFACE_EFFECTS\|open_surfaces" gate_router.py | head -20
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01KXeCrkr5bP3tJQHFCcQvW4 (keyed ticket)
