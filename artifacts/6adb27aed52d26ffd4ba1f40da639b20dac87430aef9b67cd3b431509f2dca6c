@@ -1,0 +1,20 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd gate toolu_01KuH6qYq5mLp4gkiyY4qHPh (tool-confirmation) turn bcd87c0c-2ec6-4210-b32d-dfde95b8bc88. opened 2026-12-17T06:43:16.452Z (1s ago). why uncovered: command substitution. exact gate text:
+cd ~/ahpd-spike/work/b3o2-bridge/agent-mesh/lanes/langgraph && cat > bin/driver-park-bridge <<'EOF'
+#!/bin/sh
+# Driver-park bridge (B3 O-2, lane `langgraph`): the standing spool -> board-intake bridge.
+# Usage: lanes/langgraph/bin/driver-park-bridge relay-tick|spool-read|pull [...]   (see lg_lane/park_bridge.py).
+# POSIX sh (the VM leg may have no zsh). Stdlib only, Python 3.9+: the lane venv if present, else python3.
+here=$(cd "$(dirname "$0")" && pwd)
+venv=${LANE_LANGGRAPH_VENV:-$here/../.venv}
+py="$venv/bin/python"
+[ -x "$py" ] || py=python3
+exec "$py" -I "$here/../lg_lane/park_bridge.py" "$@"
+EOF
+git add -A && git commit -q -m "Driver-park bridge (B3 O-2): Mac relay-tick + spool-read, VM pull leg
+
+Step 1 of the O-2 bridge: the two scheduled legs over B3's §4 fallback transport
+(Mac spool via the real emitter -> mac-ssh read -> VM emitter keyed path), with
+STATUS.json / bridge-state surfaces and the driver-down/driver-up named hole.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git log --oneline -1
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd --gate toolu_01KuH6qYq5mLp4gkiyY4qHPh (keyed ticket)
