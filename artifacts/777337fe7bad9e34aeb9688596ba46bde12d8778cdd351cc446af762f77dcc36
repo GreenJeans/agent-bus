@@ -1,0 +1,24 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 gate toolu_019u2M4BCmXCnXbvMbTYevyy (tool-confirmation) turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. opened 2026-12-16T22:05:33.296Z (1s ago). why uncovered: command substitution. exact gate text:
+cd ~/ahpd-spike/work/turn-timing/repo && git add -A && git status --short && git -c commit.gpgsign=false commit -q -F - <<'EOF'
+convene-record per-turn timing: event-time stamps, gate wait, inter-round gap, timing summary
+
+Additive on convene-record/0: a `timing` block (convene-timing/0) with one row per turn
+(dispatched_at, started_at, landed_at, gate_wait_secs, each with its source named) and a
+plain-data summary (convene-timing-summary/0): per-turn rows with inter_round_gap_secs,
+per-round rows, totals (wall clock, summed turn time, summed gate wait, summed gap) and
+gap_share_of_wall as the headline. turns[] is unchanged (the trace view derives
+ACTIVE/WAITING from it); records without the block still render via room-cli timing.
+
+- src/convene-timing.ts: summary, gate wait from the gate-events feed (union of the
+  session's open->close intervals clipped to the turn; no feed = null, not 0), the
+  event-time writer (stamps now(), no time flag, a stamp once), pre-timing fallback.
+- instantiate: opening-turn rows (instantiator dispatch/landing, seat-host wake-sent
+  start, feed gate wait). close re-summarizes.
+- room-cli: `turn --event dispatched|started|landed` and `timing`.
+- tests: CT-1..CT-5 (exact fixture summary incl. zero-gate-wait turn and no-gap first
+  turn, overlap rule, feed parsing, CLI writer/reader); RI-10 asserts the opening rows.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+EOF
+git log --oneline -2 && GIT_SSH_COMMAND="ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes" git push -u github build/turn-timing 2>&1 | tail -3 && GIT_SSH_COMMAND="ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes" git ls-remote github build/turn-timing
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 --gate toolu_019u2M4BCmXCnXbvMbTYevyy (keyed ticket)
