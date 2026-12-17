@@ -1,0 +1,15 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a gate toolu_01QFyQfAPhCBrgzaLhS143Qp (tool-confirmation) turn 6afea647-bc1c-4c7e-93ae-2049914b5469. opened 2026-12-17T00:18:23.689Z (1s ago). why uncovered: command not in envelope: Merge. exact gate text:
+git status --short | grep -v '^[MA] ' ; git commit -q -F - <<'EOF'
+Merge branch 'build/tv22-fix-round' (F-TV-22 fix round) onto main with the F-TV-14 panel control
+
+Union resolution: api.py docstring and build_snapshot keep tv14's
+capabilities/actions/control keys and tv22's transport/functions/
+motion_window_s; collectors.py open-gate entries and gate events carry
+both tv14's class/command_hash and tv22's answerer_class. The tv15
+gate-contract fixture is regenerated via tv15_docs.write_fixture() on the
+merged tree (identical to git's auto-merge).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+EOF
+git log --format='%H %P' -1; cd .. && for r in 50d2912 bc0f7c8 184ff4b HEAD; do sh count.sh $r; done
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a --gate toolu_01QFyQfAPhCBrgzaLhS143Qp (keyed ticket)
