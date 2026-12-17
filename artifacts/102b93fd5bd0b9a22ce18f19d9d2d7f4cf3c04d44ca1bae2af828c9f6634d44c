@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-a02f042d83d2",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+    "turnId": "6b91f679-fe6e-4576-81e8-1dff0c6712cd",
+    "gateId": "toolu_01VZKNAQUPfk5HPL9hSzm6E7",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git log -3 --format='%an <%ae> | %s' github/main; git log --oneline c5476d2..github/main | wc -l; git diff --stat c5476d2 github/main | tail -1; git diff --stat c5476d2 github/build/verification-function-form | tail -1; git checkout -q -B main github/main && git merge --no-ff --no-commit github/build/verification-function-form 2>&1 | tail -5; git status --short | head -40",
+  "escalated_at": "2026-12-16T22:15:06.548Z",
+  "due": "2026-12-16T22:15:06.548Z",
+  "fired_at": "2026-12-16T22:15:06.642Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01VZKNAQUPfk5HPL9hSzm6E7 (tool-confirmation) on ahp-session:/799c7636-a648-4878-84a0-261f35857237 turn 6b91f679-fe6e-4576-81e8-1dff0c6712cd. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-a02f042d83d2 --by <hand>. command: git log -3 --format='%an <%ae> | %s' github/main; git log --oneline c5476d2..github/main | wc -l; git diff --stat c5476d2 github/main | tail -1; git diff --stat c5476d2 github/build/verification-funct",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
