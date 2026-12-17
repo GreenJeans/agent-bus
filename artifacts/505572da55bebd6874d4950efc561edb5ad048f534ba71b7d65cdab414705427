@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-39a3f3f1d3e7",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "turnId": "e88b8428-f2cb-475a-a7ea-686fb9a32f04",
+    "gateId": "toolu_01PNuewJBreKAzNvGAAPFof7",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='DONE-MERGE-TV14.md'; s=open(p).read()\nold='''  - `22a7232ac328ddae36c9475f0134cfb2eb811dc1  refs/heads/main` (another lane's merge, not mine)'''\nassert old in s\ns=s.replace(old, old+'''\n  - At the ruling follow-up, `ls-remote` showed main at `a979445202c5c394e8bc4318dd8e7713e61c712b`. Other lanes are still merging, and this lane pushed nothing.''')\ns=s.replace('(\u2265 `22a7232`)','(\u2265 `a979445`)')\nopen(p,'w').write(s)\nEOF\ngrep -n 'a979445' DONE-MERGE-TV14.md | cut -c1-100",
+  "escalated_at": "2026-12-16T23:22:35.569Z",
+  "due": "2026-12-16T23:22:35.569Z",
+  "fired_at": "2026-12-16T23:22:35.681Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01PNuewJBreKAzNvGAAPFof7 (tool-confirmation) on ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 turn e88b8428-f2cb-475a-a7ea-686fb9a32f04. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-39a3f3f1d3e7 --by <hand>. command: python3 - <<'EOF'\np='DONE-MERGE-TV14.md'; s=open(p).read()\nold='''  - `22a7232ac328ddae36c9475f0134cfb2eb811dc1  refs/heads/main` (another lane's merge, not mine)'''\nassert old in s\ns=s.replace(old, o",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
