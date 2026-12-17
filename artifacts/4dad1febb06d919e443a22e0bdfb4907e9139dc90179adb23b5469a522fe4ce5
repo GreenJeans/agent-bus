@@ -1,0 +1,47 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 gate toolu_016fSAsxHyoMTfcAxqHjYb8y (tool-confirmation) turn de3ee790-1ea3-4380-82ed-bad6ff801033. opened 2026-12-17T14:15:27.140Z (2s ago). why uncovered: forbidden: gh. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/room-budget2/agent-mesh/mcp-servers/agent-mesh && python3 - <<'EOF'
+p='src/room-budget.ts'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1, a
+    s=s.replace(a,b)
+rep("""//   low-n       fewer than LOW_N""","""//   stamp filter  (Tyler's ruling #407, 2026-12-17 05:33 PT) MACHINE-STAMPED TURNS ONLY. A sample counts only when BOTH its
+//               dispatched_at and landed_at were stamped by machinery: the instantiator (opening turns, and the pre-timing rows derived
+//               from what the instantiator wrote: the manifest's dispatchedAt and turns[].at), or the advancement watcher. A turn
+//               stamped by hand through `room-cli turn` (no --by) measures coordinator latency, not seat turn time, and is excluded and
+//               counted in basis.excluded_hand_stamped. The filter is keyed on the stamp's named source (convene-timing STAMP_SOURCES).
+//   low-n       fewer than LOW_N""")
+rep("""import { TIMING_KIND, legacyTimingTurns, type TimingTurn } from './convene-timing.js';""","""import { STAMP_SOURCES, TIMING_KIND, legacyTimingTurns, type TimingTurn } from './convene-timing.js';""")
+rep("""export const FORMULA =""","""export const STAMP_FILTER = 'machine-only';
+/** The machinery's dispatched / landed stamp sources (instantiator, pre-timing instantiator rows, advancement watcher). */
+export const MACHINE_DISPATCH_SOURCES: readonly string[] = [STAMP_SOURCES.instantiatorDispatch, STAMP_SOURCES.legacyManifestDispatch, STAMP_SOURCES.watcherDispatched];
+export const MACHINE_LANDED_SOURCES: readonly string[] = [STAMP_SOURCES.instantiatorLanded, STAMP_SOURCES.legacyTurnsAt, STAMP_SOURCES.watcherLanded];
+/** Both stamps of the turn came from the machine path. */
+export const machineStamped = (t: TimingTurn): boolean => MACHINE_DISPATCH_SOURCES.includes(t.sources?.dispatched_at ?? '') && MACHINE_LANDED_SOURCES.includes(t.sources?.landed_at ?? '');
+export const FORMULA =""")
+rep("""  basis: { records_root: string; as_of: string; rooms: number; excluded_corr: string | null };""","""  basis: { records_root: string; as_of: string; rooms: number; excluded_corr: string | null; stamp_filter: typeof STAMP_FILTER; excluded_hand_stamped: number };""")
+rep("""export function collectTurnSamples(recordsRoot: string, opts: { asOf?: Date; excludeCorr?: string | null } = {}): { samples: TurnSample[]; rooms: number } {""","""export function collectTurnSamples(recordsRoot: string, opts: { asOf?: Date; excludeCorr?: string | null } = {}): { samples: TurnSample[]; rooms: number; excludedHandStamped: number } {""")
+rep("""  const rooms = new Set<string>();
+  for""","""  const rooms = new Set<string>();
+  let excludedHandStamped = 0;
+  for""")
+rep("""      if (cut !== null && l > cut) continue;
+      samples.push""","""      if (cut !== null && l > cut) continue;
+      if (!machineStamped(t)) {
+        excludedHandStamped++;
+        continue;
+      }
+      samples.push""")
+rep("""  return { samples, rooms: rooms.size };""","""  return { samples, rooms: rooms.size, excludedHandStamped };""")
+rep("""  const { samples, rooms } = collectTurnSamples(""","""  const { samples, rooms, excludedHandStamped } = collectTurnSamples(""")
+rep("""  else if (st.p90_s === null) note = 'no completed turns in the records root: no p90, no budget';""","""  else if (st.p90_s === null) note = `no completed machine-stamped turns in the records root (${excludedHandStamped} hand-stamped excluded): no p90, no budget`;""")
+rep("""excluded_corr: b.excludeCorr ?? null },""","""excluded_corr: b.excludeCorr ?? null, stamp_filter: STAMP_FILTER, excluded_hand_stamped: excludedHandStamped },""")
+rep("""/**
+ * Every completed turn's dispatched -> landed duration across the records root, read now.""","""/**
+ * Every completed MACHINE-STAMPED turn's dispatched -> landed duration across the records root, read now (hand-stamped turns are
+ * counted, not sampled).""")
+open(p,'w').write(s)
+EOF
+export PATH=/opt/homebrew/bin:$PATH; npx tsc -b && npx eslint src/room-budget.ts && echo ok
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_016fSAsxHyoMTfcAxqHjYb8y (keyed ticket)
