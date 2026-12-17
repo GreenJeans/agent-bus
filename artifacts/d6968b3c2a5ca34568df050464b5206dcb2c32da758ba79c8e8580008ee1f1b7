@@ -1,0 +1,12 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_01UpXmdw5a9ZHNLygsr462gj (tool-confirmation) turn 485eb97c-34a3-4894-81ba-c1ef91d8b586. opened 2026-12-16T23:03:07.482Z (2s ago). why uncovered: command not in envelope: for. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv14 && python3 - <<'EOF'
+for p,old,new in [
+ ('proof/route_proof.py','            f = dict(re.findall(','            f = dict((k, html.unescape(v)) for k, v in re.findall('),
+ ('proof/route_proof.py','import json\n','import html\nimport json\n'),
+ ('agent-mesh/traceview/tests/test_panel_control.py','        fields = dict(re.findall(r\'<input type="hidden" name="([^"]+)" value="([^"]*)">\', inner))','        fields = {k: html.unescape(v) for k, v in\n                  re.findall(r\'<input type="hidden" name="([^"]+)" value="([^"]*)">\', inner)}'),
+ ('agent-mesh/traceview/tests/test_panel_control.py','import hashlib\n','import hashlib\nimport html\n'),
+]:
+    s=open(p).read(); assert old in s,(p,old); s=s.replace(old,new,1); open(p,'w').write(s)
+EOF
+grep -n 'inner)' proof/route_proof.py; python3 proof/route_proof.py "$PWD/agent-mesh" "$PWD/evidence" 2>&1 | cut -c1-300 | tail -20
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01UpXmdw5a9ZHNLygsr462gj (keyed ticket)
