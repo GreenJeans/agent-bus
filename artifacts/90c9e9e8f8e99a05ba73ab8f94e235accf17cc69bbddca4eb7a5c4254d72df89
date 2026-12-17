@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-2315e549e53b",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "turnId": "de3ee790-1ea3-4380-82ed-bad6ff801033",
+    "gateId": "toolu_01UX2C5PxjZo6fY8mtELKctR",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/room-budget2/evidence/convene-records && python3 -I - <<'EOF'\nimport json,glob,collections\nc=collections.Counter()\nfor f in glob.glob('*/convene-record.json'):\n    r=json.load(open(f))\n    for t in (r.get('timing') or {}).get('turns',[]):\n        if t.get('dispatched_at') and t.get('landed_at'):\n            s=t.get('sources') or {}\n            c[(s.get('dispatched_at'),s.get('landed_at'))]+=1\nfor k,v in c.items(): print(v,k)\nEOF",
+  "escalated_at": "2026-12-17T14:15:05.186Z",
+  "due": "2026-12-17T14:15:05.186Z",
+  "fired_at": "2026-12-17T14:15:05.369Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01UX2C5PxjZo6fY8mtELKctR (tool-confirmation) on ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 turn de3ee790-1ea3-4380-82ed-bad6ff801033. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-2315e549e53b --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/room-budget2/evidence/convene-records && python3 -I - <<'EOF'\nimport json,glob,collections\nc=collections.Counter()\nfor f in glob.glob('*/convene-record.json'):\n  ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
