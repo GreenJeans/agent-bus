@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97 gate toolu_01757tC3CaNpSpbUEsSk5dyo (tool-confirmation) turn a37ff134-29da-4696-bc21-2125d15ce6c2. opened 2026-12-17T05:23:29.802Z (3s ago). why uncovered: path outside workdir: /Users/tylermorita/ahpd-spike. exact gate text:\ncd /Users/tylermorita/ahpd-spike && ls -d work/d0084* work/*d0084* 2>/dev/null; find ~/ahpd-spike ~/workspace -maxdepth 4 \\( -name 'h4_cleanup.py*' -o -name 'coverage_audit.py' -o -name 'test_d0084_fix*.py' \\) 2>/dev/null | xargs ls -la; which mac-ssh; ls ~/workspace 2>/dev/null | head -50\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97 --gate toolu_01757tC3CaNpSpbUEsSk5dyo (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-42e555dba003",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T05:23:29.802Z",
+  "due": "2026-12-17T05:23:33.643Z",
+  "fired_at": "2026-12-17T05:23:33.644Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01757tC3CaNpSpbUEsSk5dyo",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "a37ff134-29da-4696-bc21-2125d15ce6c2"
+  },
+  "question": "Answer this uncovered gate? toolu_01757tC3CaNpSpbUEsSk5dyo",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97 --gate toolu_01757tC3CaNpSpbUEsSk5dyo"
+    }
+  ]
+}
