@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-a602032b37de",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+    "turnId": "66546774-3447-444a-a2e1-4e7b93ae43ce",
+    "gateId": "toolu_01WGvrgMtoN2wYgnPg265kjv",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; grep -n \"\\\"test\\|\\\"scripts\\|\\\"lint\\|\\\"build\" -A3 mcp-servers/agent-mesh/package.json | head -20; cat tools/traceview-e2e/package.json | head -20; ls mcp-servers/agent-mesh/node_modules 2>/dev/null | wc -l; ls tools/traceview-e2e/node_modules 2>/dev/null | wc -l",
+  "escalated_at": "2026-12-17T15:27:46.748Z",
+  "due": "2026-12-17T15:32:46.748Z",
+  "fired_at": "2026-12-17T15:32:46.750Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01WGvrgMtoN2wYgnPg265kjv (tool-confirmation) on ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 turn 66546774-3447-444a-a2e1-4e7b93ae43ce. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-a602032b37de --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; grep -n \"\\\"test\\|\\\"scripts\\|\\\"lint\\|\\\"build\" -A3 mcp-servers/agent-mesh/package.json | head -20; cat tools/traceview-e2e/package.json | head -20; ls mcp-servers/ag",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
