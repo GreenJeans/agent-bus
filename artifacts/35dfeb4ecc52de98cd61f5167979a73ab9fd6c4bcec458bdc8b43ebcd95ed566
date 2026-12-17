@@ -1,0 +1,36 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_01Ay8z7hw7B3tWdfPvqvKdVq (tool-confirmation) on ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924 turn 55ab5742-2ffa-4027-bb29-1573ec823d37. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-53586ef7ceed --by <hand>. command: cd ~/ahpd-spike/work/convene-records && python3 -c \"\nimport json;m=json.load(open('room-20261216-obsleg-01/instantiation-manifest.json'));print(list(m.keys()));s=m.get('seats') or m.get('seat');print(",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gx-53586ef7ceed",
+  "effect": "card",
+  "exception_type": "gate",
+  "escalated_at": "2026-12-17T09:45:33.482Z",
+  "due": "2026-12-17T10:15:33.482Z",
+  "fired_at": "2026-12-17T10:15:33.483Z",
+  "ack": null,
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924",
+    "turnId": "55ab5742-2ffa-4027-bb29-1573ec823d37",
+    "gateId": "toolu_01Ay8z7hw7B3tWdfPvqvKdVq",
+    "kind": "tool-confirmation"
+  },
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-53586ef7ceed --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924"
+    }
+  ]
+}
