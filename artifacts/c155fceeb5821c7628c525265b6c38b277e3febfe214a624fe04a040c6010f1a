@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-1cf542f63d7d",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_011QYWjL4WsCvd9wwZWCYvZD",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0a807307-fb37-4593-b505-6c3265e2e63c"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "git checkout -- tools/traceview-e2e/evidence && git clean -fq tools/traceview-e2e/evidence && git status --short && git add traceview && git commit -q -F - <<'EOF'\nF-TV-25 (render half): archived seats roll up into one Sources line\n\nThe seat_host collector no longer writes one note per archived seat\n(\"seat X is archived in seat-registry.json: not listed\"). It records each\nretired record in the source block's new additive `archived` list, keyed on\nthe record's own state; the Sources section renders ONE line per source and\nfile with the count, the names folded behind a <details>. A seat flipped\nback to active is listed live again by the same derivation.\n\nDisposition (a): a single archive line. Pins: TV25-1/1b/1c roll-up and\ncount, TV25-2 active rows unchanged, TV25-3/3b keyed on state. Forced pin\nupdates: TF7 (reads `archived`, not notes), FR4 (+`archived` additive\nfield), tv15 gate-contract-doc fixture regenerated (+10 `\"archived\": []`).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2 && GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git push -q github build/tv25-archive-render 2>&1 | tail -3; GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git ls-remote github main build/tv25-archive-render",
+  "gate_text_truncated": false,
+  "command_shape": "git checkout -- tools/traceview-e2e/evidence && git clean -fq tools/traceview-e2e/evidence && git status --short && git add traceview && git commit -q -F - <<'EOF'\nF-TV-25 (render half): archived seats roll up into one Sources line\n\nThe seat_host collector no longer writes one note per archived seat\n(\"seat X is archived in seat-registry.json: not listed\"). It records each\nretired record in the source block's new additive `archived` list, keyed on\nthe record's own state; the Sources section renders ONE line per source and\nfile with the count, the names folded behind a <details>. A seat flipped\nback to active is listed live again by the same derivation.\n\nDisposition (a): a single archive line. Pins: TV25-1/1b/1c roll-up and\ncount, TV25-2 active rows unchanged, TV25-3/3b keyed on state. Forced pin\nupdates: TF7 (reads `archived`, not notes), FR4 (+`archived` additive\nfield), tv15 gate-contract-doc fixture regenerated (+10 `\"archived\": []`).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2 && GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git push -q github build/tv25-archive-render 2>&1 | tail -3; GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git ls-remote github main build/tv25-archive-render",
+  "escalated_at": "2026-12-17T08:03:49.630Z",
+  "due": "2026-12-17T08:03:52.362Z",
+  "fired_at": "2026-12-17T08:03:52.365Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 gate toolu_011QYWjL4WsCvd9wwZWCYvZD (tool-confirmation) turn 0a807307-fb37-4593-b505-6c3265e2e63c. opened 2026-12-17T08:03:49.630Z (2s ago). why uncovered: command substitution. exact gate text:\ngit checkout -- tools/traceview-e2e/evidence && git clean -fq tools/traceview-e2e/evidence && git status --short && git add traceview && git commit -q -F - <<'EOF'\nF-TV-25 (render half): archived seats roll up into one Sources line\n\nThe seat_host collector no longer writes one note per archived seat\n(\"seat X is archived in seat-registry.json: not listed\"). It records each\nretired record in the source block's new additive `archived` list, keyed on\nthe record's own state; the Sources section renders ONE line per source and\nfile with the count, the names folded behind a <details>. A seat flipped\nback to active is listed live again by the same derivation.\n\nDisposition (a): a single archive line. Pins: TV25-1/1b/1c roll-up and\ncount, TV25-2 active rows unchanged, TV25-3/3b keyed on state. Forced pin\nupdates: TF7 (reads `archived`, not notes), FR4 (+`archived` additive\nfield), tv15 gate-contract-doc fixture regenerated (+10 `\"archived\": []`).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2 && GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git push -q github build/tv25-archive-render 2>&1 | tail -3; GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git ls-remote github main build/tv25-archive-render\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 --gate toolu_011QYWjL4WsCvd9wwZWCYvZD (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_011QYWjL4WsCvd9wwZWCYvZD",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 --gate toolu_011QYWjL4WsCvd9wwZWCYvZD"
+    }
+  ]
+}
