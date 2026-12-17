@@ -1,0 +1,11 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01DoUWnPTAATTfzSnLxCCZPf (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T21:24:28.687Z (2s ago). why uncovered: command not in envelope: set. exact gate text:
+set -e; G=~/ahpd-spike/g1; cd $G; cp -Rp ~/ahpd-spike/g0/node_modules ~/ahpd-spike/g0/package.json ~/ahpd-spike/g0/package-lock.json .; mkdir -p xdg/ahpd bots home claude-config work probe evidence; chmod 700 home xdg
+cat > ahpd-g1 <<'EOF'
+#!/bin/zsh
+# ahpd CLI pinned to the ISOLATED G1 config (never the production xdg)
+G=/Users/tylermorita/ahpd-spike/g1
+export XDG_CONFIG_HOME=$G/xdg HOME=$G/home PATH=/usr/local/bin:/opt/homebrew/bin:$PATH NO_UPDATE_NOTIFIER=1
+exec /opt/homebrew/bin/node $G/node_modules/@ahpd/server/dist/main.js "$@"
+EOF
+chmod 755 ahpd-g1; ./ahpd-g1 --version; ./ahpd-g1 user --help 2>&1 | head -30
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01DoUWnPTAATTfzSnLxCCZPf (keyed ticket)
