@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-720c66f08050",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01RKuanfLK9J2DUmRZHxyYG3",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6afea647-bc1c-4c7e-93ae-2049914b5469"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: rem(){",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "rem(){ git diff $1 $2 -- traceview/tests/*.py tools/traceview-e2e/tests | grep -E '^-[^-]' | sort; }; diff <(rem 50d2912 184ff4b) <(rem bc0f7c8 HEAD) && echo \"removed-vs-main == branch's own removals vs base\"; diff <(rem 50d2912 bc0f7c8) <(rem 184ff4b HEAD) && echo \"removed-vs-branch == main's own removals vs base\"; rem 184ff4b HEAD",
+  "gate_text_truncated": false,
+  "command_shape": "rem(){ git diff $1 $2 -- traceview/tests/*.py tools/traceview-e2e/tests | grep -E '^-[^-]' | sort; }; diff <(rem 50d2912 184ff4b) <(rem bc0f7c8 HEAD) && echo \"removed-vs-main == branch's own removals vs base\"; diff <(rem 50d2912 bc0f7c8) <(rem 184ff4b HEAD) && echo \"removed-vs-branch == main's own removals vs base\"; rem 184ff4b HEAD",
+  "escalated_at": "2026-12-17T00:23:41.699Z",
+  "due": "2026-12-17T00:23:44.956Z",
+  "fired_at": "2026-12-17T00:23:44.958Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a gate toolu_01RKuanfLK9J2DUmRZHxyYG3 (tool-confirmation) turn 6afea647-bc1c-4c7e-93ae-2049914b5469. opened 2026-12-17T00:23:41.699Z (3s ago). why uncovered: command not in envelope: rem(){. exact gate text:\nrem(){ git diff $1 $2 -- traceview/tests/*.py tools/traceview-e2e/tests | grep -E '^-[^-]' | sort; }; diff <(rem 50d2912 184ff4b) <(rem bc0f7c8 HEAD) && echo \"removed-vs-main == branch's own removals vs base\"; diff <(rem 50d2912 bc0f7c8) <(rem 184ff4b HEAD) && echo \"removed-vs-branch == main's own removals vs base\"; rem 184ff4b HEAD\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a --gate toolu_01RKuanfLK9J2DUmRZHxyYG3 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01RKuanfLK9J2DUmRZHxyYG3",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a --gate toolu_01RKuanfLK9J2DUmRZHxyYG3"
+    }
+  ]
+}
