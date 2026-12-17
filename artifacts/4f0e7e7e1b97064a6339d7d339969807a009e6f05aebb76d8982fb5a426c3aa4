@@ -1,0 +1,40 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 gate toolu_01UgXZtFQDHwgayQPmaQ7dgQ (tool-confirmation) turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. opened 2026-12-17T04:53:10.759Z (1s ago). why uncovered: command not in envelope: ns. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/b4-coverage/agent-mesh/gate-router && python3 - <<'EOF'
+p='gate_router.py'
+s=open(p).read()
+old='''    ns = ap.parse_args(argv)
+    try:
+        if ns.cmd == "build-map":'''
+new='''    rg = sub.add_parser("register", help="B4: register a build (refused, naming the field, without gate_inventory / gate_allowlist)")
+    rg.add_argument("--registry", required=True, help="the build registry directory")
+    rg.add_argument("--entry", required=True, help="the registration JSON file")
+    cs = sub.add_parser("census", help="B4: list every registry entry and the coverage fields it lacks (read-only)")
+    cs.add_argument("--registry", required=True, help="the build registry directory")
+    ns = ap.parse_args(argv)
+    try:
+        if ns.cmd == "census":
+            print(json.dumps(build_registry.census(os.path.expanduser(ns.registry)), indent=1))
+            return 0
+        if ns.cmd == "register":
+            try:
+                with open(os.path.expanduser(ns.entry), "r", encoding="utf-8") as f:
+                    entry = json.load(f)
+            except (OSError, ValueError) as e:
+                raise RouterError("registration unreadable: %s: %s" % (ns.entry, e))
+            try:
+                path = build_registry.register(os.path.expanduser(ns.registry), entry)
+            except build_registry.RegistrationRefused as e:
+                print(json.dumps({"ok": False, "refused": e.reason, "fields": e.fields, "error": str(e)}))
+                print("gate-router: %s" % e, file=sys.stderr)
+                return 2
+            print(json.dumps({"ok": True, "registered": path}))
+            return 0
+        if ns.cmd == "build-map":'''
+assert old in s
+s=s.replace(old,new)
+old='from datetime import datetime, timezone\n'
+s=s.replace(old, old+'\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\nimport build_registry  # noqa: E402  (B4: the registry coverage join; stdlib only, ships beside this file)\n',1)
+open(p,'w').write(s)
+EOF
+grep -n "add_subparsers\|sub = " gate_router.py | head
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01UgXZtFQDHwgayQPmaQ7dgQ (keyed ticket)
