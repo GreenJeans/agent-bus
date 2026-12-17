@@ -1,0 +1,18 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/799c7636-a648-4878-84a0-261f35857237 gate toolu_01E854PyLWQxYWNY7E2ybdVz (tool-confirmation) turn 6b91f679-fe6e-4576-81e8-1dff0c6712cd. opened 2026-12-16T23:09:10.616Z (2s ago). why uncovered: command not in envelope: tee. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/merge-lane-vff/logs; python3 - <<'EOF' | tee union-arithmetic.txt
+import re
+def names(f):
+    out=[]
+    for l in open(f,encoding='utf-8'):
+        m=re.match(r'^\s*(✔|✖|﹣)\s+(.*)$',l.rstrip('\n'))
+        if m and not m.group(2).startswith('failing tests'): out.append(re.sub(r' \([\d.]+m?s\)( # .*)?$','',m.group(2)))
+    return out
+for s in ['docs','server']:
+    b,m,g=[names(f'{t}-{s}.log') for t in ('branch-head','main-base','agent-mesh')]
+    B,M,G=set(b),set(m),set(g)
+    print(f"{s}: branch {len(B)} + main {len(M)} - shared {len(B&M)} = union {len(B|M)}; merged {len(G)}; merged==union {G==(B|M)}; lost {len((B|M)-G)}; extra {len(G-(B|M))}; dup-names b/m/g {len(b)-len(B)}/{len(m)-len(M)}/{len(g)-len(G)}")
+    print(f"  branch-only ({len(B-M)}): " + ', '.join(sorted((x.split(' ')[0] for x in B-M), key=lambda k:(len(k),k))))
+    print(f"  main-only ({len(M-B)}): " + '; '.join(sorted(x[:70] for x in M-B)))
+EOF
+cd ..; for t in branch-head main-base agent-mesh; do echo "assert call sites $t: server $(cat $t/mcp-servers/agent-mesh/tests/*.test.mjs | grep -o '\bassert[.(]' | wc -l | tr -d ' ') docs $(cat $t/tests/*.test.mjs | grep -o '\bassert[.(]' | wc -l | tr -d ' ')"; done | tee -a logs/union-arithmetic.txt
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/799c7636-a648-4878-84a0-261f35857237 --gate toolu_01E854PyLWQxYWNY7E2ybdVz (keyed ticket)
