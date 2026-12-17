@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-afcb61c7c687",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/0055e27a-47ed-4fe7-a25e-262c1eee7ab9",
+    "turnId": "cc994757-e18c-4841-afcf-cdb7f76d37fa",
+    "gateId": "toolu_01Y1iRwxFhkQXiLq7Zn4Q14e",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git status --short && git add lanes/breaker && git commit -q -m \"D-0102: write-lane circuit breaker (stop-writing at 3 consecutive failures), inventory, adopter guards, fixture\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -1; export GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git -c core.sshCommand=\"$GIT_SSH_COMMAND\" push github build/d0102-breaker 2>&1 | tail -3; git -c core.sshCommand=\"$GIT_SSH_C",
+  "escalated_at": "2026-12-17T12:04:04.835Z",
+  "due": "2026-12-17T12:04:04.835Z",
+  "fired_at": "2026-12-17T12:04:05.000Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Y1iRwxFhkQXiLq7Zn4Q14e (tool-confirmation) on ahp-session:/0055e27a-47ed-4fe7-a25e-262c1eee7ab9 turn cc994757-e18c-4841-afcf-cdb7f76d37fa. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-afcb61c7c687 --by <hand>. command: git status --short && git add lanes/breaker && git commit -q -m \"D-0102: write-lane circuit breaker (stop-writing at 3 consecutive failures), inventory, adopter guards, fixture\n\nCo-Authored-By: Claude",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
