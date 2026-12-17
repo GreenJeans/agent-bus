@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-fc5a3446167a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_017STJiRFuDFfofT1eVhaWqz",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "7ba0f533-dcb2-4682-bc16-edb7650eab65"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: #",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; W=/Users/tylermorita/ahpd-spike/work/s0-replay; cd $W; mkdir -p scratch/recv-obsleg scratch/state-obsleg scratch/recv-rubric scratch/state-rubric evidence\nR=/Users/tylermorita/ahpd-spike/work/convene-records\n# before-hashes\n(cd $R && find room-20261216-obsleg-01 room-20261216-rubric-01 -type f -not -path '*/.git/*' -print0 | sort -z | xargs -0 shasum -a 256) > evidence/records-before.sha256\n(cd $R/room-20261216-obsleg-01/packets && git rev-parse HEAD 2>/dev/null)\nwc -l evidence/records-before.sha256\nshasum -a 256 evidence/records-before.sha256\ngrep -c . agent-mesh/tools/event-feed/derive.mjs; grep -n \"closed\\|CLOSED\" agent-mesh/tools/event-feed/derive.mjs | head -30",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; W=/Users/tylermorita/ahpd-spike/work/s0-replay; cd $W; mkdir -p scratch/recv-obsleg scratch/state-obsleg scratch/recv-rubric scratch/state-rubric evidence\nR=/Users/tylermorita/ahpd-spike/work/convene-records\n# before-hashes\n(cd $R && find room-20261216-obsleg-01 room-20261216-rubric-01 -type f -not -path '*/.git/*' -print0 | sort -z | xargs -0 shasum -a 256) > evidence/records-before.sha256\n(cd $R/room-20261216-obsleg-01/packets && git rev-parse HEAD 2>/dev/null)\nwc -l evidence/records-before.sha256\nshasum -a 256 evidence/records-before.sha256\ngrep -c . agent-mesh/tools/event-feed/derive.mjs; grep -n \"closed\\|CLOSED\" agent-mesh/tools/event-feed/derive.mjs | head -30",
+  "escalated_at": "2026-12-17T10:44:35.846Z",
+  "due": "2026-12-17T10:44:38.108Z",
+  "fired_at": "2026-12-17T10:44:38.109Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 gate toolu_017STJiRFuDFfofT1eVhaWqz (tool-confirmation) turn 7ba0f533-dcb2-4682-bc16-edb7650eab65. opened 2026-12-17T10:44:35.846Z (2s ago). why uncovered: command not in envelope: #. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; W=/Users/tylermorita/ahpd-spike/work/s0-replay; cd $W; mkdir -p scratch/recv-obsleg scratch/state-obsleg scratch/recv-rubric scratch/state-rubric evidence\nR=/Users/tylermorita/ahpd-spike/work/convene-records\n# before-hashes\n(cd $R && find room-20261216-obsleg-01 room-20261216-rubric-01 -type f -not -path '*/.git/*' -print0 | sort -z | xargs -0 shasum -a 256) > evidence/records-before.sha256\n(cd $R/room-20261216-obsleg-01/packets && git rev-parse HEAD 2>/dev/null)\nwc -l evidence/records-before.sha256\nshasum -a 256 evidence/records-before.sha256\ngrep -c . agent-mesh/tools/event-feed/derive.mjs; grep -n \"closed\\|CLOSED\" agent-mesh/tools/event-feed/derive.mjs | head -30\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 --gate toolu_017STJiRFuDFfofT1eVhaWqz (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
