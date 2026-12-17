@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-f1f23acbf6b4",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01MYD5n15hTopCkiRt2RFZkj",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/g1/probe",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; sed -e \"s#const cfg = bot ? { bot } : undefined;#const cfg = { ...(bot ? { bot } : {}), ...(process.env.COMPUTER ? { computer: process.env.COMPUTER } : {}) };#\" -e \"s#...(cfg ? { config: cfg } : {})#...(Object.keys(cfg).length ? { config: cfg } : {})#\" -e \"s#\\['file:///Users/tylermorita/ahpd-spike/g1/work'\\]#[process.env.WD ?? 'file:///Users/tylermorita/ahpd-spike/g1/work']#\" say.mjs > say2.mjs; grep -n \"cfg\\|WD\" say2.mjs\nCOMPUTER=disposable:seat node say2.mjs tyler new:claude-own 'Run with Bash and paste raw output only: echo \"CCD=$CLAUDE_CONFIG_DIR HOST=$(hostname)\"; mount | grep /ahpd; ls -la $CLAUDE_CONFIG_DIR | head' 600 2>&1 | tee ../evidence/item3-claude-own.out | sed -n '/### end/,$p' | head -40",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; sed -e \"s#const cfg = bot ? { bot } : undefined;#const cfg = { ...(bot ? { bot } : {}), ...(process.env.COMPUTER ? { computer: process.env.COMPUTER } : {}) };#\" -e \"s#...(cfg ? { config: cfg } : {})#...(Object.keys(cfg).length ? { config: cfg } : {})#\" -e \"s#\\['file:///Users/tylermorita/ahpd-spike/g1/work'\\]#[process.env.WD ?? 'file:///Users/tylermorita/ahpd-spike/g1/work']#\" say.mjs > say2.mjs; grep -n \"cfg\\|WD\" say2.mjs\nCOMPUTER=disposable:seat node say2.mjs tyler new:claude-own 'Run with Bash and paste raw output only: echo \"CCD=$CLAUDE_CONFIG_DIR HOST=$(hostname)\"; mount | grep /ahpd; ls -la $CLAUDE_CONFIG_DIR | head' 600 2>&1 | tee ../evidence/item3-claude-own.out | sed -n '/### end/,$p' | head -40",
+  "escalated_at": "2026-12-16T22:52:19.848Z",
+  "due": "2026-12-16T22:52:21.458Z",
+  "fired_at": "2026-12-16T22:52:21.459Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01MYD5n15hTopCkiRt2RFZkj (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T22:52:19.848Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/g1/probe. exact gate text:\ncd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; sed -e \"s#const cfg = bot ? { bot } : undefined;#const cfg = { ...(bot ? { bot } : {}), ...(process.env.COMPUTER ? { computer: process.env.COMPUTER } : {}) };#\" -e \"s#...(cfg ? { config: cfg } : {})#...(Object.keys(cfg).length ? { config: cfg } : {})#\" -e \"s#\\['file:///Users/tylermorita/ahpd-spike/g1/work'\\]#[process.env.WD ?? 'file:///Users/tylermorita/ahpd-spike/g1/work']#\" say.mjs > say2.mjs; grep -n \"cfg\\|WD\" say2.mjs\nCOMPUTER=disposable:seat node say2.mjs tyler new:claude-own 'Run with Bash and paste raw output only: echo \"CCD=$CLAUDE_CONFIG_DIR HOST=$(hostname)\"; mount | grep /ahpd; ls -la $CLAUDE_CONFIG_DIR | head' 600 2>&1 | tee ../evidence/item3-claude-own.out | sed -n '/### end/,$p' | head -40\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01MYD5n15hTopCkiRt2RFZkj (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01MYD5n15hTopCkiRt2RFZkj",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01MYD5n15hTopCkiRt2RFZkj"
+    }
+  ]
+}
