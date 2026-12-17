@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-e8bf17563930",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01HkV4ZKU3k4Nwt4oQTQCqrw",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cf1cd9ae-0726-4449-86f4-39dd90e16b60"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "bare interpreter",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 --version; /usr/bin/python3 --version && /usr/bin/python3 -m unittest discover -s gate-router/tests 2>&1 | tail -3; git add -A gate-router && git commit -q -m \"B4 steps 3-4: first-gate registry check on the answer path, coverage exception rung\n\ngate_answer_leg: before anything answers, build_registry.coverage() checks the session's\nregistry entry exists and the gate kind is in its gate_inventory. Out-of-inventory or\nunregistered -> gate_coverage_exception (never answered, build identity attached); covered\nand legacy entries answer exactly as before (receipt gains the coverage verdict). An\nin-envelope out-of-inventory gate attend answers is still raised.\n\ngate_router: gate_coverage_exception leg type; the coverage-exception rung routes it to\nconfig.coordinator (else every hand) + a MAIN CHAT card, never moot, replay-safe, listed in\nstatus. Timed RUNGS unchanged.\n\ntests/test_b4_coverage.py pins B4-1..B4-4; LEG5's unregistered sub-case now uses a legacy\nentry (an unregistered session is a coverage exception by design).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && git log --oneline -1",
+  "gate_text_truncated": false,
+  "command_shape": "python3 --version; /usr/bin/python3 --version && /usr/bin/python3 -m unittest discover -s gate-router/tests 2>&1 | tail -3; git add -A gate-router && git commit -q -m \"B4 steps 3-4: first-gate registry check on the answer path, coverage exception rung\n\ngate_answer_leg: before anything answers, build_registry.coverage() checks the session's\nregistry entry exists and the gate kind is in its gate_inventory. Out-of-inventory or\nunregistered -> gate_coverage_exception (never answered, build identity attached); covered\nand legacy entries answer exactly as before (receipt gains the coverage verdict). An\nin-envelope out-of-inventory gate attend answers is still raised.\n\ngate_router: gate_coverage_exception leg type; the coverage-exception rung routes it to\nconfig.coordinator (else every hand) + a MAIN CHAT card, never moot, replay-safe, listed in\nstatus. Timed RUNGS unchanged.\n\ntests/test_b4_coverage.py pins B4-1..B4-4; LEG5's unregistered sub-case now uses a legacy\nentry (an unregistered session is a coverage exception by design).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && git log --oneline -1",
+  "escalated_at": "2026-12-17T06:44:22.565Z",
+  "due": "2026-12-17T06:44:24.983Z",
+  "fired_at": "2026-12-17T06:44:24.985Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 gate toolu_01HkV4ZKU3k4Nwt4oQTQCqrw (tool-confirmation) turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. opened 2026-12-17T06:44:22.565Z (2s ago). why uncovered: bare interpreter. exact gate text:\npython3 --version; /usr/bin/python3 --version && /usr/bin/python3 -m unittest discover -s gate-router/tests 2>&1 | tail -3; git add -A gate-router && git commit -q -m \"B4 steps 3-4: first-gate registry check on the answer path, coverage exception rung\n\ngate_answer_leg: before anything answers, build_registry.coverage() checks the session's\nregistry entry exists and the gate kind is in its gate_inventory. Out-of-inventory or\nunregistered -> gate_coverage_exception (never answered, build identity attached); covered\nand legacy entries answer exactly as before (receipt gains the coverage verdict). An\nin-envelope out-of-inventory gate attend answers is still raised.\n\ngate_router: gate_coverage_exception leg type; the coverage-exception rung routes it to\nconfig.coordinator (else every hand) + a MAIN CHAT card, never moot, replay-safe, listed in\nstatus. Timed RUNGS unchanged.\n\ntests/test_b4_coverage.py pins B4-1..B4-4; LEG5's unregistered sub-case now uses a legacy\nentry (an unregistered session is a coverage exception by design).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && git log --oneline -1\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01HkV4ZKU3k4Nwt4oQTQCqrw (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
