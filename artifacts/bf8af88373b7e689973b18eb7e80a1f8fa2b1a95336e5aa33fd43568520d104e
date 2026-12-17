@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-2c347e754201",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01T74MwnbzkEPqdupEo2gdrw",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6ace89f7-996d-4c4b-ab28-4e8349dd5114"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /tmp/v4",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/rubric-verify-r2 && ls -la r3-delta && shasum -a 256 r3-delta/* /Users/tylermorita/ahpd-spike/work/convening/RUBRIC-V1.md && wc -c r3-delta/RUBRIC-V1.1-R1FIX.md && cat r3-delta/R1-FIX-DIFF.diff && echo ---- && diff r3/RUBRIC-V1.1-FINAL.md r3-delta/RUBRIC-V1.1-R1FIX.md; echo \"diff exit $?\"; mkdir -p /tmp/v4 && cp r3/RUBRIC-V1.1-FINAL.md /tmp/v4/a.md && patch -s /tmp/v4/a.md < r3-delta/R1-FIX-DIFF.diff && shasum -a 256 /tmp/v4/a.md; sed -n 336p r3-delta/RUBRIC-V1.1-R1FIX.md; python3 -I -c \"\nimport json;c=json.load(open('r3-delta/convene-record.json')) if __import__('os').path.exists('r3-delta/convene-record.json') else None\nprint(json.dumps(c['outcome_corrections'][-1],indent=1) if c else 'no record staged')\"",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/rubric-verify-r2 && ls -la r3-delta && shasum -a 256 r3-delta/* /Users/tylermorita/ahpd-spike/work/convening/RUBRIC-V1.md && wc -c r3-delta/RUBRIC-V1.1-R1FIX.md && cat r3-delta/R1-FIX-DIFF.diff && echo ---- && diff r3/RUBRIC-V1.1-FINAL.md r3-delta/RUBRIC-V1.1-R1FIX.md; echo \"diff exit $?\"; mkdir -p /tmp/v4 && cp r3/RUBRIC-V1.1-FINAL.md /tmp/v4/a.md && patch -s /tmp/v4/a.md < r3-delta/R1-FIX-DIFF.diff && shasum -a 256 /tmp/v4/a.md; sed -n 336p r3-delta/RUBRIC-V1.1-R1FIX.md; python3 -I -c \"\nimport json;c=json.load(open('r3-delta/convene-record.json')) if __import__('os').path.exists('r3-delta/convene-record.json') else None\nprint(json.dumps(c['outcome_corrections'][-1],indent=1) if c else 'no record staged')\"",
+  "escalated_at": "2026-12-16T21:00:02.000Z",
+  "due": "2026-12-16T21:00:03.529Z",
+  "fired_at": "2026-12-16T21:00:03.531Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 gate toolu_01T74MwnbzkEPqdupEo2gdrw (tool-confirmation) turn 6ace89f7-996d-4c4b-ab28-4e8349dd5114. opened 2026-12-16T21:00:02.000Z (1s ago). why uncovered: path outside workdir: /tmp/v4. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/rubric-verify-r2 && ls -la r3-delta && shasum -a 256 r3-delta/* /Users/tylermorita/ahpd-spike/work/convening/RUBRIC-V1.md && wc -c r3-delta/RUBRIC-V1.1-R1FIX.md && cat r3-delta/R1-FIX-DIFF.diff && echo ---- && diff r3/RUBRIC-V1.1-FINAL.md r3-delta/RUBRIC-V1.1-R1FIX.md; echo \"diff exit $?\"; mkdir -p /tmp/v4 && cp r3/RUBRIC-V1.1-FINAL.md /tmp/v4/a.md && patch -s /tmp/v4/a.md < r3-delta/R1-FIX-DIFF.diff && shasum -a 256 /tmp/v4/a.md; sed -n 336p r3-delta/RUBRIC-V1.1-R1FIX.md; python3 -I -c \"\nimport json;c=json.load(open('r3-delta/convene-record.json')) if __import__('os').path.exists('r3-delta/convene-record.json') else None\nprint(json.dumps(c['outcome_corrections'][-1],indent=1) if c else 'no record staged')\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 --gate toolu_01T74MwnbzkEPqdupEo2gdrw (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01T74MwnbzkEPqdupEo2gdrw",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 --gate toolu_01T74MwnbzkEPqdupEo2gdrw"
+    }
+  ]
+}
