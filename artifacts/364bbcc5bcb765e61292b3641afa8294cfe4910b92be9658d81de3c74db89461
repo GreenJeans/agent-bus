@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-29de02eb4633",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_016QpGSiprHkiVpvsxeacTby",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "5c53f1f2-c35e-4cd0-b3a0-0c392197622e"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "exec path outside workdir: /usr/bin/python3",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv14/agent-mesh && E=../evidence; rm -f $E/python-*.log; python3 -m unittest discover -s traceview/tests > $E/python.log 2>&1; tail -1 $E/python.log; grep '^Ran' $E/python.log; /usr/bin/python3 -m unittest discover -s traceview/tests > $E/python-sys39.log 2>&1; echo \"py3.9: $(grep '^Ran' $E/python-sys39.log) $(tail -1 $E/python-sys39.log)\"; (cd traceview/tests && python3 -m unittest -v test_panel_control.Classification > ../../$E/classification.log 2>&1); tail -1 $E/classification.log; grep -c ' ok$' $E/classification.log",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv14/agent-mesh && E=../evidence; rm -f $E/python-*.log; python3 -m unittest discover -s traceview/tests > $E/python.log 2>&1; tail -1 $E/python.log; grep '^Ran' $E/python.log; /usr/bin/python3 -m unittest discover -s traceview/tests > $E/python-sys39.log 2>&1; echo \"py3.9: $(grep '^Ran' $E/python-sys39.log) $(tail -1 $E/python-sys39.log)\"; (cd traceview/tests && python3 -m unittest -v test_panel_control.Classification > ../../$E/classification.log 2>&1); tail -1 $E/classification.log; grep -c ' ok$' $E/classification.log",
+  "escalated_at": "2026-12-16T23:42:03.010Z",
+  "due": "2026-12-16T23:42:04.653Z",
+  "fired_at": "2026-12-16T23:42:04.654Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_016QpGSiprHkiVpvsxeacTby (tool-confirmation) turn 5c53f1f2-c35e-4cd0-b3a0-0c392197622e. opened 2026-12-16T23:42:03.010Z (1s ago). why uncovered: exec path outside workdir: /usr/bin/python3. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv14/agent-mesh && E=../evidence; rm -f $E/python-*.log; python3 -m unittest discover -s traceview/tests > $E/python.log 2>&1; tail -1 $E/python.log; grep '^Ran' $E/python.log; /usr/bin/python3 -m unittest discover -s traceview/tests > $E/python-sys39.log 2>&1; echo \"py3.9: $(grep '^Ran' $E/python-sys39.log) $(tail -1 $E/python-sys39.log)\"; (cd traceview/tests && python3 -m unittest -v test_panel_control.Classification > ../../$E/classification.log 2>&1); tail -1 $E/classification.log; grep -c ' ok$' $E/classification.log\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_016QpGSiprHkiVpvsxeacTby (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
