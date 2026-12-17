@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-9f3deca13e74",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/94742757-629b-4b92-8bde-471a58f6fce9",
+    "turnId": "0c625afb-d497-4358-af72-d79dcd822407",
+    "gateId": "toolu_01BRGihvxnztSDHzMY6jzw3x",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "E=agent-mesh/tools/event-feed/harness/evidence/stub-dev-run && mkdir -p $E && cp scratch/out/* $E/ && ls $E && pgrep -fl \"stub-(tailer|receiver)\" || echo \"no stub processes left\"",
+  "escalated_at": "2026-12-17T07:22:41.925Z",
+  "due": "2026-12-17T07:27:41.925Z",
+  "fired_at": "2026-12-17T07:27:41.925Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01BRGihvxnztSDHzMY6jzw3x (tool-confirmation) on ahp-session:/94742757-629b-4b92-8bde-471a58f6fce9 turn 0c625afb-d497-4358-af72-d79dcd822407. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-9f3deca13e74 --by <hand>. command: E=agent-mesh/tools/event-feed/harness/evidence/stub-dev-run && mkdir -p $E && cp scratch/out/* $E/ && ls $E && pgrep -fl \"stub-(tailer|receiver)\" || echo \"no stub processes left\"",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
