@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-28b227f54191",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01YHi2pB4w9ibxDKLj61HbM7",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike && grep -rl \"47ae262e-9d65-4483-9278-8e8042062bad\\|6c4e4d22-9a5d-4559-9b02-0c6e3d4fe962\" --include=*.jsonl --include=*.json . 2>/dev/null | grep -v \"convene-records/room-20261216-w0290-02/\" | head -20; cat ~/ahpd-spike/work/convene-records/room-20261216-w0290-02/adapter-state/calls.jsonl | cut -c1-300; sed -n 375,420p /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/repo/traceview/ahpclient.py",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike && grep -rl \"47ae262e-9d65-4483-9278-8e8042062bad\\|6c4e4d22-9a5d-4559-9b02-0c6e3d4fe962\" --include=*.jsonl --include=*.json . 2>/dev/null | grep -v \"convene-records/room-20261216-w0290-02/\" | head -20; cat ~/ahpd-spike/work/convene-records/room-20261216-w0290-02/adapter-state/calls.jsonl | cut -c1-300; sed -n 375,420p /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/repo/traceview/ahpclient.py",
+  "escalated_at": "2026-12-17T12:31:47.118Z",
+  "due": "2026-12-17T12:31:49.153Z",
+  "fired_at": "2026-12-17T12:31:49.154Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b gate toolu_01YHi2pB4w9ibxDKLj61HbM7 (tool-confirmation) turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. opened 2026-12-17T12:31:47.118Z (2s ago). why uncovered: path outside workdir: ~/ahpd-spike. exact gate text:\ncd ~/ahpd-spike && grep -rl \"47ae262e-9d65-4483-9278-8e8042062bad\\|6c4e4d22-9a5d-4559-9b02-0c6e3d4fe962\" --include=*.jsonl --include=*.json . 2>/dev/null | grep -v \"convene-records/room-20261216-w0290-02/\" | head -20; cat ~/ahpd-spike/work/convene-records/room-20261216-w0290-02/adapter-state/calls.jsonl | cut -c1-300; sed -n 375,420p /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/repo/traceview/ahpclient.py\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01YHi2pB4w9ibxDKLj61HbM7 (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
