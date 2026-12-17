@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f gate toolu_01MAK3aCasqCZz6DzoJ5uT9K (tool-confirmation) turn c8ac9660-4a22-4908-a4ff-7d38705f3a67. opened 2026-12-17T02:06:44.501Z (1s ago). why uncovered: git subcommand not in envelope: merge-base. exact gate text:\ngit cat-file -t 73e61ed 2>&1; git log origin/main --format='%h %s' | grep -n 73e61ed; git merge-base --is-ancestor 73e61ed origin/main && echo ancestor; git log 73e61ed -1 --format='%h %cI %s' 2>&1; git log origin/main -1 --format=%T; git rev-parse 73e61ed^{tree} 2>&1; git log origin/main~1..origin/main --stat | tail -5; git log --all --format='%h %s' | grep -i 'verify_done record' | head -5; git show origin/main --stat --format='%B' | head -60\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f --gate toolu_01MAK3aCasqCZz6DzoJ5uT9K (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-8cb453967fbc",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T02:06:44.501Z",
+  "due": "2026-12-17T02:06:46.079Z",
+  "fired_at": "2026-12-17T02:06:46.081Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01MAK3aCasqCZz6DzoJ5uT9K",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c8ac9660-4a22-4908-a4ff-7d38705f3a67"
+  },
+  "question": "Answer this uncovered gate? toolu_01MAK3aCasqCZz6DzoJ5uT9K",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f --gate toolu_01MAK3aCasqCZz6DzoJ5uT9K"
+    }
+  ]
+}
