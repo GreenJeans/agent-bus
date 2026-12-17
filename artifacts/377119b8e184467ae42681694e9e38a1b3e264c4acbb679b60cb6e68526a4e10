@@ -1,0 +1,9 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 gate toolu_01HgZQzE7mmiJmKKugzmZA8D (tool-confirmation) turn 87554d25-d4ef-4fe8-99fb-065e9ac4b0be. opened 2026-12-16T21:38:40.478Z (2s ago). why uncovered: redirect outside workdir: /tmp/tv15-main-cli.py. exact gate text:
+git show e313a17:traceview/cli.py > /tmp/tv15-main-cli.py && python3 - <<'EOF'
+s=open('/tmp/tv15-main-cli.py').read()
+a=s.index("# ---------------------------------------------------------------- Library (F-TV-18)")
+b=s.index("def render_html(doc):")
+open('/tmp/tv15-libblock.py','w').write(s[a:b])
+EOF
+grep -n '_\w*(' /tmp/tv15-libblock.py | grep -o '\b_[a-z_]*(' | sort | uniq -c; grep -n 'def _h\|def _coverage_block' -A6 /tmp/tv15-main-cli.py | head -20
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 --gate toolu_01HgZQzE7mmiJmKKugzmZA8D (keyed ticket)
