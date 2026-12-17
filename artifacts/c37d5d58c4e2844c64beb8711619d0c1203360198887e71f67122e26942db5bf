@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2 gate toolu_01B8UaoMcwogvkDifUa1d6pq (tool-confirmation) turn 29e3c2fc-f9f8-405d-a7e3-7a52a6195320. opened 2026-12-17T07:22:20.155Z (3s ago). why uncovered: path outside workdir: ~/ahpd-spike/work. exact gate text:\ncd ~/ahpd-spike/work; shasum -a 256 merge-lane-vff/evidence/*/seat-data-copy/seats/reed-keel/packets/fanout-20261216/d0126-delta/*.py merge-lane-vff/evidence/seat-data-copy/seats/reed-keel/packets/fanout-20261216/d0126-delta/*.py; P=seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0126-delta; grep -n -E \"/data/|/home/|/opt/|/srv/|VM ?104|ssh|path\" $P/D0126-BUILD-2026-12-16.md | head -40; ls /data 2>&1 | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2 --gate toolu_01B8UaoMcwogvkDifUa1d6pq (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-39512d791645",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T07:22:20.155Z",
+  "due": "2026-12-17T07:22:23.826Z",
+  "fired_at": "2026-12-17T07:22:23.827Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01B8UaoMcwogvkDifUa1d6pq",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "29e3c2fc-f9f8-405d-a7e3-7a52a6195320"
+  },
+  "question": "Answer this uncovered gate? toolu_01B8UaoMcwogvkDifUa1d6pq",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2 --gate toolu_01B8UaoMcwogvkDifUa1d6pq"
+    }
+  ]
+}
