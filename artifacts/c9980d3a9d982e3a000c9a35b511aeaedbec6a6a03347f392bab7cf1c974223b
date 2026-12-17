@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 gate toolu_014y3X5nYZUdebBu3UCPaqjX (tool-confirmation) turn f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4. opened 2026-12-17T07:21:58.333Z (2s ago). why uncovered: command not in envelope: session. exact gate text:\ncd ~/ahpd-spike/work/b1b-follow/cli && P=node_modules/@microsoft/agent-host-protocol; ls -R $P/src | head -40; grep -rhoE \"'(root|session|chat|sessions?|host)/[A-Za-z]+'|\\\"(root|session|chat|host)/[A-Za-z]+\\\"\" $P/src | sort -u | head -100\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 --gate toolu_014y3X5nYZUdebBu3UCPaqjX (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-dac19e671497",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T07:21:58.333Z",
+  "due": "2026-12-17T07:22:00.603Z",
+  "fired_at": "2026-12-17T07:22:00.604Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_014y3X5nYZUdebBu3UCPaqjX",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4"
+  },
+  "question": "Answer this uncovered gate? toolu_014y3X5nYZUdebBu3UCPaqjX",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 --gate toolu_014y3X5nYZUdebBu3UCPaqjX"
+    }
+  ]
+}
