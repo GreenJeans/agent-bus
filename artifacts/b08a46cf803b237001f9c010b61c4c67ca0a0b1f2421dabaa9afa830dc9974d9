@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-37cfe2dd0734",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01159invkQ1LoSSL4iq3wutY",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cbd38a1d-442c-4fb5-a3b8-835fd141af03"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /tmp/q4e-cli/pkg",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; mkdir -p /tmp/q4e-cli/pkg && cd /tmp/q4e-cli/pkg && npm pack ahp-devtunnel-cli@0.5.4 --silent 2>&1 | tail -1 && tar xzf *.tgz && ls package/dist | head -40; grep -n \"dry-run\\|dryRun\\|v1\\.\\|ticket\" package/dist/tickets.js | head -60",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; mkdir -p /tmp/q4e-cli/pkg && cd /tmp/q4e-cli/pkg && npm pack ahp-devtunnel-cli@0.5.4 --silent 2>&1 | tail -1 && tar xzf *.tgz && ls package/dist | head -40; grep -n \"dry-run\\|dryRun\\|v1\\.\\|ticket\" package/dist/tickets.js | head -60",
+  "escalated_at": "2026-12-17T14:46:04.081Z",
+  "due": "2026-12-17T14:46:05.643Z",
+  "fired_at": "2026-12-17T14:46:06.032Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 gate toolu_01159invkQ1LoSSL4iq3wutY (tool-confirmation) turn cbd38a1d-442c-4fb5-a3b8-835fd141af03. opened 2026-12-17T14:46:04.081Z (1s ago). why uncovered: path outside workdir: /tmp/q4e-cli/pkg. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; mkdir -p /tmp/q4e-cli/pkg && cd /tmp/q4e-cli/pkg && npm pack ahp-devtunnel-cli@0.5.4 --silent 2>&1 | tail -1 && tar xzf *.tgz && ls package/dist | head -40; grep -n \"dry-run\\|dryRun\\|v1\\.\\|ticket\" package/dist/tickets.js | head -60\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 --gate toolu_01159invkQ1LoSSL4iq3wutY (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01159invkQ1LoSSL4iq3wutY",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 --gate toolu_01159invkQ1LoSSL4iq3wutY"
+    }
+  ]
+}
