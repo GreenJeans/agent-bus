@@ -1,0 +1,6 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 gate toolu_01WDkrJdLyLRkZjN1kYjQ1n3 (tool-confirmation) turn bdc82845-9c51-4d67-b0b2-7be546f6549a. opened 2026-12-17T00:21:55.754Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/work. exact gate text:
+cd ~/ahpd-spike/work && sed -n 15,22p docs-rewrite/sources/STATE-PLANE-DESIGN-2026-12-15.md; python3 -I -c '
+import json,re
+s=open("convening/sets/mesh/w0290-packet/v1.json").read()
+for m in re.finditer(r"(?i).{0,200}target.architecture.{0,250}", s): print("...",m.group(0).replace("\\n"," "),"\n")' | head -20; cd lang-inventory/agent-mesh && git ls-tree -r --name-only github/main | grep -iE "architect|map" | grep -v node_modules | head; ls ~/ahpd-spike/work/docs-rewrite/sources | head -30
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_01WDkrJdLyLRkZjN1kYjQ1n3 (keyed ticket)
