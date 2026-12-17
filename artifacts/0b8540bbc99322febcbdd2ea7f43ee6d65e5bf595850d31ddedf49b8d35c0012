@@ -1,0 +1,9 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 gate toolu_01CkKLqdEgUibk4gqUQkuLzG (tool-confirmation) turn 2c976643-cd82-4d30-b817-7e055127f866. opened 2026-12-17T15:24:00.512Z (2s ago). why uncovered: forbidden: node -e. exact gate text:
+export PATH=/opt/homebrew/bin:$PATH; node -e '
+const fs=require("fs");
+for(const f of ["obsleg-01","rubric-01","stage-t-run"]){
+const ev=fs.readFileSync(f+".feed.jsonl","utf8").trim().split("\n").map(JSON.parse);
+let prev=null,ooo=[];ev.forEach((e,i)=>{if(e.at){if(prev&&e.at<prev.at)ooo.push([i,e.at,prev.at]);prev=e}});
+console.log(f,"ooo",JSON.stringify(ooo),"formats",[...new Set(ev.map(e=>e.source.format))]);
+}'; grep -n '"gates":\[{' *.jsonl | cut -c1-1500 | head -3; cd ../agent-mesh; grep -rln "expected ≤\|liveness" tools docs traceview 2>/dev/null| grep -v node_modules|head; ls tools/event-feed/harness/evidence | head
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 --gate toolu_01CkKLqdEgUibk4gqUQkuLzG (keyed ticket)
