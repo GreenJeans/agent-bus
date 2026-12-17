@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-f3457124907d",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_016UxSC9prq31L9QCe9RpnrR",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6e26a7fb-0578-4493-9c94-2737cf53eac7"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/turn-advancement/agent-mesh && git add -A && git -c commit.gpgsign=false commit -q -F - <<'EOF'\nTurn advancement: convening-spec/0 + the record-path advancement watcher\n\nOrchestrator offload item 1: a round landing dispatches the next round by\nmachinery, not on a coordinator visit.\n\n- src/convening-spec.ts: convening-spec/0. The room's turn chain as data:\n  rounds in order, each with a trigger landing set, an optional\n  hold: coordinator, and turns (descriptor, packet ref + sha256, receipt).\n  The record is self-hashed (RFC 8785); a spec that does not verify is\n  refused, never repaired. Validation problems name their field.\n- instantiate/plan --convening-spec (optional): binds the spec to the room\n  and files it verbatim beside the convene record, with its packets. A room\n  without a spec is unchanged. convene-record/0 and descriptor/0 are\n  unchanged; the manifest gains inputs.convening_spec only for spec rooms.\n- src/room-advance.ts: the watcher (run|once|stop|status, launchd template\n  rooms/advancement/).\n  - It sends each turn through the ahp-devtunnel CLI send, then stamps\n    dispatched/started/landed via room-cli turn --by advancement-watcher.\n  - At-most-once: an fsynced dispatch-intent lands in the room's\n    advancement-events.jsonl before any send. The state cache holds the\n    journal byte offset and the record hash (the R5 journal-tail pattern).\n  - Hold, dispatch failure, closed room, spec refused, off-chain dispatch\n    and unconfirmed intent are each an event plus a chain stop; nothing is\n    ever retried. It never answers gates, writes an outcome or closes a room.\n- room-cli: --by on turn (closed vocabulary); spec-check / spec-seal verbs.\n- tests: RA-1..RA-14, including the three fixture proofs with the watcher as\n  its own process on scratch roots.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -1; GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git -c core.sshCommand= push -u github build/turn-advancement 2>&1 | tail -3; git worktree remove --force ../base-wt; git rev-parse HEAD",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/turn-advancement/agent-mesh && git add -A && git -c commit.gpgsign=false commit -q -F - <<'EOF'\nTurn advancement: convening-spec/0 + the record-path advancement watcher\n\nOrchestrator offload item 1: a round landing dispatches the next round by\nmachinery, not on a coordinator visit.\n\n- src/convening-spec.ts: convening-spec/0. The room's turn chain as data:\n  rounds in order, each with a trigger landing set, an optional\n  hold: coordinator, and turns (descriptor, packet ref + sha256, receipt).\n  The record is self-hashed (RFC 8785); a spec that does not verify is\n  refused, never repaired. Validation problems name their field.\n- instantiate/plan --convening-spec (optional): binds the spec to the room\n  and files it verbatim beside the convene record, with its packets. A room\n  without a spec is unchanged. convene-record/0 and descriptor/0 are\n  unchanged; the manifest gains inputs.convening_spec only for spec rooms.\n- src/room-advance.ts: the watcher (run|once|stop|status, launchd template\n  rooms/advancement/).\n  - It sends each turn through the ahp-devtunnel CLI send, then stamps\n    dispatched/started/landed via room-cli turn --by advancement-watcher.\n  - At-most-once: an fsynced dispatch-intent lands in the room's\n    advancement-events.jsonl before any send. The state cache holds the\n    journal byte offset and the record hash (the R5 journal-tail pattern).\n  - Hold, dispatch failure, closed room, spec refused, off-chain dispatch\n    and unconfirmed intent are each an event plus a chain stop; nothing is\n    ever retried. It never answers gates, writes an outcome or closes a room.\n- room-cli: --by on turn (closed vocabulary); spec-check / spec-seal verbs.\n- tests: RA-1..RA-14, including the three fixture proofs with the watcher as\n  its own process on scratch roots.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -1; GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git -c core.sshCommand= push -u github build/turn-advancement 2>&1 | tail -3; git worktree remove --force ../base-wt; git rev-parse HEAD",
+  "escalated_at": "2026-12-16T23:58:01.471Z",
+  "due": "2026-12-16T23:58:03.312Z",
+  "fired_at": "2026-12-16T23:58:03.313Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe gate toolu_016UxSC9prq31L9QCe9RpnrR (tool-confirmation) turn 6e26a7fb-0578-4493-9c94-2737cf53eac7. opened 2026-12-16T23:58:01.471Z (1s ago). why uncovered: forbidden: ssh. exact gate text:\ncd ~/ahpd-spike/work/turn-advancement/agent-mesh && git add -A && git -c commit.gpgsign=false commit -q -F - <<'EOF'\nTurn advancement: convening-spec/0 + the record-path advancement watcher\n\nOrchestrator offload item 1: a round landing dispatches the next round by\nmachinery, not on a coordinator visit.\n\n- src/convening-spec.ts: convening-spec/0. The room's turn chain as data:\n  rounds in order, each with a trigger landing set, an optional\n  hold: coordinator, and turns (descriptor, packet ref + sha256, receipt).\n  The record is self-hashed (RFC 8785); a spec that does not verify is\n  refused, never repaired. Validation problems name their field.\n- instantiate/plan --convening-spec (optional): binds the spec to the room\n  and files it verbatim beside the convene record, with its packets. A room\n  without a spec is unchanged. convene-record/0 and descriptor/0 are\n  unchanged; the manifest gains inputs.convening_spec only for spec rooms.\n- src/room-advance.ts: the watcher (run|once|stop|status, launchd template\n  rooms/advancement/).\n  - It sends each turn through the ahp-devtunnel CLI send, then stamps\n    dispatched/started/landed via room-cli turn --by advancement-watcher.\n  - At-most-once: an fsynced dispatch-intent lands in the room's\n    advancement-events.jsonl before any send. The state cache holds the\n    journal byte offset and the record hash (the R5 journal-tail pattern).\n  - Hold, dispatch failure, closed room, spec refused, off-chain dispatch\n    and unconfirmed intent are each an event plus a chain stop; nothing is\n    ever retried. It never answers gates, writes an outcome or closes a room.\n- room-cli: --by on turn (closed vocabulary); spec-check / spec-seal verbs.\n- tests: RA-1..RA-14, including the three fixture proofs with the watcher as\n  its own process on scratch roots.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -1; GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git -c core.sshCommand= push -u github build/turn-advancement 2>&1 | tail -3; git worktree remove --force ../base-wt; git rev-parse HEAD\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe --gate toolu_016UxSC9prq31L9QCe9RpnrR (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
