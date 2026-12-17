@@ -1,0 +1,13 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 gate toolu_01NkoccLNk2HTQyzqiaGNJu3 (tool-confirmation) turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. opened 2026-12-17T08:47:04.850Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/work/convene-records. exact gate text:
+cd ~/ahpd-spike/work/convene-records && python3 - <<'EOF'
+import json
+from datetime import datetime
+def p(s): return datetime.fromisoformat(s.replace('Z','+00:00')).timestamp()
+for c in ['room-20261216-proving-01','room-20261216-rubric-01']:
+    r=json.load(open(c+'/convene-record.json')); m=json.load(open(c+'/instantiation-manifest.json'))
+    for t in r['turns']:
+        ot=[x for x in m['participants'] if x.get('seat')==t['seat']][0].get('opening_turn') or {}
+        print(c,t['seat'],t['turn'],ot.get('dispatchedAt'),t['at'], round(p(t['at'])-p(ot['dispatchedAt']),1) if ot.get('dispatchedAt') else None)
+EOF
+ls -la --time-style=full-iso */convene-record.json 2>/dev/null || stat -f '%Sm %N' */convene-record.json
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_01NkoccLNk2HTQyzqiaGNJu3 (keyed ticket)
