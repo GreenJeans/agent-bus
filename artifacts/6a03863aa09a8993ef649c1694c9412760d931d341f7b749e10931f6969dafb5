@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-c9240b92c11b",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+    "turnId": "f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4",
+    "gateId": "toolu_01XmZzYS7Q8pgPBnHsE5VyeL",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "ls ~/.ssh/; for k in ~/.ssh/id_*; do case $k in *.pub) continue;; esac; echo \"== $k\"; GIT_SSH_COMMAND=\"ssh -i $k -o IdentitiesOnly=yes -o BatchMode=yes\" timeout 15 git ls-remote git@github.com:GreenJeans/ahp-devtunnel-cli.git 2>&1 | head -3; done; find ~ -maxdepth 4 -type d -name \"ahp-devtunnel-cli*\" -not -path \"*/.npm/*\" 2>/dev/null | head",
+  "escalated_at": "2026-12-17T06:28:50.864Z",
+  "due": "2026-12-17T06:33:50.864Z",
+  "fired_at": "2026-12-17T06:33:51.452Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01XmZzYS7Q8pgPBnHsE5VyeL (tool-confirmation) on ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 turn f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-c9240b92c11b --by <hand>. command: ls ~/.ssh/; for k in ~/.ssh/id_*; do case $k in *.pub) continue;; esac; echo \"== $k\"; GIT_SSH_COMMAND=\"ssh -i $k -o IdentitiesOnly=yes -o BatchMode=yes\" timeout 15 git ls-remote git@github.com:GreenJe",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
