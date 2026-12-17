@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-0f596ebb2431",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01MhJzmbFy79sn8PkmDtS72i",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6a43a196-fa49-48a7-bc46-8fe8dcc24d63"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: node -e",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/convene-records && for d in room-*; do f=$PWD/$d/convene-record.json; [ -f $f ] && /opt/homebrew/bin/node -e '\nconst r=require(process.argv[1]);const t=(r.timing&&r.timing.turns)||[];\nconsole.log(r.corr, r.state, \"timing:\", r.timing?.kind, \"turns:\", t.length, \"landed:\", t.filter(x=>x.landed_at).length, \"turns[]:\", (r.turns||[]).length, \"convened_at\", r.convened_at, \"closed\", r.closed_at);\nfor (const x of t) console.log(\"   \", x.turn_id, x.round, x.dispatched_at, x.started_at, x.landed_at, x.dispatched_at&&x.landed_at?((Date.parse(x.landed_at)-Date.parse(x.dispatched_at))/1000):null)' $f; done; ls room-20261216-step3-01/turns room-20261216-step3-01/inputs",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/convene-records && for d in room-*; do f=$PWD/$d/convene-record.json; [ -f $f ] && /opt/homebrew/bin/node -e '\nconst r=require(process.argv[1]);const t=(r.timing&&r.timing.turns)||[];\nconsole.log(r.corr, r.state, \"timing:\", r.timing?.kind, \"turns:\", t.length, \"landed:\", t.filter(x=>x.landed_at).length, \"turns[]:\", (r.turns||[]).length, \"convened_at\", r.convened_at, \"closed\", r.closed_at);\nfor (const x of t) console.log(\"   \", x.turn_id, x.round, x.dispatched_at, x.started_at, x.landed_at, x.dispatched_at&&x.landed_at?((Date.parse(x.landed_at)-Date.parse(x.dispatched_at))/1000):null)' $f; done; ls room-20261216-step3-01/turns room-20261216-step3-01/inputs",
+  "escalated_at": "2026-12-17T07:02:26.916Z",
+  "due": "2026-12-17T07:02:28.681Z",
+  "fired_at": "2026-12-17T07:02:29.572Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a gate toolu_01MhJzmbFy79sn8PkmDtS72i (tool-confirmation) turn 6a43a196-fa49-48a7-bc46-8fe8dcc24d63. opened 2026-12-17T07:02:26.916Z (2s ago). why uncovered: forbidden: node -e. exact gate text:\ncd ~/ahpd-spike/work/convene-records && for d in room-*; do f=$PWD/$d/convene-record.json; [ -f $f ] && /opt/homebrew/bin/node -e '\nconst r=require(process.argv[1]);const t=(r.timing&&r.timing.turns)||[];\nconsole.log(r.corr, r.state, \"timing:\", r.timing?.kind, \"turns:\", t.length, \"landed:\", t.filter(x=>x.landed_at).length, \"turns[]:\", (r.turns||[]).length, \"convened_at\", r.convened_at, \"closed\", r.closed_at);\nfor (const x of t) console.log(\"   \", x.turn_id, x.round, x.dispatched_at, x.started_at, x.landed_at, x.dispatched_at&&x.landed_at?((Date.parse(x.landed_at)-Date.parse(x.dispatched_at))/1000):null)' $f; done; ls room-20261216-step3-01/turns room-20261216-step3-01/inputs\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a --gate toolu_01MhJzmbFy79sn8PkmDtS72i (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01MhJzmbFy79sn8PkmDtS72i",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a --gate toolu_01MhJzmbFy79sn8PkmDtS72i"
+    }
+  ]
+}
