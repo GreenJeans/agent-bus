@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 gate toolu_01AnvpbkPecZ9zHJwae7K1X9 (tool-confirmation) turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. opened 2026-12-16T21:31:58.195Z (1s ago). why uncovered: command not in envelope: def. exact gate text:\ncd ~/ahpd-spike/work/turn-timing/repo/mcp-servers/agent-mesh && python3 - <<'EOF'\np='src/room-cli.ts'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert s.count(a)==1,(a[:60],s.count(a)); s=s.replace(a,b)\nrep(\"\"\"//                                     --closed-by <who>\n//\n\"\"\",\"\"\"//                                     --closed-by <who>\n//   node dist/room-cli.js turn        --records-root <dir> --corr <corr> --event dispatched|started|landed --turn-id <id>\n//                                     [--seat <seat>] [--round <label>] [--session <ahp-session uri>] [--gate-feed <file>]\n//                                     (stamps one turn event into the record's timing block AT the event: the stamp is now, there\n//                                     is no time flag. Run it when you dispatch a turn, when the seat's session accepts it, and on\n//                                     its landing; the landing reads the turn session's gate wait from the gate-events feed,\n//                                     default <ahp-devtunnel state dir>/gate-events.jsonl. Prints the record's timing summary.)\n//   node dist/room-cli.js timing      --records-root <dir> --corr <corr>\n//                                     (the record's timing summary: per-turn rows, rounds, totals, the gap's share of wall clock;\n//                                     a record from before the timing block renders from turns[] and the manifest)\n//\n\"\"\")\nrep(\"\"\"const USAGE = 'usage: room-cli.js plan|instantiate|close (see the header of src/room-cli.ts)';\"\"\",\"\"\"const USAGE = 'usage: room-cli.js plan|instantiate|close|turn|timing (see the header of src/room-cli.ts)';\nconst VERBS = ['plan', 'instantiate', 'close', 'turn', 'timing'];\"\"\")\nrep(\"\"\"'--outcome-kind', '--outcome-ref', '--closed-by'];\"\"\",\"\"\"'--outcome-kind', '--outcome-ref', '--closed-by', '--event', '--turn-id', '--seat', '--round', '--session', '--gate-feed'];\"\"\")\nrep(\"\"\"export interface RoomMainInject {\n  env?: HostEnv;\"\"\",\"\"\"export interface RoomMainInject {\n  env?: HostEnv;\n  /** the clock `turn` stamps with (tests); default the wall clock */\n  now?: () => Date;\"\"\")\nrep(\"\"\"    if (!verb || !['plan', 'instantiate', 'close'].includes(verb)) throw new UsageError(USAGE);\"\"\",\"\"\"    if (!verb || !VERBS.includes(verb)) throw new UsageError(USAGE);\"\"\")\nrep(\"\"\"    const inputs = {\"\"\",\"\"\"    if (verb === 'turn' || verb === 'timing') {\n      const corr = one('--corr') as string;\n      if (!CORR_RE.test(corr)) throw new UsageError(`--corr ${JSON.stringify(corr)} is not a convening id`);\n      const recordFile = path.join(path.resolve(one('--records-root') as string), corr, 'convene-record.json');\n      if (verb === 'turn') {\n        const event = one('--event') as string;\n        if (!['dispatched', 'started', 'landed'].includes(event)) throw new UsageError('--event is dispatched | started | landed');\n        const rec = stampTurn({ recordFile, event: event as TurnEvent, turnId: one('--turn-id') as string, seat: one('--seat', false), round: one('--round', false), session: one('--session', false), gateFeed: one('--gate-feed', false) ?? gateFeedPath(ahpDevtunnelStateDir()), now: inject.now ?? (() => new Date()) });\n        out({ ok: true, verb, corr, event, turn_id: one('--turn-id'), timing: (rec.timing as { summary: unknown }).summary });\n        return 0;\n      }\n      if (!fs.existsSync(recordFile)) throw new RoomError(`no convene record for ${corr} at ${recordFile} (no convene record, no room)`);\n      const rec = JSON.parse(fs.readFileSync(recordFile, 'utf8')) as Record<string, unknown>;\n      const mf = (rec.manifest as { path?: unknown } | undefined)?.path;\n      let manifest: Record<string, unknown> | null = null;\n      try {\n        manifest = typeof mf === 'string' && fs.existsSync(mf) ? (JSON.parse(fs.readFileSync(mf, 'utf8')) as Record<string, unknown>) : null;\n      } catch {\n        manifest = null;\n      }\n      out({ ok: true, verb, corr, state: rec.state ?? null, timing: recordTimingSummary(rec, manifest) });\n      return 0;\n    }\n    const inputs = {\"\"\")\nrep(\"\"\"    out({ ok: false, verb: verb ?? null, error: usage ? 'usage' : e instanceof RoomError\"\"\",\"\"\"    if (e instanceof TimingError) {\n      out({ ok: false, verb: verb ?? null, error: 'refused', message: redact(e.message) });\n      return 1;\n    }\n    out({ ok: false, verb: verb ?? null, error: usage ? 'usage' : e instanceof RoomError\"\"\")\nrep(\"\"\"import fs from 'node:fs';\"\"\",\"\"\"import fs from 'node:fs';\nimport { TimingError, gateFeedPath, recordTimingSummary, stampTurn, type TurnEvent } from './convene-timing.js';\"\"\")\nopen(p,'w').write(s)\nEOF\ngrep -n \"CORR_RE\" src/room-instantiate.ts | head -2\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 --gate toolu_01AnvpbkPecZ9zHJwae7K1X9 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-7ca416ba6b62",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T21:31:58.195Z",
+  "due": "2026-12-16T21:31:59.723Z",
+  "fired_at": "2026-12-16T21:31:59.724Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01AnvpbkPecZ9zHJwae7K1X9",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4fa41a8-655a-4d1a-9b97-1a4d5e835719"
+  },
+  "question": "Answer this uncovered gate? toolu_01AnvpbkPecZ9zHJwae7K1X9",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 --gate toolu_01AnvpbkPecZ9zHJwae7K1X9"
+    }
+  ]
+}
