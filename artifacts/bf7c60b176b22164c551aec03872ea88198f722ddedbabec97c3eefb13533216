@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-1f1e68ea9609",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/94742757-629b-4b92-8bde-471a58f6fce9",
+    "turnId": "0c625afb-d497-4358-af72-d79dcd822407",
+    "gateId": "toolu_0114PuYFYkRuiyL6N91PYGkR",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/t2-c-harness && export PATH=/opt/homebrew/bin:$PATH && H=agent-mesh/tools/event-feed/harness && S=$(pwd)/scratch && rm -rf $S && mkdir -p $S/src && echo '{\"kind\":\"convene-record/0\",\"convened_at\":\"2026-12-16T00:00:00.000Z\"}' > $S/src/pre.json && AHP_EVENT_FEED_PORT=18791 node $H/stubs/stub-receiver.mjs 2>$S/recv.log & RP=$!; sleep 1; node $H/stubs/stub-tailer.mjs --root $S/src --receiver-url http://127.0.0.1:18791 --cadence-ms 1000 2>$S/tail.log & TP=$!; slee",
+  "escalated_at": "2026-12-17T07:07:09.752Z",
+  "due": "2026-12-17T07:12:09.752Z",
+  "fired_at": "2026-12-17T07:12:09.754Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_0114PuYFYkRuiyL6N91PYGkR (tool-confirmation) on ahp-session:/94742757-629b-4b92-8bde-471a58f6fce9 turn 0c625afb-d497-4358-af72-d79dcd822407. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-1f1e68ea9609 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/t2-c-harness && export PATH=/opt/homebrew/bin:$PATH && H=agent-mesh/tools/event-feed/harness && S=$(pwd)/scratch && rm -rf $S && mkdir -p $S/src && echo '{\"kind\":",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
