@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 gate toolu_01UkDzrgM1DKcp6Er2aVUwKJ (tool-confirmation) turn f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4. opened 2026-12-17T14:27:45.364Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\nD=~/ahpd-spike/work/b1b-follow/demo; export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/b1b-follow/scratch && timeout 260 node gate-turn.mjs ahp-session:/c04997e2-0e08-44db-9774-f40c445df5ea $D/wire-gate2.jsonl 'B1b latency proof, gate 2 (stream killed: fallback poll). Run exactly this one shell command with the Bash tool, then reply DONE: echo \"gate2 $(date -u +%FT%T.%3NZ)\" > b1b-gate2.txt && cat b1b-gate2.txt' 240 > $D/gate2-turn.json; python3 -c \"\nimport json;t=json.load(open('$D/gate2-turn.json'));print(t['end'],t['sentAt'],t['endAt']);[print(x) for x in t['timeline']]\"; tail -3 $D/attend.log; grep -E 'gate_opened|gate_resolved' $D/state/gate-events.jsonl | tail -2 | cut -c1-420; tail -1 $D/state/attend-actions.jsonl | cut -c1-400\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 --gate toolu_01UkDzrgM1DKcp6Er2aVUwKJ (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-a74b5d3f9f60",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T14:27:45.364Z",
+  "due": "2026-12-17T14:27:46.973Z",
+  "fired_at": "2026-12-17T14:27:46.974Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01UkDzrgM1DKcp6Er2aVUwKJ",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4"
+  },
+  "question": "Answer this uncovered gate? toolu_01UkDzrgM1DKcp6Er2aVUwKJ",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 --gate toolu_01UkDzrgM1DKcp6Er2aVUwKJ"
+    }
+  ]
+}
