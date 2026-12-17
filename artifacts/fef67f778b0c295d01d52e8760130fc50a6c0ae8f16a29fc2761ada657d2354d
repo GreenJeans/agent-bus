@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-e464c8a70dff",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+    "turnId": "cbd38a1d-442c-4fb5-a3b8-835fd141af03",
+    "gateId": "toolu_016XoZExoFjGc9oq76uGmqpT",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "{\n  \"description\": \"full suite completion\",\n  \"timeout_ms\": 600000,\n  \"command\": \"until grep -qE \\\"^\u2139 fail\\\" /tmp/q4e-full.txt 2>/dev/null; do sleep 5; done; grep -E \\\"^\u2139 (tests|pass|fail)\\\" /tmp/q4e-full.txt\"\n}",
+  "escalated_at": "2026-12-17T16:25:34.091Z",
+  "due": "2026-12-17T16:25:34.091Z",
+  "fired_at": "2026-12-17T16:25:34.407Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_016XoZExoFjGc9oq76uGmqpT (tool-confirmation) on ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 turn cbd38a1d-442c-4fb5-a3b8-835fd141af03. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-e464c8a70dff --by <hand>. command: {\n  \"description\": \"full suite completion\",\n  \"timeout_ms\": 600000,\n  \"command\": \"until grep -qE \\\"^\u2139 fail\\\" /tmp/q4e-full.txt 2>/dev/null; do sleep 5; done; grep -E \\\"^\u2139 (tests|pass|fail)\\\" /tmp/q4e-",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
