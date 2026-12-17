@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-6a6a416f10d0",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01DHdmoh494tWCCMhHKUdezR",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cf1cd9ae-0726-4449-86f4-39dd90e16b60"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "git worktree: only list is read-only",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/b4-coverage/agent-mesh && git worktree add -q ../baseline-main github/main 2>&1 | tail -1; cd ../baseline-main/lanes/langgraph && export PATH=/opt/homebrew/bin:$PATH; time ~/ahpd-spike/work/park-graph-venv/bin/python -m unittest tests.test_replay 2>&1 | tail -4",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/b4-coverage/agent-mesh && git worktree add -q ../baseline-main github/main 2>&1 | tail -1; cd ../baseline-main/lanes/langgraph && export PATH=/opt/homebrew/bin:$PATH; time ~/ahpd-spike/work/park-graph-venv/bin/python -m unittest tests.test_replay 2>&1 | tail -4",
+  "escalated_at": "2026-12-17T07:58:39.654Z",
+  "due": "2026-12-17T07:58:56.608Z",
+  "fired_at": "2026-12-17T07:58:56.617Z",
+  "age_s": 16,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 gate toolu_01DHdmoh494tWCCMhHKUdezR (tool-confirmation) turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. opened 2026-12-17T07:58:39.654Z (16s ago). why uncovered: git worktree: only list is read-only. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/b4-coverage/agent-mesh && git worktree add -q ../baseline-main github/main 2>&1 | tail -1; cd ../baseline-main/lanes/langgraph && export PATH=/opt/homebrew/bin:$PATH; time ~/ahpd-spike/work/park-graph-venv/bin/python -m unittest tests.test_replay 2>&1 | tail -4\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01DHdmoh494tWCCMhHKUdezR (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01DHdmoh494tWCCMhHKUdezR",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01DHdmoh494tWCCMhHKUdezR"
+    }
+  ]
+}
