@@ -1,0 +1,17 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 gate toolu_01WJ6pDeURwskExHkyW1sd9U (tool-confirmation) turn 099548b5-6e34-4f6f-9179-7617d583fd46. opened 2026-12-17T10:58:54.060Z (1s ago). why uncovered: command substitution. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/amend-close && cat >> DONE-AMEND-CLOSE.md <<'EOF'
+
+## Re-verification (after coordinator steer 3)
+
+Re-run with nothing changed in between:
+- `tsc -b`: clean.
+- `node --test` on `seat-amend-close`, `seat-host`, `seat-registry` and `seat-receipt`: 62 tests, 62 pass, 0 fail.
+- The working tree is clean at `62d9f86`, and ls-remote under the deploy key gives the same head.
+- Live registry: wren-keel has wakeCount 7, pendingWake null, and lastReceiptRef w0007 with `verified: true, amended: true`.
+- Receipt w0007 has its close block (ref Platforms D-0152, [w01] → [d01, w01]).
+
+By design, the receipt's top-level `verified` stays `false`. That is the first filing's verdict, kept unchanged under pin A7. The verified outcome is recorded in the close block's `recheck.ok: true` and in the registry's `lastReceiptRef.verified: true`.
+
+The live close was not run a second time. It is one-shot under the brief, and it has already succeeded.
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 --gate toolu_01WJ6pDeURwskExHkyW1sd9U (keyed ticket)
