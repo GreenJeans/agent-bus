@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-60f2fccb9ae0",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "turnId": "de3ee790-1ea3-4380-82ed-bad6ff801033",
+    "gateId": "toolu_016fSAsxHyoMTfcAxqHjYb8y",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/room-budget2/agent-mesh/mcp-servers/agent-mesh && python3 - <<'EOF'\np='src/room-budget.ts'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert s.count(a)==1, a\n    s=s.replace(a,b)\nrep(\"\"\"//   low-n       fewer than LOW_N\"\"\",\"\"\"//   stamp filter  (Tyler's ruling #407, 2026-12-17 05:33 PT) MACHINE-STAMPED TURNS ONLY. A sample counts only when BOTH its\n//               dispatched_at and landed_at were stamped by machinery: the instantiator (opening turns, a",
+  "escalated_at": "2026-12-17T14:15:27.140Z",
+  "due": "2026-12-17T14:15:27.140Z",
+  "fired_at": "2026-12-17T14:15:27.324Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_016fSAsxHyoMTfcAxqHjYb8y (tool-confirmation) on ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 turn de3ee790-1ea3-4380-82ed-bad6ff801033. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-60f2fccb9ae0 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/room-budget2/agent-mesh/mcp-servers/agent-mesh && python3 - <<'EOF'\np='src/room-budget.ts'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert s.count(a)==1, a",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
