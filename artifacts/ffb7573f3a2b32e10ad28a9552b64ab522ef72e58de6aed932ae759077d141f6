@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-7c19e79ed26d",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01PUP4akvyqjgpEy2CR8BaXB",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "5c53f1f2-c35e-4cd0-b3a0-0c392197622e"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: for",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv14 && for r in c5476d2 a979445 4b58cbd bc0f7c8; do sh count.sh $r; done; cd agent-mesh && git merge-base a979445 4b58cbd; git diff --quiet 50d2912 a979445 -- traceview tools/traceview-e2e && echo \"traceview + e2e identical 50d2912..a979445\"; names(){ for f in $(git ls-tree -r --name-only $1 -- traceview/tests tools/traceview-e2e/tests | grep -E '\\.(py|ts)$'); do git show $1:$f | grep -oE \"^\\s*def test\\w+|^\\s*test\\('[^']+\" | sed -E \"s/^\\s*(def |test\\(')//;s|^|$f:|\"; done; }; for s in a979445 4b58cbd; do echo \"missing from $s: $(comm -23 <(names $s|sort) <(names bc0f7c8|sort) | wc -l)\"; done; comm -13 <( (names a979445; names 4b58cbd) |sort -u) <(names bc0f7c8|sort) | sed 's/.*def //'; echo; echo \"assert lines added in test_panel_control vs branch: $(git diff 4b58cbd bc0f7c8 -- traceview/tests/test_panel_control.py | grep '^+' | grep -cE '\\bassert')\"; git diff a979445 bc0f7c8 -- traceview/tests/test_tv15_render.py traceview/tests/test_skin_v11.py | grep '^[-+]' | grep -v '^+++\\|^---'",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv14 && for r in c5476d2 a979445 4b58cbd bc0f7c8; do sh count.sh $r; done; cd agent-mesh && git merge-base a979445 4b58cbd; git diff --quiet 50d2912 a979445 -- traceview tools/traceview-e2e && echo \"traceview + e2e identical 50d2912..a979445\"; names(){ for f in $(git ls-tree -r --name-only $1 -- traceview/tests tools/traceview-e2e/tests | grep -E '\\.(py|ts)$'); do git show $1:$f | grep -oE \"^\\s*def test\\w+|^\\s*test\\('[^']+\" | sed -E \"s/^\\s*(def |test\\(')//;s|^|$f:|\"; done; }; for s in a979445 4b58cbd; do echo \"missing from $s: $(comm -23 <(names $s|sort) <(names bc0f7c8|sort) | wc -l)\"; done; comm -13 <( (names a979445; names 4b58cbd) |sort -u) <(names bc0f7c8|sort) | sed 's/.*def //'; echo; echo \"assert lines added in test_panel_control vs branch: $(git diff 4b58cbd bc0f7c8 -- traceview/tests/test_panel_control.py | grep '^+' | grep -cE '\\bassert')\"; git diff a979445 bc0f7c8 -- traceview/tests/test_tv15_render.py traceview/tests/test_skin_v11.py | grep '^[-+]' | grep -v '^+++\\|^---'",
+  "escalated_at": "2026-12-16T23:50:12.846Z",
+  "due": "2026-12-16T23:50:14.667Z",
+  "fired_at": "2026-12-16T23:50:14.668Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_01PUP4akvyqjgpEy2CR8BaXB (tool-confirmation) turn 5c53f1f2-c35e-4cd0-b3a0-0c392197622e. opened 2026-12-16T23:50:12.846Z (1s ago). why uncovered: command not in envelope: for. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/merge-lane-tv14 && for r in c5476d2 a979445 4b58cbd bc0f7c8; do sh count.sh $r; done; cd agent-mesh && git merge-base a979445 4b58cbd; git diff --quiet 50d2912 a979445 -- traceview tools/traceview-e2e && echo \"traceview + e2e identical 50d2912..a979445\"; names(){ for f in $(git ls-tree -r --name-only $1 -- traceview/tests tools/traceview-e2e/tests | grep -E '\\.(py|ts)$'); do git show $1:$f | grep -oE \"^\\s*def test\\w+|^\\s*test\\('[^']+\" | sed -E \"s/^\\s*(def |test\\(')//;s|^|$f:|\"; done; }; for s in a979445 4b58cbd; do echo \"missing from $s: $(comm -23 <(names $s|sort) <(names bc0f7c8|sort) | wc -l)\"; done; comm -13 <( (names a979445; names 4b58cbd) |sort -u) <(names bc0f7c8|sort) | sed 's/.*def //'; echo; echo \"assert lines added in test_panel_control vs branch: $(git diff 4b58cbd bc0f7c8 -- traceview/tests/test_panel_control.py | grep '^+' | grep -cE '\\bassert')\"; git diff a979445 bc0f7c8 -- traceview/tests/test_tv15_render.py traceview/tests/test_skin_v11.py | grep '^[-+]' | grep -v '^+++\\|^---'\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01PUP4akvyqjgpEy2CR8BaXB (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
