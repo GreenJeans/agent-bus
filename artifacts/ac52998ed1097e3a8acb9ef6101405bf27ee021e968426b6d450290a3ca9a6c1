@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-8936643b56b8",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_017SUmTfbgYzfpvVaaQs3zxt",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2c976643-cd82-4d30-b817-7e055127f866"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: curl",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH && node --test tools/event-feed/receiver/receiver.test.mjs 2>&1 | grep -E \"^# (tests|pass|fail)\"; D=$(mktemp -d); (AHP_EVENT_FEED_PORT=8791 AHP_EVENT_FEED_DIR=$D nohup node tools/event-feed/receiver/server.mjs >/tmp/s1-recv.log 2>&1 &); sleep 1; curl -s --data-binary @../inputs/obsleg-01.feed.jsonl localhost:8791/append | cut -c1-120; (nohup python3 -m traceview.cli feed --feed http://127.0.0.1:8791 --serve 8795 --now 2026-12-17T03:40:00Z >/tmp/s1-skin.log 2>&1 &); sleep 1; curl -s localhost:8795/ | head -c 300",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && node --test tools/event-feed/receiver/receiver.test.mjs 2>&1 | grep -E \"^# (tests|pass|fail)\"; D=$(mktemp -d); (AHP_EVENT_FEED_PORT=8791 AHP_EVENT_FEED_DIR=$D nohup node tools/event-feed/receiver/server.mjs >/tmp/s1-recv.log 2>&1 &); sleep 1; curl -s --data-binary @../inputs/obsleg-01.feed.jsonl localhost:8791/append | cut -c1-120; (nohup python3 -m traceview.cli feed --feed http://127.0.0.1:8791 --serve 8795 --now 2026-12-17T03:40:00Z >/tmp/s1-skin.log 2>&1 &); sleep 1; curl -s localhost:8795/ | head -c 300",
+  "escalated_at": "2026-12-17T16:30:22.436Z",
+  "due": "2026-12-17T16:30:24.422Z",
+  "fired_at": "2026-12-17T16:30:24.424Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 gate toolu_017SUmTfbgYzfpvVaaQs3zxt (tool-confirmation) turn 2c976643-cd82-4d30-b817-7e055127f866. opened 2026-12-17T16:30:22.436Z (1s ago). why uncovered: forbidden: curl. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH && node --test tools/event-feed/receiver/receiver.test.mjs 2>&1 | grep -E \"^# (tests|pass|fail)\"; D=$(mktemp -d); (AHP_EVENT_FEED_PORT=8791 AHP_EVENT_FEED_DIR=$D nohup node tools/event-feed/receiver/server.mjs >/tmp/s1-recv.log 2>&1 &); sleep 1; curl -s --data-binary @../inputs/obsleg-01.feed.jsonl localhost:8791/append | cut -c1-120; (nohup python3 -m traceview.cli feed --feed http://127.0.0.1:8791 --serve 8795 --now 2026-12-17T03:40:00Z >/tmp/s1-skin.log 2>&1 &); sleep 1; curl -s localhost:8795/ | head -c 300\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 --gate toolu_017SUmTfbgYzfpvVaaQs3zxt (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
