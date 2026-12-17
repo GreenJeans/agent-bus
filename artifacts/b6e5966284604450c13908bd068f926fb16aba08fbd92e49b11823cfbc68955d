@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-f2d49577ed14",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e",
+    "turnId": "09172c4c-25b4-4a46-893a-a09dde20c530",
+    "gateId": "toolu_01Jec7dwrGgJNzPEETkB4MJf",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tadv && E=$PWD/evidence; for r in 22a7232 7bc2c8a b80c2b2 cc3180d; do ./count.sh $r $E/names-$r.txt; done | tee $E/union.txt\nfor p in 7bc2c8a b80c2b2; do echo \"missing from merged vs $p: $(comm -23 <(sort $E/names-$p.txt) <(sort $E/names-cc3180d.txt) | wc -l | tr -d ' ')\"; done | tee -a $E/union.txt\necho \"new in merged vs union of parents: $(comm -13 <(sort -u $E/names-7bc2c8a.txt $E/names-b80c2b2.txt) <(sort $E/names-cc3180d.txt) | wc -l | tr -d ",
+  "escalated_at": "2026-12-17T01:09:13.578Z",
+  "due": "2026-12-17T01:09:13.578Z",
+  "fired_at": "2026-12-17T01:09:13.702Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Jec7dwrGgJNzPEETkB4MJf (tool-confirmation) on ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e turn 09172c4c-25b4-4a46-893a-a09dde20c530. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-f2d49577ed14 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/merge-lane-tadv && E=$PWD/evidence; for r in 22a7232 7bc2c8a b80c2b2 cc3180d; do ./count.sh $r $E/names-$r.txt; done | tee $E/union.txt\nfor p in 7bc2c8a b80c2b2; ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
