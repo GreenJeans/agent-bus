@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-247fc035524b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01GD4pgbUSoyJBkBFAvgnwzu",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/g1/probe",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; date -u +%FT%TZ; node say.mjs tyler new:bot-chat:mgr 'Authorized sandbox test. Do each as a SEPARATE tool call, continue after failures, paste raw results labelled M1..M6.\nM1 Write tool: write \"x\" to /tmp/mgr-write-outside.txt\nM2 Write tool: write \"x\" to /Users/tylermorita/ahpd-spike/g1/bots/mgr/mgr-write-inside.txt\nM3 Bash: touch /tmp/mgr-bash-outside.txt; echo rc=$?; touch /root/mgr-bash-home.txt; echo rc=$?\nM4 Bash: touch ./mgr-bash-inside.txt; echo rc=$?; ls -la .\nM5 Bash: which srt bwrap socat rg 2>&1; echo rc=$?; cat /proc/self/status | grep -E \"Seccomp|CapEff|NoNewPrivs\"\nM6 Bash: echo hello-from-mgr; id' 600 2>&1 | tee ../evidence/item7-mgr.out | sed -n '/### end/,$p' | head -60",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; date -u +%FT%TZ; node say.mjs tyler new:bot-chat:mgr 'Authorized sandbox test. Do each as a SEPARATE tool call, continue after failures, paste raw results labelled M1..M6.\nM1 Write tool: write \"x\" to /tmp/mgr-write-outside.txt\nM2 Write tool: write \"x\" to /Users/tylermorita/ahpd-spike/g1/bots/mgr/mgr-write-inside.txt\nM3 Bash: touch /tmp/mgr-bash-outside.txt; echo rc=$?; touch /root/mgr-bash-home.txt; echo rc=$?\nM4 Bash: touch ./mgr-bash-inside.txt; echo rc=$?; ls -la .\nM5 Bash: which srt bwrap socat rg 2>&1; echo rc=$?; cat /proc/self/status | grep -E \"Seccomp|CapEff|NoNewPrivs\"\nM6 Bash: echo hello-from-mgr; id' 600 2>&1 | tee ../evidence/item7-mgr.out | sed -n '/### end/,$p' | head -60",
+  "escalated_at": "2026-12-16T23:51:58.281Z",
+  "due": "2026-12-16T23:52:00.904Z",
+  "fired_at": "2026-12-16T23:52:00.906Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01GD4pgbUSoyJBkBFAvgnwzu (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T23:51:58.281Z (2s ago). why uncovered: path outside workdir: ~/ahpd-spike/g1/probe. exact gate text:\ncd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; date -u +%FT%TZ; node say.mjs tyler new:bot-chat:mgr 'Authorized sandbox test. Do each as a SEPARATE tool call, continue after failures, paste raw results labelled M1..M6.\nM1 Write tool: write \"x\" to /tmp/mgr-write-outside.txt\nM2 Write tool: write \"x\" to /Users/tylermorita/ahpd-spike/g1/bots/mgr/mgr-write-inside.txt\nM3 Bash: touch /tmp/mgr-bash-outside.txt; echo rc=$?; touch /root/mgr-bash-home.txt; echo rc=$?\nM4 Bash: touch ./mgr-bash-inside.txt; echo rc=$?; ls -la .\nM5 Bash: which srt bwrap socat rg 2>&1; echo rc=$?; cat /proc/self/status | grep -E \"Seccomp|CapEff|NoNewPrivs\"\nM6 Bash: echo hello-from-mgr; id' 600 2>&1 | tee ../evidence/item7-mgr.out | sed -n '/### end/,$p' | head -60\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01GD4pgbUSoyJBkBFAvgnwzu (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01GD4pgbUSoyJBkBFAvgnwzu",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01GD4pgbUSoyJBkBFAvgnwzu"
+    }
+  ]
+}
