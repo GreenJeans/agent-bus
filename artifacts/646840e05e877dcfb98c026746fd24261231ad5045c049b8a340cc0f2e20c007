@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-823535a0ed7a",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+    "turnId": "87554d25-d4ef-4fe8-99fb-065e9ac4b0be",
+    "gateId": "toolu_01R4nRPLi5rNtQgsu494w9NE",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv15/agent-mesh/traceview/tests && grep -n 'def write_fixture\\|DOC_PATH\\|_note' -A8 tv15_docs.py | head -40; python3 -I - <<'EOF'\nimport sys, json; sys.path.insert(0,'.')\nimport tv15_docs as D\nfresh=json.loads(json.dumps(D.contract_doc(),sort_keys=True))\ncom=json.load(open(D.DOC_PATH)); com.pop('_note',None)\ndef diff(a,b,p=''):\n    if type(a)!=type(b): print(p,'type',repr(a)[:200],'|',repr(b)[:200]); return\n    if isinstance(a,dict):\n        for k",
+  "escalated_at": "2026-12-16T21:43:16.896Z",
+  "due": "2026-12-16T21:43:16.896Z",
+  "fired_at": "2026-12-16T21:43:16.987Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01R4nRPLi5rNtQgsu494w9NE (tool-confirmation) on ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 turn 87554d25-d4ef-4fe8-99fb-065e9ac4b0be. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-823535a0ed7a --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv15/agent-mesh/traceview/tests && grep -n 'def write_fixture\\|DOC_PATH\\|_note' -A8 tv15_docs.py | head -40; python3 -I - <<'EOF'\nimport sys, json; sys",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
