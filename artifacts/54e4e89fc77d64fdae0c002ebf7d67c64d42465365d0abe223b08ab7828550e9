@@ -1,0 +1,133 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01EhM1LN73AprKfmqyusF9Su (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T23:01:21.931Z (3s ago). why uncovered: path outside workdir: /span. exact gate text:
+python3 - <<'EOF'
+p='traceview/skin.py'
+s=open(p).read()
+reps=[
+('''def _entity_section(kind, slug, heading, rows, states, coverage, ctx):
+    out = ['<section data-section="%s" data-kind="%s" class="tier-live" aria-labelledby="h-%s">' % (slug, _h(kind), slug),
+           '<h2 id="h-%s">%s <span class="n" data-count>%d</span></h2>' % (slug, _h(heading), len(rows)),
+           _coverage_block(coverage)]
+    if rows:
+        out.append(_chips(rows, states, "%s per state" % heading.lower()))
+    if kind == "host":
+        if rows:
+            out.append(_THEAD_HOST)
+            out.extend(_host_row(r) for r in rows)
+            out.append("</tbody></table>")
+        out.append("</section>")
+        return out
+    # The present leads, ordered by claim (gated, held, waiting, working, idle,
+    # dark); history is a separate, labeled, collapsed stratum.
+    live = sorted((r for r in rows if r["state"] not in HISTORY_STATES), key=_row_order)
+    history = [r for r in rows if r["state"] in HISTORY_STATES]
+
+    def table(rs, tier):
+        out.append(_THEAD.replace("<tbody>", '<tbody data-tier="%s">' % tier))
+        for r in rs:
+            out.append(_html_row(r))
+            if r.get("properties"):
+                out.append(_property_sheet(r, ctx))
+            if r.get("room"):
+                out.append(_room_panel(r, ctx, tier))
+            if r.get("ahp"):
+                out.append(_ahp_panel(r, ctx, tier))
+        out.append("</tbody></table>")
+
+    if live:
+        table(live, "live")
+    elif history:
+        out.append('<p class="meta">No %s in a current state.</p>' % _h(kind))
+    elif not rows:
+        out.append('<p class="meta">No %s observed.</p>' % _h(kind))''',
+'''def host_unobserved(r):
+    """F-TV-22 item 7: a declared host with zero observed entities on it."""
+    e = r.get("existence") or {}
+    return r["kind"] == "host" and e.get("basis") == model.HOST_DECLARED and e.get("observed") == 0
+
+
+def _functions_block(functions):
+    """F-TV-22 item 2 corollary: every function class is named; a class with
+    no evidence says so -- never omitted silently."""
+    items = []
+    for f in functions:
+        ev = f.get("evidence") or []
+        what = (", ".join('<a href="#%s">%s</a> %s' % (_anchor("agent", e.get("entity")), _h(e.get("entity")),
+                                                        state_badge(e.get("state"))) for e in ev)
+                if ev else '<span class="nr">%s</span>' % _h(f.get("status") or model.NO_LIVE_EVIDENCE))
+        items.append('<li data-function="%s" data-function-status="%s"><b>%s</b> — %s <span class="kind">(%s)</span></li>'
+                     % (_h(f.get("class")), _h(f.get("status")), _h(f.get("class")), what, _h(f.get("basis") or "")))
+    return ('<div data-functions><h3>Function states <span class="n">%d</span></h3><ul class="plain">%s</ul></div>'
+            % (len(functions), "".join(items)))
+
+
+def _entity_section(kind, slug, heading, rows, states, coverage, ctx):
+    out = ['<section data-section="%s" data-kind="%s" class="tier-live" aria-labelledby="h-%s">' % (slug, _h(kind), slug),
+           '<h2 id="h-%s">%s <span class="n" data-count>%d</span></h2>' % (slug, _h(heading), len(rows)),
+           _coverage_block(coverage)]
+    if rows:
+        out.append(_chips(rows, states, "%s per state" % heading.lower()))
+    if kind == "host":
+        observed = [r for r in rows if not host_unobserved(r)]
+        unobserved = [r for r in rows if host_unobserved(r)]
+        if observed:
+            out.append(_THEAD_HOST.replace("<tbody>", '<tbody data-hosts="observed">'))
+            out.extend(_host_row(r) for r in observed)
+            out.append("</tbody></table>")
+        if unobserved:
+            # Not a peer of the observed hosts: a declaration nothing was seen on.
+            out.append('<div data-hosts-unobserved class="tier-definitions"><h3>Declared, unobserved '
+                       '<span class="n">%d</span></h3><p class="meta">%s with no entity observed on them: a config '
+                       'declaration, not evidence of a running host.</p>' % (len(unobserved), _h(model.HOST_DECLARED)))
+            out.append(_THEAD_HOST.replace("<tbody>", '<tbody data-hosts="unobserved">'))
+            out.extend(_host_row(r) for r in unobserved)
+            out.append("</tbody></table></div>")
+        out.append("</section>")
+        return out
+    # The present leads, ordered by claim (gated, held, waiting, working, owed,
+    # idle, dark); registrations (agents) and history are separate strata.
+    regs = sorted((r for r in rows if is_registration(r) and r["state"] not in HISTORY_STATES),
+                  key=lambda r: str(r["entity"]))
+    live = sorted((r for r in rows if r["state"] not in HISTORY_STATES and not is_registration(r)), key=_row_order)
+    history = [r for r in rows if r["state"] in HISTORY_STATES]
+
+    def table(rs, tier):
+        out.append(_THEAD.replace("<tbody>", '<tbody data-tier="%s">' % tier))
+        for r in rs:
+            out.append(_html_row(r))
+            if r.get("properties"):
+                out.append(_property_sheet(r, ctx))
+            if r.get("room"):
+                out.append(_room_panel(r, ctx, tier))
+            if r.get("ahp"):
+                out.append(_ahp_panel(r, ctx, "history" if tier == "registration" else tier))
+        out.append("</tbody></table>")
+
+    if live:
+        table(live, "live")
+    elif history or regs:
+        out.append('<p class="meta" data-no-instantiation>No %s in a current state%s.</p>' % (
+            _h(kind), " (no live instantiation: see registrations)" if regs else ""))
+    elif not rows:
+        out.append('<p class="meta">No %s observed.</p>' % _h(kind))
+    if kind == "agent" and ctx.get("functions") is not None:
+        out.append(_functions_block(ctx["functions"]))
+    if regs:
+        w = (regs[0].get("stratum") or {}).get("window_s")
+        out.append('<div data-stratum="registrations" class="tier-definitions"><h3>Registrations '
+                   '<span class="n" data-registration-count>%d</span></h3><p class="meta">Registry and availability '
+                   'records with no live evidence inside the %s motion window, or whose only live evidence is a '
+                   'pending wake: registrations, not agents that exist now. Each says what it rests on.</p>' % (
+                       len(regs), _h(fmt_age(w)) if w else "agent"))
+        table(regs, "registration")
+        out.append("</div>")'''),
+('''div[data-stratum=registrations]{margin-top:var(--s3);padding:0 var(--s3) var(--s2)}''',
+'''div[data-stratum=registrations],div[data-hosts-unobserved]{margin-top:var(--s3);padding:0 var(--s3) var(--s2);background:var(--grey-50);border:1px dotted var(--grey-300);border-radius:6px;color:var(--grey-700)}
+div[data-stratum=registrations] table,div[data-hosts-unobserved] table{background:transparent;box-shadow:none}'''),
+('''div[data-hosts-unobserved]{margin-top:var(--s2);padding:var(--s1) var(--s3);font-size:var(--t-sm)}''',''),
+]
+for a,b in reps:
+    assert s.count(a)==1,a[:70]
+    s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01EhM1LN73AprKfmqyusF9Su (keyed ticket)
