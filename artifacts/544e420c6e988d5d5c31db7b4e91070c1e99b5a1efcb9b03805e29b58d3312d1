@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-6deffeac2b0f",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01NbptiY5jXQ3CLzX8iH8KbM",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c1346c76-059e-4856-bb60-90cd23dfe0e3"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: set",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "set -e; W=~/ahpd-spike/work/fix-d0126; P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0126-delta\ncd $W\n# verify pins again (full hash prefix check) before copying\nfor f in approval_check.py:7ac99fbf rb_gated.py:58134e00 rb_post.py:7eb95c98; do n=${f%%:*}; want=${f##*:}; got=$(shasum -a 256 vm104-bytes/$n | cut -c1-8); [ \"$got\" = \"$want\" ] && echo \"OK $n $got\" || { echo \"MISMATCH $n $got\"; exit 1; }; done\nmkdir -p prefix-staged-copies\ncp -p $P/approval_check.py $P/rb_gated.py $P/SHA256SUMS.txt prefix-staged-copies/\nshasum -a 256 prefix-staged-copies/*\ncp vm104-bytes/approval_check.py $P/approval_check.py\ncp vm104-bytes/rb_gated.py $P/rb_gated.py\ncp vm104-bytes/rb_post.py $P/rb_post.py\nchmod 750 $P/approval_check.py; chmod 640 $P/rb_gated.py $P/rb_post.py\ncd $P; shasum -a 256 approval_check.py rb_gated.py rb_post.py; ls -la approval_check.py rb_gated.py rb_post.py\necho \"--- content checks\"\ncmp approval_check.py approval_tokens.py && echo \"approval_check.py == approval_tokens.py (byte-identical)\"\ngrep -c APPROVAL_CHECK_FAULT approval_check.py rb_gated.py rb_post.py || true\ngrep -n -E \"wrapper_store_dir|record_attempt\" rb_gated.py rb_post.py || true",
+  "gate_text_truncated": false,
+  "command_shape": "set -e; W=~/ahpd-spike/work/fix-d0126; P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0126-delta\ncd $W\n# verify pins again (full hash prefix check) before copying\nfor f in approval_check.py:7ac99fbf rb_gated.py:58134e00 rb_post.py:7eb95c98; do n=${f%%:*}; want=${f##*:}; got=$(shasum -a 256 vm104-bytes/$n | cut -c1-8); [ \"$got\" = \"$want\" ] && echo \"OK $n $got\" || { echo \"MISMATCH $n $got\"; exit 1; }; done\nmkdir -p prefix-staged-copies\ncp -p $P/approval_check.py $P/rb_gated.py $P/SHA256SUMS.txt prefix-staged-copies/\nshasum -a 256 prefix-staged-copies/*\ncp vm104-bytes/approval_check.py $P/approval_check.py\ncp vm104-bytes/rb_gated.py $P/rb_gated.py\ncp vm104-bytes/rb_post.py $P/rb_post.py\nchmod 750 $P/approval_check.py; chmod 640 $P/rb_gated.py $P/rb_post.py\ncd $P; shasum -a 256 approval_check.py rb_gated.py rb_post.py; ls -la approval_check.py rb_gated.py rb_post.py\necho \"--- content checks\"\ncmp approval_check.py approval_tokens.py && echo \"approval_check.py == approval_tokens.py (byte-identical)\"\ngrep -c APPROVAL_CHECK_FAULT approval_check.py rb_gated.py rb_post.py || true\ngrep -n -E \"wrapper_store_dir|record_attempt\" rb_gated.py rb_post.py || true",
+  "escalated_at": "2026-12-17T09:02:42.801Z",
+  "due": "2026-12-17T09:02:45.558Z",
+  "fired_at": "2026-12-17T09:02:45.560Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2 gate toolu_01NbptiY5jXQ3CLzX8iH8KbM (tool-confirmation) turn c1346c76-059e-4856-bb60-90cd23dfe0e3. opened 2026-12-17T09:02:42.801Z (2s ago). why uncovered: command not in envelope: set. exact gate text:\nset -e; W=~/ahpd-spike/work/fix-d0126; P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0126-delta\ncd $W\n# verify pins again (full hash prefix check) before copying\nfor f in approval_check.py:7ac99fbf rb_gated.py:58134e00 rb_post.py:7eb95c98; do n=${f%%:*}; want=${f##*:}; got=$(shasum -a 256 vm104-bytes/$n | cut -c1-8); [ \"$got\" = \"$want\" ] && echo \"OK $n $got\" || { echo \"MISMATCH $n $got\"; exit 1; }; done\nmkdir -p prefix-staged-copies\ncp -p $P/approval_check.py $P/rb_gated.py $P/SHA256SUMS.txt prefix-staged-copies/\nshasum -a 256 prefix-staged-copies/*\ncp vm104-bytes/approval_check.py $P/approval_check.py\ncp vm104-bytes/rb_gated.py $P/rb_gated.py\ncp vm104-bytes/rb_post.py $P/rb_post.py\nchmod 750 $P/approval_check.py; chmod 640 $P/rb_gated.py $P/rb_post.py\ncd $P; shasum -a 256 approval_check.py rb_gated.py rb_post.py; ls -la approval_check.py rb_gated.py rb_post.py\necho \"--- content checks\"\ncmp approval_check.py approval_tokens.py && echo \"approval_check.py == approval_tokens.py (byte-identical)\"\ngrep -c APPROVAL_CHECK_FAULT approval_check.py rb_gated.py rb_post.py || true\ngrep -n -E \"wrapper_store_dir|record_attempt\" rb_gated.py rb_post.py || true\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2 --gate toolu_01NbptiY5jXQ3CLzX8iH8KbM (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01NbptiY5jXQ3CLzX8iH8KbM",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2 --gate toolu_01NbptiY5jXQ3CLzX8iH8KbM"
+    }
+  ]
+}
