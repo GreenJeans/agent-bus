@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-c09ace62bebd",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+    "turnId": "cf1cd9ae-0726-4449-86f4-39dd90e16b60",
+    "gateId": "toolu_01Na11GWNbRJntqYr2MeLUBg",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='gate-router/config.example.json'\ns=open(p).read()\ni=s.index('  \"hands\": [')\ns=s[:i]+'  \"coordinator\": {\"name\": \"mesh-coordinator\", \"surface\": \"room:mesh-coordinator\", \"note\": \"B4: the coverage exception rung\\'s addressee\"},\\n'+s[i:]\nopen(p,'w').write(s)\nEOF\npython3 gate-router/bin/gate-router check-config --config gate-router/config.example.json; grep -rn \"done_marker\" lanes/langgraph/README.md lanes/langgraph/templates | head",
+  "escalated_at": "2026-12-17T07:52:55.170Z",
+  "due": "2026-12-17T07:57:55.170Z",
+  "fired_at": "2026-12-17T07:57:55.667Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01Na11GWNbRJntqYr2MeLUBg (tool-confirmation) on ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-c09ace62bebd --by <hand>. command: python3 - <<'EOF'\np='gate-router/config.example.json'\ns=open(p).read()\ni=s.index('  \"hands\": [')\ns=s[:i]+'  \"coordinator\": {\"name\": \"mesh-coordinator\", \"surface\": \"room:mesh-coordinator\", \"note\": \"B4:",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
