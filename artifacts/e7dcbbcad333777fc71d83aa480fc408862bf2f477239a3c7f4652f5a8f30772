@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-90adee3926ec",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97",
+    "turnId": "a37ff134-29da-4696-bc21-2125d15ce6c2",
+    "gateId": "toolu_01YE3yEsRXdorkY1hHS7JrgP",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/d0084-fix3 && sed 's#/home/hatch/workspace/tools/#'\"$PWD\"'/work/#' work/test_d0084_fix.py > /tmp/d0084f3_builder_local.py && echo \"== builder 17\" && python3 -I /tmp/d0084f3_builder_local.py | grep -E '^FAIL|failed|ALL' ; python3 -I /tmp/d0084f3_builder_local.py | grep -c ^PASS; echo \"== verifier 27 unmodified vs fix3\"; python3 -I work/verifier_harness_fix2.py work | grep -E '^FAIL|failed|ALL'; python3 -I work/verifier_harness_fix2.py work | grep -c ^PASS",
+  "escalated_at": "2026-12-17T07:07:09.755Z",
+  "due": "2026-12-17T07:12:09.755Z",
+  "fired_at": "2026-12-17T07:12:10.245Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01YE3yEsRXdorkY1hHS7JrgP (tool-confirmation) on ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97 turn a37ff134-29da-4696-bc21-2125d15ce6c2. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-90adee3926ec --by <hand>. command: cd ~/ahpd-spike/work/d0084-fix3 && sed 's#/home/hatch/workspace/tools/#'\"$PWD\"'/work/#' work/test_d0084_fix.py > /tmp/d0084f3_builder_local.py && echo \"== builder 17\" && python3 -I /tmp/d0084f3_builde",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
