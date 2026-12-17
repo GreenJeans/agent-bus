@@ -1,0 +1,4 @@
+escalated gate toolu_01GejX4QveWAS4rp3jymKaTK (tool-confirmation) on ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 turn f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-27348463380d --by <hand>. command: D=~/ahpd-spike/work/b1b-follow/demo; tail -5 $D/attend.log; echo; tail -15 $D/g0-daemon.out; echo; python3 - <<EOF
+import json
+for l in open('$D/wire-gate3.jsonl'):
+    m=json.loads(l); msg=m['msg']; 
