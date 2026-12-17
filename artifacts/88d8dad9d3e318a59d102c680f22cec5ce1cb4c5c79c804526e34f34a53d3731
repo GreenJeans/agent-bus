@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-34fdc131b747",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "turnId": "b648c02e-4cfd-49af-8bbd-29239ce57b8b",
+    "gateId": "toolu_01MVARgT4NkDbkL8yAxdGirS",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='tests/room-budget.test.mjs'\ns=open(p).read()\na=\"\"\"  const n2 = collectTurnSamples(recordsRoot).samples.length;\n  assert.equal(n2, 3 + 3);\"\"\"\nassert s.count(a)==1\ns=s.replace(a,\"\"\"  const opened = JSON.parse(fs.readFileSync(path.join(plain.dir, 'convene-record.json'), 'utf8')).timing.turns.filter((t) => t.landed_at).length;\n  assert.ok(opened >= 1);\n  assert.equal(collectTurnSamples(recordsRoot).samples.length, 3 + opened);\"\"\")\nopen(p,'w').write(s)\nEOF\nexport PATH=/opt/homebr",
+  "escalated_at": "2026-12-17T11:00:46.267Z",
+  "due": "2026-12-17T11:00:46.267Z",
+  "fired_at": "2026-12-17T11:00:46.447Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01MVARgT4NkDbkL8yAxdGirS (tool-confirmation) on ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-34fdc131b747 --by <hand>. command: python3 - <<'EOF'\np='tests/room-budget.test.mjs'\ns=open(p).read()\na=\"\"\"  const n2 = collectTurnSamples(recordsRoot).samples.length;\n  assert.equal(n2, 3 + 3);\"\"\"\nassert s.count(a)==1\ns=s.replace(a,\"\"\"",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
