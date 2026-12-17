@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-d7688272a442",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/39029510-4577-473a-9631-a5f131f1d687",
+    "turnId": "fa9ecf6c-0533-4978-bfc1-e9b3a82a688c",
+    "gateId": "toolu_01NtcmcaJB3nZEkGJkYVCfit",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "for d in t-a-tailer t-b-receiver t-c-harness; do echo \"== $d\"; cat $d/spawn.json; echo; done; cat t-transport/standdown.txt t-transport/note.txt t-transport/kickoff.txt",
+  "escalated_at": "2026-12-17T04:50:39.623Z",
+  "due": "2026-12-17T04:55:39.623Z",
+  "fired_at": "2026-12-17T04:55:40.098Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01NtcmcaJB3nZEkGJkYVCfit (tool-confirmation) on ahp-session:/39029510-4577-473a-9631-a5f131f1d687 turn fa9ecf6c-0533-4978-bfc1-e9b3a82a688c. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-d7688272a442 --by <hand>. command: for d in t-a-tailer t-b-receiver t-c-harness; do echo \"== $d\"; cat $d/spawn.json; echo; done; cat t-transport/standdown.txt t-transport/note.txt t-transport/kickoff.txt",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
