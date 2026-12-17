@@ -1,0 +1,36 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "DEAD-TURN unacked +30m",
+  "text": "DEAD-TURN ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b turn bcae9f67-5360-4b93-969d-5775f97a7546. why: shape-a:escalated-attend-saw-no-answer-turn-ended. 1800s since escalation. ack: gate-router ack --exception dt-2e36d54ab612 --by <hand>",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "dt-2e36d54ab612",
+  "effect": "card",
+  "exception_type": "dead-turn",
+  "escalated_at": "2026-12-17T07:51:47.692Z",
+  "due": "2026-12-17T08:21:47.692Z",
+  "fired_at": "2026-12-17T08:21:47.694Z",
+  "ack": null,
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b",
+    "turnId": "bcae9f67-5360-4b93-969d-5775f97a7546",
+    "gateId": null,
+    "kind": null
+  },
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception dt-2e36d54ab612 --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b"
+    }
+  ]
+}
