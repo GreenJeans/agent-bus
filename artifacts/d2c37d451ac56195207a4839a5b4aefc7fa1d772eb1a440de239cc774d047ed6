@@ -1,0 +1,52 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 gate toolu_015wxZwv36dwuh4E4NoBps6M (tool-confirmation) turn 2c976643-cd82-4d30-b817-7e055127f866. opened 2026-12-17T16:21:09.305Z (1s ago). why uncovered: command substitution. exact gate text:
+export PATH=/opt/homebrew/bin:$PATH && cat > tools/event-feed/receiver/s1-pulls.mjs <<'EOF'
+#!/usr/bin/env node
+// S1-1 evidence: scripted cursor pulls against a receiver staged from a feed of record.
+//   node s1-pulls.mjs <feed.jsonl>      (stages a fresh temp state dir; never touches the input)
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { start } from "./server.mjs";
+
+const file = process.argv[2];
+if (!file) { console.error("usage: s1-pulls.mjs <feed.jsonl>"); process.exit(2); }
+const body = fs.readFileSync(file, "utf8");
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "s1-pulls-"));
+const { server, port } = await start({ port: 0, dir });
+const base = `http://127.0.0.1:${port}`;
+const get = async (since) => { const r = await fetch(`${base}/api/v1/events` + (since === undefined ? "" : `?since=${encodeURIComponent(since)}`)); return { status: r.status, body: await r.json() }; };
+const post = async (b) => (await fetch(`${base}/append`, { method: "POST", body: b })).json();
+const ids = (r) => r.body.events.map((e) => e.event_id);
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const out = [];
+const rec = (name, ok, detail) => { out.push(ok); console.log(`${ok ? "PASS" : "FAIL"} ${name}: ${detail}`); };
+
+const n = body.split("\n").filter((l) => l.trim()).length;
+console.log(`feed ${path.basename(file)}: ${n} lines`);
+const ap = await post(body);
+rec("append", ap.accepted === n && ap.duplicates === 0 && ap.refused === 0, JSON.stringify({ accepted: ap.accepted, duplicates: ap.duplicates, refused: ap.refused, head: ap.head }));
+const full = await get();
+rec("pull from start", full.status === 200 && full.body.events.length === n, `${full.body.events.length} events, next=${full.body.next}`);
+const all = ids(full);
+const mid = all[Math.floor(n / 2)];
+const s1 = await get(mid), s2 = await get(mid);
+rec("replay from cursor yields same suffix", same(s1.body, s2.body) && same(ids(s1), all.slice(Math.floor(n / 2) + 1)), `since=${mid.slice(0, 16)}… -> ${s1.body.events.length} events, twice identical, equals feed[${Math.floor(n / 2) + 1}:]`);
+const head = full.body.next;
+const h = await get(head);
+rec("pull at head yields zero", h.status === 200 && h.body.events.length === 0 && h.body.next === head, `since=head -> ${h.body.events.length} events, next=head`);
+const re = await post(body);
+rec("re-POST whole feed is idempotent", re.accepted === 0 && re.duplicates === n, `accepted=${re.accepted} duplicates=${re.duplicates}`);
+const after = await get();
+rec("feed unchanged after re-POST", same(after.body, full.body), `${after.body.events.length} events, byte-identical body`);
+// chunked cursor walk reconstructs the feed with no gap/overlap
+let cur = "", walked = [];
+for (let g = 0; g < n + 2; g++) { const r = await get(cur); if (!r.body.events.length) break; walked.push(...ids(r).slice(0, 7)); cur = ids(r)[Math.min(6, r.body.events.length - 1)]; }
+rec("cursor walk (7 per step) reconstructs feed in order", same(walked, all), `${walked.length}/${n} ids`);
+const bad = await get("ae0-not-in-feed");
+rec("unknown cursor refused, not guessed", bad.status === 404, `status ${bad.status} ${JSON.stringify(bad.body)}`);
+server.close();
+fs.rmSync(dir, { recursive: true, force: true });
+process.exit(out.every(Boolean) ? 0 : 1);
+EOF
+for f in obsleg-01 rubric-01 stage-t-run; do node tools/event-feed/receiver/s1-pulls.mjs ../inputs/$f.feed.jsonl || echo "EXIT $?"; done 2>&1 | tee /tmp/s1-pulls.txt | cut -c1-200; shasum -a 256 ../inputs/*
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 --gate toolu_015wxZwv36dwuh4E4NoBps6M (keyed ticket)
