@@ -1,0 +1,33 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 gate toolu_018wfkXrDQhNzJdVPn447AXS (tool-confirmation) turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. opened 2026-12-16T21:15:59.224Z (3s ago). why uncovered: command not in envelope: import. exact gate text:
+cat > ~/ahpd-spike/work/turn-timing/scratch/turns.py <<'EOF'
+import json,sys
+# per user-prompt turn: enqueue ts, prompt ts, last assistant ts, stop_hook ts, other system subtypes, cost-state after
+for f in sys.argv[1:]:
+    print("=====",f.split('/')[-2][-32:],f.split('/')[-1][:8])
+    turns=[];cur=None;pending_enq=[]
+    for ln in open(f):
+        try:o=json.loads(ln)
+        except Exception: continue
+        t=o.get('type');ts=o.get('timestamp')
+        if t=='queue-operation':
+            if o.get('operation')=='enqueue': pending_enq.append((ts,o.get('content','')[:60]))
+            continue
+        if t=='user' and not o.get('isMeta'):
+            c=o.get('message',{}).get('content')
+            istr=isinstance(c,list) and any(x.get('type')=='tool_result' for x in c)
+            if not istr:
+                txt=c if isinstance(c,str) else ' '.join(x.get('text','') for x in c if isinstance(x,dict))
+                cur={'enq':pending_enq[:],'prompt':ts,'txt':txt[:90],'last_asst':None,'sys':[],'cost':None,'chars':len(txt)}
+                pending_enq=[]
+                turns.append(cur);continue
+        if cur is None: continue
+        if t=='assistant': cur['last_asst']=ts
+        elif t=='system': cur['sys'].append((o.get('subtype'),ts,o.get('durationMs')))
+        elif t=='cost-state':
+            cur['cost']={k:o.get(k) for k in ('totalCostUSD','totalAPIDuration','totalDuration','totalToolDuration')}
+    for x in turns:
+        print('-',x['enq'],'\n  prompt',x['prompt'],'last_asst',x['last_asst'],'chars',x['chars'],repr(x['txt']))
+        print('  sys',[s for s in x['sys'] if s[0]!='local_command'][:6],'\n  cost',x['cost'])
+EOF
+cd ~/ahpd-spike/claude-config/projects && python3 -I ~/ahpd-spike/work/turn-timing/scratch/turns.py */fbe50e87-*.jsonl */6c6e3acd-*.jsonl */ef6fc8f2-*.jsonl */60c11f98-*.jsonl */609b3628-*.jsonl
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 --gate toolu_018wfkXrDQhNzJdVPn447AXS (keyed ticket)
