@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-7c19e79ed26d",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "turnId": "5c53f1f2-c35e-4cd0-b3a0-0c392197622e",
+    "gateId": "toolu_01PUP4akvyqjgpEy2CR8BaXB",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv14 && for r in c5476d2 a979445 4b58cbd bc0f7c8; do sh count.sh $r; done; cd agent-mesh && git merge-base a979445 4b58cbd; git diff --quiet 50d2912 a979445 -- traceview tools/traceview-e2e && echo \"traceview + e2e identical 50d2912..a979445\"; names(){ for f in $(git ls-tree -r --name-only $1 -- traceview/tests tools/traceview-e2e/tests | grep -E '\\.(py|ts)$'); do git show $1:$f | grep -oE \"^\\s*def test\\w+|^\\s*test\\('[^']+\" | sed -E \"s/^\\s*(def |t",
+  "escalated_at": "2026-12-16T23:50:12.846Z",
+  "due": "2026-12-16T23:50:12.846Z",
+  "fired_at": "2026-12-16T23:50:12.964Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01PUP4akvyqjgpEy2CR8BaXB (tool-confirmation) on ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 turn 5c53f1f2-c35e-4cd0-b3a0-0c392197622e. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-7c19e79ed26d --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv14 && for r in c5476d2 a979445 4b58cbd bc0f7c8; do sh count.sh $r; done; cd agent-mesh && git merge-base a979445 4b58cbd; git diff --quiet 50d2912 a9",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
