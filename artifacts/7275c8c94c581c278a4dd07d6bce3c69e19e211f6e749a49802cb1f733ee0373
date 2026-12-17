@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-2cdc9afec62f",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924",
+    "turnId": "55ab5742-2ffa-4027-bb29-1573ec823d37",
+    "gateId": "toolu_01XkWEeFH8ZinG2NmQ3Amgoa",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/merge-lane-vff/agent-mesh && grep -rn \"ahp-event\" --include=*.ts --include=*.md --include=*.mjs --include=*.json . 2>/dev/null | grep -v node_modules | head -10; CLID=~/.npm/_npx/303bee86304614f6/node_modules/ahp-devtunnel-cli; grep -rln \"ahp-event\" $CLID/dist $CLID/*.md 2>/dev/null | head; ls $CLID $CLID/dist | head -60",
+  "escalated_at": "2026-12-17T08:15:34.863Z",
+  "due": "2026-12-17T08:20:34.863Z",
+  "fired_at": "2026-12-17T08:20:34.864Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01XkWEeFH8ZinG2NmQ3Amgoa (tool-confirmation) on ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924 turn 55ab5742-2ffa-4027-bb29-1573ec823d37. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-2cdc9afec62f --by <hand>. command: cd ~/ahpd-spike/work/merge-lane-vff/agent-mesh && grep -rn \"ahp-event\" --include=*.ts --include=*.md --include=*.mjs --include=*.json . 2>/dev/null | grep -v node_modules | head -10; CLID=~/.npm/_npx/",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
