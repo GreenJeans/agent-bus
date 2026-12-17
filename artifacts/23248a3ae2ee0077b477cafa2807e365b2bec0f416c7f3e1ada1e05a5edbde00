@@ -1,0 +1,36 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_012jkcimuGnCcBt7eiNob1ET (tool-confirmation) on ahp-session:/01df893f-e515-45e2-ae41-e119374079ce turn 24d4d591-e259-4be8-9a7e-621335dc922c. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-c2544f88a1f8 --by <hand>. command: git checkout -q -b build/t-c-harness && mkdir -p tools/event-feed/harness/stubs tools/event-feed/harness/test && git branch --show-current",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gx-c2544f88a1f8",
+  "effect": "card",
+  "exception_type": "gate",
+  "escalated_at": "2026-12-17T06:41:49.677Z",
+  "due": "2026-12-17T07:11:49.677Z",
+  "fired_at": "2026-12-17T07:11:49.679Z",
+  "ack": null,
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/01df893f-e515-45e2-ae41-e119374079ce",
+    "turnId": "24d4d591-e259-4be8-9a7e-621335dc922c",
+    "gateId": "toolu_012jkcimuGnCcBt7eiNob1ET",
+    "kind": "tool-confirmation"
+  },
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-c2544f88a1f8 --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/01df893f-e515-45e2-ae41-e119374079ce"
+    }
+  ]
+}
