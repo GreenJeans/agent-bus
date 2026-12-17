@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 gate toolu_01USgwUgTz3jcyB3d3cVdRSj (tool-confirmation) turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. opened 2026-12-17T09:34:55.127Z (1s ago). why uncovered: path outside workdir: /tmp/bi.bak. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/b4-coverage/agent-mesh/lanes/langgraph && cp lg_lane/build_intake.py /tmp/bi.bak && python3 - <<'EOF'\np='lg_lane/build_intake.py'\ns=open(p).read()\ns=s.replace('''        if k not in reg:\n            raise IntakeInvalid(\"missing_field\", field=f\"registry.{k}\")''','''        if k not in reg:\n            continue''')\nopen(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH; ~/ahpd-spike/work/park-graph-venv/bin/python -m unittest tests.test_replay 2>&1 | grep -E \"^(FAIL|ERROR):|^Ran|^FAILED|^OK\"; cp /tmp/bi.bak lg_lane/build_intake.py; git diff --stat\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01USgwUgTz3jcyB3d3cVdRSj (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-d38319144f59",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T09:34:55.127Z",
+  "due": "2026-12-17T09:34:56.497Z",
+  "fired_at": "2026-12-17T09:34:56.498Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01USgwUgTz3jcyB3d3cVdRSj",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cf1cd9ae-0726-4449-86f4-39dd90e16b60"
+  },
+  "question": "Answer this uncovered gate? toolu_01USgwUgTz3jcyB3d3cVdRSj",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01USgwUgTz3jcyB3d3cVdRSj"
+    }
+  ]
+}
