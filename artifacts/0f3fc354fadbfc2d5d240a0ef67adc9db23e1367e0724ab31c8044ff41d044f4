@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f gate toolu_017m9PBUv4fdxWj2uEypP61L (tool-confirmation) turn c8ac9660-4a22-4908-a4ff-7d38705f3a67. opened 2026-12-17T01:53:12.721Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/git-keys/pack-builder-37-kit. exact gate text:\nls ~/ahpd-spike/git-keys/pack-builder-37-kit 2>&1; git fetch origin 2>&1 | tail -5; git log --oneline -1 origin/main; git log origin/main --format='%h %cI %an | %s' -40 | grep -E '#(11|12|13|15|17|18|19|20)\\b|Merge pull'\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f --gate toolu_017m9PBUv4fdxWj2uEypP61L (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-24c831459092",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T01:53:12.721Z",
+  "due": "2026-12-17T01:53:14.324Z",
+  "fired_at": "2026-12-17T01:53:14.325Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_017m9PBUv4fdxWj2uEypP61L",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c8ac9660-4a22-4908-a4ff-7d38705f3a67"
+  },
+  "question": "Answer this uncovered gate? toolu_017m9PBUv4fdxWj2uEypP61L",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f --gate toolu_017m9PBUv4fdxWj2uEypP61L"
+    }
+  ]
+}
