@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-a2e5b2e5e937",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/94742757-629b-4b92-8bde-471a58f6fce9",
+    "turnId": "0c625afb-d497-4358-af72-d79dcd822407",
+    "gateId": "toolu_01TRewthMcfZyP491CS7bEQw",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git add tools/event-feed/harness && git status --short && git commit -q -F - <<'EOF'\nStage T piece C: ahp-event/0 latency-proof harness\n\ntools/event-feed/harness/harness.mjs drives a running tailer+receiver\npair from outside: stages stamped/stampless sources into the tailer's\nwatched (scratch) root, polls GET /api/v1/events?since=, and writes\nmeasurements.jsonl (one row per append), checks.jsonl and summary.{json,md}.\n\n- TC-1: >=50 stamped appends, lag = readable-at - at, full distribution\n  (mi",
+  "escalated_at": "2026-12-17T07:29:26.346Z",
+  "due": "2026-12-17T07:29:26.346Z",
+  "fired_at": "2026-12-17T07:29:26.497Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01TRewthMcfZyP491CS7bEQw (tool-confirmation) on ahp-session:/94742757-629b-4b92-8bde-471a58f6fce9 turn 0c625afb-d497-4358-af72-d79dcd822407. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-a2e5b2e5e937 --by <hand>. command: git add tools/event-feed/harness && git status --short && git commit -q -F - <<'EOF'\nStage T piece C: ahp-event/0 latency-proof harness\n\ntools/event-feed/harness/harness.mjs drives a running tailer+re",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
