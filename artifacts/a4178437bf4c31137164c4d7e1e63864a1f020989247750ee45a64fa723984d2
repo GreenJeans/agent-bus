@@ -1,0 +1,34 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_01Uf3WYDYGuUimbDNzbUwSbt (tool-confirmation) turn e88b8428-f2cb-475a-a7ea-686fb9a32f04. opened 2026-12-16T23:20:07.368Z (1s ago). why uncovered: forbidden: ssh. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv14 && python3 - <<'EOF'
+p='DONE-MERGE-TV14.md'; s=open(p).read()
+s=s.replace('''# DONE — merge lane: build/tv14-panel-control → main
+''','''# DONE — merge lane: build/tv14-panel-control → main
+
+## Coordinator ruling (gate `toolu_01HA6yuuUHMhbJLFQj2WQHFr`, DENIED): path **(B)** held
+- **The ruling:** the render-fix candidate is outside this lane. It is not applied and not merged. No `lane/candidate` branch exists, because the command that would have created it was declined before it ran. The only local branches are `main` and `lane/strict`, both at `9d85a45`.
+- **Why (A) does not hold:** the merged tree fails brief floors without the render edit. Python: 265 run, 3 FAIL. Docs: 425 / 1 / 5, where TV-1 runs the same Python suite.
+- **Why (B) holds:** the same suite passes on both parent trees and fails only on the merge. Each was checked out detached in a clean worktree and run with `python3 -m unittest discover -s traceview/tests`; the logs are `evidence/python-<sha>.log`.
+
+| Tree | Result |
+|---|---|
+| main parent `50d2912` | **230 run, OK** |
+| branch parent `4b58cbd` | **191 run, OK** |
+| merge `9d85a45` | **265 run, FAILED (failures=3)**: SC1 (`test_skin_v11.Sections`), R18 (`test_tv15_render.ActionLog`), R32 (`test_tv15_render.Cli`) |
+
+- **What I did not do:** push a red merge or fix it in-lane. The seam is filed below (Finding 1) as a proposal for a fast follow-on round on the Trace View line.
+''',1)
+s=s.replace('''  - **A, render-side (tested to the point of being proposed; the session declined applying it).**''','''  - **A, render-side (proposal only, NOT applied; the coordinator denied it in-lane).**''')
+s=s.replace('''- **The coordinator should rule on A, B or C** (A is the smallest and drops no assertion). After that, re-merge onto the current main head and re-run.''','''- **Follow-on, per the ruling:** a Trace View round should pick A, B or C (A is the smallest and drops no assertion). This lane applies none of them.''')
+s=s.replace('''## To finish once ruled
+1. Apply the ruled fix (A, B or C) on `lane/strict`, plus the ruling on Finding 2 if any.
+2. Re-merge onto the current `github/main` (≥ `22a7232`).
+3. Re-run all floors and `proof/route_proof.py <repo> <outdir>`.
+4. Push and verify with `ls-remote`.''','''## To finish (outside this lane, per the ruling)
+1. A Trace View follow-on round fixes the seam (Finding 1, and Finding 2 if it is ruled in), on main or on `build/tv14-panel-control`.
+2. A merge lane then re-merges onto the current `github/main` (≥ `22a7232`) with the alias route from `lane/strict` (`9d85a45`).
+3. That lane re-runs all floors and `proof/route_proof.py <repo> <outdir>`.
+4. It pushes and verifies with `ls-remote`.''')
+open(p,'w').write(s)
+EOF
+head -3 DONE-MERGE-TV14.md | cut -c1-120; GIT_SSH_COMMAND="ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes" git -C agent-mesh ls-remote github refs/heads/main
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01Uf3WYDYGuUimbDNzbUwSbt (keyed ticket)
