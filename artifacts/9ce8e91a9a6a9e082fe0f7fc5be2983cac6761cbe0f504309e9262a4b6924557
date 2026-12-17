@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-f9427b726c9b",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/68fab88f-94ef-41de-8ae0-85d29350f0e5",
+    "turnId": "9849c179-bdef-44ce-866f-7199cf5c372f",
+    "gateId": "toolu_01Pwh2fa7a9xVC8AT1ACiuum",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && D=$(mktemp -d) && (AHP_EVENT_FEED_DIR=$D node tools/event-feed/receiver/server.mjs > /tmp/tb-smoke.log 2>&1 &) && sleep 1 && cat /tmp/tb-smoke.log &&\nprintf '%s\\n' '{\"event_id\":\"e1\",\"corr\":\"c\",\"group\":\"rooms\",\"kind\":\"room.opened\",\"at\":null,\"source\":{\"path\":\"/p\",\"sha256\":\"x\"},\"payload\":{}}' '{\"event_id\":\"e2\",\"corr\":\"c\",\"group\":\"rooms\",\"kind\":\"room.closed\",\"at\":\"2026-12-16T22:00:00Z\",\"source\":{\"path\":\"/p\",\"sha256\":\"x\"},\"payload\":{}}' '{\"corr\":\"c\"}' > /tmp/tb-",
+  "escalated_at": "2026-12-17T06:30:17.258Z",
+  "due": "2026-12-17T06:30:17.258Z",
+  "fired_at": "2026-12-17T06:30:17.408Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Pwh2fa7a9xVC8AT1ACiuum (tool-confirmation) on ahp-session:/68fab88f-94ef-41de-8ae0-85d29350f0e5 turn 9849c179-bdef-44ce-866f-7199cf5c372f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-f9427b726c9b --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH && D=$(mktemp -d) && (AHP_EVENT_FEED_DIR=$D node tools/event-feed/receiver/server.mjs > /tmp/tb-smoke.log 2>&1 &) && sleep 1 && cat /tmp/tb-smoke.log &&\nprintf '%s\\",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
