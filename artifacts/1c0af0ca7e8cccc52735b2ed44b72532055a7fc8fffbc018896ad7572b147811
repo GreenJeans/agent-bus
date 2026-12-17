@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-54319ff59a1c",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924",
+    "turnId": "55ab5742-2ffa-4027-bb29-1573ec823d37",
+    "gateId": "toolu_01HWR2Q7KWabpcfuZnmXG18K",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "S=~/Library/Application\\ Support/ahp-devtunnel-cli; ls -la \"$S\" | head -30; tail -c 600 \"$S/gate-events.jsonl\"; echo; wc -l \"$S/gate-events.jsonl\" \"$S/attend-actions.jsonl\"; cat ~/ahpd-spike/work/attend-heartbeat.json 2>/dev/null | head -20",
+  "escalated_at": "2026-12-17T10:44:58.550Z",
+  "due": "2026-12-17T10:49:58.550Z",
+  "fired_at": "2026-12-17T10:49:58.551Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01HWR2Q7KWabpcfuZnmXG18K (tool-confirmation) on ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924 turn 55ab5742-2ffa-4027-bb29-1573ec823d37. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-54319ff59a1c --by <hand>. command: S=~/Library/Application\\ Support/ahp-devtunnel-cli; ls -la \"$S\" | head -30; tail -c 600 \"$S/gate-events.jsonl\"; echo; wc -l \"$S/gate-events.jsonl\" \"$S/attend-actions.jsonl\"; cat ~/ahpd-spike/work/atte",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
