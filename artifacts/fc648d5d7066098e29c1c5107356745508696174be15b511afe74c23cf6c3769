@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-d84a077f1c24",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01CjZ5NuTNHP1SWtXoRUse9L",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8dc2e7b3-64d9-45c8-af99-f1ed5afab767"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "redirect outside workdir: ../../../amend-tests.log",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH TMPDIR=/Users/tylermorita/ahpd-spike/work/amend-close/tmp && node --test tests/seat-amend-close.test.mjs > ../../../amend-tests.log 2>&1; echo exit $?; grep -E \"^\u2139 (tests|pass|fail)\" ../../../amend-tests.log",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH TMPDIR=/Users/tylermorita/ahpd-spike/work/amend-close/tmp && node --test tests/seat-amend-close.test.mjs > ../../../amend-tests.log 2>&1; echo exit $?; grep -E \"^\u2139 (tests|pass|fail)\" ../../../amend-tests.log",
+  "escalated_at": "2026-12-17T10:45:45.018Z",
+  "due": "2026-12-17T10:45:46.759Z",
+  "fired_at": "2026-12-17T10:45:46.760Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 gate toolu_01CjZ5NuTNHP1SWtXoRUse9L (tool-confirmation) turn 8dc2e7b3-64d9-45c8-af99-f1ed5afab767. opened 2026-12-17T10:45:45.018Z (1s ago). why uncovered: redirect outside workdir: ../../../amend-tests.log. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH TMPDIR=/Users/tylermorita/ahpd-spike/work/amend-close/tmp && node --test tests/seat-amend-close.test.mjs > ../../../amend-tests.log 2>&1; echo exit $?; grep -E \"^\u2139 (tests|pass|fail)\" ../../../amend-tests.log\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 --gate toolu_01CjZ5NuTNHP1SWtXoRUse9L (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
