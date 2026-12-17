@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-c11c8c44a209",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01XYDFMHcpvmLjnX8BTWLn9R",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c8ac9660-4a22-4908-a4ff-7d38705f3a67"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "git subcommand not in envelope: fetch",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "git fetch -v origin main 2>&1 | tail -3; git ls-remote origin main refs/pull/1[1-9]/head refs/pull/20/head 'refs/pull/*/merge' 2>&1 | grep -E 'main|pull/(11|12|13|15|17|18|19|20)/'",
+  "gate_text_truncated": false,
+  "command_shape": "git fetch -v origin main 2>&1 | tail -3; git ls-remote origin main refs/pull/1[1-9]/head refs/pull/20/head 'refs/pull/*/merge' 2>&1 | grep -E 'main|pull/(11|12|13|15|17|18|19|20)/'",
+  "escalated_at": "2026-12-17T01:57:08.523Z",
+  "due": "2026-12-17T01:57:10.789Z",
+  "fired_at": "2026-12-17T01:57:10.790Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f gate toolu_01XYDFMHcpvmLjnX8BTWLn9R (tool-confirmation) turn c8ac9660-4a22-4908-a4ff-7d38705f3a67. opened 2026-12-17T01:57:08.523Z (2s ago). why uncovered: git subcommand not in envelope: fetch. exact gate text:\ngit fetch -v origin main 2>&1 | tail -3; git ls-remote origin main refs/pull/1[1-9]/head refs/pull/20/head 'refs/pull/*/merge' 2>&1 | grep -E 'main|pull/(11|12|13|15|17|18|19|20)/'\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f --gate toolu_01XYDFMHcpvmLjnX8BTWLn9R (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
