@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-0bb54dd35b35",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a",
+    "turnId": "6a43a196-fa49-48a7-bc46-8fe8dcc24d63",
+    "gateId": "toolu_01BhMefXZTiq1uPKcp6nusRH",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/convene-records && /opt/homebrew/bin/node --input-type=module -e '\nimport { recordTimingSummary } from \"/Users/tylermorita/ahpd-spike/work/room-budget/agent-mesh/mcp-servers/agent-mesh/dist/convene-timing.js\";\n' 2>&1 | head -3; ls /Users/tylermorita/ahpd-spike/work/room-budget/agent-mesh/mcp-servers/agent-mesh/dist 2>&1 | head -2; for d in room-20261216-proving-01 room-20261216-rubric-01 room-20261216-obsleg-01; do /opt/homebrew/bin/node -e '\nconst r=require(process.argv[1]+",
+  "escalated_at": "2026-12-17T07:22:41.923Z",
+  "due": "2026-12-17T07:27:41.923Z",
+  "fired_at": "2026-12-17T07:27:41.925Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01BhMefXZTiq1uPKcp6nusRH (tool-confirmation) on ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a turn 6a43a196-fa49-48a7-bc46-8fe8dcc24d63. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-0bb54dd35b35 --by <hand>. command: cd ~/ahpd-spike/work/convene-records && /opt/homebrew/bin/node --input-type=module -e '\nimport { recordTimingSummary } from \"/Users/tylermorita/ahpd-spike/work/room-budget/agent-mesh/mcp-servers/agent",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
