@@ -1,0 +1,20 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 gate toolu_0154Lay4wAyAymvAoLt6xNNN (tool-confirmation) turn 87554d25-d4ef-4fe8-99fb-065e9ac4b0be. opened 2026-12-16T21:37:58.280Z (1s ago). why uncovered: command not in envelope: import. exact gate text:
+python3 - <<'EOF'
+import re
+p='traceview/cli.py'
+s=open(p).read()
+s=s.replace("""<<<<<<< HEAD
+from urllib.parse import parse_qs, quote, unquote
+=======
+from urllib.parse import unquote
+>>>>>>> 40cc7f9
+""","from urllib.parse import parse_qs, unquote\n")
+a=s.index("<<<<<<< HEAD\n# The hosted dashboard (design")
+b=s.index("=======\n",a); c=s.index(">>>>>>> 40cc7f9\n",b)
+s=s[:a]+s[b+len("=======\n"):c]+s[c+len(">>>>>>> 40cc7f9\n"):]
+s=s.replace("from .skin import REFRESH_S, _clip, fmt_age, render_html, why_line  # noqa: E402,F401",
+"from .skin import REFRESH_S, _clip, fmt_age, render_add_creator_page, render_html, why_line  # noqa: E402,F401")
+open(p,'w').write(s)
+EOF
+grep -n '<<<<<<<\|>>>>>>>\|quote\|_h(\|_CSS' traceview/cli.py
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 --gate toolu_0154Lay4wAyAymvAoLt6xNNN (keyed ticket)
