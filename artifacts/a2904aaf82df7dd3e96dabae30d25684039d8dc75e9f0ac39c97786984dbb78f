@@ -1,0 +1,11 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 gate toolu_01EP43MQKdAJAHEZAmNDC82n (tool-confirmation) turn 7ba0f533-dcb2-4682-bc16-edb7650eab65. opened 2026-12-17T11:14:29.094Z (2s ago). why uncovered: command not in envelope: for. exact gate text:
+export PATH=/opt/homebrew/bin:$PATH; W=/Users/tylermorita/ahpd-spike/work/s0-replay; cd $W/agent-mesh; R=/Users/tylermorita/ahpd-spike/work/convene-records
+for n in obsleg rubric; do
+ AHP_EVENT_FEED_PORT=$([ $n = obsleg ] && echo 8811 || echo 8812) AHP_EVENT_FEED_DIR=$W/scratch/recv-$n nohup node tools/event-feed/receiver/server.mjs > $W/scratch/recv-$n.log 2>&1 &
+done
+sleep 1; cat $W/scratch/recv-*.log
+for p in "obsleg 8811" "rubric 8812"; do set -- $p
+ timeout 60 node tools/event-feed/emitter.mjs --records-root $R --room room-20261216-$1-01 --stop-on-closed --no-builds --state-dir $W/scratch/state-$1 --receiver http://127.0.0.1:$2 --interval-ms 300 > $W/scratch/emit-$1-run1.log 2>&1; echo $1 exit $?
+ tail -3 $W/scratch/emit-$1-run1.log; wc -l $W/scratch/recv-$1/feed.jsonl
+done
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 --gate toolu_01EP43MQKdAJAHEZAmNDC82n (keyed ticket)
