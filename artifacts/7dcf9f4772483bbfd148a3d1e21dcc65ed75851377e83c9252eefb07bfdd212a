@@ -1,0 +1,20 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 gate toolu_01R4nRPLi5rNtQgsu494w9NE (tool-confirmation) turn 87554d25-d4ef-4fe8-99fb-065e9ac4b0be. opened 2026-12-16T21:43:16.896Z (2s ago). why uncovered: command not in envelope: import. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv15/agent-mesh/traceview/tests && grep -n 'def write_fixture\|DOC_PATH\|_note' -A8 tv15_docs.py | head -40; python3 -I - <<'EOF'
+import sys, json; sys.path.insert(0,'.')
+import tv15_docs as D
+fresh=json.loads(json.dumps(D.contract_doc(),sort_keys=True))
+com=json.load(open(D.DOC_PATH)); com.pop('_note',None)
+def diff(a,b,p=''):
+    if type(a)!=type(b): print(p,'type',repr(a)[:200],'|',repr(b)[:200]); return
+    if isinstance(a,dict):
+        for k in set(a)|set(b):
+            if k not in a: print(p+'/'+k,'only committed',repr(b[k])[:200])
+            elif k not in b: print(p+'/'+k,'only fresh',repr(a[k])[:200])
+            else: diff(a[k],b[k],p+'/'+k)
+    elif isinstance(a,list):
+        if len(a)!=len(b): print(p,'len',len(a),len(b))
+        for i,(x,y) in enumerate(zip(a,b)): diff(x,y,p+'/%d'%i)
+    elif a!=b: print(p,repr(a)[:200],'|',repr(b)[:200])
+diff(fresh,com)
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 --gate toolu_01R4nRPLi5rNtQgsu494w9NE (keyed ticket)
