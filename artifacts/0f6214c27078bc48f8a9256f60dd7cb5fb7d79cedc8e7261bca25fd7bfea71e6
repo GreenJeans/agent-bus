@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-97b79c30dbe3",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_018peGoKRzZeyGcmmzHNgfRU",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c8ac9660-4a22-4908-a4ff-7d38705f3a67"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /tmp/f28-v7b.log",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "P=/Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/seats/wren-keel/repos/shared-knowledge/platforms; ls $P | grep -i 'PACK-BUILDER'; f=$(ls $P/PACK-BUILDER-DESIGN-RECORD* 2>/dev/null | head -1); [ -n \"$f\" ] && grep -n -i 'D4\\b\\|rubric\\|systematic' \"$f\" | cut -c1-260 | head -15; tail -c 400 /tmp/f28-v7b.log",
+  "gate_text_truncated": false,
+  "command_shape": "P=/Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/seats/wren-keel/repos/shared-knowledge/platforms; ls $P | grep -i 'PACK-BUILDER'; f=$(ls $P/PACK-BUILDER-DESIGN-RECORD* 2>/dev/null | head -1); [ -n \"$f\" ] && grep -n -i 'D4\\b\\|rubric\\|systematic' \"$f\" | cut -c1-260 | head -15; tail -c 400 /tmp/f28-v7b.log",
+  "escalated_at": "2026-12-17T02:44:30.137Z",
+  "due": "2026-12-17T02:44:32.321Z",
+  "fired_at": "2026-12-17T02:44:32.322Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f gate toolu_018peGoKRzZeyGcmmzHNgfRU (tool-confirmation) turn c8ac9660-4a22-4908-a4ff-7d38705f3a67. opened 2026-12-17T02:44:30.137Z (2s ago). why uncovered: path outside workdir: /tmp/f28-v7b.log. exact gate text:\nP=/Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/seats/wren-keel/repos/shared-knowledge/platforms; ls $P | grep -i 'PACK-BUILDER'; f=$(ls $P/PACK-BUILDER-DESIGN-RECORD* 2>/dev/null | head -1); [ -n \"$f\" ] && grep -n -i 'D4\\b\\|rubric\\|systematic' \"$f\" | cut -c1-260 | head -15; tail -c 400 /tmp/f28-v7b.log\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f --gate toolu_018peGoKRzZeyGcmmzHNgfRU (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_018peGoKRzZeyGcmmzHNgfRU",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f --gate toolu_018peGoKRzZeyGcmmzHNgfRU"
+    }
+  ]
+}
