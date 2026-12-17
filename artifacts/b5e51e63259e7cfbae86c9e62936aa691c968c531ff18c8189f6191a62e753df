@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-e86fb8478bb3",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af",
+    "turnId": "8f364ee0-2a82-48de-ae4f-7570309ac2c0",
+    "gateId": "toolu_011e8XVN3btLJXzykALJdFrS",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cat > tail.mjs <<'EOF'\n#!/usr/bin/env node\n// tail.mjs \u2014 pilot connector for ONE seat lane: derive (lane.mjs) -> POST /append.\n// Transport-thin: it carries; it never decides what to do about an event, never writes to\n// the seat-data tree, holds no control credentials. Its only writes are --state-dir:\n//   arrivals.jsonl  {event_id, kind, at, acked_at}  \u2014 the connector's own ack stamp, written\n//                   the first time the receiver ACCEPTED the event (P-3 wire-side clock; the\n//      ",
+  "escalated_at": "2026-12-17T16:24:20.593Z",
+  "due": "2026-12-17T16:24:20.593Z",
+  "fired_at": "2026-12-17T16:24:20.848Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_011e8XVN3btLJXzykALJdFrS (tool-confirmation) on ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af turn 8f364ee0-2a82-48de-ae4f-7570309ac2c0. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-e86fb8478bb3 --by <hand>. command: cat > tail.mjs <<'EOF'\n#!/usr/bin/env node\n// tail.mjs \u2014 pilot connector for ONE seat lane: derive (lane.mjs) -> POST /append.\n// Transport-thin: it carries; it never decides what to do about an event",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
