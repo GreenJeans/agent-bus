@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-bf86f3081b63",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01KuSiCvnQD8yEGPLGhQPktB",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f6294024-e2a6-4736-b625-f5f6cdad175f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /opt/homebrew/bin/python3",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv24-fix/agent-mesh && for py in /usr/bin/python3 /opt/homebrew/bin/python3; do $py -m unittest discover -s traceview/tests 2>&1 | grep -E \"^(FAIL|ERROR):|^Ran|^FAILED|^OK\"; done; cd .. && /opt/homebrew/bin/python3 -I scripts/exhibits.py agent-mesh agent-mesh/traceview/tests/fixtures/tv24 > evidence/exhibits-branch.txt && diff <(sed 's/  */ /g' evidence/exhibits-branch.txt) <(sed 's/  */ /g' evidence/exhibits-branch.txt) && grep round2 evidence/exhibits-branch.txt",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv24-fix/agent-mesh && for py in /usr/bin/python3 /opt/homebrew/bin/python3; do $py -m unittest discover -s traceview/tests 2>&1 | grep -E \"^(FAIL|ERROR):|^Ran|^FAILED|^OK\"; done; cd .. && /opt/homebrew/bin/python3 -I scripts/exhibits.py agent-mesh agent-mesh/traceview/tests/fixtures/tv24 > evidence/exhibits-branch.txt && diff <(sed 's/  */ /g' evidence/exhibits-branch.txt) <(sed 's/  */ /g' evidence/exhibits-branch.txt) && grep round2 evidence/exhibits-branch.txt",
+  "escalated_at": "2026-12-17T02:56:36.949Z",
+  "due": "2026-12-17T02:56:39.699Z",
+  "fired_at": "2026-12-17T02:56:39.700Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_01KuSiCvnQD8yEGPLGhQPktB (tool-confirmation) turn f6294024-e2a6-4736-b625-f5f6cdad175f. opened 2026-12-17T02:56:36.949Z (2s ago). why uncovered: path outside workdir: /opt/homebrew/bin/python3. exact gate text:\ncd ~/ahpd-spike/work/tv24-fix/agent-mesh && for py in /usr/bin/python3 /opt/homebrew/bin/python3; do $py -m unittest discover -s traceview/tests 2>&1 | grep -E \"^(FAIL|ERROR):|^Ran|^FAILED|^OK\"; done; cd .. && /opt/homebrew/bin/python3 -I scripts/exhibits.py agent-mesh agent-mesh/traceview/tests/fixtures/tv24 > evidence/exhibits-branch.txt && diff <(sed 's/  */ /g' evidence/exhibits-branch.txt) <(sed 's/  */ /g' evidence/exhibits-branch.txt) && grep round2 evidence/exhibits-branch.txt\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01KuSiCvnQD8yEGPLGhQPktB (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01KuSiCvnQD8yEGPLGhQPktB",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/177bed45-ba91-4648-86da-c0730b80e210"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01KuSiCvnQD8yEGPLGhQPktB"
+    }
+  ]
+}
