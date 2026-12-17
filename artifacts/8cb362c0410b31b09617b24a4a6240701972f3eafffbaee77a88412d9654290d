@@ -1,0 +1,14 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 gate toolu_012VTaAuTV4RpCzSzJAL4gft (tool-confirmation) turn 7ba0f533-dcb2-4682-bc16-edb7650eab65. opened 2026-12-17T10:16:41.461Z (1s ago). why uncovered: path outside workdir: /Users/tylermorita/ahpd-spike/work/convene-records. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/convene-records; python3 - <<'E'
+import json
+for r in ['obsleg','rubric']:
+    d=json.load(open(f'room-20261216-{r}-01/convene-record.json'))
+    print(r,list(d.keys()))
+    print(json.dumps(d.get('timing'),indent=0)[:2500])
+    print('turns',json.dumps(d['turns'])[:1500])
+    print('roster_events',json.dumps(d.get('roster_events'))[:800])
+    for k in ('outcome','closed_at','outcome_ref','outcome_corrections'):
+        print(k,json.dumps(d.get(k))[:600])
+E
+ls room-20261216-rubric-01 room-20261216-rubric-01/turns room-20261216-obsleg-01/seat-data/receipts/*
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 --gate toolu_012VTaAuTV4RpCzSzJAL4gft (keyed ticket)
