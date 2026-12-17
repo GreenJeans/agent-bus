@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-0e632b2dcb32",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_012Hqwu8mPMBKPPL8DB2BuVz",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bdc82845-9c51-4d67-b0b2-7be546f6549a"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/workspace/build-driver",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/workspace/build-driver && cat index.json; echo; python3 -I -c '\nimport json,sys\nd=json.load(open(\"runs/build-bf3057cd28601e4fdd8e8386/intake.json\"))\nprint(json.dumps({k:d.get(k) for k in [\"registry_name\",\"room\",\"workdir\",\"artifact\",\"done_condition\",\"repo\",\"branch\",\"base\",\"source_branch\",\"integration\",\"outcomes\"]},indent=1)[:2500])'; echo; python3 -I -c '\nimport json\nfor l in open(\"trace.jsonl\"):\n  e=json.loads(l); print(e.get(\"at\",\"\")[:19], e.get(\"event\") or e.get(\"kind\") or e.get(\"type\"), json.dumps({k:v for k,v in e.items() if k in (\"node\",\"result\",\"outcome\",\"effect\",\"kind\",\"decision\",\"reason\",\"status\")})[:160])' | head -70",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/workspace/build-driver && cat index.json; echo; python3 -I -c '\nimport json,sys\nd=json.load(open(\"runs/build-bf3057cd28601e4fdd8e8386/intake.json\"))\nprint(json.dumps({k:d.get(k) for k in [\"registry_name\",\"room\",\"workdir\",\"artifact\",\"done_condition\",\"repo\",\"branch\",\"base\",\"source_branch\",\"integration\",\"outcomes\"]},indent=1)[:2500])'; echo; python3 -I -c '\nimport json\nfor l in open(\"trace.jsonl\"):\n  e=json.loads(l); print(e.get(\"at\",\"\")[:19], e.get(\"event\") or e.get(\"kind\") or e.get(\"type\"), json.dumps({k:v for k,v in e.items() if k in (\"node\",\"result\",\"outcome\",\"effect\",\"kind\",\"decision\",\"reason\",\"status\")})[:160])' | head -70",
+  "escalated_at": "2026-12-16T23:54:06.015Z",
+  "due": "2026-12-16T23:54:07.872Z",
+  "fired_at": "2026-12-16T23:54:07.873Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 gate toolu_012Hqwu8mPMBKPPL8DB2BuVz (tool-confirmation) turn bdc82845-9c51-4d67-b0b2-7be546f6549a. opened 2026-12-16T23:54:06.015Z (1s ago). why uncovered: path outside workdir: ~/workspace/build-driver. exact gate text:\ncd ~/workspace/build-driver && cat index.json; echo; python3 -I -c '\nimport json,sys\nd=json.load(open(\"runs/build-bf3057cd28601e4fdd8e8386/intake.json\"))\nprint(json.dumps({k:d.get(k) for k in [\"registry_name\",\"room\",\"workdir\",\"artifact\",\"done_condition\",\"repo\",\"branch\",\"base\",\"source_branch\",\"integration\",\"outcomes\"]},indent=1)[:2500])'; echo; python3 -I -c '\nimport json\nfor l in open(\"trace.jsonl\"):\n  e=json.loads(l); print(e.get(\"at\",\"\")[:19], e.get(\"event\") or e.get(\"kind\") or e.get(\"type\"), json.dumps({k:v for k,v in e.items() if k in (\"node\",\"result\",\"outcome\",\"effect\",\"kind\",\"decision\",\"reason\",\"status\")})[:160])' | head -70\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_012Hqwu8mPMBKPPL8DB2BuVz (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_012Hqwu8mPMBKPPL8DB2BuVz",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_012Hqwu8mPMBKPPL8DB2BuVz"
+    }
+  ]
+}
