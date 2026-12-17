@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-025755bcf53a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01WRSiNV9no6p83w83wmLsic",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "66546774-3447-444a-a2e1-4e7b93ae43ce"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: open",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh/traceview/tests && python3 - <<'EOF'\np='test_tv27_dwell_labels.py'\ns=open(p).read()\na=s.index('    def test_closed_row_of_any_age')\nb=s.index('class TV27_3')\nnew='''    def test_closed_row_of_any_age_is_history_and_open_rows_are_unaffected(self):\n        # Closed rows carrying a dwell, at the screenshot's ages (21h53m, 12h54m) and a fresh one.\n        self.write_reg([])\n        doc = self.snap()\n        base = self.row(doc, LIVE)\n        self.assertEqual(base[\"state\"], \"WAITING-GATE\")\n        for name, dwell in ((\"closed-21h53m\", 21 * 3600 + 53 * 60), (\"closed-12h54m\", 12 * 3600 + 54 * 60),\n                            (\"closed-1m\", 60)):\n            doc[\"entities\"].append(dict(base, entity=name, state=\"CLOSED\", dwell_s=dwell,\n                                        state_since=\"2026-12-17T00:00:00Z\", ahp=None))\n        actionable, hist = self.dwell_html(skin.render_html(doc))\n        for n in (\"closed-21h53m\", \"closed-12h54m\", \"closed-1m\"):\n            self.assertNotIn(n, actionable)\n            self.assertIn(n, hist)\n        self.assertIn(\"21h53m\", hist)\n        # the open rows are unaffected: all four open gates stay in the actionable list\n        self.assertEqual(actionable.count(\"data-dwell-entry\"), 4)\n        self.assertNotIn(\"data-dwell-history\", actionable)\n\n\n'''\ns=s[:a]+new+s[b:]\nopen(p,'w').write(s)\nEOF\npython3 -m unittest test_tv27_dwell_labels 2>&1 | tail -20",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh/traceview/tests && python3 - <<'EOF'\np='test_tv27_dwell_labels.py'\ns=open(p).read()\na=s.index('    def test_closed_row_of_any_age')\nb=s.index('class TV27_3')\nnew='''    def test_closed_row_of_any_age_is_history_and_open_rows_are_unaffected(self):\n        # Closed rows carrying a dwell, at the screenshot's ages (21h53m, 12h54m) and a fresh one.\n        self.write_reg([])\n        doc = self.snap()\n        base = self.row(doc, LIVE)\n        self.assertEqual(base[\"state\"], \"WAITING-GATE\")\n        for name, dwell in ((\"closed-21h53m\", 21 * 3600 + 53 * 60), (\"closed-12h54m\", 12 * 3600 + 54 * 60),\n                            (\"closed-1m\", 60)):\n            doc[\"entities\"].append(dict(base, entity=name, state=\"CLOSED\", dwell_s=dwell,\n                                        state_since=\"2026-12-17T00:00:00Z\", ahp=None))\n        actionable, hist = self.dwell_html(skin.render_html(doc))\n        for n in (\"closed-21h53m\", \"closed-12h54m\", \"closed-1m\"):\n            self.assertNotIn(n, actionable)\n            self.assertIn(n, hist)\n        self.assertIn(\"21h53m\", hist)\n        # the open rows are unaffected: all four open gates stay in the actionable list\n        self.assertEqual(actionable.count(\"data-dwell-entry\"), 4)\n        self.assertNotIn(\"data-dwell-history\", actionable)\n\n\n'''\ns=s[:a]+new+s[b:]\nopen(p,'w').write(s)\nEOF\npython3 -m unittest test_tv27_dwell_labels 2>&1 | tail -20",
+  "escalated_at": "2026-12-17T16:45:56.386Z",
+  "due": "2026-12-17T16:45:59.368Z",
+  "fired_at": "2026-12-17T16:45:59.369Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 gate toolu_01WRSiNV9no6p83w83wmLsic (tool-confirmation) turn 66546774-3447-444a-a2e1-4e7b93ae43ce. opened 2026-12-17T16:45:56.386Z (2s ago). why uncovered: forbidden: open. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh/traceview/tests && python3 - <<'EOF'\np='test_tv27_dwell_labels.py'\ns=open(p).read()\na=s.index('    def test_closed_row_of_any_age')\nb=s.index('class TV27_3')\nnew='''    def test_closed_row_of_any_age_is_history_and_open_rows_are_unaffected(self):\n        # Closed rows carrying a dwell, at the screenshot's ages (21h53m, 12h54m) and a fresh one.\n        self.write_reg([])\n        doc = self.snap()\n        base = self.row(doc, LIVE)\n        self.assertEqual(base[\"state\"], \"WAITING-GATE\")\n        for name, dwell in ((\"closed-21h53m\", 21 * 3600 + 53 * 60), (\"closed-12h54m\", 12 * 3600 + 54 * 60),\n                            (\"closed-1m\", 60)):\n            doc[\"entities\"].append(dict(base, entity=name, state=\"CLOSED\", dwell_s=dwell,\n                                        state_since=\"2026-12-17T00:00:00Z\", ahp=None))\n        actionable, hist = self.dwell_html(skin.render_html(doc))\n        for n in (\"closed-21h53m\", \"closed-12h54m\", \"closed-1m\"):\n            self.assertNotIn(n, actionable)\n            self.assertIn(n, hist)\n        self.assertIn(\"21h53m\", hist)\n        # the open rows are unaffected: all four open gates stay in the actionable list\n        self.assertEqual(actionable.count(\"data-dwell-entry\"), 4)\n        self.assertNotIn(\"data-dwell-history\", actionable)\n\n\n'''\ns=s[:a]+new+s[b:]\nopen(p,'w').write(s)\nEOF\npython3 -m unittest test_tv27_dwell_labels 2>&1 | tail -20\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 --gate toolu_01WRSiNV9no6p83w83wmLsic (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01WRSiNV9no6p83w83wmLsic",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 --gate toolu_01WRSiNV9no6p83w83wmLsic"
+    }
+  ]
+}
