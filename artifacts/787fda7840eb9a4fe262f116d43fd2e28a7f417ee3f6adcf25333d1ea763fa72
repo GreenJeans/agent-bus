@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-ca8ee45e660e",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_011pJWnQyVECuNUgXTAcaEJh",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "485eb97c-34a3-4894-81ba-c1ef91d8b586"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "E=/Users/tylermorita/ahpd-spike/work/merge-lane-tv14/evidence; mv evidence/library-*.png evidence/render-*.png $E/ && git checkout -- evidence && git status --short; ls $E; python3 -c \"import json;d=json.load(open('$E/run-results.json'));print(d['stats'])\"",
+  "gate_text_truncated": false,
+  "command_shape": "E=/Users/tylermorita/ahpd-spike/work/merge-lane-tv14/evidence; mv evidence/library-*.png evidence/render-*.png $E/ && git checkout -- evidence && git status --short; ls $E; python3 -c \"import json;d=json.load(open('$E/run-results.json'));print(d['stats'])\"",
+  "escalated_at": "2026-12-16T23:01:00.798Z",
+  "due": "2026-12-16T23:01:02.667Z",
+  "fired_at": "2026-12-16T23:01:02.668Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_011pJWnQyVECuNUgXTAcaEJh (tool-confirmation) turn 485eb97c-34a3-4894-81ba-c1ef91d8b586. opened 2026-12-16T23:01:00.798Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\nE=/Users/tylermorita/ahpd-spike/work/merge-lane-tv14/evidence; mv evidence/library-*.png evidence/render-*.png $E/ && git checkout -- evidence && git status --short; ls $E; python3 -c \"import json;d=json.load(open('$E/run-results.json'));print(d['stats'])\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_011pJWnQyVECuNUgXTAcaEJh (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_011pJWnQyVECuNUgXTAcaEJh",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_011pJWnQyVECuNUgXTAcaEJh"
+    }
+  ]
+}
