@@ -1,0 +1,36 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_01AG6TWq5P2kRcWHxkZpQHgP (tool-confirmation) on ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2 turn c1346c76-059e-4856-bb60-90cd23dfe0e3. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-a03abded132c --by <hand>. command: set -e; P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0126-delta; cd $P\nfiles=$(LC_ALL=C ls -1 | grep -v -x -e SHA256SUMS.txt -e VERDICT-DELTA.md)\necho \"$files",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gx-a03abded132c",
+  "effect": "card",
+  "exception_type": "gate",
+  "escalated_at": "2026-12-17T09:21:57.713Z",
+  "due": "2026-12-17T09:51:57.713Z",
+  "fired_at": "2026-12-17T09:51:57.715Z",
+  "ack": null,
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2",
+    "turnId": "c1346c76-059e-4856-bb60-90cd23dfe0e3",
+    "gateId": "toolu_01AG6TWq5P2kRcWHxkZpQHgP",
+    "kind": "tool-confirmation"
+  },
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-a03abded132c --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2"
+    }
+  ]
+}
