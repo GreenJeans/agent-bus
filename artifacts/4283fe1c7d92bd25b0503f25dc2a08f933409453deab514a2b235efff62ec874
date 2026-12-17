@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-9d62afd0d79c",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95",
+    "turnId": "0a807307-fb37-4593-b505-6c3265e2e63c",
+    "gateId": "toolu_01USQU89wSy6X6NmHEVnG8D4",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='traceview/skin.py'; s=open(p).read()\nold='''        for n in s.get(\"notes\") or []:\n            notes.append(\"source %s: %s\" % (s[\"name\"], n))\n    if notes:\n        out.append('<section data-section=\"sources\" aria-labelledby=\"h-sources\"><h2 id=\"h-sources\">Sources</h2>'\n                   '<ul class=\"notes\">%s</ul></section>' % \"\".join(\"<li>%s</li>\" % _h(n) for n in notes))\n'''\nnew='''        for n in s.get(\"notes\") or []:\n            notes.append(\"source %s: %s\" % (s[\"name\"],",
+  "escalated_at": "2026-12-17T05:47:08.160Z",
+  "due": "2026-12-17T05:47:08.160Z",
+  "fired_at": "2026-12-17T05:47:08.306Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01USQU89wSy6X6NmHEVnG8D4 (tool-confirmation) on ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 turn 0a807307-fb37-4593-b505-6c3265e2e63c. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-9d62afd0d79c --by <hand>. command: python3 - <<'EOF'\np='traceview/skin.py'; s=open(p).read()\nold='''        for n in s.get(\"notes\") or []:\n            notes.append(\"source %s: %s\" % (s[\"name\"], n))\n    if notes:\n        out.append('<se",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
