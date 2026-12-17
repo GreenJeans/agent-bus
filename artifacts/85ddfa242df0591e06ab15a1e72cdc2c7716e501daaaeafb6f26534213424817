@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-ae4b48b3884a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01GizKfF36oN2vWLuAkQSrHC",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c611a153-15c5-4d2f-b84e-f17c61b16577"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: test[A-Za-z0-9_]*|^[[:space:]]*test\\(.*",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "P='^[[:space:]]+def test[A-Za-z0-9_]*|^[[:space:]]*test\\(.*'; for side in c5476d2 ae07a0b HEAD; do git grep -hE \"$P\" $side -- traceview/tests tools/traceview-e2e/tests | sed -E 's/^[[:space:]]*//' | sort > /tmp/tv18-$side.txt; echo \"$side: $(wc -l < /tmp/tv18-$side.txt) test defs\"; done; echo \"missing vs main: $(comm -23 /tmp/tv18-c5476d2.txt /tmp/tv18-HEAD.txt | wc -l)\"; echo \"missing vs branch: $(comm -23 /tmp/tv18-ae07a0b.txt /tmp/tv18-HEAD.txt | wc -l)\"; for side in c5476d2 ae07a0b HEAD; do echo \"$side asserts: $(git grep -hE 'assert|expect\\(' $side -- traceview/tests tools/traceview-e2e/tests | wc -l)\"; done",
+  "gate_text_truncated": false,
+  "command_shape": "P='^[[:space:]]+def test[A-Za-z0-9_]*|^[[:space:]]*test\\(.*'; for side in c5476d2 ae07a0b HEAD; do git grep -hE \"$P\" $side -- traceview/tests tools/traceview-e2e/tests | sed -E 's/^[[:space:]]*//' | sort > /tmp/tv18-$side.txt; echo \"$side: $(wc -l < /tmp/tv18-$side.txt) test defs\"; done; echo \"missing vs main: $(comm -23 /tmp/tv18-c5476d2.txt /tmp/tv18-HEAD.txt | wc -l)\"; echo \"missing vs branch: $(comm -23 /tmp/tv18-ae07a0b.txt /tmp/tv18-HEAD.txt | wc -l)\"; for side in c5476d2 ae07a0b HEAD; do echo \"$side asserts: $(git grep -hE 'assert|expect\\(' $side -- traceview/tests tools/traceview-e2e/tests | wc -l)\"; done",
+  "escalated_at": "2026-12-16T21:02:30.454Z",
+  "due": "2026-12-16T21:02:32.790Z",
+  "fired_at": "2026-12-16T21:02:32.791Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 gate toolu_01GizKfF36oN2vWLuAkQSrHC (tool-confirmation) turn c611a153-15c5-4d2f-b84e-f17c61b16577. opened 2026-12-16T21:02:30.454Z (2s ago). why uncovered: command not in envelope: test[A-Za-z0-9_]*|^[[:space:]]*test\\(.*. exact gate text:\nP='^[[:space:]]+def test[A-Za-z0-9_]*|^[[:space:]]*test\\(.*'; for side in c5476d2 ae07a0b HEAD; do git grep -hE \"$P\" $side -- traceview/tests tools/traceview-e2e/tests | sed -E 's/^[[:space:]]*//' | sort > /tmp/tv18-$side.txt; echo \"$side: $(wc -l < /tmp/tv18-$side.txt) test defs\"; done; echo \"missing vs main: $(comm -23 /tmp/tv18-c5476d2.txt /tmp/tv18-HEAD.txt | wc -l)\"; echo \"missing vs branch: $(comm -23 /tmp/tv18-ae07a0b.txt /tmp/tv18-HEAD.txt | wc -l)\"; for side in c5476d2 ae07a0b HEAD; do echo \"$side asserts: $(git grep -hE 'assert|expect\\(' $side -- traceview/tests tools/traceview-e2e/tests | wc -l)\"; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 --gate toolu_01GizKfF36oN2vWLuAkQSrHC (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01GizKfF36oN2vWLuAkQSrHC",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 --gate toolu_01GizKfF36oN2vWLuAkQSrHC"
+    }
+  ]
+}
