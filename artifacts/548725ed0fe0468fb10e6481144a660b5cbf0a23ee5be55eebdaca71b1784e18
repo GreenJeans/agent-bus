@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 gate toolu_01NiEff1YibWw6NDGnq3c3Pe (tool-confirmation) turn 87554d25-d4ef-4fe8-99fb-065e9ac4b0be. opened 2026-12-16T22:08:44.444Z (1s ago). why uncovered: command substitution. exact gate text:\ngit -c user.name=\"$(git log -1 --format=%an e313a17)\" -c user.email=\"$(git log -1 --format=%ae e313a17)\" commit -q -F - <<'EOF'\nMerge branch 'build/tv15-render' (F-TV-15 render build) onto main with the F-TV-18 Library\n\nConflict: traceview/cli.py. tv15 moved the HTML skin into traceview/skin.py;\nmain (F-TV-18) had added the Library render and its CSS to cli.py's skin.\nKept both: cli.py takes the branch's skin split plus main's library routes,\ntext line and imports (parse_qs, library); the Library render functions\n(_nr, _dated, _lib_*, _library_section, render_add_creator_page) moved to\nskin.py, CSS rules re-expressed on the skin's shade scale (no new hex).\n\nReconcile: the Library section now renders through\nskin.definitions_section (section.tier-definitions register). The helper\ngained optional count/lead/body keywords; with defaults its output is\nunchanged (Defined shapes, R31). No collector or model change.\n\nSemantic conflict: tv15's committed gate-contract-doc.json predates\nmain's additive `library` key, and embedded absolute paths of its author's\nclone (R32 failed in any other clone, pre-existing on 40cc7f9). Fixture\nregenerated with repo-relative paths (tv15_docs.portable); R32 compares\nthe same normalised form. New test LS9 pins the real Library section in\nthe definitions register.\n\nFloors on the merged tree: Python 230 OK, Playwright 77/0 console [],\nserver 2548/0/3, docs 426/0/5, tsc -b + eslint + e2e strict tsc clean.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log -1 --format='%H %P'; git status --short | wc -l\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 --gate toolu_01NiEff1YibWw6NDGnq3c3Pe (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-c580460d3977",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T22:08:44.444Z",
+  "due": "2026-12-16T22:08:46.253Z",
+  "fired_at": "2026-12-16T22:08:46.260Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01NiEff1YibWw6NDGnq3c3Pe",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "87554d25-d4ef-4fe8-99fb-065e9ac4b0be"
+  },
+  "question": "Answer this uncovered gate? toolu_01NiEff1YibWw6NDGnq3c3Pe",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 --gate toolu_01NiEff1YibWw6NDGnq3c3Pe"
+    }
+  ]
+}
