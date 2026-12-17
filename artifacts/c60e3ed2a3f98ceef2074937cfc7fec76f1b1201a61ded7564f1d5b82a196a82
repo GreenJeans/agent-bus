@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-c3ae1cabdda9",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_016ricWrnUChwpKDhtW77ncm",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: import",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "grep -n -E 'KEEL_NOW|^NOW|def snap|AH22|R29' traceview/tests/test_ahp_client.py traceview/tests/test_tv15_render.py | head; python3 - <<'EOF'\nimport sys; sys.path.insert(0,'traceview/tests'); sys.path.insert(0,'.')\nimport test_ahp_client as T\ndoc=T.snap(now=T.KEEL_NOW) if hasattr(T,'KEEL_NOW') else None\nfor r in doc['entities']:\n    if r['kind']=='agent':\n        print(r['entity'], r['state'], r['age_s'], r['stratum'])\n        for p in (r['ahp'] or {}).get('sessions',[]): print('   ', p['follow'], p['turn_state'], p['last_turn_age_s'], len(p['open_gates']))\nEOF",
+  "gate_text_truncated": false,
+  "command_shape": "grep -n -E 'KEEL_NOW|^NOW|def snap|AH22|R29' traceview/tests/test_ahp_client.py traceview/tests/test_tv15_render.py | head; python3 - <<'EOF'\nimport sys; sys.path.insert(0,'traceview/tests'); sys.path.insert(0,'.')\nimport test_ahp_client as T\ndoc=T.snap(now=T.KEEL_NOW) if hasattr(T,'KEEL_NOW') else None\nfor r in doc['entities']:\n    if r['kind']=='agent':\n        print(r['entity'], r['state'], r['age_s'], r['stratum'])\n        for p in (r['ahp'] or {}).get('sessions',[]): print('   ', p['follow'], p['turn_state'], p['last_turn_age_s'], len(p['open_gates']))\nEOF",
+  "escalated_at": "2026-12-16T23:07:24.797Z",
+  "due": "2026-12-16T23:07:28.276Z",
+  "fired_at": "2026-12-16T23:07:28.279Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_016ricWrnUChwpKDhtW77ncm (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T23:07:24.797Z (3s ago). why uncovered: command not in envelope: import. exact gate text:\ngrep -n -E 'KEEL_NOW|^NOW|def snap|AH22|R29' traceview/tests/test_ahp_client.py traceview/tests/test_tv15_render.py | head; python3 - <<'EOF'\nimport sys; sys.path.insert(0,'traceview/tests'); sys.path.insert(0,'.')\nimport test_ahp_client as T\ndoc=T.snap(now=T.KEEL_NOW) if hasattr(T,'KEEL_NOW') else None\nfor r in doc['entities']:\n    if r['kind']=='agent':\n        print(r['entity'], r['state'], r['age_s'], r['stratum'])\n        for p in (r['ahp'] or {}).get('sessions',[]): print('   ', p['follow'], p['turn_state'], p['last_turn_age_s'], len(p['open_gates']))\nEOF\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_016ricWrnUChwpKDhtW77ncm (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}

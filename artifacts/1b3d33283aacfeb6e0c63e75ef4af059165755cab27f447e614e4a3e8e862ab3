@@ -1,0 +1,11 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_016ricWrnUChwpKDhtW77ncm (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T23:07:24.797Z (3s ago). why uncovered: command not in envelope: import. exact gate text:
+grep -n -E 'KEEL_NOW|^NOW|def snap|AH22|R29' traceview/tests/test_ahp_client.py traceview/tests/test_tv15_render.py | head; python3 - <<'EOF'
+import sys; sys.path.insert(0,'traceview/tests'); sys.path.insert(0,'.')
+import test_ahp_client as T
+doc=T.snap(now=T.KEEL_NOW) if hasattr(T,'KEEL_NOW') else None
+for r in doc['entities']:
+    if r['kind']=='agent':
+        print(r['entity'], r['state'], r['age_s'], r['stratum'])
+        for p in (r['ahp'] or {}).get('sessions',[]): print('   ', p['follow'], p['turn_state'], p['last_turn_age_s'], len(p['open_gates']))
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_016ricWrnUChwpKDhtW77ncm (keyed ticket)
