@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-321d5b5b3178",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_015Mwd4dtL18VWV5ZMqCNVF1",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0a807307-fb37-4593-b505-6c3265e2e63c"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: curl",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/tv25-fix && mkdir -p evidence scripts && curl -sk --max-time 30 https://pve.tail2ad562.ts.net:8443/api/v1/entities -o evidence/live-entities.json; ls -la evidence; python3 -c \"\nimport json;d=json.load(open('evidence/live-entities.json'))\nprint(d['generated_at'])\nfor s in d['sources']:\n  for n in s.get('notes') or []: print(s['name'],'|',n)\nprint([ (e['entity'],e.get('source'),e.get('state')) for e in d['entities'] if e.get('kind')=='agent' and 'seat_host' in json.dumps(e.get('sources') or e.get('source'))])\n\"; ls ~/workspace/seat-registry.json ~/workspace/*/seat-registry.json 2>/dev/null",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/tv25-fix && mkdir -p evidence scripts && curl -sk --max-time 30 https://pve.tail2ad562.ts.net:8443/api/v1/entities -o evidence/live-entities.json; ls -la evidence; python3 -c \"\nimport json;d=json.load(open('evidence/live-entities.json'))\nprint(d['generated_at'])\nfor s in d['sources']:\n  for n in s.get('notes') or []: print(s['name'],'|',n)\nprint([ (e['entity'],e.get('source'),e.get('state')) for e in d['entities'] if e.get('kind')=='agent' and 'seat_host' in json.dumps(e.get('sources') or e.get('source'))])\n\"; ls ~/workspace/seat-registry.json ~/workspace/*/seat-registry.json 2>/dev/null",
+  "escalated_at": "2026-12-17T05:20:14.987Z",
+  "due": "2026-12-17T05:20:16.373Z",
+  "fired_at": "2026-12-17T05:20:16.375Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 gate toolu_015Mwd4dtL18VWV5ZMqCNVF1 (tool-confirmation) turn 0a807307-fb37-4593-b505-6c3265e2e63c. opened 2026-12-17T05:20:14.987Z (1s ago). why uncovered: forbidden: curl. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/tv25-fix && mkdir -p evidence scripts && curl -sk --max-time 30 https://pve.tail2ad562.ts.net:8443/api/v1/entities -o evidence/live-entities.json; ls -la evidence; python3 -c \"\nimport json;d=json.load(open('evidence/live-entities.json'))\nprint(d['generated_at'])\nfor s in d['sources']:\n  for n in s.get('notes') or []: print(s['name'],'|',n)\nprint([ (e['entity'],e.get('source'),e.get('state')) for e in d['entities'] if e.get('kind')=='agent' and 'seat_host' in json.dumps(e.get('sources') or e.get('source'))])\n\"; ls ~/workspace/seat-registry.json ~/workspace/*/seat-registry.json 2>/dev/null\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 --gate toolu_015Mwd4dtL18VWV5ZMqCNVF1 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_015Mwd4dtL18VWV5ZMqCNVF1",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 --gate toolu_015Mwd4dtL18VWV5ZMqCNVF1"
+    }
+  ]
+}
