@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-2cb3017218a6",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_017X9XG2cDp8pLreQZmKSkkb",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /ahpd-spike/work/b1b-follow/demo",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "D=~/ahpd-spike/work/b1b-follow/demo; S=~/ahpd-spike/work/b1b-follow/scratch; export PATH=/opt/homebrew/bin:$PATH; lsof -nP -iTCP:9292 -sTCP:LISTEN | tail -1; rm -f $D/block; nohup node $S/follow-proxy.mjs 9292 9192 $D/block $D/proxy.jsonl > $D/proxy.out 2>&1 & echo $! > $D/proxy.pid; sleep 1; cat $D/proxy.jsonl; cd ~/ahpd-spike/work/b1b-follow/cli && AHP_DEVTUNNEL_HOME=$D/state nohup node dist/cli.js attend --url ws://127.0.0.1:9292 --token-file ~/ahpd-spike/g0/token.txt --follow > $D/attend.log 2>&1 & echo $! > $D/attend.pid; sleep 4; cat $D/attend.log; cat $D/proxy.jsonl; cat $D/state/attend-heartbeat.json",
+  "gate_text_truncated": false,
+  "command_shape": "D=~/ahpd-spike/work/b1b-follow/demo; S=~/ahpd-spike/work/b1b-follow/scratch; export PATH=/opt/homebrew/bin:$PATH; lsof -nP -iTCP:9292 -sTCP:LISTEN | tail -1; rm -f $D/block; nohup node $S/follow-proxy.mjs 9292 9192 $D/block $D/proxy.jsonl > $D/proxy.out 2>&1 & echo $! > $D/proxy.pid; sleep 1; cat $D/proxy.jsonl; cd ~/ahpd-spike/work/b1b-follow/cli && AHP_DEVTUNNEL_HOME=$D/state nohup node dist/cli.js attend --url ws://127.0.0.1:9292 --token-file ~/ahpd-spike/g0/token.txt --follow > $D/attend.log 2>&1 & echo $! > $D/attend.pid; sleep 4; cat $D/attend.log; cat $D/proxy.jsonl; cat $D/state/attend-heartbeat.json",
+  "escalated_at": "2026-12-17T13:40:40.219Z",
+  "due": "2026-12-17T13:40:41.753Z",
+  "fired_at": "2026-12-17T13:40:41.756Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 gate toolu_017X9XG2cDp8pLreQZmKSkkb (tool-confirmation) turn f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4. opened 2026-12-17T13:40:40.219Z (1s ago). why uncovered: path outside workdir: /ahpd-spike/work/b1b-follow/demo. exact gate text:\nD=~/ahpd-spike/work/b1b-follow/demo; S=~/ahpd-spike/work/b1b-follow/scratch; export PATH=/opt/homebrew/bin:$PATH; lsof -nP -iTCP:9292 -sTCP:LISTEN | tail -1; rm -f $D/block; nohup node $S/follow-proxy.mjs 9292 9192 $D/block $D/proxy.jsonl > $D/proxy.out 2>&1 & echo $! > $D/proxy.pid; sleep 1; cat $D/proxy.jsonl; cd ~/ahpd-spike/work/b1b-follow/cli && AHP_DEVTUNNEL_HOME=$D/state nohup node dist/cli.js attend --url ws://127.0.0.1:9292 --token-file ~/ahpd-spike/g0/token.txt --follow > $D/attend.log 2>&1 & echo $! > $D/attend.pid; sleep 4; cat $D/attend.log; cat $D/proxy.jsonl; cat $D/state/attend-heartbeat.json\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 --gate toolu_017X9XG2cDp8pLreQZmKSkkb (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
