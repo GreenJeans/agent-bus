@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f gate toolu_01GB7cmwthoLGnos2PCbQbPH (tool-confirmation) turn c8ac9660-4a22-4908-a4ff-7d38705f3a67. opened 2026-12-17T03:00:32.933Z (3s ago). why uncovered: path outside workdir: /tmp/f28-v7.DS9Q/kit. exact gate text:\ncd /tmp/f28-v7.DS9Q/kit && export PYTHONDONTWRITEBYTECODE=1 PACK_BUILDER_TOOLS=/Users/tylermorita/ahpd-spike/work/kit-foundation/pack-builder/tools FOUNDATION7_DONE=/Users/tylermorita/ahpd-spike/work/kit-foundation/DONE.md && python3 -m unittest tests.test_foundation7_ledger.C13Ledger.test_base_matches_done 2>&1 | tail -3; git status --porcelain | wc -l\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f --gate toolu_01GB7cmwthoLGnos2PCbQbPH (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-143d10494d10",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T03:00:32.933Z",
+  "due": "2026-12-17T03:00:36.209Z",
+  "fired_at": "2026-12-17T03:00:36.213Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01GB7cmwthoLGnos2PCbQbPH",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c8ac9660-4a22-4908-a4ff-7d38705f3a67"
+  },
+  "question": "Answer this uncovered gate? toolu_01GB7cmwthoLGnos2PCbQbPH",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f --gate toolu_01GB7cmwthoLGnos2PCbQbPH"
+    }
+  ]
+}
