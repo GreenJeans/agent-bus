@@ -1,0 +1,10 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 gate toolu_01KJgBUrZmSxNNeZDSvDRfnP (tool-confirmation) turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. opened 2026-12-17T12:45:31.509Z (1s ago). why uncovered: command not in envelope: for. exact gate text:
+export PATH=/opt/homebrew/bin:$PATH; R=/Users/tylermorita/ahpd-spike/work/convene-records; for c in $(ls $R); do [ -f $R/$c/convene-record.json ] && shasum -a 256 $R/$c/convene-record.json; done > evidence/live-shas-before.txt; node --input-type=module -e "
+import { tripwireCheck, roomView } from '$PWD/agent-mesh/mcp-servers/agent-mesh/dist/room-tripwire.js';
+import fs from 'node:fs';
+const R='$R';
+for (const c of fs.readdirSync(R).sort()) { const v=roomView(R+'/'+c,c); if (v && v.live) console.log(JSON.stringify(v)); }
+const ev=tripwireCheck({recordsRoot:R, stateDir:'$PWD/evidence/tripwire-dryrun-state'});
+console.log('events', ev.length); for (const e of ev) console.log(JSON.stringify({corr:e.corr,event:e.event,last_motion_at:e.last_motion_at,idle_s:e.idle_s,owed:e.owed.length,detail:e.detail}));
+" | tee evidence/tripwire-dryrun.txt; for c in $(ls $R); do [ -f $R/$c/convene-record.json ] && shasum -a 256 $R/$c/convene-record.json; done | diff - evidence/live-shas-before.txt && echo live-records-untouched
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_01KJgBUrZmSxNNeZDSvDRfnP (keyed ticket)
