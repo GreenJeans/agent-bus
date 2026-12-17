@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-d6186d1c3dc3",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+    "turnId": "6b91f679-fe6e-4576-81e8-1dff0c6712cd",
+    "gateId": "toolu_01AXTusEmWfPQUkn74HHHoxw",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 -c \"\nimport json;d=json.load(open('/Users/tylermorita/ahpd-spike/work/merge-lane-vff/evidence/fixture-exercise.json'));print(json.dumps([s for s in d['steps'] if not s['ok']],indent=1))\"",
+  "escalated_at": "2026-12-16T22:38:29.790Z",
+  "due": "2026-12-16T22:38:29.790Z",
+  "fired_at": "2026-12-16T22:38:29.880Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01AXTusEmWfPQUkn74HHHoxw (tool-confirmation) on ahp-session:/799c7636-a648-4878-84a0-261f35857237 turn 6b91f679-fe6e-4576-81e8-1dff0c6712cd. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-d6186d1c3dc3 --by <hand>. command: python3 -c \"\nimport json;d=json.load(open('/Users/tylermorita/ahpd-spike/work/merge-lane-vff/evidence/fixture-exercise.json'));print(json.dumps([s for s in d['steps'] if not s['ok']],indent=1))\"",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
