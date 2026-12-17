@@ -1,0 +1,75 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01Nv6DYipoMqpfwt6hrn5dSY (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T23:12:42.554Z (2s ago). why uncovered: forbidden: gh. exact gate text:
+python3 - <<'EOF'
+import re
+def sub(p, a, b):
+    s=open(p).read(); assert s.count(a)==1,(p,a[:60]); s=s.replace(a,b); open(p,'w').write(s)
+
+T='traceview/tests/'
+# MD1
+sub(T+'test_model.py','''                                  "WAITING-GATE", "WAITING", "BLOCKED", "COMPILING", "WORKING", "ACTIVE",
+                                  "CONVENED", "IDLE", "CLOSED", "DARK"))''','''                                  "WAITING-GATE", "WAITING", "BLOCKED", "COMPILING", "WORKING", "OWED",
+                                  "ACTIVE", "CONVENED", "IDLE", "CLOSED", "DARK"))  # F-TV-22: OWED''')
+# CO12
+sub(T+'test_collectors.py','''    def test_CO12_pending_wake_reads_working(self):
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        with open(os.path.join(tmp, "s.json"), "w") as fh:
+            json.dump({"seat": "s1", "status": "running", "pendingWake": "s1-w0009",
+                       "lastTurnAt": "2026-12-15T02:29:00Z"}, fh)
+        r = F.rows_by(snap(F.config(seat_host={"paths": [os.path.join(tmp, "s.json")]})))["s1"]
+        self.assertEqual(r["state"], "WORKING")
+        self.assertIn("s1-w0009", r["state_detail"])
+        self.assertEqual(r["age_s"], 60)''','''    def test_CO12_pending_wake_reads_owed_and_a_running_status_outranks_it(self):
+        # F-TV-22 item 1 (pin update): a pending wake is OWED, never WORKING by
+        # itself; a run status that says running is its own WORKING claim.
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        with open(os.path.join(tmp, "s.json"), "w") as fh:
+            json.dump({"seat": "s1", "status": "running", "pendingWake": "s1-w0009",
+                       "lastTurnAt": "2026-12-15T02:29:00Z"}, fh)
+        r = F.rows_by(snap(F.config(seat_host={"paths": [os.path.join(tmp, "s.json")]})))["s1"]
+        self.assertEqual(r["state"], "WORKING")
+        self.assertEqual(r["state_detail"], "status running")
+        self.assertIn(("OWED", "wake s1-w0009 pending"), [(a["state"], a["detail"]) for a in r["also"]])
+        self.assertEqual(r["age_s"], 60)
+        with open(os.path.join(tmp, "s.json"), "w") as fh:
+            json.dump({"seat": "s1", "pendingWake": "s1-w0009", "lastTurnAt": "2026-12-15T02:29:00Z"}, fh)
+        r = F.rows_by(snap(F.config(seat_host={"paths": [os.path.join(tmp, "s.json")]})))["s1"]
+        self.assertEqual((r["state"], r["state_detail"]), ("OWED", "wake s1-w0009 pending"))''')
+# FR1
+sub(T+'test_skin_v11.py','''        self.assertEqual(seats["data_age_s"], 27000)
+        self.assertTrue(seats["stale"])
+        self.assertIn("avail.json content older than 15m", seats["stale_reason"])''','''        self.assertEqual(seats["data_age_s"], 27000)
+        # F-TV-22 item 4 (pin update): availability is written on change, so
+        # 7h30m of quiet is not stale: it reads quiet, with its age.
+        self.assertFalse(seats["stale"])
+        self.assertEqual((seats["freshness"], seats["expected_age_s"]), ("quiet", None))''')
+# FR2
+sub(T+'test_skin_v11.py','''    def test_FR2_stale_on_content_age_or_past_valid_until(self):
+        self._sessions(generated_at=model.iso(F.NOW - timedelta(seconds=api.STALE_AFTER_S)))''','''    def test_FR2_stale_on_content_age_or_past_valid_until(self):
+        # F-TV-22 item 4 (pin update): content goes stale only past the source's
+        # own expectation; sessions has none by default, so this pins the
+        # STALE_AFTER_S expectation set through config.
+        self.cfg["sources"]["sessions"]["expected_age_s"] = api.STALE_AFTER_S
+        self._sessions(generated_at=model.iso(F.NOW - timedelta(seconds=api.STALE_AFTER_S)))''')
+sub(T+'test_skin_v11.py','''        # Per-source threshold override.
+        self._sessions(generated_at=model.iso(F.NOW - timedelta(hours=2)))
+        self.cfg["sources"]["sessions"]["stale_after_s"] = 3 * 3600''','''        # Per-source threshold override (the older key still reads).
+        self._sessions(generated_at=model.iso(F.NOW - timedelta(hours=2)))
+        del self.cfg["sources"]["sessions"]["expected_age_s"]
+        self.cfg["sources"]["sessions"]["stale_after_s"] = 3 * 3600''')
+# FR4
+sub(T+'test_skin_v11.py','''            self.assertEqual(set(s) - old, {"data_at", "data_age_s", "stale", "files", "data_basis",
+                                            "valid_until", "stale_reason", "rejected", "notes"})''','''            self.assertEqual(set(s) - old, {"data_at", "data_age_s", "stale", "files", "data_basis",
+                                            "valid_until", "stale_reason", "rejected", "notes",
+                                            "expected_age_s", "freshness"})  # + F-TV-22 item 4''')
+# FR5
+sub(T+'test_skin_v11.py','''        self.assertRegex(line, r'data-source-age="seats" data-stale="true"[^>]*><span class="src">seats</span> '
+                               r'7h30m <span class="flag">STALE</span>')''','''        # F-TV-22 item 4 (pin update): quiet-but-current reads "quiet" + its age, not STALE.
+        self.assertRegex(line, r'data-source-age="seats" data-stale="false" data-freshness-class="quiet"[^>]*>'
+                               r'<span class="src">seats</span> 7h30m <span class="quiet" data-quiet>quiet</span></li>')''')
+# R4
+sub(T+'test_tv15_render.py','''        self.assertEqual(groups, ["gated", "rooms", "working", "held"])''','''        self.assertEqual(groups, ["gated", "rooms", "working", "owed", "held"])  # + F-TV-22 item 1''')
+EOF
+grep -n -A20 'def test_R7_each' traceview/tests/test_tv15_render.py | head -8
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01Nv6DYipoMqpfwt6hrn5dSY (keyed ticket)
