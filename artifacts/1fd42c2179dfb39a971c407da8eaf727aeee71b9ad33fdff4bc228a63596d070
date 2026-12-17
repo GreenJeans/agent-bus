@@ -1,0 +1,50 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 gate toolu_01CZ9e5s9TCDs6xPx8ntAZtq (tool-confirmation) turn 0a807307-fb37-4593-b505-6c3265e2e63c. opened 2026-12-17T07:54:02.262Z (1s ago). why uncovered: forbidden: gh. exact gate text:
+mkdir -p /Users/tylermorita/ahpd-spike/work/tv25-fix/scripts && cat > /Users/tylermorita/ahpd-spike/work/tv25-fix/scripts/render_live.py <<'EOF'
+"""Render a live Trace View entities payload with a given checkout's skin.
+
+usage: render_live.py <repo> <payload.json> <out.html> [--rederive-seat-host]
+
+--rederive-seat-host: the payload was produced by the deployed (pre-F-TV-25)
+collector, whose seat_host block carries one note per archived seat. The raw
+registry is VM-only, so the registry's per-seat states are read back from the
+payload itself: archived ids from the deployed collector's own notes (it
+writes one exactly when a record's state == "archived"), active ids from the
+entity rows whose existence basis is "seat registry record" (state from the
+existence detail "registry state X"). That reconstructed registry is run
+through THIS checkout's _seat_registry_observations, and its Report replaces
+the seat_host block's notes/archived. Entity rows are left as served.
+"""
+import copy, json, re, sys
+
+repo, payload, out = sys.argv[1:4]
+rederive = "--rederive-seat-host" in sys.argv
+sys.path.insert(0, repo)
+from traceview import cli, collectors  # noqa: E402
+
+doc = json.load(open(payload))
+if rederive:
+    sh = next(s for s in doc["sources"] if s["name"] == "seat_host")
+    note_re = re.compile(r"^seat (\S+) is archived in (\S+): not listed$")
+    seats, kept = [], []
+    for n in sh.get("notes") or []:
+        m = note_re.match(n)
+        if m:
+            seats.append({"id": m.group(1), "state": "archived"})
+        else:
+            kept.append(n)
+    for r in doc["entities"]:
+        ex = r.get("existence") or {}
+        if r.get("kind") == "agent" and ex.get("basis") == "seat registry record":
+            m = re.match(r"registry state (\S+),", ex.get("detail") or "")
+            seats.append({"id": r["entity"], "state": m.group(1) if m else "active"})
+    rep = collectors.Report("seat_host", True)
+    path = (sh.get("paths") or ["seat-registry.json"])[0]
+    obs, _ = collectors._seat_registry_observations({"kind": "seat-registry/0", "seats": seats}, path, {}, rep)
+    sh["notes"] = kept + rep.d["notes"]
+    sh["archived"] = rep.d["archived"]
+    sys.stderr.write("rederived: %d records in, %d observations, %d archived\n" % (
+        len(seats), len(obs), len(rep.d["archived"])))
+open(out, "w").write(cli.render_html(doc))
+EOF
+cd /Users/tylermorita/ahpd-spike/work/tv25-fix && cp ../tv24-fix/evidence/live-entities-before.json evidence/live-entities-0156Z.json && mv evidence/live-entities.json evidence/live-entities-0543Z.json && for t in 0156Z 0543Z; do /usr/bin/python3 scripts/render_live.py base-fdb539b evidence/live-entities-$t.json evidence/page-base-$t.html; /usr/bin/python3 scripts/render_live.py agent-mesh evidence/live-entities-$t.json evidence/page-branch-$t.html --rederive-seat-host; done; ls -la evidence
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 --gate toolu_01CZ9e5s9TCDs6xPx8ntAZtq (keyed ticket)
