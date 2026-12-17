@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-67434e6730b3",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01EMBvVfmnZbSPYnTxAryjTv",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: sh -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:/usr/local/bin:$PATH; E=../evidence/item4\nsnap(){ echo \"## $1 $(date -u +%FT%TZ)\"; for b in alpha beta; do echo \"-- $b\"; wc -l ../xdg/ahpd/bots/$b/logs/*.jsonl; ls ../xdg/ahpd/bots/$b/private/; done; docker exec ahpd-computer-3b70188b sh -c 'ls -la /ahpd/claude/projects/*/'; docker exec ahpd-computer-d222949c sh -c 'ls -la /ahpd/claude/projects/*/'; }\nsnap before > $E-snap.txt 2>&1\n(node say.mjs tyler ahp-session:/24b43632-51b1-47fe-b0c8-17aa09ee8493 'Run this Bash command and paste its raw output: sleep 45; echo MIDPASS-DONE $(date -u +%T)' 300 > $E-alpha-midpass.out 2>&1 &)\nsleep 8; date -u +%FT%TZ > $E-posts.txt\nnode gsay.mjs peer ahp-session:/cb5889ec-7c5e-4981-bf60-4bbb90cf06c9 - 'PEER-CONTENT-8812: this is peer text that must not reach any blind seat' >> $E-posts.txt 2>&1\nsleep 2; node gsay.mjs tyler ahp-session:/cb5889ec-7c5e-4981-bf60-4bbb90cf06c9 alpha '@alpha and @beta please report the word PINEAPPLE back here' 60 >> $E-posts.txt 2>&1\ncat $E-posts.txt; sleep 40; cat $E-alpha-midpass.out | sed -n '/### end/,/### tools/p'; snap after >> $E-snap.txt 2>&1; cat $E-snap.txt",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:/usr/local/bin:$PATH; E=../evidence/item4\nsnap(){ echo \"## $1 $(date -u +%FT%TZ)\"; for b in alpha beta; do echo \"-- $b\"; wc -l ../xdg/ahpd/bots/$b/logs/*.jsonl; ls ../xdg/ahpd/bots/$b/private/; done; docker exec ahpd-computer-3b70188b sh -c 'ls -la /ahpd/claude/projects/*/'; docker exec ahpd-computer-d222949c sh -c 'ls -la /ahpd/claude/projects/*/'; }\nsnap before > $E-snap.txt 2>&1\n(node say.mjs tyler ahp-session:/24b43632-51b1-47fe-b0c8-17aa09ee8493 'Run this Bash command and paste its raw output: sleep 45; echo MIDPASS-DONE $(date -u +%T)' 300 > $E-alpha-midpass.out 2>&1 &)\nsleep 8; date -u +%FT%TZ > $E-posts.txt\nnode gsay.mjs peer ahp-session:/cb5889ec-7c5e-4981-bf60-4bbb90cf06c9 - 'PEER-CONTENT-8812: this is peer text that must not reach any blind seat' >> $E-posts.txt 2>&1\nsleep 2; node gsay.mjs tyler ahp-session:/cb5889ec-7c5e-4981-bf60-4bbb90cf06c9 alpha '@alpha and @beta please report the word PINEAPPLE back here' 60 >> $E-posts.txt 2>&1\ncat $E-posts.txt; sleep 40; cat $E-alpha-midpass.out | sed -n '/### end/,/### tools/p'; snap after >> $E-snap.txt 2>&1; cat $E-snap.txt",
+  "escalated_at": "2026-12-16T23:15:53.278Z",
+  "due": "2026-12-16T23:15:59.521Z",
+  "fired_at": "2026-12-16T23:15:59.522Z",
+  "age_s": 6,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01EMBvVfmnZbSPYnTxAryjTv (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T23:15:53.278Z (6s ago). why uncovered: forbidden: sh -c. exact gate text:\ncd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:/usr/local/bin:$PATH; E=../evidence/item4\nsnap(){ echo \"## $1 $(date -u +%FT%TZ)\"; for b in alpha beta; do echo \"-- $b\"; wc -l ../xdg/ahpd/bots/$b/logs/*.jsonl; ls ../xdg/ahpd/bots/$b/private/; done; docker exec ahpd-computer-3b70188b sh -c 'ls -la /ahpd/claude/projects/*/'; docker exec ahpd-computer-d222949c sh -c 'ls -la /ahpd/claude/projects/*/'; }\nsnap before > $E-snap.txt 2>&1\n(node say.mjs tyler ahp-session:/24b43632-51b1-47fe-b0c8-17aa09ee8493 'Run this Bash command and paste its raw output: sleep 45; echo MIDPASS-DONE $(date -u +%T)' 300 > $E-alpha-midpass.out 2>&1 &)\nsleep 8; date -u +%FT%TZ > $E-posts.txt\nnode gsay.mjs peer ahp-session:/cb5889ec-7c5e-4981-bf60-4bbb90cf06c9 - 'PEER-CONTENT-8812: this is peer text that must not reach any blind seat' >> $E-posts.txt 2>&1\nsleep 2; node gsay.mjs tyler ahp-session:/cb5889ec-7c5e-4981-bf60-4bbb90cf06c9 alpha '@alpha and @beta please report the word PINEAPPLE back here' 60 >> $E-posts.txt 2>&1\ncat $E-posts.txt; sleep 40; cat $E-alpha-midpass.out | sed -n '/### end/,/### tools/p'; snap after >> $E-snap.txt 2>&1; cat $E-snap.txt\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01EMBvVfmnZbSPYnTxAryjTv (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
