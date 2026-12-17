@@ -1,0 +1,13 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b gate toolu_01CMxF5RYG1kpwZC226WanF2 (tool-confirmation) turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. opened 2026-12-17T16:08:43.403Z (2s ago). why uncovered: exec path outside workdir: /usr/bin/python3. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/repo/traceview && /usr/bin/python3 - <<'EOF'
+import re
+p='sitting.py'; s=open(p).read()
+s=s.replace('''        out.append("  %s  [%s]%s" % (s["seat"], ", ".join(x.upper() for x in s["roles"]) or "no role",
+                                    "  note-taker" if s.get("note_taker") else ""))''','''        out.append("  %s  [%s]" % (s["seat"], ", ".join(x.upper() for x in s["roles"]) or "no role"))''')
+s=s.replace('''            out.append("    %-26s %-26s d %s  s +%s  l %s  turn %s  gate %s%s" % (
+                _clip(x["turn_id"], 26), _clip(x["seat"], 26),''','''            out.append("    %-30s %-25s d %s  s +%s  l %s  turn %s  gate %s%s" % (
+                _clip(x["turn_id"], 30), _clip(x["seat"], 25),''')
+open(p,'w').write(s)
+EOF
+grep -n '"  %s  \[%s\]"\|%-30s %-25s' sitting.py; cat tests/tv_fixtures.py | head -30
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01CMxF5RYG1kpwZC226WanF2 (keyed ticket)
