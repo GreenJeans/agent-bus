@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-8c9b75d0afab",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01BJs2eud9PCcfpxm18Wxugi",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4fa41a8-655a-4d1a-9b97-1a4d5e835719"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "F=\"$HOME/Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl\"; python3 -I -c \"\nimport json,sys,collections\nc=collections.Counter();te=None\nfor ln in open(sys.argv[1]):\n  o=json.loads(ln); c[(o['type'],o['classification'],o['how'])]+=1\n  if o['type']=='turn_ended' and te is None: te=o\nfor k,v in sorted(c.items(),key=str): print(v,k)\nprint(json.dumps(te)[:1200])\n\" \"$F\"; cd ~/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work && grep -l \"RUBRIC-V1-VERIFY.md\" *.jsonl | head; grep -l \"room-20261216-rubric-01\" *.jsonl | head -20",
+  "gate_text_truncated": false,
+  "command_shape": "F=\"$HOME/Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl\"; python3 -I -c \"\nimport json,sys,collections\nc=collections.Counter();te=None\nfor ln in open(sys.argv[1]):\n  o=json.loads(ln); c[(o['type'],o['classification'],o['how'])]+=1\n  if o['type']=='turn_ended' and te is None: te=o\nfor k,v in sorted(c.items(),key=str): print(v,k)\nprint(json.dumps(te)[:1200])\n\" \"$F\"; cd ~/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work && grep -l \"RUBRIC-V1-VERIFY.md\" *.jsonl | head; grep -l \"room-20261216-rubric-01\" *.jsonl | head -20",
+  "escalated_at": "2026-12-16T21:19:09.437Z",
+  "due": "2026-12-16T21:19:11.115Z",
+  "fired_at": "2026-12-16T21:19:11.118Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 gate toolu_01BJs2eud9PCcfpxm18Wxugi (tool-confirmation) turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. opened 2026-12-16T21:19:09.437Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work. exact gate text:\nF=\"$HOME/Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl\"; python3 -I -c \"\nimport json,sys,collections\nc=collections.Counter();te=None\nfor ln in open(sys.argv[1]):\n  o=json.loads(ln); c[(o['type'],o['classification'],o['how'])]+=1\n  if o['type']=='turn_ended' and te is None: te=o\nfor k,v in sorted(c.items(),key=str): print(v,k)\nprint(json.dumps(te)[:1200])\n\" \"$F\"; cd ~/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work && grep -l \"RUBRIC-V1-VERIFY.md\" *.jsonl | head; grep -l \"room-20261216-rubric-01\" *.jsonl | head -20\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 --gate toolu_01BJs2eud9PCcfpxm18Wxugi (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
