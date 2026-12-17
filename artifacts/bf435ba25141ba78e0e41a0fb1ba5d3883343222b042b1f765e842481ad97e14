@@ -1,0 +1,23 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 gate toolu_0137pVFJJJMAbKzQZmkT2Rgx (tool-confirmation) turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. opened 2026-12-17T12:20:25.792Z (1s ago). why uncovered: command substitution. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/room-budget2/agent-mesh && git add -A mcp-servers/agent-mesh && git -c commit.gpgsign=false commit -q -F - <<'EOF'
+Room budget: computed deadline at convening + 10-minute no-motion tripwire
+
+Tyler's ruling 2026-12-16 22:06 PT, mechanics layer only.
+
+- src/room-budget.ts: median/p90 of every completed turn's dispatched->landed
+  across the records root, computed at run time (type-7 percentiles);
+  deadline = convened_at + turns x (p90 + 60) x 2; low-n under 5 samples.
+- room-instantiate: writes the room-budget/0 block into the convene record at
+  convening (turns from the convening spec, or --turns for a spec-less room;
+  neither: manual class, stats only).
+- room-cli: --turns on plan/instantiate; read-only `budget` verb.
+- src/room-tripwire.ts + room-advance: after every pass, a live room owing a
+  turn with no motion for > 600 s appends one `fired` line to
+  <state-dir>/room-tripwire.jsonl per episode; re-arms on motion. Writes only
+  its own log/state.
+- tests/room-budget.test.mjs RB-1..RB-6; RI-10 / RA-4 key lists gain `budget`.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+EOF
+git log --oneline -2; git rev-parse HEAD
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_0137pVFJJJMAbKzQZmkT2Rgx (keyed ticket)
