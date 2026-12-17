@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-19ef87fa5e77",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+    "turnId": "2c976643-cd82-4d30-b817-7e055127f866",
+    "gateId": "toolu_015wxZwv36dwuh4E4NoBps6M",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && cat > tools/event-feed/receiver/s1-pulls.mjs <<'EOF'\n#!/usr/bin/env node\n// S1-1 evidence: scripted cursor pulls against a receiver staged from a feed of record.\n//   node s1-pulls.mjs <feed.jsonl>      (stages a fresh temp state dir; never touches the input)\nimport fs from \"node:fs\";\nimport os from \"node:os\";\nimport path from \"node:path\";\nimport { start } from \"./server.mjs\";\n\nconst file = process.argv[2];\nif (!file) { console.error(\"usage: s1-pulls.mjs <f",
+  "escalated_at": "2026-12-17T16:21:09.306Z",
+  "due": "2026-12-17T16:26:09.306Z",
+  "fired_at": "2026-12-17T16:26:09.308Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_015wxZwv36dwuh4E4NoBps6M (tool-confirmation) on ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 turn 2c976643-cd82-4d30-b817-7e055127f866. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-19ef87fa5e77 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH && cat > tools/event-feed/receiver/s1-pulls.mjs <<'EOF'\n#!/usr/bin/env node\n// S1-1 evidence: scripted cursor pulls against a receiver staged from a feed of record.",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
