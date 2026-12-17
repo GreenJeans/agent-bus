@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-7394a0dab5b1",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01HtmJGEjLZg11kBF11J2jik",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "9cff936b-340b-4820-a8bf-39556e37a796"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/seats/wren-keel/repos/shared-knowledge",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/seats/wren-keel/repos/shared-knowledge && git remote -v; git config --get core.sshCommand; ls /Users/tylermorita/repos/shared-register | head; ls -la /data/OpenBot/Shared 2>&1 | head -3",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/seats/wren-keel/repos/shared-knowledge && git remote -v; git config --get core.sshCommand; ls /Users/tylermorita/repos/shared-register | head; ls -la /data/OpenBot/Shared 2>&1 | head -3",
+  "escalated_at": "2026-12-17T05:48:13.781Z",
+  "due": "2026-12-17T05:48:15.666Z",
+  "fired_at": "2026-12-17T05:48:15.668Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b gate toolu_01HtmJGEjLZg11kBF11J2jik (tool-confirmation) turn 9cff936b-340b-4820-a8bf-39556e37a796. opened 2026-12-17T05:48:13.781Z (1s ago). why uncovered: path outside workdir: /Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/seats/wren-keel/repos/shared-knowledge. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/seats/wren-keel/repos/shared-knowledge && git remote -v; git config --get core.sshCommand; ls /Users/tylermorita/repos/shared-register | head; ls -la /data/OpenBot/Shared 2>&1 | head -3\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b --gate toolu_01HtmJGEjLZg11kBF11J2jik (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01HtmJGEjLZg11kBF11J2jik",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b --gate toolu_01HtmJGEjLZg11kBF11J2jik"
+    }
+  ]
+}
