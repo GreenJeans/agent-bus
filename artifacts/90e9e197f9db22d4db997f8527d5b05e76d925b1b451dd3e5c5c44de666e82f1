@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-479397a85496",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+    "turnId": "e4fa41a8-655a-4d1a-9b97-1a4d5e835719",
+    "gateId": "toolu_012jMF4ShbxyuTXht2H8mpHn",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "F=\"$HOME/Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl\"; ls -la \"$F\"; wc -l \"$F\"; head -c 1500 \"$F\"; echo; python3 -I -c \"\nimport json,sys,collections\nc=collections.Counter(); n=0\nfor ln in open(sys.argv[1]):\n  try:o=json.loads(ln)\n  except: continue\n  ts=o.get('at') or o.get('ts') or o.get('timestamp') or ''\n  if '2026-12-16' in str(ts): c[(o.get('event') or o.get('type') or o.get('kind'))]+=1\nprint(c)\n\" \"$F\"",
+  "escalated_at": "2026-12-16T21:18:27.220Z",
+  "due": "2026-12-16T21:18:27.220Z",
+  "fired_at": "2026-12-16T21:18:27.299Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_012jMF4ShbxyuTXht2H8mpHn (tool-confirmation) on ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-479397a85496 --by <hand>. command: F=\"$HOME/Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl\"; ls -la \"$F\"; wc -l \"$F\"; head -c 1500 \"$F\"; echo; python3 -I -c \"\nimport json,sys,collections\nc=collections.Counter(); n=0\nfo",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
