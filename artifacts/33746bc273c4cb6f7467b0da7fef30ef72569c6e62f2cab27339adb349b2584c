@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-d47953f8b389",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+    "turnId": "66546774-3447-444a-a2e1-4e7b93ae43ce",
+    "gateId": "toolu_016sCSJn1Zb3sJQRt5k3rp2s",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh && cat > traceview/tests/test_tv27_dwell_labels.py <<'EOF'\n\"\"\"F-TV-27: WAITING-GATE is gated on current disposition; dwell splits actionable from closed.\n\nTV27-1  a session with a gate event in the panel cache AND a stood-down disposition renders\n        history (CLOSED, basis stood-down), never WAITING-GATE; the same session without the\n        disposition renders WAITING-GATE\nTV27-2  closed-state rows (any age) are in the history stratu",
+  "escalated_at": "2026-12-17T16:32:15.362Z",
+  "due": "2026-12-17T16:37:15.362Z",
+  "fired_at": "2026-12-17T16:37:15.363Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_016sCSJn1Zb3sJQRt5k3rp2s (tool-confirmation) on ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 turn 66546774-3447-444a-a2e1-4e7b93ae43ce. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-d47953f8b389 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh && cat > traceview/tests/test_tv27_dwell_labels.py <<'EOF'\n\"\"\"F-TV-27: WAITING-GATE is gated on current disposition; dwell splits actionable f",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
