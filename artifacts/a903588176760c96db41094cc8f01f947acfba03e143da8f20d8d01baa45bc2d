@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-0fd50addded6",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+    "turnId": "cf1cd9ae-0726-4449-86f4-39dd90e16b60",
+    "gateId": "toolu_01MeecDyqC2eUFBdA84Ja1KT",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='gate-router/README.md'\ns=open(p).read()\nold='''## The ladder\n'''\nnew='''## Coverage join (B4, D-0047)\n\n`build_registry.py` (stdlib, ships beside `gate_router.py`; copy both when installing) joins the build registry to\nthe gate path so coverage can be checked mechanically: did every gate a build raised belong to that build, and was\nevery answer in-class.\n\n- **Schema.** Every registration (`<build>.json` in the build registry) declares two fields:\n  - `gate_inventory`: the gat",
+  "escalated_at": "2026-12-17T07:51:25.480Z",
+  "due": "2026-12-17T07:51:25.480Z",
+  "fired_at": "2026-12-17T07:51:25.634Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01MeecDyqC2eUFBdA84Ja1KT (tool-confirmation) on ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-0fd50addded6 --by <hand>. command: python3 - <<'EOF'\np='gate-router/README.md'\ns=open(p).read()\nold='''## The ladder\n'''\nnew='''## Coverage join (B4, D-0047)\n\n`build_registry.py` (stdlib, ships beside `gate_router.py`; copy both when i",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
