@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 gate toolu_01XbX6dx2EUAC98USecpxPMf (tool-confirmation) turn bdc82845-9c51-4d67-b0b2-7be546f6549a. opened 2026-12-17T00:05:46.482Z (1s ago). why uncovered: command substitution. exact gate text:\nps -axo pid,ppid,command | awk '$1==83844||$1==83856{print}'; pp=$(ps -o ppid= -p 83844 2>/dev/null); [ -n \"$pp\" ] && ps -o pid,ppid,command -p $pp | cut -c1-300; grep -rln \"build-driver/answer.json\" ~/ahpd-spike/*.sh ~/ahpd-spike/work/helpers ~/workspace/gate-router ~/ahpd-spike/work/gate_loop.py 2>/dev/null | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_01XbX6dx2EUAC98USecpxPMf (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-3acc56876e59",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T00:05:46.482Z",
+  "due": "2026-12-17T00:05:48.167Z",
+  "fired_at": "2026-12-17T00:05:48.169Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01XbX6dx2EUAC98USecpxPMf",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bdc82845-9c51-4d67-b0b2-7be546f6549a"
+  },
+  "question": "Answer this uncovered gate? toolu_01XbX6dx2EUAC98USecpxPMf",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_01XbX6dx2EUAC98USecpxPMf"
+    }
+  ]
+}
