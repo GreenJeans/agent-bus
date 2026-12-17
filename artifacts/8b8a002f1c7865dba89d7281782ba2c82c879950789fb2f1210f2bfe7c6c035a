@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-8cb29cadd71a",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/0055e27a-47ed-4fe7-a25e-262c1eee7ab9",
+    "turnId": "cc994757-e18c-4841-afcf-cdb7f76d37fa",
+    "gateId": "toolu_01FTCtYuzMf9hRyKAh4CeCDc",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "mkdir -p /Users/tylermorita/ahpd-spike/work/d0102-breaker/agent-mesh/lanes/breaker/{bin,tests} && cd /Users/tylermorita/ahpd-spike/work/d0102-breaker/agent-mesh/lanes/breaker && cat > registry.json <<'EOF'\n{\n  \"kind\": \"ahp-write-breaker-registry/0\",\n  \"threshold\": 3,\n  \"default_owner\": \"milton\",\n  \"default_escalation\": \"tyler\",\n  \"dependencies\": {\n    \"shared-knowledge-git\": {\n      \"description\": \"git pushes to the shared-knowledge repository\",\n      \"owner\": \"milton\", \"escalation\": \"tyler\", \"r",
+  "escalated_at": "2026-12-17T10:32:44.159Z",
+  "due": "2026-12-17T10:32:44.159Z",
+  "fired_at": "2026-12-17T10:32:44.332Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01FTCtYuzMf9hRyKAh4CeCDc (tool-confirmation) on ahp-session:/0055e27a-47ed-4fe7-a25e-262c1eee7ab9 turn cc994757-e18c-4841-afcf-cdb7f76d37fa. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-8cb29cadd71a --by <hand>. command: mkdir -p /Users/tylermorita/ahpd-spike/work/d0102-breaker/agent-mesh/lanes/breaker/{bin,tests} && cd /Users/tylermorita/ahpd-spike/work/d0102-breaker/agent-mesh/lanes/breaker && cat > registry.json <<",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
