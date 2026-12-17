@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-f251ddf6e8e6",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_013bFWu6GsERN9xAP6xNpZoH",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6b91f679-fe6e-4576-81e8-1dff0c6712cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "git worktree: only list is read-only",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; cd /Users/tylermorita/ahpd-spike/work/merge-lane-vff/agent-mesh && git worktree add -q ../branch-head f625c34 && cd ../branch-head && (cd mcp-servers/agent-mesh && npm ci --silent) >/dev/null 2>&1 && npm run test:docs > ../logs/branch-head-docs.log 2>&1; echo docs $?; npm run test:server > ../logs/branch-head-server.log 2>&1; echo server $?",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; cd /Users/tylermorita/ahpd-spike/work/merge-lane-vff/agent-mesh && git worktree add -q ../branch-head f625c34 && cd ../branch-head && (cd mcp-servers/agent-mesh && npm ci --silent) >/dev/null 2>&1 && npm run test:docs > ../logs/branch-head-docs.log 2>&1; echo docs $?; npm run test:server > ../logs/branch-head-server.log 2>&1; echo server $?",
+  "escalated_at": "2026-12-16T22:28:33.441Z",
+  "due": "2026-12-16T22:28:36.391Z",
+  "fired_at": "2026-12-16T22:28:36.392Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/799c7636-a648-4878-84a0-261f35857237 gate toolu_013bFWu6GsERN9xAP6xNpZoH (tool-confirmation) turn 6b91f679-fe6e-4576-81e8-1dff0c6712cd. opened 2026-12-16T22:28:33.441Z (2s ago). why uncovered: git worktree: only list is read-only. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; cd /Users/tylermorita/ahpd-spike/work/merge-lane-vff/agent-mesh && git worktree add -q ../branch-head f625c34 && cd ../branch-head && (cd mcp-servers/agent-mesh && npm ci --silent) >/dev/null 2>&1 && npm run test:docs > ../logs/branch-head-docs.log 2>&1; echo docs $?; npm run test:server > ../logs/branch-head-server.log 2>&1; echo server $?\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/799c7636-a648-4878-84a0-261f35857237 --gate toolu_013bFWu6GsERN9xAP6xNpZoH (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
