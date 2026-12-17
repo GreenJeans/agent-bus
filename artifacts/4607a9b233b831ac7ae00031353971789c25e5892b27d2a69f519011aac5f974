@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-e20150e4449d",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f",
+    "gateId": "toolu_01PfMxBfLD9MbshZGDSTr7hq",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/g0; env | grep -o '^CLAUDE_CODE_OAUTH_TOKEN=' ; ls src/ahpd; ls src/ahpd/docs 2>/dev/null | head -50; ls node_modules/@ahpd/computer node_modules/@ahpd/computer/dist | head -60; wc -l node_modules/@ahpd/computer/README.md",
+  "escalated_at": "2026-12-16T21:03:55.410Z",
+  "due": "2026-12-16T21:03:55.410Z",
+  "fired_at": "2026-12-16T21:03:55.522Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01PfMxBfLD9MbshZGDSTr7hq (tool-confirmation) on ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-e20150e4449d --by <hand>. command: cd ~/ahpd-spike/g0; env | grep -o '^CLAUDE_CODE_OAUTH_TOKEN=' ; ls src/ahpd; ls src/ahpd/docs 2>/dev/null | head -50; ls node_modules/@ahpd/computer node_modules/@ahpd/computer/dist | head -60; wc -l ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
