@@ -1,0 +1,12 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01CRQxukdzLdR6GdFRZfwtSd (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T22:00:37.568Z (2s ago). why uncovered: command substitution. exact gate text:
+cd ~/ahpd-spike/g1; python3 - <<'EOF'
+import json
+p='xdg/ahpd/config.json'; c=json.load(open(p))
+for pl in c['plugins']:
+    if isinstance(pl,dict) and pl['name'].endswith('computer'):
+        pl['options']['profiles']['seat']['agents']=['claude']
+        pl['options']['profiles']['scratch']['agents']=['claude']
+json.dump(c,open(p,'w'),indent=2)
+EOF
+grep -n agents xdg/ahpd/config.json; kill $(lsof -t -nP -iTCP:9193 -sTCP:LISTEN); sleep 3; lsof -nP -iTCP:9193 -sTCP:LISTEN || echo stopped
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01CRQxukdzLdR6GdFRZfwtSd (keyed ticket)

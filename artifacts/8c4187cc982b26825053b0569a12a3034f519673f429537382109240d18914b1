@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-76ad33d9749c",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01CRQxukdzLdR6GdFRZfwtSd",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g1; python3 - <<'EOF'\nimport json\np='xdg/ahpd/config.json'; c=json.load(open(p))\nfor pl in c['plugins']:\n    if isinstance(pl,dict) and pl['name'].endswith('computer'):\n        pl['options']['profiles']['seat']['agents']=['claude']\n        pl['options']['profiles']['scratch']['agents']=['claude']\njson.dump(c,open(p,'w'),indent=2)\nEOF\ngrep -n agents xdg/ahpd/config.json; kill $(lsof -t -nP -iTCP:9193 -sTCP:LISTEN); sleep 3; lsof -nP -iTCP:9193 -sTCP:LISTEN || echo stopped",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g1; python3 - <<'EOF'\nimport json\np='xdg/ahpd/config.json'; c=json.load(open(p))\nfor pl in c['plugins']:\n    if isinstance(pl,dict) and pl['name'].endswith('computer'):\n        pl['options']['profiles']['seat']['agents']=['claude']\n        pl['options']['profiles']['scratch']['agents']=['claude']\njson.dump(c,open(p,'w'),indent=2)\nEOF\ngrep -n agents xdg/ahpd/config.json; kill $(lsof -t -nP -iTCP:9193 -sTCP:LISTEN); sleep 3; lsof -nP -iTCP:9193 -sTCP:LISTEN || echo stopped",
+  "escalated_at": "2026-12-16T22:00:37.568Z",
+  "due": "2026-12-16T22:00:40.428Z",
+  "fired_at": "2026-12-16T22:00:40.430Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01CRQxukdzLdR6GdFRZfwtSd (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T22:00:37.568Z (2s ago). why uncovered: command substitution. exact gate text:\ncd ~/ahpd-spike/g1; python3 - <<'EOF'\nimport json\np='xdg/ahpd/config.json'; c=json.load(open(p))\nfor pl in c['plugins']:\n    if isinstance(pl,dict) and pl['name'].endswith('computer'):\n        pl['options']['profiles']['seat']['agents']=['claude']\n        pl['options']['profiles']['scratch']['agents']=['claude']\njson.dump(c,open(p,'w'),indent=2)\nEOF\ngrep -n agents xdg/ahpd/config.json; kill $(lsof -t -nP -iTCP:9193 -sTCP:LISTEN); sleep 3; lsof -nP -iTCP:9193 -sTCP:LISTEN || echo stopped\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01CRQxukdzLdR6GdFRZfwtSd (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
