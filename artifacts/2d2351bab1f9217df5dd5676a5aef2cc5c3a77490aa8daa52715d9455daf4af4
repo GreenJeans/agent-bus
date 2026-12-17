@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-a9581eed27ee",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_012RHzVqrQQRQYpXowAiunsC",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b648c02e-4cfd-49af-8bbd-29239ce57b8b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: def",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\np='tests/room-budget.test.mjs'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert s.count(a)==1, a\n    s=s.replace(a,b)\nrep(\"\"\"  assert.equal(collectTurnSamples(root, { asOf: new Date(T0 + 45_000) }).samples.length, 4); // a.t0..t3 landed by +40 s; c landed +1000 s\"\"\",\n\"\"\"  // by T0 + 1500 s only a.t0 (+10 s), b.t0 (+60 s) and c.t0 (+1000 s) had landed (later rows dispatch an hour apart; legacy lands +2000 s)\n  assert.deepEqual(collectTurnSamples(root, { asOf: new Date(T0 + 1500_000) }).samples.map((x) => x.secs).sort((a, b) => a - b), [10, 60, 1000]);\"\"\")\nrep(\"\"\"  assert.deepEqual([o.out.budget.n, o.out.budget.p90_s, o.out.budget.budget_s, o.out.budget.deadline], [b.n, b.p90_s, b.budget_s, b.deadline].map((x, i) => (i === 0 ? st.n + 0 + (o.out.budget.n - st.n) : x)));\"\"\",\n\"\"\"  // as of the same instant, the room's own opening turns (landed after it) are not yet history: the same numbers\n  assert.deepEqual([o.out.budget.n, o.out.budget.p90_s, o.out.budget.budget_s, o.out.budget.deadline], [b.n, b.p90_s, b.budget_s, b.deadline]);\"\"\")\nopen(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH; node --test tests/room-budget.test.mjs 2>&1 | grep -vE '^\\s+at ' | tail -60",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\np='tests/room-budget.test.mjs'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert s.count(a)==1, a\n    s=s.replace(a,b)\nrep(\"\"\"  assert.equal(collectTurnSamples(root, { asOf: new Date(T0 + 45_000) }).samples.length, 4); // a.t0..t3 landed by +40 s; c landed +1000 s\"\"\",\n\"\"\"  // by T0 + 1500 s only a.t0 (+10 s), b.t0 (+60 s) and c.t0 (+1000 s) had landed (later rows dispatch an hour apart; legacy lands +2000 s)\n  assert.deepEqual(collectTurnSamples(root, { asOf: new Date(T0 + 1500_000) }).samples.map((x) => x.secs).sort((a, b) => a - b), [10, 60, 1000]);\"\"\")\nrep(\"\"\"  assert.deepEqual([o.out.budget.n, o.out.budget.p90_s, o.out.budget.budget_s, o.out.budget.deadline], [b.n, b.p90_s, b.budget_s, b.deadline].map((x, i) => (i === 0 ? st.n + 0 + (o.out.budget.n - st.n) : x)));\"\"\",\n\"\"\"  // as of the same instant, the room's own opening turns (landed after it) are not yet history: the same numbers\n  assert.deepEqual([o.out.budget.n, o.out.budget.p90_s, o.out.budget.budget_s, o.out.budget.deadline], [b.n, b.p90_s, b.budget_s, b.deadline]);\"\"\")\nopen(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH; node --test tests/room-budget.test.mjs 2>&1 | grep -vE '^\\s+at ' | tail -60",
+  "escalated_at": "2026-12-17T10:37:56.606Z",
+  "due": "2026-12-17T10:37:58.279Z",
+  "fired_at": "2026-12-17T10:37:58.280Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 gate toolu_012RHzVqrQQRQYpXowAiunsC (tool-confirmation) turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. opened 2026-12-17T10:37:56.606Z (1s ago). why uncovered: command not in envelope: def. exact gate text:\npython3 - <<'EOF'\np='tests/room-budget.test.mjs'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert s.count(a)==1, a\n    s=s.replace(a,b)\nrep(\"\"\"  assert.equal(collectTurnSamples(root, { asOf: new Date(T0 + 45_000) }).samples.length, 4); // a.t0..t3 landed by +40 s; c landed +1000 s\"\"\",\n\"\"\"  // by T0 + 1500 s only a.t0 (+10 s), b.t0 (+60 s) and c.t0 (+1000 s) had landed (later rows dispatch an hour apart; legacy lands +2000 s)\n  assert.deepEqual(collectTurnSamples(root, { asOf: new Date(T0 + 1500_000) }).samples.map((x) => x.secs).sort((a, b) => a - b), [10, 60, 1000]);\"\"\")\nrep(\"\"\"  assert.deepEqual([o.out.budget.n, o.out.budget.p90_s, o.out.budget.budget_s, o.out.budget.deadline], [b.n, b.p90_s, b.budget_s, b.deadline].map((x, i) => (i === 0 ? st.n + 0 + (o.out.budget.n - st.n) : x)));\"\"\",\n\"\"\"  // as of the same instant, the room's own opening turns (landed after it) are not yet history: the same numbers\n  assert.deepEqual([o.out.budget.n, o.out.budget.p90_s, o.out.budget.budget_s, o.out.budget.deadline], [b.n, b.p90_s, b.budget_s, b.deadline]);\"\"\")\nopen(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH; node --test tests/room-budget.test.mjs 2>&1 | grep -vE '^\\s+at ' | tail -60\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_012RHzVqrQQRQYpXowAiunsC (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
