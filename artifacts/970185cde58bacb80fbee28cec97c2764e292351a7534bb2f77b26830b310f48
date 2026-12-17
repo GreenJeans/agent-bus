@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-906627ab61e2",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/0055e27a-47ed-4fe7-a25e-262c1eee7ab9",
+    "turnId": "cc994757-e18c-4841-afcf-cdb7f76d37fa",
+    "gateId": "toolu_01DxpZ5p69okxgEjg6pUqu3P",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && COPYFILE_DISABLE=1 timeout 580 npm test > /tmp/d0102-npm-test.log 2>&1; echo exit $?; grep -E \"^# (tests|pass|fail|skipped)|\u2139 (tests|pass|fail)\" /tmp/d0102-npm-test.log",
+  "escalated_at": "2026-12-17T11:38:22.556Z",
+  "due": "2026-12-17T11:43:22.556Z",
+  "fired_at": "2026-12-17T11:43:22.558Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01DxpZ5p69okxgEjg6pUqu3P (tool-confirmation) on ahp-session:/0055e27a-47ed-4fe7-a25e-262c1eee7ab9 turn cc994757-e18c-4841-afcf-cdb7f76d37fa. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-906627ab61e2 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH && COPYFILE_DISABLE=1 timeout 580 npm test > /tmp/d0102-npm-test.log 2>&1; echo exit $?; grep -E \"^# (tests|pass|fail|skipped)|\u2139 (tests|pass|fail)\" /tmp/d0102-npm-t",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
