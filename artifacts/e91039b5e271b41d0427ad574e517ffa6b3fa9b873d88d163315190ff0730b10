@@ -1,0 +1,361 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/0055e27a-47ed-4fe7-a25e-262c1eee7ab9 gate toolu_01FTCtYuzMf9hRyKAh4CeCDc (tool-confirmation) turn cc994757-e18c-4841-afcf-cdb7f76d37fa. opened 2026-12-17T10:32:44.159Z (1s ago). why uncovered: forbidden: git push. exact gate text [TRUNCATED by the answer leg]:
+mkdir -p /Users/tylermorita/ahpd-spike/work/d0102-breaker/agent-mesh/lanes/breaker/{bin,tests} && cd /Users/tylermorita/ahpd-spike/work/d0102-breaker/agent-mesh/lanes/breaker && cat > registry.json <<'EOF'
+{
+  "kind": "ahp-write-breaker-registry/0",
+  "threshold": 3,
+  "default_owner": "milton",
+  "default_escalation": "tyler",
+  "dependencies": {
+    "shared-knowledge-git": {
+      "description": "git pushes to the shared-knowledge repository",
+      "owner": "milton", "escalation": "tyler", "room": "owning-room:shared-knowledge",
+      "lanes": ["release-watch-push"],
+      "lifecycle": "live"
+    },
+    "linear-projection": {
+      "description": "Linear API writes (issue/comment projection of board state)",
+      "owner": "milton", "escalation": "tyler", "room": "owning-room:linear-projection",
+      "lanes": ["linear-projection"],
+      "lifecycle": "live"
+    },
+    "shared-staging-vm110": {
+      "description": "Shared staging via VM 110. VM 110 is POWERED OFF (as of 2026-12-17): the lane has no live dependency. Registered so the state file records it; it is never probed or written by this module.",
+      "owner": "milton", "escalation": "tyler", "room": "owning-room:shared-staging",
+      "lanes": [],
+      "lifecycle": "powered-off"
+    },
+    "matrix-posts": {
+      "description": "Matrix room posts (bus outbox collection and direct posts)",
+      "owner": "milton", "escalation": "tyler", "room": "owning-room:matrix",
+      "lanes": [],
+      "lifecycle": "live"
+    },
+    "registrar-writes": {
+      "description": "Registrar writes (endorsements, bindings, attestations)",
+      "owner": "milton", "escalation": "tyler", "room": "owning-room:registrar",
+      "lanes": [],
+      "lifecycle": "live"
+    },
+    "fixture-dependency": {
+      "description": "Fixture only: used by the acceptance test; never a production write path.",
+      "owner": "milton", "escalation": "tyler", "room": "owning-room:fixture",
+      "lanes": ["fixture"],
+      "lifecycle": "fixture"
+    }
+  }
+}
+EOF
+cat > write_breaker.py <<'EOF'
+"""Write-lane circuit breaker (D-0102): per-dependency consecutive-failure counting that flips a dependency to
+stop-writing at N (default 3) consecutive write failures.
+
+stop-writing is the MIDDLE setting, not a pause: reads, drafts and compiles continue; only writes to the flipped
+dependency are refused locally (WriteRefused, citing the breaker). Re-enable happens only two ways, never on a
+timer: a clean canary write (canary()) or a human flip (human_flip()).
+
+State file: JSON, one entry per dependency, readable by the coordinator board. Path: $AGENT_MESH_BREAKER_STATE,
+else ~/.agent-mesh/breaker/state.json. Stdlib only; python >= 3.9.
+"""
+from __future__ import annotations
+
+import fcntl
+import json
+import os
+import subprocess
+import tempfile
+import time
+import urllib.request
+
+STATE_KIND = "ahp-write-breaker-state/0"
+REGISTRY_KIND = "ahp-write-breaker-registry/0"
+CLOSED = "closed"            # writes allowed
+STOP_WRITING = "stop-writing"
+DEFAULT_REGISTRY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "registry.json")
+MAX_NOTIFICATIONS = 50
+ENV_STATE = "AGENT_MESH_BREAKER_STATE"
+ENV_NOTIFY_CMD = "AGENT_MESH_BREAKER_NOTIFY_CMD"   # JSON argv list; the event JSON goes on stdin
+ENV_NOTIFY_NTFY = "AGENT_MESH_BREAKER_NTFY_URL"    # POSTs the event text
+
+
+class BreakerError(Exception):
+    pass
+
+
+class UnknownDependency(BreakerError):
+    pass
+
+
+class WriteRefused(BreakerError):
+    """Raised locally, before any downstream call, when the dependency's breaker is at stop-writing."""
+
+    def __init__(self, dependency, entry):
+        self.dependency = dependency
+        self.entry = dict(entry)
+        super().__init__("write refused locally: circuit breaker for '%s' is %s since %s (%s); "
+                         "re-enable only by a clean canary or a human flip (owner %s, escalation %s)" % (
+                             dependency, entry["state"], entry.get("last_flip_time"), entry.get("reason"),
+                             entry.get("owner"), entry.get("escalation")))
+
+
+def default_state_path():
+    return os.environ.get(ENV_STATE) or os.path.expanduser("~/.agent-mesh/breaker/state.json")
+
+
+def load_registry(path=None):
+    with open(path or DEFAULT_REGISTRY) as f:
+        reg = json.load(f)
+    if reg.get("kind") != REGISTRY_KIND:
+        raise BreakerError("registry kind must be %s" % REGISTRY_KIND)
+    return reg
+
+
+def _iso(t):
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))
+
+
+class Breaker:
+    def __init__(self, registry=None, state_path=None, clock=None, notify_cmd=None, ntfy_url=None):
+        self.registry = registry if isinstance(registry, dict) else load_registry(registry)
+        self.threshold = int(self.registry.get("threshold", 3))
+        self.state_path = state_path or default_state_path()
+        self.clock = clock or time.time
+        if notify_cmd is None and os.environ.get(ENV_NOTIFY_CMD):
+            notify_cmd = json.loads(os.environ[ENV_NOTIFY_CMD])
+        self.notify_cmd = notify_cmd
+        self.ntfy_url = ntfy_url if ntfy_url is not None else os.environ.get(ENV_NOTIFY_NTFY)
+
+    # ---------------------------------------------------------------- state io (locked read-modify-write)
+    def _dep(self, name):
+        d = self.registry["dependencies"].get(name)
+        if d is None:
+            raise UnknownDependency("no dependency '%s' in the breaker registry (unknown dependencies fail closed)" % name)
+        return d
+
+    def _fresh_entry(self, name):
+        d = self._dep(name)
+        return {"state": CLOSED, "consecutive_failures": 0, "last_flip_time": None, "reason": None,
+                "owner": d.get("owner", self.registry.get("default_owner")),
+                "escalation": d.get("escalation", self.registry.get("default_escalation")),
+                "room": d.get("room"), "lifecycle": d.get("lifecycle"), "lanes": d.get("lanes", [])}
+
+    def _mutate(self, fn):
+        os.makedirs(os.path.dirname(self.state_path) or ".", exist_ok=True)
+        with open(self.state_path + ".lock", "a") as lk:
+            fcntl.flock(lk, fcntl.LOCK_EX)
+            try:
+                st = self._read()
+                out = fn(st)
+                st["updated"] = _iso(self.clock())
+                fd, tmp = tempfile.mkstemp(prefix=".tmp-", dir=os.path.dirname(self.state_path) or ".")
+                with os.fdopen(fd, "w") as f:
+                    json.dump(st, f, indent=1, sort_keys=True)
+                os.replace(tmp, self.state_path)
+                return out
+            finally:
+                fcntl.flock(lk, fcntl.LOCK_UN)
+
+    def _read(self):
+        try:
+            with open(self.state_path) as f:
+                st = json.load(f)
+        except FileNotFoundError:
+            st = {}
+        st.setdefault("kind", STATE_KIND)
+        st["threshold"] = self.threshold
+        st.setdefault("dependencies", {})
+        st.setdefault("notifications", [])
+        for name in self.registry["dependencies"]:
+            if name not in st["dependencies"]:
+                st["dependencies"][name] = self._fresh_entry(name)
+        return st
+
+    def state(self):
+        """Read-only snapshot (never creates the state file)."""
+        return self._read()
+
+    def entry(self, dependency):
+        self._dep(dependency)
+        return self._read()["dependencies"][dependency]
+
+    # ---------------------------------------------------------------- notify (recorded emit + command + ntfy)
+    def _notify(self, st, event):
+        """Recorded emit: appended to the state file's `notifications` (always), then delivered to the configured
+        command (event JSON on stdin) and ntfy URL when set. A delivery fault is recorded, never raised."""
+        rec = dict(event, delivered=[], delivery_errors=[])
+        text = "%s: %s -> %s (%s). Owner %s, escalation %s, room %s." % (
+            event["event"], event["dependency"], event["state"], event.get("reason"),
+            event["owner"], event["escalation"], event.get("room"))
+        rec["text"] = text
+        if self.notify_cmd:
+            try:
+                r = subprocess.run(list(self.notify_cmd), input=json.dumps(rec), text=True, capture_output=True, timeout=30)
+                (rec["delivered"] if r.returncode == 0 else rec["delivery_errors"]).append(
+                    "command" if r.returncode == 0 else "command exited %s" % r.returncode)
+            except Exception as e:  # noqa: BLE001
+                rec["delivery_errors"].append("command: %s" % e)
+        if self.ntfy_url:
+            try:
+                req = urllib.request.Request(self.ntfy_url, data=text.encode(), method="POST")
+                req.add_header("Title", "Write breaker: %s %s" % (event["dependency"], event["state"]))
+                req.add_header("Priority", "4")
+                req.add_header("Tags", "breaker")
+                with urllib.request.urlopen(req, timeout=15):
+                    pass
+                rec["delivered"].append("ntfy")
+            except Exception as e:  # noqa: BLE001
+                rec["delivery_errors"].append("ntfy: %s" % e)
+        st["notifications"] = (st["notifications"] + [rec])[-MAX_NOTIFICATIONS:]
+
+    def _event(self, name, e, kind, by=None):
+        return {"event": kind, "dependency": name, "state": e["state"], "reason": e["reason"],
+                "time": e["last_flip_time"], "owner": e["owner"], "escalation": e["escalation"],
+                "room": e.get("room"), "by": by}
+
+    # ---------------------------------------------------------------- the API
+    def check(self, dependency):
+        """Call before a write. Raises WriteRefused (locally, nothing sent downstream) at stop-writing."""
+        e = self.entry(dependency)
+        if e["state"] == STOP_WRITING:
+            raise WriteRefused(dependency, e)
+        return e
+
+    def allowed(self, dependency):
+        try:
+            self.check(dependency)
+            return True
+        except WriteRefused:
+            return False
+
+    def record_success(self, dependency):
+        """A successful ordinary write resets the consecutive count. It never re-enables a flipped dependency."""
+        def f(st):
+            e = st["dependencies"][dependency]
+            if e["state"] == CLOSED:
+                e["consecutive_failures"] = 0
+            return dict(e)
+        self._dep(dependency)
+        return self._mutate(f)
+
+    def record_failure(self, dependency, reason):
+        """Count one failed write; at N consecutive, flip to stop-writing and notify. Returns the entry."""
+        self._dep(dependency)
+
+        def f(st):
+            e = st["dependencies"][dependency]
+            e["last_failure_time"] = _iso(self.clock())
+            e["last_failure"] = str(reason)[:300]
+            if e["state"] == STOP_WRITING:
+                return dict(e)
+            e["consecutive_failures"] += 1
+            if e["consecutive_failures"] >= self.threshold:
+                e["state"] = STOP_WRITING
+                e["last_flip_time"] = _iso(self.clock())
+                e["reason"] = "%d consecutive write failures; last: %s" % (e["consecutive_failures"], str(reason)[:200])
+                self._notify(st, self._event(dependency, e, "flip-to-stop-writing"))
+            return dict(e)
+        return self._mutate(f)
+
+    def guarded_write(self, dependency, write_fn, *args, **kw):
+        """check -> write_fn -> count. An exception from write_fn counts as one failure and is re-raised."""
+        self.check(dependency)
+        try:
+            out = write_fn(*args, **kw)
+        except Exception as ex:
+            self.record_failure(dependency, "%s: %s" % (type(ex).__name__, ex))
+            raise
+        self.record_success(dependency)
+        return out
+
+    def canary(self, dependency, canary_fn):
+        """Re-enable path 1: run a canary write (small, idempotent, harmless) against the dependency. Clean ->
+        back to closed with the count reset and a notification; failure -> stays at stop-writing, recorded."""
+        self._dep(dependency)
+        try:
+            canary_fn()
+            ok, why = True, None
+        except Exception as ex:  # noqa: BLE001
+            ok, why = False, "%s: %s" % (type(ex).__name__, ex)
+
+        def f(st):
+            e = st["dependencies"][dependency]
+            e["last_canary_time"] = _iso(self.clock())
+            e["last_canary"] = "clean" if ok else "failed: %s" % why[:200]
+            if ok and e["state"] == STOP_WRITING:
+                e.update(state=CLOSED, consecutive_failures=0, last_flip_time=_iso(self.clock()), reason="clean canary write")
+                self._notify(st, self._event(dependency, e, "re-enabled", by="canary"))
+            elif ok:
+                e["consecutive_failures"] = 0
+            return dict(e)
+        return self._mutate(f)
+
+    def human_flip(self, dependency, to, who, note=""):
+        """Re-enable path 2 (or manual stop): a named human sets the state. `to` is 'closed' or 'stop-writing'."""
+        if to not in (CLOSED, STOP_WRITING):
+            raise BreakerError("to must be %r or %r" % (CLOSED, STOP_WRITING))
+        if not who:
+            raise BreakerError("a human flip must name who")
+        self._dep(dependency)
+
+        def f(st):
+            e = st["dependencies"][dependency]
+            if e["state"] != to:
+                e.update(state=to, last_flip_time=_iso(self.clock()), reason="human flip by %s: %s" % (who, note or "no note"))
+                self._notify(st, self._event(dependency, e, "human-flip", by=who))
+            e["consecutive_failures"] = 0
+            return dict(e)
+        return self._mutate(f)
+
+
+def guard(dependency, breaker=None):
+    """Decorator for a lane's write function: refuses locally at stop-writing, counts failures."""
+    def deco(fn):
+        def wrapped(*a, **kw):
+            return (breaker or Breaker()).guarded_write(dependency, fn, *a, **kw)
+        wrapped.__name__ = fn.__name__
+        return wrapped
+    return deco
+EOF
+cat > bin/breaker <<'EOF'
+#!/usr/bin/env python3
+"""breaker status | check <dep> | record-failure <dep> <reason> | record-success <dep> | flip <dep> <closed|stop-writing> --who NAME [--note T]
+
+`check` exits 0 when writes are allowed and 3 when refused (stdout cites the breaker): a non-Python lane gates a
+write with `breaker check <dep> || exit`, then reports the outcome with record-success / record-failure.
+Re-enable by canary is a library call (Breaker.canary) because the canary write is lane-specific."""
+import argparse, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import write_breaker as wb
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="breaker")
+    p.add_argument("--state"); p.add_argument("--registry")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("status")
+    for c in ("check", "record-success"):
+        sub.add_parser(c).add_argument("dep")
+    s = sub.add_parser("record-failure"); s.add_argument("dep"); s.add_argument("reason")
+    s = sub.add_parser("flip"); s.add_argument("dep"); s.add_argument("to"); s.add_argument("--who", required=True); s.add_argument("--note", default="")
+    a = p.parse_args(argv)
+    b = wb.Breaker(registry=a.registry, state_path=a.state)
+    try:
+        if a.cmd == "status":
+            print(json.dumps(b.state(), indent=1, sort_keys=True))
+        elif a.cmd == "check":
+            b.check(a.dep); print("ok: writes allowed for %s" % a.dep)
+        elif a.cmd == "record-success":
+            print(json.dumps(b.record_success(a.dep)))
+        elif a.cmd == "record-failure":
+            print(json.dumps(b.record_failure(a.dep, a.reason)))
+        elif a.cmd == "flip":
+            print(json.dumps(b.human_flip(a.dep, a.to, a.who, a.note)))
+    except wb.WriteRefused as e:
+        print(str(e)); return 3
+    except wb.BreakerError as e:
+        print("error: %s" % e, file=sys.stderr); return 2
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())
+EOF
+chmod +x bin/break
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/0055e27a-47ed-4fe7-a25e-262c1eee7ab9 --gate toolu_01FTCtYuzMf9hRyKAh4CeCDc (keyed ticket)
