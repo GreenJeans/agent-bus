@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-8468564a8a93",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+    "turnId": "e4fa41a8-655a-4d1a-9b97-1a4d5e835719",
+    "gateId": "toolu_01W5PZ6hMpbacLAcr8ZwcELX",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/turn-timing && python3 - <<'EOF'\np='CONVENING-1-TIMING-BASELINE.md'; s=open(p).read()\na=\"\"\"    - The turn then sat **45m42.3s** on one more gate inside its window: a cosmetic `sed` opened at 18:20:36.744Z, still open when the turn completed. The transcript shows it declined at 19:06:03.763Z, and the feed has it `gate_died` at 19:06:19.056Z (`wait_ms` 2742312).\n    - The verdict was final 46 minutes before the turn landed.\"\"\"\nassert s.count(a)==1\ns=s.replace(a,\"\"\"    - The tu",
+  "escalated_at": "2026-12-16T22:03:47.909Z",
+  "due": "2026-12-16T22:03:47.909Z",
+  "fired_at": "2026-12-16T22:03:47.997Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01W5PZ6hMpbacLAcr8ZwcELX (tool-confirmation) on ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-8468564a8a93 --by <hand>. command: cd ~/ahpd-spike/work/turn-timing && python3 - <<'EOF'\np='CONVENING-1-TIMING-BASELINE.md'; s=open(p).read()\na=\"\"\"    - The turn then sat **45m42.3s** on one more gate inside its window: a cosmetic `sed",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
