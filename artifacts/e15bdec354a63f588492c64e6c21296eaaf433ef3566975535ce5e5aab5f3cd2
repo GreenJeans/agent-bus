@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-2cc8d20d4461",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01HtZ671zLMUrpFRWhELg1w3",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f6294024-e2a6-4736-b625-f5f6cdad175f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /tmp/tv24-base",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH && cd /tmp/tv24-base && npm ci --silent --prefix mcp-servers/agent-mesh 2>&1|tail -2; npm run test:server > /tmp/tv24-server-base.log 2>&1; echo server-exit=$?; grep -E \"^\u2139 (tests|pass|fail|skipped|cancelled)\" /tmp/tv24-server-base.log; npm run test:docs > /tmp/tv24-docs-base.log 2>&1; echo docs-exit=$?; grep -E \"^\u2139 (tests|pass|fail|skipped|cancelled)\" /tmp/tv24-docs-base.log",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && cd /tmp/tv24-base && npm ci --silent --prefix mcp-servers/agent-mesh 2>&1|tail -2; npm run test:server > /tmp/tv24-server-base.log 2>&1; echo server-exit=$?; grep -E \"^\u2139 (tests|pass|fail|skipped|cancelled)\" /tmp/tv24-server-base.log; npm run test:docs > /tmp/tv24-docs-base.log 2>&1; echo docs-exit=$?; grep -E \"^\u2139 (tests|pass|fail|skipped|cancelled)\" /tmp/tv24-docs-base.log",
+  "escalated_at": "2026-12-17T02:50:11.931Z",
+  "due": "2026-12-17T02:50:13.329Z",
+  "fired_at": "2026-12-17T02:50:13.331Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_01HtZ671zLMUrpFRWhELg1w3 (tool-confirmation) turn f6294024-e2a6-4736-b625-f5f6cdad175f. opened 2026-12-17T02:50:11.931Z (1s ago). why uncovered: path outside workdir: /tmp/tv24-base. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH && cd /tmp/tv24-base && npm ci --silent --prefix mcp-servers/agent-mesh 2>&1|tail -2; npm run test:server > /tmp/tv24-server-base.log 2>&1; echo server-exit=$?; grep -E \"^\u2139 (tests|pass|fail|skipped|cancelled)\" /tmp/tv24-server-base.log; npm run test:docs > /tmp/tv24-docs-base.log 2>&1; echo docs-exit=$?; grep -E \"^\u2139 (tests|pass|fail|skipped|cancelled)\" /tmp/tv24-docs-base.log\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01HtZ671zLMUrpFRWhELg1w3 (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
