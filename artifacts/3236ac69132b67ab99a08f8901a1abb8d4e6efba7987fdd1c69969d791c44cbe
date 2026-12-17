@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-e3da8940299b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01E14Fxi4E2f2evk1BWd6cQV",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "a37ff134-29da-4696-bc21-2125d15ce6c2"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: find",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "ls -la *BRIEF* ; find . -maxdepth 3 -name 'BRIEF.md' -newermt '2026-12-16 00:00' -exec ls -la {} \\; 2>/dev/null; ls -la d0084-fix3 d0092-r2 t-a-tailer t-b-receiver t-c-harness b1b-follow b3o2-bridge b4-coverage",
+  "gate_text_truncated": false,
+  "command_shape": "ls -la *BRIEF* ; find . -maxdepth 3 -name 'BRIEF.md' -newermt '2026-12-16 00:00' -exec ls -la {} \\; 2>/dev/null; ls -la d0084-fix3 d0092-r2 t-a-tailer t-b-receiver t-c-harness b1b-follow b3o2-bridge b4-coverage",
+  "escalated_at": "2026-12-17T04:32:20.470Z",
+  "due": "2026-12-17T04:32:24.520Z",
+  "fired_at": "2026-12-17T04:32:24.521Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97 gate toolu_01E14Fxi4E2f2evk1BWd6cQV (tool-confirmation) turn a37ff134-29da-4696-bc21-2125d15ce6c2. opened 2026-12-17T04:32:20.470Z (4s ago). why uncovered: command not in envelope: find. exact gate text:\nls -la *BRIEF* ; find . -maxdepth 3 -name 'BRIEF.md' -newermt '2026-12-16 00:00' -exec ls -la {} \\; 2>/dev/null; ls -la d0084-fix3 d0092-r2 t-a-tailer t-b-receiver t-c-harness b1b-follow b3o2-bridge b4-coverage\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97 --gate toolu_01E14Fxi4E2f2evk1BWd6cQV (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01E14Fxi4E2f2evk1BWd6cQV",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97 --gate toolu_01E14Fxi4E2f2evk1BWd6cQV"
+    }
+  ]
+}
