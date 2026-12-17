@@ -1,0 +1,21 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 gate toolu_01BrpFEGAzVnz5qmRFybw61h (tool-confirmation) turn c611a153-15c5-4d2f-b84e-f17c61b16577. opened 2026-12-16T20:58:14.853Z (2s ago). why uncovered: command not in envelope: Merge. exact gate text:
+git add tools/traceview-e2e/harness.config.ts traceview/README.md && git diff --cached --name-only --diff-filter=U && git commit -q -F - <<'EOF'
+Merge branch 'build/tv18-library-section' (F-TV-18 Library section)
+
+Merges build/tv18-library-section @ ae07a0b onto main @ c5476d2.
+
+Conflicts (both additive, kept both sides):
+- traceview/README.md: module table keeps tv11's AHP read client row and
+  adds tv18's Library row.
+- tools/traceview-e2e/harness.config.ts: header keeps main's TRACE_VIEW_AHP_URL
+  and fixtures/truth.json default, adds TRACE_VIEW_LIBRARY_URL; drops the
+  branch's stale scenarios/truth.json line (main moved that file).
+
+Merge resolution: LIBRARY_SURFACE moves from port 8745 to 8746. main's ahp
+surface (F-TV-11) already serves on 8745 and Playwright starts both, so the
+union merge fails with "8745/healthz is already used".
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+EOF
+git log -1 --format='%H%nparents: %P'; git diff --stat ae07a0b HEAD
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 --gate toolu_01BrpFEGAzVnz5qmRFybw61h (keyed ticket)
