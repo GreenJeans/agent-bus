@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-22d693a98bbf",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "turnId": "485eb97c-34a3-4894-81ba-c1ef91d8b586",
+    "gateId": "toolu_016g4TeF5mA3Xy3jLWiCzjFa",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; R=/Users/tylermorita/ahpd-spike/work/merge-lane-tv14/agent-mesh; E=/Users/tylermorita/ahpd-spike/work/merge-lane-tv14/evidence; mkdir -p $E; cd $R && python3 -m unittest discover -s traceview/tests > $E/python.log 2>&1; tail -3 $E/python.log; python3 -m unittest discover -s traceview/tests -p test_panel_control.py -k PC1 -k PC2 -k PC3 -v 2>&1 | tail -8 | tee $E/classification.log; (npm ci --prefix mcp-servers/agent-mesh >/dev/null 2>&1; echo npm ci $?); ls do",
+  "escalated_at": "2026-12-16T22:47:21.511Z",
+  "due": "2026-12-16T22:47:21.511Z",
+  "fired_at": "2026-12-16T22:47:21.630Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_016g4TeF5mA3Xy3jLWiCzjFa (tool-confirmation) on ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 turn 485eb97c-34a3-4894-81ba-c1ef91d8b586. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-22d693a98bbf --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; R=/Users/tylermorita/ahpd-spike/work/merge-lane-tv14/agent-mesh; E=/Users/tylermorita/ahpd-spike/work/merge-lane-tv14/evidence; mkdir -p $E; cd $R && python3 -m un",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
