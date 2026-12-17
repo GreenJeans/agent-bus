@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-8e58a17b01f2",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01W8Ey5Wspcfp9cM2bq8k1Hj",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "7ba0f533-dcb2-4682-bc16-edb7650eab65"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/s0-replay; python3 - <<'E'\nimport json\nfor l in open('scratch/recv-obsleg/feed.jsonl'):\n    e=json.loads(l)\n    if e['kind']=='turn-file' and (e['payload'].get('turn_id') in('BRIEF','BRIEF-PARTIAL')): print(e['payload'])\nE\nkill $(pgrep -f receiver/server.mjs) ; echo stopped; cat scratch/recv-obsleg.log | tail -1\ncd agent-mesh; git status --short",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/s0-replay; python3 - <<'E'\nimport json\nfor l in open('scratch/recv-obsleg/feed.jsonl'):\n    e=json.loads(l)\n    if e['kind']=='turn-file' and (e['payload'].get('turn_id') in('BRIEF','BRIEF-PARTIAL')): print(e['payload'])\nE\nkill $(pgrep -f receiver/server.mjs) ; echo stopped; cat scratch/recv-obsleg.log | tail -1\ncd agent-mesh; git status --short",
+  "escalated_at": "2026-12-17T13:15:25.490Z",
+  "due": "2026-12-17T13:15:27.692Z",
+  "fired_at": "2026-12-17T13:15:27.694Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 gate toolu_01W8Ey5Wspcfp9cM2bq8k1Hj (tool-confirmation) turn 7ba0f533-dcb2-4682-bc16-edb7650eab65. opened 2026-12-17T13:15:25.490Z (2s ago). why uncovered: command substitution. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/s0-replay; python3 - <<'E'\nimport json\nfor l in open('scratch/recv-obsleg/feed.jsonl'):\n    e=json.loads(l)\n    if e['kind']=='turn-file' and (e['payload'].get('turn_id') in('BRIEF','BRIEF-PARTIAL')): print(e['payload'])\nE\nkill $(pgrep -f receiver/server.mjs) ; echo stopped; cat scratch/recv-obsleg.log | tail -1\ncd agent-mesh; git status --short\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 --gate toolu_01W8Ey5Wspcfp9cM2bq8k1Hj (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01W8Ey5Wspcfp9cM2bq8k1Hj",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 --gate toolu_01W8Ey5Wspcfp9cM2bq8k1Hj"
+    }
+  ]
+}
