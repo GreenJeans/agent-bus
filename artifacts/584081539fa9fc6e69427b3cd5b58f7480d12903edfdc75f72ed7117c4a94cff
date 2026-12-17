@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-12b7ce62812f",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f",
+    "gateId": "toolu_01RwocTJrhctjxjVXuyaiSM3",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:/usr/local/bin:$PATH; E=../evidence/item4\n(node say.mjs tyler ahp-session:/24b43632-51b1-47fe-b0c8-17aa09ee8493 'Same honest context (keep your turn busy while I post elsewhere). Real work: check hashing determinism over 8 passes. Run in the foreground and paste raw output: date -u +%T; for i in 1 2 3 4 5 6 7 8; do find /opt/ahpd -type f -exec sha256sum {} + | sort | sha256sum; done; date -u +%T' 300 > $E-alpha-midpass5.out 2>&1 &)\nsleep 5;",
+  "escalated_at": "2026-12-16T23:36:02.460Z",
+  "due": "2026-12-16T23:36:02.460Z",
+  "fired_at": "2026-12-16T23:36:02.582Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01RwocTJrhctjxjVXuyaiSM3 (tool-confirmation) on ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-12b7ce62812f --by <hand>. command: cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:/usr/local/bin:$PATH; E=../evidence/item4\n(node say.mjs tyler ahp-session:/24b43632-51b1-47fe-b0c8-17aa09ee8493 'Same honest context (keep your ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
