@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-f2d160e29f8d",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Vj8XQ7ETvCSNmnW7HdpNA5",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/g1/probe",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; cat > p6-group.mjs <<'EOF'\nimport { connect, out, uuid } from './ahp.mjs';\nconst [title, ...ids] = process.argv.slice(2);\nconst c = await connect('tyler');\nconst ch = `ahp-session:/${uuid()}`;\nconst participants = ids.map(id => (id.includes('=') ? (([i, s]) => ({ id: i, speaks: s }))(id.split('=')) : { id }));\ntry { out('create', await c.call('createSession', { channel: ch, provider: 'group', config: { title, participants } })); } catch (e) { out('create ERR', e.message); }\nconst s = await c.call('subscribe', { channel: ch });\nout('group', { uri: ch, title: s.snapshot.state.title, chat: s.snapshot.state.defaultChat, cfg: s.snapshot.state.config?.values });\nc.close(); process.exit(0);\nEOF\nnode p6-group.mjs \"G1 lobby\" user:tyler user:peer 2>&1 | tee ../evidence/item4-group.out | tail -30; ls ../xdg/ahpd/groups 2>/dev/null",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; cat > p6-group.mjs <<'EOF'\nimport { connect, out, uuid } from './ahp.mjs';\nconst [title, ...ids] = process.argv.slice(2);\nconst c = await connect('tyler');\nconst ch = `ahp-session:/${uuid()}`;\nconst participants = ids.map(id => (id.includes('=') ? (([i, s]) => ({ id: i, speaks: s }))(id.split('=')) : { id }));\ntry { out('create', await c.call('createSession', { channel: ch, provider: 'group', config: { title, participants } })); } catch (e) { out('create ERR', e.message); }\nconst s = await c.call('subscribe', { channel: ch });\nout('group', { uri: ch, title: s.snapshot.state.title, chat: s.snapshot.state.defaultChat, cfg: s.snapshot.state.config?.values });\nc.close(); process.exit(0);\nEOF\nnode p6-group.mjs \"G1 lobby\" user:tyler user:peer 2>&1 | tee ../evidence/item4-group.out | tail -30; ls ../xdg/ahpd/groups 2>/dev/null",
+  "escalated_at": "2026-12-16T23:14:07.609Z",
+  "due": "2026-12-16T23:14:09.262Z",
+  "fired_at": "2026-12-16T23:14:09.264Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01Vj8XQ7ETvCSNmnW7HdpNA5 (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T23:14:07.609Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/g1/probe. exact gate text:\ncd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; cat > p6-group.mjs <<'EOF'\nimport { connect, out, uuid } from './ahp.mjs';\nconst [title, ...ids] = process.argv.slice(2);\nconst c = await connect('tyler');\nconst ch = `ahp-session:/${uuid()}`;\nconst participants = ids.map(id => (id.includes('=') ? (([i, s]) => ({ id: i, speaks: s }))(id.split('=')) : { id }));\ntry { out('create', await c.call('createSession', { channel: ch, provider: 'group', config: { title, participants } })); } catch (e) { out('create ERR', e.message); }\nconst s = await c.call('subscribe', { channel: ch });\nout('group', { uri: ch, title: s.snapshot.state.title, chat: s.snapshot.state.defaultChat, cfg: s.snapshot.state.config?.values });\nc.close(); process.exit(0);\nEOF\nnode p6-group.mjs \"G1 lobby\" user:tyler user:peer 2>&1 | tee ../evidence/item4-group.out | tail -30; ls ../xdg/ahpd/groups 2>/dev/null\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01Vj8XQ7ETvCSNmnW7HdpNA5 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01Vj8XQ7ETvCSNmnW7HdpNA5",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01Vj8XQ7ETvCSNmnW7HdpNA5"
+    }
+  ]
+}
