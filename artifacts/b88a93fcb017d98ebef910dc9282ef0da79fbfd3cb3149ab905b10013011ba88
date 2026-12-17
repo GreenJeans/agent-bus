@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-9b8a05b6daf9",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01HtW32aoUfpDuuusqscFR3t",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "485eb97c-34a3-4894-81ba-c1ef91d8b586"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\np='traceview/cli.py'; s=open(p).read()\nold_doc=s[s.index('<<<<<<< HEAD\\nRoutes are nouns.'):s.index('>>>>>>> 4b58cbdaf95d812dd772e135446e3242d5fe986f\\n\"\"\"')+len('>>>>>>> 4b58cbdaf95d812dd772e135446e3242d5fe986f\\n')]\nnew_doc='''Routes are nouns. The library \"prepare\" routes compute a payload from the\nrequest and the catalog and return it: they write nothing, send nothing, run\nnothing (prepare + card only; #392 tier B unchanged).\n\nWithout a ``control.guest`` config block every non-GET is 405 (the v1\nread-only server). With one (panel control tier B, F-TV-14;\n``panelcontrol``), exactly these are added:\n\n    POST /api/v1/actions                 -> the page's intent (JSON only), validated\n                                            against the model being served\n    POST /api/v1/actions/gate-answer     -> alias: the F-TV-15 render's route\n                                            (skin.GATE_ANSWER_ROUTE), body {gate_id,\n                                            session, command_hash, class}; translated\n                                            to verb \"answer-gate\" and handed to the\n                                            same intake (same validation, idempotency,\n                                            action log)\n    GET  /api/v1/actions                 -> the action log as data\n    GET  /api/v1/control/pending         -> the VM executor's poll (bearer token)\n    POST /api/v1/control/results         -> the VM executor's action record (bearer token)\n\nAnything else stays 405. It binds 127.0.0.1 by default; exposing it wider\n(e.g. a tailnet address) is the deployment's choice via --bind.\n'''\ns=s.replace(old_doc,new_doc)\ns=s.replace('''<<<<<<< HEAD\nfrom . import api, library, model\n=======\nfrom . import api, model, panelcontrol\n>>>>>>> 4b58cbdaf95d812dd772e135446e3242d5fe986f\n''','''from . import api, library, model, panelcontrol\n''')\ns=s.replace('''<<<<<<< HEAD\n            if path.startswith(\"/api/v1/library\") or path.startswith(\"/library/\"):\n                return self._library(path)\n=======\n''','''            if path.startswith(\"/api/v1/library\") or path.startswith(\"/library/\"):\n                return self._library(path)\n''')\ns=s.replace('''                                                    \"executor\": unquote(q.get(\"executor\", \"\"))}))\n>>>>>>> 4b58cbdaf95d812dd772e135446e3242d5fe986f\n''','''                                                    \"executor\": unquote(q.get(\"executor\", \"\"))}))\n''')\nopen(p,'w').write(s)\nEOF\ngrep -n '<<<<<<<\\|>>>>>>>\\|^=======' traceview/*.py traceview/README.md; python3 -c \"import traceview.cli\"",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\np='traceview/cli.py'; s=open(p).read()\nold_doc=s[s.index('<<<<<<< HEAD\\nRoutes are nouns.'):s.index('>>>>>>> 4b58cbdaf95d812dd772e135446e3242d5fe986f\\n\"\"\"')+len('>>>>>>> 4b58cbdaf95d812dd772e135446e3242d5fe986f\\n')]\nnew_doc='''Routes are nouns. The library \"prepare\" routes compute a payload from the\nrequest and the catalog and return it: they write nothing, send nothing, run\nnothing (prepare + card only; #392 tier B unchanged).\n\nWithout a ``control.guest`` config block every non-GET is 405 (the v1\nread-only server). With one (panel control tier B, F-TV-14;\n``panelcontrol``), exactly these are added:\n\n    POST /api/v1/actions                 -> the page's intent (JSON only), validated\n                                            against the model being served\n    POST /api/v1/actions/gate-answer     -> alias: the F-TV-15 render's route\n                                            (skin.GATE_ANSWER_ROUTE), body {gate_id,\n                                            session, command_hash, class}; translated\n                                            to verb \"answer-gate\" and handed to the\n                                            same intake (same validation, idempotency,\n                                            action log)\n    GET  /api/v1/actions                 -> the action log as data\n    GET  /api/v1/control/pending         -> the VM executor's poll (bearer token)\n    POST /api/v1/control/results         -> the VM executor's action record (bearer token)\n\nAnything else stays 405. It binds 127.0.0.1 by default; exposing it wider\n(e.g. a tailnet address) is the deployment's choice via --bind.\n'''\ns=s.replace(old_doc,new_doc)\ns=s.replace('''<<<<<<< HEAD\nfrom . import api, library, model\n=======\nfrom . import api, model, panelcontrol\n>>>>>>> 4b58cbdaf95d812dd772e135446e3242d5fe986f\n''','''from . import api, library, model, panelcontrol\n''')\ns=s.replace('''<<<<<<< HEAD\n            if path.startswith(\"/api/v1/library\") or path.startswith(\"/library/\"):\n                return self._library(path)\n=======\n''','''            if path.startswith(\"/api/v1/library\") or path.startswith(\"/library/\"):\n                return self._library(path)\n''')\ns=s.replace('''                                                    \"executor\": unquote(q.get(\"executor\", \"\"))}))\n>>>>>>> 4b58cbdaf95d812dd772e135446e3242d5fe986f\n''','''                                                    \"executor\": unquote(q.get(\"executor\", \"\"))}))\n''')\nopen(p,'w').write(s)\nEOF\ngrep -n '<<<<<<<\\|>>>>>>>\\|^=======' traceview/*.py traceview/README.md; python3 -c \"import traceview.cli\"",
+  "escalated_at": "2026-12-16T22:33:12.605Z",
+  "due": "2026-12-16T22:33:15.543Z",
+  "fired_at": "2026-12-16T22:33:15.546Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_01HtW32aoUfpDuuusqscFR3t (tool-confirmation) turn 485eb97c-34a3-4894-81ba-c1ef91d8b586. opened 2026-12-16T22:33:12.605Z (2s ago). why uncovered: forbidden: python3 -c. exact gate text:\npython3 - <<'EOF'\np='traceview/cli.py'; s=open(p).read()\nold_doc=s[s.index('<<<<<<< HEAD\\nRoutes are nouns.'):s.index('>>>>>>> 4b58cbdaf95d812dd772e135446e3242d5fe986f\\n\"\"\"')+len('>>>>>>> 4b58cbdaf95d812dd772e135446e3242d5fe986f\\n')]\nnew_doc='''Routes are nouns. The library \"prepare\" routes compute a payload from the\nrequest and the catalog and return it: they write nothing, send nothing, run\nnothing (prepare + card only; #392 tier B unchanged).\n\nWithout a ``control.guest`` config block every non-GET is 405 (the v1\nread-only server). With one (panel control tier B, F-TV-14;\n``panelcontrol``), exactly these are added:\n\n    POST /api/v1/actions                 -> the page's intent (JSON only), validated\n                                            against the model being served\n    POST /api/v1/actions/gate-answer     -> alias: the F-TV-15 render's route\n                                            (skin.GATE_ANSWER_ROUTE), body {gate_id,\n                                            session, command_hash, class}; translated\n                                            to verb \"answer-gate\" and handed to the\n                                            same intake (same validation, idempotency,\n                                            action log)\n    GET  /api/v1/actions                 -> the action log as data\n    GET  /api/v1/control/pending         -> the VM executor's poll (bearer token)\n    POST /api/v1/control/results         -> the VM executor's action record (bearer token)\n\nAnything else stays 405. It binds 127.0.0.1 by default; exposing it wider\n(e.g. a tailnet address) is the deployment's choice via --bind.\n'''\ns=s.replace(old_doc,new_doc)\ns=s.replace('''<<<<<<< HEAD\nfrom . import api, library, model\n=======\nfrom . import api, model, panelcontrol\n>>>>>>> 4b58cbdaf95d812dd772e135446e3242d5fe986f\n''','''from . import api, library, model, panelcontrol\n''')\ns=s.replace('''<<<<<<< HEAD\n            if path.startswith(\"/api/v1/library\") or path.startswith(\"/library/\"):\n                return self._library(path)\n=======\n''','''            if path.startswith(\"/api/v1/library\") or path.startswith(\"/library/\"):\n                return self._library(path)\n''')\ns=s.replace('''                                                    \"executor\": unquote(q.get(\"executor\", \"\"))}))\n>>>>>>> 4b58cbdaf95d812dd772e135446e3242d5fe986f\n''','''                                                    \"executor\": unquote(q.get(\"executor\", \"\"))}))\n''')\nopen(p,'w').write(s)\nEOF\ngrep -n '<<<<<<<\\|>>>>>>>\\|^=======' traceview/*.py traceview/README.md; python3 -c \"import traceview.cli\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01HtW32aoUfpDuuusqscFR3t (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
