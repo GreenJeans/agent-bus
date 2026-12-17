@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-2aa15f4810d5",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01NX7awAKDeZ53q1FNUbxt2G",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/g1/evidence",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g1/evidence; grep -n -E \"exec_create: git|extract-to-dir|ahpd.keeper\\\": \\\"bot:gamma|destroy .*bot:gamma|g1-seatgit\" item5a-events.txt | grep -v \"part-fill\\|state-seed\" | cut -c1-260 | tail -14; echo; awk '$2>\"15:5\"' daemon-4.out daemon-5.out daemon-6.out 2>/dev/null | grep -i \"gamma\\|git\" | grep -v \"seeds ahpd-state\\|connected, speaking\\|went away\" | cut -c1-300 | tail -8; docker ps -a --filter label=ahpd.keeper=bot:gamma; docker volume ls --filter name=ahpd-git",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g1/evidence; grep -n -E \"exec_create: git|extract-to-dir|ahpd.keeper\\\": \\\"bot:gamma|destroy .*bot:gamma|g1-seatgit\" item5a-events.txt | grep -v \"part-fill\\|state-seed\" | cut -c1-260 | tail -14; echo; awk '$2>\"15:5\"' daemon-4.out daemon-5.out daemon-6.out 2>/dev/null | grep -i \"gamma\\|git\" | grep -v \"seeds ahpd-state\\|connected, speaking\\|went away\" | cut -c1-300 | tail -8; docker ps -a --filter label=ahpd.keeper=bot:gamma; docker volume ls --filter name=ahpd-git",
+  "escalated_at": "2026-12-17T00:21:55.757Z",
+  "due": "2026-12-17T00:21:58.706Z",
+  "fired_at": "2026-12-17T00:21:58.709Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01NX7awAKDeZ53q1FNUbxt2G (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-17T00:21:55.757Z (2s ago). why uncovered: path outside workdir: ~/ahpd-spike/g1/evidence. exact gate text:\ncd ~/ahpd-spike/g1/evidence; grep -n -E \"exec_create: git|extract-to-dir|ahpd.keeper\\\": \\\"bot:gamma|destroy .*bot:gamma|g1-seatgit\" item5a-events.txt | grep -v \"part-fill\\|state-seed\" | cut -c1-260 | tail -14; echo; awk '$2>\"15:5\"' daemon-4.out daemon-5.out daemon-6.out 2>/dev/null | grep -i \"gamma\\|git\" | grep -v \"seeds ahpd-state\\|connected, speaking\\|went away\" | cut -c1-300 | tail -8; docker ps -a --filter label=ahpd.keeper=bot:gamma; docker volume ls --filter name=ahpd-git\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01NX7awAKDeZ53q1FNUbxt2G (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01NX7awAKDeZ53q1FNUbxt2G",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01NX7awAKDeZ53q1FNUbxt2G"
+    }
+  ]
+}
