@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-7ed0106110b7",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+    "turnId": "6b91f679-fe6e-4576-81e8-1dff0c6712cd",
+    "gateId": "toolu_01Tax3NUdVRfMbH5KoTU3ng2",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-vff/logs; python3 - <<'EOF' | tee union-arithmetic.txt\nimport re\ndef names(f):\n    out=[]\n    for l in open(f,encoding='utf-8'):\n        m=re.match(r'^\\s*(\u2714|\u2716|\ufe63)\\s+(.*)$',l.rstrip('\\n'))\n        if m: out.append(re.sub(r' \\([\\d.]+m?s\\)( # .*)?$','',m.group(2)))\n    return out\nfor s in ['docs','server']:\n    b,m,g=[names(f'{t}-{s}.log') for t in ('branch-head','main-base','agent-mesh')]\n    B,M,G=set(b),set(m),set(g)\n    print(f\"{s}: branch {len(B)",
+  "escalated_at": "2026-12-16T22:44:53.183Z",
+  "due": "2026-12-16T22:44:53.183Z",
+  "fired_at": "2026-12-16T22:44:53.278Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Tax3NUdVRfMbH5KoTU3ng2 (tool-confirmation) on ahp-session:/799c7636-a648-4878-84a0-261f35857237 turn 6b91f679-fe6e-4576-81e8-1dff0c6712cd. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-7ed0106110b7 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/merge-lane-vff/logs; python3 - <<'EOF' | tee union-arithmetic.txt\nimport re\ndef names(f):\n    out=[]\n    for l in open(f,encoding='utf-8'):\n        m=re.match(r'^",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
