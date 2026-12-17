@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-f0744b064c33",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/68fab88f-94ef-41de-8ae0-85d29350f0e5",
+    "turnId": "9849c179-bdef-44ce-866f-7199cf5c372f",
+    "gateId": "toolu_018EPyQjBaHsC6hwPXuCQEar",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git add tools/event-feed/receiver && git status --short && git commit -q -F - <<'EOF'\nStage T piece B: ahp-event/0 receiver + cursor endpoint\n\ntools/event-feed/receiver/: zero-dependency Node service. POST /append\n(JSONL, dedupe by event_id, per-line refusal of malformed envelopes,\nsingle fsynced append) and GET /api/v1/events?since=<cursor> over ONE\nappend-only feed.jsonl. Restart reloads with dedupe intact; a torn final\nline is kept, skipped, and newline-terminated. Pins TB-1..TB-5 (+TB-3b)\nin",
+  "escalated_at": "2026-12-17T07:02:26.919Z",
+  "due": "2026-12-17T07:02:26.919Z",
+  "fired_at": "2026-12-17T07:02:27.077Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_018EPyQjBaHsC6hwPXuCQEar (tool-confirmation) on ahp-session:/68fab88f-94ef-41de-8ae0-85d29350f0e5 turn 9849c179-bdef-44ce-866f-7199cf5c372f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-f0744b064c33 --by <hand>. command: git add tools/event-feed/receiver && git status --short && git commit -q -F - <<'EOF'\nStage T piece B: ahp-event/0 receiver + cursor endpoint\n\ntools/event-feed/receiver/: zero-dependency Node service.",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
