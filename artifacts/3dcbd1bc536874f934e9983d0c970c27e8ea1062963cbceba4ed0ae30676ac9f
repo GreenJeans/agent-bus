@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-16c40ba15537",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01L7a1ixSvFaVWD1GjKa5cjN",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "87554d25-d4ef-4fe8-99fb-065e9ac4b0be"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "git subcommand not in envelope: checkout",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv15/agent-mesh && git checkout -- tools/traceview-e2e/evidence && rm -f tools/traceview-e2e/evidence/library-1280.png tools/traceview-e2e/evidence/library-390.png && E=../evidence; (npm run test:docs > $E/docs.log 2>&1; echo docs $?); grep -E '^# (tests|pass|fail|skipped)' $E/docs.log; (npm run test:server > $E/server.log 2>&1; echo server $?); grep -E '^# (tests|pass|fail|skipped)' $E/server.log",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv15/agent-mesh && git checkout -- tools/traceview-e2e/evidence && rm -f tools/traceview-e2e/evidence/library-1280.png tools/traceview-e2e/evidence/library-390.png && E=../evidence; (npm run test:docs > $E/docs.log 2>&1; echo docs $?); grep -E '^# (tests|pass|fail|skipped)' $E/docs.log; (npm run test:server > $E/server.log 2>&1; echo server $?); grep -E '^# (tests|pass|fail|skipped)' $E/server.log",
+  "escalated_at": "2026-12-16T21:57:45.362Z",
+  "due": "2026-12-16T21:57:47.073Z",
+  "fired_at": "2026-12-16T21:57:47.077Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 gate toolu_01L7a1ixSvFaVWD1GjKa5cjN (tool-confirmation) turn 87554d25-d4ef-4fe8-99fb-065e9ac4b0be. opened 2026-12-16T21:57:45.362Z (1s ago). why uncovered: git subcommand not in envelope: checkout. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv15/agent-mesh && git checkout -- tools/traceview-e2e/evidence && rm -f tools/traceview-e2e/evidence/library-1280.png tools/traceview-e2e/evidence/library-390.png && E=../evidence; (npm run test:docs > $E/docs.log 2>&1; echo docs $?); grep -E '^# (tests|pass|fail|skipped)' $E/docs.log; (npm run test:server > $E/server.log 2>&1; echo server $?); grep -E '^# (tests|pass|fail|skipped)' $E/server.log\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 --gate toolu_01L7a1ixSvFaVWD1GjKa5cjN (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
