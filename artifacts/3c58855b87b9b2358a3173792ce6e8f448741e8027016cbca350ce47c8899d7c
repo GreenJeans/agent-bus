@@ -1,0 +1,31 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 gate toolu_013TEB5wPQzzUzfuv5p2YUth (tool-confirmation) turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. opened 2026-12-16T21:53:52.891Z (1s ago). why uncovered: forbidden: gh. exact gate text:
+cd ~/ahpd-spike/work/turn-timing/scratch && cat > extra.mjs <<'EOF'
+import fs from 'node:fs'; import path from 'node:path';
+const { timingSummary } = await import(path.join(process.argv[2], 'convene-timing.js'));
+const S = JSON.parse(fs.readFileSync('summary.json', 'utf8'));
+const T = JSON.parse(fs.readFileSync('turns.json', 'utf8'));
+// rebuild turns with gate figures from summary rows
+const rows = S.full_chain.turns;
+const byId = Object.fromEntries(T.turns.map((t) => [t.turn_id, t]));
+const turns = rows.map((r) => ({ ...byId[r.turn_id], gate_wait_secs: r.gate_wait_secs, sources: r.sources }));
+const thru = timingSummary(turns.filter((t) => !['pc5-delta-signoff', 'pc1-verifier-of-record-r1'].includes(t.turn_id)));
+console.log('THROUGH PC4', JSON.stringify(thru.totals), thru.incomplete);
+// busy wall (union of round spans) per window
+const busy = (s) => { const iv = s.rounds.filter((r) => r.dispatched_at && r.landed_at).map((r) => [Date.parse(r.dispatched_at), Date.parse(r.landed_at)]).sort((a, b) => a[0] - b[0]); let t = 0, c = null; for (const x of iv) { if (c && x[0] <= c[1]) c[1] = Math.max(c[1], x[1]); else { if (c) t += c[1] - c[0]; c = [...x]; } } if (c) t += c[1] - c[0]; return t / 1000; };
+console.log('busy in_room', busy(S.in_room), 'busy thru PC4', busy(thru), 'busy full', busy(S.full_chain));
+fs.writeFileSync('thru_pc4.json', JSON.stringify(thru, null, 1));
+for (const g of S.gates) { const w = g.gates.map((x) => [x.gate_id.slice(-8), x.opened_at.slice(11, 19), (x.closed_at ?? 'open').slice(11, 19), x.end, x.answerer]); console.log(g.turn_id, g.gates.length, 'gates'); for (const x of w) console.log('   ', x.join(' ')); }
+EOF
+/opt/homebrew/bin/node extra.mjs ~/ahpd-spike/work/turn-timing/repo/mcp-servers/agent-mesh/dist; python3 -I - <<'EOF'
+import json
+E=json.load(open('turns.json'))['evidence']
+for seat,ts in E['transcripts'].items():
+    prev=0
+    for i,t in enumerate(ts):
+        api=t['cost']['totalAPIDuration'] if t['cost'] else None
+        print(seat[:24].ljust(24),i,'api_s',None if api is None else round((api-prev)/1000,1),'max_tool_s',round(t['max_tool_secs'],1),'chars',t['chars'],t['head'][:40])
+        prev=api or prev
+for k,ts in E['post_close'].items():
+    for i,t in enumerate(ts): print(k,i,'cost',t['cost'],'max_tool_s',round(t['max_tool_secs'],1),t['enqueue'],t['stop'])
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 --gate toolu_013TEB5wPQzzUzfuv5p2YUth (keyed ticket)
