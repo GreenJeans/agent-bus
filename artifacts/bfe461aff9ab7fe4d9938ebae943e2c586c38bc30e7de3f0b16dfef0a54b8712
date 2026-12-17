@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-1e6002d7eca8",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322",
+    "turnId": "7ba0f533-dcb2-4682-bc16-edb7650eab65",
+    "gateId": "toolu_01JtM3nBWVyZQCUXjmwwfKLP",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "W=/Users/tylermorita/ahpd-spike/work/s0-replay; cd $W\nR=/Users/tylermorita/ahpd-spike/work/convene-records\n(cd $R && find room-20261216-obsleg-01 room-20261216-rubric-01 -type f -not -path '*/.git/*' -print0 | sort -z | xargs -0 shasum -a 256) > evidence/records-after.sha256\ncmp evidence/records-before.sha256 evidence/records-after.sha256 && echo HASH-IDENTICAL\n(cd $R/room-20261216-obsleg-01/packets && git status --porcelain | wc -l; git rev-parse HEAD)\npython3 - <<'E'\nimport json\nW='/Users/tyle",
+  "escalated_at": "2026-12-17T12:21:54.877Z",
+  "due": "2026-12-17T12:26:54.877Z",
+  "fired_at": "2026-12-17T12:26:54.879Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01JtM3nBWVyZQCUXjmwwfKLP (tool-confirmation) on ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 turn 7ba0f533-dcb2-4682-bc16-edb7650eab65. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-1e6002d7eca8 --by <hand>. command: W=/Users/tylermorita/ahpd-spike/work/s0-replay; cd $W\nR=/Users/tylermorita/ahpd-spike/work/convene-records\n(cd $R && find room-20261216-obsleg-01 room-20261216-rubric-01 -type f -not -path '*/.git/*' ",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
