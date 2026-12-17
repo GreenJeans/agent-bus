@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-15a02bbf85f6",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_0157SJNc9bB4TZ9CFnXo9KR3",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/da527c5a-060a-450e-83c2-2b4579c6013e",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "dd0c513a-4745-40b3-9514-22b0ad792d72"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/work/convene-records",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/convene-records && python3 -I - room-20261216-step3-01/convene-record.json <<'EOF'\nimport json,sys,hashlib,os,re\nd=json.load(open(sys.argv[1]))\nmp=d['manifest']['path']\nprint(\"manifest exists:\",os.path.exists(mp), hashlib.sha256(open(mp,'rb').read()).hexdigest())\nprint(\"id:\",d['corr'], bool(re.match(r'^[a-z0-9]+(-[a-z0-9]+)*$',d['corr'])))\nprint(\"turns:\",len(d['turns']))\nfor t in d['turns']: print(\"  \",t.get('seat'),t.get('turn'),t.get('outcome'),\"receipt=\",t.get('receipt') and os.path.basename(t['receipt']),\"hash=\",(t.get('receipt_hash') or 'None')[:12])\nprint(\"outcome:\",d['outcome'].get('kind'),d['outcome'].get('ref') and os.path.basename(d['outcome']['ref']),d['outcome'].get('sha256','')[:12],d['outcome'].get('closed_at'))\nprint(\"closed_at \u00b1hh:mm offset:\", bool(re.search(r'[+-]\\d\\d:\\d\\d$',d['outcome']['closed_at'])))\nEOF",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/convene-records && python3 -I - room-20261216-step3-01/convene-record.json <<'EOF'\nimport json,sys,hashlib,os,re\nd=json.load(open(sys.argv[1]))\nmp=d['manifest']['path']\nprint(\"manifest exists:\",os.path.exists(mp), hashlib.sha256(open(mp,'rb').read()).hexdigest())\nprint(\"id:\",d['corr'], bool(re.match(r'^[a-z0-9]+(-[a-z0-9]+)*$',d['corr'])))\nprint(\"turns:\",len(d['turns']))\nfor t in d['turns']: print(\"  \",t.get('seat'),t.get('turn'),t.get('outcome'),\"receipt=\",t.get('receipt') and os.path.basename(t['receipt']),\"hash=\",(t.get('receipt_hash') or 'None')[:12])\nprint(\"outcome:\",d['outcome'].get('kind'),d['outcome'].get('ref') and os.path.basename(d['outcome']['ref']),d['outcome'].get('sha256','')[:12],d['outcome'].get('closed_at'))\nprint(\"closed_at \u00b1hh:mm offset:\", bool(re.search(r'[+-]\\d\\d:\\d\\d$',d['outcome']['closed_at'])))\nEOF",
+  "escalated_at": "2026-12-17T08:53:20.322Z",
+  "due": "2026-12-17T08:53:21.953Z",
+  "fired_at": "2026-12-17T08:53:21.954Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/da527c5a-060a-450e-83c2-2b4579c6013e",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/da527c5a-060a-450e-83c2-2b4579c6013e gate toolu_0157SJNc9bB4TZ9CFnXo9KR3 (tool-confirmation) turn dd0c513a-4745-40b3-9514-22b0ad792d72. opened 2026-12-17T08:53:20.322Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/work/convene-records. exact gate text:\ncd ~/ahpd-spike/work/convene-records && python3 -I - room-20261216-step3-01/convene-record.json <<'EOF'\nimport json,sys,hashlib,os,re\nd=json.load(open(sys.argv[1]))\nmp=d['manifest']['path']\nprint(\"manifest exists:\",os.path.exists(mp), hashlib.sha256(open(mp,'rb').read()).hexdigest())\nprint(\"id:\",d['corr'], bool(re.match(r'^[a-z0-9]+(-[a-z0-9]+)*$',d['corr'])))\nprint(\"turns:\",len(d['turns']))\nfor t in d['turns']: print(\"  \",t.get('seat'),t.get('turn'),t.get('outcome'),\"receipt=\",t.get('receipt') and os.path.basename(t['receipt']),\"hash=\",(t.get('receipt_hash') or 'None')[:12])\nprint(\"outcome:\",d['outcome'].get('kind'),d['outcome'].get('ref') and os.path.basename(d['outcome']['ref']),d['outcome'].get('sha256','')[:12],d['outcome'].get('closed_at'))\nprint(\"closed_at \u00b1hh:mm offset:\", bool(re.search(r'[+-]\\d\\d:\\d\\d$',d['outcome']['closed_at'])))\nEOF\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/da527c5a-060a-450e-83c2-2b4579c6013e --gate toolu_0157SJNc9bB4TZ9CFnXo9KR3 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_0157SJNc9bB4TZ9CFnXo9KR3",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/da527c5a-060a-450e-83c2-2b4579c6013e"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/da527c5a-060a-450e-83c2-2b4579c6013e --gate toolu_0157SJNc9bB4TZ9CFnXo9KR3"
+    }
+  ]
+}
