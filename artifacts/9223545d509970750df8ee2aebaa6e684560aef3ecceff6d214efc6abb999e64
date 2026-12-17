@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-4a8580ab5453",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_0198mFzeLwnGhdZuzxX9aFg7",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; cat > autowake.mjs <<'EOF'\n// usage: node autowake.mjs <bot> <text>\nimport { connect, out, sleep } from './ahp.mjs';\nconst [bot, text] = process.argv.slice(2);\nconst c = await connect('tyler');\nawait c.call('subscribe', { channel: 'ahp-automations://' });\nconst resource = `ahp-automation:/wake-${bot}-${Date.now()}`;\nc.dispatch('ahp-automations://', { type: 'automation/createRequested', resource, definition: {\n  title: `G1 wake ${bot}`, enabled: true, triggers: [],\n  message: { text, origin: { kind: 'automation' } },\n  session: { provider: 'bot-chat', config: { bot } } } });\nawait sleep(1500);\ntry { out('run', await c.call('runAutomation', { resource }, 60000)); } catch (e) { out('run ERR', e.message); }\nawait sleep(3000);\nout('notes', c.notes.filter(n => JSON.stringify(n).includes(resource)).map(n => JSON.stringify(n).slice(0, 600)));\nc.close(); process.exit(0);\nEOF\nnode autowake.mjs beta 'Write the line \"BETA-PRIVATE-SECRET-5521\" to ./beta-private-note.txt with Bash, then post nothing.' 2>&1 | tail -30",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; cat > autowake.mjs <<'EOF'\n// usage: node autowake.mjs <bot> <text>\nimport { connect, out, sleep } from './ahp.mjs';\nconst [bot, text] = process.argv.slice(2);\nconst c = await connect('tyler');\nawait c.call('subscribe', { channel: 'ahp-automations://' });\nconst resource = `ahp-automation:/wake-${bot}-${Date.now()}`;\nc.dispatch('ahp-automations://', { type: 'automation/createRequested', resource, definition: {\n  title: `G1 wake ${bot}`, enabled: true, triggers: [],\n  message: { text, origin: { kind: 'automation' } },\n  session: { provider: 'bot-chat', config: { bot } } } });\nawait sleep(1500);\ntry { out('run', await c.call('runAutomation', { resource }, 60000)); } catch (e) { out('run ERR', e.message); }\nawait sleep(3000);\nout('notes', c.notes.filter(n => JSON.stringify(n).includes(resource)).map(n => JSON.stringify(n).slice(0, 600)));\nc.close(); process.exit(0);\nEOF\nnode autowake.mjs beta 'Write the line \"BETA-PRIVATE-SECRET-5521\" to ./beta-private-note.txt with Bash, then post nothing.' 2>&1 | tail -30",
+  "escalated_at": "2026-12-16T22:16:09.873Z",
+  "due": "2026-12-16T22:16:12.764Z",
+  "fired_at": "2026-12-16T22:16:12.765Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_0198mFzeLwnGhdZuzxX9aFg7 (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T22:16:09.873Z (2s ago). why uncovered: command substitution. exact gate text:\ncd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; cat > autowake.mjs <<'EOF'\n// usage: node autowake.mjs <bot> <text>\nimport { connect, out, sleep } from './ahp.mjs';\nconst [bot, text] = process.argv.slice(2);\nconst c = await connect('tyler');\nawait c.call('subscribe', { channel: 'ahp-automations://' });\nconst resource = `ahp-automation:/wake-${bot}-${Date.now()}`;\nc.dispatch('ahp-automations://', { type: 'automation/createRequested', resource, definition: {\n  title: `G1 wake ${bot}`, enabled: true, triggers: [],\n  message: { text, origin: { kind: 'automation' } },\n  session: { provider: 'bot-chat', config: { bot } } } });\nawait sleep(1500);\ntry { out('run', await c.call('runAutomation', { resource }, 60000)); } catch (e) { out('run ERR', e.message); }\nawait sleep(3000);\nout('notes', c.notes.filter(n => JSON.stringify(n).includes(resource)).map(n => JSON.stringify(n).slice(0, 600)));\nc.close(); process.exit(0);\nEOF\nnode autowake.mjs beta 'Write the line \"BETA-PRIVATE-SECRET-5521\" to ./beta-private-note.txt with Bash, then post nothing.' 2>&1 | tail -30\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_0198mFzeLwnGhdZuzxX9aFg7 (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}

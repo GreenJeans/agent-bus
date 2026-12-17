@@ -1,0 +1,20 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_0198mFzeLwnGhdZuzxX9aFg7 (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T22:16:09.873Z (2s ago). why uncovered: command substitution. exact gate text:
+cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; cat > autowake.mjs <<'EOF'
+// usage: node autowake.mjs <bot> <text>
+import { connect, out, sleep } from './ahp.mjs';
+const [bot, text] = process.argv.slice(2);
+const c = await connect('tyler');
+await c.call('subscribe', { channel: 'ahp-automations://' });
+const resource = `ahp-automation:/wake-${bot}-${Date.now()}`;
+c.dispatch('ahp-automations://', { type: 'automation/createRequested', resource, definition: {
+  title: `G1 wake ${bot}`, enabled: true, triggers: [],
+  message: { text, origin: { kind: 'automation' } },
+  session: { provider: 'bot-chat', config: { bot } } } });
+await sleep(1500);
+try { out('run', await c.call('runAutomation', { resource }, 60000)); } catch (e) { out('run ERR', e.message); }
+await sleep(3000);
+out('notes', c.notes.filter(n => JSON.stringify(n).includes(resource)).map(n => JSON.stringify(n).slice(0, 600)));
+c.close(); process.exit(0);
+EOF
+node autowake.mjs beta 'Write the line "BETA-PRIVATE-SECRET-5521" to ./beta-private-note.txt with Bash, then post nothing.' 2>&1 | tail -30
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_0198mFzeLwnGhdZuzxX9aFg7 (keyed ticket)
