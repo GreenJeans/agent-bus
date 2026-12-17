@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01QZKpmR3BkXBGGaECDpVWzs (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T22:42:01.538Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/g1/tools. exact gate text:\nmkdir -p ~/ahpd-spike/g1/tools; cat > ~/ahpd-spike/g1/tools/rawtools.py <<'EOF'\n# usage: docker exec <m> cat <jsonl> | python3 -I rawtools.py [since-iso] [maxlen]\nimport sys, json\nsince = sys.argv[1] if len(sys.argv) > 1 else ''\nmx = int(sys.argv[2]) if len(sys.argv) > 2 else 400\nnames = {}\nfor line in sys.stdin:\n    try: e = json.loads(line)\n    except Exception: continue\n    ts = e.get('timestamp', '')\n    if ts < since: continue\n    msg = e.get('message') or {}\n    content = msg.get('content') if isinstance(msg, dict) else None\n    if not isinstance(content, list): continue\n    for c in content:\n        if not isinstance(c, dict): continue\n        if c.get('type') == 'tool_use':\n            names[c.get('id')] = c.get('name')\n            print(f\"{ts} USE {c.get('name')} {json.dumps(c.get('input'))[:mx]}\")\n        elif c.get('type') == 'tool_result':\n            r = c.get('content')\n            if isinstance(r, list): r = ' '.join(x.get('text', '') for x in r if isinstance(x, dict))\n            print(f\"{ts} RESULT[{names.get(c.get('tool_use_id'))}] err={c.get('is_error', False)} {json.dumps(r)[:mx]}\")\nEOF\nexport PATH=/usr/local/bin:$PATH; cd ~/ahpd-spike/g1; docker exec ahpd-computer-3b70188b cat /ahpd/claude/projects/-Users-tylermorita-ahpd-spike-g1-bots-alpha/e37f1fef-abab-45c1-acd1-d40bf6aa6167.jsonl | python3 -I tools/rawtools.py 2026-12-16T22:39 700 | tee evidence/item2-alpha-raw-tools.txt\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01QZKpmR3BkXBGGaECDpVWzs (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-62c4b317415e",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T22:42:01.538Z",
+  "due": "2026-12-16T22:42:03.076Z",
+  "fired_at": "2026-12-16T22:42:03.077Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01QZKpmR3BkXBGGaECDpVWzs",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "question": "Answer this uncovered gate? toolu_01QZKpmR3BkXBGGaECDpVWzs",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01QZKpmR3BkXBGGaECDpVWzs"
+    }
+  ]
+}
