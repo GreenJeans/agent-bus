@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-9db07a98676a",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+    "turnId": "bdc82845-9c51-4d67-b0b2-7be546f6549a",
+    "gateId": "toolu_0197ZPEDyajnpjcEQVK8F82p",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/verify-fanout && find evidence/real-round/volume -type f | xargs ls -la -T | awk '{print $6,$7,$8,$9,$10}'; ls -la -T decision-*.json resolve-wait.log; tail -30 resolve-wait.log",
+  "escalated_at": "2026-12-16T23:58:01.473Z",
+  "due": "2026-12-16T23:58:01.473Z",
+  "fired_at": "2026-12-16T23:58:01.584Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_0197ZPEDyajnpjcEQVK8F82p (tool-confirmation) on ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 turn bdc82845-9c51-4d67-b0b2-7be546f6549a. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-9db07a98676a --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/verify-fanout && find evidence/real-round/volume -type f | xargs ls -la -T | awk '{print $6,$7,$8,$9,$10}'; ls -la -T decision-*.json resolve-wait.log; tail -30 r",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
