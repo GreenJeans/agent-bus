@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-dbccde63959c",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950",
+    "turnId": "00d1290d-62ec-4376-a11e-d5c00e9da532",
+    "gateId": "toolu_01ARWcfqezqWhihEYuSmDTCP",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 -I - <<'EOF'\nimport json\na=json.load(open('r3/convene-record.json')); b=json.load(open('r3-delta/convene-record.json'))\nprint('entries1-2 unchanged:', a['outcome_corrections']==b['outcome_corrections'][:2])\nd={k for k in set(a)|set(b) if a.get(k)!=b.get(k)}; print('top-level keys differing:',d)\nprint('entry3 keys',sorted(b['outcome_corrections'][2]),'vs entry2',sorted(b['outcome_corrections'][1]))\nx=open('r3/OUTCOME-CORRECTION.md').read(); y=open('r3-delta/OUTCOME-CORRECTION.md').read()\n",
+  "escalated_at": "2026-12-16T22:01:41.079Z",
+  "due": "2026-12-16T22:06:41.079Z",
+  "fired_at": "2026-12-16T22:06:41.081Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01ARWcfqezqWhihEYuSmDTCP (tool-confirmation) on ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 turn 00d1290d-62ec-4376-a11e-d5c00e9da532. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-dbccde63959c --by <hand>. command: python3 -I - <<'EOF'\nimport json\na=json.load(open('r3/convene-record.json')); b=json.load(open('r3-delta/convene-record.json'))\nprint('entries1-2 unchanged:', a['outcome_corrections']==b['outcome_corr",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
