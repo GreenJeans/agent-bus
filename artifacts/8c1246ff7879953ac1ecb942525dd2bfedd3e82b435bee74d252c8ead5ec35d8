@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-c2e1bae44d43",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "turnId": "193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2",
+    "gateId": "toolu_01CQY31ya53sCsR4Mw4Baem4",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/tv15-render/live && python3 -c \"\nimport json;d=json.load(open('ahp-activity-live.json'))\nprint(d.keys()); s=d['sessions'][0]; print(sorted(s.keys()))\nprint({k:(str(v)[:80]) for k,v in s.items() if k not in ('transcript',)})\nd2=json.load(open('live-served-doc.json'))\nfor r in d2['entities']:\n  if r['kind']=='session': print(r['entity'], r['model'], r['host'], (r['why'] or {}).get('charter','')[:100]); break\nfor r in d2['entities']:\n  if r['kind']=='agent': pr",
+  "escalated_at": "2026-12-16T22:38:51.020Z",
+  "due": "2026-12-16T22:38:51.020Z",
+  "fired_at": "2026-12-16T22:38:51.125Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01CQY31ya53sCsR4Mw4Baem4 (tool-confirmation) on ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-c2e1bae44d43 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/tv15-render/live && python3 -c \"\nimport json;d=json.load(open('ahp-activity-live.json'))\nprint(d.keys()); s=d['sessions'][0]; print(sorted(s.keys()))\nprint({k:(st",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
