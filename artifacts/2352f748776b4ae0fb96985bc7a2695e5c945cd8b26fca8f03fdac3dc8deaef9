@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-b6710c5c36c0",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01KAxGPYMMS4gpf2xmNMemWT",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cf1cd9ae-0726-4449-86f4-39dd90e16b60"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/work/park-graph-venv/bin/python",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; ~/ahpd-spike/work/park-graph-venv/bin/python -m unittest tests.test_replay 2>&1 | grep -E \"^(FAIL|ERROR):\" ; cd ../../../agent-mesh/lanes/langgraph && ~/ahpd-spike/work/park-graph-venv/bin/python -m unittest tests.test_replay 2>&1 | grep -E \"^(FAIL|ERROR):|^Ran|^FAILED\"",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; ~/ahpd-spike/work/park-graph-venv/bin/python -m unittest tests.test_replay 2>&1 | grep -E \"^(FAIL|ERROR):\" ; cd ../../../agent-mesh/lanes/langgraph && ~/ahpd-spike/work/park-graph-venv/bin/python -m unittest tests.test_replay 2>&1 | grep -E \"^(FAIL|ERROR):|^Ran|^FAILED\"",
+  "escalated_at": "2026-12-17T08:56:15.619Z",
+  "due": "2026-12-17T08:56:17.143Z",
+  "fired_at": "2026-12-17T08:56:17.144Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 gate toolu_01KAxGPYMMS4gpf2xmNMemWT (tool-confirmation) turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. opened 2026-12-17T08:56:15.619Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/work/park-graph-venv/bin/python. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; ~/ahpd-spike/work/park-graph-venv/bin/python -m unittest tests.test_replay 2>&1 | grep -E \"^(FAIL|ERROR):\" ; cd ../../../agent-mesh/lanes/langgraph && ~/ahpd-spike/work/park-graph-venv/bin/python -m unittest tests.test_replay 2>&1 | grep -E \"^(FAIL|ERROR):|^Ran|^FAILED\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01KAxGPYMMS4gpf2xmNMemWT (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
