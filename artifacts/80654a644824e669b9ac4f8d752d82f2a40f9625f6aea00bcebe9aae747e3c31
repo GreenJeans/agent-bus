@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-f77fb0aef812",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f",
+    "gateId": "toolu_01UVQmh1WMKzxY481rbdKc5z",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/usr/local/bin:$PATH; cd ~/ahpd-spike/g1; docker ps -a --filter label=ahpd.computer=1 --format '{{.Names}} {{.Status}} {{.Label \"ahpd.keeper\"}}'; docker volume ls --filter name=ahpd-git; docker pull -q buildpack-deps:bookworm-scm && docker run --rm buildpack-deps:bookworm-scm git --version\npython3 - <<'EOF'\nimport json\np='xdg/ahpd/config.json'; c=json.load(open(p))\nfor pl in c['plugins']:\n    if isinstance(pl,dict) and pl['name'].endswith('computer'):\n        pr=pl['options']['profil",
+  "escalated_at": "2026-12-17T00:06:07.569Z",
+  "due": "2026-12-17T00:06:07.569Z",
+  "fired_at": "2026-12-17T00:06:07.687Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01UVQmh1WMKzxY481rbdKc5z (tool-confirmation) on ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-f77fb0aef812 --by <hand>. command: export PATH=/usr/local/bin:$PATH; cd ~/ahpd-spike/g1; docker ps -a --filter label=ahpd.computer=1 --format '{{.Names}} {{.Status}} {{.Label \"ahpd.keeper\"}}'; docker volume ls --filter name=ahpd-git; d",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
