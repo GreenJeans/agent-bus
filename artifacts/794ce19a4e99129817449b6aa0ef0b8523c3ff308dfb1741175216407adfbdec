@@ -1,0 +1,5 @@
+escalated gate toolu_01AU8S9RqEyuKx52crxV9Mur (tool-confirmation) on ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-4d7c6e58f85c --by <hand>. command: cd ~/workspace/gate-answer-leg && python3 - <<'E'
+import json,collections
+ev=[json.loads(l) for l in open('out/leg-events.jsonl')]
+print(collections.Counter(e['type'] for e in ev))
+print(collections.C
