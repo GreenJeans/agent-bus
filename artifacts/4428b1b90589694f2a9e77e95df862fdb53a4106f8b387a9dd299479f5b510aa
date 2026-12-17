@@ -1,0 +1,54 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gx-c67f6e818ff6",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d",
+    "gateId": "toolu_01PVaqxnGBCZJeezzhLrqZuq",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/scratch && export PATH=/opt/homebrew/bin:$PATH && cat > connector-derive.mjs <<'EOF'\n// Runs the Stage-T piece-A connector's pure derivation (read-only) over one room dir.\nimport { deriveRoom, orderForFeed } from '/Users/tylermorita/ahpd-spike/work/t2-a-tailer/agent-mesh/tools/event-feed/derive.mjs';\nconst out = deriveRoom(process.argv[2]);\nprocess.stdout.write(JSON.stringify({ events: out.events, holes: out.holes, formats: out.formats, cor",
+  "escalated_at": "2026-12-17T14:04:26.172Z",
+  "due": "2026-12-17T14:34:26.172Z",
+  "fired_at": "2026-12-17T14:34:26.172Z",
+  "age_s": 1800,
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_01PVaqxnGBCZJeezzhLrqZuq (tool-confirmation) on ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-c67f6e818ff6 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/scratch && export PATH=/opt/homebrew/bin:$PATH && cat > connector-derive.mjs <<'EOF'\n// Runs the Stage-T piece-A connector's pure derivation (re",
+  "ack": null,
+  "surface": "MAIN CHAT",
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-c67f6e818ff6 --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b"
+    }
+  ]
+}
