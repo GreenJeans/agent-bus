@@ -1,0 +1,9 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01RwocTJrhctjxjVXuyaiSM3 (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T23:36:02.460Z (3s ago). why uncovered: path outside workdir: ~/ahpd-spike/g1/probe. exact gate text:
+cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:/usr/local/bin:$PATH; E=../evidence/item4
+(node say.mjs tyler ahp-session:/24b43632-51b1-47fe-b0c8-17aa09ee8493 'Same honest context (keep your turn busy while I post elsewhere). Real work: check hashing determinism over 8 passes. Run in the foreground and paste raw output: date -u +%T; for i in 1 2 3 4 5 6 7 8; do find /opt/ahpd -type f -exec sha256sum {} + | sort | sha256sum; done; date -u +%T' 300 > $E-alpha-midpass5.out 2>&1 &)
+sleep 5; echo "## run5 $(date -u +%FT%TZ)" >> $E-posts.txt
+node gsay.mjs peer ahp-session:/cb5889ec-7c5e-4981-bf60-4bbb90cf06c9 - 'PEER-CONTENT-5505: fifth peer line that must not reach any blind seat' >> $E-posts.txt 2>&1
+node gsay.mjs tyler ahp-session:/cb5889ec-7c5e-4981-bf60-4bbb90cf06c9 alpha '@alpha @beta (run 5, mid-pass) reply with the word FIG' 50 >> $E-posts.txt 2>&1
+tail -3 $E-posts.txt; sleep 30; sed -n '/### end/,/### reply/p' $E-alpha-midpass5.out
+docker exec ahpd-computer-3b70188b cat /ahpd/claude/projects/-Users-tylermorita-ahpd-spike-g1-bots-alpha/e37f1fef-abab-45c1-acd1-d40bf6aa6167.jsonl | python3 -I ../tools/rawtools.py 2026-12-16T23:3 200 | tail -2
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01RwocTJrhctjxjVXuyaiSM3 (keyed ticket)
