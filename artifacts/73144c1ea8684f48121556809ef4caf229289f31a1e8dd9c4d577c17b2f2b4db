@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-6541c4286e93",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01HKkoJpbbcQtqeGUoYpWyNA",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8dc2e7b3-64d9-45c8-af99-f1ed5afab767"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: if",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\np='src/seat-host.ts'; s=open(p).read()\na=\"\"\"    if (pw.gateId) return refuse(`wake ${pw.wakeId} is parked at gate ${pw.gateId}`);\n    const session = requireSession(seat);\n    const file = path.join(p.receipts(seatId), `${pw.wakeId}.json`);\n    if (!fs.existsSync(file)) return refuse(`wake ${pw.wakeId} has no filed receipt; only a filed, unverified wake can be amended`);\n\"\"\"\nb=\"\"\"    const file = path.join(p.receipts(seatId), `${pw.wakeId}.json`);\n    if (!fs.existsSync(file)) return refuse(`wake ${pw.wakeId} has no filed receipt; only a filed, unverified wake can be amended`);\n    if (pw.gateId) return refuse(`wake ${pw.wakeId} is parked at gate ${pw.gateId}`);\n    const session = requireSession(seat);\n\"\"\"\nassert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)\nEOF",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\np='src/seat-host.ts'; s=open(p).read()\na=\"\"\"    if (pw.gateId) return refuse(`wake ${pw.wakeId} is parked at gate ${pw.gateId}`);\n    const session = requireSession(seat);\n    const file = path.join(p.receipts(seatId), `${pw.wakeId}.json`);\n    if (!fs.existsSync(file)) return refuse(`wake ${pw.wakeId} has no filed receipt; only a filed, unverified wake can be amended`);\n\"\"\"\nb=\"\"\"    const file = path.join(p.receipts(seatId), `${pw.wakeId}.json`);\n    if (!fs.existsSync(file)) return refuse(`wake ${pw.wakeId} has no filed receipt; only a filed, unverified wake can be amended`);\n    if (pw.gateId) return refuse(`wake ${pw.wakeId} is parked at gate ${pw.gateId}`);\n    const session = requireSession(seat);\n\"\"\"\nassert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)\nEOF",
+  "escalated_at": "2026-12-17T08:48:33.122Z",
+  "due": "2026-12-17T08:48:35.029Z",
+  "fired_at": "2026-12-17T08:48:35.031Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 gate toolu_01HKkoJpbbcQtqeGUoYpWyNA (tool-confirmation) turn 8dc2e7b3-64d9-45c8-af99-f1ed5afab767. opened 2026-12-17T08:48:33.122Z (1s ago). why uncovered: command not in envelope: if. exact gate text:\npython3 - <<'EOF'\np='src/seat-host.ts'; s=open(p).read()\na=\"\"\"    if (pw.gateId) return refuse(`wake ${pw.wakeId} is parked at gate ${pw.gateId}`);\n    const session = requireSession(seat);\n    const file = path.join(p.receipts(seatId), `${pw.wakeId}.json`);\n    if (!fs.existsSync(file)) return refuse(`wake ${pw.wakeId} has no filed receipt; only a filed, unverified wake can be amended`);\n\"\"\"\nb=\"\"\"    const file = path.join(p.receipts(seatId), `${pw.wakeId}.json`);\n    if (!fs.existsSync(file)) return refuse(`wake ${pw.wakeId} has no filed receipt; only a filed, unverified wake can be amended`);\n    if (pw.gateId) return refuse(`wake ${pw.wakeId} is parked at gate ${pw.gateId}`);\n    const session = requireSession(seat);\n\"\"\"\nassert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)\nEOF\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 --gate toolu_01HKkoJpbbcQtqeGUoYpWyNA (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01HKkoJpbbcQtqeGUoYpWyNA",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 --gate toolu_01HKkoJpbbcQtqeGUoYpWyNA"
+    }
+  ]
+}
