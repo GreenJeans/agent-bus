@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b gate toolu_0197zwwMhhdjmWM517UQ84QH (tool-confirmation) turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. opened 2026-12-17T16:24:44.685Z (4s ago). why uncovered: path outside workdir: ../evidence. exact gate text:\nFX=$PWD/traceview/tests/fixtures/tv28 && O=/Users/tylermorita/ahpd-spike/work/convene-records/room-20261216-w0290-02 && mkdir -p ../evidence && /usr/bin/python3 -m traceview.cli sitting --records $O --path-map $O=$FX/records/room-20261216-w0290-02 --path-map /Users/tylermorita/ahpd-spike/work/convening-w0290-02/sets=$FX/sets > ../evidence/w0290-02-render.txt && /usr/bin/python3 -m traceview.cli sitting --records $O --path-map $O=$FX/records/room-20261216-w0290-02 --path-map /Users/tylermorita/ahpd-spike/work/convening-w0290-02/sets=$FX/sets --html > ../evidence/w0290-02-render.html && /usr/bin/python3 -m traceview.cli sitting --records $O > ../evidence/w0290-02-render-live-tree.txt && diff ../evidence/w0290-02-render.txt ../evidence/w0290-02-render-live-tree.txt && echo LIVE-TREE-IDENTICAL; /usr/bin/python3 -m traceview.cli sitting --feed $FX/connector-feed-w0290-02.json > ../evidence/w0290-02-render-connector-only.txt; cp ../scratch/tvdesign-live-render.txt ../evidence/; wc -l ../evidence/*\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_0197zwwMhhdjmWM517UQ84QH (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-2698f81b5dc1",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T16:24:44.685Z",
+  "due": "2026-12-17T16:24:48.877Z",
+  "fired_at": "2026-12-17T16:24:48.878Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_0197zwwMhhdjmWM517UQ84QH",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d"
+  },
+  "question": "Answer this uncovered gate? toolu_0197zwwMhhdjmWM517UQ84QH",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_0197zwwMhhdjmWM517UQ84QH"
+    }
+  ]
+}
