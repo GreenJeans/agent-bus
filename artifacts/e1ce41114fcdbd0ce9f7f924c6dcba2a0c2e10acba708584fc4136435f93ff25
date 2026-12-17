@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-2543f462c97f",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97",
+    "turnId": "a37ff134-29da-4696-bc21-2125d15ce6c2",
+    "gateId": "toolu_01UE5i9UC9bKsLfscUKS4EBf",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/d0084-fix3/work && python3 -I - <<'EOF'\nsrc = open(\"verifier_harness_fix2.py\").read()\nsubs = [\n ('def writes(ev): return [e for e in ev if e.startswith((\"WRITE\", \"COPY\", \"POPEN\", \"RUN pkill\"))]',\n  'def writes(ev): return [e for e in ev if e.startswith((\"WRITE\", \"COPY\", \"POPEN\", \"RUN pkill\")) and \"h4-force-close.log\" not in e]  # fix3: coverage writes only; the E-1 log append is checked separately'),\n ('check(\"B3 record fields\", sorted(rec), [\"actor\", \"answers\", \"gates\", \"re",
+  "escalated_at": "2026-12-17T07:22:20.158Z",
+  "due": "2026-12-17T07:27:20.158Z",
+  "fired_at": "2026-12-17T07:27:20.699Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01UE5i9UC9bKsLfscUKS4EBf (tool-confirmation) on ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97 turn a37ff134-29da-4696-bc21-2125d15ce6c2. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-2543f462c97f --by <hand>. command: cd ~/ahpd-spike/work/d0084-fix3/work && python3 -I - <<'EOF'\nsrc = open(\"verifier_harness_fix2.py\").read()\nsubs = [\n ('def writes(ev): return [e for e in ev if e.startswith((\"WRITE\", \"COPY\", \"POPEN\", ",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
