@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-bc7acce658fa",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_0186m8UThKmPAW5XAwFcGXf5",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: lsof",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "lsof -nP -iTCP:9193 -sTCP:LISTEN || echo \"9193 down\"; tail -5 ~/ahpd-spike/g1/evidence/daemon-3.out | cut -c1-300; export PATH=/usr/local/bin:$PATH; docker ps -a --filter label=ahpd.computer=1 --format '{{.Names}} {{.Status}} keeper={{.Label \"ahpd.keeper\"}} disp={{.Label \"ahpd.disposable\"}} sess={{.Label \"ahpd.session\"}}'; docker volume ls --filter name=ahpd-state",
+  "gate_text_truncated": false,
+  "command_shape": "lsof -nP -iTCP:9193 -sTCP:LISTEN || echo \"9193 down\"; tail -5 ~/ahpd-spike/g1/evidence/daemon-3.out | cut -c1-300; export PATH=/usr/local/bin:$PATH; docker ps -a --filter label=ahpd.computer=1 --format '{{.Names}} {{.Status}} keeper={{.Label \"ahpd.keeper\"}} disp={{.Label \"ahpd.disposable\"}} sess={{.Label \"ahpd.session\"}}'; docker volume ls --filter name=ahpd-state",
+  "escalated_at": "2026-12-16T23:01:43.085Z",
+  "due": "2026-12-16T23:01:44.466Z",
+  "fired_at": "2026-12-16T23:01:44.468Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_0186m8UThKmPAW5XAwFcGXf5 (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T23:01:43.085Z (1s ago). why uncovered: command not in envelope: lsof. exact gate text:\nlsof -nP -iTCP:9193 -sTCP:LISTEN || echo \"9193 down\"; tail -5 ~/ahpd-spike/g1/evidence/daemon-3.out | cut -c1-300; export PATH=/usr/local/bin:$PATH; docker ps -a --filter label=ahpd.computer=1 --format '{{.Names}} {{.Status}} keeper={{.Label \"ahpd.keeper\"}} disp={{.Label \"ahpd.disposable\"}} sess={{.Label \"ahpd.session\"}}'; docker volume ls --filter name=ahpd-state\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_0186m8UThKmPAW5XAwFcGXf5 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_0186m8UThKmPAW5XAwFcGXf5",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_0186m8UThKmPAW5XAwFcGXf5"
+    }
+  ]
+}
