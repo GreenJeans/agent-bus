@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-f6ca3c79d7b5",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f",
+    "gateId": "toolu_01JLtzWfpv2nXDGXBCJ4DZYx",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/usr/local/bin:$PATH; cd ~/ahpd-spike/g1; grep -v 'connected, speaking\\|went away' evidence/daemon.out | tail -25 | cut -c1-400; docker ps -a --filter label=ahpd.computer=1 --format '{{.ID}} {{.Names}} {{.Status}} {{.Labels}}'; docker volume ls --filter name=ahpd",
+  "escalated_at": "2026-12-16T21:53:52.892Z",
+  "due": "2026-12-16T21:53:52.892Z",
+  "fired_at": "2026-12-16T21:53:52.984Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01JLtzWfpv2nXDGXBCJ4DZYx (tool-confirmation) on ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-f6ca3c79d7b5 --by <hand>. command: export PATH=/usr/local/bin:$PATH; cd ~/ahpd-spike/g1; grep -v 'connected, speaking\\|went away' evidence/daemon.out | tail -25 | cut -c1-400; docker ps -a --filter label=ahpd.computer=1 --format '{{.ID",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
