@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_018T6RAa7uTFo2mujBaGfMiv (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-17T00:02:15.153Z (1s ago). why uncovered: command substitution. exact gate text:\ncd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:/usr/local/bin:$PATH; E=../evidence/item5; git -C ../bots/gamma for-each-ref --format='%(refname) %(objectname:short)' > $E-refs-before.txt; cat $E-refs-before.txt; date -u +%FT%TZ > $E-t0.txt\nnode say.mjs tyler new:bot-chat:gamma 'Setup check, paste raw Bash output: git status 2>&1 | head -5; git log --oneline -3 2>&1; ls -la .git 2>&1 | head; git rev-parse --git-dir 2>&1; cat .git/objects/info/alternates 2>&1; mount | grep -E \"/Users|/opt/ahpd/git|host-objects|ahpd\"' 900 2>&1 | tee $E-gamma-t1.out | sed -n '/### reply/,/### tools/p'\nM=$(docker ps --filter label=ahpd.keeper=bot:gamma --format '{{.Names}}'); echo machine=$M; docker inspect $M --format '{{range .Mounts}}{{.Type}} {{.Name}} {{.Source}} -> {{.Destination}} rw={{.RW}}{{println}}{{end}}' | tee $E-gamma-mounts.txt\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_018T6RAa7uTFo2mujBaGfMiv (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-dbab0e7e4125",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T00:02:15.153Z",
+  "due": "2026-12-17T00:02:16.812Z",
+  "fired_at": "2026-12-17T00:02:16.813Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_018T6RAa7uTFo2mujBaGfMiv",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "question": "Answer this uncovered gate? toolu_018T6RAa7uTFo2mujBaGfMiv",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_018T6RAa7uTFo2mujBaGfMiv"
+    }
+  ]
+}
