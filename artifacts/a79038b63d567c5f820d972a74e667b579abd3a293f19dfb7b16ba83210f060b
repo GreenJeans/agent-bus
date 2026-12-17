@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-132480362640",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "turnId": "turn-1797464840556",
+    "gateId": "toolu_01TdEavhyXSbLMX4Z9buVrgy",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 -c \"\nfrom traceview import api,cli\nimport sys;sys.path.insert(0,'traceview/tests');import tv_fixtures as F,os\nd=api.build_snapshot(F.config(sessions={'path':os.path.join(F.SYN,'sessions.json')}),now=F.NOW)\nprint([ (r['entity'],r['state_detail']) for r in d['entities'] if r['state']=='WAITING-GATE'])\nprint(cli.waiting_text(d['entities']))\"",
+  "escalated_at": "2026-12-16T23:48:48.104Z",
+  "due": "2026-12-16T23:48:48.104Z",
+  "fired_at": "2026-12-16T23:48:48.221Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01TdEavhyXSbLMX4Z9buVrgy (tool-confirmation) on ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 turn turn-1797464840556. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-132480362640 --by <hand>. command: python3 -c \"\nfrom traceview import api,cli\nimport sys;sys.path.insert(0,'traceview/tests');import tv_fixtures as F,os\nd=api.build_snapshot(F.config(sessions={'path':os.path.join(F.SYN,'sessions.json')",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
