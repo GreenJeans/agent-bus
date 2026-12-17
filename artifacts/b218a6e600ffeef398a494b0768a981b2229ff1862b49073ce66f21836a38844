@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-cb15e40d81b1",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Q1xnqiQaWw8zLFwMa9MwBC",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4fa41a8-655a-4d1a-9b97-1a4d5e835719"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: import",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/turn-timing/scratch && python3 -I baseline_turns.py turns.json && cat > summarize.mjs <<'EOF'\nimport fs from 'node:fs';\nimport os from 'node:os';\nimport path from 'node:path';\nconst dist = process.argv[2];\nconst { timingSummary, gateWaitFromFeed } = await import(path.join(dist, 'convene-timing.js'));\nconst feed = path.join(os.homedir(), 'Library', 'Application Support', 'ahp-devtunnel-cli', 'gate-events.jsonl');\nconst { turns } = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));\nfor (const t of turns) {\n  if (t.session_uri && t.landed_at) {\n    const gw = gateWaitFromFeed(feed, t.session_uri, t.started_at ?? t.dispatched_at, t.landed_at);\n    t.gate_wait_secs = gw.secs; t.gates = gw.gates; t.sources.gate_wait_secs = 'gate-events feed (shipped gateWaitFromFeed, window [started_at, landed_at])';\n  }\n}\nconst inRoom = turns.filter((t) => /^(O|R)\\d? ?/.test(t.round) && !t.round.startsWith('PC'));\nconst out = { in_room: timingSummary(inRoom), full_chain: timingSummary(turns), gates: turns.filter((t) => t.gates?.length).map((t) => ({ turn_id: t.turn_id, gates: t.gates })) };\nfs.writeFileSync(process.argv[4], JSON.stringify(out, null, 1));\nfor (const k of ['in_room', 'full_chain']) {\n  const s = out[k];\n  console.log('=====', k, JSON.stringify(s.totals));\n  for (const r of s.rounds) console.log(' ', r.round.padEnd(34), r.turns, r.dispatched_at, r.landed_at, 'span', r.span_secs, 'gap', r.gap_secs);\n  console.log(' incomplete', s.incomplete);\n}\nfor (const t of out.full_chain.turns) console.log(t.turn_id.padEnd(30), t.dispatched_at, t.started_at, t.landed_at, t.turn_secs, t.gate_wait_secs, t.inter_round_gap_secs);\nEOF\n/opt/homebrew/bin/node summarize.mjs ~/ahpd-spike/work/turn-timing/repo/mcp-servers/agent-mesh/dist turns.json summary.json",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/turn-timing/scratch && python3 -I baseline_turns.py turns.json && cat > summarize.mjs <<'EOF'\nimport fs from 'node:fs';\nimport os from 'node:os';\nimport path from 'node:path';\nconst dist = process.argv[2];\nconst { timingSummary, gateWaitFromFeed } = await import(path.join(dist, 'convene-timing.js'));\nconst feed = path.join(os.homedir(), 'Library', 'Application Support', 'ahp-devtunnel-cli', 'gate-events.jsonl');\nconst { turns } = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));\nfor (const t of turns) {\n  if (t.session_uri && t.landed_at) {\n    const gw = gateWaitFromFeed(feed, t.session_uri, t.started_at ?? t.dispatched_at, t.landed_at);\n    t.gate_wait_secs = gw.secs; t.gates = gw.gates; t.sources.gate_wait_secs = 'gate-events feed (shipped gateWaitFromFeed, window [started_at, landed_at])';\n  }\n}\nconst inRoom = turns.filter((t) => /^(O|R)\\d? ?/.test(t.round) && !t.round.startsWith('PC'));\nconst out = { in_room: timingSummary(inRoom), full_chain: timingSummary(turns), gates: turns.filter((t) => t.gates?.length).map((t) => ({ turn_id: t.turn_id, gates: t.gates })) };\nfs.writeFileSync(process.argv[4], JSON.stringify(out, null, 1));\nfor (const k of ['in_room', 'full_chain']) {\n  const s = out[k];\n  console.log('=====', k, JSON.stringify(s.totals));\n  for (const r of s.rounds) console.log(' ', r.round.padEnd(34), r.turns, r.dispatched_at, r.landed_at, 'span', r.span_secs, 'gap', r.gap_secs);\n  console.log(' incomplete', s.incomplete);\n}\nfor (const t of out.full_chain.turns) console.log(t.turn_id.padEnd(30), t.dispatched_at, t.started_at, t.landed_at, t.turn_secs, t.gate_wait_secs, t.inter_round_gap_secs);\nEOF\n/opt/homebrew/bin/node summarize.mjs ~/ahpd-spike/work/turn-timing/repo/mcp-servers/agent-mesh/dist turns.json summary.json",
+  "escalated_at": "2026-12-16T21:50:21.657Z",
+  "due": "2026-12-16T21:50:24.706Z",
+  "fired_at": "2026-12-16T21:50:24.708Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 gate toolu_01Q1xnqiQaWw8zLFwMa9MwBC (tool-confirmation) turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. opened 2026-12-16T21:50:21.657Z (3s ago). why uncovered: command not in envelope: import. exact gate text:\ncd ~/ahpd-spike/work/turn-timing/scratch && python3 -I baseline_turns.py turns.json && cat > summarize.mjs <<'EOF'\nimport fs from 'node:fs';\nimport os from 'node:os';\nimport path from 'node:path';\nconst dist = process.argv[2];\nconst { timingSummary, gateWaitFromFeed } = await import(path.join(dist, 'convene-timing.js'));\nconst feed = path.join(os.homedir(), 'Library', 'Application Support', 'ahp-devtunnel-cli', 'gate-events.jsonl');\nconst { turns } = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));\nfor (const t of turns) {\n  if (t.session_uri && t.landed_at) {\n    const gw = gateWaitFromFeed(feed, t.session_uri, t.started_at ?? t.dispatched_at, t.landed_at);\n    t.gate_wait_secs = gw.secs; t.gates = gw.gates; t.sources.gate_wait_secs = 'gate-events feed (shipped gateWaitFromFeed, window [started_at, landed_at])';\n  }\n}\nconst inRoom = turns.filter((t) => /^(O|R)\\d? ?/.test(t.round) && !t.round.startsWith('PC'));\nconst out = { in_room: timingSummary(inRoom), full_chain: timingSummary(turns), gates: turns.filter((t) => t.gates?.length).map((t) => ({ turn_id: t.turn_id, gates: t.gates })) };\nfs.writeFileSync(process.argv[4], JSON.stringify(out, null, 1));\nfor (const k of ['in_room', 'full_chain']) {\n  const s = out[k];\n  console.log('=====', k, JSON.stringify(s.totals));\n  for (const r of s.rounds) console.log(' ', r.round.padEnd(34), r.turns, r.dispatched_at, r.landed_at, 'span', r.span_secs, 'gap', r.gap_secs);\n  console.log(' incomplete', s.incomplete);\n}\nfor (const t of out.full_chain.turns) console.log(t.turn_id.padEnd(30), t.dispatched_at, t.started_at, t.landed_at, t.turn_secs, t.gate_wait_secs, t.inter_round_gap_secs);\nEOF\n/opt/homebrew/bin/node summarize.mjs ~/ahpd-spike/work/turn-timing/repo/mcp-servers/agent-mesh/dist turns.json summary.json\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 --gate toolu_01Q1xnqiQaWw8zLFwMa9MwBC (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01Q1xnqiQaWw8zLFwMa9MwBC",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 --gate toolu_01Q1xnqiQaWw8zLFwMa9MwBC"
+    }
+  ]
+}
