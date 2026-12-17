@@ -1,0 +1,13 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b gate toolu_01PVaqxnGBCZJeezzhLrqZuq (tool-confirmation) turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. opened 2026-12-17T14:04:26.172Z (1s ago). why uncovered: path outside workdir: //. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/scratch && export PATH=/opt/homebrew/bin:$PATH && cat > connector-derive.mjs <<'EOF'
+// Runs the Stage-T piece-A connector's pure derivation (read-only) over one room dir.
+import { deriveRoom, orderForFeed } from '/Users/tylermorita/ahpd-spike/work/t2-a-tailer/agent-mesh/tools/event-feed/derive.mjs';
+const out = deriveRoom(process.argv[2]);
+process.stdout.write(JSON.stringify({ events: out.events, holes: out.holes, formats: out.formats, corr: out.corr, state: out.state }, null, 1) + '\n');
+EOF
+R=~/ahpd-spike/work/convene-records/room-20261216-w0290-02
+find $R -type f -not -path '*/packets/.git/*' -print0 | xargs -0 shasum -a 256 > shas-before.txt
+node connector-derive.mjs $R > connector-w0290-02.json && find $R -type f -not -path '*/packets/.git/*' -print0 | xargs -0 shasum -a 256 > shas-after.txt && diff shas-before.txt shas-after.txt && echo READONLY-OK
+shasum -a 256 /Users/tylermorita/ahpd-spike/work/t2-a-tailer/agent-mesh/tools/event-feed/derive.mjs
+grep -c '"event_id"' connector-w0290-02.json; grep '"kind"' connector-w0290-02.json | sort | uniq -c; sed -n '/"holes"/,$p' connector-w0290-02.json | head -30
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01PVaqxnGBCZJeezzhLrqZuq (keyed ticket)

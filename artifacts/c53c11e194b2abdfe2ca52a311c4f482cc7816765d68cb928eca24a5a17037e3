@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-c67f6e818ff6",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01PVaqxnGBCZJeezzhLrqZuq",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: //",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/scratch && export PATH=/opt/homebrew/bin:$PATH && cat > connector-derive.mjs <<'EOF'\n// Runs the Stage-T piece-A connector's pure derivation (read-only) over one room dir.\nimport { deriveRoom, orderForFeed } from '/Users/tylermorita/ahpd-spike/work/t2-a-tailer/agent-mesh/tools/event-feed/derive.mjs';\nconst out = deriveRoom(process.argv[2]);\nprocess.stdout.write(JSON.stringify({ events: out.events, holes: out.holes, formats: out.formats, corr: out.corr, state: out.state }, null, 1) + '\\n');\nEOF\nR=~/ahpd-spike/work/convene-records/room-20261216-w0290-02\nfind $R -type f -not -path '*/packets/.git/*' -print0 | xargs -0 shasum -a 256 > shas-before.txt\nnode connector-derive.mjs $R > connector-w0290-02.json && find $R -type f -not -path '*/packets/.git/*' -print0 | xargs -0 shasum -a 256 > shas-after.txt && diff shas-before.txt shas-after.txt && echo READONLY-OK\nshasum -a 256 /Users/tylermorita/ahpd-spike/work/t2-a-tailer/agent-mesh/tools/event-feed/derive.mjs\ngrep -c '\"event_id\"' connector-w0290-02.json; grep '\"kind\"' connector-w0290-02.json | sort | uniq -c; sed -n '/\"holes\"/,$p' connector-w0290-02.json | head -30",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/scratch && export PATH=/opt/homebrew/bin:$PATH && cat > connector-derive.mjs <<'EOF'\n// Runs the Stage-T piece-A connector's pure derivation (read-only) over one room dir.\nimport { deriveRoom, orderForFeed } from '/Users/tylermorita/ahpd-spike/work/t2-a-tailer/agent-mesh/tools/event-feed/derive.mjs';\nconst out = deriveRoom(process.argv[2]);\nprocess.stdout.write(JSON.stringify({ events: out.events, holes: out.holes, formats: out.formats, corr: out.corr, state: out.state }, null, 1) + '\\n');\nEOF\nR=~/ahpd-spike/work/convene-records/room-20261216-w0290-02\nfind $R -type f -not -path '*/packets/.git/*' -print0 | xargs -0 shasum -a 256 > shas-before.txt\nnode connector-derive.mjs $R > connector-w0290-02.json && find $R -type f -not -path '*/packets/.git/*' -print0 | xargs -0 shasum -a 256 > shas-after.txt && diff shas-before.txt shas-after.txt && echo READONLY-OK\nshasum -a 256 /Users/tylermorita/ahpd-spike/work/t2-a-tailer/agent-mesh/tools/event-feed/derive.mjs\ngrep -c '\"event_id\"' connector-w0290-02.json; grep '\"kind\"' connector-w0290-02.json | sort | uniq -c; sed -n '/\"holes\"/,$p' connector-w0290-02.json | head -30",
+  "escalated_at": "2026-12-17T14:04:26.172Z",
+  "due": "2026-12-17T14:04:27.618Z",
+  "fired_at": "2026-12-17T14:04:27.620Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b gate toolu_01PVaqxnGBCZJeezzhLrqZuq (tool-confirmation) turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. opened 2026-12-17T14:04:26.172Z (1s ago). why uncovered: path outside workdir: //. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/scratch && export PATH=/opt/homebrew/bin:$PATH && cat > connector-derive.mjs <<'EOF'\n// Runs the Stage-T piece-A connector's pure derivation (read-only) over one room dir.\nimport { deriveRoom, orderForFeed } from '/Users/tylermorita/ahpd-spike/work/t2-a-tailer/agent-mesh/tools/event-feed/derive.mjs';\nconst out = deriveRoom(process.argv[2]);\nprocess.stdout.write(JSON.stringify({ events: out.events, holes: out.holes, formats: out.formats, corr: out.corr, state: out.state }, null, 1) + '\\n');\nEOF\nR=~/ahpd-spike/work/convene-records/room-20261216-w0290-02\nfind $R -type f -not -path '*/packets/.git/*' -print0 | xargs -0 shasum -a 256 > shas-before.txt\nnode connector-derive.mjs $R > connector-w0290-02.json && find $R -type f -not -path '*/packets/.git/*' -print0 | xargs -0 shasum -a 256 > shas-after.txt && diff shas-before.txt shas-after.txt && echo READONLY-OK\nshasum -a 256 /Users/tylermorita/ahpd-spike/work/t2-a-tailer/agent-mesh/tools/event-feed/derive.mjs\ngrep -c '\"event_id\"' connector-w0290-02.json; grep '\"kind\"' connector-w0290-02.json | sort | uniq -c; sed -n '/\"holes\"/,$p' connector-w0290-02.json | head -30\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01PVaqxnGBCZJeezzhLrqZuq (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
