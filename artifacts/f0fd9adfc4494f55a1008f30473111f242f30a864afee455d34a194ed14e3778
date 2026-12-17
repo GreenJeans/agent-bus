@@ -1,0 +1,5 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 gate toolu_01MqKetLtKHJRYLTba4BgZhZ (tool-confirmation) turn f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4. opened 2026-12-17T09:06:44.131Z (1s ago). why uncovered: forbidden: sed -i. exact gate text:
+cd ~/ahpd-spike/work/b1b-follow/cli && export PATH=/opt/homebrew/bin:$PATH && sed -i '' 's|^import { acquireLock, assertHeartbeatFree, ATTEND_ACTIONS_FILE, commandShapeOf, EXCLUDED_KINDS, isHumanTicketed,|import { acquireLock, assertHeartbeatFree, ATTEND_ACTIONS_FILE, commandShapeOf, EXCLUDED_KINDS, FollowInbox, isHumanTicketed,|' src/cli.ts && sed -i '' '/^import { acquireLock, assertHeartbeatFree/a\
+import { runRootFollower, type FollowConnection } from "./attend-follow.js";
+' src/cli.ts && npx tsc --noEmit 2>&1 | head
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 --gate toolu_01MqKetLtKHJRYLTba4BgZhZ (keyed ticket)
