@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-9af43f40c29f",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01BA5fXE9UFi6ZtXXJWhmTPA",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f6294024-e2a6-4736-b625-f5f6cdad175f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/workspace/builds",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv24-fix && python3 -I -c \"\nimport json\nd=json.load(open('evidence/live-entities-before.json'))\nfor r in d['entities']:\n  if r['entity'] in ('merge-lane-round4','merge-lane-round2','d0016-exhibit2','kit-foundation-cont'):\n    print(r['entity'],r['state'],r['state_detail'],r['also'],r['last_motion_at'],(r.get('why') or {}))\ns=json.load(open('../traceview-truth-fix/snapshot-2026-12-15-2219.json'))\nfor r in s['entities']:\n  if r['entity'] in ('kit-foundation-cont','merge-lane-round2','merge-lane-round4'):\n    print('1215',r['entity'],r['state'],r['state_detail'],r['also'],r['last_motion_at'])\n\"; ls ~/workspace/builds | grep -i \"kit-foundation\\b\\|cont\"",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv24-fix && python3 -I -c \"\nimport json\nd=json.load(open('evidence/live-entities-before.json'))\nfor r in d['entities']:\n  if r['entity'] in ('merge-lane-round4','merge-lane-round2','d0016-exhibit2','kit-foundation-cont'):\n    print(r['entity'],r['state'],r['state_detail'],r['also'],r['last_motion_at'],(r.get('why') or {}))\ns=json.load(open('../traceview-truth-fix/snapshot-2026-12-15-2219.json'))\nfor r in s['entities']:\n  if r['entity'] in ('kit-foundation-cont','merge-lane-round2','merge-lane-round4'):\n    print('1215',r['entity'],r['state'],r['state_detail'],r['also'],r['last_motion_at'])\n\"; ls ~/workspace/builds | grep -i \"kit-foundation\\b\\|cont\"",
+  "escalated_at": "2026-12-17T02:17:47.767Z",
+  "due": "2026-12-17T02:17:49.125Z",
+  "fired_at": "2026-12-17T02:17:49.127Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_01BA5fXE9UFi6ZtXXJWhmTPA (tool-confirmation) turn f6294024-e2a6-4736-b625-f5f6cdad175f. opened 2026-12-17T02:17:47.767Z (1s ago). why uncovered: path outside workdir: ~/workspace/builds. exact gate text:\ncd ~/ahpd-spike/work/tv24-fix && python3 -I -c \"\nimport json\nd=json.load(open('evidence/live-entities-before.json'))\nfor r in d['entities']:\n  if r['entity'] in ('merge-lane-round4','merge-lane-round2','d0016-exhibit2','kit-foundation-cont'):\n    print(r['entity'],r['state'],r['state_detail'],r['also'],r['last_motion_at'],(r.get('why') or {}))\ns=json.load(open('../traceview-truth-fix/snapshot-2026-12-15-2219.json'))\nfor r in s['entities']:\n  if r['entity'] in ('kit-foundation-cont','merge-lane-round2','merge-lane-round4'):\n    print('1215',r['entity'],r['state'],r['state_detail'],r['also'],r['last_motion_at'])\n\"; ls ~/workspace/builds | grep -i \"kit-foundation\\b\\|cont\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01BA5fXE9UFi6ZtXXJWhmTPA (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
