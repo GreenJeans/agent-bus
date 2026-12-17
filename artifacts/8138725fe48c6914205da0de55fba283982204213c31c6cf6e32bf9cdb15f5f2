@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-88102203f0ec",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+    "turnId": "bcd87c0c-2ec6-4210-b32d-dfde95b8bc88",
+    "gateId": "toolu_01428PLcJumFUkqoDcbCanrq",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/b3o2-bridge/agent-mesh/lanes/langgraph && python3 - <<'EOF'\np='lg_lane/park_bridge.py'\ns=open(p).read()\ns=s.replace('doc, err = (reader_fn or remote_read)(remote, reader, wm) if reader_fn is None else reader_fn(wm)',\n 'doc, err = reader_fn(wm) if reader_fn is not None else remote_read(remote, reader, wm)')\ns=s.replace('if inode is not None and int(inode) != st[\"inode\"] or off > st[\"size\"]:',\n 'if (inode is not None and int(inode) != st[\"inode\"]) or off > st[\"size\"]:')\nopen(p",
+  "escalated_at": "2026-12-17T06:42:33.133Z",
+  "due": "2026-12-17T06:42:33.133Z",
+  "fired_at": "2026-12-17T06:42:33.260Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01428PLcJumFUkqoDcbCanrq (tool-confirmation) on ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd turn bcd87c0c-2ec6-4210-b32d-dfde95b8bc88. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-88102203f0ec --by <hand>. command: cd ~/ahpd-spike/work/b3o2-bridge/agent-mesh/lanes/langgraph && python3 - <<'EOF'\np='lg_lane/park_bridge.py'\ns=open(p).read()\ns=s.replace('doc, err = (reader_fn or remote_read)(remote, reader, wm) if r",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
