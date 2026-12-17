@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-6582639b816a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01EUhn3CKKzTPjBtKMt7KVMY",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: (npm",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/tv22-fix/repo && export PATH=/opt/homebrew/bin:$PATH && E=../evidence && (npm ci --silent >$E/npm-ci-root.log 2>&1; npm ci --silent --prefix mcp-servers/agent-mesh >$E/npm-ci-server.log 2>&1; npm run test:docs >$E/base-docs.log 2>&1; npm run test:server >$E/base-server.log 2>&1; echo done) ; grep -E '^# (tests|pass|fail|skipped)' $E/base-docs.log $E/base-server.log",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/tv22-fix/repo && export PATH=/opt/homebrew/bin:$PATH && E=../evidence && (npm ci --silent >$E/npm-ci-root.log 2>&1; npm ci --silent --prefix mcp-servers/agent-mesh >$E/npm-ci-server.log 2>&1; npm run test:docs >$E/base-docs.log 2>&1; npm run test:server >$E/base-server.log 2>&1; echo done) ; grep -E '^# (tests|pass|fail|skipped)' $E/base-docs.log $E/base-server.log",
+  "escalated_at": "2026-12-16T22:40:36.937Z",
+  "due": "2026-12-16T22:40:38.731Z",
+  "fired_at": "2026-12-16T22:40:38.733Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01EUhn3CKKzTPjBtKMt7KVMY (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T22:40:36.937Z (1s ago). why uncovered: command not in envelope: (npm. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/tv22-fix/repo && export PATH=/opt/homebrew/bin:$PATH && E=../evidence && (npm ci --silent >$E/npm-ci-root.log 2>&1; npm ci --silent --prefix mcp-servers/agent-mesh >$E/npm-ci-server.log 2>&1; npm run test:docs >$E/base-docs.log 2>&1; npm run test:server >$E/base-server.log 2>&1; echo done) ; grep -E '^# (tests|pass|fail|skipped)' $E/base-docs.log $E/base-server.log\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01EUhn3CKKzTPjBtKMt7KVMY (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01EUhn3CKKzTPjBtKMt7KVMY",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01EUhn3CKKzTPjBtKMt7KVMY"
+    }
+  ]
+}
