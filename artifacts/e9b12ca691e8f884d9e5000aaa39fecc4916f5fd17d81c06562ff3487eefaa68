@@ -1,0 +1,302 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01AY3JMKqeCbqUGrbCE9HmNA (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T16:50:05.950Z (1s ago). why uncovered: forbidden: gh. exact gate text [TRUNCATED by the answer leg]:
+mkdir -p /tmp/seats395 && cat > /tmp/seats395/new_seats_section.py <<'PYEOF'
+# ---------------------------------------------------------------- Seats (#395)
+# No standing seats (decision #395, main chat 2026-12-16 10:26 PT; tasking
+# #393; finding F-SEATS-WIDGET-LIVE-RENDER, register home D-0120). The Seats
+# widget renders two blocks, from these inputs only:
+#   Block 1  live convenings — the convenings collector's CACHE
+#            (convenings-collector.py: Mac convene-records joined with the
+#            daemon's .session-status.json). The board never reads the Mac
+#            at render time. A CLOSED record drops off; absence is the
+#            render for a function that is not convened.
+#   Block 2  function states for the four working functions — derived from
+#            Block 1's convening activity + the function-def registry (the
+#            descriptor registry's function defs) + the D-0125 inventory
+#            (the surface fact source), with legacy ledger labels resolved
+#            READ-SIDE through provenance_alias.py (no ledger is rewritten).
+# Blocked-state surface (declared at birth): BLIND (cache missing /
+# unreadable / the collector's read failed, with the reason) vs STALE (cache
+# read older than 35 min) vs empty-by-fact (read OK, zero open convenings).
+# The three never merge.
+#
+# Retired here (#395): the OpenBot seat probe (#394; it was already dead at
+# 114a9b2), seat_roster.py and the roster derivation's inputs —
+# fleet/dispositions.yaml (a historical record; the board renders nothing
+# from it), seat-availability.json and the Beads owed-by-seat join.
+# RING_LEDGER (~/workspace/agent-platforms/dispatch-ledger.jsonl, the ring
+# book) is no longer read: F-RING-LEDGER-FROZEN-SOURCE — the ring book is a
+# closed historical record (Registrar ruling, 2026-12-17).
+CONVENINGS_CACHE = os.environ.get("CONVENINGS_STATE") or os.path.expanduser(
+    "~/workspace/agent-platforms/convenings-state.json")
+CONVENINGS_STALE_MIN = 35
+KEEL_INVENTORY = os.environ.get("SEATS_KEEL_INVENTORY") or os.path.expanduser(
+    "~/workspace/agent-platforms/KEEL-SEAT-INVENTORY-2026-12-16.md")
+FUNCTION_DEFS_DIR = os.environ.get("SEATS_FUNCTION_DEFS") or os.path.expanduser(
+    "~/workspace/agent-mesh/mcp-servers/agent-mesh/functions")
+HUB_LEDGER = os.environ.get("HUB_DISPATCH_LEDGER") or os.path.expanduser(
+    "~/workspace/goals/morning-brief/hidden_files/dispatch-ledger.json")
+SEATS_RETIRED = "OpenBot exit complete (#394); no standing seats (#395)"
+
+
+def convenings_view(path, t):
+    """The convenings cache -> {state: LIVE | EMPTY | STALE | BLIND, reason,
+    read_at, age_min, open, closed_n, read_status}. Never raises. BLIND =
+    the cache is missing / unreadable / its read failed; STALE = the read is
+    older than CONVENINGS_STALE_MIN; EMPTY = read OK, zero open (by fact)."""
+    v = {"path": path, "open": [], "closed_n": 0, "read_at": None, "age_min": None}
+    try:
+        with open(path) as f:
+            d = json.load(f)
+        if not isinstance(d, dict) or not isinstance(d.get("read_status"), dict):
+            raise ValueError("not a convenings-state cache (no read_status block)")
+    except FileNotFoundError:
+        v.update(state="BLIND", reason="cache missing (%s)" % path)
+        return v
+    except Exception as e:
+        v.update(state="BLIND", reason="cache unreadable (%s: %s)"
+                 % (type(e).__name__, str(e)[:80]))
+        return v
+    rs = d["read_status"]
+    v["read_status"] = {k: rs.get(k) for k in ("ok", "error", "read_at", "last_ok_at",
+                                                "consecutive_failures", "records_listed",
+                                                "records_unreadable", "tracker")}
+    read_at = _ts(rs.get("read_at"))
+    if read_at is None:
+        try:
+            read_at = datetime.datetime.fromtimestamp(os.path.getmtime(path)).astimezone()
+        except OSError:
+            read_at = None
+    v["read_at"] = read_at.isoformat(timespec="seconds") if read_at else None
+    v["age_min"] = (t - read_at).total_seconds() / 60.0 if read_at else None
+    if not rs.get("ok"):
+        v.update(state="BLIND", reason="collector read failed: %s (%s consecutive; last "
+                 "good read %s)" % (str(rs.get("error") or "unnamed")[:120],
+                                    rs.get("consecutive_failures", "?"),
+                                    rs.get("last_ok_at") or "never"))
+        return v
+    convs = d.get("convenings")
+    if not isinstance(convs, list):
+        v.update(state="BLIND", reason="cache carries no convenings list")
+        return v
+    # The record's state is the authority: CLOSED drops off the render.
+    v["open"] = [c for c in convs if isinstance(c, dict)
+                 and str(c.get("state") or "").upper() != "CLOSED"]
+    v["closed_n"] = len(convs) - len(v["open"])
+    if v["age_min"] is None or v["age_min"] > CONVENINGS_STALE_MIN:
+        v.update(state="STALE", reason="cache read %s old > %dm budget" % (
+            age_str_min(v["age_min"]) if v["age_min"] is not None else "undated",
+            CONVENINGS_STALE_MIN))
+    else:
+        v["state"] = "LIVE" if v["open"] else "EMPTY"
+    return v
+
+
+def _seat_inputs():
+    """Read Block 2's registry inputs. -> {name: {ok, error, ...}}; a failed
+    read is named, never a silently thinner derivation."""
+    import provenance_alias as pa
+    out = {}
+    try:
+        defs = pa.load_function_defs(FUNCTION_DEFS_DIR)
+        out["registry"] = {"ok": True, "defs": defs, "path": FUNCTION_DEFS_DIR}
+    except Exception as e:
+        out["registry"] = {"ok": False, "defs": [], "path": FUNCTION_DEFS_DIR,
+                           "error": "%s: %s" % (type(e).__name__, str(e)[:80])}
+    try:
+        with open(KEEL_INVENTORY) as f:
+            ents = pa.inventory_entries(f.read())
+        missing = [e for e in pa.INVENTORY_ENTRY.values() if e not in ents]
+        out["inventory"] = {"ok": True, "entries": ents, "missing": missing,
+                            "path": KEEL_INVENTORY}
+    except Exception as e:
+        out["inventory"] = {"ok": False, "entries": {}, "missing": [],
+                            "path": KEEL_INVENTORY,
+                            "error": "%s: %s" % (type(e).__name__, str(e)[:80])}
+    try:
+        with open(HUB_LEDGER) as f:
+            rows = [r for r in json.load(f).get("dispatches", [])
+                    if isinstance(r, dict) and not r.get("outcome")]
+        out["ledger"] = {"ok": True, "rows": rows, "path": HUB_LEDGER}
+    except Exception as e:
+        out["ledger"] = {"ok": False, "rows": [], "path": HUB_LEDGER,
+                         "error": "%s: %s" % (type(e).__name__, str(e)[:80])}
+    return out
+
+
+def seat_function_states(view, inputs):
+    """Block 2. -> ({function: record}, [unresolved participant notes],
+    ledger census). record: {state, convened_in, tasked, form, inventory}.
+    States: CONVENED (in an open convening) · TASKED (open ledger rows
+    resolve to it) · CONTINUOUS (coordination: D-0125 i-4, no seat) · NOT
+    CONVENED (read OK, nothing open carries it) · UNKNOWN (convening
+    source BLIND/STALE and no other fact). No idle state exists."""
+    import provenance_alias as pa
+    defs = inputs["registry"]["defs"]
+    inv = inputs["inventory"]
+    fs = {fn: {"convened_in": [], "tasked": []} for fn in pa.WORKING_FUNCTIONS}
+    unresolved = []
+    if view["state"] in ("LIVE", "EMPTY"):
+        for c in view["open"]:
+            for p in c.get("participants") or []:
+                fn, note = pa.participant_function(p.get("function_axis"),
+                                                   p.get("family_tier"), defs)
+                if fn in fs:
+                    s = p.get("session") or {}
+                    fs[fn]["convened_in"].append({
+                        "convening": c.get("id"), "seat": p.get("seat"),
+                        "session_uri": p.get("session_uri"),
+                        "session": (s.get("status") if s.get("tracked") else "untracked"),
+                        "current": bool(s.get("current")), "basis": note})
+                elif fn is None and "mode unresolved" in note:
+                    unresolved.append("%s %s (%s): %s" % (c.get("id"), p.get("seat"),
+                                                          p.get("family_tier"), note))
+    census = {"open_rows": len(inputs["ledger"]["rows"]), "resolved": 0,
+              "shape": 0, "unknown": 0}
+    for r in inputs["ledger"]["rows"]:
+        for field, label, res in pa.resolve_row(r):
+            census[{"function": "resolved"}.get(res.kind, res.kind)] += 1
+            if res.kind == "function" and res.function in fs:
+                fs[res.function]["tasked"].append({
+                    "dispatch_id": r.get("dispatch_id"), "field": field,
+                    "label": label, "ref": res.ref})
+    for fn, rec in fs.items():
+        ent = pa.INVENTORY_ENTRY[fn]
+        rec["inventory"] = ({"entry": ent, "title": inv["entries"].get(ent)}
+                            if inv["ok"] else {"entry": ent, "title": None})
+        form = []
+        for d in defs:
+            for m in d.get("modes") or ():
+                if "%s-%s" % (d.get("id"), m.get("mode")) == fn:
+                    form.append("function-def %s/%s %s, family-lock %s"
+                                % (d.get("id"), m.get("mode"), m.get("familyTier"),
+                                   m.get("familyLock")))
+        if not form:
+            form.append("no function-def in the registry" if inputs["registry"]["ok"]
+                        else "function-def registry UNREADABLE")
+        rec["form"] = form
+        live = view["state"] in ("LIVE", "EMPTY")
+        if rec["convened_in"]:
+            rec["state"] = "CONVENED"
+        elif fn == "coordination" and rec["inventory"]["title"]:
+            rec["state"] = "CONTINUOUS"
+        elif rec["tasked"]:
+            rec["state"] = "TASKED"
+        else:
+            rec["state"] = "NOT CONVENED" if live else "UNKNOWN"
+    return fs, unresolved, census
+
+
+def _convening_line(c, t):
+    s = c.get("sessions") or {}
+    st = ", ".join("%s %d" % kv for kv in sorted((s.get("statuses") or {}).items()))
+    return ("- %s — %s %s (opened %s), %s → %s, by %s · functions: %s · sessions "
+            "%s/%s tracked, %s current%s" % (
+                c.get("id"), c.get("state"), age_str(c.get("convened_at")),
+                c.get("convened_at") or "?", c.get("mode") or "?",
+                c.get("expected_outcome") or "?", c.get("convened_by") or "?",
+                ", ".join(c.get("functions") or []) or "none recorded",
+                s.get("tracked", "?"), s.get("linked", "?"), s.get("current", "?"),
+                (" (%s)" % st) if st else ""))
+
+
+def _function_line(fn, rec, view):
+    bits = []
+    if rec["state"] == "CONTINUOUS":
+        bits.append("no seat; continuity in the registers (D-0125 %s)"
+                    % rec["inventory"]["entry"])
+    for c in rec["convened_in"]:
+        bits.append("in %s as %s (session %s%s)" % (
+            c["convening"], c["seat"], c["session"], "" if c["current"] else ", not current"))
+    if rec["tasked"]:
+        bits.append("open ledger rows: %s" % ", ".join(
+            "%s %s %r→%s" % (x["dispatch_id"], x["field"], x["label"], x["ref"])
+            for x in rec["tasked"][:6]) + (" +%d more" % (len(rec["tasked"]) - 6)
+                                           if len(rec["tasked"]) > 6 else ""))
+    if rec["state"] == "NOT CONVENED":
+        bits.append("no open convening carries it (read OK)")
+    if view["state"] in ("BLIND", "STALE"):
+        bits.append("convening activity %s — not 'not convened'" % view["state"])
+    inv = rec["inventory"]
+    bits.append("form: %s" % "; ".join(rec["form"]))
+    bits.append("D-0125 %s%s" % (inv["entry"], (" “%s”" % inv["title"][:70]) if inv["title"]
+                                 else " (inventory entry not in hand)"))
+    return "- %s — %s: %s" % (fn, rec["state"], " · ".join(bits))
+
+
+def _source_status(view, inputs, census):
+    reg, inv, led = inputs["registry"], inputs["inventory"], inputs["ledger"]
+    cv = "convenings cache %s — %s%s" % (
+        view["path"], view["state"],
+        (" (read %s, %s ago)" % (view["read_at"], age_str_min(view["age_min"])))
+        if view.get("read_at") else "")
+    rg = ("function-def registry %s — %d def(s): %s" % (
+        reg["path"], len(reg["defs"]), ", ".join(
+            "%s[%s]" % (d.get("id"), "/".join(m.get("mode", "?") for m in d.get("modes") or ()))
+            for d in reg["defs"]) or "none")
+          if reg["ok"] else "function-def registry %s — ⚠️ UNREADABLE (%s)"
+          % (reg["path"], reg["error"]))
+    iv = ("D-0125 inventory %s — entries %s%s" % (
+        inv["path"], ", ".join(sorted(set(inv["entries"]) & set(
+            __import__("provenance_alias").INVENTORY_ENTRY.values()))) or "none",
+        (" (⚠️ missing %s)" % ", ".join(inv["missing"])) if inv["missing"] else "")
+          if inv["ok"] else "D-0125 inventory %s — ⚠️ UNREADABLE (%s)"
+          % (inv["path"], inv["error"]))
+    lg = ("hub dispatch ledger %s — %d open row(s); labels via provenance_alias "
+          "(read-side): %d resolved, %d shape, %d unknown" % (
+              led["path"], census["open_rows"], census["resolved"], census["shape"],
+              census["unknown"])
+          if led["ok"] else "hub dispatch ledger %s — ⚠️ UNREADABLE (%s)"
+          % (led["path"], led["error"]))
+    return [cv, rg, iv, lg]
+
+
+def sec_seats(board):
+    """Seats widget (#395). A fault in the derivation degrades to a
+    blind-spot line; it never takes the board down with it."""
+    try:
+        return _sec_seats(board)
+    except Exception as e:
+        board["seats"] = {"retired": SEATS_RETIRED,
+                          "error": "derivation fault: %s" % str(e)[:80]}
+        return ["- ⚠️ Seats derivation FAULT (%s: %s) — convenings + function "
+                "states BLIND this render" % (type(e).__name__, str(e)[:80])]
+
+
+def _sec_seats(board):
+    t = now()
+    view = convenings_view(CONVENINGS_CACHE, t)
+    inputs = _seat_inputs()
+    fs, unresolved, census = seat_function_states(view, inputs)
+    lines = ["- **Live convenings** (no standing seats, #395; a CLOSED convening "
+             "drops off; source: the convenings cache, never the Mac directly)"]
+    rs = view.get("read_status") or {}
+    if view["state"] == "BLIND":
+        lines.append("- ⚠️ BLIND — %s. Convening state UNKNOWN: blind, not empty."
+                     % view["reason"])
+    elif view["state"] == "STALE":
+        lines.append("- ⚠️ STALE — %s; the last read's %d open convening(s) (%s) "
+                     "are NOT presented as live." % (
+                         view["reason"], len(view["open"]),
+                         ", ".join(c.get("id") or "?" for c in view["open"]) or "none"))
+    elif view["state"] == "EMPTY":
+        lines.append("- No open convenings — empty by fact: read OK %s ago, %s "
+                     "record(s) read, %d CLOSED." % (
+                         age_str_min(view["age_min"]),
+                         rs.get("records_listed", "?"), view["closed_n"]))
+    else:
+        for c in view["open"]:
+            lines.append(_convening_line(c, t))
+    if view["state"] in ("LIVE", "EMPTY"):
+        bad = rs.get("records_unreadable") or []
+        if bad:
+            lines.append("- ⚠️ %d convene-record(s) UNREADABLE on the Mac (partial "
+                         "read — these are unknown, not closed): %s" % (len(bad), ", ".join(
+                             "%s (%s)" % (b.get("id"), b.get("error")) for b in bad[:5])))
+        tr = rs.get("tracker") or {}
+        if not tr.get("ok"):
+            lines.append("- ⚠️ daemon tracker (.session-status.json) UNREADABLE (%s) — "
+                         "session join BLIND" % (tr.get("error") or "unnamed"))
+    lines.append("- **Function states** (convening activity + function-def registry + "
+                 "D-0125 inventory; legacy ledger labels via provenance_alias, read-side)")
+    for fn, re
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01AY3JMKqeCbqUGrbCE9HmNA (keyed ticket)
