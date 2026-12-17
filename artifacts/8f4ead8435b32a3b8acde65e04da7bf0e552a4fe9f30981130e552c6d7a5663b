@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-7f4e35bbc73e",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_019VhEskrUJCmeKKskanEhzX",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bcd87c0c-2ec6-4210-b32d-dfde95b8bc88"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "ssh -o BatchMode=yes -o ConnectTimeout=5 localhost 'echo ssh-ok; hostname' 2>&1 | tail -2; grep -c . ~/.ssh/authorized_keys; awk '{print $NF}' ~/.ssh/authorized_keys",
+  "gate_text_truncated": false,
+  "command_shape": "ssh -o BatchMode=yes -o ConnectTimeout=5 localhost 'echo ssh-ok; hostname' 2>&1 | tail -2; grep -c . ~/.ssh/authorized_keys; awk '{print $NF}' ~/.ssh/authorized_keys",
+  "escalated_at": "2026-12-17T10:50:39.267Z",
+  "due": "2026-12-17T10:50:41.322Z",
+  "fired_at": "2026-12-17T10:50:41.322Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd gate toolu_019VhEskrUJCmeKKskanEhzX (tool-confirmation) turn bcd87c0c-2ec6-4210-b32d-dfde95b8bc88. opened 2026-12-17T10:50:39.267Z (2s ago). why uncovered: forbidden: ssh. exact gate text:\nssh -o BatchMode=yes -o ConnectTimeout=5 localhost 'echo ssh-ok; hostname' 2>&1 | tail -2; grep -c . ~/.ssh/authorized_keys; awk '{print $NF}' ~/.ssh/authorized_keys\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd --gate toolu_019VhEskrUJCmeKKskanEhzX (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
