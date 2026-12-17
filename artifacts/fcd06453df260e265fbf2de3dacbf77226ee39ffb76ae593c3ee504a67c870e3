@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-e421191ce55a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01PM5EAneqEoMeV7JDr6KEHH",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "87554d25-d4ef-4fe8-99fb-065e9ac4b0be"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ../wt-tv15",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv15 && rm -rf wt-tv15 && git -C agent-mesh worktree add -q --detach ../wt-tv15 40cc7f9 && cd wt-tv15 && python3 -m unittest discover -s traceview/tests 2>&1 | tail -4; cd .. && git -C agent-mesh worktree remove --force ../wt-tv15",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv15 && rm -rf wt-tv15 && git -C agent-mesh worktree add -q --detach ../wt-tv15 40cc7f9 && cd wt-tv15 && python3 -m unittest discover -s traceview/tests 2>&1 | tail -4; cd .. && git -C agent-mesh worktree remove --force ../wt-tv15",
+  "escalated_at": "2026-12-16T21:44:41.742Z",
+  "due": "2026-12-16T21:44:45.793Z",
+  "fired_at": "2026-12-16T21:44:45.796Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 gate toolu_01PM5EAneqEoMeV7JDr6KEHH (tool-confirmation) turn 87554d25-d4ef-4fe8-99fb-065e9ac4b0be. opened 2026-12-16T21:44:41.742Z (4s ago). why uncovered: path outside workdir: ../wt-tv15. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/merge-lane-tv15 && rm -rf wt-tv15 && git -C agent-mesh worktree add -q --detach ../wt-tv15 40cc7f9 && cd wt-tv15 && python3 -m unittest discover -s traceview/tests 2>&1 | tail -4; cd .. && git -C agent-mesh worktree remove --force ../wt-tv15\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 --gate toolu_01PM5EAneqEoMeV7JDr6KEHH (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
