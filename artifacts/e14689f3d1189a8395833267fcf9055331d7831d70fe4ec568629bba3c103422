@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-f2d160e29f8d",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f",
+    "gateId": "toolu_01Vj8XQ7ETvCSNmnW7HdpNA5",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; cat > p6-group.mjs <<'EOF'\nimport { connect, out, uuid } from './ahp.mjs';\nconst [title, ...ids] = process.argv.slice(2);\nconst c = await connect('tyler');\nconst ch = `ahp-session:/${uuid()}`;\nconst participants = ids.map(id => (id.includes('=') ? (([i, s]) => ({ id: i, speaks: s }))(id.split('=')) : { id }));\ntry { out('create', await c.call('createSession', { channel: ch, provider: 'group', config: { title, participants } })); } ca",
+  "escalated_at": "2026-12-16T23:14:07.609Z",
+  "due": "2026-12-16T23:14:07.609Z",
+  "fired_at": "2026-12-16T23:14:07.712Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Vj8XQ7ETvCSNmnW7HdpNA5 (tool-confirmation) on ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-f2d160e29f8d --by <hand>. command: cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; cat > p6-group.mjs <<'EOF'\nimport { connect, out, uuid } from './ahp.mjs';\nconst [title, ...ids] = process.argv.slice(2);\nconst c = await",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
