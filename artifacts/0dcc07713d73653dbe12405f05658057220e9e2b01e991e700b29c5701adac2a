@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-a5b74008e043",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01DoUWnPTAATTfzSnLxCCZPf",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: set",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "set -e; G=~/ahpd-spike/g1; cd $G; cp -Rp ~/ahpd-spike/g0/node_modules ~/ahpd-spike/g0/package.json ~/ahpd-spike/g0/package-lock.json .; mkdir -p xdg/ahpd bots home claude-config work probe evidence; chmod 700 home xdg\ncat > ahpd-g1 <<'EOF'\n#!/bin/zsh\n# ahpd CLI pinned to the ISOLATED G1 config (never the production xdg)\nG=/Users/tylermorita/ahpd-spike/g1\nexport XDG_CONFIG_HOME=$G/xdg HOME=$G/home PATH=/usr/local/bin:/opt/homebrew/bin:$PATH NO_UPDATE_NOTIFIER=1\nexec /opt/homebrew/bin/node $G/node_modules/@ahpd/server/dist/main.js \"$@\"\nEOF\nchmod 755 ahpd-g1; ./ahpd-g1 --version; ./ahpd-g1 user --help 2>&1 | head -30",
+  "gate_text_truncated": false,
+  "command_shape": "set -e; G=~/ahpd-spike/g1; cd $G; cp -Rp ~/ahpd-spike/g0/node_modules ~/ahpd-spike/g0/package.json ~/ahpd-spike/g0/package-lock.json .; mkdir -p xdg/ahpd bots home claude-config work probe evidence; chmod 700 home xdg\ncat > ahpd-g1 <<'EOF'\n#!/bin/zsh\n# ahpd CLI pinned to the ISOLATED G1 config (never the production xdg)\nG=/Users/tylermorita/ahpd-spike/g1\nexport XDG_CONFIG_HOME=$G/xdg HOME=$G/home PATH=/usr/local/bin:/opt/homebrew/bin:$PATH NO_UPDATE_NOTIFIER=1\nexec /opt/homebrew/bin/node $G/node_modules/@ahpd/server/dist/main.js \"$@\"\nEOF\nchmod 755 ahpd-g1; ./ahpd-g1 --version; ./ahpd-g1 user --help 2>&1 | head -30",
+  "escalated_at": "2026-12-16T21:24:28.687Z",
+  "due": "2026-12-16T21:24:30.995Z",
+  "fired_at": "2026-12-16T21:24:31.002Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01DoUWnPTAATTfzSnLxCCZPf (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T21:24:28.687Z (2s ago). why uncovered: command not in envelope: set. exact gate text:\nset -e; G=~/ahpd-spike/g1; cd $G; cp -Rp ~/ahpd-spike/g0/node_modules ~/ahpd-spike/g0/package.json ~/ahpd-spike/g0/package-lock.json .; mkdir -p xdg/ahpd bots home claude-config work probe evidence; chmod 700 home xdg\ncat > ahpd-g1 <<'EOF'\n#!/bin/zsh\n# ahpd CLI pinned to the ISOLATED G1 config (never the production xdg)\nG=/Users/tylermorita/ahpd-spike/g1\nexport XDG_CONFIG_HOME=$G/xdg HOME=$G/home PATH=/usr/local/bin:/opt/homebrew/bin:$PATH NO_UPDATE_NOTIFIER=1\nexec /opt/homebrew/bin/node $G/node_modules/@ahpd/server/dist/main.js \"$@\"\nEOF\nchmod 755 ahpd-g1; ./ahpd-g1 --version; ./ahpd-g1 user --help 2>&1 | head -30\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01DoUWnPTAATTfzSnLxCCZPf (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
