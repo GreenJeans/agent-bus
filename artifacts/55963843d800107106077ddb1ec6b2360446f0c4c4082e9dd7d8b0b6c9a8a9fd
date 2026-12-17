@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-39d0363bf929",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7",
+    "turnId": "ff17c704-8204-4c2b-b8d5-63891ea9b121",
+    "gateId": "toolu_01AkLjjCSLMcY7eqQ38myPzc",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "pwd; python3 - <<'EOF'\nf='src/seat-host.ts'\ns=open(f).read()\nold=\"import { allowSession, attendCoverage,\"\ns=s.replace(old,\"\"\"import { FunctionError, chainDirOf, chainRelOf, defaultHostProfile, familyLockProblems, readFunctionDef, readHostProfile, resolveMode, resolveTasking, surfaceKeyOf, surfaceWorkspace, type FunctionBinding, type LoadedFunctionDef, type ResolvedTasking } from './seat-function.js';\n\"\"\"+old,1)\nopen(f,'w').write(s)\nEOF",
+  "escalated_at": "2026-12-16T21:21:39.817Z",
+  "due": "2026-12-16T21:21:39.817Z",
+  "fired_at": "2026-12-16T21:21:39.918Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01AkLjjCSLMcY7eqQ38myPzc (tool-confirmation) on ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7 turn ff17c704-8204-4c2b-b8d5-63891ea9b121. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-39d0363bf929 --by <hand>. command: pwd; python3 - <<'EOF'\nf='src/seat-host.ts'\ns=open(f).read()\nold=\"import { allowSession, attendCoverage,\"\ns=s.replace(old,\"\"\"import { FunctionError, chainDirOf, chainRelOf, defaultHostProfile, familyL",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
