@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-1220460e9c44",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "turnId": "f6294024-e2a6-4736-b625-f5f6cdad175f",
+    "gateId": "toolu_01QUBswk7jicvzUZu3jQ7gkr",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv24-fix/agent-mesh && rm -rf /tmp/tv24-base && git worktree add -q /tmp/tv24-base cc3180d && cp traceview/tests/test_tv24_held_premise.py /tmp/tv24-base/traceview/tests/ && cp -R traceview/tests/fixtures/tv24 /tmp/tv24-base/traceview/tests/fixtures/ && cd /tmp/tv24-base/traceview/tests && /opt/homebrew/bin/python3 -m unittest test_tv24_held_premise 2>&1 | grep -E \"^(FAIL|ERROR):|^Ran|^FAILED|^OK\"",
+  "escalated_at": "2026-12-17T02:27:23.655Z",
+  "due": "2026-12-17T02:27:23.655Z",
+  "fired_at": "2026-12-17T02:27:23.785Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01QUBswk7jicvzUZu3jQ7gkr (tool-confirmation) on ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 turn f6294024-e2a6-4736-b625-f5f6cdad175f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-1220460e9c44 --by <hand>. command: cd ~/ahpd-spike/work/tv24-fix/agent-mesh && rm -rf /tmp/tv24-base && git worktree add -q /tmp/tv24-base cc3180d && cp traceview/tests/test_tv24_held_premise.py /tmp/tv24-base/traceview/tests/ && cp -R",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
