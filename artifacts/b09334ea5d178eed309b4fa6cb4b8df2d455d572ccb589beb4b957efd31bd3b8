@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-d46c6997cde1",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924",
+    "turnId": "55ab5742-2ffa-4027-bb29-1573ec823d37",
+    "gateId": "toolu_0119M1RZRM39PdZRWURRYn75",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/convene-records && for d in room-*; do python3 -c \"\nimport json,sys,collections\nd='$d'\ntry: r=json.load(open(d+'/convene-record.json'))\nexcept Exception as e: print(d,'no record',e); sys.exit()\nt=collections.Counter((x.get('transport'),x.get('verified')) for x in r.get('turns',[]))\nprint(d, r.get('state'), (r.get('wake') or {}).get('transport'), dict(t), (r.get('outcome') or {}).get('kind'))\"; done; ls ~/ahpd-spike/work/seat-host-spike/seat-data/receipts 2>/dev/null | head; ",
+  "escalated_at": "2026-12-17T11:09:17.900Z",
+  "due": "2026-12-17T11:09:17.900Z",
+  "fired_at": "2026-12-17T11:09:18.068Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_0119M1RZRM39PdZRWURRYn75 (tool-confirmation) on ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924 turn 55ab5742-2ffa-4027-bb29-1573ec823d37. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-d46c6997cde1 --by <hand>. command: cd ~/ahpd-spike/work/convene-records && for d in room-*; do python3 -c \"\nimport json,sys,collections\nd='$d'\ntry: r=json.load(open(d+'/convene-record.json'))\nexcept Exception as e: print(d,'no record',",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
