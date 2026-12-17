@@ -1,0 +1,36 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_01WZFAg5xUfqD6ubRnque94A (tool-confirmation) on ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd turn bcd87c0c-2ec6-4210-b32d-dfde95b8bc88. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-9850d0a0f9fd --by <hand>. command: R=~/ahpd-spike/work/b3o2-bridge/rehearsal; mkdir -p $R && cd $R && BOARD_EVENTS_PATH=$R/vm-board-events.jsonl /usr/bin/python3 -I ~/workspace/driver-park-relay/board/board-event.py init && for i in 1 ",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gx-9850d0a0f9fd",
+  "effect": "card",
+  "exception_type": "gate",
+  "escalated_at": "2026-12-17T11:51:33.250Z",
+  "due": "2026-12-17T12:21:33.250Z",
+  "fired_at": "2026-12-17T12:21:33.252Z",
+  "ack": null,
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+    "turnId": "bcd87c0c-2ec6-4210-b32d-dfde95b8bc88",
+    "gateId": "toolu_01WZFAg5xUfqD6ubRnque94A",
+    "kind": "tool-confirmation"
+  },
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-9850d0a0f9fd --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd"
+    }
+  ]
+}
