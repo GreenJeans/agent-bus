@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-6828a08deb5f",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01JgQHNMKaBoALw3Ub9tXq8z",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "de3ee790-1ea3-4380-82ed-bad6ff801033"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: gh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\np='rooms/README.md'\ns=open(p).read()\na=\"\"\"- **Stats.** `median_s` and `p90_s` are computed at convening from every completed turn in the records root, as the records stand then.\"\"\"\nassert s.count(a)==1\ns=s.replace(a,\"\"\"- **Stats.** `median_s` and `p90_s` are computed at convening from every completed **machine-stamped** turn in the records root, as the records stand then.\n  - Machine-stamped means both stamps came from machinery: the instantiator, its pre-timing rows, or the advancement watcher (Tyler's ruling #407, 2026-12-17).\n  - A turn stamped by hand through `room-cli turn` measures coordinator latency, not seat turn time. It is not a sample; it is counted in `basis.excluded_hand_stamped`.\n  - `basis.stamp_filter` is `\"machine-only\"`.\"\"\")\na=\"basis{records_root, as_of, rooms, excluded_corr}\"\nassert s.count(a)==1\ns=s.replace(a,\"basis{records_root, as_of, rooms, excluded_corr, stamp_filter, excluded_hand_stamped}\")\nopen(p,'w').write(s)\nEOF\ncd /Users/tylermorita/ahpd-spike/work/room-budget2 && S=$PWD/evidence/convene-records; C=room-20261216-step3-01; B=agent-mesh/mcp-servers/agent-mesh/dist/room-cli.js; export PATH=/opt/homebrew/bin:$PATH; find $S -type f -exec shasum -a 256 {} + | sort > /tmp/staged-before2.txt; node $B budget --records-root $S --corr $C --turns 5 --as-of convened > evidence/filtered-step3-01-budget-as-of-convened.json; echo rc=$?; node $B budget --records-root $S --corr $C --turns 5 --as-of 2026-12-17T09:24:00.000Z > evidence/filtered-step3-01-budget-as-of-snapshot.json; echo rc=$?; find $S -type f -exec shasum -a 256 {} + | sort | diff - /tmp/staged-before2.txt && echo staged-untouched; for f in evidence/filtered-step3-01-budget-*.json; do echo \"== $f\"; python3 -I -c \"import json,sys;b=json.load(open(sys.argv[1]))['budget'];print(json.dumps({k:b[k] for k in ['computed_at','n','median_s','p90_s','turns','budget_s','deadline','mark','convened_at']}|{'basis':b['basis']}))\" $f; done",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\np='rooms/README.md'\ns=open(p).read()\na=\"\"\"- **Stats.** `median_s` and `p90_s` are computed at convening from every completed turn in the records root, as the records stand then.\"\"\"\nassert s.count(a)==1\ns=s.replace(a,\"\"\"- **Stats.** `median_s` and `p90_s` are computed at convening from every completed **machine-stamped** turn in the records root, as the records stand then.\n  - Machine-stamped means both stamps came from machinery: the instantiator, its pre-timing rows, or the advancement watcher (Tyler's ruling #407, 2026-12-17).\n  - A turn stamped by hand through `room-cli turn` measures coordinator latency, not seat turn time. It is not a sample; it is counted in `basis.excluded_hand_stamped`.\n  - `basis.stamp_filter` is `\"machine-only\"`.\"\"\")\na=\"basis{records_root, as_of, rooms, excluded_corr}\"\nassert s.count(a)==1\ns=s.replace(a,\"basis{records_root, as_of, rooms, excluded_corr, stamp_filter, excluded_hand_stamped}\")\nopen(p,'w').write(s)\nEOF\ncd /Users/tylermorita/ahpd-spike/work/room-budget2 && S=$PWD/evidence/convene-records; C=room-20261216-step3-01; B=agent-mesh/mcp-servers/agent-mesh/dist/room-cli.js; export PATH=/opt/homebrew/bin:$PATH; find $S -type f -exec shasum -a 256 {} + | sort > /tmp/staged-before2.txt; node $B budget --records-root $S --corr $C --turns 5 --as-of convened > evidence/filtered-step3-01-budget-as-of-convened.json; echo rc=$?; node $B budget --records-root $S --corr $C --turns 5 --as-of 2026-12-17T09:24:00.000Z > evidence/filtered-step3-01-budget-as-of-snapshot.json; echo rc=$?; find $S -type f -exec shasum -a 256 {} + | sort | diff - /tmp/staged-before2.txt && echo staged-untouched; for f in evidence/filtered-step3-01-budget-*.json; do echo \"== $f\"; python3 -I -c \"import json,sys;b=json.load(open(sys.argv[1]))['budget'];print(json.dumps({k:b[k] for k in ['computed_at','n','median_s','p90_s','turns','budget_s','deadline','mark','convened_at']}|{'basis':b['basis']}))\" $f; done",
+  "escalated_at": "2026-12-17T14:57:36.908Z",
+  "due": "2026-12-17T14:57:38.704Z",
+  "fired_at": "2026-12-17T14:57:38.706Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 gate toolu_01JgQHNMKaBoALw3Ub9tXq8z (tool-confirmation) turn de3ee790-1ea3-4380-82ed-bad6ff801033. opened 2026-12-17T14:57:36.908Z (1s ago). why uncovered: forbidden: gh. exact gate text:\npython3 - <<'EOF'\np='rooms/README.md'\ns=open(p).read()\na=\"\"\"- **Stats.** `median_s` and `p90_s` are computed at convening from every completed turn in the records root, as the records stand then.\"\"\"\nassert s.count(a)==1\ns=s.replace(a,\"\"\"- **Stats.** `median_s` and `p90_s` are computed at convening from every completed **machine-stamped** turn in the records root, as the records stand then.\n  - Machine-stamped means both stamps came from machinery: the instantiator, its pre-timing rows, or the advancement watcher (Tyler's ruling #407, 2026-12-17).\n  - A turn stamped by hand through `room-cli turn` measures coordinator latency, not seat turn time. It is not a sample; it is counted in `basis.excluded_hand_stamped`.\n  - `basis.stamp_filter` is `\"machine-only\"`.\"\"\")\na=\"basis{records_root, as_of, rooms, excluded_corr}\"\nassert s.count(a)==1\ns=s.replace(a,\"basis{records_root, as_of, rooms, excluded_corr, stamp_filter, excluded_hand_stamped}\")\nopen(p,'w').write(s)\nEOF\ncd /Users/tylermorita/ahpd-spike/work/room-budget2 && S=$PWD/evidence/convene-records; C=room-20261216-step3-01; B=agent-mesh/mcp-servers/agent-mesh/dist/room-cli.js; export PATH=/opt/homebrew/bin:$PATH; find $S -type f -exec shasum -a 256 {} + | sort > /tmp/staged-before2.txt; node $B budget --records-root $S --corr $C --turns 5 --as-of convened > evidence/filtered-step3-01-budget-as-of-convened.json; echo rc=$?; node $B budget --records-root $S --corr $C --turns 5 --as-of 2026-12-17T09:24:00.000Z > evidence/filtered-step3-01-budget-as-of-snapshot.json; echo rc=$?; find $S -type f -exec shasum -a 256 {} + | sort | diff - /tmp/staged-before2.txt && echo staged-untouched; for f in evidence/filtered-step3-01-budget-*.json; do echo \"== $f\"; python3 -I -c \"import json,sys;b=json.load(open(sys.argv[1]))['budget'];print(json.dumps({k:b[k] for k in ['computed_at','n','median_s','p90_s','turns','budget_s','deadline','mark','convened_at']}|{'basis':b['basis']}))\" $f; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_01JgQHNMKaBoALw3Ub9tXq8z (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01JgQHNMKaBoALw3Ub9tXq8z",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_01JgQHNMKaBoALw3Ub9tXq8z"
+    }
+  ]
+}
