@@ -1,0 +1,39 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01PCTn3dhwnxiwSEwEVZr8gN (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T22:55:12.937Z (2s ago). why uncovered: command not in envelope: #. exact gate text:
+python3 - <<'EOF'
+p='traceview/skin.py'
+s=open(p).read()
+reps=[
+# tones / claims
+('''    "WAITING-GATE": "gate",
+    "WORKING": "ok", "ACTIVE": "ok", "COMPILING": "ok",''','''    "WAITING-GATE": "gate",
+    "OWED": "warn",
+    "WORKING": "ok", "ACTIVE": "ok", "COMPILING": "ok",'''),
+('''    "ACTIVE": "working", "COMPILING": "working", "CONVENED": "idle", "CLOSED": "history",
+}
+CLAIM_ORDER = {"gated": 0, "held": 1, "waiting": 2, "working": 3, "idle": 4, "dark": 5, "history": 6}''',
+'''    "ACTIVE": "working", "COMPILING": "working", "CONVENED": "idle", "CLOSED": "history",
+    "OWED": "owed",
+}
+CLAIM_ORDER = {"gated": 0, "held": 1, "waiting": 2, "working": 3, "owed": 4, "idle": 5, "dark": 6, "history": 7}'''),
+# css
+('''.sig-history{height:4px;width:12px;vertical-align:2px;background:var(--grey-400)}''',
+'''.sig-history{height:4px;width:12px;vertical-align:2px;background:var(--grey-400)}
+.sig-owed{background:var(--warn-600);clip-path:polygon(50%% 0,100%% 100%%,0 100%%)}
+.sig-registration{border:1px dotted var(--grey-500);border-radius:2px}'''),
+('''.claim[data-claim=held] b{color:var(--bad-700)}.claim[data-claim=waiting] b{color:var(--warn-700)}''',
+'''.claim[data-claim=held] b{color:var(--bad-700)}.claim[data-claim=waiting] b,.claim[data-claim=owed] b{color:var(--warn-700)}
+.claim[data-claim=registration] b{color:var(--grey-700)}'''),
+('''ul.fresh .src{font-weight:600}''','''ul.fresh .src{font-weight:600}
+ul.fresh .quiet{color:var(--grey-600);font-style:italic}
+div[data-stratum=registrations]{margin-top:var(--s3);padding:0 var(--s3) var(--s2)}
+div[data-stratum=registrations] .name{font:600 var(--t-sm) var(--mono);color:var(--grey-800)}
+div[data-functions]{margin:var(--s2) 0;font-size:var(--t-sm)}
+div[data-functions] li{margin:2px 0}
+div[data-hosts-unobserved]{margin-top:var(--s2);padding:var(--s1) var(--s3);font-size:var(--t-sm)}'''),
+]
+for a,b in reps:
+    assert s.count(a)==1,a[:70]
+    s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01PCTn3dhwnxiwSEwEVZr8gN (keyed ticket)
