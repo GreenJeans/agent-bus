@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-ebce7708ebb1",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01AybmHUp1EM6NTjLg4eg8BJ",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: timeout",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/b1b-follow/cli && export PATH=/opt/homebrew/bin:$PATH && npx tsc --noEmit 2>&1 | head; timeout 120 node --import tsx --test test/attend-follow-stream.test.ts 2>&1 | grep -E \"^\u2139 (tests|pass|fail)|\u2716|Error|expected|actual|message\" | head -30",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/b1b-follow/cli && export PATH=/opt/homebrew/bin:$PATH && npx tsc --noEmit 2>&1 | head; timeout 120 node --import tsx --test test/attend-follow-stream.test.ts 2>&1 | grep -E \"^\u2139 (tests|pass|fail)|\u2716|Error|expected|actual|message\" | head -30",
+  "escalated_at": "2026-12-17T09:47:01.688Z",
+  "due": "2026-12-17T09:47:06.752Z",
+  "fired_at": "2026-12-17T09:47:06.754Z",
+  "age_s": 5,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 gate toolu_01AybmHUp1EM6NTjLg4eg8BJ (tool-confirmation) turn f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4. opened 2026-12-17T09:47:01.688Z (5s ago). why uncovered: command not in envelope: timeout. exact gate text:\ncd ~/ahpd-spike/work/b1b-follow/cli && export PATH=/opt/homebrew/bin:$PATH && npx tsc --noEmit 2>&1 | head; timeout 120 node --import tsx --test test/attend-follow-stream.test.ts 2>&1 | grep -E \"^\u2139 (tests|pass|fail)|\u2716|Error|expected|actual|message\" | head -30\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 --gate toolu_01AybmHUp1EM6NTjLg4eg8BJ (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
