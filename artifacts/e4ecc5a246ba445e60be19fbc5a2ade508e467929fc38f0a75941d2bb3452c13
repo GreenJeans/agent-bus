@@ -1,0 +1,14 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_019RhrkpEceqrHMCo6LuGYGQ (tool-confirmation) turn f6294024-e2a6-4736-b625-f5f6cdad175f. opened 2026-12-17T02:13:31.325Z (1s ago). why uncovered: path outside workdir: /section. exact gate text:
+cd ~/ahpd-spike/work/tv24-fix/agent-mesh && python3 - <<'EOF'
+p='traceview/tests/test_ahp_client.py'
+s=open(p).read()
+a='''        builds = re.search(r'<section data-section="builds".*?</section>', page, re.S).group(0)
+'''
+b='''        builds = page[page.index('<section data-section="builds"'):]
+        builds = builds[:builds.find('<section data-section=', 1) % (len(builds) + 1)]
+'''
+assert s.count(a)==1; s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+/opt/homebrew/bin/python3 -m unittest discover -s traceview/tests 2>&1 | grep -E "^(FAIL|ERROR|Ran|OK|FAILED)" | head
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_019RhrkpEceqrHMCo6LuGYGQ (keyed ticket)
