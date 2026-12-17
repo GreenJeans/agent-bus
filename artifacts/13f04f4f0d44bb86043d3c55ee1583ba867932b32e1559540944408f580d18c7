@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 gate toolu_01M65eNutcfq7crxf7eWpURx (tool-confirmation) turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. opened 2026-12-17T09:33:27.502Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/b4-coverage/agent-mesh && ls closure-evidence/round3-fix/evidence/ | head; python3 -c \"\nimport json;d=json.load(open('closure-evidence/round3-fix/evidence/BA-baseline.json'));print(json.dumps(d)[:1500])\"; grep -n \"def check_oracle\\|path_free\\|PATH_FREE\" -A12 lanes/langgraph/lg_lane/replay.py | head -40\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01M65eNutcfq7crxf7eWpURx (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-c2174ada9797",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T09:33:27.502Z",
+  "due": "2026-12-17T09:33:29.311Z",
+  "fired_at": "2026-12-17T09:33:29.313Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01M65eNutcfq7crxf7eWpURx",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cf1cd9ae-0726-4449-86f4-39dd90e16b60"
+  },
+  "question": "Answer this uncovered gate? toolu_01M65eNutcfq7crxf7eWpURx",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01M65eNutcfq7crxf7eWpURx"
+    }
+  ]
+}
