@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-c8cd620fd523",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7",
+    "turnId": "ff17c704-8204-4c2b-b8d5-63891ea9b121",
+    "gateId": "toolu_01BUf7tHHpufrJCugK3gmbxp",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; cd mcp-servers/agent-mesh && npx tsc -b && npx eslint src && echo LINT-CLEAN; cd ../.. && (npm run test:docs > /tmp/vff-docs.log 2>&1; echo docs=$? >> /tmp/vff-docs.log; npm run test:server > /tmp/vff-server.log 2>&1; echo server=$? >> /tmp/vff-server.log); grep -E \"^\u2139 (tests|pass|fail|skipped)|^(docs|server)=\" /tmp/vff-docs.log /tmp/vff-server.log",
+  "escalated_at": "2026-12-16T21:45:45.107Z",
+  "due": "2026-12-16T21:45:45.107Z",
+  "fired_at": "2026-12-16T21:45:45.198Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01BUf7tHHpufrJCugK3gmbxp (tool-confirmation) on ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7 turn ff17c704-8204-4c2b-b8d5-63891ea9b121. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-c8cd620fd523 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; cd mcp-servers/agent-mesh && npx tsc -b && npx eslint src && echo LINT-CLEAN; cd ../.. && (npm run test:docs > /tmp/vff-docs.log 2>&1; echo docs=$? >> /tmp/vff-doc",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
