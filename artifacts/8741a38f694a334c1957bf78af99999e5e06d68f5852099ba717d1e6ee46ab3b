@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01CcQALeraLmhrkuhbVhRGwG (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T21:22:43.160Z (5s ago). why uncovered: forbidden: curl. exact gate text:\nsleep 4; cd ~/ahpd-spike/work/tv14-panel/proof; cat guest.log executor.log; curl -s http://127.0.0.1:8797/api/v1/actions; echo; cat guest-state/executor-beat.json\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01CcQALeraLmhrkuhbVhRGwG (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-18812444115a",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T21:22:43.160Z",
+  "due": "2026-12-16T21:22:48.833Z",
+  "fired_at": "2026-12-16T21:22:48.835Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01CcQALeraLmhrkuhbVhRGwG",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee"
+  },
+  "question": "Answer this uncovered gate? toolu_01CcQALeraLmhrkuhbVhRGwG",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01CcQALeraLmhrkuhbVhRGwG"
+    }
+  ]
+}
