@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-724ef24f34e0",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+    "turnId": "cf1cd9ae-0726-4449-86f4-39dd90e16b60",
+    "gateId": "toolu_017MHhD4abDpjPfWjzbnnrDN",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='tests/test_build_driver.py'\ns=open(p).read()\ndef rep(old,new):\n    global s\n    assert s.count(old)==1, old[:50]\n    s=s.replace(old,new)\nrep('''    def test_BD_3c_pending_in_value_set''','''    def test_BD_3d_b4_registration_missing_a_coverage_field_is_refused_naming_it(self):\n        for f in (\"gate_inventory\", \"gate_allowlist\"):\n            b = F.make_build(self.root)\n            i = json.loads(json.dumps(b[\"intake\"]))\n            del i[\"registry\"][f]\n            with sel",
+  "escalated_at": "2026-12-17T07:02:26.929Z",
+  "due": "2026-12-17T07:07:26.929Z",
+  "fired_at": "2026-12-17T07:07:27.467Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_017MHhD4abDpjPfWjzbnnrDN (tool-confirmation) on ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-724ef24f34e0 --by <hand>. command: python3 - <<'EOF'\np='tests/test_build_driver.py'\ns=open(p).read()\ndef rep(old,new):\n    global s\n    assert s.count(old)==1, old[:50]\n    s=s.replace(old,new)\nrep('''    def test_BD_3c_pending_in_valu",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
