@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/799c7636-a648-4878-84a0-261f35857237 gate toolu_01E854PyLWQxYWNY7E2ybdVz (tool-confirmation) turn 6b91f679-fe6e-4576-81e8-1dff0c6712cd. opened 2026-12-16T23:09:10.616Z (2s ago). why uncovered: command not in envelope: tee. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/merge-lane-vff/logs; python3 - <<'EOF' | tee union-arithmetic.txt\nimport re\ndef names(f):\n    out=[]\n    for l in open(f,encoding='utf-8'):\n        m=re.match(r'^\\s*(\u2714|\u2716|\ufe63)\\s+(.*)$',l.rstrip('\\n'))\n        if m and not m.group(2).startswith('failing tests'): out.append(re.sub(r' \\([\\d.]+m?s\\)( # .*)?$','',m.group(2)))\n    return out\nfor s in ['docs','server']:\n    b,m,g=[names(f'{t}-{s}.log') for t in ('branch-head','main-base','agent-mesh')]\n    B,M,G=set(b),set(m),set(g)\n    print(f\"{s}: branch {len(B)} + main {len(M)} - shared {len(B&M)} = union {len(B|M)}; merged {len(G)}; merged==union {G==(B|M)}; lost {len((B|M)-G)}; extra {len(G-(B|M))}; dup-names b/m/g {len(b)-len(B)}/{len(m)-len(M)}/{len(g)-len(G)}\")\n    print(f\"  branch-only ({len(B-M)}): \" + ', '.join(sorted((x.split(' ')[0] for x in B-M), key=lambda k:(len(k),k))))\n    print(f\"  main-only ({len(M-B)}): \" + '; '.join(sorted(x[:70] for x in M-B)))\nEOF\ncd ..; for t in branch-head main-base agent-mesh; do echo \"assert call sites $t: server $(cat $t/mcp-servers/agent-mesh/tests/*.test.mjs | grep -o '\\bassert[.(]' | wc -l | tr -d ' ') docs $(cat $t/tests/*.test.mjs | grep -o '\\bassert[.(]' | wc -l | tr -d ' ')\"; done | tee -a logs/union-arithmetic.txt\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/799c7636-a648-4878-84a0-261f35857237 --gate toolu_01E854PyLWQxYWNY7E2ybdVz (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-fb079d9f22fa",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T23:09:10.616Z",
+  "due": "2026-12-16T23:09:12.955Z",
+  "fired_at": "2026-12-16T23:09:12.957Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01E854PyLWQxYWNY7E2ybdVz",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6b91f679-fe6e-4576-81e8-1dff0c6712cd"
+  },
+  "question": "Answer this uncovered gate? toolu_01E854PyLWQxYWNY7E2ybdVz",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/799c7636-a648-4878-84a0-261f35857237"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/799c7636-a648-4878-84a0-261f35857237 --gate toolu_01E854PyLWQxYWNY7E2ybdVz"
+    }
+  ]
+}
