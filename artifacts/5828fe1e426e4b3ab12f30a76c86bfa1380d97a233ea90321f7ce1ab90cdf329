@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-f0986ee083a2",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+    "turnId": "bcd87c0c-2ec6-4210-b32d-dfde95b8bc88",
+    "gateId": "toolu_01H7cc4koCugUaWAzborqHRU",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "/Applications/Tailscale.app/Contents/MacOS/Tailscale status 2>&1 | grep -iE \"proxmox|coord|hatch|vm\" ; ls -la ~/workspace/build-driver/runs/; tail -c 300 ~/workspace/build-driver/trace.jsonl",
+  "escalated_at": "2026-12-17T14:02:13.148Z",
+  "due": "2026-12-17T14:02:13.148Z",
+  "fired_at": "2026-12-17T14:02:13.328Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01H7cc4koCugUaWAzborqHRU (tool-confirmation) on ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd turn bcd87c0c-2ec6-4210-b32d-dfde95b8bc88. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-f0986ee083a2 --by <hand>. command: /Applications/Tailscale.app/Contents/MacOS/Tailscale status 2>&1 | grep -iE \"proxmox|coord|hatch|vm\" ; ls -la ~/workspace/build-driver/runs/; tail -c 300 ~/workspace/build-driver/trace.jsonl",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
