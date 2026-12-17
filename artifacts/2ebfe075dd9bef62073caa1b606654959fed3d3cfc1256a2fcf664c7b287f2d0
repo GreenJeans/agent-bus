@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-7a4355e0ad2e",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01VXqXuAWqEwXoVwavLjinXN",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6afea647-bc1c-4c7e-93ae-2049914b5469"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: git clean",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "E=/Users/tylermorita/ahpd-spike/work/merge-lane-tv22/evidence && mkdir -p $E/pw && cp evidence/*.png evidence/run-results.json evidence/console-errors.json $E/pw/ && git checkout -- evidence && git clean -fdq evidence && git status --short . ; cd ../.. && git status --short | head; python3 -m unittest -v test_panel_control 2>&1 >/dev/null | grep -cE 'PC(3[0-9]|40).* ok$' ; cd traceview/tests && python3 -m unittest -v test_panel_control test_tv22_fix > $E/pins.log 2>&1; tail -3 $E/pins.log; grep -E 'test_PC(3[0-9]|40)' $E/pins.log | sed 's/ (.*//' ; grep -c 'test_TV22.* ok$' $E/pins.log; /opt/homebrew/bin/python3 --version; cd ../.. && /opt/homebrew/bin/python3 -m unittest discover -s traceview/tests > $E/python-brew.log 2>&1; tail -3 $E/python-brew.log",
+  "gate_text_truncated": false,
+  "command_shape": "E=/Users/tylermorita/ahpd-spike/work/merge-lane-tv22/evidence && mkdir -p $E/pw && cp evidence/*.png evidence/run-results.json evidence/console-errors.json $E/pw/ && git checkout -- evidence && git clean -fdq evidence && git status --short . ; cd ../.. && git status --short | head; python3 -m unittest -v test_panel_control 2>&1 >/dev/null | grep -cE 'PC(3[0-9]|40).* ok$' ; cd traceview/tests && python3 -m unittest -v test_panel_control test_tv22_fix > $E/pins.log 2>&1; tail -3 $E/pins.log; grep -E 'test_PC(3[0-9]|40)' $E/pins.log | sed 's/ (.*//' ; grep -c 'test_TV22.* ok$' $E/pins.log; /opt/homebrew/bin/python3 --version; cd ../.. && /opt/homebrew/bin/python3 -m unittest discover -s traceview/tests > $E/python-brew.log 2>&1; tail -3 $E/python-brew.log",
+  "escalated_at": "2026-12-17T00:38:12.224Z",
+  "due": "2026-12-17T00:38:13.683Z",
+  "fired_at": "2026-12-17T00:38:13.686Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a gate toolu_01VXqXuAWqEwXoVwavLjinXN (tool-confirmation) turn 6afea647-bc1c-4c7e-93ae-2049914b5469. opened 2026-12-17T00:38:12.224Z (1s ago). why uncovered: forbidden: git clean. exact gate text:\nE=/Users/tylermorita/ahpd-spike/work/merge-lane-tv22/evidence && mkdir -p $E/pw && cp evidence/*.png evidence/run-results.json evidence/console-errors.json $E/pw/ && git checkout -- evidence && git clean -fdq evidence && git status --short . ; cd ../.. && git status --short | head; python3 -m unittest -v test_panel_control 2>&1 >/dev/null | grep -cE 'PC(3[0-9]|40).* ok$' ; cd traceview/tests && python3 -m unittest -v test_panel_control test_tv22_fix > $E/pins.log 2>&1; tail -3 $E/pins.log; grep -E 'test_PC(3[0-9]|40)' $E/pins.log | sed 's/ (.*//' ; grep -c 'test_TV22.* ok$' $E/pins.log; /opt/homebrew/bin/python3 --version; cd ../.. && /opt/homebrew/bin/python3 -m unittest discover -s traceview/tests > $E/python-brew.log 2>&1; tail -3 $E/python-brew.log\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a --gate toolu_01VXqXuAWqEwXoVwavLjinXN (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
