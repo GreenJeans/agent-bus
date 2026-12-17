@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-640d8339727d",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_017MEpWgydA46C8Ru4mYBDHd",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: curl",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv14-panel/repo && (/usr/bin/python3 -B -m traceview.cli serve --config ../proof/config.json --port 8797 > ../proof/guest2.log 2>&1 &) ; sleep 3; cd ../proof; curl -s http://127.0.0.1:8797/api/v1/actions > evidence/actions-after-executor-stop.json; curl -s http://127.0.0.1:8797/api/v1/entities > evidence/entities-final.json; python3 -c \"\nimport json;d=json.load(open('evidence/entities-final.json'));print('capabilities:', d['capabilities']); print('control:', d['control']); print('actions:', [(a['gate_id'], a['class'], a['result']['status']) for a in d['actions']])\"; pkill -f \"traceview.cli serve --config ../proof/config.json\"; rm -f evidence/attend-feed-lines.jsonl evidence/live-leg-lines.jsonl evidence/cli-action-log-lines.json; ls evidence | wc -l",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv14-panel/repo && (/usr/bin/python3 -B -m traceview.cli serve --config ../proof/config.json --port 8797 > ../proof/guest2.log 2>&1 &) ; sleep 3; cd ../proof; curl -s http://127.0.0.1:8797/api/v1/actions > evidence/actions-after-executor-stop.json; curl -s http://127.0.0.1:8797/api/v1/entities > evidence/entities-final.json; python3 -c \"\nimport json;d=json.load(open('evidence/entities-final.json'));print('capabilities:', d['capabilities']); print('control:', d['control']); print('actions:', [(a['gate_id'], a['class'], a['result']['status']) for a in d['actions']])\"; pkill -f \"traceview.cli serve --config ../proof/config.json\"; rm -f evidence/attend-feed-lines.jsonl evidence/live-leg-lines.jsonl evidence/cli-action-log-lines.json; ls evidence | wc -l",
+  "escalated_at": "2026-12-16T21:50:42.741Z",
+  "due": "2026-12-16T21:50:44.231Z",
+  "fired_at": "2026-12-16T21:50:44.233Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_017MEpWgydA46C8Ru4mYBDHd (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T21:50:42.741Z (1s ago). why uncovered: forbidden: curl. exact gate text:\ncd ~/ahpd-spike/work/tv14-panel/repo && (/usr/bin/python3 -B -m traceview.cli serve --config ../proof/config.json --port 8797 > ../proof/guest2.log 2>&1 &) ; sleep 3; cd ../proof; curl -s http://127.0.0.1:8797/api/v1/actions > evidence/actions-after-executor-stop.json; curl -s http://127.0.0.1:8797/api/v1/entities > evidence/entities-final.json; python3 -c \"\nimport json;d=json.load(open('evidence/entities-final.json'));print('capabilities:', d['capabilities']); print('control:', d['control']); print('actions:', [(a['gate_id'], a['class'], a['result']['status']) for a in d['actions']])\"; pkill -f \"traceview.cli serve --config ../proof/config.json\"; rm -f evidence/attend-feed-lines.jsonl evidence/live-leg-lines.jsonl evidence/cli-action-log-lines.json; ls evidence | wc -l\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_017MEpWgydA46C8Ru4mYBDHd (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_017MEpWgydA46C8Ru4mYBDHd",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_017MEpWgydA46C8Ru4mYBDHd"
+    }
+  ]
+}
