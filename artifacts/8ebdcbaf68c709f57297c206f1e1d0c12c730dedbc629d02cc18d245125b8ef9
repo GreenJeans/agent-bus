@@ -1,0 +1,20 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 gate toolu_011QYWjL4WsCvd9wwZWCYvZD (tool-confirmation) turn 0a807307-fb37-4593-b505-6c3265e2e63c. opened 2026-12-17T08:03:49.630Z (2s ago). why uncovered: command substitution. exact gate text:
+git checkout -- tools/traceview-e2e/evidence && git clean -fq tools/traceview-e2e/evidence && git status --short && git add traceview && git commit -q -F - <<'EOF'
+F-TV-25 (render half): archived seats roll up into one Sources line
+
+The seat_host collector no longer writes one note per archived seat
+("seat X is archived in seat-registry.json: not listed"). It records each
+retired record in the source block's new additive `archived` list, keyed on
+the record's own state; the Sources section renders ONE line per source and
+file with the count, the names folded behind a <details>. A seat flipped
+back to active is listed live again by the same derivation.
+
+Disposition (a): a single archive line. Pins: TV25-1/1b/1c roll-up and
+count, TV25-2 active rows unchanged, TV25-3/3b keyed on state. Forced pin
+updates: TF7 (reads `archived`, not notes), FR4 (+`archived` additive
+field), tv15 gate-contract-doc fixture regenerated (+10 `"archived": []`).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+EOF
+git log --oneline -2 && GIT_SSH_COMMAND="ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes" git push -q github build/tv25-archive-render 2>&1 | tail -3; GIT_SSH_COMMAND="ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes" git ls-remote github main build/tv25-archive-render
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 --gate toolu_011QYWjL4WsCvd9wwZWCYvZD (keyed ticket)
