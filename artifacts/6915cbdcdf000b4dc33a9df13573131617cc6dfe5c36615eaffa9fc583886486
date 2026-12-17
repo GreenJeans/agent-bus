@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 gate toolu_01Sy5AZ5BcuP5nzegz2xyZ4n (tool-confirmation) turn f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4. opened 2026-12-17T15:28:11.103Z (1s ago). why uncovered: path outside workdir: /ahpd-spike/work/b1b-follow/demo. exact gate text:\nD=~/ahpd-spike/work/b1b-follow/demo; export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/b1b-follow/scratch && (timeout 200 node gate-turn.mjs ahp-session:/2ccc82c8-c155-4687-82b3-fe507a4545d6 $D/wire-gate3.jsonl 'B1b latency proof, gate 3 (stream restored: follow mode). Run exactly this one shell command with the Bash tool, then reply DONE: echo \"gate3 $(date -u +%FT%T.%3NZ)\" > b1b-gate3.txt && cat b1b-gate3.txt' 180 > $D/gate3-turn.json 2>&1 &) ; sleep 15; tail -2 $D/attend.log; grep 2ccc82c8 $D/state/gate-events.jsonl | cut -c1-600; grep 2ccc82c8 $D/state/attend-actions.jsonl\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 --gate toolu_01Sy5AZ5BcuP5nzegz2xyZ4n (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-e1deaa75ebd2",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T15:28:11.103Z",
+  "due": "2026-12-17T15:28:12.943Z",
+  "fired_at": "2026-12-17T15:28:12.947Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01Sy5AZ5BcuP5nzegz2xyZ4n",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4"
+  },
+  "question": "Answer this uncovered gate? toolu_01Sy5AZ5BcuP5nzegz2xyZ4n",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 --gate toolu_01Sy5AZ5BcuP5nzegz2xyZ4n"
+    }
+  ]
+}
