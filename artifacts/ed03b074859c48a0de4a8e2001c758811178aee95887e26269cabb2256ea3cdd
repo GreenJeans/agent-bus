@@ -1,0 +1,15 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 gate toolu_01F7bRhsahJzf6VvVXwRyyro (tool-confirmation) turn 7ba0f533-dcb2-4682-bc16-edb7650eab65. opened 2026-12-17T11:32:03.891Z (1s ago). why uncovered: forbidden: kill. exact gate text:
+pkill -f "emitter.mjs" ; sleep 1; W=/Users/tylermorita/ahpd-spike/work/s0-replay; ls $W/scratch; wc -l $W/scratch/recv-*/feed.jsonl; cat > $W/replay.sh <<'E'
+#!/bin/zsh
+# usage: replay.sh <room-suffix e.g. obsleg> <port> <runN>
+export PATH=/opt/homebrew/bin:$PATH
+W=/Users/tylermorita/ahpd-spike/work/s0-replay
+R=/Users/tylermorita/ahpd-spike/work/convene-records
+n=$1; port=$2; run=$3
+cd $W/agent-mesh
+timeout 90 node tools/event-feed/emitter.mjs --records-root $R --room room-20261216-$n-01 --stop-on-closed --no-builds \
+  --state-dir $W/scratch/state-$n-$run --receiver http://127.0.0.1:$port --interval-ms 300 > $W/scratch/emit-$n-$run.log 2>&1
+echo "$n $run exit $?"; tail -3 $W/scratch/emit-$n-$run.log; wc -l < $W/scratch/recv-$n/feed.jsonl
+E
+chmod +x $W/replay.sh; $W/replay.sh obsleg 8811 run1
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 --gate toolu_01F7bRhsahJzf6VvVXwRyyro (keyed ticket)
