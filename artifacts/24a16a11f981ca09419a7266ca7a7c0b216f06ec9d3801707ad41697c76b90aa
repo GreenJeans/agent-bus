@@ -1,0 +1,101 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_01FHiCPDh2HCUYddHzY3fDEr (tool-confirmation) turn f6294024-e2a6-4736-b625-f5f6cdad175f. opened 2026-12-17T02:01:46.339Z (1s ago). why uncovered: forbidden: open. exact gate text:
+cd ~/ahpd-spike/work/tv24-fix/agent-mesh && python3 - <<'EOF'
+p='traceview/collectors.py'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1, a
+    s=s.replace(a,b)
+rep("""    BASIS_COMPLETION,
+    BASIS_STOP_REPORT,""","""    BASIS_COMPLETION,
+    BASIS_SESSION_ERROR,
+    BASIS_STOP_REPORT,""")
+# builds
+rep("""    state = str(rec.get("state") or "").lower()
+    stopped = state == "stopped"
+    closed = state in CLOSED_BUILD_STATES and rec.get("reported") is not False
+    is_open = not closed and not stopped
+
+    if rec.get("dead_turn") or rec.get("dead_turn_at"):
+        stamp = rec.get("dead_turn_at") or rec.get("dead_turn")
+        ob.claim("BLOCKED", "dead-turn" + ("" if stamp is True else " (%s)" % _short(stamp, 60)))
+    if rec.get("blocked_on"):
+        ob.claim("BLOCKED", _short(rec["blocked_on"]))
+""","""    state = str(rec.get("state") or "").lower()
+    # F-TV-24 fix 2: a stopped build that reported is closed history; the
+    # stop-report claim exists to catch unreported terminations only.
+    stopped_reported = state == "stopped" and rec.get("reported") is True
+    stopped = state == "stopped" and not stopped_reported
+    closed = (state in CLOSED_BUILD_STATES and rec.get("reported") is not False) or stopped_reported
+    is_open = not closed and not stopped
+
+    dead = None
+    if rec.get("dead_turn") or rec.get("dead_turn_at"):
+        stamp = rec.get("dead_turn_at") or rec.get("dead_turn")
+        dead = "dead-turn" + ("" if stamp is True else " (%s)" % _short(stamp, 60))
+    # F-TV-24 fix 1: fault claims are live claims, gated on the terminal
+    # computation. A closed or stopped record's dead_turn is a historical
+    # stamp (nothing clears it at completion): it rides the history detail.
+    if is_open:
+        if dead:
+            ob.claim("BLOCKED", dead)
+        if rec.get("blocked_on"):
+            ob.claim("BLOCKED", _short(rec["blocked_on"]))
+""")
+rep("""        ob.claim("CLOSED", "outcome %s%s" % (state, (" (%s)" % tail) if tail else ""))
+    return ob""","""        tail = ", ".join(x for x in (
+            tail or None,
+            ("stop-report %s, reported" % _short(rec["stop_report"], 60)) if stopped_reported and isinstance(
+                rec.get("stop_report"), str) else ("reported" if stopped_reported else None),
+            ("%s on record" % dead) if dead else None,
+        ) if x)
+        ob.claim("CLOSED", "outcome %s%s" % (state, (" (%s)" % tail) if tail else ""))
+    return ob""")
+# seat state
+rep("""    for k in ("last_step_at", "lastTurnAt", "last_turn_at", "last_wake_at"):
+        if rec.get(k):
+            ob.motion.append(rec[k])
+    if rec.get("dead_turn") or rec.get("dead_turn_at"):
+        ob.claim("BLOCKED", "dead-turn")
+    if rec.get("blocked_on"):
+        ob.claim("BLOCKED", _short(rec["blocked_on"]))
+    wait = _declared_wait(rec)""","""    for k in ("last_step_at", "lastTurnAt", "last_turn_at", "last_wake_at"):
+        if rec.get(k):
+            ob.motion.append(rec[k])
+    status = str(rec.get("status") or "").lower()
+    # F-TV-24 fix 1 (same code shape as builds): fault claims only while the
+    # run is not terminal; a finished run's dead_turn rides its status detail.
+    terminal = status in SEAT_TERMINAL_STATUSES and rec.get("reported") is not False
+    dead = bool(rec.get("dead_turn") or rec.get("dead_turn_at"))
+    if dead and not terminal:
+        ob.claim("BLOCKED", "dead-turn")
+    if rec.get("blocked_on") and not terminal:
+        ob.claim("BLOCKED", _short(rec["blocked_on"]))
+    wait = _declared_wait(rec)""")
+rep("""        ob.claim("OWED", "wake %s pending" % _short(pending, 40))
+    if status in ("running", "active", "in_progress"):""","""        ob.claim("OWED", "wake %s pending" % _short(pending, 40))
+    if status in ("running", "active", "in_progress"):""")
+rep("""    status = str(rec.get("status") or "").lower()
+    if pending:""","""    if pending:""")
+rep("""        ob.claim("IDLE", "status %s%s" % (status, (" (verdict %s)" % v) if v else ""))
+    stamp = _newest(""","""        ob.claim("IDLE", "status %s%s%s" % (status, (" (verdict %s)" % v) if v else "",
+                                           "; dead-turn on record" if dead and terminal else ""))
+    stamp = _newest(""")
+rep("""SEAT_LIVE_STATES = ("active", "provisioned", "rotating")
+""","""SEAT_LIVE_STATES = ("active", "provisioned", "rotating")
+# A seat run-state status that says the run is over (F-TV-24 fix 1).
+SEAT_TERMINAL_STATUSES = CLOSED_BUILD_STATES | {"stopped", "complete", "completed"}
+""")
+# sessions
+rep("""            ob.claim("BLOCKED", "session state error" + ((" (%s)" % title) if title else ""))""",
+"""            # F-TV-24 fix 3: BLOCKED while fresh; aged past the motion window it is closed-error history.
+            ob.claim("BLOCKED", "session state error" + ((" (%s)" % title) if title else ""),
+                     basis=BASIS_SESSION_ERROR)""")
+rep("""                ob.claim("BLOCKED", "ahpd session state error", since=s.get("statusSince"))""",
+"""                # F-TV-24 fix 3: BLOCKED while fresh; past the motion window, closed-error history.
+                ob.claim("BLOCKED", "ahpd session state error", basis=BASIS_SESSION_ERROR,
+                         since=s.get("statusSince"))""")
+open(p,'w').write(s)
+EOF
+git diff --stat
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01FHiCPDh2HCUYddHzY3fDEr (keyed ticket)
