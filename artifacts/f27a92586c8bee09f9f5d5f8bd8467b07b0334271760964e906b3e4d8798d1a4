@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a gate toolu_01Dysum8LLdrM5ppbJwtrKK4 (tool-confirmation) turn df7bbbf8-e3b4-4d0a-9070-ef4f24b39686. opened 2026-12-17T14:02:13.144Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123/evidence-c123-20261217. exact gate text:\ncd ~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123/evidence-c123-20261217 && find . -type f ! -name SHA256SUMS-EVIDENCE.txt | sort | xargs shasum -a 256 > SHA256SUMS-EVIDENCE.txt && shasum -a 256 -c SHA256SUMS-EVIDENCE.txt | grep -c ': OK'; cat SHA256SUMS-EVIDENCE.txt; cd .. && shasum -a 256 -c SHA256SUMS.txt | grep -c ': OK'\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a --gate toolu_01Dysum8LLdrM5ppbJwtrKK4 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-68ae7e7f4d13",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T14:02:13.144Z",
+  "due": "2026-12-17T14:02:14.574Z",
+  "fired_at": "2026-12-17T14:02:14.580Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01Dysum8LLdrM5ppbJwtrKK4",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "df7bbbf8-e3b4-4d0a-9070-ef4f24b39686"
+  },
+  "question": "Answer this uncovered gate? toolu_01Dysum8LLdrM5ppbJwtrKK4",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a --gate toolu_01Dysum8LLdrM5ppbJwtrKK4"
+    }
+  ]
+}
