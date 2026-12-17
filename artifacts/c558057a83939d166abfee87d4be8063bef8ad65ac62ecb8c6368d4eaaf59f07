@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01UT4GgvmxFuz5rRk6BChcn3 (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T22:05:33.297Z (3s ago). why uncovered: git subcommand not in envelope: checkout. exact gate text:\ncd ~/ahpd-spike/work/tv14-panel/repo/tools/traceview-e2e && export PATH=/opt/homebrew/bin:$PATH && npx -y -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck --typeRoots ../../mcp-servers/agent-mesh/node_modules/@types --types node harness.config.ts playwright.config.ts tests/*.ts; echo TSC-E2E $?; npx playwright test > ../../../logs/playwright.log 2>&1; echo EXIT $?; grep -E \"passed|failed|skipped|flaky\" ../../../logs/playwright.log | tail -4; grep \"AHP-C1\" ../../../logs/playwright.log; cat evidence/console-errors.json; cp evidence/run-results.json ../../../logs/playwright-run-results.json; git checkout -- evidence; git status --short .\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01UT4GgvmxFuz5rRk6BChcn3 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-792ba9711bf4",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T22:05:33.297Z",
+  "due": "2026-12-16T22:05:36.373Z",
+  "fired_at": "2026-12-16T22:05:36.375Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01UT4GgvmxFuz5rRk6BChcn3",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee"
+  },
+  "question": "Answer this uncovered gate? toolu_01UT4GgvmxFuz5rRk6BChcn3",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01UT4GgvmxFuz5rRk6BChcn3"
+    }
+  ]
+}
