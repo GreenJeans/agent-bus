@@ -1,0 +1,23 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_01TuSqAHDzR6623hiE5ruu2R (tool-confirmation) turn f6294024-e2a6-4736-b625-f5f6cdad175f. opened 2026-12-17T03:23:45.621Z (2s ago). why uncovered: forbidden: open. exact gate text:
+cd ~/ahpd-spike/work/tv24-fix/agent-mesh && git add -A traceview && git commit -q -F - <<'EOF'
+F-TV-24: the Held premise pass (fault claims consult the terminal computation)
+
+Fix 1  builds + seat run-state: dead_turn / blocked_on -> BLOCKED only while the
+       record is open (not closed, not stopped); a closed record's dead_turn
+       rides its CLOSED history detail ("dead-turn on record").
+Fix 2  stopped AND reported=True resolves to CLOSED history; an unreported (or
+       reported-missing) stop stays DONE-UNCLOSED stop-report.
+Fix 3  session error (sessions + ahp unowned sessions): BLOCKED while fresh;
+       newest motion past the motion window (agents_motion_window_s /
+       AGENT_MOTION_WINDOW_S, now passed to derive_row) -> CLOSED closed-error.
+Fix 4  Now Held excludes registrations; Now counts them with the registrations.
+
+Non-goal pinned: kit-foundation-cont (closed, reported False) stays in Held as
+DONE-UNCLOSED. New pins: traceview/tests/test_tv24_held_premise.py (17) over
+fixtures/tv24 exhibit records. Pin changes forced by fix 3: AH15, AH9, and the
+regenerated tv15 gate-contract-doc fixture (Antigravity's aged error).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+EOF
+git log --oneline -2
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01TuSqAHDzR6623hiE5ruu2R (keyed ticket)
