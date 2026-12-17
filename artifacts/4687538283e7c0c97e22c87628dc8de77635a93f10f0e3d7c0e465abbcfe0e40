@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 gate toolu_013THzSrJJKwyKM7ko1rCqcL (tool-confirmation) turn 8dc2e7b3-64d9-45c8-af99-f1ed5afab767. opened 2026-12-17T07:27:24.533Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/work/seat-host-spike/agent-mesh. exact gate text:\ncd ~/ahpd-spike/work/seat-host-spike/agent-mesh && git remote -v && git config --get core.sshCommand; cat ~/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work/memory/agent-mesh-push-from-mac.md; ls mcp-servers/agent-mesh/seats mcp-servers/agent-mesh/src | head -80\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 --gate toolu_013THzSrJJKwyKM7ko1rCqcL (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-ba454ec42127",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T07:27:24.533Z",
+  "due": "2026-12-17T07:27:26.299Z",
+  "fired_at": "2026-12-17T07:27:26.302Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_013THzSrJJKwyKM7ko1rCqcL",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8dc2e7b3-64d9-45c8-af99-f1ed5afab767"
+  },
+  "question": "Answer this uncovered gate? toolu_013THzSrJJKwyKM7ko1rCqcL",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 --gate toolu_013THzSrJJKwyKM7ko1rCqcL"
+    }
+  ]
+}
