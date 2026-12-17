@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b gate toolu_014ew2TPrAACBPvgmL6tPsPD (tool-confirmation) turn 9cff936b-340b-4820-a8bf-39556e37a796. opened 2026-12-17T06:34:14.870Z (1s ago). why uncovered: command not in envelope: query\":. exact gate text:\n{\n  \"query\": \"\\\"D-0080 remainder\\\" repo:GreenJeans/shared-knowledge\",\n  \"fields\": [\n    \"name\",\n    \"path\"\n  ]\n}\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b --gate toolu_014ew2TPrAACBPvgmL6tPsPD (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-053746b29418",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T06:34:14.870Z",
+  "due": "2026-12-17T06:34:16.236Z",
+  "fired_at": "2026-12-17T06:34:16.239Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_014ew2TPrAACBPvgmL6tPsPD",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "9cff936b-340b-4820-a8bf-39556e37a796"
+  },
+  "question": "Answer this uncovered gate? toolu_014ew2TPrAACBPvgmL6tPsPD",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b --gate toolu_014ew2TPrAACBPvgmL6tPsPD"
+    }
+  ]
+}
