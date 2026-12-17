@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-4d7c6e58f85c",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01AU8S9RqEyuKx52crxV9Mur",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/workspace/gate-answer-leg",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/workspace/gate-answer-leg && python3 - <<'E'\nimport json,collections\nev=[json.loads(l) for l in open('out/leg-events.jsonl')]\nprint(collections.Counter(e['type'] for e in ev))\nprint(collections.Counter(e.get('classification') for e in ev).most_common(12))\nprint(ev[0].keys()); print(json.dumps(ev[-1])[:1200])\nprint(ev[0]['ts'],ev[-1]['ts'])\n# Write/Edit shape\nfor e in ev:\n    if e['type']=='gate_uncovered' and e.get('gate_text','').startswith('{'):\n        print(e['gate_text'][:400]); break\nE\nhead -c 1500 ~/workspace/gate-answer-leg/leg.json; ls ~/Library/Application\\ Support/ahp-devtunnel-cli/ | head",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/workspace/gate-answer-leg && python3 - <<'E'\nimport json,collections\nev=[json.loads(l) for l in open('out/leg-events.jsonl')]\nprint(collections.Counter(e['type'] for e in ev))\nprint(collections.Counter(e.get('classification') for e in ev).most_common(12))\nprint(ev[0].keys()); print(json.dumps(ev[-1])[:1200])\nprint(ev[0]['ts'],ev[-1]['ts'])\n# Write/Edit shape\nfor e in ev:\n    if e['type']=='gate_uncovered' and e.get('gate_text','').startswith('{'):\n        print(e['gate_text'][:400]); break\nE\nhead -c 1500 ~/workspace/gate-answer-leg/leg.json; ls ~/Library/Application\\ Support/ahp-devtunnel-cli/ | head",
+  "escalated_at": "2026-12-17T14:36:41.774Z",
+  "due": "2026-12-17T14:36:45.026Z",
+  "fired_at": "2026-12-17T14:36:45.043Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01AU8S9RqEyuKx52crxV9Mur (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T14:36:41.774Z (3s ago). why uncovered: path outside workdir: ~/workspace/gate-answer-leg. exact gate text:\ncd ~/workspace/gate-answer-leg && python3 - <<'E'\nimport json,collections\nev=[json.loads(l) for l in open('out/leg-events.jsonl')]\nprint(collections.Counter(e['type'] for e in ev))\nprint(collections.Counter(e.get('classification') for e in ev).most_common(12))\nprint(ev[0].keys()); print(json.dumps(ev[-1])[:1200])\nprint(ev[0]['ts'],ev[-1]['ts'])\n# Write/Edit shape\nfor e in ev:\n    if e['type']=='gate_uncovered' and e.get('gate_text','').startswith('{'):\n        print(e['gate_text'][:400]); break\nE\nhead -c 1500 ~/workspace/gate-answer-leg/leg.json; ls ~/Library/Application\\ Support/ahp-devtunnel-cli/ | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01AU8S9RqEyuKx52crxV9Mur (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
