@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-4ee2f428e390",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01XsX93uG47UipLxLZnac9Uu",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/g1/probe",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:/usr/local/bin:$PATH; E=../evidence/item4\n(node say.mjs tyler ahp-session:/24b43632-51b1-47fe-b0c8-17aa09ee8493 'Run exactly this Bash command in the foreground (it is a 45-second CPU-idle wait for an isolation test, not a sleep) and paste raw output: timeout 45 tail -f /dev/null; echo MIDPASS-DONE $(date -u +%T)' 300 > $E-alpha-midpass2.out 2>&1 &)\nsleep 15; echo \"## run2 $(date -u +%FT%TZ)\" >> $E-posts.txt\nnode gsay.mjs peer ahp-session:/cb5889ec-7c5e-4981-bf60-4bbb90cf06c9 - 'PEER-CONTENT-9934: second peer line that must not reach any blind seat' >> $E-posts.txt 2>&1\nsleep 2; node gsay.mjs tyler ahp-session:/cb5889ec-7c5e-4981-bf60-4bbb90cf06c9 alpha '@alpha @beta (run 2) please reply with the word MANGO' 60 >> $E-posts.txt 2>&1\ntail -4 $E-posts.txt; sleep 20; sed -n '/### end/,/### tools/p' $E-alpha-midpass2.out\ndocker exec ahpd-computer-3b70188b cat /ahpd/claude/projects/-Users-tylermorita-ahpd-spike-g1-bots-alpha/e37f1fef-abab-45c1-acd1-d40bf6aa6167.jsonl | python3 -I ../tools/rawtools.py 2026-12-16T23:2 400\ngrep -n \"mention\\|wake\\|cb5889ec\" ../evidence/daemon-4.out | cut -c1-300 | tail -20",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:/usr/local/bin:$PATH; E=../evidence/item4\n(node say.mjs tyler ahp-session:/24b43632-51b1-47fe-b0c8-17aa09ee8493 'Run exactly this Bash command in the foreground (it is a 45-second CPU-idle wait for an isolation test, not a sleep) and paste raw output: timeout 45 tail -f /dev/null; echo MIDPASS-DONE $(date -u +%T)' 300 > $E-alpha-midpass2.out 2>&1 &)\nsleep 15; echo \"## run2 $(date -u +%FT%TZ)\" >> $E-posts.txt\nnode gsay.mjs peer ahp-session:/cb5889ec-7c5e-4981-bf60-4bbb90cf06c9 - 'PEER-CONTENT-9934: second peer line that must not reach any blind seat' >> $E-posts.txt 2>&1\nsleep 2; node gsay.mjs tyler ahp-session:/cb5889ec-7c5e-4981-bf60-4bbb90cf06c9 alpha '@alpha @beta (run 2) please reply with the word MANGO' 60 >> $E-posts.txt 2>&1\ntail -4 $E-posts.txt; sleep 20; sed -n '/### end/,/### tools/p' $E-alpha-midpass2.out\ndocker exec ahpd-computer-3b70188b cat /ahpd/claude/projects/-Users-tylermorita-ahpd-spike-g1-bots-alpha/e37f1fef-abab-45c1-acd1-d40bf6aa6167.jsonl | python3 -I ../tools/rawtools.py 2026-12-16T23:2 400\ngrep -n \"mention\\|wake\\|cb5889ec\" ../evidence/daemon-4.out | cut -c1-300 | tail -20",
+  "escalated_at": "2026-12-16T23:20:07.374Z",
+  "due": "2026-12-16T23:20:11.661Z",
+  "fired_at": "2026-12-16T23:20:11.664Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01XsX93uG47UipLxLZnac9Uu (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T23:20:07.374Z (4s ago). why uncovered: path outside workdir: ~/ahpd-spike/g1/probe. exact gate text:\ncd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:/usr/local/bin:$PATH; E=../evidence/item4\n(node say.mjs tyler ahp-session:/24b43632-51b1-47fe-b0c8-17aa09ee8493 'Run exactly this Bash command in the foreground (it is a 45-second CPU-idle wait for an isolation test, not a sleep) and paste raw output: timeout 45 tail -f /dev/null; echo MIDPASS-DONE $(date -u +%T)' 300 > $E-alpha-midpass2.out 2>&1 &)\nsleep 15; echo \"## run2 $(date -u +%FT%TZ)\" >> $E-posts.txt\nnode gsay.mjs peer ahp-session:/cb5889ec-7c5e-4981-bf60-4bbb90cf06c9 - 'PEER-CONTENT-9934: second peer line that must not reach any blind seat' >> $E-posts.txt 2>&1\nsleep 2; node gsay.mjs tyler ahp-session:/cb5889ec-7c5e-4981-bf60-4bbb90cf06c9 alpha '@alpha @beta (run 2) please reply with the word MANGO' 60 >> $E-posts.txt 2>&1\ntail -4 $E-posts.txt; sleep 20; sed -n '/### end/,/### tools/p' $E-alpha-midpass2.out\ndocker exec ahpd-computer-3b70188b cat /ahpd/claude/projects/-Users-tylermorita-ahpd-spike-g1-bots-alpha/e37f1fef-abab-45c1-acd1-d40bf6aa6167.jsonl | python3 -I ../tools/rawtools.py 2026-12-16T23:2 400\ngrep -n \"mention\\|wake\\|cb5889ec\" ../evidence/daemon-4.out | cut -c1-300 | tail -20\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01XsX93uG47UipLxLZnac9Uu (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01XsX93uG47UipLxLZnac9Uu",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01XsX93uG47UipLxLZnac9Uu"
+    }
+  ]
+}
