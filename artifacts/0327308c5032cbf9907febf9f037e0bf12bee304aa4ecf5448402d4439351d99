@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-54df81cde998",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "turnId": "193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2",
+    "gateId": "toolu_01LxNLRrd8qjHVNw8NTFQvnK",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/tv22-fix/repo && python3 - <<'EOF'\ndef sub(p, a, b):\n    s=open(p).read(); assert s.count(a)==1,(p,a[:60]); s=s.replace(a,b); open(p,'w').write(s)\nsub('traceview/skin.py','''def _session_why(r):\n    \"\"\"The why cell of an unowned session: provenance, then the full title in a disclosure.\"\"\"\n    w = r.get(\"why\") or {}\n    parts = [x for x in ((\"by %s\" % w[\"created_by\"]) if w.get(\"created_by\") else None,\n                         (\"at %s\" % w[\"created_at\"]) if w.",
+  "escalated_at": "2026-12-16T23:24:43.011Z",
+  "due": "2026-12-16T23:24:43.011Z",
+  "fired_at": "2026-12-16T23:24:43.132Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01LxNLRrd8qjHVNw8NTFQvnK (tool-confirmation) on ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-54df81cde998 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/tv22-fix/repo && python3 - <<'EOF'\ndef sub(p, a, b):\n    s=open(p).read(); assert s.count(a)==1,(p,a[:60]); s=s.replace(a,b); open(p,'w').write(s)\nsub('traceview/",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
