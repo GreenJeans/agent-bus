@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 gate toolu_0188CijoKhhUUVvVnsuzJ1q6 (tool-confirmation) turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. opened 2026-12-17T12:22:39.116Z (1s ago). why uncovered: forbidden: plutil. exact gate text:\nls ~/Library/LaunchAgents | grep -i room; plutil -extract ProgramArguments json -o - ~/Library/LaunchAgents/com.greenjeans.room-advance.plist 2>/dev/null\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_0188CijoKhhUUVvVnsuzJ1q6 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-e529bc412942",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T12:22:39.116Z",
+  "due": "2026-12-17T12:22:40.656Z",
+  "fired_at": "2026-12-17T12:22:40.657Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_0188CijoKhhUUVvVnsuzJ1q6",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b648c02e-4cfd-49af-8bbd-29239ce57b8b"
+  },
+  "question": "Answer this uncovered gate? toolu_0188CijoKhhUUVvVnsuzJ1q6",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_0188CijoKhhUUVvVnsuzJ1q6"
+    }
+  ]
+}
