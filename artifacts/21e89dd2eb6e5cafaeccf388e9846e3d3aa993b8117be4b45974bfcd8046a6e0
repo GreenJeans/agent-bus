@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01BwzPmwWch9sLEx85cHkKib (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T23:31:26.762Z (2s ago). why uncovered: path outside workdir: //. exact gate text:\npython3 - <<'EOF'\np='tests/tv22.spec.ts'\ns=open(p).read()\na=\"\"\"    // no class the API does not carry\n    for (const g of gates) if (!g.answerer_class) await expect(items.locator('[data-answerer-class]:not([data-answerer-class=\"\"])')).toHaveCount(0);\"\"\"\nb=\"\"\"    // no class the API does not carry: classed headlines == gates the API classes\n    await expect(items.locator('b[data-answerer-class]:not([data-answerer-class=\"\"])')).toHaveCount(gates.filter((g) => g.answerer_class).length);\"\"\"\nassert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH && npm ci --silent >/dev/null 2>&1; TRACE_VIEW_PYTHON=/usr/bin/python3 npx playwright test > ../../../evidence/playwright.log 2>&1; tail -30 ../../../evidence/playwright.log\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01BwzPmwWch9sLEx85cHkKib (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-41638f716b04",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T23:31:26.762Z",
+  "due": "2026-12-16T23:31:29.756Z",
+  "fired_at": "2026-12-16T23:31:29.757Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01BwzPmwWch9sLEx85cHkKib",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2"
+  },
+  "question": "Answer this uncovered gate? toolu_01BwzPmwWch9sLEx85cHkKib",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01BwzPmwWch9sLEx85cHkKib"
+    }
+  ]
+}
