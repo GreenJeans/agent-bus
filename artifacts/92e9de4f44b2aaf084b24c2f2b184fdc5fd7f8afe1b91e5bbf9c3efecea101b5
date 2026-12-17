@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-56926215b2e0",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe",
+    "turnId": "turn-1797464011080",
+    "gateId": "toolu_01M51TKkM8J1ApxhF6yJ4FLv",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH TMPDIR=/tmp/ta-base; cd /Users/tylermorita/ahpd-spike/work/turn-advancement/agent-mesh && L=/Users/tylermorita/ahpd-spike/work/turn-advancement/baseline; (cd mcp-servers/agent-mesh && timeout 900 npm test > $L/server-branch.log 2>&1); timeout 600 node --test \"tests/*.test.mjs\" > $L/docs-branch.log 2>&1; (cd mcp-servers/agent-mesh && npx tsc -b && echo TSC-CLEAN && npx eslint src && echo ESLINT-CLEAN) > $L/lint-branch.log 2>&1; for f in server-branch docs-branc",
+  "escalated_at": "2026-12-16T23:33:54.717Z",
+  "due": "2026-12-16T23:33:54.717Z",
+  "fired_at": "2026-12-16T23:33:54.826Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01M51TKkM8J1ApxhF6yJ4FLv (tool-confirmation) on ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe turn turn-1797464011080. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-56926215b2e0 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH TMPDIR=/tmp/ta-base; cd /Users/tylermorita/ahpd-spike/work/turn-advancement/agent-mesh && L=/Users/tylermorita/ahpd-spike/work/turn-advancement/baseline; (cd mcp-se",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
