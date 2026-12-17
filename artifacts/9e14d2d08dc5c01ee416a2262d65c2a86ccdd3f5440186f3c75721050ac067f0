@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-95ff1b3ab131",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01MVmia9wPtgGpTZwCmwxZf5",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "485eb97c-34a3-4894-81ba-c1ef91d8b586"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: library\":",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\np='traceview/api.py'; s=open(p).read()\ns=s.replace('''        \"library\": {Library section model} | null,\n    }\n\n        \"capabilities\"''','''        \"library\": {Library section model} | null,\n        \"capabilities\"''')\ns=s.replace('''<<<<<<< HEAD\nlibrary is additive (F-TV-18): present only when the config names a library\nsource; null otherwise.\n=======\ncapabilities''','''library is additive (F-TV-18): present only when the config names a library\nsource; null otherwise.\ncapabilities''')\ns=s.replace('''command_hash, class, at, actor, result}``.\n>>>>>>> 4b58cbdaf95d812dd772e135446e3242d5fe986f\n''','''command_hash, class, at, actor, result}``.\n''')\ns=s.replace('''<<<<<<< HEAD\n        \"library\": extras.get(\"library\"),\n=======\n        \"capabilities\": capabilities,\n        \"actions\": actions,\n        \"control\": control,\n>>>>>>> 4b58cbdaf95d812dd772e135446e3242d5fe986f\n''','''        \"library\": extras.get(\"library\"),\n        \"capabilities\": capabilities,\n        \"actions\": actions,\n        \"control\": control,\n''')\nopen(p,'w').write(s)\np='traceview/README.md'; s=open(p).read()\ns=s.replace('''<<<<<<< HEAD\n| Library (F-TV-18)''','''| Library (F-TV-18)''')\ns=s.replace('''\"Library section\" below. |\n=======\n''','''\"Library section\" below. |\n''')\ns=s.replace('''command_hash, class, at, actor, result}``.''','XX') if False else s\ns=s.replace('''write verb. |\n>>>>>>> 4b58cbdaf95d812dd772e135446e3242d5fe986f\n''','''write verb. |\n''')\nopen(p,'w').write(s)\nEOF\ngrep -n '<<<<<<<\\|>>>>>>>\\|=======' traceview/api.py traceview/README.md; sed -n 1,25p traceview/api.py; git diff traceview/cli.py | head -300",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\np='traceview/api.py'; s=open(p).read()\ns=s.replace('''        \"library\": {Library section model} | null,\n    }\n\n        \"capabilities\"''','''        \"library\": {Library section model} | null,\n        \"capabilities\"''')\ns=s.replace('''<<<<<<< HEAD\nlibrary is additive (F-TV-18): present only when the config names a library\nsource; null otherwise.\n=======\ncapabilities''','''library is additive (F-TV-18): present only when the config names a library\nsource; null otherwise.\ncapabilities''')\ns=s.replace('''command_hash, class, at, actor, result}``.\n>>>>>>> 4b58cbdaf95d812dd772e135446e3242d5fe986f\n''','''command_hash, class, at, actor, result}``.\n''')\ns=s.replace('''<<<<<<< HEAD\n        \"library\": extras.get(\"library\"),\n=======\n        \"capabilities\": capabilities,\n        \"actions\": actions,\n        \"control\": control,\n>>>>>>> 4b58cbdaf95d812dd772e135446e3242d5fe986f\n''','''        \"library\": extras.get(\"library\"),\n        \"capabilities\": capabilities,\n        \"actions\": actions,\n        \"control\": control,\n''')\nopen(p,'w').write(s)\np='traceview/README.md'; s=open(p).read()\ns=s.replace('''<<<<<<< HEAD\n| Library (F-TV-18)''','''| Library (F-TV-18)''')\ns=s.replace('''\"Library section\" below. |\n=======\n''','''\"Library section\" below. |\n''')\ns=s.replace('''command_hash, class, at, actor, result}``.''','XX') if False else s\ns=s.replace('''write verb. |\n>>>>>>> 4b58cbdaf95d812dd772e135446e3242d5fe986f\n''','''write verb. |\n''')\nopen(p,'w').write(s)\nEOF\ngrep -n '<<<<<<<\\|>>>>>>>\\|=======' traceview/api.py traceview/README.md; sed -n 1,25p traceview/api.py; git diff traceview/cli.py | head -300",
+  "escalated_at": "2026-12-16T22:30:42.430Z",
+  "due": "2026-12-16T22:30:46.104Z",
+  "fired_at": "2026-12-16T22:30:46.105Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_01MVmia9wPtgGpTZwCmwxZf5 (tool-confirmation) turn 485eb97c-34a3-4894-81ba-c1ef91d8b586. opened 2026-12-16T22:30:42.430Z (3s ago). why uncovered: command not in envelope: library\":. exact gate text:\npython3 - <<'EOF'\np='traceview/api.py'; s=open(p).read()\ns=s.replace('''        \"library\": {Library section model} | null,\n    }\n\n        \"capabilities\"''','''        \"library\": {Library section model} | null,\n        \"capabilities\"''')\ns=s.replace('''<<<<<<< HEAD\nlibrary is additive (F-TV-18): present only when the config names a library\nsource; null otherwise.\n=======\ncapabilities''','''library is additive (F-TV-18): present only when the config names a library\nsource; null otherwise.\ncapabilities''')\ns=s.replace('''command_hash, class, at, actor, result}``.\n>>>>>>> 4b58cbdaf95d812dd772e135446e3242d5fe986f\n''','''command_hash, class, at, actor, result}``.\n''')\ns=s.replace('''<<<<<<< HEAD\n        \"library\": extras.get(\"library\"),\n=======\n        \"capabilities\": capabilities,\n        \"actions\": actions,\n        \"control\": control,\n>>>>>>> 4b58cbdaf95d812dd772e135446e3242d5fe986f\n''','''        \"library\": extras.get(\"library\"),\n        \"capabilities\": capabilities,\n        \"actions\": actions,\n        \"control\": control,\n''')\nopen(p,'w').write(s)\np='traceview/README.md'; s=open(p).read()\ns=s.replace('''<<<<<<< HEAD\n| Library (F-TV-18)''','''| Library (F-TV-18)''')\ns=s.replace('''\"Library section\" below. |\n=======\n''','''\"Library section\" below. |\n''')\ns=s.replace('''command_hash, class, at, actor, result}``.''','XX') if False else s\ns=s.replace('''write verb. |\n>>>>>>> 4b58cbdaf95d812dd772e135446e3242d5fe986f\n''','''write verb. |\n''')\nopen(p,'w').write(s)\nEOF\ngrep -n '<<<<<<<\\|>>>>>>>\\|=======' traceview/api.py traceview/README.md; sed -n 1,25p traceview/api.py; git diff traceview/cli.py | head -300\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01MVmia9wPtgGpTZwCmwxZf5 (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}

@@ -1,0 +1,48 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_01MVmia9wPtgGpTZwCmwxZf5 (tool-confirmation) turn 485eb97c-34a3-4894-81ba-c1ef91d8b586. opened 2026-12-16T22:30:42.430Z (3s ago). why uncovered: command not in envelope: library":. exact gate text:
+python3 - <<'EOF'
+p='traceview/api.py'; s=open(p).read()
+s=s.replace('''        "library": {Library section model} | null,
+    }
+
+        "capabilities"''','''        "library": {Library section model} | null,
+        "capabilities"''')
+s=s.replace('''<<<<<<< HEAD
+library is additive (F-TV-18): present only when the config names a library
+source; null otherwise.
+=======
+capabilities''','''library is additive (F-TV-18): present only when the config names a library
+source; null otherwise.
+capabilities''')
+s=s.replace('''command_hash, class, at, actor, result}``.
+>>>>>>> 4b58cbdaf95d812dd772e135446e3242d5fe986f
+''','''command_hash, class, at, actor, result}``.
+''')
+s=s.replace('''<<<<<<< HEAD
+        "library": extras.get("library"),
+=======
+        "capabilities": capabilities,
+        "actions": actions,
+        "control": control,
+>>>>>>> 4b58cbdaf95d812dd772e135446e3242d5fe986f
+''','''        "library": extras.get("library"),
+        "capabilities": capabilities,
+        "actions": actions,
+        "control": control,
+''')
+open(p,'w').write(s)
+p='traceview/README.md'; s=open(p).read()
+s=s.replace('''<<<<<<< HEAD
+| Library (F-TV-18)''','''| Library (F-TV-18)''')
+s=s.replace('''"Library section" below. |
+=======
+''','''"Library section" below. |
+''')
+s=s.replace('''command_hash, class, at, actor, result}``.''','XX') if False else s
+s=s.replace('''write verb. |
+>>>>>>> 4b58cbdaf95d812dd772e135446e3242d5fe986f
+''','''write verb. |
+''')
+open(p,'w').write(s)
+EOF
+grep -n '<<<<<<<\|>>>>>>>\|=======' traceview/api.py traceview/README.md; sed -n 1,25p traceview/api.py; git diff traceview/cli.py | head -300
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01MVmia9wPtgGpTZwCmwxZf5 (keyed ticket)
