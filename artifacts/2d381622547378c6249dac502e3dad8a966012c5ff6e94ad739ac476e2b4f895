@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-4b3b78ecb13a",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "turnId": "f6294024-e2a6-4736-b625-f5f6cdad175f",
+    "gateId": "toolu_014DnndEqzzbgNm5LB47uK8s",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv24-fix/agent-mesh && python3 - <<'EOF'\np='traceview/tests/test_ahp_client.py'\ns=open(p).read()\na='''        self.assertEqual(sess[ANTIGRAVITY][\"state\"], \"BLOCKED\")\n'''\nb='''        # F-TV-24 fix 3 (pin change, disclosed): Antigravity's error is 6h old at NOW, past the\n        # 2h motion window, so it is closed-error history, not a live BLOCKED. Still a row, still UNOWNED.\n        self.assertEqual(sess[ANTIGRAVITY][\"state\"], \"CLOSED\")\n        self.assertTrue(sess[ANTIGRAVI",
+  "escalated_at": "2026-12-17T02:11:43.565Z",
+  "due": "2026-12-17T02:11:43.565Z",
+  "fired_at": "2026-12-17T02:11:43.695Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_014DnndEqzzbgNm5LB47uK8s (tool-confirmation) on ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 turn f6294024-e2a6-4736-b625-f5f6cdad175f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-4b3b78ecb13a --by <hand>. command: cd ~/ahpd-spike/work/tv24-fix/agent-mesh && python3 - <<'EOF'\np='traceview/tests/test_ahp_client.py'\ns=open(p).read()\na='''        self.assertEqual(sess[ANTIGRAVITY][\"state\"], \"BLOCKED\")\n'''\nb='''    ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
