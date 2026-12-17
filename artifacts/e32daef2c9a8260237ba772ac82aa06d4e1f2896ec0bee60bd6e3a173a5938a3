@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-a602032b37de",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01WGvrgMtoN2wYgnPg265kjv",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "66546774-3447-444a-a2e1-4e7b93ae43ce"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: \\\"scripts\\|\\\"lint\\",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; grep -n \"\\\"test\\|\\\"scripts\\|\\\"lint\\|\\\"build\" -A3 mcp-servers/agent-mesh/package.json | head -20; cat tools/traceview-e2e/package.json | head -20; ls mcp-servers/agent-mesh/node_modules 2>/dev/null | wc -l; ls tools/traceview-e2e/node_modules 2>/dev/null | wc -l",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; grep -n \"\\\"test\\|\\\"scripts\\|\\\"lint\\|\\\"build\" -A3 mcp-servers/agent-mesh/package.json | head -20; cat tools/traceview-e2e/package.json | head -20; ls mcp-servers/agent-mesh/node_modules 2>/dev/null | wc -l; ls tools/traceview-e2e/node_modules 2>/dev/null | wc -l",
+  "escalated_at": "2026-12-17T15:27:46.748Z",
+  "due": "2026-12-17T15:27:48.439Z",
+  "fired_at": "2026-12-17T15:27:48.442Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 gate toolu_01WGvrgMtoN2wYgnPg265kjv (tool-confirmation) turn 66546774-3447-444a-a2e1-4e7b93ae43ce. opened 2026-12-17T15:27:46.748Z (1s ago). why uncovered: command not in envelope: \\\"scripts\\|\\\"lint\\. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; grep -n \"\\\"test\\|\\\"scripts\\|\\\"lint\\|\\\"build\" -A3 mcp-servers/agent-mesh/package.json | head -20; cat tools/traceview-e2e/package.json | head -20; ls mcp-servers/agent-mesh/node_modules 2>/dev/null | wc -l; ls tools/traceview-e2e/node_modules 2>/dev/null | wc -l\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 --gate toolu_01WGvrgMtoN2wYgnPg265kjv (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
