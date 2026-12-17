@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-5d6a679b5057",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01XrwcEXxMoDZ2aj8Vuu7Hes",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cf1cd9ae-0726-4449-86f4-39dd90e16b60"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: if",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\np='lg_lane/build_intake.py'\ns=open(p).read()\ns=s.replace('''        if k not in reg:\n            raise IntakeInvalid(\"missing_field\", field=f\"registry.{k}\")''','''        if k not in reg:\n            continue''')\ns=s.replace('''\"drive_file\", \"gate_inventory\", \"gate_allowlist\")''','''\"drive_file\")''')\nopen(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH; ~/ahpd-spike/work/park-graph-venv/bin/python -m unittest tests.test_replay 2>&1 | grep -E \"^(FAIL|ERROR):|^Ran|^FAILED|^OK|AssertionError\" | head; cp /tmp/bi.bak lg_lane/build_intake.py",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\np='lg_lane/build_intake.py'\ns=open(p).read()\ns=s.replace('''        if k not in reg:\n            raise IntakeInvalid(\"missing_field\", field=f\"registry.{k}\")''','''        if k not in reg:\n            continue''')\ns=s.replace('''\"drive_file\", \"gate_inventory\", \"gate_allowlist\")''','''\"drive_file\")''')\nopen(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH; ~/ahpd-spike/work/park-graph-venv/bin/python -m unittest tests.test_replay 2>&1 | grep -E \"^(FAIL|ERROR):|^Ran|^FAILED|^OK|AssertionError\" | head; cp /tmp/bi.bak lg_lane/build_intake.py",
+  "escalated_at": "2026-12-17T10:18:33.275Z",
+  "due": "2026-12-17T10:18:35.510Z",
+  "fired_at": "2026-12-17T10:18:35.514Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 gate toolu_01XrwcEXxMoDZ2aj8Vuu7Hes (tool-confirmation) turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. opened 2026-12-17T10:18:33.275Z (2s ago). why uncovered: command not in envelope: if. exact gate text:\npython3 - <<'EOF'\np='lg_lane/build_intake.py'\ns=open(p).read()\ns=s.replace('''        if k not in reg:\n            raise IntakeInvalid(\"missing_field\", field=f\"registry.{k}\")''','''        if k not in reg:\n            continue''')\ns=s.replace('''\"drive_file\", \"gate_inventory\", \"gate_allowlist\")''','''\"drive_file\")''')\nopen(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH; ~/ahpd-spike/work/park-graph-venv/bin/python -m unittest tests.test_replay 2>&1 | grep -E \"^(FAIL|ERROR):|^Ran|^FAILED|^OK|AssertionError\" | head; cp /tmp/bi.bak lg_lane/build_intake.py\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01XrwcEXxMoDZ2aj8Vuu7Hes (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
