@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-8bd260ca832e",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "turnId": "e88b8428-f2cb-475a-a7ea-686fb9a32f04",
+    "gateId": "toolu_01PG1q78H93fpW6Y1Ti9MGVL",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git branch --list; E=../evidence; for r in 50d2912 4b58cbd 9d85a45; do git worktree add -q --detach ../wt-$r $r && (cd ../wt-$r && python3 -m unittest discover -s traceview/tests > $E/python-$r.log 2>&1; echo \"$r: $(grep -E '^Ran ' $E/python-$r.log) $(tail -1 $E/python-$r.log)\"; grep '^FAIL:' $E/python-$r.log); git worktree remove --force ../wt-$r; done; git worktree list",
+  "escalated_at": "2026-12-16T23:15:32.087Z",
+  "due": "2026-12-16T23:15:32.087Z",
+  "fired_at": "2026-12-16T23:15:32.214Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01PG1q78H93fpW6Y1Ti9MGVL (tool-confirmation) on ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 turn e88b8428-f2cb-475a-a7ea-686fb9a32f04. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-8bd260ca832e --by <hand>. command: git branch --list; E=../evidence; for r in 50d2912 4b58cbd 9d85a45; do git worktree add -q --detach ../wt-$r $r && (cd ../wt-$r && python3 -m unittest discover -s traceview/tests > $E/python-$r.log 2>",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
