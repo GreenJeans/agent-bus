@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a gate toolu_0129BccZoaF1pihzVA9a9tgw (tool-confirmation) turn 6afea647-bc1c-4c7e-93ae-2049914b5469. opened 2026-12-17T00:35:44.139Z (2s ago). why uncovered: forbidden: sh -c. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH && E=/Users/tylermorita/ahpd-spike/work/merge-lane-tv22/evidence && npx playwright test > $E/playwright.log 2>&1; echo pw=$?; tail -8 $E/playwright.log; find . -name 'console-errors.json' -not -path './node_modules/*' -exec sh -c 'echo {}; cat {}' \\; ; git status --short .\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a --gate toolu_0129BccZoaF1pihzVA9a9tgw (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-efce2d434cab",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T00:35:44.139Z",
+  "due": "2026-12-17T00:35:46.247Z",
+  "fired_at": "2026-12-17T00:35:46.250Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_0129BccZoaF1pihzVA9a9tgw",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6afea647-bc1c-4c7e-93ae-2049914b5469"
+  },
+  "question": "Answer this uncovered gate? toolu_0129BccZoaF1pihzVA9a9tgw",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a --gate toolu_0129BccZoaF1pihzVA9a9tgw"
+    }
+  ]
+}
