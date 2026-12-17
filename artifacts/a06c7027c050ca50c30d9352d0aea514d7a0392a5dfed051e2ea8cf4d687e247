@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-44eb9f39363c",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a",
+    "turnId": "aa3a25b7-8e8c-404e-a5ee-8cbe0991e026",
+    "gateId": "toolu_01FbNZJqR79btiHbLb5UHcBN",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/convene-records; for r in room-*; do python3 -c \"\nimport json;d=json.load(open('$r/convene-record.json'))\nprint('==',d['id'],d['state'],d['convened_at'],d.get('closed_at'),d['convened_by'],d['expected_outcome'],d['motion_window'])\nprint('  Q:',d['question'][:150])\nprint('  outcome:',json.dumps(d.get('outcome'))[:600])\nprint('  timing:',json.dumps(d.get('timing'))[:300])\n\"; done; ls archive; ls room-20261216-queue-01/turns room-20261216-queue-01/inputs",
+  "escalated_at": "2026-12-17T04:50:17.955Z",
+  "due": "2026-12-17T04:55:17.955Z",
+  "fired_at": "2026-12-17T04:55:18.461Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01FbNZJqR79btiHbLb5UHcBN (tool-confirmation) on ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a turn aa3a25b7-8e8c-404e-a5ee-8cbe0991e026. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-44eb9f39363c --by <hand>. command: cd ~/ahpd-spike/work/convene-records; for r in room-*; do python3 -c \"\nimport json;d=json.load(open('$r/convene-record.json'))\nprint('==',d['id'],d['state'],d['convened_at'],d.get('closed_at'),d['conv",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
