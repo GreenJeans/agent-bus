@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-76ad33d9749c",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f",
+    "gateId": "toolu_01CRQxukdzLdR6GdFRZfwtSd",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/g1; python3 - <<'EOF'\nimport json\np='xdg/ahpd/config.json'; c=json.load(open(p))\nfor pl in c['plugins']:\n    if isinstance(pl,dict) and pl['name'].endswith('computer'):\n        pl['options']['profiles']['seat']['agents']=['claude']\n        pl['options']['profiles']['scratch']['agents']=['claude']\njson.dump(c,open(p,'w'),indent=2)\nEOF\ngrep -n agents xdg/ahpd/config.json; kill $(lsof -t -nP -iTCP:9193 -sTCP:LISTEN); sleep 3; lsof -nP -iTCP:9193 -sTCP:LISTEN || echo stopped",
+  "escalated_at": "2026-12-16T22:00:37.568Z",
+  "due": "2026-12-16T22:00:37.568Z",
+  "fired_at": "2026-12-16T22:00:37.674Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01CRQxukdzLdR6GdFRZfwtSd (tool-confirmation) on ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-76ad33d9749c --by <hand>. command: cd ~/ahpd-spike/g1; python3 - <<'EOF'\nimport json\np='xdg/ahpd/config.json'; c=json.load(open(p))\nfor pl in c['plugins']:\n    if isinstance(pl,dict) and pl['name'].endswith('computer'):\n        pl['opt",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
