@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-1064e2c57044",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01GfAm2iEdmnZzxtuB1BPKrK",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution: interpreter",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "D=~/ahpd-spike/work/b1b-follow/demo; export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/b1b-follow/cli; S3=ahp-session:/2ccc82c8-c155-4687-82b3-fe507a4545d6; G3=toolu_015ugeqUBuGS5nfaBkf45VNj; cp $D/state/.write-sessions $D/state/.write-sessions.bak-gate3; echo $S3 >> $D/state/.write-sessions; printf '{\"approve\":true}' > $D/answer-gate3.json; T=$(AHP_DEVTUNNEL_HOME=$D/state node dist/cli.js answer --url ws://127.0.0.1:9292 --token-file ~/ahpd-spike/g0/token.txt --session $S3 --gate $G3 --answer-file $D/answer-gate3.json --dry-run --json 2>/dev/null | python3 -c \"import json,sys;print(json.load(sys.stdin)['ticketSha256'])\"); echo ticket=${T:0:20}...; AHP_DEVTUNNEL_HOME=$D/state node dist/cli.js answer --url ws://127.0.0.1:9292 --token-file ~/ahpd-spike/g0/token.txt --session $S3 --gate $G3 --answer-file $D/answer-gate3.json --ticket-sha256 \"$T\" --json 2>&1 | tail -3 | cut -c1-300; sleep 12; cat $D/gate3-turn.json | python3 -c \"import json,sys;t=json.load(sys.stdin);print(t['end']);[print(x) for x in t['timeline']]\"; grep 2ccc82c8 $D/state/gate-events.jsonl | tail -2 | cut -c1-300",
+  "gate_text_truncated": false,
+  "command_shape": "D=~/ahpd-spike/work/b1b-follow/demo; export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/b1b-follow/cli; S3=ahp-session:/2ccc82c8-c155-4687-82b3-fe507a4545d6; G3=toolu_015ugeqUBuGS5nfaBkf45VNj; cp $D/state/.write-sessions $D/state/.write-sessions.bak-gate3; echo $S3 >> $D/state/.write-sessions; printf '{\"approve\":true}' > $D/answer-gate3.json; T=$(AHP_DEVTUNNEL_HOME=$D/state node dist/cli.js answer --url ws://127.0.0.1:9292 --token-file ~/ahpd-spike/g0/token.txt --session $S3 --gate $G3 --answer-file $D/answer-gate3.json --dry-run --json 2>/dev/null | python3 -c \"import json,sys;print(json.load(sys.stdin)['ticketSha256'])\"); echo ticket=${T:0:20}...; AHP_DEVTUNNEL_HOME=$D/state node dist/cli.js answer --url ws://127.0.0.1:9292 --token-file ~/ahpd-spike/g0/token.txt --session $S3 --gate $G3 --answer-file $D/answer-gate3.json --ticket-sha256 \"$T\" --json 2>&1 | tail -3 | cut -c1-300; sleep 12; cat $D/gate3-turn.json | python3 -c \"import json,sys;t=json.load(sys.stdin);print(t['end']);[print(x) for x in t['timeline']]\"; grep 2ccc82c8 $D/state/gate-events.jsonl | tail -2 | cut -c1-300",
+  "escalated_at": "2026-12-17T15:34:40.860Z",
+  "due": "2026-12-17T15:34:44.693Z",
+  "fired_at": "2026-12-17T15:34:44.709Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 gate toolu_01GfAm2iEdmnZzxtuB1BPKrK (tool-confirmation) turn f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4. opened 2026-12-17T15:34:40.860Z (3s ago). why uncovered: command substitution: interpreter. exact gate text:\nD=~/ahpd-spike/work/b1b-follow/demo; export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/b1b-follow/cli; S3=ahp-session:/2ccc82c8-c155-4687-82b3-fe507a4545d6; G3=toolu_015ugeqUBuGS5nfaBkf45VNj; cp $D/state/.write-sessions $D/state/.write-sessions.bak-gate3; echo $S3 >> $D/state/.write-sessions; printf '{\"approve\":true}' > $D/answer-gate3.json; T=$(AHP_DEVTUNNEL_HOME=$D/state node dist/cli.js answer --url ws://127.0.0.1:9292 --token-file ~/ahpd-spike/g0/token.txt --session $S3 --gate $G3 --answer-file $D/answer-gate3.json --dry-run --json 2>/dev/null | python3 -c \"import json,sys;print(json.load(sys.stdin)['ticketSha256'])\"); echo ticket=${T:0:20}...; AHP_DEVTUNNEL_HOME=$D/state node dist/cli.js answer --url ws://127.0.0.1:9292 --token-file ~/ahpd-spike/g0/token.txt --session $S3 --gate $G3 --answer-file $D/answer-gate3.json --ticket-sha256 \"$T\" --json 2>&1 | tail -3 | cut -c1-300; sleep 12; cat $D/gate3-turn.json | python3 -c \"import json,sys;t=json.load(sys.stdin);print(t['end']);[print(x) for x in t['timeline']]\"; grep 2ccc82c8 $D/state/gate-events.jsonl | tail -2 | cut -c1-300\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 --gate toolu_01GfAm2iEdmnZzxtuB1BPKrK (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
