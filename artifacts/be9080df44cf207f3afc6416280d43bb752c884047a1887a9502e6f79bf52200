@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-2dfcfaef943c",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+    "turnId": "e4fa41a8-655a-4d1a-9b97-1a4d5e835719",
+    "gateId": "toolu_019u2M4BCmXCnXbvMbTYevyy",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/turn-timing/repo && git add -A && git status --short && git -c commit.gpgsign=false commit -q -F - <<'EOF'\nconvene-record per-turn timing: event-time stamps, gate wait, inter-round gap, timing summary\n\nAdditive on convene-record/0: a `timing` block (convene-timing/0) with one row per turn\n(dispatched_at, started_at, landed_at, gate_wait_secs, each with its source named) and a\nplain-data summary (convene-timing-summary/0): per-turn rows with inter_round_gap_secs,\nper-round ro",
+  "escalated_at": "2026-12-16T22:05:33.296Z",
+  "due": "2026-12-16T22:05:33.296Z",
+  "fired_at": "2026-12-16T22:05:33.392Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_019u2M4BCmXCnXbvMbTYevyy (tool-confirmation) on ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-2dfcfaef943c --by <hand>. command: cd ~/ahpd-spike/work/turn-timing/repo && git add -A && git status --short && git -c commit.gpgsign=false commit -q -F - <<'EOF'\nconvene-record per-turn timing: event-time stamps, gate wait, inter-roun",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
