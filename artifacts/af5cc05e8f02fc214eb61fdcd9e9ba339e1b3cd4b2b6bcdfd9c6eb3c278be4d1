@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-a5b74008e043",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f",
+    "gateId": "toolu_01DoUWnPTAATTfzSnLxCCZPf",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "set -e; G=~/ahpd-spike/g1; cd $G; cp -Rp ~/ahpd-spike/g0/node_modules ~/ahpd-spike/g0/package.json ~/ahpd-spike/g0/package-lock.json .; mkdir -p xdg/ahpd bots home claude-config work probe evidence; chmod 700 home xdg\ncat > ahpd-g1 <<'EOF'\n#!/bin/zsh\n# ahpd CLI pinned to the ISOLATED G1 config (never the production xdg)\nG=/Users/tylermorita/ahpd-spike/g1\nexport XDG_CONFIG_HOME=$G/xdg HOME=$G/home PATH=/usr/local/bin:/opt/homebrew/bin:$PATH NO_UPDATE_NOTIFIER=1\nexec /opt/homebrew/bin/node $G/node",
+  "escalated_at": "2026-12-16T21:24:28.687Z",
+  "due": "2026-12-16T21:24:28.687Z",
+  "fired_at": "2026-12-16T21:24:28.788Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01DoUWnPTAATTfzSnLxCCZPf (tool-confirmation) on ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-a5b74008e043 --by <hand>. command: set -e; G=~/ahpd-spike/g1; cd $G; cp -Rp ~/ahpd-spike/g0/node_modules ~/ahpd-spike/g0/package.json ~/ahpd-spike/g0/package-lock.json .; mkdir -p xdg/ahpd bots home claude-config work probe evidence; c",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
