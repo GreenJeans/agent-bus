@@ -1,0 +1,19 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01Y24u5GcppFXNzqPnHDLXVs (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-17T00:18:23.691Z (3s ago). why uncovered: path outside workdir: ~/ahpd-spike/g1/evidence. exact gate text:
+cd ~/ahpd-spike/g1/evidence; wc -l docker-events.log; python3 -I - <<'EOF' > item5a-events.txt
+import json,datetime,re
+for l in open('docker-events.log'):
+    p=l.split(' ',4)
+    if len(p)<5: continue
+    t,typ,act,aid,attrs=p
+    try: a=json.loads(attrs)
+    except Exception: a={}
+    name=a.get('name','')
+    if typ=='image' or 'langfuse' in name: continue
+    if typ=='container' and act.startswith(('exec_create','exec_start','exec_die')):
+        cmd=a.get('execID','')
+    ts=datetime.datetime.utcfromtimestamp(int(t)).strftime('%H:%M:%S')
+    keep={k:v for k,v in a.items() if k in('name','image','ahpd.keeper','ahpd.disposable','ahpd.session','ahpd.profile','ahpd.state','container','destination','driver','exitCode','execID')}
+    print(ts,typ,act[:60],aid[:12],json.dumps(keep)[:300])
+EOF
+wc -l item5a-events.txt; awk '$1>="22:07:40" && $1<="22:08:30"' item5a-events.txt | head -40
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01Y24u5GcppFXNzqPnHDLXVs (keyed ticket)
