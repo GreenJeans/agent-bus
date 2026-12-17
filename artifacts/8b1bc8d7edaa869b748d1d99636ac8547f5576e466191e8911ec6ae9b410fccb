@@ -1,0 +1,10 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 gate toolu_01W8Ey5Wspcfp9cM2bq8k1Hj (tool-confirmation) turn 7ba0f533-dcb2-4682-bc16-edb7650eab65. opened 2026-12-17T13:15:25.490Z (2s ago). why uncovered: command substitution. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/s0-replay; python3 - <<'E'
+import json
+for l in open('scratch/recv-obsleg/feed.jsonl'):
+    e=json.loads(l)
+    if e['kind']=='turn-file' and (e['payload'].get('turn_id') in('BRIEF','BRIEF-PARTIAL')): print(e['payload'])
+E
+kill $(pgrep -f receiver/server.mjs) ; echo stopped; cat scratch/recv-obsleg.log | tail -1
+cd agent-mesh; git status --short
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 --gate toolu_01W8Ey5Wspcfp9cM2bq8k1Hj (keyed ticket)
