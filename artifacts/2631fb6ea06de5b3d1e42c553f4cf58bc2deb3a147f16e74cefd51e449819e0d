@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-61441cd948be",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "turnId": "5c53f1f2-c35e-4cd0-b3a0-0c392197622e",
+    "gateId": "toolu_01KhX9VdKhgWippc3RfDjdVn",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 -c \"\nimport json;d=json.load(open('traceview/tests/fixtures/control/gates.json'))\nfor g in d['gates']: print(repr(g['name']), g.get('expect_class') or g.get('class'), g['gate']['id'])\" | head -30; grep -n 'cli_verbs=lane.verbs(),$\\|vm_log_records\\|assert \"answer\" not in' ../proof/route_proof.py",
+  "escalated_at": "2026-12-16T23:37:49.041Z",
+  "due": "2026-12-16T23:37:49.041Z",
+  "fired_at": "2026-12-16T23:37:49.152Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01KhX9VdKhgWippc3RfDjdVn (tool-confirmation) on ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 turn 5c53f1f2-c35e-4cd0-b3a0-0c392197622e. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-61441cd948be --by <hand>. command: python3 -c \"\nimport json;d=json.load(open('traceview/tests/fixtures/control/gates.json'))\nfor g in d['gates']: print(repr(g['name']), g.get('expect_class') or g.get('class'), g['gate']['id'])\" | head ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
