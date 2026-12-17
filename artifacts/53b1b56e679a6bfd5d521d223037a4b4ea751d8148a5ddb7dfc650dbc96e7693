@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-c84d952b0ae5",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01NBKkwXGq2qvZYi3mNwLTgU",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8f364ee0-2a82-48de-ae4f-7570309ac2c0"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/work/seat-host-spike/seat-data",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/seat-host-spike/seat-data && ls receipts | grep -i -E \"reed|verif\"; ls seats/reed-keel/taskings/verify-counting-d0126-rv1; ls receipts/reed-keel | tail -3; f=$(ls receipts/reed-keel/*.json | tail -1); head -c 2500 $f; echo; tail -3 trace/reed-keel.jsonl 2>/dev/null | head -c 1500; ls trace | grep -i reed",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/seat-host-spike/seat-data && ls receipts | grep -i -E \"reed|verif\"; ls seats/reed-keel/taskings/verify-counting-d0126-rv1; ls receipts/reed-keel | tail -3; f=$(ls receipts/reed-keel/*.json | tail -1); head -c 2500 $f; echo; tail -3 trace/reed-keel.jsonl 2>/dev/null | head -c 1500; ls trace | grep -i reed",
+  "escalated_at": "2026-12-17T15:43:45.294Z",
+  "due": "2026-12-17T15:43:47.199Z",
+  "fired_at": "2026-12-17T15:43:47.206Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af gate toolu_01NBKkwXGq2qvZYi3mNwLTgU (tool-confirmation) turn 8f364ee0-2a82-48de-ae4f-7570309ac2c0. opened 2026-12-17T15:43:45.294Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/work/seat-host-spike/seat-data. exact gate text:\ncd ~/ahpd-spike/work/seat-host-spike/seat-data && ls receipts | grep -i -E \"reed|verif\"; ls seats/reed-keel/taskings/verify-counting-d0126-rv1; ls receipts/reed-keel | tail -3; f=$(ls receipts/reed-keel/*.json | tail -1); head -c 2500 $f; echo; tail -3 trace/reed-keel.jsonl 2>/dev/null | head -c 1500; ls trace | grep -i reed\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af --gate toolu_01NBKkwXGq2qvZYi3mNwLTgU (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
