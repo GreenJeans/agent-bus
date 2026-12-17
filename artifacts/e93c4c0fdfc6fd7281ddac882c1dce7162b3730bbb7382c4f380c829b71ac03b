@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-38788bac7eb3",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_011e7uutGXkgfUUzwwks15mm",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bdc82845-9c51-4d67-b0b2-7be546f6549a"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/work",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work && F=docs-rewrite/sources/STATE-PLANE-DESIGN-2026-12-15.md; ls -la -T $F seat-host-spike/seat-data/seats/reed-keel/STATE-PLANE-DESIGN-2026-12-15.md; shasum -a 256 $F seat-host-spike/seat-data/seats/reed-keel/STATE-PLANE-DESIGN-2026-12-15.md | cut -c1-16; grep -n -i \"target architecture\" $F | head; grep -n -i -E \"langgraph|lang\\*|lanes/|lg_lane|build.driver|verify.fanout|soak|park graph|replay\" $F | head -20 | cut -c1-220; wc -l $F",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work && F=docs-rewrite/sources/STATE-PLANE-DESIGN-2026-12-15.md; ls -la -T $F seat-host-spike/seat-data/seats/reed-keel/STATE-PLANE-DESIGN-2026-12-15.md; shasum -a 256 $F seat-host-spike/seat-data/seats/reed-keel/STATE-PLANE-DESIGN-2026-12-15.md | cut -c1-16; grep -n -i \"target architecture\" $F | head; grep -n -i -E \"langgraph|lang\\*|lanes/|lg_lane|build.driver|verify.fanout|soak|park graph|replay\" $F | head -20 | cut -c1-220; wc -l $F",
+  "escalated_at": "2026-12-17T00:19:48.832Z",
+  "due": "2026-12-17T00:19:50.666Z",
+  "fired_at": "2026-12-17T00:19:50.669Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 gate toolu_011e7uutGXkgfUUzwwks15mm (tool-confirmation) turn bdc82845-9c51-4d67-b0b2-7be546f6549a. opened 2026-12-17T00:19:48.832Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/work. exact gate text:\ncd ~/ahpd-spike/work && F=docs-rewrite/sources/STATE-PLANE-DESIGN-2026-12-15.md; ls -la -T $F seat-host-spike/seat-data/seats/reed-keel/STATE-PLANE-DESIGN-2026-12-15.md; shasum -a 256 $F seat-host-spike/seat-data/seats/reed-keel/STATE-PLANE-DESIGN-2026-12-15.md | cut -c1-16; grep -n -i \"target architecture\" $F | head; grep -n -i -E \"langgraph|lang\\*|lanes/|lg_lane|build.driver|verify.fanout|soak|park graph|replay\" $F | head -20 | cut -c1-220; wc -l $F\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_011e7uutGXkgfUUzwwks15mm (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_011e7uutGXkgfUUzwwks15mm",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_011e7uutGXkgfUUzwwks15mm"
+    }
+  ]
+}
