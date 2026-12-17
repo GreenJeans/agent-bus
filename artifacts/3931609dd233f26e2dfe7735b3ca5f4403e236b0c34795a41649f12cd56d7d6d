@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-6e71e1e07f88",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+    "turnId": "79cf270e-7e44-454a-ac9c-506c439867f5",
+    "gateId": "toolu_01RcR3eVzhT3DJSRQiPb9zF4",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git log --all --oneline | grep -i 27b3f2b; git cat-file -t 27b3f2b 2>&1; grep -rIn \"stood-down\\|stood_down\" --exclude-dir=node_modules --exclude-dir=.git . | grep -v \"^./traceview/tests/fixtures\" | head -20; ls ~/workspace/agent-platforms 2>&1 | head",
+  "escalated_at": "2026-12-17T14:30:40.982Z",
+  "due": "2026-12-17T14:30:40.982Z",
+  "fired_at": "2026-12-17T14:30:41.157Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01RcR3eVzhT3DJSRQiPb9zF4 (tool-confirmation) on ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 turn 79cf270e-7e44-454a-ac9c-506c439867f5. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-6e71e1e07f88 --by <hand>. command: git log --all --oneline | grep -i 27b3f2b; git cat-file -t 27b3f2b 2>&1; grep -rIn \"stood-down\\|stood_down\" --exclude-dir=node_modules --exclude-dir=.git . | grep -v \"^./traceview/tests/fixtures\" | he",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
