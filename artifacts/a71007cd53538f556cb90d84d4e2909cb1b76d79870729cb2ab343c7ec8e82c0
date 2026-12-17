@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-6bbaf308c79c",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+    "turnId": "cbd38a1d-442c-4fb5-a3b8-835fd141af03",
+    "gateId": "toolu_0133EzgWho3KNcSGecHh8PKu",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\nimport re\np='src/seat-host.ts'\ns=open(p).read()\nold_start=s.index(\"/**\\n * One CLI write. Never blind-retried\")\nold_end=s.index(\"// ---------------------------------------------------------------- seat definition and workspace\")\nnew='''/** A keyed mutation: the CLI's own `--dry-run` mints the ticket (field `field` of its JSON); the real call carries it in `flag`. */\ninterface Keyed {\n  flag: '--ticket-sha256' | '--confirm-sha256';\n  field: 'ticket' | 'ticketSha256';\n}\nconst KEY",
+  "escalated_at": "2026-12-17T15:24:00.507Z",
+  "due": "2026-12-17T15:24:00.507Z",
+  "fired_at": "2026-12-17T15:24:00.702Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_0133EzgWho3KNcSGecHh8PKu (tool-confirmation) on ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 turn cbd38a1d-442c-4fb5-a3b8-835fd141af03. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-6bbaf308c79c --by <hand>. command: python3 - <<'EOF'\nimport re\np='src/seat-host.ts'\ns=open(p).read()\nold_start=s.index(\"/**\\n * One CLI write. Never blind-retried\")\nold_end=s.index(\"// --------------------------------------------------",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}

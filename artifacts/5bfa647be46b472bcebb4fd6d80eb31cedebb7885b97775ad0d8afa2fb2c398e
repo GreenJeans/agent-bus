@@ -1,0 +1,6 @@
+escalated gate toolu_0133EzgWho3KNcSGecHh8PKu (tool-confirmation) on ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 turn cbd38a1d-442c-4fb5-a3b8-835fd141af03. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-6bbaf308c79c --by <hand>. command: python3 - <<'EOF'
+import re
+p='src/seat-host.ts'
+s=open(p).read()
+old_start=s.index("/**\n * One CLI write. Never blind-retried")
+old_end=s.index("// --------------------------------------------------
