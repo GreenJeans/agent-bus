@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-0a8acc2fb914",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Adq5izepFSpv8R2ZHJVUyB",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c8ac9660-4a22-4908-a4ff-7d38705f3a67"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "PB=/Users/tylermorita/ahpd-spike/work/kit-foundation/pack-builder; T=/tmp/f28-score.i4Xr; cd $T && export PATH=/opt/homebrew/bin:$PATH; python3 -I $PB/tools/harness.py run --pack modules/18-engineering-foundation --json > /tmp/f28-harness.json; echo harness rc=$?; python3 -c 'import json;d=json.load(open(\"/tmp/f28-harness.json\"));print({k:v for k,v in d.items() if k!=\"findings\" and k!=\"cases\"}.keys(), d.get(\"verdict\"), d.get(\"ok\"), len(d.get(\"findings\",[])))'; python3 -I $PB/tools/score.py --pack modules/18-engineering-foundation --harness /tmp/f28-harness.json --json > /tmp/f28-score.json; echo score rc=$?; python3 -c '\nimport json,hashlib,os\ns=json.load(open(\"/tmp/f28-score.json\")); r=json.load(open(\"tests/fixtures/foundation7/score-report.json\"))[\"score\"]\nprint(s[\"verdict\"],s[\"maturity\"],s[\"aggregate\"],s[\"catalog_entry\"],s[\"dimensions\"],s[\"counts\"])\nfor k in (\"verdict\",\"maturity\",\"aggregate\",\"catalog_entry\",\"dimensions\",\"counts\",\"findings\",\"maturity_criteria\",\"weights\"):\n    print(k, \"MATCH\" if s.get(k)==r.get(k) else (\"DIFF\", s.get(k), r.get(k)))\n'; cat $PB/config/scoring.json",
+  "gate_text_truncated": false,
+  "command_shape": "PB=/Users/tylermorita/ahpd-spike/work/kit-foundation/pack-builder; T=/tmp/f28-score.i4Xr; cd $T && export PATH=/opt/homebrew/bin:$PATH; python3 -I $PB/tools/harness.py run --pack modules/18-engineering-foundation --json > /tmp/f28-harness.json; echo harness rc=$?; python3 -c 'import json;d=json.load(open(\"/tmp/f28-harness.json\"));print({k:v for k,v in d.items() if k!=\"findings\" and k!=\"cases\"}.keys(), d.get(\"verdict\"), d.get(\"ok\"), len(d.get(\"findings\",[])))'; python3 -I $PB/tools/score.py --pack modules/18-engineering-foundation --harness /tmp/f28-harness.json --json > /tmp/f28-score.json; echo score rc=$?; python3 -c '\nimport json,hashlib,os\ns=json.load(open(\"/tmp/f28-score.json\")); r=json.load(open(\"tests/fixtures/foundation7/score-report.json\"))[\"score\"]\nprint(s[\"verdict\"],s[\"maturity\"],s[\"aggregate\"],s[\"catalog_entry\"],s[\"dimensions\"],s[\"counts\"])\nfor k in (\"verdict\",\"maturity\",\"aggregate\",\"catalog_entry\",\"dimensions\",\"counts\",\"findings\",\"maturity_criteria\",\"weights\"):\n    print(k, \"MATCH\" if s.get(k)==r.get(k) else (\"DIFF\", s.get(k), r.get(k)))\n'; cat $PB/config/scoring.json",
+  "escalated_at": "2026-12-17T02:20:59.558Z",
+  "due": "2026-12-17T02:21:01.082Z",
+  "fired_at": "2026-12-17T02:21:01.083Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f gate toolu_01Adq5izepFSpv8R2ZHJVUyB (tool-confirmation) turn c8ac9660-4a22-4908-a4ff-7d38705f3a67. opened 2026-12-17T02:20:59.558Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\nPB=/Users/tylermorita/ahpd-spike/work/kit-foundation/pack-builder; T=/tmp/f28-score.i4Xr; cd $T && export PATH=/opt/homebrew/bin:$PATH; python3 -I $PB/tools/harness.py run --pack modules/18-engineering-foundation --json > /tmp/f28-harness.json; echo harness rc=$?; python3 -c 'import json;d=json.load(open(\"/tmp/f28-harness.json\"));print({k:v for k,v in d.items() if k!=\"findings\" and k!=\"cases\"}.keys(), d.get(\"verdict\"), d.get(\"ok\"), len(d.get(\"findings\",[])))'; python3 -I $PB/tools/score.py --pack modules/18-engineering-foundation --harness /tmp/f28-harness.json --json > /tmp/f28-score.json; echo score rc=$?; python3 -c '\nimport json,hashlib,os\ns=json.load(open(\"/tmp/f28-score.json\")); r=json.load(open(\"tests/fixtures/foundation7/score-report.json\"))[\"score\"]\nprint(s[\"verdict\"],s[\"maturity\"],s[\"aggregate\"],s[\"catalog_entry\"],s[\"dimensions\"],s[\"counts\"])\nfor k in (\"verdict\",\"maturity\",\"aggregate\",\"catalog_entry\",\"dimensions\",\"counts\",\"findings\",\"maturity_criteria\",\"weights\"):\n    print(k, \"MATCH\" if s.get(k)==r.get(k) else (\"DIFF\", s.get(k), r.get(k)))\n'; cat $PB/config/scoring.json\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f --gate toolu_01Adq5izepFSpv8R2ZHJVUyB (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
