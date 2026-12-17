@@ -1,0 +1,200 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/0055e27a-47ed-4fe7-a25e-262c1eee7ab9 gate toolu_01HFcemwiLAfxCwdsFxcvsK7 (tool-confirmation) turn cc994757-e18c-4841-afcf-cdb7f76d37fa. opened 2026-12-17T11:00:00.878Z (1s ago). why uncovered: forbidden: git push. exact gate text:
+cat > adopters.py <<'EOF'
+"""First adopters' in-repo half: each lane's write path calls its guard here, behind the module's API.
+The lanes themselves (release-watch push, Linear projection) are NOT in this repo; see README.md "Adopters"."""
+from write_breaker import Breaker
+
+RELEASE_WATCH_PUSH = "shared-knowledge-git"
+LINEAR_PROJECTION = "linear-projection"
+
+
+def release_watch_push(push_fn, *args, breaker=None, **kw):
+    """Wrap the release-watch lane's git push: refused locally at stop-writing, failures counted."""
+    return (breaker or Breaker()).guarded_write(RELEASE_WATCH_PUSH, push_fn, *args, **kw)
+
+
+def linear_projection_write(write_fn, *args, breaker=None, **kw):
+    """Wrap the Linear projection lane's API write (drafts/compiles of the projection stay outside this call)."""
+    return (breaker or Breaker()).guarded_write(LINEAR_PROJECTION, write_fn, *args, **kw)
+EOF
+cat > tests/test_breaker.py <<'EOF'
+"""D-0102 acceptance fixture. Fixture dependencies only: no production lane is touched or flipped."""
+import json, os, subprocess, sys, tempfile, unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, ROOT)
+import write_breaker as wb  # noqa: E402
+import adopters  # noqa: E402
+
+BIN = os.path.join(ROOT, "bin", "breaker")
+
+
+class FixtureDependency:
+    """A downstream that can be told to fail. Counts the writes that actually reach it."""
+    def __init__(self):
+        self.up = False
+        self.reached = 0
+        self.drafts = []
+
+    def write(self, payload):
+        self.reached += 1
+        if not self.up:
+            raise ConnectionError("fixture dependency down")
+        return "wrote %s" % payload
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.state = os.path.join(self.tmp.name, "state.json")
+        self.notes = os.path.join(self.tmp.name, "notify.jsonl")
+        self.t = [1_800_000_000.0]
+        self.b = wb.Breaker(state_path=self.state, clock=lambda: self.t[0],
+                            notify_cmd=[sys.executable, "-c", "import sys;open(%r,'a').write(sys.stdin.read()+'\\n')" % self.notes])
+        self.dep = FixtureDependency()
+
+
+class TestFixtureAcceptance(Base):
+    def test_forced_failures_flip_refuse_and_canary_reenable(self):
+        D = "fixture-dependency"
+        for i in range(1, 4):
+            with self.assertRaises(ConnectionError):
+                self.b.guarded_write(D, self.dep.write, "w%d" % i)
+            e = self.b.entry(D)
+            print("FIXTURE write %d failed -> state=%s consecutive_failures=%d" % (i, e["state"], e["consecutive_failures"]))
+        e = self.b.entry(D)
+        self.assertEqual((e["state"], e["consecutive_failures"]), ("stop-writing", 3))
+        print("FIXTURE FLIP %s -> %s (%s)" % (D, e["state"], e["reason"]))
+        reached = self.dep.reached
+        with self.assertRaises(wb.WriteRefused) as cm:
+            self.b.guarded_write(D, self.dep.write, "w4")
+        print("FIXTURE write 4 REFUSED LOCALLY: %s" % cm.exception)
+        self.assertEqual(self.dep.reached, reached)  # never reached downstream
+        self.assertIn("circuit breaker for 'fixture-dependency'", str(cm.exception))
+        # reads/drafts/compiles are not gated: no API to refuse them, state reads still work
+        self.dep.drafts.append("draft while stopped")
+        self.assertEqual(self.b.state()["dependencies"][D]["state"], "stop-writing")
+        # the notification was recorded and delivered to the command, with owner + escalation
+        n = self.b.state()["notifications"]
+        self.assertEqual([x["event"] for x in n], ["flip-to-stop-writing"])
+        self.assertEqual((n[0]["owner"], n[0]["escalation"]), ("milton", "tyler"))
+        self.assertEqual(n[0]["delivered"], ["command"])
+        self.assertEqual(json.loads(open(self.notes).read().splitlines()[0])["dependency"], D)
+        # a timer never re-enables
+        self.t[0] += 10 * 24 * 3600
+        self.assertFalse(self.b.allowed(D))
+        # a failed canary keeps it stopped
+        e = self.b.canary(D, lambda: self.dep.write("canary"))
+        self.assertEqual(e["state"], "stop-writing")
+        self.assertTrue(e["last_canary"].startswith("failed"))
+        # clean canary re-enables
+        self.dep.up = True
+        e = self.b.canary(D, lambda: self.dep.write("canary"))
+        print("FIXTURE CANARY clean -> state=%s consecutive_failures=%d reason=%s" % (e["state"], e["consecutive_failures"], e["reason"]))
+        self.assertEqual((e["state"], e["consecutive_failures"]), ("closed", 0))
+        self.assertEqual(self.b.guarded_write(D, self.dep.write, "w5"), "wrote w5")
+        self.assertEqual([x["event"] for x in self.b.state()["notifications"]], ["flip-to-stop-writing", "re-enabled"])
+
+    def test_human_flip_path(self):
+        D = "fixture-dependency"
+        for _ in range(3):
+            self.b.record_failure(D, "boom")
+        self.assertFalse(self.b.allowed(D))
+        with self.assertRaises(wb.BreakerError):
+            self.b.human_flip(D, "closed", "")
+        e = self.b.human_flip(D, "closed", "milton", "dependency fixed")
+        print("FIXTURE HUMAN FLIP -> state=%s reason=%s" % (e["state"], e["reason"]))
+        self.assertEqual(e["state"], "closed")
+        self.assertTrue(self.b.allowed(D))
+        self.assertEqual(self.b.state()["notifications"][-1]["by"], "milton")
+
+
+class TestSemantics(Base):
+    def test_success_resets_count_so_only_consecutive_failures_flip(self):
+        D = "fixture-dependency"
+        self.b.record_failure(D, "x"); self.b.record_failure(D, "x")
+        self.b.record_success(D)
+        self.b.record_failure(D, "x"); self.b.record_failure(D, "x")
+        self.assertEqual(self.b.entry(D)["state"], "closed")
+        self.b.record_failure(D, "x")
+        self.assertEqual(self.b.entry(D)["state"], "stop-writing")
+
+    def test_success_does_not_reenable_a_flipped_dependency(self):
+        D = "fixture-dependency"
+        for _ in range(3):
+            self.b.record_failure(D, "x")
+        self.b.record_success(D)
+        self.assertEqual(self.b.entry(D)["state"], "stop-writing")
+
+    def test_dependencies_are_independent(self):
+        for _ in range(3):
+            self.b.record_failure("fixture-dependency", "x")
+        self.assertTrue(self.b.allowed("linear-projection"))
+
+    def test_unknown_dependency_fails_closed(self):
+        with self.assertRaises(wb.UnknownDependency):
+            self.b.check("nope")
+
+    def test_state_file_shape_for_the_board(self):
+        self.b.record_failure("fixture-dependency", "x")
+        st = json.load(open(self.state))
+        self.assertEqual(st["kind"], wb.STATE_KIND)
+        for name, e in st["dependencies"].items():
+            for k in ("state", "consecutive_failures", "last_flip_time", "reason", "owner", "escalation"):
+                self.assertIn(k, e, name)
+        self.assertEqual(st["dependencies"]["shared-staging-vm110"]["lifecycle"], "powered-off")
+
+    def test_notify_fault_is_recorded_not_raised(self):
+        b = wb.Breaker(state_path=self.state, notify_cmd=["/nonexistent-notifier"])
+        for _ in range(3):
+            b.record_failure("fixture-dependency", "x")
+        n = b.state()["notifications"][0]
+        self.assertTrue(n["delivery_errors"])
+        self.assertEqual(b.entry("fixture-dependency")["state"], "stop-writing")
+
+    def test_registry_covers_inventory_with_owners(self):
+        reg = wb.load_registry()
+        want = {"shared-knowledge-git", "linear-projection", "shared-staging-vm110", "matrix-posts", "registrar-writes"}
+        self.assertTrue(want <= set(reg["dependencies"]))
+        for n, d in reg["dependencies"].items():
+            self.assertEqual((d["owner"], d["escalation"]), ("milton", "tyler"), n)
+
+
+class TestAdopters(Base):
+    def test_release_watch_and_linear_guards(self):
+        sent = []
+        for guard, dep in ((adopters.release_watch_push, adopters.RELEASE_WATCH_PUSH),
+                           (adopters.linear_projection_write, adopters.LINEAR_PROJECTION)):
+            for _ in range(3):
+                with self.assertRaises(ConnectionError):
+                    guard(self.dep.write, "p", breaker=self.b)
+            n = self.dep.reached
+            with self.assertRaises(wb.WriteRefused):
+                guard(lambda: sent.append(1), breaker=self.b)
+            self.assertEqual((self.dep.reached, sent), (n, []))
+            self.assertEqual(self.b.entry(dep)["state"], "stop-writing")
+
+
+class TestCli(Base):
+    def run_cli(self, *a):
+        return subprocess.run([sys.executable, BIN, "--state", self.state, *a], capture_output=True, text=True)
+
+    def test_cli_check_refuse_and_flip(self):
+        self.assertEqual(self.run_cli("check", "fixture-dependency").returncode, 0)
+        for _ in range(3):
+            self.run_cli("record-failure", "fixture-dependency", "x")
+        r = self.run_cli("check", "fixture-dependency")
+        self.assertEqual(r.returncode, 3)
+        self.assertIn("circuit breaker", r.stdout)
+        self.assertEqual(self.run_cli("flip", "fixture-dependency", "closed", "--who", "milton").returncode, 0)
+        self.assertEqual(self.run_cli("check", "fixture-dependency").returncode, 0)
+        self.assertEqual(self.run_cli("check", "nope").returncode, 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
+EOF
+python3 -m unittest discover -s tests -v 2>&1 | tail -40
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/0055e27a-47ed-4fe7-a25e-262c1eee7ab9 --gate toolu_01HFcemwiLAfxCwdsFxcvsK7 (keyed ticket)
