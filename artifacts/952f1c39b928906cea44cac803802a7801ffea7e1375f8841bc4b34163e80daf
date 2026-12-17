@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_01PMtzzgkfQqZbJr7nBnS6m4 (tool-confirmation) turn 485eb97c-34a3-4894-81ba-c1ef91d8b586. opened 2026-12-16T22:34:37.278Z (2s ago). why uncovered: command substitution: empty. exact gate text:\npython3 - <<'EOF'\np='traceview/panelcontrol.py'; s=open(p).read()\ns=s.replace('''and ``GET /api/v1/actions`` serves the action log as data.''','''plus ``POST /api/v1/actions/gate-answer`` (``GATE_ANSWER_ROUTE``), the\nF-TV-15 render's route: an alias whose body is ``{gate_id, session,\ncommand_hash, class}`` -- the answer-gate intent without its verb. It is\ntranslated to ``verb: \"answer-gate\"`` and handed to the same ``submit``\n(``Guest.submit_gate_answer``), so validation, idempotency (one intent per\ngate id, whichever route it came by) and the action log are identical.\n``GET /api/v1/actions`` serves the action log as data.''',1)\ns=s.replace('''INTENT_VERBS = (ANSWER_INTENT, RING_INTENT)\n''','''INTENT_VERBS = (ANSWER_INTENT, RING_INTENT)\nINTENT_ROUTE = \"/api/v1/actions\"\n# The F-TV-15 render posts its gate-answer form here (skin.GATE_ANSWER_ROUTE);\n# an alias into the same intake, answer-gate only.\nGATE_ANSWER_ROUTE = \"/api/v1/actions/gate-answer\"\n''',1)\ns=s.replace('''    def _panel(self, doc, session):''','''    def submit_gate_answer(self, body, doc):\n        \"\"\"The render's route (``GATE_ANSWER_ROUTE``): ``{gate_id, session,\n        command_hash, class}`` is the answer-gate intent without its verb.\n        Add the verb and hand it to ``submit`` -- nothing else differs. A body\n        naming any other verb is refused here (this route never rings).\"\"\"\n        if not isinstance(body, dict):\n            return self.submit(body, doc)\n        if body.get(\"verb\", ANSWER_INTENT) != ANSWER_INTENT:\n            return 400, {\"error\": \"%s takes only %s intents\" % (GATE_ANSWER_ROUTE, ANSWER_INTENT)}\n        return self.submit(dict(body, verb=ANSWER_INTENT), doc)\n\n    def _panel(self, doc, session):''',1)\nopen(p,'w').write(s)\np='traceview/cli.py'; s=open(p).read()\nold='''            if control is None or path not in (\"/api/v1/actions\", \"/api/v1/control/results\"):'''\nassert old in s\ns=s.replace(old,'''            if control is None or path not in (panelcontrol.INTENT_ROUTE, panelcontrol.GATE_ANSWER_ROUTE,\n                                                \"/api/v1/control/results\"):''')\nold='''                return self._send(*control.submit(body, api.build_snapshot(config)))'''\nassert old in s\ns=s.replace(old,'''                if path == panelcontrol.GATE_ANSWER_ROUTE:  # the render's route: same intake\n                    return self._send(*control.submit_gate_answer(body, api.build_snapshot(config)))\n                return self._send(*control.submit(body, api.build_snapshot(config)))''')\nopen(p,'w').write(s)\nEOF\ngit diff 4b58cbd -- traceview/panelcontrol.py | head -60\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01PMtzzgkfQqZbJr7nBnS6m4 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-e07d4807e6ea",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T22:34:37.278Z",
+  "due": "2026-12-16T22:34:40.137Z",
+  "fired_at": "2026-12-16T22:34:40.140Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01PMtzzgkfQqZbJr7nBnS6m4",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "485eb97c-34a3-4894-81ba-c1ef91d8b586"
+  },
+  "question": "Answer this uncovered gate? toolu_01PMtzzgkfQqZbJr7nBnS6m4",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01PMtzzgkfQqZbJr7nBnS6m4"
+    }
+  ]
+}
