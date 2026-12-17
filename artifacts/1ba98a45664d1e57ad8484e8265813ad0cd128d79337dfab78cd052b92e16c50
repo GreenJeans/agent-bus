@@ -1,0 +1,60 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 gate toolu_01Byj4kBybyhtEm4emZy7GBD (tool-confirmation) turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. opened 2026-12-17T10:57:01.648Z (3s ago). why uncovered: command not in envelope: def. exact gate text:
+python3 - <<'EOF'
+p='lg_lane/build_intake.py'
+s=open(p).read()
+def rep(old,new):
+    global s
+    assert s.count(old)==1, old[:60]
+    s=s.replace(old,new)
+rep('''"drive_file", "gate_inventory", "gate_allowlist")''','''"drive_file")''')
+rep('''    # B4 (D-0047): every registration declares the gate classes the build may raise and the standing-answer
+    # classes that cover them. [] is the explicit empty value; an omission is refused, naming the field.
+    for k in COVERAGE_FIELDS:
+        if k not in reg:
+            raise IntakeInvalid("missing_field", field=f"registry.{k}")
+        v = reg[k]''','''    # B4 (D-0047): a registration declares the gate classes the build may raise and the standing-answer classes
+    # that cover them ([] is the explicit empty value). The REFUSAL of an omission is the registry's own
+    # (gate-router/build_registry.py register): the driver never writes a registration, and the replay corpus
+    # replays pre-B4 intakes whose oracles are closure evidence. Here a declaration, when present, must be
+    # well-formed; it is then build identity and is stamped onto the entry the driver's own spawn registered. An
+    # intake without one spawns a legacy (census-only) registration, exactly as before B4.
+    for k in COVERAGE_FIELDS:
+        if k not in reg:
+            continue
+        v = reg[k]''')
+rep('''    reg, drv = intake["registry"], intake["driver"]
+    return {"kind": INTAKE_KIND,
+            "registry": {k: reg.get(k) for k in REGISTRY_IDENTITY},''','''    reg, drv = intake["registry"], intake["driver"]
+    # B4: a coverage declaration is identity when present; absent, the pre-B4 identity is unchanged.
+    ident_keys = REGISTRY_IDENTITY + tuple(k for k in COVERAGE_FIELDS if k in reg)
+    return {"kind": INTAKE_KIND,
+            "registry": {k: reg.get(k) for k in ident_keys},''')
+open(p,'w').write(s)
+
+p='tests/test_build_driver.py'
+s=open(p).read()
+old=s[s.index('    def test_BD_3d_b4_registration'):s.index('    def test_BD_3c_pending_in_value_set')]
+new='''    def test_BD_3d_b4_coverage_declaration_is_checked_identity_bound_and_absence_is_legacy(self):
+        self.refuse(lambda i: i["registry"].__setitem__("gate_inventory", "tool-confirmation"), "bad_coverage_field")
+        self.refuse(lambda i: i["registry"].__setitem__("gate_allowlist", ["x", "x"]), "bad_coverage_field")
+        self.refuse(lambda i: i["registry"].__setitem__("gate_inventory", [""]), "bad_coverage_field")
+        b = F.make_build(self.root)
+        i = json.loads(json.dumps(b["intake"]))
+        i["registry"]["gate_inventory"], i["registry"]["gate_allowlist"] = [], []   # the explicit empty value
+        self.assertTrue(BI.validate(i, mac_prefix=str(self.root)))
+        self.assertNotEqual(BI.build_id(i), BI.build_id(b["intake"]), "a present declaration is build identity")
+        legacy = json.loads(json.dumps(b["intake"]))
+        for f in BI.COVERAGE_FIELDS:
+            del legacy["registry"][f]
+        self.assertTrue(BI.validate(legacy, mac_prefix=str(self.root)), "a pre-B4 intake still drives (legacy)")
+        pre_b4 = {"kind": BI.INTAKE_KIND, "registry": {k: legacy["registry"].get(k) for k in BI.REGISTRY_IDENTITY},
+                  "driver": {k: legacy["driver"].get(k) for k in BI.DRIVER_IDENTITY}}
+        from lg_lane.canon import sha256_hex
+        self.assertEqual(BI.build_id(legacy), sha256_hex(pre_b4), "absent, the pre-B4 identity is unchanged")
+
+'''
+s=s.replace(old,new)
+open(p,'w').write(s)
+EOF
+grep -n "sha256_hex" lg_lane/build_intake.py | head -3; export PATH=/opt/homebrew/bin:$PATH; ~/ahpd-spike/work/park-graph-venv/bin/python -m unittest tests.test_build_driver -k BD_3 -k BD_4 -k BD_5a -k BD_6d 2>&1 | tail -3
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01Byj4kBybyhtEm4emZy7GBD (keyed ticket)
