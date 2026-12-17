@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-f5a8d2a44a0a",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+    "turnId": "e4fa41a8-655a-4d1a-9b97-1a4d5e835719",
+    "gateId": "toolu_01CLTEhBGpEwjRhSJrSUAUzt",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/convene-records/room-20261216-rubric-01 && python3 -c \"\nimport json;r=json.load(open('convene-record.json'))\nprint(json.dumps(r['turns'],indent=0)[:200]); print(len(r['turns']))\nfor t in r['turns']: print({k:t.get(k) for k in ('seat','turn','wakeId','outcome','at')})\nprint(json.dumps(r['outcome_corrections'][2:],indent=1))\nprint(json.dumps(r['roster_events']))\nfor x in r['roster_as_opened']: print(x['seat'],x['roles'],x['session_uri'],x['participation'])\n\"; cat DISSOLVE-NOTE",
+  "escalated_at": "2026-12-16T21:09:14.501Z",
+  "due": "2026-12-16T21:09:14.501Z",
+  "fired_at": "2026-12-16T21:09:14.586Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01CLTEhBGpEwjRhSJrSUAUzt (tool-confirmation) on ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-f5a8d2a44a0a --by <hand>. command: cd ~/ahpd-spike/work/convene-records/room-20261216-rubric-01 && python3 -c \"\nimport json;r=json.load(open('convene-record.json'))\nprint(json.dumps(r['turns'],indent=0)[:200]); print(len(r['turns']))\nf",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
