@@ -1,0 +1,3 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 gate toolu_01N1TGPPfbpAs5FtSXaqX7pG (tool-confirmation) turn bdc82845-9c51-4d67-b0b2-7be546f6549a. opened 2026-12-17T00:03:39.870Z (2s ago). why uncovered: forbidden: plutil. exact gate text:
+for p in gate-router gate-answer-leg ahpd-attend ahpd-spike; do echo "== $p"; plutil -extract ProgramArguments json -o - ~/Library/LaunchAgents/com.greenjeans.$p.plist 2>/dev/null | cut -c1-400; echo; done; grep -rn "answer.json\|build-driver" ~/workspace/gate-router/*.py 2>/dev/null | head -5
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_01N1TGPPfbpAs5FtSXaqX7pG (keyed ticket)
