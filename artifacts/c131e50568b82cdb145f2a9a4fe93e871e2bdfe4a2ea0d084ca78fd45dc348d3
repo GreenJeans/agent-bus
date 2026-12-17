@@ -1,0 +1,22 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01XpToaAYG4WMfAv4GHgRUhw (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T22:43:06.951Z (1s ago). why uncovered: command not in envelope: import. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/tv22-fix/repo && python3 - <<'EOF'
+import re
+p='traceview/collectors.py'
+s=open(p).read()
+old1='''            ob.claim("WORKING", "wake %s pending (%s)" % (pending.get("wakeId"), pending.get("mode")), since=started)'''
+new1='''            # F-TV-22 item 1: a pending wake is a turn OWED, not a turn running.
+            ob.claim("OWED", "wake %s pending (%s)" % (pending.get("wakeId"), pending.get("mode")), since=started)'''
+old2='''    if pending:
+        ob.claim("WORKING", "wake %s pending" % _short(pending, 40))
+    elif status in ("running", "active", "in_progress"):'''
+new2='''    if status in ("running", "active", "in_progress"):
+        ob.claim("WORKING", "status %s" % status)
+    elif pending:
+        # F-TV-22 item 1: a pending wake alone is a turn OWED, not a turn running.
+        ob.claim("OWED", "wake %s pending" % _short(pending, 40))
+    elif status in ("running", "active", "in_progress"):'''
+assert old1 in s and old2 in s
+s=s.replace(old1,new1).replace(old2,new2)
+open(p,'w').write(s)
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01XpToaAYG4WMfAv4GHgRUhw (keyed ticket)
