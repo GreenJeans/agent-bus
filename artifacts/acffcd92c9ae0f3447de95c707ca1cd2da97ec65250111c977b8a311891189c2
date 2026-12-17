@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253 gate toolu_01WdgmMFGDjoW98Q4s3djrDj (tool-confirmation) turn 5a2259a5-6653-4bed-a7dd-9e0083b25b49. opened 2026-12-16T22:40:58.081Z (6s ago). why uncovered: forbidden: ssh. exact gate text:\nsed -i '' \"s|^const w = seatWorld({ stateDir: path.join(SCRATCH, 'cli-state') });|const w = seatWorld({ stateDir: path.join(SCRATCH, 'cli-state') });\\nfs.writeFileSync(path.join(w.stateDir, 'gate-events.jsonl'), ''); // scratch feed for the opening turn's landing read|\" smoke/smoke.mjs && grep -n \"gate-events\" smoke/smoke.mjs && export PATH=/opt/homebrew/bin:$PATH && TMPDIR=$PWD/smoke/tmp node smoke/smoke.mjs agent-mesh/mcp-servers/agent-mesh smoke/run3 > smoke/run3.out 2> smoke/run3.err; echo exit $?; grep -n '^###' smoke/run3.out; grep -A3 '\"incomplete\"' smoke/run3.out | tail -4; grep -n gate_wait_secs smoke/run3.out | tail -6; stat -f '%Sm %N' ../convene-records; GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git -C agent-mesh ls-remote github refs/heads/main\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253 --gate toolu_01WdgmMFGDjoW98Q4s3djrDj (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-01d5dff27de8",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T22:40:58.081Z",
+  "due": "2026-12-16T22:41:04.250Z",
+  "fired_at": "2026-12-16T22:41:04.251Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01WdgmMFGDjoW98Q4s3djrDj",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "5a2259a5-6653-4bed-a7dd-9e0083b25b49"
+  },
+  "question": "Answer this uncovered gate? toolu_01WdgmMFGDjoW98Q4s3djrDj",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253 --gate toolu_01WdgmMFGDjoW98Q4s3djrDj"
+    }
+  ]
+}
