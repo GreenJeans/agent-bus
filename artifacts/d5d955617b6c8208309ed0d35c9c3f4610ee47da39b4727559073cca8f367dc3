@@ -1,0 +1,13 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_0143vcPm1wLHi1UFUwtfmCUB (tool-confirmation) turn 1a7eaf40-d6a4-480a-98ed-507a105ff82d. opened 2026-12-17T03:41:51.653Z (2s ago). why uncovered: forbidden: ssh. exact gate text:
+cd ~/ahpd-spike/work/tv24-fix/agent-mesh && git add traceview/tests/test_tv24_held_premise.py && git commit -q -F - <<'EOF'
+F-TV-24: pin kit-foundation-cont's current record (closed, reported) out of Held
+
+Premise update (coordinator, 2026-12-16 17:50 PT): the live record now reads
+state=closed, reported=true. TV24_N3 pins the discrimination: closed + reported
+resolves to CLOSED history and is not Held; closed + unreported (N1/N2) stays
+Held as DONE-UNCLOSED, side by side in one document. Test-only change.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+EOF
+git -c core.sshCommand="ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes" push -q github build/tv24-held-premise 2>&1 | tail -2; git -c core.sshCommand="ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes" ls-remote github refs/heads/build/tv24-held-premise refs/heads/main; git rev-parse HEAD; git status --short
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_0143vcPm1wLHi1UFUwtfmCUB (keyed ticket)
