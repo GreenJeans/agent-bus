@@ -1,0 +1,33 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01D7xaDzAAFGnTtvwBAXr781 (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T22:03:26.794Z (4s ago). why uncovered: command not in envelope: await. exact gate text:
+cd ~/ahpd-spike/work/tv14-panel/repo/tools/traceview-e2e && grep -n "activity" tests/fixtures.ts | head -3; python3 - <<'EOF'
+p='tests/ahp.spec.ts'; s=open(p).read()
+old='''    await page.screenshot({ path: path.join(EVIDENCE_DIR, 'ahp-activity-1280.png'), fullPage: true });
+  });
+});
+'''
+new='''    await page.screenshot({ path: path.join(EVIDENCE_DIR, 'ahp-activity-1280.png'), fullPage: true });
+  });
+
+  test('AHP-C1 F-TV-14 contract: no return leg, no flag; gate observations carry {class, command_hash}; nothing but GET', async ({ request }) => {
+    const doc = (await apiDoc(request, U)) as unknown as { capabilities: Record<string, unknown>; actions: unknown[]; control: unknown; entities: Row[] };
+    // This surface configures no control: the flag is absent, the log is empty, and the server stays read-only.
+    expect(doc.capabilities, 'capabilities without a live return leg').toEqual({});
+    expect(doc.actions).toEqual([]);
+    expect(doc.control).toBeNull();
+    const events = doc.entities.flatMap((r) => ((r.activity as { type: string }[] | undefined) ?? []).filter((e) => e.type === 'gate')) as unknown as
+      { state: string; class: string | null; command_hash: string | null }[];
+    expect(events.length, 'gate activity on the ahp surface').toBeGreaterThan(0);
+    for (const e of events) {
+      expect(e, 'class key on every gate observation').toHaveProperty('class');
+      expect(e, 'command_hash key on every gate observation').toHaveProperty('command_hash');
+      if (e.state !== 'open' && e.state !== 'escalated') expect([e.class, e.command_hash], 'a closed gate offers no control').toEqual([null, null]);
+    }
+    const post = await request.post(`${U}/api/v1/actions`, { data: { verb: 'ring', session: 'x' } });
+    expect(post.status(), 'no control block: POST is 405').toBe(405);
+  });
+});
+'''
+assert s.count(old)==1; s=s.replace(old,new); open(p,'w').write(s)
+EOF
+grep -n "activity" tests/fixtures.ts | head
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01D7xaDzAAFGnTtvwBAXr781 (keyed ticket)
