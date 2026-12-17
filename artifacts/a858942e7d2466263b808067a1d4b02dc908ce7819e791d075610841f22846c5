@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-ca778dc36bca",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01GCWHdh4dWA6VLmpYAAAfby",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/g1/probe",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; G=ahp-session:/66a72c15-ff31-4c08-8cb3-5ef175f7ded8; E=../evidence/item6\ndate -u +%FT%TZ > $E-posts.txt\nnode gsay.mjs peer $G - 'OBS-PEER-LINE-4410: peer text in the observe group' >> $E-posts.txt 2>&1\nnode gsay.mjs tyler $G obs '@obs please reply with the word OBS-CALLED' 40 >> $E-posts.txt 2>&1\ncat $E-posts.txt; ls -la ../xdg/ahpd/bots/obs/ ../xdg/ahpd/bots/obs/* 2>&1 | head -30; grep -E \"obs|66a72c15\" ../evidence/daemon-4.out | grep -v \"connected, speaking\\|went away\" | cut -c1-300 | tail; python3 -I -c \"\nfor l in open('/Users/tylermorita/ahpd-spike/g1/xdg/ahpd/groups/'+__import__('os').popen('grep -l 66a72c15 /Users/tylermorita/ahpd-spike/g1/xdg/ahpd/groups/*.jsonl').read().strip().split('/')[-1]): print(l.strip()[:300])\"",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; G=ahp-session:/66a72c15-ff31-4c08-8cb3-5ef175f7ded8; E=../evidence/item6\ndate -u +%FT%TZ > $E-posts.txt\nnode gsay.mjs peer $G - 'OBS-PEER-LINE-4410: peer text in the observe group' >> $E-posts.txt 2>&1\nnode gsay.mjs tyler $G obs '@obs please reply with the word OBS-CALLED' 40 >> $E-posts.txt 2>&1\ncat $E-posts.txt; ls -la ../xdg/ahpd/bots/obs/ ../xdg/ahpd/bots/obs/* 2>&1 | head -30; grep -E \"obs|66a72c15\" ../evidence/daemon-4.out | grep -v \"connected, speaking\\|went away\" | cut -c1-300 | tail; python3 -I -c \"\nfor l in open('/Users/tylermorita/ahpd-spike/g1/xdg/ahpd/groups/'+__import__('os').popen('grep -l 66a72c15 /Users/tylermorita/ahpd-spike/g1/xdg/ahpd/groups/*.jsonl').read().strip().split('/')[-1]): print(l.strip()[:300])\"",
+  "escalated_at": "2026-12-16T23:45:59.045Z",
+  "due": "2026-12-16T23:46:03.762Z",
+  "fired_at": "2026-12-16T23:46:03.764Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01GCWHdh4dWA6VLmpYAAAfby (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T23:45:59.045Z (4s ago). why uncovered: path outside workdir: ~/ahpd-spike/g1/probe. exact gate text:\ncd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; G=ahp-session:/66a72c15-ff31-4c08-8cb3-5ef175f7ded8; E=../evidence/item6\ndate -u +%FT%TZ > $E-posts.txt\nnode gsay.mjs peer $G - 'OBS-PEER-LINE-4410: peer text in the observe group' >> $E-posts.txt 2>&1\nnode gsay.mjs tyler $G obs '@obs please reply with the word OBS-CALLED' 40 >> $E-posts.txt 2>&1\ncat $E-posts.txt; ls -la ../xdg/ahpd/bots/obs/ ../xdg/ahpd/bots/obs/* 2>&1 | head -30; grep -E \"obs|66a72c15\" ../evidence/daemon-4.out | grep -v \"connected, speaking\\|went away\" | cut -c1-300 | tail; python3 -I -c \"\nfor l in open('/Users/tylermorita/ahpd-spike/g1/xdg/ahpd/groups/'+__import__('os').popen('grep -l 66a72c15 /Users/tylermorita/ahpd-spike/g1/xdg/ahpd/groups/*.jsonl').read().strip().split('/')[-1]): print(l.strip()[:300])\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01GCWHdh4dWA6VLmpYAAAfby (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
