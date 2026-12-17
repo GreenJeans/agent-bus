@@ -1,0 +1,73 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af gate toolu_01Bxkkzk663JSpWXT7wXstcK (tool-confirmation) turn 8f364ee0-2a82-48de-ae4f-7570309ac2c0. opened 2026-12-17T16:47:04.899Z (1s ago). why uncovered: command substitution. exact gate text:
+cat > audit.mjs <<'EOF'
+#!/usr/bin/env node
+// audit.mjs — P-2 (verdict basis) and P-6 (payload share). Read-only; heuristics, stated limits.
+//   p2 <verdict.md ...> [--wire-markers a,b]   per verdict: does the basis cite landing-surface artifacts
+//        (a Sources/sha256 table or file refs that EXIST on disk), do the cited hashes match the bytes,
+//        and is the basis ONLY wire/feed material (=> RECORD-ONLY => stop-the-pilot event)?
+//        It cannot prove the verifier read the bytes — it proves the verdict does not rest on the record alone.
+//   p6 --seat-data D --seat S --since ISO --feed feed.jsonl
+//        (a) tasking items processed in the window: is the landing surface / verdict slot carried in a typed
+//            field, or only in free `body`? function-tasking/0 + inbox items have no typed landing_surface.
+//        (b) free-text carried by the wire events in the window (observation-only carriage should carry none
+//            the source didn't write).
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { parseArgs } from 'node:util';
+
+const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
+const WIRE = ['feed.jsonl', '/api/v1/events', 'event-feed', 'ahp-event/0', 'arrivals.jsonl'];
+
+export function p2(verdictPath, { wireMarkers = WIRE, roots = [] } = {}) {
+  const text = fs.readFileSync(verdictPath, 'utf8');
+  const out = { verdict: verdictPath, outcome: (text.match(/VERDICT:\s*([A-Z]+)/) || [])[1] ?? null, cited: [], flags: [] };
+  const refs = new Set();
+  for (const m of text.matchAll(/`([^`\s]*\/[^`\s]+)`/g)) refs.add(m[1]);
+  const hashes = [...text.matchAll(/\b([0-9a-f]{16,64})\b/g)].map((m) => m[1]);
+  for (const r of refs) {
+    const cands = [r, ...roots.map((d) => path.join(d, r))].filter((p) => fs.existsSync(p) && fs.statSync(p).isFile());
+    if (!cands.length) { out.cited.push({ ref: r, exists: false, wire: wireMarkers.some((w) => r.includes(w)) }); continue; }
+    const h = sha(fs.readFileSync(cands[0]));
+    out.cited.push({ ref: r, exists: true, wire: wireMarkers.some((w) => r.includes(w)), sha256: h, hash_cited_in_verdict: hashes.some((x) => h.startsWith(x)) });
+  }
+  const nonWire = out.cited.filter((c) => !c.wire);
+  if (!out.cited.length && !hashes.length) out.flags.push('NO-BASIS-CITED: no file refs or hashes; cannot show a landing-surface check');
+  else if (out.cited.length && !nonWire.length) out.flags.push('RECORD-ONLY: every cited basis is wire/feed material => STOP-THE-PILOT');
+  if (out.cited.some((c) => c.exists && c.hash_cited_in_verdict === false && hashes.length)) out.flags.push('HASH-NOT-CITED: an existing cited file has a hash the verdict does not carry (informational)');
+  out.landing_surface_basis = nonWire.length > 0 || hashes.length > 0;
+  return out;
+}
+
+const TYPED = /(file:(mac|vm):|delivery:|room:)/;
+export function p6({ seatDataDir, seat, sinceAt, feedEvents }) {
+  const trace = fs.readFileSync(path.join(seatDataDir, 'trace', `${seat}.jsonl`), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  const wakes = [...new Set(trace.filter((r) => r.op === 'wake-sent' && r.at >= sinceAt).map((r) => r.wakeId))];
+  const items = [];
+  for (const w of wakes) {
+    const d = path.join(seatDataDir, 'seats', seat, 'inbox', w);
+    if (!fs.existsSync(d)) continue;
+    for (const f of fs.readdirSync(d).filter((x) => x.endsWith('.json'))) {
+      const it = JSON.parse(fs.readFileSync(path.join(d, f), 'utf8'));
+      const typedKeys = Object.keys(it).filter((k) => /landing|verdict_slot|chain/.test(k));
+      items.push({ wake: w, id: it.id, kind: it.kind, typed_landing_fields: typedKeys, body_has_typed_grammar_ref: TYPED.test(it.body ?? ''), body_has_path: /\/(Users|data|home|workspace)\//.test(it.body ?? ''), body_chars: (it.body ?? '').length });
+    }
+  }
+  const free = feedEvents.filter((e) => e.payload?.failed?.length).map((e) => ({ event: e.event_id, kind: e.kind, free_text_fields: ['failed'], note: 'source-written verifier check strings carried verbatim' }));
+  return { wakes: wakes.length, items,
+    native_load_bearing_in_free_text: items.filter((i) => !i.typed_landing_fields.length).length + '/' + items.length,
+    wire_free_text: free, wire_events: feedEvents.length };
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const [cmd, ...rest] = process.argv.slice(2);
+  if (cmd === 'p2') { const { values, positionals } = parseArgs({ args: rest, allowPositionals: true, options: { root: { type: 'string', multiple: true } } }); console.log(JSON.stringify(positionals.map((p) => p2(p, { roots: values.root ?? [] })), null, 1)); }
+  else if (cmd === 'p6') {
+    const { values: a } = parseArgs({ args: rest, options: { 'seat-data': { type: 'string' }, seat: { type: 'string', default: 'reed-keel' }, since: { type: 'string' }, feed: { type: 'string' } } });
+    const feed = fs.existsSync(a.feed) ? fs.readFileSync(a.feed, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [];
+    console.log(JSON.stringify(p6({ seatDataDir: a['seat-data'], seat: a.seat, sinceAt: a.since, feedEvents: feed }), null, 1));
+  } else { console.error('usage: audit.mjs p2 <verdict.md...> | p6 --seat-data D --since ISO --feed F'); process.exit(2); }
+}
+EOF
+cd .. && export PATH=/opt/homebrew/bin:$PATH && for f in lane tail measure reconcile audit; do node --check pilot/$f.mjs && echo ok $f; done
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af --gate toolu_01Bxkkzk663JSpWXT7wXstcK (keyed ticket)
