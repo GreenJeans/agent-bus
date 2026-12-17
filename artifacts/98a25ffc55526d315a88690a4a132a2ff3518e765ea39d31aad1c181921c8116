@@ -1,0 +1,36 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_01ECYpPRUD34ny3sVFNMSnqj (tool-confirmation) on ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9 turn cac4da13-ebc0-4abc-9506-c7504724b194. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-009944a42f79 --by <hand>. command: cd ~/ahpd-spike/work/w0290-q8a/agent-mesh/mcp-servers/agent-mesh && cat > tests/dependency-direction.test.mjs <<'EOF'\n// Planted-input test for the dependency-direction gate (W-0290 Q8-a). The real tr",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gx-009944a42f79",
+  "effect": "card",
+  "exception_type": "gate",
+  "escalated_at": "2026-12-17T14:46:26.877Z",
+  "due": "2026-12-17T15:16:26.877Z",
+  "fired_at": "2026-12-17T15:16:26.879Z",
+  "ack": null,
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9",
+    "turnId": "cac4da13-ebc0-4abc-9506-c7504724b194",
+    "gateId": "toolu_01ECYpPRUD34ny3sVFNMSnqj",
+    "kind": "tool-confirmation"
+  },
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-009944a42f79 --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9"
+    }
+  ]
+}
