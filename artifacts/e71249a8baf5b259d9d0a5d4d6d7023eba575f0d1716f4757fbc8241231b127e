@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-f2d49577ed14",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Jec7dwrGgJNzPEETkB4MJf",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "09172c4c-25b4-4a46-893a-a09dde20c530"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: for",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tadv && E=$PWD/evidence; for r in 22a7232 7bc2c8a b80c2b2 cc3180d; do ./count.sh $r $E/names-$r.txt; done | tee $E/union.txt\nfor p in 7bc2c8a b80c2b2; do echo \"missing from merged vs $p: $(comm -23 <(sort $E/names-$p.txt) <(sort $E/names-cc3180d.txt) | wc -l | tr -d ' ')\"; done | tee -a $E/union.txt\necho \"new in merged vs union of parents: $(comm -13 <(sort -u $E/names-7bc2c8a.txt $E/names-b80c2b2.txt) <(sort $E/names-cc3180d.txt) | wc -l | tr -d ' ')\" | tee -a $E/union.txt\ncd agent-mesh; echo \"--- branch removed lines in tests (vs base):\"; git diff 22a7232 b80c2b2 -- mcp-servers/agent-mesh/tests tests | grep -E '^-[^-]'; echo \"--- merged removed vs main:\"; git diff 7bc2c8a cc3180d -- mcp-servers/agent-mesh/tests tests | grep -E '^-[^-]'; echo \"--- merged removed vs branch:\"; git diff b80c2b2 cc3180d -- mcp-servers/agent-mesh/tests tests | grep -E '^-[^-]'; git diff 22a7232 7bc2c8a --stat -- mcp-servers/agent-mesh/tests tests | tail -1",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tadv && E=$PWD/evidence; for r in 22a7232 7bc2c8a b80c2b2 cc3180d; do ./count.sh $r $E/names-$r.txt; done | tee $E/union.txt\nfor p in 7bc2c8a b80c2b2; do echo \"missing from merged vs $p: $(comm -23 <(sort $E/names-$p.txt) <(sort $E/names-cc3180d.txt) | wc -l | tr -d ' ')\"; done | tee -a $E/union.txt\necho \"new in merged vs union of parents: $(comm -13 <(sort -u $E/names-7bc2c8a.txt $E/names-b80c2b2.txt) <(sort $E/names-cc3180d.txt) | wc -l | tr -d ' ')\" | tee -a $E/union.txt\ncd agent-mesh; echo \"--- branch removed lines in tests (vs base):\"; git diff 22a7232 b80c2b2 -- mcp-servers/agent-mesh/tests tests | grep -E '^-[^-]'; echo \"--- merged removed vs main:\"; git diff 7bc2c8a cc3180d -- mcp-servers/agent-mesh/tests tests | grep -E '^-[^-]'; echo \"--- merged removed vs branch:\"; git diff b80c2b2 cc3180d -- mcp-servers/agent-mesh/tests tests | grep -E '^-[^-]'; git diff 22a7232 7bc2c8a --stat -- mcp-servers/agent-mesh/tests tests | tail -1",
+  "escalated_at": "2026-12-17T01:09:13.578Z",
+  "due": "2026-12-17T01:09:15.294Z",
+  "fired_at": "2026-12-17T01:09:15.295Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e gate toolu_01Jec7dwrGgJNzPEETkB4MJf (tool-confirmation) turn 09172c4c-25b4-4a46-893a-a09dde20c530. opened 2026-12-17T01:09:13.578Z (1s ago). why uncovered: command not in envelope: for. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/merge-lane-tadv && E=$PWD/evidence; for r in 22a7232 7bc2c8a b80c2b2 cc3180d; do ./count.sh $r $E/names-$r.txt; done | tee $E/union.txt\nfor p in 7bc2c8a b80c2b2; do echo \"missing from merged vs $p: $(comm -23 <(sort $E/names-$p.txt) <(sort $E/names-cc3180d.txt) | wc -l | tr -d ' ')\"; done | tee -a $E/union.txt\necho \"new in merged vs union of parents: $(comm -13 <(sort -u $E/names-7bc2c8a.txt $E/names-b80c2b2.txt) <(sort $E/names-cc3180d.txt) | wc -l | tr -d ' ')\" | tee -a $E/union.txt\ncd agent-mesh; echo \"--- branch removed lines in tests (vs base):\"; git diff 22a7232 b80c2b2 -- mcp-servers/agent-mesh/tests tests | grep -E '^-[^-]'; echo \"--- merged removed vs main:\"; git diff 7bc2c8a cc3180d -- mcp-servers/agent-mesh/tests tests | grep -E '^-[^-]'; echo \"--- merged removed vs branch:\"; git diff b80c2b2 cc3180d -- mcp-servers/agent-mesh/tests tests | grep -E '^-[^-]'; git diff 22a7232 7bc2c8a --stat -- mcp-servers/agent-mesh/tests tests | tail -1\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e --gate toolu_01Jec7dwrGgJNzPEETkB4MJf (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
