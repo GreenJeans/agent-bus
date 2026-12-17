@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-25e728b52980",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01JCF5hvyqZ4SwSpdZDTjgWk",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "31d82b8c-393c-4c03-9a1b-a380333d9405"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: try",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\np='emitter.mjs'; s=open(p).read()\ns=s.replace(\"\"\"    try { for (const id of JSON.parse(fs.readFileSync(this.ackedFile, 'utf8')).event_ids ?? []) this.acked.add(id); } catch { /* fresh */ }\"\"\",\"\"\"    this.lastEmittedBySurface = {};\n    try {\n      const st = JSON.parse(fs.readFileSync(this.ackedFile, 'utf8'));\n      for (const id of st.event_ids ?? []) this.acked.add(id);\n      this.lastEmittedBySurface = st.last_event_emitted_at ?? {};\n    } catch { /* fresh */ }\"\"\")\ns=s.replace(\"\"\"    const s = this.surfaces.get(name) ?? { surface: name, root, format: null, files: 0, events_derived: 0, last_poll_at: null, last_change_seen_at: null, last_source_stamp: null, last_event_emitted_at: null };\"\"\",\"\"\"    const s = this.surfaces.get(name) ?? { surface: name, root, format: null, files: 0, events_derived: 0, last_poll_at: null, last_change_seen_at: null, last_source_stamp: null, last_event_emitted_at: this.lastEmittedBySurface[name] ?? null };\"\"\")\ns=s.replace(\"\"\"    if (maxStamp && (!s.last_source_stamp || maxStamp > s.last_source_stamp)) s.last_source_stamp = maxStamp;\"\"\",\"\"\"    if (maxStamp && (!s.last_source_stamp || Date.parse(maxStamp) > Date.parse(s.last_source_stamp))) s.last_source_stamp = maxStamp;\"\"\")\ns=s.replace(\"\"\"      const stamps = per[name].map((e) => e.at).filter(Boolean).sort();\n\"\"\",\"\"\"      const stamps = per[name].map((e) => e.at).filter((a) => a && !Number.isNaN(Date.parse(a))).sort((a, b) => Date.parse(a) - Date.parse(b));\n\"\"\")\ns=s.replace(\"\"\"        for (const e of batch) this.acked.add(e.event_id);\n        writeAtomic(this.ackedFile, JSON.stringify({ envelope: ENVELOPE, receiver: this.receiver, event_ids: [...this.acked] }) + '\\\\n');\n        for (const s of this.surfaces.values()) {\n          if (batch.some((e) => surfaceOf(e) === s.surface)) s.last_event_emitted_at = this.lastPostAt;\n        }\"\"\",\"\"\"        for (const e of batch) this.acked.add(e.event_id);\n        for (const s of this.surfaces.values()) {\n          if (batch.some((e) => surfaceOf(e) === s.surface)) { s.last_event_emitted_at = this.lastPostAt; this.lastEmittedBySurface[s.surface] = this.lastPostAt; }\n        }\n        writeAtomic(this.ackedFile, JSON.stringify({ envelope: ENVELOPE, receiver: this.receiver, last_event_emitted_at: this.lastEmittedBySurface, event_ids: [...this.acked] }) + '\\\\n');\"\"\")\nopen(p,'w').write(s)\nEOF\ngrep -n \"lastEmittedBySurface\\|Date.parse\" emitter.mjs | head",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\np='emitter.mjs'; s=open(p).read()\ns=s.replace(\"\"\"    try { for (const id of JSON.parse(fs.readFileSync(this.ackedFile, 'utf8')).event_ids ?? []) this.acked.add(id); } catch { /* fresh */ }\"\"\",\"\"\"    this.lastEmittedBySurface = {};\n    try {\n      const st = JSON.parse(fs.readFileSync(this.ackedFile, 'utf8'));\n      for (const id of st.event_ids ?? []) this.acked.add(id);\n      this.lastEmittedBySurface = st.last_event_emitted_at ?? {};\n    } catch { /* fresh */ }\"\"\")\ns=s.replace(\"\"\"    const s = this.surfaces.get(name) ?? { surface: name, root, format: null, files: 0, events_derived: 0, last_poll_at: null, last_change_seen_at: null, last_source_stamp: null, last_event_emitted_at: null };\"\"\",\"\"\"    const s = this.surfaces.get(name) ?? { surface: name, root, format: null, files: 0, events_derived: 0, last_poll_at: null, last_change_seen_at: null, last_source_stamp: null, last_event_emitted_at: this.lastEmittedBySurface[name] ?? null };\"\"\")\ns=s.replace(\"\"\"    if (maxStamp && (!s.last_source_stamp || maxStamp > s.last_source_stamp)) s.last_source_stamp = maxStamp;\"\"\",\"\"\"    if (maxStamp && (!s.last_source_stamp || Date.parse(maxStamp) > Date.parse(s.last_source_stamp))) s.last_source_stamp = maxStamp;\"\"\")\ns=s.replace(\"\"\"      const stamps = per[name].map((e) => e.at).filter(Boolean).sort();\n\"\"\",\"\"\"      const stamps = per[name].map((e) => e.at).filter((a) => a && !Number.isNaN(Date.parse(a))).sort((a, b) => Date.parse(a) - Date.parse(b));\n\"\"\")\ns=s.replace(\"\"\"        for (const e of batch) this.acked.add(e.event_id);\n        writeAtomic(this.ackedFile, JSON.stringify({ envelope: ENVELOPE, receiver: this.receiver, event_ids: [...this.acked] }) + '\\\\n');\n        for (const s of this.surfaces.values()) {\n          if (batch.some((e) => surfaceOf(e) === s.surface)) s.last_event_emitted_at = this.lastPostAt;\n        }\"\"\",\"\"\"        for (const e of batch) this.acked.add(e.event_id);\n        for (const s of this.surfaces.values()) {\n          if (batch.some((e) => surfaceOf(e) === s.surface)) { s.last_event_emitted_at = this.lastPostAt; this.lastEmittedBySurface[s.surface] = this.lastPostAt; }\n        }\n        writeAtomic(this.ackedFile, JSON.stringify({ envelope: ENVELOPE, receiver: this.receiver, last_event_emitted_at: this.lastEmittedBySurface, event_ids: [...this.acked] }) + '\\\\n');\"\"\")\nopen(p,'w').write(s)\nEOF\ngrep -n \"lastEmittedBySurface\\|Date.parse\" emitter.mjs | head",
+  "escalated_at": "2026-12-17T08:14:50.665Z",
+  "due": "2026-12-17T08:14:52.507Z",
+  "fired_at": "2026-12-17T08:14:52.511Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7 gate toolu_01JCF5hvyqZ4SwSpdZDTjgWk (tool-confirmation) turn 31d82b8c-393c-4c03-9a1b-a380333d9405. opened 2026-12-17T08:14:50.665Z (1s ago). why uncovered: command not in envelope: try. exact gate text:\npython3 - <<'EOF'\np='emitter.mjs'; s=open(p).read()\ns=s.replace(\"\"\"    try { for (const id of JSON.parse(fs.readFileSync(this.ackedFile, 'utf8')).event_ids ?? []) this.acked.add(id); } catch { /* fresh */ }\"\"\",\"\"\"    this.lastEmittedBySurface = {};\n    try {\n      const st = JSON.parse(fs.readFileSync(this.ackedFile, 'utf8'));\n      for (const id of st.event_ids ?? []) this.acked.add(id);\n      this.lastEmittedBySurface = st.last_event_emitted_at ?? {};\n    } catch { /* fresh */ }\"\"\")\ns=s.replace(\"\"\"    const s = this.surfaces.get(name) ?? { surface: name, root, format: null, files: 0, events_derived: 0, last_poll_at: null, last_change_seen_at: null, last_source_stamp: null, last_event_emitted_at: null };\"\"\",\"\"\"    const s = this.surfaces.get(name) ?? { surface: name, root, format: null, files: 0, events_derived: 0, last_poll_at: null, last_change_seen_at: null, last_source_stamp: null, last_event_emitted_at: this.lastEmittedBySurface[name] ?? null };\"\"\")\ns=s.replace(\"\"\"    if (maxStamp && (!s.last_source_stamp || maxStamp > s.last_source_stamp)) s.last_source_stamp = maxStamp;\"\"\",\"\"\"    if (maxStamp && (!s.last_source_stamp || Date.parse(maxStamp) > Date.parse(s.last_source_stamp))) s.last_source_stamp = maxStamp;\"\"\")\ns=s.replace(\"\"\"      const stamps = per[name].map((e) => e.at).filter(Boolean).sort();\n\"\"\",\"\"\"      const stamps = per[name].map((e) => e.at).filter((a) => a && !Number.isNaN(Date.parse(a))).sort((a, b) => Date.parse(a) - Date.parse(b));\n\"\"\")\ns=s.replace(\"\"\"        for (const e of batch) this.acked.add(e.event_id);\n        writeAtomic(this.ackedFile, JSON.stringify({ envelope: ENVELOPE, receiver: this.receiver, event_ids: [...this.acked] }) + '\\\\n');\n        for (const s of this.surfaces.values()) {\n          if (batch.some((e) => surfaceOf(e) === s.surface)) s.last_event_emitted_at = this.lastPostAt;\n        }\"\"\",\"\"\"        for (const e of batch) this.acked.add(e.event_id);\n        for (const s of this.surfaces.values()) {\n          if (batch.some((e) => surfaceOf(e) === s.surface)) { s.last_event_emitted_at = this.lastPostAt; this.lastEmittedBySurface[s.surface] = this.lastPostAt; }\n        }\n        writeAtomic(this.ackedFile, JSON.stringify({ envelope: ENVELOPE, receiver: this.receiver, last_event_emitted_at: this.lastEmittedBySurface, event_ids: [...this.acked] }) + '\\\\n');\"\"\")\nopen(p,'w').write(s)\nEOF\ngrep -n \"lastEmittedBySurface\\|Date.parse\" emitter.mjs | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7 --gate toolu_01JCF5hvyqZ4SwSpdZDTjgWk (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}

@@ -1,0 +1,27 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7 gate toolu_01JCF5hvyqZ4SwSpdZDTjgWk (tool-confirmation) turn 31d82b8c-393c-4c03-9a1b-a380333d9405. opened 2026-12-17T08:14:50.665Z (1s ago). why uncovered: command not in envelope: try. exact gate text:
+python3 - <<'EOF'
+p='emitter.mjs'; s=open(p).read()
+s=s.replace("""    try { for (const id of JSON.parse(fs.readFileSync(this.ackedFile, 'utf8')).event_ids ?? []) this.acked.add(id); } catch { /* fresh */ }""","""    this.lastEmittedBySurface = {};
+    try {
+      const st = JSON.parse(fs.readFileSync(this.ackedFile, 'utf8'));
+      for (const id of st.event_ids ?? []) this.acked.add(id);
+      this.lastEmittedBySurface = st.last_event_emitted_at ?? {};
+    } catch { /* fresh */ }""")
+s=s.replace("""    const s = this.surfaces.get(name) ?? { surface: name, root, format: null, files: 0, events_derived: 0, last_poll_at: null, last_change_seen_at: null, last_source_stamp: null, last_event_emitted_at: null };""","""    const s = this.surfaces.get(name) ?? { surface: name, root, format: null, files: 0, events_derived: 0, last_poll_at: null, last_change_seen_at: null, last_source_stamp: null, last_event_emitted_at: this.lastEmittedBySurface[name] ?? null };""")
+s=s.replace("""    if (maxStamp && (!s.last_source_stamp || maxStamp > s.last_source_stamp)) s.last_source_stamp = maxStamp;""","""    if (maxStamp && (!s.last_source_stamp || Date.parse(maxStamp) > Date.parse(s.last_source_stamp))) s.last_source_stamp = maxStamp;""")
+s=s.replace("""      const stamps = per[name].map((e) => e.at).filter(Boolean).sort();
+""","""      const stamps = per[name].map((e) => e.at).filter((a) => a && !Number.isNaN(Date.parse(a))).sort((a, b) => Date.parse(a) - Date.parse(b));
+""")
+s=s.replace("""        for (const e of batch) this.acked.add(e.event_id);
+        writeAtomic(this.ackedFile, JSON.stringify({ envelope: ENVELOPE, receiver: this.receiver, event_ids: [...this.acked] }) + '\\n');
+        for (const s of this.surfaces.values()) {
+          if (batch.some((e) => surfaceOf(e) === s.surface)) s.last_event_emitted_at = this.lastPostAt;
+        }""","""        for (const e of batch) this.acked.add(e.event_id);
+        for (const s of this.surfaces.values()) {
+          if (batch.some((e) => surfaceOf(e) === s.surface)) { s.last_event_emitted_at = this.lastPostAt; this.lastEmittedBySurface[s.surface] = this.lastPostAt; }
+        }
+        writeAtomic(this.ackedFile, JSON.stringify({ envelope: ENVELOPE, receiver: this.receiver, last_event_emitted_at: this.lastEmittedBySurface, event_ids: [...this.acked] }) + '\\n');""")
+open(p,'w').write(s)
+EOF
+grep -n "lastEmittedBySurface\|Date.parse" emitter.mjs | head
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7 --gate toolu_01JCF5hvyqZ4SwSpdZDTjgWk (keyed ticket)
