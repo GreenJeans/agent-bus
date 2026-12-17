@@ -1,0 +1,145 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01198FyVQZUMJdogVkcXVefe (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T23:17:18.134Z (1s ago). why uncovered: forbidden: open. exact gate text:
+python3 - <<'EOF'
+def sub(p, a, b):
+    s=open(p).read(); assert s.count(a)==1,(p,a[:60]); s=s.replace(a,b); open(p,'w').write(s)
+P='traceview/cli.py'
+sub(P,'''from .skin import REFRESH_S, _clip, fmt_age, render_add_creator_page, render_html, why_line  # noqa: E402,F401
+''','''from .skin import REFRESH_S, _clip, fmt_age, render_add_creator_page, render_html, why_line  # noqa: E402,F401
+from .skin import answerer_head, display_name, host_unobserved, is_registration  # noqa: E402
+''')
+sub(P,'''    rows = doc.get("entities") or []
+    head = "TRACE VIEW  %s  generated %s  (%d entities)" % (
+        doc.get("deployment") or "", doc.get("generated_at"), len(rows))
+    out = [" ".join(head.split()), ""]''','''    rows = doc.get("entities") or []
+    head = "TRACE VIEW  %s  generated %s  (%d entities)" % (
+        doc.get("deployment") or "", doc.get("generated_at"), len(rows))
+    out = [" ".join(head.split())]
+    fresh = freshness_text(doc)
+    if fresh:
+        out.extend(fresh)
+    out.append("")''')
+sub(P,'''        ex = r.get("existence") or {}
+        if r["kind"] == "host" and ex.get("basis") == model.HOST_DECLARED:
+            flags.append("DECLARED-IN-CONFIG")''','''        ex = r.get("existence") or {}
+        if is_registration(r):
+            flags.append("REGISTRATION")
+        if host_unobserved(r):
+            flags.append("DECLARED-UNOBSERVED")
+        elif r["kind"] == "host" and ex.get("basis") == model.HOST_DECLARED:
+            flags.append("DECLARED-IN-CONFIG")''')
+sub(P,'''        table.append((_clip(r["entity"], 40), r["kind"], r.get("host") or "-",''','''        table.append((_clip(display_name(r), 40), r["kind"], r.get("host") or "-",''')
+sub(P,'''    if degraded or unmatched or rejected or coverage or shapes or lib:
+        out.append("")
+    for c in coverage:
+        out.append("COVERAGE %s: %s" % (c.get("section"), c.get("message")))''','''    waiting = waiting_text(rows)
+    if waiting:
+        out.append("")
+        out.extend(waiting)
+    functions = doc.get("functions")
+    if degraded or unmatched or rejected or coverage or shapes or lib or functions:
+        out.append("")
+    for c in coverage:
+        out.append("COVERAGE %s: %s" % (c.get("section"), c.get("message")))
+    if isinstance(functions, list):
+        out.append("function states: %s" % ("; ".join(
+            "%s %s" % (f.get("class"), ("observed on %s" % ", ".join(e.get("entity") for e in f["evidence"]))
+                       if f.get("evidence") else "- %s" % f.get("status")) for f in functions) or "none named"))''')
+sub(P,'''    if lib:
+        out.append(library_text_line(lib))''','''    if lib:
+        out.extend(library_text(lib))''')
+sub(P,'''def library_text_line(lib):''','''def freshness_text(doc):
+    """F-TV-22 item 4, text half: transport (last successful sync) and content
+    age per enabled source; STALE only where the API says so, quiet otherwise."""
+    t = doc.get("transport")
+    srcs = [s for s in doc.get("sources") or [] if s.get("enabled") and "data_at" in s]
+    if not isinstance(t, dict) and not srcs:
+        return []
+    lines = []
+    if isinstance(t, dict):
+        st = t.get("status")
+        if st == "ok":
+            lines.append("transport: last sync %s ago (%s)" % (fmt_age(t.get("age_s")), t.get("last_success_at")))
+        elif st == "failed":
+            lines.append("transport: SYNC FAILED - %s" % t.get("reason"))
+        else:
+            lines.append("transport: sync not on record (%s)" % t.get("reason"))
+    bits = []
+    for s in srcs:
+        if s.get("data_age_s") is None:
+            bits.append("%s %s%s" % (s["name"], "no content timestamp" if s.get("data_basis") else "no data",
+                                     " STALE" if s.get("stale") else ""))
+            continue
+        word = {"quiet": " quiet", "stale": " STALE", "definitions": " as_of"}.get(s.get("freshness") or "", "")
+        if s.get("stale") and word != " STALE":
+            word = " STALE"
+        bits.append("%s %s%s" % (s["name"], fmt_age(s["data_age_s"]), word))
+    if bits:
+        lines.append("content age: " + ", ".join(bits))
+    return lines
+
+
+def waiting_text(rows):
+    """Waiting on a person (F-TV-22 item 3): the answerer class first, or the gap."""
+    lines = []
+    for r in rows:
+        if r["state"] == "CLOSED":
+            continue
+        gates = [g for p in (r.get("ahp") or {}).get("sessions") or [] for g in p.get("open_gates") or []]
+        for g in gates:
+            lines.append("  %s  %s  %s gate open %s · answerer %s (%s)" % (
+                answerer_head(g), _clip(display_name(r), 40), g.get("kind") or "kind not on record",
+                fmt_age(g.get("age_s")) if g.get("age_s") is not None else "(age not on record)",
+                g.get("answerer") or model.NOT_ON_RECORD, g.get("answerer_basis") or model.NOT_ON_RECORD))
+        if not gates and r["state"] == "WAITING-GATE":
+            lines.append("  %s  %s  %s" % (answerer_head({}), _clip(display_name(r), 40), r.get("state_detail") or ""))
+    return (["WAITING ON A PERSON (%d)" % len(lines)] + lines) if lines else []
+
+
+def library_text(lib):
+    """F-TV-22 item 6: the Library as the HTML carries it -- counts per shelf
+    group and every creator's state with its dated record -- not one line."""
+    out = [library_text_line(lib)]
+    if lib.get("status") != "ok":
+        return out
+    groups = lib.get("book_groups") or []
+    out.append("  books %d: %s" % (sum(len(g.get("entries") or []) for g in groups), "; ".join(
+        "%s %d" % (g.get("label") or g.get("id"), len(g.get("entries") or [])) for g in groups) or "no open shelf"))
+    gd = lib.get("guarded") or {}
+    out.append("  guarded %d (index class: %s); listed, no instantiation" % (
+        len(gd.get("entries") or []), ", ".join(c for c in gd.get("classes") or [] if c) or library.NOT_RECORDED))
+    cr = (lib.get("creators") or {}).get("entries") or []
+    out.append("  creators %d (living sources):" % len(cr))
+    for e in cr:
+        out.append("    " + creator_text(e, lib.get("generated_at")))
+    for n in list(lib.get("errors") or []) + list(lib.get("notes") or []):
+        out.append("  note: %s" % n)
+    return out
+
+
+def _dated_text(label, f, value):
+    if not f.get("recorded"):
+        return "%s %s" % (label, library.NOT_RECORDED)
+    return "%s %s (%s)" % (label, value or "verdict not recorded",
+                           ("recorded %s" % f["date"]) if f.get("date") else "undated: no status claimed")
+
+
+def creator_text(e, generated_at):
+    pkg = e.get("package") or {}
+    st = pkg.get("state")
+    counts = pkg.get("counts") or {}
+    state = ("package %s as of catalog %s%s" % (st, generated_at, (" (%s new, %s changed, %s only in snapshot)" % (
+        counts.get("only_home", 0), counts.get("differ", 0), counts.get("only_snapshot", 0))) if st == "drifted" else "")
+             if st else "package state %s" % library.NOT_RECORDED)
+    cal, scan = e.get("calibration") or {}, e.get("scan") or {}
+    prep = e.get("prepare") or {}
+    resync = ("re-sync offered" if prep.get("resync") else
+              ("re-sync not offered: %s" % "; ".join(prep.get("resync_withheld") or [])) if prep else None)
+    return " · ".join(x for x in ("%s (%s)" % (e.get("title"), e.get("slug")), state,
+                                   _dated_text("calibration", cal, cal.get("verdict")),
+                                   _dated_text("scan", scan, scan.get("verdict")), resync) if x)
+
+
+def library_text_line(lib):''')
+EOF
+python3 -m unittest discover -s traceview/tests 2>&1 | grep -E '^(FAIL|ERROR):|^Ran|^OK|FAILED'
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01198FyVQZUMJdogVkcXVefe (keyed ticket)
