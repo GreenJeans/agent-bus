@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-d7cb9f807ba7",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01RbTWNcFJ7k8MketiYFgEH5",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: open",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "docker info 2>&1 | tail -5; ls -la ~/.docker/run/ 2>&1; open -a Docker; echo open_rc=$?",
+  "gate_text_truncated": false,
+  "command_shape": "docker info 2>&1 | tail -5; ls -la ~/.docker/run/ 2>&1; open -a Docker; echo open_rc=$?",
+  "escalated_at": "2026-12-16T20:56:29.132Z",
+  "due": "2026-12-16T20:56:31.932Z",
+  "fired_at": "2026-12-16T20:56:31.934Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01RbTWNcFJ7k8MketiYFgEH5 (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T20:56:29.132Z (2s ago). why uncovered: forbidden: open. exact gate text:\ndocker info 2>&1 | tail -5; ls -la ~/.docker/run/ 2>&1; open -a Docker; echo open_rc=$?\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01RbTWNcFJ7k8MketiYFgEH5 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01RbTWNcFJ7k8MketiYFgEH5",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01RbTWNcFJ7k8MketiYFgEH5"
+    }
+  ]
+}
