@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-064bfae27de8",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01HTBRryxyisJBwqn2LF36oZ",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "eed740e7-5aec-44cd-9d90-1e409ae7d8ee"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/fix-d0082 && P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123; M=~/workspace/lane-trials/trial3/t3-26b\nmkdir -p runs inputs\nfor tag in current ws3bak; do\n  H=$PWD/runs/home-$tag; rm -rf $H; mkdir -p $H/workspace/tools $H/workspace/coordinator-board\n  cp -p $P/artifact-register.py $P/dispatch-register.py $H/workspace/tools/\n  if [ $tag = current ]; then src=$M/coordinator-board.py; else src=$M/coordinator-board.py.bak-20261216-ws3; fi\n  cp -p \"$src\" $H/workspace/coordinator-board/coordinator-board.py\ndone\ncp -p $M/coordinator-board.py inputs/coordinator-board.py.t3-26b-current\ncp -p $M/coordinator-board.py.bak-20261216-ws3 inputs/coordinator-board.py.t3-26b-bak-ws3\ncp -p $M/coordinator-board.py.bak-20261216-d0082 inputs/coordinator-board.py.t3-26b-bak-d0082\ngrep -n \"^import\\|^from\" inputs/coordinator-board.py.t3-26b-current | head -30; which python3; python3 --version",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/fix-d0082 && P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123; M=~/workspace/lane-trials/trial3/t3-26b\nmkdir -p runs inputs\nfor tag in current ws3bak; do\n  H=$PWD/runs/home-$tag; rm -rf $H; mkdir -p $H/workspace/tools $H/workspace/coordinator-board\n  cp -p $P/artifact-register.py $P/dispatch-register.py $H/workspace/tools/\n  if [ $tag = current ]; then src=$M/coordinator-board.py; else src=$M/coordinator-board.py.bak-20261216-ws3; fi\n  cp -p \"$src\" $H/workspace/coordinator-board/coordinator-board.py\ndone\ncp -p $M/coordinator-board.py inputs/coordinator-board.py.t3-26b-current\ncp -p $M/coordinator-board.py.bak-20261216-ws3 inputs/coordinator-board.py.t3-26b-bak-ws3\ncp -p $M/coordinator-board.py.bak-20261216-d0082 inputs/coordinator-board.py.t3-26b-bak-d0082\ngrep -n \"^import\\|^from\" inputs/coordinator-board.py.t3-26b-current | head -30; which python3; python3 --version",
+  "escalated_at": "2026-12-17T08:52:58.513Z",
+  "due": "2026-12-17T08:52:59.915Z",
+  "fired_at": "2026-12-17T08:52:59.916Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a gate toolu_01HTBRryxyisJBwqn2LF36oZ (tool-confirmation) turn eed740e7-5aec-44cd-9d90-1e409ae7d8ee. opened 2026-12-17T08:52:58.513Z (1s ago). why uncovered: path outside workdir: /ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123. exact gate text:\ncd ~/ahpd-spike/work/fix-d0082 && P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123; M=~/workspace/lane-trials/trial3/t3-26b\nmkdir -p runs inputs\nfor tag in current ws3bak; do\n  H=$PWD/runs/home-$tag; rm -rf $H; mkdir -p $H/workspace/tools $H/workspace/coordinator-board\n  cp -p $P/artifact-register.py $P/dispatch-register.py $H/workspace/tools/\n  if [ $tag = current ]; then src=$M/coordinator-board.py; else src=$M/coordinator-board.py.bak-20261216-ws3; fi\n  cp -p \"$src\" $H/workspace/coordinator-board/coordinator-board.py\ndone\ncp -p $M/coordinator-board.py inputs/coordinator-board.py.t3-26b-current\ncp -p $M/coordinator-board.py.bak-20261216-ws3 inputs/coordinator-board.py.t3-26b-bak-ws3\ncp -p $M/coordinator-board.py.bak-20261216-d0082 inputs/coordinator-board.py.t3-26b-bak-d0082\ngrep -n \"^import\\|^from\" inputs/coordinator-board.py.t3-26b-current | head -30; which python3; python3 --version\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a --gate toolu_01HTBRryxyisJBwqn2LF36oZ (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01HTBRryxyisJBwqn2LF36oZ",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a --gate toolu_01HTBRryxyisJBwqn2LF36oZ"
+    }
+  ]
+}
