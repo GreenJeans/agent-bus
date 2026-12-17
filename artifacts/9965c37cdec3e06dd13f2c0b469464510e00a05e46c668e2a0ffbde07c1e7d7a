@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-de8848941e1e",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01T53E7H1EXyT4UKWujCKJo5",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: ln",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/tv22-fix/base-wt && rm mcp-servers/agent-mesh/node_modules && ln -s /Users/tylermorita/ahpd-spike/work/tv22-fix/repo/mcp-servers/agent-mesh/node_modules mcp-servers/agent-mesh/node_modules && export PATH=/opt/homebrew/bin:$PATH && npm run test:docs > ../evidence/base-docs.log 2>&1; grep -E '^\u2139 (tests|pass|fail|skipped)' ../evidence/base-docs.log",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/tv22-fix/base-wt && rm mcp-servers/agent-mesh/node_modules && ln -s /Users/tylermorita/ahpd-spike/work/tv22-fix/repo/mcp-servers/agent-mesh/node_modules mcp-servers/agent-mesh/node_modules && export PATH=/opt/homebrew/bin:$PATH && npm run test:docs > ../evidence/base-docs.log 2>&1; grep -E '^\u2139 (tests|pass|fail|skipped)' ../evidence/base-docs.log",
+  "escalated_at": "2026-12-16T22:52:41.432Z",
+  "due": "2026-12-16T22:52:43.944Z",
+  "fired_at": "2026-12-16T22:52:43.945Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01T53E7H1EXyT4UKWujCKJo5 (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T22:52:41.432Z (2s ago). why uncovered: command not in envelope: ln. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/tv22-fix/base-wt && rm mcp-servers/agent-mesh/node_modules && ln -s /Users/tylermorita/ahpd-spike/work/tv22-fix/repo/mcp-servers/agent-mesh/node_modules mcp-servers/agent-mesh/node_modules && export PATH=/opt/homebrew/bin:$PATH && npm run test:docs > ../evidence/base-docs.log 2>&1; grep -E '^\u2139 (tests|pass|fail|skipped)' ../evidence/base-docs.log\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01T53E7H1EXyT4UKWujCKJo5 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01T53E7H1EXyT4UKWujCKJo5",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01T53E7H1EXyT4UKWujCKJo5"
+    }
+  ]
+}
