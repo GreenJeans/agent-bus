@@ -1,0 +1,54 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gx-11b1b757975b",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "turnId": "b648c02e-4cfd-49af-8bbd-29239ce57b8b",
+    "gateId": "toolu_01NkoccLNk2HTQyzqiaGNJu3",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/convene-records && python3 - <<'EOF'\nimport json\nfrom datetime import datetime\ndef p(s): return datetime.fromisoformat(s.replace('Z','+00:00')).timestamp()\nfor c in ['room-20261216-proving-01','room-20261216-rubric-01']:\n    r=json.load(open(c+'/convene-record.json')); m=json.load(open(c+'/instantiation-manifest.json'))\n    for t in r['turns']:\n        ot=[x for x in m['participants'] if x.get('seat')==t['seat']][0].get('opening_turn') or {}\n        print(c,t['seat'],t['turn",
+  "escalated_at": "2026-12-17T08:47:04.850Z",
+  "due": "2026-12-17T09:17:04.850Z",
+  "fired_at": "2026-12-17T09:17:04.852Z",
+  "age_s": 1800,
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_01NkoccLNk2HTQyzqiaGNJu3 (tool-confirmation) on ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-11b1b757975b --by <hand>. command: cd ~/ahpd-spike/work/convene-records && python3 - <<'EOF'\nimport json\nfrom datetime import datetime\ndef p(s): return datetime.fromisoformat(s.replace('Z','+00:00')).timestamp()\nfor c in ['room-2026121",
+  "ack": null,
+  "surface": "MAIN CHAT",
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-11b1b757975b --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0"
+    }
+  ]
+}
