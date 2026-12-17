@@ -1,0 +1,204 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01T44Zz1ZhgqzoSUU65YpZrZ (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T22:51:16.073Z (1s ago). why uncovered: command substitution: empty. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/tv22-fix/repo && python3 - <<'EOF'
+p='traceview/api.py'
+s=open(p).read()
+reps=[
+('''        "library": {Library section model} | null,
+    }
+''','''        "library": {Library section model} | null,
+        "transport": {last successful sync, F-TV-22} ,
+        "functions": [{"class", "evidence", "status", "basis"}, ...],
+        "motion_window_s": <the agent motion window>,
+    }
+'''),
+('''library is additive (F-TV-18): present only when the config names a library
+source; null otherwise.
+''','''library is additive (F-TV-18): present only when the config names a library
+source; null otherwise. transport, functions and motion_window_s are additive
+(F-TV-22): the sync's own freshness (split from content age), the function
+states the Agents section always names, and the window agent strata use.
+'''),
+('''SCHEMA = 1
+# A source whose content is older than this is flagged stale on the
+# freshness line. Age is measured from a timestamp the source wrote into its
+# own content (F-TV-04), never from a file mtime. Per source, config may set
+# "stale_after_s".
+STALE_AFTER_S = 15 * 60
+''','''SCHEMA = 1
+# F-TV-22 item 4: freshness is two facts, never one.
+#
+#   transport   when the last SUCCESSFUL sync landed (the sync's own stamp file,
+#               config "sync.stamp"); a failed or overdue sync makes every
+#               synced source STALE, whatever its content says.
+#   content     the age of a timestamp the source wrote into its own content
+#               (F-TV-04), never a file mtime. Content is STALE only past the
+#               source's own expectation below; a source with no expectation
+#               is allowed to be quiet: past QUIET_AFTER_S it renders "quiet"
+#               with its age, not STALE.
+#
+# The default expectation for a producer that rewrites its document every
+# cycle (the AHP activity snapshot, attend's heartbeat).
+STALE_AFTER_S = 15 * 60
+# Content older than this, with no breach, is labeled quiet (not stale).
+QUIET_AFTER_S = 15 * 60
+# Per-source content expectations, in ONE place (seconds; None = the source is
+# written on change, so a quiet source is not an old one). Config may override
+# per source with "expected_age_s" (or the older "stale_after_s").
+CONTENT_EXPECTATION_S = {
+    "seats": None,       # availability records: written when a seat goes out / in
+    "seat_host": None,   # seat registry: updatedAt moves on a wake or rotation
+    "sessions": None,    # broker snapshot / census: rewritten on change
+    "builds": None,      # registrations: newest stamp is the newest build motion
+    "rooms": None,       # convene records: newest convene / turn / close
+    "liveness": None,    # the board declares its own valid_until (still honoured)
+    "caps": None,        # cap records: written when a cap is hit or reset
+    "manifests": None,   # instantiation manifests: newest instantiated_at
+    "ahp": STALE_AFTER_S,  # ahpclient snapshot + attend heartbeat: rewritten every cycle
+}
+# A sync whose last success is older than this is overdue (a failure). Config
+# "sync.expected_interval_s" overrides.
+TRANSPORT_EXPECTED_S = 15 * 60
+SYNC_STAMP_FORMAT = "sync-stamp/1"
+'''),
+('''    rows = [model.derive_row(group, now, registry) for group in model.merge(observations).values()]
+    hosts = [h if isinstance(h, dict) else {"name": h} for h in config.get("hosts") or []]
+    for decl in hosts:
+        if decl.get("name"):
+            rows.append(model.derive_host_row(decl["name"], rows, decl, now))
+    model.link_room_participants(rows)
+    rows.sort(key=lambda r: (_KIND_ORDER.get(r["kind"], 99), r["entity"]))
+    srcs = config.get("sources") or {}
+    for rep in reports:
+        _freshness(rep, now, (srcs.get(rep["name"]) or {}).get("stale_after_s"))
+''','''    rows = [model.derive_row(group, now, registry) for group in model.merge(observations).values()]
+    hosts = [h if isinstance(h, dict) else {"name": h} for h in config.get("hosts") or []]
+    for decl in hosts:
+        if decl.get("name"):
+            rows.append(model.derive_host_row(decl["name"], rows, decl, now))
+    model.link_room_participants(rows)
+    window = config.get("agents_motion_window_s")
+    window = window if isinstance(window, int) and window > 0 else model.AGENT_MOTION_WINDOW_S
+    model.assign_strata(rows, window)
+    rows.sort(key=lambda r: (_KIND_ORDER.get(r["kind"], 99), r["entity"]))
+    srcs = config.get("sources") or {}
+    transport = read_transport(config, now)
+    for rep in reports:
+        scfg = srcs.get(rep["name"]) or {}
+        _freshness(rep, now, expectation(rep["name"], scfg), transport)
+'''),
+('''        "library": extras.get("library"),
+    }
+''','''        "library": extras.get("library"),
+        "transport": transport,
+        "functions": model.function_states(rows, config.get("function_classes")),
+        "motion_window_s": window,
+    }
+
+
+def expectation(name, scfg=None):
+    """The content-age expectation for one source (seconds or None): config, else the table."""
+    scfg = scfg or {}
+    for key in ("expected_age_s", "stale_after_s"):
+        v = scfg.get(key)
+        if isinstance(v, int) and not isinstance(v, bool) and v > 0:
+            return v
+    return CONTENT_EXPECTATION_S.get(name)
+
+
+def read_transport(config, now):
+    """The sync's own freshness: its last successful run, read from its stamp.
+
+    ``sync.stamp`` names a ``sync-stamp/1`` JSON the sync job writes after each
+    attempt: ``{kind, last_success_at, last_attempt_at, last_error}``. Without a
+    stamp, transport freshness is NOT ON RECORD (status ``unknown``): it is never
+    inferred from file mtimes or from content.
+    """
+    sync = config.get("sync") if isinstance(config.get("sync"), dict) else {}
+    exp = sync.get("expected_interval_s")
+    exp = exp if isinstance(exp, int) and not isinstance(exp, bool) and exp > 0 else TRANSPORT_EXPECTED_S
+    out = {"configured": bool(sync.get("stamp")), "path": None, "last_success_at": None, "last_attempt_at": None,
+           "last_error": None, "age_s": None, "expected_interval_s": exp, "status": "unknown", "reason": None}
+    if not sync.get("stamp"):
+        out["reason"] = "no sync stamp configured: transport freshness not on record"
+        return out
+    path = os.path.expanduser(sync["stamp"])
+    if not os.path.isabs(path):
+        path = os.path.normpath(os.path.join(config.get("_base_dir") or os.getcwd(), path))
+    out["path"] = path
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            doc = json.load(fh)
+        if not isinstance(doc, dict) or doc.get("kind") != SYNC_STAMP_FORMAT:
+            raise ValueError("not a %s document" % SYNC_STAMP_FORMAT)
+    except (OSError, ValueError) as e:
+        out["reason"] = "sync stamp unreadable (%s: %s): transport freshness not on record" % (
+            e.__class__.__name__, e)
+        return out
+    ok_at = model.parse_ts(doc.get("last_success_at"))
+    try_at = model.parse_ts(doc.get("last_attempt_at"))
+    out["last_success_at"] = model.iso(ok_at) if ok_at else None
+    out["last_attempt_at"] = model.iso(try_at) if try_at else None
+    out["last_error"] = doc.get("last_error") or None
+    out["age_s"] = _age(ok_at, now)
+    if ok_at is None:
+        out["status"], out["reason"] = "failed", "no successful sync on record"
+    elif try_at is not None and try_at > ok_at and out["last_error"]:
+        out["status"], out["reason"] = "failed", "sync attempt at %s failed: %s" % (
+            out["last_attempt_at"], out["last_error"])
+    elif out["age_s"] > exp:
+        out["status"], out["reason"] = "failed", "last successful sync %s ago, overdue past %s" % (
+            model.span(out["age_s"]), model.span(exp))
+    else:
+        out["status"] = "ok"
+    return out
+'''),
+('''def _freshness(rep, now, stale_after_s=None):
+    """Additive per-source freshness from content timestamps (F-TV-04).
+''','''def _freshness(rep, now, expected_s=None, transport=None):
+    """Additive per-source freshness from content timestamps (F-TV-04), split
+    from transport freshness (F-TV-22 item 4).
+'''),
+('''    stale         content older than the threshold, or past valid_until
+    stale_reason  why, or null
+''','''    expected_age_s  the source's content expectation (None: quiet is allowed)
+    stale         the sync failed (transport), content older than the
+                  source's expectation, or content past its valid_until
+    stale_reason  why, or null
+    freshness     stale | current | quiet (no breach, content older than
+                  QUIET_AFTER_S) | definitions | unknown
+'''),
+('''    limit = stale_after_s if isinstance(stale_after_s, int) and stale_after_s > 0 else STALE_AFTER_S
+    files = rep.get("files") or []''','''    limit = expected_s if isinstance(expected_s, int) and expected_s > 0 else None
+    files = rep.get("files") or []'''),
+('''            elif f["data_age_s"] is not None and f["data_age_s"] > limit:
+                reason = "content older than %s" % model.span(limit)''','''            elif limit is not None and f["data_age_s"] is not None and f["data_age_s"] > limit:
+                reason = "content older than its %s expectation" % model.span(limit)'''),
+('''    rep.update({"data_at": None, "data_basis": None, "data_age_s": None, "valid_until": None,
+                "stale": False, "stale_reason": None})''','''    rep.update({"data_at": None, "data_basis": None, "data_age_s": None, "valid_until": None,
+                "stale": False, "stale_reason": None, "expected_age_s": limit, "freshness": "unknown"})'''),
+('''        else:
+            rep["data_basis"] = "no content timestamp"
+    return rep
+''','''        else:
+            rep["data_basis"] = "no content timestamp"
+    if rep.get("enabled") and files and transport and transport.get("status") == "failed":
+        rep["stale"] = True
+        rep["stale_reason"] = "; ".join(x for x in ("sync failed: %s" % transport.get("reason"),
+                                                     rep.get("stale_reason")) if x)
+    if rep["stale"]:
+        rep["freshness"] = "stale"
+    elif not state and defs and rep["data_at"]:
+        rep["freshness"] = "definitions"
+    elif rep["data_age_s"] is None:
+        rep["freshness"] = "unknown"
+    else:
+        rep["freshness"] = "quiet" if rep["data_age_s"] > QUIET_AFTER_S else "current"
+    return rep
+'''),
+]
+for a,b in reps:
+    assert s.count(a)==1,a[:60]
+    s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01T44Zz1ZhgqzoSUU65YpZrZ (keyed ticket)
