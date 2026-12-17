@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-2e4d79188098",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07",
+    "turnId": "bc4553b2-4d31-41bf-a989-b0d5a38265ef",
+    "gateId": "toolu_017KTBTKxfrvFQTxokooijwq",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && ls node_modules >/dev/null 2>&1 && echo has-nm || (npm ci --silent 2>&1 | tail -3); npx tsc -b 2>&1 | tail -3; W=~/ahpd-spike/work; for c in vmu2/c3-web-a vmu1/c7-selfverify; do d=$W/convening-${c%%/*}/${c##*/}; echo \"== $c\"; node dist/room-cli.js plan --spec $d/inputs/room-spec.json --descriptor $d/inputs/descriptors/*.json --sets-root $d/sets --host-profile rooms/hosts/keel.json 2>&1 | head -c 600; echo; done; ls $W/convening-vmu2/c3-web-a/",
+  "escalated_at": "2026-12-17T16:46:42.195Z",
+  "due": "2026-12-17T16:51:42.195Z",
+  "fired_at": "2026-12-17T16:51:42.196Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_017KTBTKxfrvFQTxokooijwq (tool-confirmation) on ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 turn bc4553b2-4d31-41bf-a989-b0d5a38265ef. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-2e4d79188098 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH && ls node_modules >/dev/null 2>&1 && echo has-nm || (npm ci --silent 2>&1 | tail -3); npx tsc -b 2>&1 | tail -3; W=~/ahpd-spike/work; for c in vmu2/c3-web-a vmu1/c",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
