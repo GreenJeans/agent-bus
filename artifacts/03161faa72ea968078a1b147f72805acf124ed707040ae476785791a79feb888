@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-a646af95e88d",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01KJgBUrZmSxNNeZDSvDRfnP",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b648c02e-4cfd-49af-8bbd-29239ce57b8b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: for",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; R=/Users/tylermorita/ahpd-spike/work/convene-records; for c in $(ls $R); do [ -f $R/$c/convene-record.json ] && shasum -a 256 $R/$c/convene-record.json; done > evidence/live-shas-before.txt; node --input-type=module -e \"\nimport { tripwireCheck, roomView } from '$PWD/agent-mesh/mcp-servers/agent-mesh/dist/room-tripwire.js';\nimport fs from 'node:fs';\nconst R='$R';\nfor (const c of fs.readdirSync(R).sort()) { const v=roomView(R+'/'+c,c); if (v && v.live) console.log(JSON.stringify(v)); }\nconst ev=tripwireCheck({recordsRoot:R, stateDir:'$PWD/evidence/tripwire-dryrun-state'});\nconsole.log('events', ev.length); for (const e of ev) console.log(JSON.stringify({corr:e.corr,event:e.event,last_motion_at:e.last_motion_at,idle_s:e.idle_s,owed:e.owed.length,detail:e.detail}));\n\" | tee evidence/tripwire-dryrun.txt; for c in $(ls $R); do [ -f $R/$c/convene-record.json ] && shasum -a 256 $R/$c/convene-record.json; done | diff - evidence/live-shas-before.txt && echo live-records-untouched",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; R=/Users/tylermorita/ahpd-spike/work/convene-records; for c in $(ls $R); do [ -f $R/$c/convene-record.json ] && shasum -a 256 $R/$c/convene-record.json; done > evidence/live-shas-before.txt; node --input-type=module -e \"\nimport { tripwireCheck, roomView } from '$PWD/agent-mesh/mcp-servers/agent-mesh/dist/room-tripwire.js';\nimport fs from 'node:fs';\nconst R='$R';\nfor (const c of fs.readdirSync(R).sort()) { const v=roomView(R+'/'+c,c); if (v && v.live) console.log(JSON.stringify(v)); }\nconst ev=tripwireCheck({recordsRoot:R, stateDir:'$PWD/evidence/tripwire-dryrun-state'});\nconsole.log('events', ev.length); for (const e of ev) console.log(JSON.stringify({corr:e.corr,event:e.event,last_motion_at:e.last_motion_at,idle_s:e.idle_s,owed:e.owed.length,detail:e.detail}));\n\" | tee evidence/tripwire-dryrun.txt; for c in $(ls $R); do [ -f $R/$c/convene-record.json ] && shasum -a 256 $R/$c/convene-record.json; done | diff - evidence/live-shas-before.txt && echo live-records-untouched",
+  "escalated_at": "2026-12-17T12:45:31.509Z",
+  "due": "2026-12-17T12:45:33.038Z",
+  "fired_at": "2026-12-17T12:45:33.040Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 gate toolu_01KJgBUrZmSxNNeZDSvDRfnP (tool-confirmation) turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. opened 2026-12-17T12:45:31.509Z (1s ago). why uncovered: command not in envelope: for. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; R=/Users/tylermorita/ahpd-spike/work/convene-records; for c in $(ls $R); do [ -f $R/$c/convene-record.json ] && shasum -a 256 $R/$c/convene-record.json; done > evidence/live-shas-before.txt; node --input-type=module -e \"\nimport { tripwireCheck, roomView } from '$PWD/agent-mesh/mcp-servers/agent-mesh/dist/room-tripwire.js';\nimport fs from 'node:fs';\nconst R='$R';\nfor (const c of fs.readdirSync(R).sort()) { const v=roomView(R+'/'+c,c); if (v && v.live) console.log(JSON.stringify(v)); }\nconst ev=tripwireCheck({recordsRoot:R, stateDir:'$PWD/evidence/tripwire-dryrun-state'});\nconsole.log('events', ev.length); for (const e of ev) console.log(JSON.stringify({corr:e.corr,event:e.event,last_motion_at:e.last_motion_at,idle_s:e.idle_s,owed:e.owed.length,detail:e.detail}));\n\" | tee evidence/tripwire-dryrun.txt; for c in $(ls $R); do [ -f $R/$c/convene-record.json ] && shasum -a 256 $R/$c/convene-record.json; done | diff - evidence/live-shas-before.txt && echo live-records-untouched\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_01KJgBUrZmSxNNeZDSvDRfnP (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01KJgBUrZmSxNNeZDSvDRfnP",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_01KJgBUrZmSxNNeZDSvDRfnP"
+    }
+  ]
+}
