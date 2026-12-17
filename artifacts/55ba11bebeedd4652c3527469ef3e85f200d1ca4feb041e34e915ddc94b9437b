@@ -1,0 +1,21 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_011FUfbrcNxxprHtsuUKtYiF (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T22:44:53.178Z (1s ago). why uncovered: command not in envelope: if. exact gate text:
+python3 - <<'EOF'
+p='traceview/collectors.py'
+s=open(p).read()
+old='''    if status in ("running", "active", "in_progress"):
+        ob.claim("WORKING", "status %s" % status)
+    elif pending:
+        # F-TV-22 item 1: a pending wake alone is a turn OWED, not a turn running.
+        ob.claim("OWED", "wake %s pending" % _short(pending, 40))
+    elif status in ("running", "active", "in_progress"):'''
+new='''    if pending:
+        # F-TV-22 item 1: a pending wake is a turn OWED, not a turn running; a
+        # run status that says running is its own claim and outranks it.
+        ob.claim("OWED", "wake %s pending" % _short(pending, 40))
+    if status in ("running", "active", "in_progress"):'''
+assert old in s
+s=s.replace(old,new)
+open(p,'w').write(s)
+EOF
+sed -n 530,552p traceview/collectors.py
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_011FUfbrcNxxprHtsuUKtYiF (keyed ticket)
