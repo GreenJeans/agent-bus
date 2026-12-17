@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-ed249dc07f65",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/da527c5a-060a-450e-83c2-2b4579c6013e",
+    "turnId": "dd0c513a-4745-40b3-9514-22b0ad792d72",
+    "gateId": "toolu_019wdxchQ7a7AYNqYDEdBLp8",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0110-delta && diff -u ARTIFACT-METADATA-STANDARD-DRAFT-2026-12-16.md.bak-20261216-d0110delta-fix ARTIFACT-METADATA-STANDARD-DRAFT-2026-12-16.md | grep -E '^@@'; shasum -a 256 ARTIFACT-METADATA-STANDARD-DRAFT-2026-12-16.md; wc -lc ARTIFACT-METADATA-STANDARD-DRAFT-2026-12-16.md; grep -n '^## ' ARTIFACT-METADATA-STANDARD-DRAFT-2026-12-16.md; shasum -a 256 -c SHA256SUMS.txt; R=~/ahpd-spike/work/b1b-follow/repo; f",
+  "escalated_at": "2026-12-17T07:53:40.470Z",
+  "due": "2026-12-17T07:58:40.470Z",
+  "fired_at": "2026-12-17T07:58:40.863Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_019wdxchQ7a7AYNqYDEdBLp8 (tool-confirmation) on ahp-session:/da527c5a-060a-450e-83c2-2b4579c6013e turn dd0c513a-4745-40b3-9514-22b0ad792d72. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-ed249dc07f65 --by <hand>. command: cd ~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0110-delta && diff -u ARTIFACT-METADATA-STANDARD-DRAFT-2026-12-16.md.bak-20261216-d0110delta-fix ARTIFACT-METADA",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
