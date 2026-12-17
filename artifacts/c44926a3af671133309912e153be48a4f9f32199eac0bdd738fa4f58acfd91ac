@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-99c1170b8b02",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01N1rsGctCqRbQEScAcXYcyd",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: import",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\nimport sys; sys.path.insert(0,'traceview/tests'); sys.path.insert(0,'.')\nimport test_ahp_client as T\ndoc=T.snap()\nfor r in doc['entities']:\n    if r['kind']=='agent':\n        print(r['entity'], r['state'], r['age_s'], r['stratum']['tier'], r['stratum']['basis'][:120])\n        for p in (r['ahp'] or {}).get('sessions',[]): print('   ', p['follow'], p['turn_state'], p['last_turn_age_s'], len(p['open_gates']))\nEOF\nsed -n 395,415p traceview/tests/test_tv15_render.py; sed -n 402,412p traceview/tests/test_ahp_client.py",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\nimport sys; sys.path.insert(0,'traceview/tests'); sys.path.insert(0,'.')\nimport test_ahp_client as T\ndoc=T.snap()\nfor r in doc['entities']:\n    if r['kind']=='agent':\n        print(r['entity'], r['state'], r['age_s'], r['stratum']['tier'], r['stratum']['basis'][:120])\n        for p in (r['ahp'] or {}).get('sessions',[]): print('   ', p['follow'], p['turn_state'], p['last_turn_age_s'], len(p['open_gates']))\nEOF\nsed -n 395,415p traceview/tests/test_tv15_render.py; sed -n 402,412p traceview/tests/test_ahp_client.py",
+  "escalated_at": "2026-12-16T23:08:28.341Z",
+  "due": "2026-12-16T23:08:30.259Z",
+  "fired_at": "2026-12-16T23:08:30.261Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01N1rsGctCqRbQEScAcXYcyd (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T23:08:28.341Z (1s ago). why uncovered: command not in envelope: import. exact gate text:\npython3 - <<'EOF'\nimport sys; sys.path.insert(0,'traceview/tests'); sys.path.insert(0,'.')\nimport test_ahp_client as T\ndoc=T.snap()\nfor r in doc['entities']:\n    if r['kind']=='agent':\n        print(r['entity'], r['state'], r['age_s'], r['stratum']['tier'], r['stratum']['basis'][:120])\n        for p in (r['ahp'] or {}).get('sessions',[]): print('   ', p['follow'], p['turn_state'], p['last_turn_age_s'], len(p['open_gates']))\nEOF\nsed -n 395,415p traceview/tests/test_tv15_render.py; sed -n 402,412p traceview/tests/test_ahp_client.py\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01N1rsGctCqRbQEScAcXYcyd (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01N1rsGctCqRbQEScAcXYcyd",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01N1rsGctCqRbQEScAcXYcyd"
+    }
+  ]
+}
