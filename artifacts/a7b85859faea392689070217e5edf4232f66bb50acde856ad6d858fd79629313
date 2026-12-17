@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-8bfd41861f35",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/0055e27a-47ed-4fe7-a25e-262c1eee7ab9",
+    "turnId": "cc994757-e18c-4841-afcf-cdb7f76d37fa",
+    "gateId": "toolu_01SJhyWcCnx6ubMHsXdRjarR",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "head -30 gate-router/tests/test_gr3_hardening.py; python3 --version; ls /opt/homebrew/bin | grep -i python | head; grep -n \"write_scope\\|class \\|def \" lanes/langgraph/lg_lane/tools.py | head -30",
+  "escalated_at": "2026-12-17T10:31:16.155Z",
+  "due": "2026-12-17T10:31:16.155Z",
+  "fired_at": "2026-12-17T10:31:16.333Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01SJhyWcCnx6ubMHsXdRjarR (tool-confirmation) on ahp-session:/0055e27a-47ed-4fe7-a25e-262c1eee7ab9 turn cc994757-e18c-4841-afcf-cdb7f76d37fa. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-8bfd41861f35 --by <hand>. command: head -30 gate-router/tests/test_gr3_hardening.py; python3 --version; ls /opt/homebrew/bin | grep -i python | head; grep -n \"write_scope\\|class \\|def \" lanes/langgraph/lg_lane/tools.py | head -30",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
