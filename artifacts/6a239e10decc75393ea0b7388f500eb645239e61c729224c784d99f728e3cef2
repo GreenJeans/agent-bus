@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-d6594e5c1971",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01BXdW3ZUdEL3LbZtbQVxcNt",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /ahpd-spike/g1",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "G=~/ahpd-spike/g1; cd $G\ncat > xdg/ahpd/config.json <<'EOF'\n{\n  \"users\": \"users.json\",\n  \"pluginMarketplaces\": [],\n  \"updateCheck\": false,\n  \"plugins\": [\n    \"/Users/tylermorita/ahpd-spike/g1/node_modules/@ahpd/agent-claude\",\n    { \"name\": \"/Users/tylermorita/ahpd-spike/g1/node_modules/@ahpd/bot\", \"options\": { \"root\": \"/Users/tylermorita/ahpd-spike/g1/bots\", \"mentionDelay\": 3 } },\n    \"/Users/tylermorita/ahpd-spike/g1/node_modules/@ahpd/tasks\",\n    { \"name\": \"/Users/tylermorita/ahpd-spike/g1/node_modules/@ahpd/computer\", \"options\": {\n        \"max\": 6,\n        \"profiles\": {\n          \"seat\": { \"title\": \"G1 seat\", \"description\": \"Per-bot machine, state volume\", \"disposable\": true, \"state\": \"volume\", \"stateScope\": \"owner\", \"sessionFolder\": true },\n          \"scratch\": { \"title\": \"G1 scratch\", \"description\": \"Disposable with repo + fetch guard\", \"disposable\": true, \"state\": \"volume\", \"sessionFolder\": true, \"sessionRepository\": true, \"gitGuard\": \"fetch\", \"disposableDelay\": 120000 }\n        } } }\n  ]\n}\nEOF\n./ahpd-g1 user add tyler --role member --role seatowner && ./ahpd-g1 user add peer --role member\n(umask 077; ./ahpd-g1 user token tyler > tyler.token; ./ahpd-g1 user token peer > peer.token)\n./ahpd-g1 user list; wc -c tyler.token peer.token",
+  "gate_text_truncated": false,
+  "command_shape": "G=~/ahpd-spike/g1; cd $G\ncat > xdg/ahpd/config.json <<'EOF'\n{\n  \"users\": \"users.json\",\n  \"pluginMarketplaces\": [],\n  \"updateCheck\": false,\n  \"plugins\": [\n    \"/Users/tylermorita/ahpd-spike/g1/node_modules/@ahpd/agent-claude\",\n    { \"name\": \"/Users/tylermorita/ahpd-spike/g1/node_modules/@ahpd/bot\", \"options\": { \"root\": \"/Users/tylermorita/ahpd-spike/g1/bots\", \"mentionDelay\": 3 } },\n    \"/Users/tylermorita/ahpd-spike/g1/node_modules/@ahpd/tasks\",\n    { \"name\": \"/Users/tylermorita/ahpd-spike/g1/node_modules/@ahpd/computer\", \"options\": {\n        \"max\": 6,\n        \"profiles\": {\n          \"seat\": { \"title\": \"G1 seat\", \"description\": \"Per-bot machine, state volume\", \"disposable\": true, \"state\": \"volume\", \"stateScope\": \"owner\", \"sessionFolder\": true },\n          \"scratch\": { \"title\": \"G1 scratch\", \"description\": \"Disposable with repo + fetch guard\", \"disposable\": true, \"state\": \"volume\", \"sessionFolder\": true, \"sessionRepository\": true, \"gitGuard\": \"fetch\", \"disposableDelay\": 120000 }\n        } } }\n  ]\n}\nEOF\n./ahpd-g1 user add tyler --role member --role seatowner && ./ahpd-g1 user add peer --role member\n(umask 077; ./ahpd-g1 user token tyler > tyler.token; ./ahpd-g1 user token peer > peer.token)\n./ahpd-g1 user list; wc -c tyler.token peer.token",
+  "escalated_at": "2026-12-16T21:32:19.290Z",
+  "due": "2026-12-16T21:32:22.433Z",
+  "fired_at": "2026-12-16T21:32:22.437Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01BXdW3ZUdEL3LbZtbQVxcNt (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T21:32:19.290Z (3s ago). why uncovered: path outside workdir: /ahpd-spike/g1. exact gate text:\nG=~/ahpd-spike/g1; cd $G\ncat > xdg/ahpd/config.json <<'EOF'\n{\n  \"users\": \"users.json\",\n  \"pluginMarketplaces\": [],\n  \"updateCheck\": false,\n  \"plugins\": [\n    \"/Users/tylermorita/ahpd-spike/g1/node_modules/@ahpd/agent-claude\",\n    { \"name\": \"/Users/tylermorita/ahpd-spike/g1/node_modules/@ahpd/bot\", \"options\": { \"root\": \"/Users/tylermorita/ahpd-spike/g1/bots\", \"mentionDelay\": 3 } },\n    \"/Users/tylermorita/ahpd-spike/g1/node_modules/@ahpd/tasks\",\n    { \"name\": \"/Users/tylermorita/ahpd-spike/g1/node_modules/@ahpd/computer\", \"options\": {\n        \"max\": 6,\n        \"profiles\": {\n          \"seat\": { \"title\": \"G1 seat\", \"description\": \"Per-bot machine, state volume\", \"disposable\": true, \"state\": \"volume\", \"stateScope\": \"owner\", \"sessionFolder\": true },\n          \"scratch\": { \"title\": \"G1 scratch\", \"description\": \"Disposable with repo + fetch guard\", \"disposable\": true, \"state\": \"volume\", \"sessionFolder\": true, \"sessionRepository\": true, \"gitGuard\": \"fetch\", \"disposableDelay\": 120000 }\n        } } }\n  ]\n}\nEOF\n./ahpd-g1 user add tyler --role member --role seatowner && ./ahpd-g1 user add peer --role member\n(umask 077; ./ahpd-g1 user token tyler > tyler.token; ./ahpd-g1 user token peer > peer.token)\n./ahpd-g1 user list; wc -c tyler.token peer.token\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01BXdW3ZUdEL3LbZtbQVxcNt (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
