@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/39029510-4577-473a-9631-a5f131f1d687",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/39029510-4577-473a-9631-a5f131f1d687 gate toolu_01Jwi3rHWPKjPZ3i8Lv9n9zG (tool-confirmation) turn fa9ecf6c-0533-4978-bfc1-e9b3a82a688c. opened 2026-12-17T06:28:28.726Z (4s ago). why uncovered: path outside workdir: /Users/tylermorita/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work. exact gate text:\ncd /Users/tylermorita/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work && date; for f in 537a3210-95e4-457e-a65d-41b6d6befa6a 01df893f-e515-45e2-ae41-e119374079ce 36b60c8c-d1f8-46a5-9c01-ca60b0a27957 0226f47a-874d-45d1-bfa7-f72ab9db3f95; do echo \"== $f\"; grep -m3 -o '\"cwd\":\"[^\"]*\"' -- $f.jsonl | sort -u; grep -o 'Execute BRIEF.md[^\"]\\{0,200\\}' -- $f.jsonl | head -1; grep -o 'build/t-[a-z-]*' -- $f.jsonl | sort | uniq -c | head; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/39029510-4577-473a-9631-a5f131f1d687 --gate toolu_01Jwi3rHWPKjPZ3i8Lv9n9zG (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-9432596d4c34",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T06:28:28.726Z",
+  "due": "2026-12-17T06:28:32.904Z",
+  "fired_at": "2026-12-17T06:28:33.243Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01Jwi3rHWPKjPZ3i8Lv9n9zG",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/39029510-4577-473a-9631-a5f131f1d687",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "fa9ecf6c-0533-4978-bfc1-e9b3a82a688c"
+  },
+  "question": "Answer this uncovered gate? toolu_01Jwi3rHWPKjPZ3i8Lv9n9zG",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/39029510-4577-473a-9631-a5f131f1d687"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/39029510-4577-473a-9631-a5f131f1d687 --gate toolu_01Jwi3rHWPKjPZ3i8Lv9n9zG"
+    }
+  ]
+}
