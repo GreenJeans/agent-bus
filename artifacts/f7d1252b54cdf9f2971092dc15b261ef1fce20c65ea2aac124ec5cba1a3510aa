@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 gate toolu_01KAxGPYMMS4gpf2xmNMemWT (tool-confirmation) turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. opened 2026-12-17T08:56:15.619Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/work/park-graph-venv/bin/python. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; ~/ahpd-spike/work/park-graph-venv/bin/python -m unittest tests.test_replay 2>&1 | grep -E \"^(FAIL|ERROR):\" ; cd ../../../agent-mesh/lanes/langgraph && ~/ahpd-spike/work/park-graph-venv/bin/python -m unittest tests.test_replay 2>&1 | grep -E \"^(FAIL|ERROR):|^Ran|^FAILED\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01KAxGPYMMS4gpf2xmNMemWT (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-b6710c5c36c0",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T08:56:15.619Z",
+  "due": "2026-12-17T08:56:17.143Z",
+  "fired_at": "2026-12-17T08:56:17.144Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01KAxGPYMMS4gpf2xmNMemWT",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cf1cd9ae-0726-4449-86f4-39dd90e16b60"
+  },
+  "question": "Answer this uncovered gate? toolu_01KAxGPYMMS4gpf2xmNMemWT",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01KAxGPYMMS4gpf2xmNMemWT"
+    }
+  ]
+}
