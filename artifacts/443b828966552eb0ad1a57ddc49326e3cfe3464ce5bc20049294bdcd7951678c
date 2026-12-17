@@ -1,0 +1,8 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01W1kUZPsCNhEL4JfKLpnsBr (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T22:34:37.275Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:
+sed -n 25,60p ~/workspace/gate-router/config.json; cd /Users/tylermorita/ahpd-spike/work/tv15-render/live && python3 -c "
+import json;d=json.load(open('live-served-doc.json'))
+for r in d['entities']:
+  for s in (r.get('ahp') or {}).get('sessions',[]):
+    for g in s['open_gates']: print(r['entity'],g['state'],g.get('classification'),g['answerer'],g['answerer_basis'])
+"
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01W1kUZPsCNhEL4JfKLpnsBr (keyed ticket)
