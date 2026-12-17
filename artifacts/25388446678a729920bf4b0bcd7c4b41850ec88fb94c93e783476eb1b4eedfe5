@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7 gate toolu_013JCuMA32cmd3Q3hKkcnWGb (tool-confirmation) turn ff17c704-8204-4c2b-b8d5-63891ea9b121. opened 2026-12-16T21:00:02.003Z (4s ago). why uncovered: path outside workdir: /ahpd-spike/work/seat-host-spike. exact gate text:\nS=~/ahpd-spike/work/seat-host-spike; ls $S/seat-defs $S/seat-defs-archive-20261216; for f in $S/seat-defs-archive-20261216/*/seat.json $S/seat-defs/gauge-keel/seat.json $S/seat-defs/plumb-keel/seat.json $S/seat-defs/locum-keel/seat.json $S/seat-defs/flint-keel/seat.json; do echo \"== $f\"; cat $f; done; ls $S/seat-defs-archive-20261216/*\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7 --gate toolu_013JCuMA32cmd3Q3hKkcnWGb (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-457e92cd7798",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T21:00:02.003Z",
+  "due": "2026-12-16T21:00:06.024Z",
+  "fired_at": "2026-12-16T21:00:06.025Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_013JCuMA32cmd3Q3hKkcnWGb",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "ff17c704-8204-4c2b-b8d5-63891ea9b121"
+  },
+  "question": "Answer this uncovered gate? toolu_013JCuMA32cmd3Q3hKkcnWGb",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7 --gate toolu_013JCuMA32cmd3Q3hKkcnWGb"
+    }
+  ]
+}
