@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-747af6a732c9",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "turnId": "f6294024-e2a6-4736-b625-f5f6cdad175f",
+    "gateId": "toolu_019RhrkpEceqrHMCo6LuGYGQ",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv24-fix/agent-mesh && python3 - <<'EOF'\np='traceview/tests/test_ahp_client.py'\ns=open(p).read()\na='''        builds = re.search(r'<section data-section=\"builds\".*?</section>', page, re.S).group(0)\n'''\nb='''        builds = page[page.index('<section data-section=\"builds\"'):]\n        builds = builds[:builds.find('<section data-section=', 1) % (len(builds) + 1)]\n'''\nassert s.count(a)==1; s=s.replace(a,b)\nopen(p,'w').write(s)\nEOF\n/opt/homebrew/bin/python3 -m unittest discover -",
+  "escalated_at": "2026-12-17T02:13:31.325Z",
+  "due": "2026-12-17T02:13:31.325Z",
+  "fired_at": "2026-12-17T02:13:31.459Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_019RhrkpEceqrHMCo6LuGYGQ (tool-confirmation) on ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 turn f6294024-e2a6-4736-b625-f5f6cdad175f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-747af6a732c9 --by <hand>. command: cd ~/ahpd-spike/work/tv24-fix/agent-mesh && python3 - <<'EOF'\np='traceview/tests/test_ahp_client.py'\ns=open(p).read()\na='''        builds = re.search(r'<section data-section=\"builds\".*?</section>', pa",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
