@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-cb6aa6cacb6b",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7",
+    "turnId": "31d82b8c-393c-4c03-9a1b-a380333d9405",
+    "gateId": "toolu_0134uDxViuXS1ibBcigiFx5x",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && node -e '\nconst r=require(process.argv[1]); console.log(JSON.stringify(r.roster_events,null,0).slice(0,1500)); console.log(JSON.stringify(r.timing.turns[r.timing.turns.length-1],null,1)); console.log(Object.keys(r.timing));' $PWD/room-20261216-step3-01/convene-record.json; grep -lE \"20[0-9]{2}-[0-9]{2}-[0-9]{2}T\" */turns/*.md | head; head -5 room-20261216-step3-01/turns/BRIEF.md; ls room-20261216-step3-01/seat-data/receipts/*/ | head; cat $(ls room-20261216",
+  "escalated_at": "2026-12-17T07:02:48.534Z",
+  "due": "2026-12-17T07:02:48.534Z",
+  "fired_at": "2026-12-17T07:02:48.702Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_0134uDxViuXS1ibBcigiFx5x (tool-confirmation) on ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7 turn 31d82b8c-393c-4c03-9a1b-a380333d9405. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-cb6aa6cacb6b --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH && node -e '\nconst r=require(process.argv[1]); console.log(JSON.stringify(r.roster_events,null,0).slice(0,1500)); console.log(JSON.stringify(r.timing.turns[r.timing",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
