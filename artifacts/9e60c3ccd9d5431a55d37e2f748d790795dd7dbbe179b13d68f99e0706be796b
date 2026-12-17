@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-4b3b78ecb13a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_014DnndEqzzbgNm5LB47uK8s",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f6294024-e2a6-4736-b625-f5f6cdad175f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv24-fix/agent-mesh && python3 - <<'EOF'\np='traceview/tests/test_ahp_client.py'\ns=open(p).read()\na='''        self.assertEqual(sess[ANTIGRAVITY][\"state\"], \"BLOCKED\")\n'''\nb='''        # F-TV-24 fix 3 (pin change, disclosed): Antigravity's error is 6h old at NOW, past the\n        # 2h motion window, so it is closed-error history, not a live BLOCKED. Still a row, still UNOWNED.\n        self.assertEqual(sess[ANTIGRAVITY][\"state\"], \"CLOSED\")\n        self.assertTrue(sess[ANTIGRAVITY][\"state_detail\"].startswith(\"closed-error: ahpd session state error\"))\n'''\nassert s.count(a)==1; s=s.replace(a,b)\na='''        hist = re.search(r\"<details data-history>.*?</details>\\\\s*</section>\", page, re.S).group(0)\n        self.assertIn('data-ahp-for=\"gate-event-leg\"', hist)\n'''\nb='''        # F-TV-24 fix 3 (pin change, disclosed): the sessions section now has its own history block\n        # (Antigravity's aged error), so look in the builds section's history, not the page's first one.\n        builds = re.search(r'<section data-section=\"builds\".*?</section>', page, re.S).group(0)\n        hist = re.search(r\"<details data-history>.*?</details>\\\\s*</section>\", builds, re.S).group(0)\n        self.assertIn('data-ahp-for=\"gate-event-leg\"', hist)\n'''\nassert s.count(a)==1, 'ah9'; s=s.replace(a,b)\nopen(p,'w').write(s)\nEOF\ngrep -o '<section data-section=\"[a-z]*\"' <(/opt/homebrew/bin/python3 -c \"\nimport sys;sys.path.insert(0,'traceview/tests');sys.path.insert(0,'.')\nimport tv15_docs as D\nfrom traceview import cli\nprint(cli.render_html(D.contract_doc()))\") | sort | uniq -c",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv24-fix/agent-mesh && python3 - <<'EOF'\np='traceview/tests/test_ahp_client.py'\ns=open(p).read()\na='''        self.assertEqual(sess[ANTIGRAVITY][\"state\"], \"BLOCKED\")\n'''\nb='''        # F-TV-24 fix 3 (pin change, disclosed): Antigravity's error is 6h old at NOW, past the\n        # 2h motion window, so it is closed-error history, not a live BLOCKED. Still a row, still UNOWNED.\n        self.assertEqual(sess[ANTIGRAVITY][\"state\"], \"CLOSED\")\n        self.assertTrue(sess[ANTIGRAVITY][\"state_detail\"].startswith(\"closed-error: ahpd session state error\"))\n'''\nassert s.count(a)==1; s=s.replace(a,b)\na='''        hist = re.search(r\"<details data-history>.*?</details>\\\\s*</section>\", page, re.S).group(0)\n        self.assertIn('data-ahp-for=\"gate-event-leg\"', hist)\n'''\nb='''        # F-TV-24 fix 3 (pin change, disclosed): the sessions section now has its own history block\n        # (Antigravity's aged error), so look in the builds section's history, not the page's first one.\n        builds = re.search(r'<section data-section=\"builds\".*?</section>', page, re.S).group(0)\n        hist = re.search(r\"<details data-history>.*?</details>\\\\s*</section>\", builds, re.S).group(0)\n        self.assertIn('data-ahp-for=\"gate-event-leg\"', hist)\n'''\nassert s.count(a)==1, 'ah9'; s=s.replace(a,b)\nopen(p,'w').write(s)\nEOF\ngrep -o '<section data-section=\"[a-z]*\"' <(/opt/homebrew/bin/python3 -c \"\nimport sys;sys.path.insert(0,'traceview/tests');sys.path.insert(0,'.')\nimport tv15_docs as D\nfrom traceview import cli\nprint(cli.render_html(D.contract_doc()))\") | sort | uniq -c",
+  "escalated_at": "2026-12-17T02:11:43.565Z",
+  "due": "2026-12-17T02:11:45.149Z",
+  "fired_at": "2026-12-17T02:11:45.151Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_014DnndEqzzbgNm5LB47uK8s (tool-confirmation) turn f6294024-e2a6-4736-b625-f5f6cdad175f. opened 2026-12-17T02:11:43.565Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/work/tv24-fix/agent-mesh && python3 - <<'EOF'\np='traceview/tests/test_ahp_client.py'\ns=open(p).read()\na='''        self.assertEqual(sess[ANTIGRAVITY][\"state\"], \"BLOCKED\")\n'''\nb='''        # F-TV-24 fix 3 (pin change, disclosed): Antigravity's error is 6h old at NOW, past the\n        # 2h motion window, so it is closed-error history, not a live BLOCKED. Still a row, still UNOWNED.\n        self.assertEqual(sess[ANTIGRAVITY][\"state\"], \"CLOSED\")\n        self.assertTrue(sess[ANTIGRAVITY][\"state_detail\"].startswith(\"closed-error: ahpd session state error\"))\n'''\nassert s.count(a)==1; s=s.replace(a,b)\na='''        hist = re.search(r\"<details data-history>.*?</details>\\\\s*</section>\", page, re.S).group(0)\n        self.assertIn('data-ahp-for=\"gate-event-leg\"', hist)\n'''\nb='''        # F-TV-24 fix 3 (pin change, disclosed): the sessions section now has its own history block\n        # (Antigravity's aged error), so look in the builds section's history, not the page's first one.\n        builds = re.search(r'<section data-section=\"builds\".*?</section>', page, re.S).group(0)\n        hist = re.search(r\"<details data-history>.*?</details>\\\\s*</section>\", builds, re.S).group(0)\n        self.assertIn('data-ahp-for=\"gate-event-leg\"', hist)\n'''\nassert s.count(a)==1, 'ah9'; s=s.replace(a,b)\nopen(p,'w').write(s)\nEOF\ngrep -o '<section data-section=\"[a-z]*\"' <(/opt/homebrew/bin/python3 -c \"\nimport sys;sys.path.insert(0,'traceview/tests');sys.path.insert(0,'.')\nimport tv15_docs as D\nfrom traceview import cli\nprint(cli.render_html(D.contract_doc()))\") | sort | uniq -c\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_014DnndEqzzbgNm5LB47uK8s (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}

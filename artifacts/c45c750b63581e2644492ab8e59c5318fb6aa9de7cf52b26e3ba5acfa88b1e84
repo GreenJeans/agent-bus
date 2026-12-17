@@ -1,0 +1,30 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_014DnndEqzzbgNm5LB47uK8s (tool-confirmation) turn f6294024-e2a6-4736-b625-f5f6cdad175f. opened 2026-12-17T02:11:43.565Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:
+cd ~/ahpd-spike/work/tv24-fix/agent-mesh && python3 - <<'EOF'
+p='traceview/tests/test_ahp_client.py'
+s=open(p).read()
+a='''        self.assertEqual(sess[ANTIGRAVITY]["state"], "BLOCKED")
+'''
+b='''        # F-TV-24 fix 3 (pin change, disclosed): Antigravity's error is 6h old at NOW, past the
+        # 2h motion window, so it is closed-error history, not a live BLOCKED. Still a row, still UNOWNED.
+        self.assertEqual(sess[ANTIGRAVITY]["state"], "CLOSED")
+        self.assertTrue(sess[ANTIGRAVITY]["state_detail"].startswith("closed-error: ahpd session state error"))
+'''
+assert s.count(a)==1; s=s.replace(a,b)
+a='''        hist = re.search(r"<details data-history>.*?</details>\\s*</section>", page, re.S).group(0)
+        self.assertIn('data-ahp-for="gate-event-leg"', hist)
+'''
+b='''        # F-TV-24 fix 3 (pin change, disclosed): the sessions section now has its own history block
+        # (Antigravity's aged error), so look in the builds section's history, not the page's first one.
+        builds = re.search(r'<section data-section="builds".*?</section>', page, re.S).group(0)
+        hist = re.search(r"<details data-history>.*?</details>\\s*</section>", builds, re.S).group(0)
+        self.assertIn('data-ahp-for="gate-event-leg"', hist)
+'''
+assert s.count(a)==1, 'ah9'; s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+grep -o '<section data-section="[a-z]*"' <(/opt/homebrew/bin/python3 -c "
+import sys;sys.path.insert(0,'traceview/tests');sys.path.insert(0,'.')
+import tv15_docs as D
+from traceview import cli
+print(cli.render_html(D.contract_doc()))") | sort | uniq -c
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_014DnndEqzzbgNm5LB47uK8s (keyed ticket)
