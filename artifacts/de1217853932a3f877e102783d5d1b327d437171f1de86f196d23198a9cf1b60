@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 gate toolu_014z6xkApGbittN5ApjBayxa (tool-confirmation) turn 87554d25-d4ef-4fe8-99fb-065e9ac4b0be. opened 2026-12-16T21:53:10.655Z (1s ago). why uncovered: forbidden: gh. exact gate text:\npython3 - <<'EOF'\np='traceview/README.md'\ns=open(p).read()\na=\"with what was looked for (`cli._nr`).\"\nassert a in s; s=s.replace(a,\"with what was looked for (`skin._nr`).\")\nb=\"**Section.** Definitions tier (catalog entries are timeless):\"\nassert b in s; s=s.replace(b,\"**Section.** Definitions tier (catalog entries are timeless), rendered through `skin.definitions_section` (its `section.tier-definitions` register: muted, dotted, no liveness word, no age, no action, no `data-entity`; the shelf tables are the section body):\")\nopen(p,'w').write(s)\nEOF\ngit diff e313a17 -- tools/traceview-e2e/harness.config.ts tools/traceview-e2e/playwright.config.ts | head; git diff c5476d2 40cc7f9 --stat -- tools/\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 --gate toolu_014z6xkApGbittN5ApjBayxa (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-0fc76bcc1513",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T21:53:10.655Z",
+  "due": "2026-12-16T21:53:11.910Z",
+  "fired_at": "2026-12-16T21:53:11.913Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_014z6xkApGbittN5ApjBayxa",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "87554d25-d4ef-4fe8-99fb-065e9ac4b0be"
+  },
+  "question": "Answer this uncovered gate? toolu_014z6xkApGbittN5ApjBayxa",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 --gate toolu_014z6xkApGbittN5ApjBayxa"
+    }
+  ]
+}
