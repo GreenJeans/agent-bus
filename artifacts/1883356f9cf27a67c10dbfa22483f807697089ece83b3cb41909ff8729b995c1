@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-bed27d8d29d1",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01VPsGxoqX3oHaN7zM4kVXFx",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "09172c4c-25b4-4a46-893a-a09dde20c530"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ../evidence",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH && mkdir -p ../evidence && npm ci --prefix mcp-servers/agent-mesh >../evidence/npm-ci.log 2>&1; echo ci=$?; (cd mcp-servers/agent-mesh && npx tsc -b >../../../evidence/tsc.log 2>&1; echo tsc=$?; npx eslint src >../../../evidence/eslint.log 2>&1; echo eslint=$?)",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && mkdir -p ../evidence && npm ci --prefix mcp-servers/agent-mesh >../evidence/npm-ci.log 2>&1; echo ci=$?; (cd mcp-servers/agent-mesh && npx tsc -b >../../../evidence/tsc.log 2>&1; echo tsc=$?; npx eslint src >../../../evidence/eslint.log 2>&1; echo eslint=$?)",
+  "escalated_at": "2026-12-17T00:57:13.759Z",
+  "due": "2026-12-17T00:57:15.507Z",
+  "fired_at": "2026-12-17T00:57:15.509Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e gate toolu_01VPsGxoqX3oHaN7zM4kVXFx (tool-confirmation) turn 09172c4c-25b4-4a46-893a-a09dde20c530. opened 2026-12-17T00:57:13.759Z (1s ago). why uncovered: path outside workdir: ../evidence. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH && mkdir -p ../evidence && npm ci --prefix mcp-servers/agent-mesh >../evidence/npm-ci.log 2>&1; echo ci=$?; (cd mcp-servers/agent-mesh && npx tsc -b >../../../evidence/tsc.log 2>&1; echo tsc=$?; npx eslint src >../../../evidence/eslint.log 2>&1; echo eslint=$?)\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e --gate toolu_01VPsGxoqX3oHaN7zM4kVXFx (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
