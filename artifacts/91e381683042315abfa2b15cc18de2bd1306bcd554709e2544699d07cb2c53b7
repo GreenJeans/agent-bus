@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-4ca1756b1e12",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f",
+    "gateId": "toolu_01UjU2wGCksNEQ5U6EsirwsP",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "G=~/ahpd-spike/g1; cd $G\ncat > run-daemon-g1.sh <<'EOF'\n#!/bin/zsh\n# G1 ISOLATED ahpd 0.17.0 instance. Port 9193. Never 9191 / ~/ahpd-spike/xdg.\nG=/Users/tylermorita/ahpd-spike/g1\ncd $G || exit 1\nexport XDG_CONFIG_HOME=$G/xdg\nexport CLAUDE_CONFIG_DIR=$G/claude-config\nexport HOME=$G/home\nexport DOCKER_CONFIG=/Users/tylermorita/.docker\nexport PATH=/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin\nexport NO_UPDATE_NOTIFIER=1\nexec /opt/homebrew/bin/node $G/node_modules/@ahpd/server/dist",
+  "escalated_at": "2026-12-16T21:34:04.953Z",
+  "due": "2026-12-16T21:34:04.953Z",
+  "fired_at": "2026-12-16T21:34:05.042Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01UjU2wGCksNEQ5U6EsirwsP (tool-confirmation) on ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-4ca1756b1e12 --by <hand>. command: G=~/ahpd-spike/g1; cd $G\ncat > run-daemon-g1.sh <<'EOF'\n#!/bin/zsh\n# G1 ISOLATED ahpd 0.17.0 instance. Port 9193. Never 9191 / ~/ahpd-spike/xdg.\nG=/Users/tylermorita/ahpd-spike/g1\ncd $G || exit 1\nexpo",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
