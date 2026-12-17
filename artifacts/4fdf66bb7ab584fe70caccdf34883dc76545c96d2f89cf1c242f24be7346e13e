@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-4da7c15c82fb",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01UkcDCXzdrM1QpiSR7yMiiN",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "09172c4c-25b4-4a46-893a-a09dde20c530"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: find",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "ls -la merge-lane-tadv; find . -maxdepth 2 -name BRIEF.md -newer attend-dryrun.log 2>/dev/null | xargs ls -lt | head",
+  "gate_text_truncated": false,
+  "command_shape": "ls -la merge-lane-tadv; find . -maxdepth 2 -name BRIEF.md -newer attend-dryrun.log 2>/dev/null | xargs ls -lt | head",
+  "escalated_at": "2026-12-17T00:49:07.430Z",
+  "due": "2026-12-17T00:49:08.719Z",
+  "fired_at": "2026-12-17T00:49:08.722Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e gate toolu_01UkcDCXzdrM1QpiSR7yMiiN (tool-confirmation) turn 09172c4c-25b4-4a46-893a-a09dde20c530. opened 2026-12-17T00:49:07.430Z (1s ago). why uncovered: command not in envelope: find. exact gate text:\nls -la merge-lane-tadv; find . -maxdepth 2 -name BRIEF.md -newer attend-dryrun.log 2>/dev/null | xargs ls -lt | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e --gate toolu_01UkcDCXzdrM1QpiSR7yMiiN (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01UkcDCXzdrM1QpiSR7yMiiN",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e --gate toolu_01UkcDCXzdrM1QpiSR7yMiiN"
+    }
+  ]
+}
