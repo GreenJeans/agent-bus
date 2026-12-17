@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-eacc58f1c4d3",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01QC6burAykNtTzH7qAhmMgA",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "09172c4c-25b4-4a46-893a-a09dde20c530"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "redirect outside workdir: ../evidence/docs.log",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH && npm run test:docs >../evidence/docs.log 2>&1; echo rc=$?; tail -9 ../evidence/docs.log; git status --short | head",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && npm run test:docs >../evidence/docs.log 2>&1; echo rc=$?; tail -9 ../evidence/docs.log; git status --short | head",
+  "escalated_at": "2026-12-17T01:04:59.751Z",
+  "due": "2026-12-17T01:05:02.372Z",
+  "fired_at": "2026-12-17T01:05:02.374Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e gate toolu_01QC6burAykNtTzH7qAhmMgA (tool-confirmation) turn 09172c4c-25b4-4a46-893a-a09dde20c530. opened 2026-12-17T01:04:59.751Z (2s ago). why uncovered: redirect outside workdir: ../evidence/docs.log. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH && npm run test:docs >../evidence/docs.log 2>&1; echo rc=$?; tail -9 ../evidence/docs.log; git status --short | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e --gate toolu_01QC6burAykNtTzH7qAhmMgA (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
