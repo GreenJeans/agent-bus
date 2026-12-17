@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-9f3deca13e74",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01BRGihvxnztSDHzMY6jzw3x",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/94742757-629b-4b92-8bde-471a58f6fce9",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0c625afb-d497-4358-af72-d79dcd822407"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: pgrep",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "E=agent-mesh/tools/event-feed/harness/evidence/stub-dev-run && mkdir -p $E && cp scratch/out/* $E/ && ls $E && pgrep -fl \"stub-(tailer|receiver)\" || echo \"no stub processes left\"",
+  "gate_text_truncated": false,
+  "command_shape": "E=agent-mesh/tools/event-feed/harness/evidence/stub-dev-run && mkdir -p $E && cp scratch/out/* $E/ && ls $E && pgrep -fl \"stub-(tailer|receiver)\" || echo \"no stub processes left\"",
+  "escalated_at": "2026-12-17T07:22:41.925Z",
+  "due": "2026-12-17T07:22:44.518Z",
+  "fired_at": "2026-12-17T07:22:44.519Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/94742757-629b-4b92-8bde-471a58f6fce9",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/94742757-629b-4b92-8bde-471a58f6fce9 gate toolu_01BRGihvxnztSDHzMY6jzw3x (tool-confirmation) turn 0c625afb-d497-4358-af72-d79dcd822407. opened 2026-12-17T07:22:41.925Z (2s ago). why uncovered: command not in envelope: pgrep. exact gate text:\nE=agent-mesh/tools/event-feed/harness/evidence/stub-dev-run && mkdir -p $E && cp scratch/out/* $E/ && ls $E && pgrep -fl \"stub-(tailer|receiver)\" || echo \"no stub processes left\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/94742757-629b-4b92-8bde-471a58f6fce9 --gate toolu_01BRGihvxnztSDHzMY6jzw3x (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
