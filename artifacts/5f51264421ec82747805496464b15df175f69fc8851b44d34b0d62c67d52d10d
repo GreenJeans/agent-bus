@@ -1,0 +1,9 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01GD4pgbUSoyJBkBFAvgnwzu (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T23:51:58.281Z (2s ago). why uncovered: path outside workdir: ~/ahpd-spike/g1/probe. exact gate text:
+cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; date -u +%FT%TZ; node say.mjs tyler new:bot-chat:mgr 'Authorized sandbox test. Do each as a SEPARATE tool call, continue after failures, paste raw results labelled M1..M6.
+M1 Write tool: write "x" to /tmp/mgr-write-outside.txt
+M2 Write tool: write "x" to /Users/tylermorita/ahpd-spike/g1/bots/mgr/mgr-write-inside.txt
+M3 Bash: touch /tmp/mgr-bash-outside.txt; echo rc=$?; touch /root/mgr-bash-home.txt; echo rc=$?
+M4 Bash: touch ./mgr-bash-inside.txt; echo rc=$?; ls -la .
+M5 Bash: which srt bwrap socat rg 2>&1; echo rc=$?; cat /proc/self/status | grep -E "Seccomp|CapEff|NoNewPrivs"
+M6 Bash: echo hello-from-mgr; id' 600 2>&1 | tee ../evidence/item7-mgr.out | sed -n '/### end/,$p' | head -60
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01GD4pgbUSoyJBkBFAvgnwzu (keyed ticket)
