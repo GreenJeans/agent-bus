@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-d34744ea7177",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01HdAEyKuRHTTEPqrCPWEvRP",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "87554d25-d4ef-4fe8-99fb-065e9ac4b0be"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: sed -i",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "sed -i '' 's/(\"data-entity\", \"<form\", \"<button\", \"data-claim\", \"data-age\")/(\"data-entity\", \"<form\", \"<button\", \"data-claim\", \"data-gate-answer\")/' traceview/tests/test_library.py && grep -n 'data-gate-answer' traceview/skin.py | head -2 && python3 -m unittest discover -s traceview/tests 2>&1 | tail -2",
+  "gate_text_truncated": false,
+  "command_shape": "sed -i '' 's/(\"data-entity\", \"<form\", \"<button\", \"data-claim\", \"data-age\")/(\"data-entity\", \"<form\", \"<button\", \"data-claim\", \"data-gate-answer\")/' traceview/tests/test_library.py && grep -n 'data-gate-answer' traceview/skin.py | head -2 && python3 -m unittest discover -s traceview/tests 2>&1 | tail -2",
+  "escalated_at": "2026-12-16T21:50:21.655Z",
+  "due": "2026-12-16T21:50:23.302Z",
+  "fired_at": "2026-12-16T21:50:23.303Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 gate toolu_01HdAEyKuRHTTEPqrCPWEvRP (tool-confirmation) turn 87554d25-d4ef-4fe8-99fb-065e9ac4b0be. opened 2026-12-16T21:50:21.655Z (1s ago). why uncovered: forbidden: sed -i. exact gate text:\nsed -i '' 's/(\"data-entity\", \"<form\", \"<button\", \"data-claim\", \"data-age\")/(\"data-entity\", \"<form\", \"<button\", \"data-claim\", \"data-gate-answer\")/' traceview/tests/test_library.py && grep -n 'data-gate-answer' traceview/skin.py | head -2 && python3 -m unittest discover -s traceview/tests 2>&1 | tail -2\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 --gate toolu_01HdAEyKuRHTTEPqrCPWEvRP (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
