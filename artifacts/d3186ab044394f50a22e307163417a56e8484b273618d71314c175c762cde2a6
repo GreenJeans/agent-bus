@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/da527c5a-060a-450e-83c2-2b4579c6013e",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/da527c5a-060a-450e-83c2-2b4579c6013e gate toolu_01FERLsq6CHjjDRhq1Dfa7Bw (tool-confirmation) turn dd0c513a-4745-40b3-9514-22b0ad792d72. opened 2026-12-17T07:24:51.876Z (3s ago). why uncovered: path outside workdir: ~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0110-delta. exact gate text:\ncd ~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0110-delta && cp -p ARTIFACT-METADATA-STANDARD-DRAFT-2026-12-16.md ARTIFACT-METADATA-STANDARD-DRAFT-2026-12-16.md.bak-20261216-d0110delta-fix && shasum -a 256 *.bak-20261216-d0110delta-fix\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/da527c5a-060a-450e-83c2-2b4579c6013e --gate toolu_01FERLsq6CHjjDRhq1Dfa7Bw (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-cf77e8c08a07",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T07:24:51.876Z",
+  "due": "2026-12-17T07:24:54.895Z",
+  "fired_at": "2026-12-17T07:24:54.898Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01FERLsq6CHjjDRhq1Dfa7Bw",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/da527c5a-060a-450e-83c2-2b4579c6013e",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "dd0c513a-4745-40b3-9514-22b0ad792d72"
+  },
+  "question": "Answer this uncovered gate? toolu_01FERLsq6CHjjDRhq1Dfa7Bw",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/da527c5a-060a-450e-83c2-2b4579c6013e"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/da527c5a-060a-450e-83c2-2b4579c6013e --gate toolu_01FERLsq6CHjjDRhq1Dfa7Bw"
+    }
+  ]
+}
