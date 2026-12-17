@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-d48e4cd761ad",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Knm8AQ8zKFbidZQgfAWD3A",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "87554d25-d4ef-4fe8-99fb-065e9ac4b0be"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution: unbalanced",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "mv tools/traceview-e2e/evidence/render-*.png ../evidence/ && git add -A traceview tools && git status --short && cat > ../count.sh <<'EOF'\n#!/bin/sh\n# usage: count.sh <rev|WORKTREE>  -> tests assertions (traceview/tests/*.py + tools/traceview-e2e/tests/*.ts)\nrev=$1; cd \"$(dirname \"$0\")/agent-mesh\"\nif [ \"$rev\" = WORKTREE ]; then files=$(git ls-files 'traceview/tests/*.py' 'tools/traceview-e2e/tests/*.ts'); cat_() { cat \"$1\"; }\nelse files=$(git ls-tree -r --name-only \"$rev\" -- traceview/tests tools/traceview-e2e/tests | grep -E '\\.(py|ts)$'); cat_() { git show \"$rev:$1\"; }; fi\nt=0; a=0\nfor f in $files; do\n  case $f in\n    *.py) n=$(cat_ $f | grep -cE '^\\s*def test'); m=$(cat_ $f | grep -cE '\\bassert');;\n    *.ts) n=$(cat_ $f | grep -cE '^\\s*test\\('); m=$(cat_ $f | grep -cE '\\bexpect\\(');;\n  esac\n  t=$((t+n)); a=$((a+m))\ndone\necho \"$rev tests=$t assertions=$a\"\nEOF\nchmod +x ../count.sh; for r in c5476d2 e313a17 40cc7f9 WORKTREE; do ../count.sh $r; done",
+  "gate_text_truncated": false,
+  "command_shape": "mv tools/traceview-e2e/evidence/render-*.png ../evidence/ && git add -A traceview tools && git status --short && cat > ../count.sh <<'EOF'\n#!/bin/sh\n# usage: count.sh <rev|WORKTREE>  -> tests assertions (traceview/tests/*.py + tools/traceview-e2e/tests/*.ts)\nrev=$1; cd \"$(dirname \"$0\")/agent-mesh\"\nif [ \"$rev\" = WORKTREE ]; then files=$(git ls-files 'traceview/tests/*.py' 'tools/traceview-e2e/tests/*.ts'); cat_() { cat \"$1\"; }\nelse files=$(git ls-tree -r --name-only \"$rev\" -- traceview/tests tools/traceview-e2e/tests | grep -E '\\.(py|ts)$'); cat_() { git show \"$rev:$1\"; }; fi\nt=0; a=0\nfor f in $files; do\n  case $f in\n    *.py) n=$(cat_ $f | grep -cE '^\\s*def test'); m=$(cat_ $f | grep -cE '\\bassert');;\n    *.ts) n=$(cat_ $f | grep -cE '^\\s*test\\('); m=$(cat_ $f | grep -cE '\\bexpect\\(');;\n  esac\n  t=$((t+n)); a=$((a+m))\ndone\necho \"$rev tests=$t assertions=$a\"\nEOF\nchmod +x ../count.sh; for r in c5476d2 e313a17 40cc7f9 WORKTREE; do ../count.sh $r; done",
+  "escalated_at": "2026-12-16T22:04:51.179Z",
+  "due": "2026-12-16T22:04:53.362Z",
+  "fired_at": "2026-12-16T22:04:53.364Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 gate toolu_01Knm8AQ8zKFbidZQgfAWD3A (tool-confirmation) turn 87554d25-d4ef-4fe8-99fb-065e9ac4b0be. opened 2026-12-16T22:04:51.179Z (2s ago). why uncovered: command substitution: unbalanced. exact gate text:\nmv tools/traceview-e2e/evidence/render-*.png ../evidence/ && git add -A traceview tools && git status --short && cat > ../count.sh <<'EOF'\n#!/bin/sh\n# usage: count.sh <rev|WORKTREE>  -> tests assertions (traceview/tests/*.py + tools/traceview-e2e/tests/*.ts)\nrev=$1; cd \"$(dirname \"$0\")/agent-mesh\"\nif [ \"$rev\" = WORKTREE ]; then files=$(git ls-files 'traceview/tests/*.py' 'tools/traceview-e2e/tests/*.ts'); cat_() { cat \"$1\"; }\nelse files=$(git ls-tree -r --name-only \"$rev\" -- traceview/tests tools/traceview-e2e/tests | grep -E '\\.(py|ts)$'); cat_() { git show \"$rev:$1\"; }; fi\nt=0; a=0\nfor f in $files; do\n  case $f in\n    *.py) n=$(cat_ $f | grep -cE '^\\s*def test'); m=$(cat_ $f | grep -cE '\\bassert');;\n    *.ts) n=$(cat_ $f | grep -cE '^\\s*test\\('); m=$(cat_ $f | grep -cE '\\bexpect\\(');;\n  esac\n  t=$((t+n)); a=$((a+m))\ndone\necho \"$rev tests=$t assertions=$a\"\nEOF\nchmod +x ../count.sh; for r in c5476d2 e313a17 40cc7f9 WORKTREE; do ../count.sh $r; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 --gate toolu_01Knm8AQ8zKFbidZQgfAWD3A (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}

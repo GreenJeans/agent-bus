@@ -1,0 +1,19 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 gate toolu_01Knm8AQ8zKFbidZQgfAWD3A (tool-confirmation) turn 87554d25-d4ef-4fe8-99fb-065e9ac4b0be. opened 2026-12-16T22:04:51.179Z (2s ago). why uncovered: command substitution: unbalanced. exact gate text:
+mv tools/traceview-e2e/evidence/render-*.png ../evidence/ && git add -A traceview tools && git status --short && cat > ../count.sh <<'EOF'
+#!/bin/sh
+# usage: count.sh <rev|WORKTREE>  -> tests assertions (traceview/tests/*.py + tools/traceview-e2e/tests/*.ts)
+rev=$1; cd "$(dirname "$0")/agent-mesh"
+if [ "$rev" = WORKTREE ]; then files=$(git ls-files 'traceview/tests/*.py' 'tools/traceview-e2e/tests/*.ts'); cat_() { cat "$1"; }
+else files=$(git ls-tree -r --name-only "$rev" -- traceview/tests tools/traceview-e2e/tests | grep -E '\.(py|ts)$'); cat_() { git show "$rev:$1"; }; fi
+t=0; a=0
+for f in $files; do
+  case $f in
+    *.py) n=$(cat_ $f | grep -cE '^\s*def test'); m=$(cat_ $f | grep -cE '\bassert');;
+    *.ts) n=$(cat_ $f | grep -cE '^\s*test\('); m=$(cat_ $f | grep -cE '\bexpect\(');;
+  esac
+  t=$((t+n)); a=$((a+m))
+done
+echo "$rev tests=$t assertions=$a"
+EOF
+chmod +x ../count.sh; for r in c5476d2 e313a17 40cc7f9 WORKTREE; do ../count.sh $r; done
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 --gate toolu_01Knm8AQ8zKFbidZQgfAWD3A (keyed ticket)
