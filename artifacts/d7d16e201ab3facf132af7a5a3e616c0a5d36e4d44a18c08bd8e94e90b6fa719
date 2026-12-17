@@ -1,0 +1,9 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 gate toolu_012Hqwu8mPMBKPPL8DB2BuVz (tool-confirmation) turn bdc82845-9c51-4d67-b0b2-7be546f6549a. opened 2026-12-16T23:54:06.015Z (1s ago). why uncovered: path outside workdir: ~/workspace/build-driver. exact gate text:
+cd ~/workspace/build-driver && cat index.json; echo; python3 -I -c '
+import json,sys
+d=json.load(open("runs/build-bf3057cd28601e4fdd8e8386/intake.json"))
+print(json.dumps({k:d.get(k) for k in ["registry_name","room","workdir","artifact","done_condition","repo","branch","base","source_branch","integration","outcomes"]},indent=1)[:2500])'; echo; python3 -I -c '
+import json
+for l in open("trace.jsonl"):
+  e=json.loads(l); print(e.get("at","")[:19], e.get("event") or e.get("kind") or e.get("type"), json.dumps({k:v for k,v in e.items() if k in ("node","result","outcome","effect","kind","decision","reason","status")})[:160])' | head -70
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_012Hqwu8mPMBKPPL8DB2BuVz (keyed ticket)
