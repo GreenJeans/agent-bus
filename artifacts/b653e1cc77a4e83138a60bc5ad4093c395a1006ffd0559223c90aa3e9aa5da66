@@ -1,0 +1,76 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 gate toolu_01GBFhiD1ADidhdmx4ggHcRH (tool-confirmation) turn de3ee790-1ea3-4380-82ed-bad6ff801033. opened 2026-12-17T15:34:18.464Z (4s ago). why uncovered: command substitution. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/room-budget2 && cat >> DONE-ROOM-BUDGET.md <<'EOF'
+
+---
+
+## Post-DONE amendment 2: machine-stamped stats (ruling #407)
+
+- **Ruling.** Tyler, decision #407 (main chat 2026-12-17 05:33 PT): the room-budget stats use **machine-stamped turns only**. Hand-stamped landings measure coordinator latency, not seat turn time. This settles the headline caveat at the top of this file. The original body above is left as written; it describes the unfiltered build at `4d687b0`.
+
+### Filter implementation
+
+The change is in `src/room-budget.ts`, commit `98d9bdb`.
+
+- **The rule.** A completed turn is a sample only when **both** its `dispatched_at` and `landed_at` stamps came from machinery. This is keyed on the stamp's named source (convene-timing `STAMP_SOURCES`), not guessed from durations.
+  - Machine dispatch sources:
+    - `instantiatorDispatch`
+    - `legacyManifestDispatch`
+    - `watcherDispatched`
+  - Machine landed sources:
+    - `instantiatorLanded`
+    - `legacyTurnsAt`
+    - `watcherLanded`
+  - Anything else is excluded, including `room-cli turn` stamps made by hand without `--by` and a turn with a machine dispatch but a hand landing. Excluded turns are counted.
+- **Budget block.**
+  - `basis.stamp_filter: "machine-only"`.
+  - `basis.excluded_hand_stamped: <count>`.
+  - `n`, `median_s` and `p90_s` describe the machine population only.
+- **Choices named:**
+  - **Pre-timing rows count as machine.** proving-01 and rubric-01 contribute 9 opening turns. Both of their stamps were written by the instantiator (the manifest's `dispatchedAt` and the wake-filed `turns[].at`). That is why n is 17 here and not the 8 in `evidence/stats-breakdown.txt`, which listed timing-block rooms only. It is also why p90 is a little below the coordinator's estimate of ~83.6 s.
+  - **Watcher-stamped turns count as machine.** At step3-01's convening there were none; by the 09:24Z snapshot there are 4, all from w0290.
+  - **All-hand-stamped history** follows the existing empty-history rule: n=0, `mark: "low-n"`, `median_s`/`p90_s`/`budget_s`/`deadline` null, and a `note` naming how many hand-stamped turns were excluded.
+  - **Fewer than 5 machine samples:** the stats are used and marked `low-n`, as before. n counts machine samples only.
+- **Tests.** RB-7 is new:
+  - A mixed record samples only its instantiator and watcher rows. On [70, 80, 90, 100, 110] that gives median 90 and p90 106; its 3 hand rows plus 1 half-hand row are excluded and counted (4).
+  - An all-hand root gives n 0, low-n, budget null.
+  - Two machine rows beside hand rows give low-n with the stats used.
+  - The RB-1..RB-6 fixtures now carry instantiator sources explicitly.
+- **README.** `rooms/README.md` budget section is updated.
+
+### Worked example, filtered: room-20261216-step3-01 on the staged copy
+
+- **Read-only.** The sha256 of every staged file was identical before and after.
+
+**Primary, `--as-of convened`.** Verbatim from `evidence/filtered-step3-01-budget-as-of-convened.json`:
+
+```
+node dist/room-cli.js budget --records-root /Users/tylermorita/ahpd-spike/work/room-budget2/evidence/convene-records --corr room-20261216-step3-01 --turns 5 --as-of convened
+n          17
+median_s   76.423
+p90_s      79.915
+turns      5
+budget_s   1399.15
+deadline   2026-12-17T04:20:20.568Z
+mark       null   (convened_at 2026-12-17T03:57:01.418Z; basis: 6 rooms, as_of 2026-12-17T03:57:01.418Z, stamp_filter machine-only, excluded_hand_stamped 13)
+```
+
+- That is 5 × (79.915 + 60) × 2 = 1399.15 s ≈ **23 min 19 s**, against about 16 h unfiltered.
+
+**Comparison, `--as-of 2026-12-17T09:24:00.000Z`** (the snapshot time). Verbatim from `evidence/filtered-step3-01-budget-as-of-snapshot.json`:
+
+```
+n 36 · median_s 76.749 · p90_s 99.348 · turns 5 · budget_s 1593.48 · deadline 2026-12-17T04:23:34.898Z · mark null (basis: 9 rooms, stamp_filter machine-only, excluded_hand_stamped 18)
+```
+
+### Head, suites and push
+
+- **New head.** `build/room-budget` is at `98d9bdbf0fe6e538a4c3a936247407412dcde97d`: `fdb539b` → `4d687b0` (build) → `443335f` (sibling manifest) → `98d9bdb` (machine-only filter).
+- **Suites at `98d9bdb`.**
+  - Room suites (instantiator, advance, timing, budget): **42 tests, 42 pass, 0 fail**.
+  - Full `npm test`: **2596 tests, 2593 pass, 0 fail, 3 skipped**.
+  - `npm run lint` (eslint src) is clean.
+- **Push.** Authorized by ruling #407. Pushed `build/room-budget` to `github` (GreenJeans/agent-mesh) with the deploy key. The ls-remote line is below.
+- **Not done by me:** merge to main and the watcher update are the coordinator's next step.
+EOF
+cd agent-mesh && GIT_SSH_COMMAND="ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes" git push github build/room-budget 2>&1 | tail -3; GIT_SSH_COMMAND="ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes" git ls-remote github refs/heads/build/room-budget
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_01GBFhiD1ADidhdmx4ggHcRH (keyed ticket)
