@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-dc902e30c3f8",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01GWavVsxqNsznWJhMcsKQJn",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: sed -i",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/b1b-follow/cli && sed -n 85,95p src/flags.ts && sed -i '' 's|    values: \\[...HOST, \"--policy\", \"--max-cycles\"\\], bools: \\[\"--dry-run\", \"--json\"\\],|    values: [...HOST, \"--policy\", \"--max-cycles\"], bools: [\"--dry-run\", \"--follow\", \"--json\"],|; s#attend (--tunnel <id> | --url <ws(s)://host:port> \\[--token-file <path>\\]) \\[--policy <path>\\] \\[--dry-run\\]#attend (--tunnel <id> | --url <ws(s)://host:port> [--token-file <path>]) [--policy <path>] [--follow] [--dry-run]#' src/flags.ts && sed -n 89,93p src/flags.ts; grep -rn \"attend (--tunnel\" README.md docs/*.md test/*.ts | head",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/b1b-follow/cli && sed -n 85,95p src/flags.ts && sed -i '' 's|    values: \\[...HOST, \"--policy\", \"--max-cycles\"\\], bools: \\[\"--dry-run\", \"--json\"\\],|    values: [...HOST, \"--policy\", \"--max-cycles\"], bools: [\"--dry-run\", \"--follow\", \"--json\"],|; s#attend (--tunnel <id> | --url <ws(s)://host:port> \\[--token-file <path>\\]) \\[--policy <path>\\] \\[--dry-run\\]#attend (--tunnel <id> | --url <ws(s)://host:port> [--token-file <path>]) [--policy <path>] [--follow] [--dry-run]#' src/flags.ts && sed -n 89,93p src/flags.ts; grep -rn \"attend (--tunnel\" README.md docs/*.md test/*.ts | head",
+  "escalated_at": "2026-12-17T09:05:16.169Z",
+  "due": "2026-12-17T09:05:18.136Z",
+  "fired_at": "2026-12-17T09:05:18.137Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 gate toolu_01GWavVsxqNsznWJhMcsKQJn (tool-confirmation) turn f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4. opened 2026-12-17T09:05:16.169Z (1s ago). why uncovered: forbidden: sed -i. exact gate text:\ncd ~/ahpd-spike/work/b1b-follow/cli && sed -n 85,95p src/flags.ts && sed -i '' 's|    values: \\[...HOST, \"--policy\", \"--max-cycles\"\\], bools: \\[\"--dry-run\", \"--json\"\\],|    values: [...HOST, \"--policy\", \"--max-cycles\"], bools: [\"--dry-run\", \"--follow\", \"--json\"],|; s#attend (--tunnel <id> | --url <ws(s)://host:port> \\[--token-file <path>\\]) \\[--policy <path>\\] \\[--dry-run\\]#attend (--tunnel <id> | --url <ws(s)://host:port> [--token-file <path>]) [--policy <path>] [--follow] [--dry-run]#' src/flags.ts && sed -n 89,93p src/flags.ts; grep -rn \"attend (--tunnel\" README.md docs/*.md test/*.ts | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 --gate toolu_01GWavVsxqNsznWJhMcsKQJn (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
