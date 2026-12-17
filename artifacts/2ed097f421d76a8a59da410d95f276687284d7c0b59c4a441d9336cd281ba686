@@ -1,0 +1,21 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 gate toolu_01JtM3nBWVyZQCUXjmwwfKLP (tool-confirmation) turn 7ba0f533-dcb2-4682-bc16-edb7650eab65. opened 2026-12-17T12:21:54.877Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:
+W=/Users/tylermorita/ahpd-spike/work/s0-replay; cd $W
+R=/Users/tylermorita/ahpd-spike/work/convene-records
+(cd $R && find room-20261216-obsleg-01 room-20261216-rubric-01 -type f -not -path '*/.git/*' -print0 | sort -z | xargs -0 shasum -a 256) > evidence/records-after.sha256
+cmp evidence/records-before.sha256 evidence/records-after.sha256 && echo HASH-IDENTICAL
+(cd $R/room-20261216-obsleg-01/packets && git status --porcelain | wc -l; git rev-parse HEAD)
+python3 - <<'E'
+import json
+W='/Users/tylermorita/ahpd-spike/work/s0-replay/scratch'
+for n in ['obsleg','rubric']:
+    print('=====',n)
+    for l in open(f'{W}/recv-{n}/feed.jsonl'):
+        e=json.loads(l)
+        print(e['at'],e['group'],e['kind'],e.get('seat'),(e.get('payload') or {}).get('turn_id'), e['source'].get('path','').split('convene-records/')[-1][-45:])
+E
+python3 -c "
+import json;d=json.load(open('$R/room-20261216-obsleg-01/convene-record.json'))
+print(d['roster_events'],[ (t['turn_id'],t['round'],t['dispatched_at'],t['started_at'],t['landed_at']) for t in d['timing']['turns']]);print([k for k in d['timing'] if k!='turns'])
+print([(t['seat'],t['at'],t['outcome']) for t in d['turns']])"
+cat scratch/state-obsleg-run1/liveness.json | head -80
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 --gate toolu_01JtM3nBWVyZQCUXjmwwfKLP (keyed ticket)
