@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-e0e59d17da37",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "turnId": "4d904275-50d8-4db5-bc31-8b1ce580ca73",
+    "gateId": "toolu_01TcqfJH4xg5T4yMbfbrcQ19",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/room-budget2 && export PATH=/opt/homebrew/bin:$PATH; S=$PWD/evidence/convene-records; C=room-20261216-step3-01; B=agent-mesh/mcp-servers/agent-mesh/dist/room-cli.js; find $S -type f -exec shasum -a 256 {} + | sort > /tmp/staged-before.txt; node $B budget --records-root $S --corr $C --turns 5 --as-of convened > evidence/staged-step3-01-budget-as-of-convened.json; echo rc=$?; node $B budget --records-root $S --corr $C --turns 5 --as-of 2026-12-17T09:24:00.000Z",
+  "escalated_at": "2026-12-17T13:33:37.685Z",
+  "due": "2026-12-17T13:38:37.685Z",
+  "fired_at": "2026-12-17T13:38:37.687Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01TcqfJH4xg5T4yMbfbrcQ19 (tool-confirmation) on ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 turn 4d904275-50d8-4db5-bc31-8b1ce580ca73. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-e0e59d17da37 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/room-budget2 && export PATH=/opt/homebrew/bin:$PATH; S=$PWD/evidence/convene-records; C=room-20261216-step3-01; B=agent-mesh/mcp-servers/agent-mesh/dist/room-cli.",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
