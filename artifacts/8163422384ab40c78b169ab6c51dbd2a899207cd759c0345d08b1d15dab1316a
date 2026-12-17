@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-4990d0bc30c9",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+    "turnId": "87554d25-d4ef-4fe8-99fb-065e9ac4b0be",
+    "gateId": "toolu_01F2bQUdbkL8HxXkpYroYsPy",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv15/agent-mesh/tools/traceview-e2e && mkdir -p ../../../evidence && npx playwright test > ../../../evidence/playwright.log 2>&1; echo exit $?; tail -15 ../../../evidence/playwright.log; cat evidence/console-errors.json",
+  "escalated_at": "2026-12-16T21:56:41.774Z",
+  "due": "2026-12-16T21:56:41.774Z",
+  "fired_at": "2026-12-16T21:56:41.890Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01F2bQUdbkL8HxXkpYroYsPy (tool-confirmation) on ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 turn 87554d25-d4ef-4fe8-99fb-065e9ac4b0be. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-4990d0bc30c9 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv15/agent-mesh/tools/traceview-e2e && mkdir -p ../../../evidence && npx playwright test > ../../../evidence/playw",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
