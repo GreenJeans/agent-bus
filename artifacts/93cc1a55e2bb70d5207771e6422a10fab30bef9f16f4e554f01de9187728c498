@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_011sRndvuJ8xeLvGGS6NA778 (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T23:38:52.474Z (1s ago). why uncovered: command not in envelope: import. exact gate text:\npython3 - <<'EOF'\nimport json, collections\np='traceview/config.example.json'\nd=json.load(open(p), object_pairs_hook=collections.OrderedDict)\nout=collections.OrderedDict()\nfor k,v in d.items():\n    out[k]=v\n    if k=='hosts':\n        out['sync']={\"stamp\": \"/path/to/sync-stamp.json\", \"expected_interval_s\": 900,\n                     \"_note\": \"F-TV-22: transport freshness. The sync job writes a sync-stamp/1 JSON {kind, last_success_at, last_attempt_at, last_error} after each attempt. Without it, transport freshness is not on record.\"}\n        out['agents_motion_window_s']=7200\n        out['function_classes']=[\"coordinator\",\"verification\",\"librarian\"]\njson.dump(out, open(p,'w'), indent=1, ensure_ascii=False); open(p,'a').write(\"\\n\")\nEOF\ngit diff --stat traceview/config.example.json; grep -rn 'config.example' traceview/tests/*.py | head -3\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_011sRndvuJ8xeLvGGS6NA778 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-5e582643eff1",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T23:38:52.474Z",
+  "due": "2026-12-16T23:38:53.851Z",
+  "fired_at": "2026-12-16T23:38:53.854Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_011sRndvuJ8xeLvGGS6NA778",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2"
+  },
+  "question": "Answer this uncovered gate? toolu_011sRndvuJ8xeLvGGS6NA778",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_011sRndvuJ8xeLvGGS6NA778"
+    }
+  ]
+}
