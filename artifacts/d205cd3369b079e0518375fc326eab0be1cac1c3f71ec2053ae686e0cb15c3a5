@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-9d62afd0d79c",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01USQU89wSy6X6NmHEVnG8D4",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0a807307-fb37-4593-b505-6c3265e2e63c"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution: empty",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\np='traceview/skin.py'; s=open(p).read()\nold='''        for n in s.get(\"notes\") or []:\n            notes.append(\"source %s: %s\" % (s[\"name\"], n))\n    if notes:\n        out.append('<section data-section=\"sources\" aria-labelledby=\"h-sources\"><h2 id=\"h-sources\">Sources</h2>'\n                   '<ul class=\"notes\">%s</ul></section>' % \"\".join(\"<li>%s</li>\" % _h(n) for n in notes))\n'''\nnew='''        for n in s.get(\"notes\") or []:\n            notes.append(\"source %s: %s\" % (s[\"name\"], n))\n    items = [\"<li>%s</li>\" % _h(n) for n in notes] + _archive_lines(doc.get(\"sources\") or [])\n    if items:\n        out.append('<section data-section=\"sources\" aria-labelledby=\"h-sources\"><h2 id=\"h-sources\">Sources</h2>'\n                   '<ul class=\"notes\">%s</ul></section>' % \"\".join(items))\n'''\nassert old in s\ns=s.replace(old,new,1)\nanchor='''def _coverage_block(items):'''\nadd='''def _archive_lines(sources):\n    \"\"\"F-TV-25: records a source says are retired roll up into ONE line per\n    source and file, with the count; the names sit folded behind it. They\n    are never one live source line each. Keyed on the source's ``archived``\n    entries, which the collector fills from the record's own state.\"\"\"\n    out = []\n    for s in sources:\n        by_file = {}\n        for a in s.get(\"archived\") or []:\n            if isinstance(a, dict) and a.get(\"entity\"):\n                by_file.setdefault(a.get(\"file\") or \"?\", []).append(str(a[\"entity\"]))\n        for f, names in sorted(by_file.items()):\n            kind = \"seat\" if s.get(\"name\") == \"seat_host\" else \"record\"\n            out.append('<li data-source-archive=\"%s\" data-archived-count=\"%d\">source %s: '\n                       '<span data-count>%d</span> archived %s%s in %s, retired by the registry: not live, '\n                       'not listed<details data-archived><summary>names</summary>%s</details></li>' % (\n                           _h(s.get(\"name\")), len(names), _h(s.get(\"name\")), len(names), kind,\n                           \"\" if len(names) == 1 else \"s\", _h(f), _h(\", \".join(names))))\n    return out\n\n\n'''\ns=s.replace(anchor, add+anchor,1)\nopen(p,'w').write(s)\nEOF\n",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\np='traceview/skin.py'; s=open(p).read()\nold='''        for n in s.get(\"notes\") or []:\n            notes.append(\"source %s: %s\" % (s[\"name\"], n))\n    if notes:\n        out.append('<section data-section=\"sources\" aria-labelledby=\"h-sources\"><h2 id=\"h-sources\">Sources</h2>'\n                   '<ul class=\"notes\">%s</ul></section>' % \"\".join(\"<li>%s</li>\" % _h(n) for n in notes))\n'''\nnew='''        for n in s.get(\"notes\") or []:\n            notes.append(\"source %s: %s\" % (s[\"name\"], n))\n    items = [\"<li>%s</li>\" % _h(n) for n in notes] + _archive_lines(doc.get(\"sources\") or [])\n    if items:\n        out.append('<section data-section=\"sources\" aria-labelledby=\"h-sources\"><h2 id=\"h-sources\">Sources</h2>'\n                   '<ul class=\"notes\">%s</ul></section>' % \"\".join(items))\n'''\nassert old in s\ns=s.replace(old,new,1)\nanchor='''def _coverage_block(items):'''\nadd='''def _archive_lines(sources):\n    \"\"\"F-TV-25: records a source says are retired roll up into ONE line per\n    source and file, with the count; the names sit folded behind it. They\n    are never one live source line each. Keyed on the source's ``archived``\n    entries, which the collector fills from the record's own state.\"\"\"\n    out = []\n    for s in sources:\n        by_file = {}\n        for a in s.get(\"archived\") or []:\n            if isinstance(a, dict) and a.get(\"entity\"):\n                by_file.setdefault(a.get(\"file\") or \"?\", []).append(str(a[\"entity\"]))\n        for f, names in sorted(by_file.items()):\n            kind = \"seat\" if s.get(\"name\") == \"seat_host\" else \"record\"\n            out.append('<li data-source-archive=\"%s\" data-archived-count=\"%d\">source %s: '\n                       '<span data-count>%d</span> archived %s%s in %s, retired by the registry: not live, '\n                       'not listed<details data-archived><summary>names</summary>%s</details></li>' % (\n                           _h(s.get(\"name\")), len(names), _h(s.get(\"name\")), len(names), kind,\n                           \"\" if len(names) == 1 else \"s\", _h(f), _h(\", \".join(names))))\n    return out\n\n\n'''\ns=s.replace(anchor, add+anchor,1)\nopen(p,'w').write(s)\nEOF\n",
+  "escalated_at": "2026-12-17T05:47:08.160Z",
+  "due": "2026-12-17T05:47:09.979Z",
+  "fired_at": "2026-12-17T05:47:09.980Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 gate toolu_01USQU89wSy6X6NmHEVnG8D4 (tool-confirmation) turn 0a807307-fb37-4593-b505-6c3265e2e63c. opened 2026-12-17T05:47:08.160Z (1s ago). why uncovered: command substitution: empty. exact gate text:\npython3 - <<'EOF'\np='traceview/skin.py'; s=open(p).read()\nold='''        for n in s.get(\"notes\") or []:\n            notes.append(\"source %s: %s\" % (s[\"name\"], n))\n    if notes:\n        out.append('<section data-section=\"sources\" aria-labelledby=\"h-sources\"><h2 id=\"h-sources\">Sources</h2>'\n                   '<ul class=\"notes\">%s</ul></section>' % \"\".join(\"<li>%s</li>\" % _h(n) for n in notes))\n'''\nnew='''        for n in s.get(\"notes\") or []:\n            notes.append(\"source %s: %s\" % (s[\"name\"], n))\n    items = [\"<li>%s</li>\" % _h(n) for n in notes] + _archive_lines(doc.get(\"sources\") or [])\n    if items:\n        out.append('<section data-section=\"sources\" aria-labelledby=\"h-sources\"><h2 id=\"h-sources\">Sources</h2>'\n                   '<ul class=\"notes\">%s</ul></section>' % \"\".join(items))\n'''\nassert old in s\ns=s.replace(old,new,1)\nanchor='''def _coverage_block(items):'''\nadd='''def _archive_lines(sources):\n    \"\"\"F-TV-25: records a source says are retired roll up into ONE line per\n    source and file, with the count; the names sit folded behind it. They\n    are never one live source line each. Keyed on the source's ``archived``\n    entries, which the collector fills from the record's own state.\"\"\"\n    out = []\n    for s in sources:\n        by_file = {}\n        for a in s.get(\"archived\") or []:\n            if isinstance(a, dict) and a.get(\"entity\"):\n                by_file.setdefault(a.get(\"file\") or \"?\", []).append(str(a[\"entity\"]))\n        for f, names in sorted(by_file.items()):\n            kind = \"seat\" if s.get(\"name\") == \"seat_host\" else \"record\"\n            out.append('<li data-source-archive=\"%s\" data-archived-count=\"%d\">source %s: '\n                       '<span data-count>%d</span> archived %s%s in %s, retired by the registry: not live, '\n                       'not listed<details data-archived><summary>names</summary>%s</details></li>' % (\n                           _h(s.get(\"name\")), len(names), _h(s.get(\"name\")), len(names), kind,\n                           \"\" if len(names) == 1 else \"s\", _h(f), _h(\", \".join(names))))\n    return out\n\n\n'''\ns=s.replace(anchor, add+anchor,1)\nopen(p,'w').write(s)\nEOF\n\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 --gate toolu_01USQU89wSy6X6NmHEVnG8D4 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01USQU89wSy6X6NmHEVnG8D4",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 --gate toolu_01USQU89wSy6X6NmHEVnG8D4"
+    }
+  ]
+}
