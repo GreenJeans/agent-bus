@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-b9d383545b9e",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Snyq8EewFwLPkXZP2GB8GQ",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "87554d25-d4ef-4fe8-99fb-065e9ac4b0be"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: names()",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "names() { if [ $1 = W ]; then for f in $(git ls-files 'traceview/tests/*.py' 'tools/traceview-e2e/tests/*.ts'); do grep -E \"^\\s*def test|^\\s*test\\(\" $f | sed \"s|^|$f: |;s/  */ /g\"; done; else for f in $(git ls-tree -r --name-only $1 -- traceview/tests tools/traceview-e2e/tests | grep -E '\\.(py|ts)$'); do git show $1:$f | grep -E \"^\\s*def test|^\\s*test\\(\" | sed \"s|^|$f: |;s/  */ /g\"; done; fi | sort; }; names W > /tmp/w; for r in e313a17 40cc7f9; do names $r > /tmp/$r; echo \"$r missing in merged: $(comm -23 /tmp/$r /tmp/w | wc -l)\"; done; comm -13 <(sort -u /tmp/e313a17 /tmp/40cc7f9) /tmp/w; python3 -m unittest discover -s traceview/tests 2>&1 | tail -1",
+  "gate_text_truncated": false,
+  "command_shape": "names() { if [ $1 = W ]; then for f in $(git ls-files 'traceview/tests/*.py' 'tools/traceview-e2e/tests/*.ts'); do grep -E \"^\\s*def test|^\\s*test\\(\" $f | sed \"s|^|$f: |;s/  */ /g\"; done; else for f in $(git ls-tree -r --name-only $1 -- traceview/tests tools/traceview-e2e/tests | grep -E '\\.(py|ts)$'); do git show $1:$f | grep -E \"^\\s*def test|^\\s*test\\(\" | sed \"s|^|$f: |;s/  */ /g\"; done; fi | sort; }; names W > /tmp/w; for r in e313a17 40cc7f9; do names $r > /tmp/$r; echo \"$r missing in merged: $(comm -23 /tmp/$r /tmp/w | wc -l)\"; done; comm -13 <(sort -u /tmp/e313a17 /tmp/40cc7f9) /tmp/w; python3 -m unittest discover -s traceview/tests 2>&1 | tail -1",
+  "escalated_at": "2026-12-16T22:06:58.255Z",
+  "due": "2026-12-16T22:07:01.638Z",
+  "fired_at": "2026-12-16T22:07:01.640Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 gate toolu_01Snyq8EewFwLPkXZP2GB8GQ (tool-confirmation) turn 87554d25-d4ef-4fe8-99fb-065e9ac4b0be. opened 2026-12-16T22:06:58.255Z (3s ago). why uncovered: command not in envelope: names(). exact gate text:\nnames() { if [ $1 = W ]; then for f in $(git ls-files 'traceview/tests/*.py' 'tools/traceview-e2e/tests/*.ts'); do grep -E \"^\\s*def test|^\\s*test\\(\" $f | sed \"s|^|$f: |;s/  */ /g\"; done; else for f in $(git ls-tree -r --name-only $1 -- traceview/tests tools/traceview-e2e/tests | grep -E '\\.(py|ts)$'); do git show $1:$f | grep -E \"^\\s*def test|^\\s*test\\(\" | sed \"s|^|$f: |;s/  */ /g\"; done; fi | sort; }; names W > /tmp/w; for r in e313a17 40cc7f9; do names $r > /tmp/$r; echo \"$r missing in merged: $(comm -23 /tmp/$r /tmp/w | wc -l)\"; done; comm -13 <(sort -u /tmp/e313a17 /tmp/40cc7f9) /tmp/w; python3 -m unittest discover -s traceview/tests 2>&1 | tail -1\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 --gate toolu_01Snyq8EewFwLPkXZP2GB8GQ (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
