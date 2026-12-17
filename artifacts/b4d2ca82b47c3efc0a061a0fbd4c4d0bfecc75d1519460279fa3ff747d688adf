@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-c7898f8051ab",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01U7VUnGb4bJgX3msonz4qBL",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "aa3a25b7-8e8c-404e-a5ee-8cbe0991e026"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: which",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/queue-impl/panels/queue && python3 -B queue-reconcile.py render > REGISTER.md && python3 -B test_queue_reconcile.py 2>&1 | tail -2 && python3 -B queue-reconcile.py sweep --out ../../scratch/first-run.md > /dev/null; echo \"exit=$?\"; cat ../../scratch/first-run.md; tail -12 REGISTER.md; ls -la; which python3",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/queue-impl/panels/queue && python3 -B queue-reconcile.py render > REGISTER.md && python3 -B test_queue_reconcile.py 2>&1 | tail -2 && python3 -B queue-reconcile.py sweep --out ../../scratch/first-run.md > /dev/null; echo \"exit=$?\"; cat ../../scratch/first-run.md; tail -12 REGISTER.md; ls -la; which python3",
+  "escalated_at": "2026-12-17T06:10:39.345Z",
+  "due": "2026-12-17T06:10:40.675Z",
+  "fired_at": "2026-12-17T06:10:40.679Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a gate toolu_01U7VUnGb4bJgX3msonz4qBL (tool-confirmation) turn aa3a25b7-8e8c-404e-a5ee-8cbe0991e026. opened 2026-12-17T06:10:39.345Z (1s ago). why uncovered: command not in envelope: which. exact gate text:\ncd ~/ahpd-spike/work/queue-impl/panels/queue && python3 -B queue-reconcile.py render > REGISTER.md && python3 -B test_queue_reconcile.py 2>&1 | tail -2 && python3 -B queue-reconcile.py sweep --out ../../scratch/first-run.md > /dev/null; echo \"exit=$?\"; cat ../../scratch/first-run.md; tail -12 REGISTER.md; ls -la; which python3\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a --gate toolu_01U7VUnGb4bJgX3msonz4qBL (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01U7VUnGb4bJgX3msonz4qBL",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a --gate toolu_01U7VUnGb4bJgX3msonz4qBL"
+    }
+  ]
+}
