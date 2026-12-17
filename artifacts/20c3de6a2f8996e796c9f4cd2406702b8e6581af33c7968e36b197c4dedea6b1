@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-0b870ca79810",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_0157tsYjqAPwpB1fAUSCNxox",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "5a2259a5-6653-4bed-a7dd-9e0083b25b49"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "git subcommand not in envelope: checkout",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "git diff --stat c5476d2 github/main -- mcp-servers/ README.md reference/ | tail -5; git checkout -q main && git status -sb | head -1 && git merge --no-ff 7c88d5eb714e6ce4a6c5bc03d0692c0996639631 -m \"Merge branch 'build/turn-timing' (panel turn-throughput instrumentation) onto main\n\nAdditive convene-record/0 timing block, room-cli turn/timing verbs,\nCT-1..CT-5. No conflicts; main-side and branch-side changes are disjoint.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" 2>&1 | tail -3; git log -1 --format='%H %P'",
+  "gate_text_truncated": false,
+  "command_shape": "git diff --stat c5476d2 github/main -- mcp-servers/ README.md reference/ | tail -5; git checkout -q main && git status -sb | head -1 && git merge --no-ff 7c88d5eb714e6ce4a6c5bc03d0692c0996639631 -m \"Merge branch 'build/turn-timing' (panel turn-throughput instrumentation) onto main\n\nAdditive convene-record/0 timing block, room-cli turn/timing verbs,\nCT-1..CT-5. No conflicts; main-side and branch-side changes are disjoint.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" 2>&1 | tail -3; git log -1 --format='%H %P'",
+  "escalated_at": "2026-12-16T22:22:30.522Z",
+  "due": "2026-12-16T22:22:32.314Z",
+  "fired_at": "2026-12-16T22:22:32.315Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253 gate toolu_0157tsYjqAPwpB1fAUSCNxox (tool-confirmation) turn 5a2259a5-6653-4bed-a7dd-9e0083b25b49. opened 2026-12-16T22:22:30.522Z (1s ago). why uncovered: git subcommand not in envelope: checkout. exact gate text:\ngit diff --stat c5476d2 github/main -- mcp-servers/ README.md reference/ | tail -5; git checkout -q main && git status -sb | head -1 && git merge --no-ff 7c88d5eb714e6ce4a6c5bc03d0692c0996639631 -m \"Merge branch 'build/turn-timing' (panel turn-throughput instrumentation) onto main\n\nAdditive convene-record/0 timing block, room-cli turn/timing verbs,\nCT-1..CT-5. No conflicts; main-side and branch-side changes are disjoint.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" 2>&1 | tail -3; git log -1 --format='%H %P'\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253 --gate toolu_0157tsYjqAPwpB1fAUSCNxox (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
