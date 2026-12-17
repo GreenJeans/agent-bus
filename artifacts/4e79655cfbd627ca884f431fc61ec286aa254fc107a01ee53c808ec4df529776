@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-2540c047588b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01VE4SavdhbrUyihb2T8TNrg",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "87554d25-d4ef-4fe8-99fb-065e9ac4b0be"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: (npx",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; R=/Users/tylermorita/ahpd-spike/work/merge-lane-tv15/agent-mesh; E=/Users/tylermorita/ahpd-spike/work/merge-lane-tv15/evidence; cd $R/mcp-servers/agent-mesh && (npx tsc -b > $E/tsc.log 2>&1; echo tsc $?) && (npx eslint src > $E/eslint.log 2>&1; echo eslint $?); cd $R/tools/traceview-e2e && (npx -y -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck --typeRoots $R/mcp-servers/agent-mesh/node_modules/@types --types node harness.config.ts playwright.config.ts tests/*.ts > $E/e2e-tsc.log 2>&1; echo e2etsc $?); cd $R && python3 -m unittest discover -s traceview/tests > $E/python.log 2>&1; echo py $?; tail -3 $E/python.log; git status --short",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; R=/Users/tylermorita/ahpd-spike/work/merge-lane-tv15/agent-mesh; E=/Users/tylermorita/ahpd-spike/work/merge-lane-tv15/evidence; cd $R/mcp-servers/agent-mesh && (npx tsc -b > $E/tsc.log 2>&1; echo tsc $?) && (npx eslint src > $E/eslint.log 2>&1; echo eslint $?); cd $R/tools/traceview-e2e && (npx -y -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck --typeRoots $R/mcp-servers/agent-mesh/node_modules/@types --types node harness.config.ts playwright.config.ts tests/*.ts > $E/e2e-tsc.log 2>&1; echo e2etsc $?); cd $R && python3 -m unittest discover -s traceview/tests > $E/python.log 2>&1; echo py $?; tail -3 $E/python.log; git status --short",
+  "escalated_at": "2026-12-16T22:03:26.789Z",
+  "due": "2026-12-16T22:03:29.973Z",
+  "fired_at": "2026-12-16T22:03:29.974Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 gate toolu_01VE4SavdhbrUyihb2T8TNrg (tool-confirmation) turn 87554d25-d4ef-4fe8-99fb-065e9ac4b0be. opened 2026-12-16T22:03:26.789Z (3s ago). why uncovered: command not in envelope: (npx. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; R=/Users/tylermorita/ahpd-spike/work/merge-lane-tv15/agent-mesh; E=/Users/tylermorita/ahpd-spike/work/merge-lane-tv15/evidence; cd $R/mcp-servers/agent-mesh && (npx tsc -b > $E/tsc.log 2>&1; echo tsc $?) && (npx eslint src > $E/eslint.log 2>&1; echo eslint $?); cd $R/tools/traceview-e2e && (npx -y -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck --typeRoots $R/mcp-servers/agent-mesh/node_modules/@types --types node harness.config.ts playwright.config.ts tests/*.ts > $E/e2e-tsc.log 2>&1; echo e2etsc $?); cd $R && python3 -m unittest discover -s traceview/tests > $E/python.log 2>&1; echo py $?; tail -3 $E/python.log; git status --short\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 --gate toolu_01VE4SavdhbrUyihb2T8TNrg (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
