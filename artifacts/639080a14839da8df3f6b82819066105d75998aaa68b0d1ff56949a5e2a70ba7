@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-ec286589fa13",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+    "turnId": "2c976643-cd82-4d30-b817-7e055127f866",
+    "gateId": "toolu_01Ehz5ybTBwc9EXXVPkcSVmn",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cat > traceview/tests/test_s1_feed_intake.py <<'EOF'\n\"\"\"S1 skin intake render cases, run ONLY against the feeds of record.\n\nThe three feeds (obsleg-01, rubric-01, stage-t-run) are read from TV_FEEDS_DIR\n(default: ../inputs next to the repo clone) and checked against their recorded\nsha256. Nothing here assembles an event by hand: cases 1 and 2 are mechanical\ntransforms (doubling, reversing) of a feed of record; case 3 moves only the\nevaluation clock; case 5 is the obsleg-01 feed as recorded. If t",
+  "escalated_at": "2026-12-17T16:29:11.848Z",
+  "due": "2026-12-17T16:29:11.848Z",
+  "fired_at": "2026-12-17T16:29:12.032Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Ehz5ybTBwc9EXXVPkcSVmn (tool-confirmation) on ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 turn 2c976643-cd82-4d30-b817-7e055127f866. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-ec286589fa13 --by <hand>. command: cat > traceview/tests/test_s1_feed_intake.py <<'EOF'\n\"\"\"S1 skin intake render cases, run ONLY against the feeds of record.\n\nThe three feeds (obsleg-01, rubric-01, stage-t-run) are read from TV_FEEDS_D",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
