@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-4301c182e8b7",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+    "turnId": "cbd38a1d-442c-4fb5-a3b8-835fd141af03",
+    "gateId": "toolu_015hSdZVSHd1K2QSNeuiKSis",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH COPYFILE_DISABLE=1; sed -i \"s/(args\\[0\\] === 'spawn' ? { code: 1, json: { error: 'host-error', message: 'host down' }/(args[0] === 'spawn' \\&\\& !args.includes('--dry-run') ? { code: 1, json: { error: 'host-error', message: 'host down' }/\" tests/seat-host.test.mjs; node --test tests/seat-host.test.mjs 2>&1 | grep -E \"^\u2716|^# (tests|pass|fail)|SH-25\" -A12 | head -40",
+  "escalated_at": "2026-12-17T15:36:11.953Z",
+  "due": "2026-12-17T15:36:11.953Z",
+  "fired_at": "2026-12-17T15:36:12.160Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_015hSdZVSHd1K2QSNeuiKSis (tool-confirmation) on ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 turn cbd38a1d-442c-4fb5-a3b8-835fd141af03. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-4301c182e8b7 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH COPYFILE_DISABLE=1; sed -i \"s/(args\\[0\\] === 'spawn' ? { code: 1, json: { error: 'host-error', message: 'host down' }/(args[0] === 'spawn' \\&\\& !args.includes('--dr",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
