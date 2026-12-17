@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_01KhX9VdKhgWippc3RfDjdVn (tool-confirmation) turn 5c53f1f2-c35e-4cd0-b3a0-0c392197622e. opened 2026-12-16T23:37:49.041Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\npython3 -c \"\nimport json;d=json.load(open('traceview/tests/fixtures/control/gates.json'))\nfor g in d['gates']: print(repr(g['name']), g.get('expect_class') or g.get('class'), g['gate']['id'])\" | head -30; grep -n 'cli_verbs=lane.verbs(),$\\|vm_log_records\\|assert \"answer\" not in' ../proof/route_proof.py\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01KhX9VdKhgWippc3RfDjdVn (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-61441cd948be",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T23:37:49.041Z",
+  "due": "2026-12-16T23:37:50.654Z",
+  "fired_at": "2026-12-16T23:37:50.655Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01KhX9VdKhgWippc3RfDjdVn",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "5c53f1f2-c35e-4cd0-b3a0-0c392197622e"
+  },
+  "question": "Answer this uncovered gate? toolu_01KhX9VdKhgWippc3RfDjdVn",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01KhX9VdKhgWippc3RfDjdVn"
+    }
+  ]
+}
