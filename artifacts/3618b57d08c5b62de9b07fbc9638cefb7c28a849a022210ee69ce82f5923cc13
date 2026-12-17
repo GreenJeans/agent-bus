@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-9b63a7dcc0aa",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01EQa3adwh4uwE8ZVtwxjU21",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "31d82b8c-393c-4c03-9a1b-a380333d9405"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: T-A:",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "git add tools/event-feed && git status --short tools/event-feed && git commit -q -F - <<'EOF'\nT-A: ahp-event/0 tailer/emitter (stage T piece A) under tools/event-feed\n\nMac-side, read-only derive-at-tail emitter for the frozen ahp-event/0\nenvelope. Tails convene-records (record, convene-timing, receipts, turn\nfiles) and build records; POSTs JSONL to the receiver's /append\n(AHP_EVENT_RECEIVER_URL, default http://127.0.0.1:8791).\n\n- at = the source's own write-once stamp, or null as a named hole\n- event_id content-addressed per fact: restart/re-derivation idempotent\n- per-surface liveness stamp with named holes and not-covered surfaces\n- writes only its own --state-dir (refused inside a watched root)\n- dev stub of the wire contract + node:test suite (TA-1..TA-4)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2",
+  "gate_text_truncated": false,
+  "command_shape": "git add tools/event-feed && git status --short tools/event-feed && git commit -q -F - <<'EOF'\nT-A: ahp-event/0 tailer/emitter (stage T piece A) under tools/event-feed\n\nMac-side, read-only derive-at-tail emitter for the frozen ahp-event/0\nenvelope. Tails convene-records (record, convene-timing, receipts, turn\nfiles) and build records; POSTs JSONL to the receiver's /append\n(AHP_EVENT_RECEIVER_URL, default http://127.0.0.1:8791).\n\n- at = the source's own write-once stamp, or null as a named hole\n- event_id content-addressed per fact: restart/re-derivation idempotent\n- per-surface liveness stamp with named holes and not-covered surfaces\n- writes only its own --state-dir (refused inside a watched root)\n- dev stub of the wire contract + node:test suite (TA-1..TA-4)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2",
+  "escalated_at": "2026-12-17T09:25:00.513Z",
+  "due": "2026-12-17T09:25:02.745Z",
+  "fired_at": "2026-12-17T09:25:02.746Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7 gate toolu_01EQa3adwh4uwE8ZVtwxjU21 (tool-confirmation) turn 31d82b8c-393c-4c03-9a1b-a380333d9405. opened 2026-12-17T09:25:00.513Z (2s ago). why uncovered: command not in envelope: T-A:. exact gate text:\ngit add tools/event-feed && git status --short tools/event-feed && git commit -q -F - <<'EOF'\nT-A: ahp-event/0 tailer/emitter (stage T piece A) under tools/event-feed\n\nMac-side, read-only derive-at-tail emitter for the frozen ahp-event/0\nenvelope. Tails convene-records (record, convene-timing, receipts, turn\nfiles) and build records; POSTs JSONL to the receiver's /append\n(AHP_EVENT_RECEIVER_URL, default http://127.0.0.1:8791).\n\n- at = the source's own write-once stamp, or null as a named hole\n- event_id content-addressed per fact: restart/re-derivation idempotent\n- per-surface liveness stamp with named holes and not-covered surfaces\n- writes only its own --state-dir (refused inside a watched root)\n- dev stub of the wire contract + node:test suite (TA-1..TA-4)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7 --gate toolu_01EQa3adwh4uwE8ZVtwxjU21 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01EQa3adwh4uwE8ZVtwxjU21",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7 --gate toolu_01EQa3adwh4uwE8ZVtwxjU21"
+    }
+  ]
+}
