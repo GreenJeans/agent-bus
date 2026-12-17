@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f gate toolu_015RzT1Rf6WdoYh4AwvNx1Tv (tool-confirmation) turn c8ac9660-4a22-4908-a4ff-7d38705f3a67. opened 2026-12-17T02:31:19.557Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/kit-foundation/repo && git show origin/main:tests/fixtures/foundation7/acceptance-ledger.json | python3 -c '\nimport json,sys\nd=json.load(sys.stdin)\nprint(\"KEYS\",list(d.keys()))\nfor k in d:\n    if k not in (\"rows\",\"checks\"): print(k,\":\",str(d[k])[:300])\nprint(\"== CHECKS\")\nc=d.get(\"checks\")\nitems=c.items() if isinstance(c,dict) else enumerate(c)\nfor k,v in items: print(k, json.dumps(v)[:600])\n'\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f --gate toolu_015RzT1Rf6WdoYh4AwvNx1Tv (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-af35169b77c6",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T02:31:19.557Z",
+  "due": "2026-12-17T02:31:21.041Z",
+  "fired_at": "2026-12-17T02:31:21.043Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_015RzT1Rf6WdoYh4AwvNx1Tv",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c8ac9660-4a22-4908-a4ff-7d38705f3a67"
+  },
+  "question": "Answer this uncovered gate? toolu_015RzT1Rf6WdoYh4AwvNx1Tv",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f --gate toolu_015RzT1Rf6WdoYh4AwvNx1Tv"
+    }
+  ]
+}
