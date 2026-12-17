@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-b47e1491ca08",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+    "turnId": "e4fa41a8-655a-4d1a-9b97-1a4d5e835719",
+    "gateId": "toolu_018wfkXrDQhNzJdVPn447AXS",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cat > ~/ahpd-spike/work/turn-timing/scratch/turns.py <<'EOF'\nimport json,sys\n# per user-prompt turn: enqueue ts, prompt ts, last assistant ts, stop_hook ts, other system subtypes, cost-state after\nfor f in sys.argv[1:]:\n    print(\"=====\",f.split('/')[-2][-32:],f.split('/')[-1][:8])\n    turns=[];cur=None;pending_enq=[]\n    for ln in open(f):\n        try:o=json.loads(ln)\n        except Exception: continue\n        t=o.get('type');ts=o.get('timestamp')\n        if t=='queue-operation':\n            if",
+  "escalated_at": "2026-12-16T21:15:59.224Z",
+  "due": "2026-12-16T21:15:59.224Z",
+  "fired_at": "2026-12-16T21:15:59.312Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_018wfkXrDQhNzJdVPn447AXS (tool-confirmation) on ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-b47e1491ca08 --by <hand>. command: cat > ~/ahpd-spike/work/turn-timing/scratch/turns.py <<'EOF'\nimport json,sys\n# per user-prompt turn: enqueue ts, prompt ts, last assistant ts, stop_hook ts, other system subtypes, cost-state after\nfor",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
