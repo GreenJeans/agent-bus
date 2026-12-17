@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-e1682da6157d",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7",
+    "turnId": "31d82b8c-393c-4c03-9a1b-a380333d9405",
+    "gateId": "toolu_016z6fvd5tJ9L7iJ2RuVRNin",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git clone -q git@github.com:GreenJeans/agent-mesh.git agent-mesh && cd agent-mesh && git log --oneline -3 origin/main && git checkout -b build/t-a-tailer origin/main && ls && ls tools",
+  "escalated_at": "2026-12-17T06:15:08.710Z",
+  "due": "2026-12-17T06:15:08.710Z",
+  "fired_at": "2026-12-17T06:15:08.857Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_016z6fvd5tJ9L7iJ2RuVRNin (tool-confirmation) on ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7 turn 31d82b8c-393c-4c03-9a1b-a380333d9405. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-e1682da6157d --by <hand>. command: export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git clone -q git@github.com:GreenJeans/agent-mesh.git agent-mesh && cd agent-mesh && git log --oneline -",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
