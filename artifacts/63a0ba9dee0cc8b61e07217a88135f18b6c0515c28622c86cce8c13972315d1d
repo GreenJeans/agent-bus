@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-d97fa4668f53",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a",
+    "turnId": "6afea647-bc1c-4c7e-93ae-2049914b5469",
+    "gateId": "toolu_01HLskfFn8wFUB1u22yq1WF4",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv22 && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git clone -q -o github git@github.com:GreenJeans/agent-mesh.git agent-mesh 2>&1 | tail -3; cd agent-mesh && git fetch -q github build/tv22-fix-round && git config user.email 1087709+GreenJeans@users.noreply.github.com && git config user.name GreenJeans && git log --oneline -1 github/main && git rev-parse FETCH_HEAD && git merge-base github/main ",
+  "escalated_at": "2026-12-17T00:08:14.632Z",
+  "due": "2026-12-17T00:08:14.632Z",
+  "fired_at": "2026-12-17T00:08:14.750Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01HLskfFn8wFUB1u22yq1WF4 (tool-confirmation) on ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a turn 6afea647-bc1c-4c7e-93ae-2049914b5469. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-d97fa4668f53 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv22 && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git clone -q -o github git@github.com:GreenJean",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
