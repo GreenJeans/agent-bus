@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-cdf1cae8edbf",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7",
+    "turnId": "ff17c704-8204-4c2b-b8d5-63891ea9b121",
+    "gateId": "toolu_016mGugA4rjWctDiaLhnzCJT",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd mcp-servers/agent-mesh && python3 - <<'EOF'\nf='seats/README.md'\ns=open(f).read()\nold=\"| `src/seat-registry.ts` |\"\nassert s.count(old)==1\ns=s.replace(old,\"\"\"| `function-def.schema.json` | Schema of a **function def** (`function-def/0`): one def keyed by function, carrying its modes. See [The function form](#the-function-form). |\n| `function-tasking.schema.json` | Schema of a **tasking** (`function-tasking/0`): it names the function and the mode, and it is the item the instance works. |\n| `../f",
+  "escalated_at": "2026-12-16T21:43:59.323Z",
+  "due": "2026-12-16T21:43:59.323Z",
+  "fired_at": "2026-12-16T21:43:59.413Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_016mGugA4rjWctDiaLhnzCJT (tool-confirmation) on ahp-session:/b06f39f6-5a0b-4db8-a856-1fb0ec59e3f7 turn ff17c704-8204-4c2b-b8d5-63891ea9b121. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-cdf1cae8edbf --by <hand>. command: cd mcp-servers/agent-mesh && python3 - <<'EOF'\nf='seats/README.md'\ns=open(f).read()\nold=\"| `src/seat-registry.ts` |\"\nassert s.count(old)==1\ns=s.replace(old,\"\"\"| `function-def.schema.json` | Schema of ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
