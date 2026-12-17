@@ -1,0 +1,85 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe gate toolu_01GvZKojsnbxFuB9VjbPwnoy (tool-confirmation) turn a2b527bb-8164-4a6a-8435-8979faa8377b. opened 2026-12-16T23:02:25.236Z (3s ago). why uncovered: command not in envelope: def. exact gate text:
+python3 - <<'EOF'
+f='src/convene-timing.ts'
+s=open(f).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1,a
+    s=s.replace(a,b)
+rep("""  legacyManifestDispatch: 'record-writer: instantiation-manifest participants[].opening_turn.dispatchedAt (pre-timing record)',
+} as const;""","""  legacyManifestDispatch: 'record-writer: instantiation-manifest participants[].opening_turn.dispatchedAt (pre-timing record)',
+  // the advancement watcher (room-advance.ts) as the dispatcher: the same room-cli turn writer, the watcher named as the one who ran it
+  watcherDispatched: 'dispatch-log: advancement-watcher via room-cli turn --event dispatched (stamped as the watcher sends the turn)',
+  watcherStarted: 'session-state: advancement-watcher via room-cli turn --event started (stamped at the session accepting the send, verified)',
+  watcherLanded: 'record-writer: advancement-watcher via room-cli turn --event landed (stamped on the turn receipt filed)',
+} as const;
+
+/** Who may be named as the stamping dispatcher (`room-cli turn --by`): a closed vocabulary, so a source string is never free text. */
+export const STAMP_BY = ['advancement-watcher'] as const;
+export type StampBy = (typeof STAMP_BY)[number];""")
+rep("""  gateFeed?: string | null;
+  now: () => Date;
+}""","""  gateFeed?: string | null;
+  /** the machinery that ran the stamp (default: none — a person or the coordinator ran room-cli turn) */
+  by?: StampBy | null;
+  now: () => Date;
+}""")
+rep("""    t.sources[key] = s.event === 'dispatched' ? STAMP_SOURCES.cliDispatched : s.event === 'started' ? STAMP_SOURCES.cliStarted : STAMP_SOURCES.cliLanded;""",
+"""    if (s.by !== undefined && s.by !== null && !(STAMP_BY as readonly string[]).includes(s.by)) throw new TimingError(`--by ${JSON.stringify(s.by)} is not one of ${STAMP_BY.join(', ')}`);
+    const w = s.by === 'advancement-watcher';
+    t.sources[key] = s.event === 'dispatched' ? (w ? STAMP_SOURCES.watcherDispatched : STAMP_SOURCES.cliDispatched) : s.event === 'started' ? (w ? STAMP_SOURCES.watcherStarted : STAMP_SOURCES.cliStarted) : w ? STAMP_SOURCES.watcherLanded : STAMP_SOURCES.cliLanded;""")
+open(f,'w').write(s)
+
+f='src/room-cli.ts'
+s=open(f).read()
+rep("""//   node dist/room-cli.js timing      --records-root <dir> --corr <corr>
+//                                     (the record's timing summary: per-turn rows, rounds, totals, the gap's share of wall clock;
+//                                     a record from before the timing block renders from turns[] and the manifest)
+""","""//   node dist/room-cli.js timing      --records-root <dir> --corr <corr>
+//                                     (the record's timing summary: per-turn rows, rounds, totals, the gap's share of wall clock;
+//                                     a record from before the timing block renders from turns[] and the manifest)
+//   node dist/room-cli.js spec-check  --convening-spec <spec.json>
+//                                     (a convening-spec/0 read as the instantiator reads it: structure and its own sha256; every
+//                                     problem names its field. Room binding is checked by plan / instantiate --convening-spec.)
+//   node dist/room-cli.js spec-seal   --convening-spec <spec.json>
+//                                     (writes the spec's own sha256; refuses a spec that already carries one: never a silent repair)
+//
+// plan / instantiate take an optional --convening-spec <spec.json>: the room's turn chain, filed beside the convene record as
+// convening-spec.json (the advancement watcher, room-advance.js, executes it). Without it a room is exactly as before (manual rounds).
+// turn takes an optional --by advancement-watcher: the machinery that ran the stamp, named in the stamp's source.
+""")
+rep("import { TimingError, gateFeedPath, recordTimingSummary, stampTurn, type TurnEvent } from './convene-timing.js';",
+"import { STAMP_BY, TimingError, gateFeedPath, recordTimingSummary, stampTurn, type StampBy, type TurnEvent } from './convene-timing.js';\nimport { SpecError, readConveningSpec, sealSpec } from './convening-spec.js';")
+rep("const USAGE = 'usage: room-cli.js plan|instantiate|close|turn|timing (see the header of src/room-cli.ts)';\nconst VERBS = ['plan', 'instantiate', 'close', 'turn', 'timing'];",
+"const USAGE = 'usage: room-cli.js plan|instantiate|close|turn|timing|spec-check|spec-seal (see the header of src/room-cli.ts)';\nconst VERBS = ['plan', 'instantiate', 'close', 'turn', 'timing', 'spec-check', 'spec-seal'];")
+rep("'--session', '--gate-feed'];","'--session', '--gate-feed', '--convening-spec', '--by'];")
+rep("""    if (verb === 'turn' || verb === 'timing') {""","""    if (verb === 'spec-check' || verb === 'spec-seal') {
+      const file = one('--convening-spec') as string;
+      try {
+        if (verb === 'spec-seal') {
+          const sha256 = sealSpec(file);
+          out({ ok: true, verb, file: path.resolve(file), sha256 });
+          return 0;
+        }
+        const r = readConveningSpec(file);
+        out({ ok: true, verb, file: r.file, corr: r.spec.corr, sha256: r.sha256, rounds: r.spec.rounds.map((x) => ({ id: x.id, trigger: x.trigger, hold: x.hold ?? null, turns: x.turns.map((t) => `${t.turn_id} -> ${t.descriptor}`) })) });
+        return 0;
+      } catch (e) {
+        if (!(e instanceof SpecError)) throw e;
+        out({ ok: false, verb, error: 'refused', message: redact(e.message), problems: e.problems.map((x) => redact(x)) });
+        return 1;
+      }
+    }
+    if (verb === 'turn' || verb === 'timing') {""")
+rep("""        const rec = stampTurn({ recordFile, event: event as TurnEvent, turnId: one('--turn-id') as string, seat: one('--seat', false), round: one('--round', false), session: one('--session', false), gateFeed: one('--gate-feed', false) ?? gateFeedPath(ahpDevtunnelStateDir()), now: inject.now ?? (() => new Date()) });""",
+"""        const by = one('--by', false);
+        if (by !== undefined && !(STAMP_BY as readonly string[]).includes(by)) throw new UsageError(`--by is ${STAMP_BY.join(' | ')} (or omitted)`);
+        const rec = stampTurn({ recordFile, event: event as TurnEvent, turnId: one('--turn-id') as string, seat: one('--seat', false), round: one('--round', false), session: one('--session', false), gateFeed: one('--gate-feed', false) ?? gateFeedPath(ahpDevtunnelStateDir()), by: (by as StampBy | undefined) ?? null, now: inject.now ?? (() => new Date()) });""")
+rep("""      hostProfile: one('--host-profile') as string,
+    };""","""      hostProfile: one('--host-profile') as string,
+      ...(f.has('--convening-spec') ? { conveningSpec: one('--convening-spec') as string } : {}),
+    };""")
+open(f,'w').write(s)
+EOF
+export PATH=/opt/homebrew/bin:$PATH; npx tsc -b 2>&1 | head
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe --gate toolu_01GvZKojsnbxFuB9VjbPwnoy (keyed ticket)
