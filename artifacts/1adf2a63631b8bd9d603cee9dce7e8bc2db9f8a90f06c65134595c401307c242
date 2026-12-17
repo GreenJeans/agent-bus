@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_013jqjFSioxmHyokGazBqwRB (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T16:28:02.352Z (1s ago). why uncovered: command not in envelope: file_path\":. exact gate text:\n{\n  \"file_path\": \"/Users/tylermorita/repos/cb-seats-live-convenings/convenings-collector.py\",\n  \"old_string\": \"        st[\\\"read_status\\\"] = {\\\"ok\\\": False, \\\"error\\\": err, \\\"read_at\\\": iso(now),\\n                             \\\"last_ok_at\\\": prs.get(\\\"last_ok_at\\\") if prs.get(\\\"ok\\\") is not False\\n                             else prs.get(\\\"last_ok_at\\\"),\\n                             \\\"consecutive_failures\\\": fails, \\\"failing_since\\\": streak}\\n        if prs.get(\\\"ok\\\"):\\n            st[\\\"read_status\\\"][\\\"last_ok_at\\\"] = prs.get(\\\"read_at\\\")\\n        st[\\\"convenings\\\"] = []   # never serve a stale convening as live\",\n  \"new_string\": \"        last_ok = prs.get(\\\"read_at\\\") if prs.get(\\\"ok\\\") else prs.get(\\\"last_ok_at\\\")\\n        st[\\\"read_status\\\"] = {\\\"ok\\\": False, \\\"error\\\": err, \\\"read_at\\\": iso(now),\\n                             \\\"last_ok_at\\\": last_ok,\\n                             \\\"consecutive_failures\\\": fails, \\\"failing_since\\\": streak}\\n        st[\\\"convenings\\\"] = []   # never serve a stale convening as live\",\n  \"replace_all\": false\n}\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_013jqjFSioxmHyokGazBqwRB (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-a0c5af5ab3db",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T16:28:02.352Z",
+  "due": "2026-12-17T16:28:04.340Z",
+  "fired_at": "2026-12-17T16:28:04.341Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_013jqjFSioxmHyokGazBqwRB",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "question": "Answer this uncovered gate? toolu_013jqjFSioxmHyokGazBqwRB",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_013jqjFSioxmHyokGazBqwRB"
+    }
+  ]
+}
