@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-efc2c531bd69",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01DAEHC2EqL1cug38zkSDQCM",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f6294024-e2a6-4736-b625-f5f6cdad175f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /opt/homebrew/bin/python3",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv24-fix/agent-mesh && /opt/homebrew/bin/python3 -m unittest discover -s traceview/tests 2>&1 | grep -E \"^(FAIL|ERROR|Ran|OK|FAILED)|Error:\" | head -30",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv24-fix/agent-mesh && /opt/homebrew/bin/python3 -m unittest discover -s traceview/tests 2>&1 | grep -E \"^(FAIL|ERROR|Ran|OK|FAILED)|Error:\" | head -30",
+  "escalated_at": "2026-12-17T02:07:28.012Z",
+  "due": "2026-12-17T02:07:29.540Z",
+  "fired_at": "2026-12-17T02:07:29.543Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_01DAEHC2EqL1cug38zkSDQCM (tool-confirmation) turn f6294024-e2a6-4736-b625-f5f6cdad175f. opened 2026-12-17T02:07:28.012Z (1s ago). why uncovered: path outside workdir: /opt/homebrew/bin/python3. exact gate text:\ncd ~/ahpd-spike/work/tv24-fix/agent-mesh && /opt/homebrew/bin/python3 -m unittest discover -s traceview/tests 2>&1 | grep -E \"^(FAIL|ERROR|Ran|OK|FAILED)|Error:\" | head -30\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01DAEHC2EqL1cug38zkSDQCM (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01DAEHC2EqL1cug38zkSDQCM",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/177bed45-ba91-4648-86da-c0730b80e210"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01DAEHC2EqL1cug38zkSDQCM"
+    }
+  ]
+}
