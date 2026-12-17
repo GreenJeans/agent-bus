@@ -1,0 +1,7 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7 gate toolu_01GW5E9dcta4RjQeWqiewbt7 (tool-confirmation) turn 31d82b8c-393c-4c03-9a1b-a380333d9405. opened 2026-12-17T06:41:06.020Z (2s ago). why uncovered: forbidden: node -e. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/convene-records && export PATH=/opt/homebrew/bin:$PATH && for r in room-*; do echo "== $r"; node -e '
+const r=require(process.argv[1]);
+console.log(Object.keys(r).join(","));
+for (const k of ["rounds","turns","timing","outcome","advancement","state_history","events","closed_at"]) if (r[k]!==undefined) console.log(k, JSON.stringify(r[k]).slice(0,900));
+' "$PWD/$r/convene-record.json"; ls $r/turns 2>/dev/null | tr "\n" " "; echo; done
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7 --gate toolu_01GW5E9dcta4RjQeWqiewbt7 (keyed ticket)
