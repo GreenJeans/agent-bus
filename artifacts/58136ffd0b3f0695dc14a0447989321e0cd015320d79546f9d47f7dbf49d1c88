@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-b0007a968df7",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950",
+    "turnId": "00d1290d-62ec-4376-a11e-d5c00e9da532",
+    "gateId": "toolu_01TuqYwfHX77yosVeTA87Nmj",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/rubric-verify-r2 && ls -la r3-delta && shasum -a 256 r3-delta/* r3/RUBRIC-V1.1-FINAL.md /Users/tylermorita/ahpd-spike/work/convening/RUBRIC-V1.md\nrm -rf /tmp/v5 && mkdir /tmp/v5 && cp r3/RUBRIC-V1.1-FINAL.md /tmp/v5/a.md && patch -s /tmp/v5/a.md < r3-delta/R1-FIX-DIFF.diff && echo \"patched:\" && shasum -a 256 /tmp/v5/a.md\necho \"--- full diff 909dfb61 vs f8727b6f\"; diff r3/RUBRIC-V1.1-FINAL.md r3-delta/RUBRIC-V1.1-R1FIX.md | grep -c '^[<>]'; diff r3/RUBRIC-V1.",
+  "escalated_at": "2026-12-16T21:44:41.736Z",
+  "due": "2026-12-16T21:49:41.736Z",
+  "fired_at": "2026-12-16T21:49:41.738Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01TuqYwfHX77yosVeTA87Nmj (tool-confirmation) on ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 turn 00d1290d-62ec-4376-a11e-d5c00e9da532. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-b0007a968df7 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/rubric-verify-r2 && ls -la r3-delta && shasum -a 256 r3-delta/* r3/RUBRIC-V1.1-FINAL.md /Users/tylermorita/ahpd-spike/work/convening/RUBRIC-V1.md\nrm -rf /tmp/v5 &",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
