@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-d0eb4e12d1d6",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01MNheanqUzpKPKmd5C5G6qN",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "9cff936b-340b-4820-a8bf-39556e37a796"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: xargs",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "T=$(mktemp) && ls | grep -v '^SHA256SUMS.txt$' | LC_ALL=C sort | xargs shasum -a 256 > $T && mv $T SHA256SUMS.txt && chmod 640 SHA256SUMS.txt && shasum -a 256 -c SHA256SUMS.txt && wc -l SHA256SUMS.txt && shasum -a 256 SHA256SUMS.txt && ls -la",
+  "gate_text_truncated": false,
+  "command_shape": "T=$(mktemp) && ls | grep -v '^SHA256SUMS.txt$' | LC_ALL=C sort | xargs shasum -a 256 > $T && mv $T SHA256SUMS.txt && chmod 640 SHA256SUMS.txt && shasum -a 256 -c SHA256SUMS.txt && wc -l SHA256SUMS.txt && shasum -a 256 SHA256SUMS.txt && ls -la",
+  "escalated_at": "2026-12-17T07:22:20.157Z",
+  "due": "2026-12-17T07:22:26.235Z",
+  "fired_at": "2026-12-17T07:22:26.236Z",
+  "age_s": 6,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b gate toolu_01MNheanqUzpKPKmd5C5G6qN (tool-confirmation) turn 9cff936b-340b-4820-a8bf-39556e37a796. opened 2026-12-17T07:22:20.157Z (6s ago). why uncovered: command not in envelope: xargs. exact gate text:\nT=$(mktemp) && ls | grep -v '^SHA256SUMS.txt$' | LC_ALL=C sort | xargs shasum -a 256 > $T && mv $T SHA256SUMS.txt && chmod 640 SHA256SUMS.txt && shasum -a 256 -c SHA256SUMS.txt && wc -l SHA256SUMS.txt && shasum -a 256 SHA256SUMS.txt && ls -la\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/c2eee531-dfb5-488f-bd3a-cc302e7c637b --gate toolu_01MNheanqUzpKPKmd5C5G6qN (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
