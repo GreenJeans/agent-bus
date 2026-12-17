@@ -1,0 +1,16 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 gate toolu_011aTfbVjV3YGo5Cn81yG8e9 (tool-confirmation) turn 8dc2e7b3-64d9-45c8-af99-f1ed5afab767. opened 2026-12-17T10:54:44.806Z (2s ago). why uncovered: path outside workdir: /ahpd-spike/work/seat-host-spike/seat-data. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/amend-close && mkdir -p evidence/after && D=~/ahpd-spike/work/seat-host-spike/seat-data && cp -p $D/registry.json $D/receipts/wren-keel/wren-keel-w0007.json $D/trace/wren-keel.jsonl evidence/after/ && tail -1 $D/registry.json.log.jsonl > evidence/after/journal-last.json && ls $D/receipts/wren-keel/superseded/ && cmp $D/receipts/wren-keel/superseded/wren-keel-w0007-21be5f6954f2.json evidence/before/wren-keel-w0007.json && echo SUPERSEDED_BYTE_EQUAL; python3 -I - <<'EOF'
+import json
+def rec(f): return [s for s in json.load(open(f))['seats'] if s['id']=='wren-keel'][0]
+for k,f in [('BEFORE','evidence/before/registry.json'),('AFTER','evidence/after/registry.json')]:
+    s=rec(f); print(k, json.dumps({'wakeCount':s['wakeCount'],'pendingWake':s['pendingWake'],'lastReceiptRef':{x:s['lastReceiptRef'].get(x) for x in ['wakeId','wakeCount','receiptHash','verified','amended']}}))
+b=json.load(open('evidence/before/registry.json'));a=json.load(open('evidence/after/registry.json'))
+print('other seats unchanged:', [s for s in b['seats'] if s['id']!='wren-keel']==[s for s in a['seats'] if s['id']!='wren-keel'])
+r=json.load(open('evidence/after/wren-keel-w0007.json'))
+c=dict(r['close']); checks=c['recheck'].pop('checks')
+print(json.dumps(c,indent=1))
+print('recheck:', ', '.join(('PASS ' if x['ok'] else 'FAIL ')+x['id'] for x in checks), len(checks))
+print('runner.items still', r['runner']['items'], 'verified', r['verified'], 'receiptHash', r['receiptHash'])
+EOF
+cat evidence/after/journal-last.json; tail -1 evidence/after/wren-keel.jsonl | head -c 900; echo; diff <(head -n 37 evidence/after/wren-keel.jsonl) evidence/before/wren-keel.jsonl && echo TRACE_PREFIX_UNCHANGED
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 --gate toolu_011aTfbVjV3YGo5Cn81yG8e9 (keyed ticket)
