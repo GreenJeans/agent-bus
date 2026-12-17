@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-084adceb9e08",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01GDjdjfRLmurMmQAwJpQsbL",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: gate",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'\np='README.md'; s=open(p).read()\nold='''A gate id is never executed twice; a crash mid-call is recorded `unknown`, not retried.'''\nnew='''A gate id is never executed twice: a crash mid-call is recorded `unknown`, and a `refused` or `failed` answer is final for that gate on the panel (not retried; the existing escalation path stands).'''\nassert s.count(old)==1; s=s.replace(old,new); open(p,'w').write(s)\nEOF\ncd .. && python3 -m unittest discover -s traceview/tests 2>&1 | tail -2",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'\np='README.md'; s=open(p).read()\nold='''A gate id is never executed twice; a crash mid-call is recorded `unknown`, not retried.'''\nnew='''A gate id is never executed twice: a crash mid-call is recorded `unknown`, and a `refused` or `failed` answer is final for that gate on the panel (not retried; the existing escalation path stands).'''\nassert s.count(old)==1; s=s.replace(old,new); open(p,'w').write(s)\nEOF\ncd .. && python3 -m unittest discover -s traceview/tests 2>&1 | tail -2",
+  "escalated_at": "2026-12-16T22:10:30.295Z",
+  "due": "2026-12-16T22:10:33.814Z",
+  "fired_at": "2026-12-16T22:10:33.816Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01GDjdjfRLmurMmQAwJpQsbL (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T22:10:30.295Z (3s ago). why uncovered: command not in envelope: gate. exact gate text:\ncd ~/ahpd-spike/work/tv14-panel/repo/traceview && python3 - <<'EOF'\np='README.md'; s=open(p).read()\nold='''A gate id is never executed twice; a crash mid-call is recorded `unknown`, not retried.'''\nnew='''A gate id is never executed twice: a crash mid-call is recorded `unknown`, and a `refused` or `failed` answer is final for that gate on the panel (not retried; the existing escalation path stands).'''\nassert s.count(old)==1; s=s.replace(old,new); open(p,'w').write(s)\nEOF\ncd .. && python3 -m unittest discover -s traceview/tests 2>&1 | tail -2\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01GDjdjfRLmurMmQAwJpQsbL (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
