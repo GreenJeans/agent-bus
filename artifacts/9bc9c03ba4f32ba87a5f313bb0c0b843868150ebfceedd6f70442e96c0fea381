@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 gate toolu_01L32BSXP1UXxP6aNcXr7Hon (tool-confirmation) turn c8191e61-b2b1-4950-b73a-44af537aece1. opened 2026-12-17T14:10:25.667Z (1s ago). why uncovered: command not in envelope: def. exact gate text:\ngit -C agent-mesh log --oneline -3 && python3 - <<'EOF'\np='DONE-ROOM-BUDGET.md'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert s.count(a)==1, a\n    s=s.replace(a,b)\nrep(\"- **Head:** `443335f9563adf19b05d847eb8cc7165e6b568c3`, two commits: `4d687b0` (the build) and `443335f` (reads a pre-timing record's manifest from beside the record; see the staged-snapshot section).\",\n\"- **Head:** `4d687b083178fe8f8b79f52ea4f6582e3fab8cc1`, one commit.\")\nrep(\", rerun at head `443335f` with the same result. `npm run lint` is clean.\", \". `npm run lint` is clean.\")\nstart=s.index(\"## Rerun on the staged snapshot (coordinator supplement)\")\nend=s.index(\"## Other evidence (`evidence/`)\")\nstaged=s[start:end]\ns=s[:start]+s[end:]\nopen(p,'w').write(s)\nopen('/tmp/staged-section.md','w').write(staged)\nEOF\ngrep -c \"443335f\" DONE-ROOM-BUDGET.md; tail -5 DONE-ROOM-BUDGET.md\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_01L32BSXP1UXxP6aNcXr7Hon (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-e7ecec7fe3f7",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T14:10:25.667Z",
+  "due": "2026-12-17T14:10:27.266Z",
+  "fired_at": "2026-12-17T14:10:27.269Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01L32BSXP1UXxP6aNcXr7Hon",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c8191e61-b2b1-4950-b73a-44af537aece1"
+  },
+  "question": "Answer this uncovered gate? toolu_01L32BSXP1UXxP6aNcXr7Hon",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_01L32BSXP1UXxP6aNcXr7Hon"
+    }
+  ]
+}
