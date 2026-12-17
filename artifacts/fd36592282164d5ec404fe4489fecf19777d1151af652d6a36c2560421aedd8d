@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-9ab1d7f65833",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "turnId": "b648c02e-4cfd-49af-8bbd-29239ce57b8b",
+    "gateId": "toolu_01AgfkbrWTAXmdb83EmNvkST",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/convene-records && python3 - <<'EOF'\nimport json,glob,statistics\nfrom datetime import datetime\ndef p(s): return datetime.fromisoformat(s.replace('Z','+00:00')).timestamp()\ndef pct(xs,q):\n    xs=sorted(xs); \n    # linear interp\n    k=(len(xs)-1)*q; f=int(k); c=min(f+1,len(xs)-1); return xs[f]+(xs[c]-xs[f])*(k-f)\nfor exclude in [[],['room-20261216-w0290-01']]:\n  sl=[];dl=[]\n  for f in sorted(glob.glob('*/convene-record.json')):\n    if f.split('/')[0] in exclude: continue\n    r",
+  "escalated_at": "2026-12-17T08:30:36.734Z",
+  "due": "2026-12-17T08:35:36.734Z",
+  "fired_at": "2026-12-17T08:35:36.735Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01AgfkbrWTAXmdb83EmNvkST (tool-confirmation) on ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-9ab1d7f65833 --by <hand>. command: cd ~/ahpd-spike/work/convene-records && python3 - <<'EOF'\nimport json,glob,statistics\nfrom datetime import datetime\ndef p(s): return datetime.fromisoformat(s.replace('Z','+00:00')).timestamp()\ndef pct",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
