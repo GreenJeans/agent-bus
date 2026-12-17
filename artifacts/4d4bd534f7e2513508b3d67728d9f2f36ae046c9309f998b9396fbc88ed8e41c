@@ -1,0 +1,92 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_015yQ3z3YnNknTRAibpwZWru (tool-confirmation) turn turn-1797464840556. opened 2026-12-16T23:47:44.711Z (1s ago). why uncovered: forbidden: open. exact gate text:
+python3 - <<'EOF'
+def sub(p, a, b):
+    s=open(p).read(); assert s.count(a)==1,(p,a[:60]); s=s.replace(a,b); open(p,'w').write(s)
+S='traceview/skin.py'
+sub(S,'''def _first_open_gate(r):''','''_DETAIL_ANSWERER = re.compile(r"\\banswerer (\\S+(?: via \\S+)?)")
+
+
+def fallback_gate(r):
+    """A WAITING-GATE row with no structured gate: the answerer only if the gate
+    record's own detail names one (e.g. a sessions record's ``answerer``), else none."""
+    m = _DETAIL_ANSWERER.search(r.get("state_detail") or "")
+    name = m.group(1) if m and m.group(1) != "not" else None
+    return {"answerer": name, "answerer_class": None,
+            "answerer_class_basis": "class not on record for answerer %s" % name if name else None}
+
+
+def _reg_mark(r):
+    return ' <span class="kind" data-registration>(registration)</span>' if is_registration(r) else ""
+
+
+def _first_open_gate(r):''')
+sub(S,'''import colorsys
+import html
+import json
+''','''import colorsys
+import html
+import json
+import re
+''')
+sub(S,'''            items.append('<li data-now-item="gated" data-now-for="%s">%s%s · %s · %s gate open %s · answerer %s '
+                         '<span class="kind">(%s)</span>%s</li>' % (''','''            items.append('<li data-now-item="gated" data-now-for="%s">%s%s · %s · %s gate open %s · answerer %s '
+                         '<span class="kind">(%s)</span>%s%s</li>' % (''')
+sub(S,'''                             _h(g.get("answerer") or NR), _h(g.get("answerer_basis") or NR),
+                             ('<div class="kind">%s</div>' % _h(_clip(g["question"], 140))) if g.get("question") else ""))''','''                             _h(g.get("answerer") or NR), _h(g.get("answerer_basis") or NR), _reg_mark(r),
+                             ('<div class="kind">%s</div>' % _h(_clip(g["question"], 140))) if g.get("question") else ""))''')
+sub(S,'''            items.append('<li data-now-item="gated" data-now-for="%s">%s%s · %s · %s%s</li>' % (
+                _h(r["entity"]), sig("gated"), _answerer_html({}), _link(r),
+                _h(r.get("state_detail") or "gate on record"),
+                (" · open %s" % _h(fmt_age(r["dwell_s"]))) if r.get("dwell_s") is not None else ""))''','''            items.append('<li data-now-item="gated" data-now-for="%s">%s%s · %s · %s%s%s</li>' % (
+                _h(r["entity"]), sig("gated"), _answerer_html(fallback_gate(r)), _link(r),
+                _h(r.get("state_detail") or "gate on record"),
+                (" · open %s" % _h(fmt_age(r["dwell_s"]))) if r.get("dwell_s") is not None else "", _reg_mark(r)))''')
+sub(S,'''    held_items = ['<li data-now-item="held" data-now-for="%s">%s%s · %s %s</li>' % (
+        _h(r["entity"]), sig(activity_claim(r)[0]), _link(r), state_badge(r["state"]), _h(activity_claim(r)[2]))''','''    held_items = ['<li data-now-item="held" data-now-for="%s">%s%s · %s %s%s</li>' % (
+        _h(r["entity"]), sig(activity_claim(r)[0]), _link(r), state_badge(r["state"]), _h(activity_claim(r)[2]),
+        _reg_mark(r))''')
+sub(S,'''    owed_items = ['<li data-now-item="owed" data-now-for="%s">%s%s · %s%s</li>' % (
+        _h(r["entity"]), sig("owed"), _link(r), _h(activity_claim(r)[2]),
+        ' <span class="kind" data-registration>(registration)</span>' if is_registration(r) else "")''','''    owed_items = ['<li data-now-item="owed" data-now-for="%s">%s%s · %s%s</li>' % (
+        _h(r["entity"]), sig("owed"), _link(r), _h(activity_claim(r)[2]), _reg_mark(r))''')
+C='traceview/cli.py'
+sub(C,'''from .skin import (answerer_head, display_name, host_unobserved,''','''from .skin import (answerer_head, display_name, fallback_gate, host_unobserved,''')
+sub(C,'''            lines.append("  %s  %s  %s" % (answerer_head({}), _clip(display_name(r), 40), r.get("state_detail") or ""))''','''            lines.append("  %s  %s  %s" % (answerer_head(fallback_gate(r)), _clip(display_name(r), 40),
+                                           r.get("state_detail") or ""))''')
+T='traceview/tests/test_tv22_fix.py'
+sub(T,'''# ---------------------------------------------------------------- item 4
+''','''class Item3Fallback(unittest.TestCase):
+    def test_TV22_3f_fallback_gate_names_only_what_the_record_carries(self):
+        doc = api.build_snapshot(F.config(sessions={"path": os.path.join(F.SYN, "sessions.json")}), now=NOW)
+        page = section(cli.render_html(doc), "now")
+        for r in doc["entities"]:
+            if r["state"] != "WAITING-GATE" or (r.get("ahp") or {}).get("open_gates"):
+                continue
+            li = re.search(r'<li data-now-item="gated" data-now-for="%s">(.*?)</li>' % re.escape(r["entity"]),
+                           page, re.S).group(1)
+            m = re.search(r"\\banswerer (\\S+(?: via \\S+)?)", r["state_detail"] or "")
+            if m:
+                self.assertIn('<b data-answerer-class="" title="class not on record for answerer %s">%s</b>'
+                              % (m.group(1), m.group(1)), li)
+                self.assertNotIn("answerer not on record", li)
+            else:
+                self.assertIn("data-answerer-missing", li)
+        self.assertEqual(skin.fallback_gate({"state_detail": "gate g1 since x"})["answerer"], None)
+        self.assertEqual(skin.fallback_gate({"state_detail": "gate g1 answerer tess (2 input requests)"})["answerer"],
+                         "tess")
+
+    def test_TV22_3g_now_marks_registration_claims(self):
+        path = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, path)
+        reg = os.path.join(path, "r.json")
+        with open(reg, "w") as fh:
+            json.dump({"kind": "seat-registry/0", "seats": [seat("wren", **WREN)]}, fh)
+        now = section(cli.render_html(api.build_snapshot(F.config(seat_host={"paths": [reg]}), now=NOW)), "now")
+        self.assertRegex(now, r'data-now-for="wren">.*?<span class="kind" data-registration>\\(registration\\)</span></li>')
+
+
+# ---------------------------------------------------------------- item 4
+''')
+EOF
+grep -n 'answerer\|gate_id' traceview/tests/fixtures/synthetic/sessions.json | head -5; python3 -m unittest discover -s traceview/tests 2>&1 | tail -3
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_015yQ3z3YnNknTRAibpwZWru (keyed ticket)
