@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-d1fa63ab2bb6",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9",
+    "turnId": "cac4da13-ebc0-4abc-9506-c7504724b194",
+    "gateId": "toolu_015oBjEDGnGjZJyBeA9SbBhA",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/w0290-q8a/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && (npm --prefix mcp-servers/agent-mesh test 2>&1 | tail -15; echo ====; node --test \"tests/*.test.mjs\" 2>&1 | tail -10) ",
+  "escalated_at": "2026-12-17T15:23:37.928Z",
+  "due": "2026-12-17T15:23:37.928Z",
+  "fired_at": "2026-12-17T15:23:38.119Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_015oBjEDGnGjZJyBeA9SbBhA (tool-confirmation) on ahp-session:/a96d5717-113d-4446-8561-4a1097275ea9 turn cac4da13-ebc0-4abc-9506-c7504724b194. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-d1fa63ab2bb6 --by <hand>. command: cd ~/ahpd-spike/work/w0290-q8a/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && (npm --prefix mcp-servers/agent-mesh test 2>&1 | tail -15; echo ====; node --test \"tests/*.test.mjs\" 2>&1 | tail -10",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
