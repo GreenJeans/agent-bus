@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a gate toolu_013P3QvXcVBVfRamTfArKRAC (tool-confirmation) turn eed740e7-5aec-44cd-9d90-1e409ae7d8ee. opened 2026-12-17T13:22:28.671Z (1s ago). why uncovered: path outside workdir: /ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123. exact gate text:\nP=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0082-c123; E=$P/evidence-c123-20261217; grep -n '^+.*_premise_marker' $E/board-diff/*.diff | head -3; cd $E && find . -type f ! -name SHA256SUMS-EVIDENCE.txt | sort | xargs shasum -a 256 > SHA256SUMS-EVIDENCE.txt && cat SHA256SUMS-EVIDENCE.txt && shasum -a 256 -c SHA256SUMS-EVIDENCE.txt | grep -c OK; cd $P && shasum -a 256 -c SHA256SUMS.txt; ls -la $P\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a --gate toolu_013P3QvXcVBVfRamTfArKRAC (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-5ed96af26af4",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T13:22:28.671Z",
+  "due": "2026-12-17T13:22:30.148Z",
+  "fired_at": "2026-12-17T13:22:30.150Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_013P3QvXcVBVfRamTfArKRAC",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "eed740e7-5aec-44cd-9d90-1e409ae7d8ee"
+  },
+  "question": "Answer this uncovered gate? toolu_013P3QvXcVBVfRamTfArKRAC",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a --gate toolu_013P3QvXcVBVfRamTfArKRAC"
+    }
+  ]
+}
