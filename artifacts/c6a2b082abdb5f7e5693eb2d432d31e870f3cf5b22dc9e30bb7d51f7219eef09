@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-48048ccaa60b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_015WcVQmB1HMxRDXz8VzK5f5",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: sed -i",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "sed -i '' 's|names first -- Tyler /|names first -- the operator /|; ' traceview/ahpclient.py && sed -i '' 's|record supports it (Tyler / coordinator / attend)|record supports it (operator / coordinator / attend)|' traceview/skin.py && sed -n 375,383p traceview/ahpclient.py && grep -n -i tyler traceview/*.py; python3 - <<'EOF'\np='traceview/skin.py'\ns=open(p).read()\na='''    if is_registration(r):\n        return ('<tr class=\"sub\" data-properties-for=\"%s\"><td colspan=\"6\"><details data-properties data-registration-record>'\n                '<summary>Registration record <span class=\"kind\">%s</span></summary><div class=\"sheet\">%s</div>'\n                '</details></td></tr>' % (_h(r[\"entity\"]), _h(head), \"\".join(inv)))'''\nb='''    if is_registration(r):\n        # No live block (a registration makes no live claim); the evidence it\n        # rests on stays on record, each event at its own time.\n        ev = ('<div class=\"inv\" data-block=\"evidence\"><h3>Evidence on record</h3><table class=\"axes\"><tbody>'\n              '<tr><th>stratum</th><td>registration: %s</td></tr>'\n              '<tr><th>newest evidence</th><td>%s</td></tr>'\n              '<tr data-activity><th>activity (turns / outputs / gates)</th><td>%s</td></tr></tbody></table></div>' % (\n                  _h((r.get(\"stratum\") or {}).get(\"basis\") or NR), _h(r.get(\"last_motion_at\") or NR),\n                  activity_html(r, ctx)))\n        return ('<tr class=\"sub\" data-properties-for=\"%s\"><td colspan=\"6\"><details data-properties data-registration-record>'\n                '<summary>Registration record <span class=\"kind\">%s</span></summary><div class=\"sheet\">%s%s</div>'\n                '</details></td></tr>' % (_h(r[\"entity\"]), _h(head), \"\".join(inv), ev))'''\nassert s.count(a)==1\ns=s.replace(a,b)\nopen(p,'w').write(s)\nEOF",
+  "gate_text_truncated": false,
+  "command_shape": "sed -i '' 's|names first -- Tyler /|names first -- the operator /|; ' traceview/ahpclient.py && sed -i '' 's|record supports it (Tyler / coordinator / attend)|record supports it (operator / coordinator / attend)|' traceview/skin.py && sed -n 375,383p traceview/ahpclient.py && grep -n -i tyler traceview/*.py; python3 - <<'EOF'\np='traceview/skin.py'\ns=open(p).read()\na='''    if is_registration(r):\n        return ('<tr class=\"sub\" data-properties-for=\"%s\"><td colspan=\"6\"><details data-properties data-registration-record>'\n                '<summary>Registration record <span class=\"kind\">%s</span></summary><div class=\"sheet\">%s</div>'\n                '</details></td></tr>' % (_h(r[\"entity\"]), _h(head), \"\".join(inv)))'''\nb='''    if is_registration(r):\n        # No live block (a registration makes no live claim); the evidence it\n        # rests on stays on record, each event at its own time.\n        ev = ('<div class=\"inv\" data-block=\"evidence\"><h3>Evidence on record</h3><table class=\"axes\"><tbody>'\n              '<tr><th>stratum</th><td>registration: %s</td></tr>'\n              '<tr><th>newest evidence</th><td>%s</td></tr>'\n              '<tr data-activity><th>activity (turns / outputs / gates)</th><td>%s</td></tr></tbody></table></div>' % (\n                  _h((r.get(\"stratum\") or {}).get(\"basis\") or NR), _h(r.get(\"last_motion_at\") or NR),\n                  activity_html(r, ctx)))\n        return ('<tr class=\"sub\" data-properties-for=\"%s\"><td colspan=\"6\"><details data-properties data-registration-record>'\n                '<summary>Registration record <span class=\"kind\">%s</span></summary><div class=\"sheet\">%s%s</div>'\n                '</details></td></tr>' % (_h(r[\"entity\"]), _h(head), \"\".join(inv), ev))'''\nassert s.count(a)==1\ns=s.replace(a,b)\nopen(p,'w').write(s)\nEOF",
+  "escalated_at": "2026-12-16T23:10:35.522Z",
+  "due": "2026-12-16T23:10:37.085Z",
+  "fired_at": "2026-12-16T23:10:37.087Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_015WcVQmB1HMxRDXz8VzK5f5 (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T23:10:35.522Z (1s ago). why uncovered: forbidden: sed -i. exact gate text:\nsed -i '' 's|names first -- Tyler /|names first -- the operator /|; ' traceview/ahpclient.py && sed -i '' 's|record supports it (Tyler / coordinator / attend)|record supports it (operator / coordinator / attend)|' traceview/skin.py && sed -n 375,383p traceview/ahpclient.py && grep -n -i tyler traceview/*.py; python3 - <<'EOF'\np='traceview/skin.py'\ns=open(p).read()\na='''    if is_registration(r):\n        return ('<tr class=\"sub\" data-properties-for=\"%s\"><td colspan=\"6\"><details data-properties data-registration-record>'\n                '<summary>Registration record <span class=\"kind\">%s</span></summary><div class=\"sheet\">%s</div>'\n                '</details></td></tr>' % (_h(r[\"entity\"]), _h(head), \"\".join(inv)))'''\nb='''    if is_registration(r):\n        # No live block (a registration makes no live claim); the evidence it\n        # rests on stays on record, each event at its own time.\n        ev = ('<div class=\"inv\" data-block=\"evidence\"><h3>Evidence on record</h3><table class=\"axes\"><tbody>'\n              '<tr><th>stratum</th><td>registration: %s</td></tr>'\n              '<tr><th>newest evidence</th><td>%s</td></tr>'\n              '<tr data-activity><th>activity (turns / outputs / gates)</th><td>%s</td></tr></tbody></table></div>' % (\n                  _h((r.get(\"stratum\") or {}).get(\"basis\") or NR), _h(r.get(\"last_motion_at\") or NR),\n                  activity_html(r, ctx)))\n        return ('<tr class=\"sub\" data-properties-for=\"%s\"><td colspan=\"6\"><details data-properties data-registration-record>'\n                '<summary>Registration record <span class=\"kind\">%s</span></summary><div class=\"sheet\">%s%s</div>'\n                '</details></td></tr>' % (_h(r[\"entity\"]), _h(head), \"\".join(inv), ev))'''\nassert s.count(a)==1\ns=s.replace(a,b)\nopen(p,'w').write(s)\nEOF\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_015WcVQmB1HMxRDXz8VzK5f5 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_015WcVQmB1HMxRDXz8VzK5f5",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_015WcVQmB1HMxRDXz8VzK5f5"
+    }
+  ]
+}
