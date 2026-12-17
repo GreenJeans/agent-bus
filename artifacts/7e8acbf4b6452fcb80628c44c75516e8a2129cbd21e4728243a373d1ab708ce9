@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-0048572bef02",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01UoZ5gB71rW2fym5k4tbF2x",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "485eb97c-34a3-4894-81ba-c1ef91d8b586"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ../merge-lane-tv15/count.sh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv14 && cp ../merge-lane-tv15/count.sh . && for r in c5476d2 50d2912 4b58cbd; do sh count.sh $r; done; cd agent-mesh && git merge --no-ff --no-commit 4b58cbdaf95d812dd772e135446e3242d5fe986f 2>&1 | tail; git status --short | grep -v '^A ' | head -30",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv14 && cp ../merge-lane-tv15/count.sh . && for r in c5476d2 50d2912 4b58cbd; do sh count.sh $r; done; cd agent-mesh && git merge --no-ff --no-commit 4b58cbdaf95d812dd772e135446e3242d5fe986f 2>&1 | tail; git status --short | grep -v '^A ' | head -30",
+  "escalated_at": "2026-12-16T22:28:33.439Z",
+  "due": "2026-12-16T22:28:35.160Z",
+  "fired_at": "2026-12-16T22:28:35.163Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_01UoZ5gB71rW2fym5k4tbF2x (tool-confirmation) turn 485eb97c-34a3-4894-81ba-c1ef91d8b586. opened 2026-12-16T22:28:33.439Z (1s ago). why uncovered: path outside workdir: ../merge-lane-tv15/count.sh. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/merge-lane-tv14 && cp ../merge-lane-tv15/count.sh . && for r in c5476d2 50d2912 4b58cbd; do sh count.sh $r; done; cd agent-mesh && git merge --no-ff --no-commit 4b58cbdaf95d812dd772e135446e3242d5fe986f 2>&1 | tail; git status --short | grep -v '^A ' | head -30\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01UoZ5gB71rW2fym5k4tbF2x (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
