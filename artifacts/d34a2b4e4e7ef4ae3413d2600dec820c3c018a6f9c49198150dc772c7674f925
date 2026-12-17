@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-f6e11a762337",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_018maU8A4fzkx8SNm4WnGHRn",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2c976643-cd82-4d30-b817-7e055127f866"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ../inputs",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "ls tests/live; grep -rl \"playwright\" --include=*.json --include=*.mjs --include=*.md . 2>/dev/null | grep -v node_modules | head; ls tools/event-feed/harness; sed -n 1,80p tools/event-feed/README.md; cd ../inputs; for n in 13 14 23 24 36 37; do sed -n \"$((n+1))p\" obsleg-01.feed.jsonl; done | cut -c1-900",
+  "gate_text_truncated": false,
+  "command_shape": "ls tests/live; grep -rl \"playwright\" --include=*.json --include=*.mjs --include=*.md . 2>/dev/null | grep -v node_modules | head; ls tools/event-feed/harness; sed -n 1,80p tools/event-feed/README.md; cd ../inputs; for n in 13 14 23 24 36 37; do sed -n \"$((n+1))p\" obsleg-01.feed.jsonl; done | cut -c1-900",
+  "escalated_at": "2026-12-17T14:46:04.144Z",
+  "due": "2026-12-17T14:46:09.482Z",
+  "fired_at": "2026-12-17T14:46:09.485Z",
+  "age_s": 5,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 gate toolu_018maU8A4fzkx8SNm4WnGHRn (tool-confirmation) turn 2c976643-cd82-4d30-b817-7e055127f866. opened 2026-12-17T14:46:04.144Z (5s ago). why uncovered: path outside workdir: ../inputs. exact gate text:\nls tests/live; grep -rl \"playwright\" --include=*.json --include=*.mjs --include=*.md . 2>/dev/null | grep -v node_modules | head; ls tools/event-feed/harness; sed -n 1,80p tools/event-feed/README.md; cd ../inputs; for n in 13 14 23 24 36 37; do sed -n \"$((n+1))p\" obsleg-01.feed.jsonl; done | cut -c1-900\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 --gate toolu_018maU8A4fzkx8SNm4WnGHRn (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_018maU8A4fzkx8SNm4WnGHRn",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 --gate toolu_018maU8A4fzkx8SNm4WnGHRn"
+    }
+  ]
+}
