@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-4ecd561f75fb",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f",
+    "gateId": "toolu_01YXa4WkhXZwUFDEVa42mfva",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/usr/local/bin:/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/g1; M=$(docker ps --filter label=ahpd.keeper=bot:mgr --format '{{.Names}}'); echo machine=$M\nf=$(docker exec $M sh -c 'ls /ahpd/claude/projects/*/*.jsonl'); echo $f; docker exec $M cat $f | python3 -I tools/rawtools.py \"\" 500 | grep -v '^ ' | tee evidence/item7-mgr-raw-tools.txt\ndocker exec $M sh -c 'ls -la /tmp/mgr-bash-outside.txt /root/mgr-bash-home.txt; ls /opt/ahpd'\ndocker inspect $M --format 'SecOpt={{.HostConfig.SecurityO",
+  "escalated_at": "2026-12-16T23:54:06.016Z",
+  "due": "2026-12-16T23:54:06.016Z",
+  "fired_at": "2026-12-16T23:54:06.122Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01YXa4WkhXZwUFDEVa42mfva (tool-confirmation) on ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-4ecd561f75fb --by <hand>. command: export PATH=/usr/local/bin:/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/g1; M=$(docker ps --filter label=ahpd.keeper=bot:mgr --format '{{.Names}}'); echo machine=$M\nf=$(docker exec $M sh -c 'ls /ahpd/clau",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
