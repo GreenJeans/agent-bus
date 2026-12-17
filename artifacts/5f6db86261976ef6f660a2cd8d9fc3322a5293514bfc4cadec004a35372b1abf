@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01SNxUFTUGsABYmpEwDnrzZn (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T21:00:02.001Z (2s ago). why uncovered: path outside workdir: /opt/homebrew/bin. exact gate text:\nexport PATH=/usr/local/bin:/opt/homebrew/bin:$PATH; mkdir -p ~/ahpd-spike/g1/evidence; cd ~/ahpd-spike/g1/evidence; { date -u; docker version --format '{{.Server.Version}} {{.Server.Os}}/{{.Server.Arch}}'; docker ps -a; docker volume ls; docker images; } > docker-baseline.txt 2>&1; cat docker-baseline.txt; ls -la ~/ahpd-spike/g0 ~/ahpd-spike/g0/probe; lsof -nP -iTCP:9191 -iTCP:9192 -iTCP:9193 -sTCP:LISTEN\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01SNxUFTUGsABYmpEwDnrzZn (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-8b17c5088da2",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T21:00:02.001Z",
+  "due": "2026-12-16T21:00:04.756Z",
+  "fired_at": "2026-12-16T21:00:04.757Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01SNxUFTUGsABYmpEwDnrzZn",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "question": "Answer this uncovered gate? toolu_01SNxUFTUGsABYmpEwDnrzZn",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01SNxUFTUGsABYmpEwDnrzZn"
+    }
+  ]
+}
