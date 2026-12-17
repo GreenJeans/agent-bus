@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a gate toolu_01D7tzGobqaGdZijVgQocjAF (tool-confirmation) turn 6afea647-bc1c-4c7e-93ae-2049914b5469. opened 2026-12-17T00:19:48.835Z (4s ago). why uncovered: command not in envelope: names(){. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/merge-lane-tv22/agent-mesh && names(){ for f in $(git ls-tree -r --name-only $1 -- traceview/tests tools/traceview-e2e/tests | grep -E '\\.(py|ts)$'); do git show $1:$f | grep -oE \"^\\s*def test[A-Za-z0-9_]*|^\\s*test\\(['\\\"][^'\\\"]*\" | sed \"s|^ *|$f::|\"; done | sort; }; names bc0f7c8 > /tmp/n-main; names 184ff4b > /tmp/n-br; names HEAD > /tmp/n-m; echo \"main missing: $(comm -23 /tmp/n-main /tmp/n-m | wc -l)\"; echo \"branch missing: $(comm -23 /tmp/n-br /tmp/n-m | wc -l)\"; echo \"new-only: $(comm -13 <(sort -u /tmp/n-main /tmp/n-br) /tmp/n-m | wc -l)\"; wc -l /tmp/n-*; cp /tmp/n-main ../evidence/names-main.txt; cp /tmp/n-br ../evidence/names-branch.txt; cp /tmp/n-m ../evidence/names-merged.txt\n# lines removed from tests on merge vs each parent\nfor p in bc0f7c8 184ff4b; do echo \"== removed vs $p\"; git diff $p HEAD -- traceview/tests/*.py tools/traceview-e2e/tests | grep -E '^-[^-]' | wc -l; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a --gate toolu_01D7tzGobqaGdZijVgQocjAF (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-ac6997ae58df",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T00:19:48.835Z",
+  "due": "2026-12-17T00:19:53.439Z",
+  "fired_at": "2026-12-17T00:19:53.441Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01D7tzGobqaGdZijVgQocjAF",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6afea647-bc1c-4c7e-93ae-2049914b5469"
+  },
+  "question": "Answer this uncovered gate? toolu_01D7tzGobqaGdZijVgQocjAF",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a --gate toolu_01D7tzGobqaGdZijVgQocjAF"
+    }
+  ]
+}
