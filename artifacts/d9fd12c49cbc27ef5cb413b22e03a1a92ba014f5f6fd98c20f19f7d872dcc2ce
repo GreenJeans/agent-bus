@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-0871996ec805",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Vq6MbdM4W7WZfbSnJF7YDT",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "099548b5-6e34-4f6f-9179-7617d583fd46"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/amend-close/agent-mesh && git status --short | head; git log --oneline -1; GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git ls-remote origin refs/heads/build/seat-host-amend-close; cd mcp-servers/agent-mesh && export PATH=/opt/homebrew/bin:$PATH TMPDIR=/Users/tylermorita/ahpd-spike/work/amend-close/tmp && npx tsc -b && echo TSC_OK && node --test tests/seat-amend-close.test.mjs tests/seat-host.test.mjs tests/seat-registry.test.mjs tests/seat-receipt.test.mjs 2>&1 | grep -E \"^\u2139 (tests|pass|fail)\"; python3 -I -c \"\nimport json;s=[x for x in json.load(open('/Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/registry.json'))['seats'] if x['id']=='wren-keel'][0]\nprint('registry:', s['wakeCount'], s['pendingWake'], json.dumps(s['lastReceiptRef']))\nr=json.load(open('/Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/receipts/wren-keel/wren-keel-w0007.json'))\nprint('receipt: verified', r['verified'], 'close' in r, r['close']['ref'], r['close']['amendment'])\"; ls -la /Users/tylermorita/ahpd-spike/work/amend-close/DONE-AMEND-CLOSE.md",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/amend-close/agent-mesh && git status --short | head; git log --oneline -1; GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git ls-remote origin refs/heads/build/seat-host-amend-close; cd mcp-servers/agent-mesh && export PATH=/opt/homebrew/bin:$PATH TMPDIR=/Users/tylermorita/ahpd-spike/work/amend-close/tmp && npx tsc -b && echo TSC_OK && node --test tests/seat-amend-close.test.mjs tests/seat-host.test.mjs tests/seat-registry.test.mjs tests/seat-receipt.test.mjs 2>&1 | grep -E \"^\u2139 (tests|pass|fail)\"; python3 -I -c \"\nimport json;s=[x for x in json.load(open('/Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/registry.json'))['seats'] if x['id']=='wren-keel'][0]\nprint('registry:', s['wakeCount'], s['pendingWake'], json.dumps(s['lastReceiptRef']))\nr=json.load(open('/Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/receipts/wren-keel/wren-keel-w0007.json'))\nprint('receipt: verified', r['verified'], 'close' in r, r['close']['ref'], r['close']['amendment'])\"; ls -la /Users/tylermorita/ahpd-spike/work/amend-close/DONE-AMEND-CLOSE.md",
+  "escalated_at": "2026-12-17T10:58:08.808Z",
+  "due": "2026-12-17T10:58:10.315Z",
+  "fired_at": "2026-12-17T10:58:10.317Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 gate toolu_01Vq6MbdM4W7WZfbSnJF7YDT (tool-confirmation) turn 099548b5-6e34-4f6f-9179-7617d583fd46. opened 2026-12-17T10:58:08.808Z (1s ago). why uncovered: forbidden: ssh. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/amend-close/agent-mesh && git status --short | head; git log --oneline -1; GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git ls-remote origin refs/heads/build/seat-host-amend-close; cd mcp-servers/agent-mesh && export PATH=/opt/homebrew/bin:$PATH TMPDIR=/Users/tylermorita/ahpd-spike/work/amend-close/tmp && npx tsc -b && echo TSC_OK && node --test tests/seat-amend-close.test.mjs tests/seat-host.test.mjs tests/seat-registry.test.mjs tests/seat-receipt.test.mjs 2>&1 | grep -E \"^\u2139 (tests|pass|fail)\"; python3 -I -c \"\nimport json;s=[x for x in json.load(open('/Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/registry.json'))['seats'] if x['id']=='wren-keel'][0]\nprint('registry:', s['wakeCount'], s['pendingWake'], json.dumps(s['lastReceiptRef']))\nr=json.load(open('/Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/receipts/wren-keel/wren-keel-w0007.json'))\nprint('receipt: verified', r['verified'], 'close' in r, r['close']['ref'], r['close']['amendment'])\"; ls -la /Users/tylermorita/ahpd-spike/work/amend-close/DONE-AMEND-CLOSE.md\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 --gate toolu_01Vq6MbdM4W7WZfbSnJF7YDT (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
