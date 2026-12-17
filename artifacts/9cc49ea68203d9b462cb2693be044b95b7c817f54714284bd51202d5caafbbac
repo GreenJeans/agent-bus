@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-06289ad04ae1",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01HA6yuuUHMhbJLFQj2WQHFr",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "485eb97c-34a3-4894-81ba-c1ef91d8b586"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "git checkout -q -b lane/candidate && python3 - <<'EOF'\np='traceview/skin.py'; s=open(p).read()\nold='''    log or the capability; an empty log says so and is not dressed as success.\"\"\"\n    if \"actions\" not in doc and not ctx[\"capable\"]:'''\nassert old in s\ns=s.replace(old,'''    log or the capability; an empty log says so and is not dressed as success.\n    F-TV-14 serves ``actions: []`` on every document; the control contract is\n    wired only where it also serves a ``control`` block (``control.guest``\n    configured), so an empty log renders only there.\"\"\"\n    if not ctx[\"actions\"] and not ctx[\"capable\"] and doc.get(\"control\") is None:''')\nopen(p,'w').write(s)\np='traceview/tests/test_tv15_render.py'; s=open(p).read()\nold='''        doc = D.base_doc()\n        doc[\"actions\"] = []\n'''\nassert old in s\ns=s.replace(old,'''        doc = D.base_doc()\n        doc[\"actions\"] = []\n        doc[\"control\"] = {\"executor_mode\": None, \"last_poll_at\": None, \"pending\": 0}  # control.guest wired, not live\n''')\nopen(p,'w').write(s)\nEOF\ncd traceview/tests && python3 -c 'import tv15_docs; tv15_docs.write_fixture()' && cd ../.. && git diff --stat && git diff traceview/tests/fixtures/tv15/gate-contract-doc.json | grep '^[-+]' | grep -v '^+++\\|^---'; python3 -m unittest discover -s traceview/tests 2>&1 | tail -3",
+  "gate_text_truncated": false,
+  "command_shape": "git checkout -q -b lane/candidate && python3 - <<'EOF'\np='traceview/skin.py'; s=open(p).read()\nold='''    log or the capability; an empty log says so and is not dressed as success.\"\"\"\n    if \"actions\" not in doc and not ctx[\"capable\"]:'''\nassert old in s\ns=s.replace(old,'''    log or the capability; an empty log says so and is not dressed as success.\n    F-TV-14 serves ``actions: []`` on every document; the control contract is\n    wired only where it also serves a ``control`` block (``control.guest``\n    configured), so an empty log renders only there.\"\"\"\n    if not ctx[\"actions\"] and not ctx[\"capable\"] and doc.get(\"control\") is None:''')\nopen(p,'w').write(s)\np='traceview/tests/test_tv15_render.py'; s=open(p).read()\nold='''        doc = D.base_doc()\n        doc[\"actions\"] = []\n'''\nassert old in s\ns=s.replace(old,'''        doc = D.base_doc()\n        doc[\"actions\"] = []\n        doc[\"control\"] = {\"executor_mode\": None, \"last_poll_at\": None, \"pending\": 0}  # control.guest wired, not live\n''')\nopen(p,'w').write(s)\nEOF\ncd traceview/tests && python3 -c 'import tv15_docs; tv15_docs.write_fixture()' && cd ../.. && git diff --stat && git diff traceview/tests/fixtures/tv15/gate-contract-doc.json | grep '^[-+]' | grep -v '^+++\\|^---'; python3 -m unittest discover -s traceview/tests 2>&1 | tail -3",
+  "escalated_at": "2026-12-16T22:44:53.180Z",
+  "due": "2026-12-16T22:44:56.235Z",
+  "fired_at": "2026-12-16T22:44:56.237Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_01HA6yuuUHMhbJLFQj2WQHFr (tool-confirmation) turn 485eb97c-34a3-4894-81ba-c1ef91d8b586. opened 2026-12-16T22:44:53.180Z (3s ago). why uncovered: forbidden: python3 -c. exact gate text:\ngit checkout -q -b lane/candidate && python3 - <<'EOF'\np='traceview/skin.py'; s=open(p).read()\nold='''    log or the capability; an empty log says so and is not dressed as success.\"\"\"\n    if \"actions\" not in doc and not ctx[\"capable\"]:'''\nassert old in s\ns=s.replace(old,'''    log or the capability; an empty log says so and is not dressed as success.\n    F-TV-14 serves ``actions: []`` on every document; the control contract is\n    wired only where it also serves a ``control`` block (``control.guest``\n    configured), so an empty log renders only there.\"\"\"\n    if not ctx[\"actions\"] and not ctx[\"capable\"] and doc.get(\"control\") is None:''')\nopen(p,'w').write(s)\np='traceview/tests/test_tv15_render.py'; s=open(p).read()\nold='''        doc = D.base_doc()\n        doc[\"actions\"] = []\n'''\nassert old in s\ns=s.replace(old,'''        doc = D.base_doc()\n        doc[\"actions\"] = []\n        doc[\"control\"] = {\"executor_mode\": None, \"last_poll_at\": None, \"pending\": 0}  # control.guest wired, not live\n''')\nopen(p,'w').write(s)\nEOF\ncd traceview/tests && python3 -c 'import tv15_docs; tv15_docs.write_fixture()' && cd ../.. && git diff --stat && git diff traceview/tests/fixtures/tv15/gate-contract-doc.json | grep '^[-+]' | grep -v '^+++\\|^---'; python3 -m unittest discover -s traceview/tests 2>&1 | tail -3\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01HA6yuuUHMhbJLFQj2WQHFr (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
