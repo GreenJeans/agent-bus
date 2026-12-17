@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 gate toolu_01MSxs3jmkUP7GhJaEyr1UvK (tool-confirmation) turn cbd38a1d-442c-4fb5-a3b8-835fd141af03. opened 2026-12-17T15:27:46.751Z (3s ago). why uncovered: command substitution. exact gate text:\ncat >> tests/seat-host.test.mjs <<'EOF'\n\ntest('Q4-e keyed flow: every ticketed write (spawn, send, archive) is dry-run first and the real call carries the CLI-minted v1. ticket', async () => {\n  const w = seatWorld();\n  const p = pathsFor(w.registry);\n  await provision(w.env, p, KEEL_DEF);\n  await wake(w.env, p, 'keel', 'routine');\n  await rotate(w.env, p, 'keel');\n  const keyed = /^v1\\.\\d+\\.[0-9a-f]+\\.[0-9a-f]{64}$/;\n  const real = writes(w.host.calls);\n  assert.deepEqual([...new Set(real.map((c) => c[0]))].sort(), ['archive', 'send', 'spawn']);\n  for (const c of real) assert.match(arg(c, c[0] === 'archive' ? '--confirm-sha256' : '--ticket-sha256'), keyed, `${c[0]} carries a keyed ticket`);\n  assert.equal(w.host.dryRuns.length, real.length, 'one dry-run mint per real write');\n  assert.ok(w.host.dryRuns.every((c) => !c.includes('--ticket-sha256') && !c.includes('--confirm-sha256')), 'the dry-run is minted without any caller-computed ticket');\n  const sends = readTrace(p, 'keel').filter((e) => e.op === 'wake-sent');\n  assert.match(sends[0].ticketSha256, keyed, 'the trace records the keyed ticket');\n});\n\ntest('Q4-e keyed flow: a CLI whose dry-run returns an unkeyed sha (pre-0.5.0) is refused, nothing is sent', async () => {\n  const w = seatWorld();\n  const p = pathsFor(w.registry);\n  await provision(w.env, p, KEEL_DEF);\n  w.host.legacyDryRun();\n  const r = await wake(w.env, p, 'keel', 'routine');\n  assert.notEqual(r.kind, 'filed');\n  assert.equal(w.host.calls.filter((c) => c[0] === 'send').length, 0, 'no real send went out');\n});\n\ntest('Q4-e keyed flow: a gated wake answer is minted by the answer dry-run and carries the v1. ticket', async () => {\n  const w = seatWorld();\n  const p = pathsFor(w.registry);\n  await provision(w.env, p, KEEL_DEF);\n  const parked = await wake(w.env, p, 'keel', 'gated');\n  assert.equal(parked.kind, 'parked');\n  await resumeWake(w.env, p, 'keel', 'approve');\n  const a = w.host.calls.find((c) => c[0] === 'answer');\n  assert.match(arg(a, '--ticket-sha256'), /^v1\\./);\n  assert.ok(w.host.dryRuns.some((c) => c[0] === 'answer'));\n});\nEOF\ncat > tests/room-advance-keyed.test.mjs <<'EOF'\n// Q4-e: the room-advance default sender mints its ticket through the CLI's own --dry-run (keyed v1.), never an in-process sha.\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport fs from 'node:fs';\nimport os from 'node:os';\nimport path from 'node:path';\nimport { fileURLToPath } from 'node:url';\nimport { ahpSender } from '../dist/room-advance.js';\n\nconst FAKE = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'advance-seat-cli.mjs');\nconst world = (env = {}) => {\n  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'q4e-adv-'));\n  const records = path.join(root, 'records');\n  const ws = path.join(root, 'ws');\n  fs.mkdirSync(path.join(records, 'c1'), { recursive: true });\n  fs.mkdirSync(ws);\n  fs.writeFileSync(path.join(records, 'c1', 'instantiation-manifest.json'), JSON.stringify({ participants: [{ session_uri: 'ahp-session:/s1', workspace: ws }] }));\n  const log = path.join(root, 'log.jsonl');\n  Object.assign(process.env, { ADVANCE_FAKE_LOG: log, ADVANCE_FAKE_RECORDS: records, ADVANCE_FAKE_DELAY_MS: '10', ...env });\n  const send = ahpSender({ cliCommand: [process.execPath, FAKE], tokenFile: undefined, textDir: path.join(root, 'turns') });\n  const req = { corr: 'c1', turnId: 't1', seat: 'a', session: 'ahp-session:/s1', model: { id: 'sonnet', effort: 'medium' }, host: 'ws://127.0.0.1:9191', text: 'hello\\nRECEIPT: r.json\\n', textSha256: 'ignored' };\n  const lines = () => fs.readFileSync(log, 'utf8').trim().split('\\n').map((l) => JSON.parse(l));\n  return { send, req, lines };\n};\n\ntest('Q4-e room-advance: the send dry-runs, and the real call carries the v1. ticket the dry-run minted', async () => {\n  delete process.env.ADVANCE_FAKE_LEGACY;\n  const w = world();\n  const r = await w.send(w.req);\n  assert.equal(r.accepted, true, JSON.stringify(r));\n  const sent = w.lines().find((l) => l.verb === 'send');\n  assert.match(sent.ticket, /^v1\\.\\d+\\.[0-9a-f]+\\.[0-9a-f]{64}$/);\n  assert.ok(w.lines().some((l) => l.verb === 'send-dry-run'));\n});\n\ntest('Q4-e room-advance: a dry-run that returns a bare sha (pre-0.5.0 CLI) is refused and nothing is sent', async () => {\n  const w = world({ ADVANCE_FAKE_LEGACY: '1' });\n  const r = await w.send(w.req);\n  delete process.env.ADVANCE_FAKE_LEGACY;\n  assert.equal(r.accepted, false);\n  assert.match(r.reason, /no keyed v1\\. ticket/);\n  assert.equal(w.lines().some((l) => l.verb === 'send'), false);\n});\nEOF\nexport PATH=/opt/homebrew/bin:$PATH; (npm ci --silent 2>&1 | tail -3); npm run build 2>&1 | tail -15\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 --gate toolu_01MSxs3jmkUP7GhJaEyr1UvK (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-7210736ae417",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T15:27:46.751Z",
+  "due": "2026-12-17T15:27:49.847Z",
+  "fired_at": "2026-12-17T15:27:49.848Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01MSxs3jmkUP7GhJaEyr1UvK",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cbd38a1d-442c-4fb5-a3b8-835fd141af03"
+  },
+  "question": "Answer this uncovered gate? toolu_01MSxs3jmkUP7GhJaEyr1UvK",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 --gate toolu_01MSxs3jmkUP7GhJaEyr1UvK"
+    }
+  ]
+}
