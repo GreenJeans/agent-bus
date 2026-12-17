@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-c6069f82d530",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01U7YoGSXgiUUr7vcjU6VUZF",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4fa41a8-655a-4d1a-9b97-1a4d5e835719"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: (cd",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/turn-timing/repo && export PATH=/opt/homebrew/bin:$PATH && (cd mcp-servers/agent-mesh && npx tsc -b && echo TSC-OK && npx eslint src && echo ESLINT-OK) > ../scratch/static.log 2>&1; (npm run test:server > ../scratch/server2.log 2>&1; echo \"server exit $?\" >> ../scratch/server2.log; npm run test:docs > ../scratch/docs2.log 2>&1; echo \"docs exit $?\" >> ../scratch/docs2.log)",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/turn-timing/repo && export PATH=/opt/homebrew/bin:$PATH && (cd mcp-servers/agent-mesh && npx tsc -b && echo TSC-OK && npx eslint src && echo ESLINT-OK) > ../scratch/static.log 2>&1; (npm run test:server > ../scratch/server2.log 2>&1; echo \"server exit $?\" >> ../scratch/server2.log; npm run test:docs > ../scratch/docs2.log 2>&1; echo \"docs exit $?\" >> ../scratch/docs2.log)",
+  "escalated_at": "2026-12-16T21:58:48.871Z",
+  "due": "2026-12-16T21:58:50.504Z",
+  "fired_at": "2026-12-16T21:58:50.505Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 gate toolu_01U7YoGSXgiUUr7vcjU6VUZF (tool-confirmation) turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. opened 2026-12-16T21:58:48.871Z (1s ago). why uncovered: command not in envelope: (cd. exact gate text:\ncd ~/ahpd-spike/work/turn-timing/repo && export PATH=/opt/homebrew/bin:$PATH && (cd mcp-servers/agent-mesh && npx tsc -b && echo TSC-OK && npx eslint src && echo ESLINT-OK) > ../scratch/static.log 2>&1; (npm run test:server > ../scratch/server2.log 2>&1; echo \"server exit $?\" >> ../scratch/server2.log; npm run test:docs > ../scratch/docs2.log 2>&1; echo \"docs exit $?\" >> ../scratch/docs2.log)\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 --gate toolu_01U7YoGSXgiUUr7vcjU6VUZF (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
