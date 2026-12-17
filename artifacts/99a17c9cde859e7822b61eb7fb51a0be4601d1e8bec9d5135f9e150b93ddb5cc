@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-1292740b9768",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01GWycAiUueARzBdqX3HYxbX",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cf1cd9ae-0726-4449-86f4-39dd90e16b60"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "R=~/workspace/builds; B=/Users/tylermorita/ahpd-spike/work/b4-coverage/agent-mesh; (cd $R && ls -la; shasum -a 256 *.json) > /tmp/b4-demo/before.txt 2>&1; python3 -I $B/gate-router/bin/gate-router census --registry $R > /tmp/b4-demo/census.json; echo rc=$?; (cd $R && ls -la; shasum -a 256 *.json) > /tmp/b4-demo/after.txt 2>&1; cmp /tmp/b4-demo/before.txt /tmp/b4-demo/after.txt && echo \"REGISTRY UNCHANGED (ls -la + sha256 of every entry identical)\"; python3 -c \"\nimport json;c=json.load(open('/tmp/b4-demo/census.json'));print(c['entries'],c['counts']);print(c['legacy'][:8])\"",
+  "gate_text_truncated": false,
+  "command_shape": "R=~/workspace/builds; B=/Users/tylermorita/ahpd-spike/work/b4-coverage/agent-mesh; (cd $R && ls -la; shasum -a 256 *.json) > /tmp/b4-demo/before.txt 2>&1; python3 -I $B/gate-router/bin/gate-router census --registry $R > /tmp/b4-demo/census.json; echo rc=$?; (cd $R && ls -la; shasum -a 256 *.json) > /tmp/b4-demo/after.txt 2>&1; cmp /tmp/b4-demo/before.txt /tmp/b4-demo/after.txt && echo \"REGISTRY UNCHANGED (ls -la + sha256 of every entry identical)\"; python3 -c \"\nimport json;c=json.load(open('/tmp/b4-demo/census.json'));print(c['entries'],c['counts']);print(c['legacy'][:8])\"",
+  "escalated_at": "2026-12-17T11:46:00.247Z",
+  "due": "2026-12-17T11:46:01.656Z",
+  "fired_at": "2026-12-17T11:46:01.658Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 gate toolu_01GWycAiUueARzBdqX3HYxbX (tool-confirmation) turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. opened 2026-12-17T11:46:00.247Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\nR=~/workspace/builds; B=/Users/tylermorita/ahpd-spike/work/b4-coverage/agent-mesh; (cd $R && ls -la; shasum -a 256 *.json) > /tmp/b4-demo/before.txt 2>&1; python3 -I $B/gate-router/bin/gate-router census --registry $R > /tmp/b4-demo/census.json; echo rc=$?; (cd $R && ls -la; shasum -a 256 *.json) > /tmp/b4-demo/after.txt 2>&1; cmp /tmp/b4-demo/before.txt /tmp/b4-demo/after.txt && echo \"REGISTRY UNCHANGED (ls -la + sha256 of every entry identical)\"; python3 -c \"\nimport json;c=json.load(open('/tmp/b4-demo/census.json'));print(c['entries'],c['counts']);print(c['legacy'][:8])\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01GWycAiUueARzBdqX3HYxbX (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
