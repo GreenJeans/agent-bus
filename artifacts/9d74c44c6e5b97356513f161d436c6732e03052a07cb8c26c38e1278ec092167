@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 gate toolu_01R4nRPLi5rNtQgsu494w9NE (tool-confirmation) turn 87554d25-d4ef-4fe8-99fb-065e9ac4b0be. opened 2026-12-16T21:43:16.896Z (2s ago). why uncovered: command not in envelope: import. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/merge-lane-tv15/agent-mesh/traceview/tests && grep -n 'def write_fixture\\|DOC_PATH\\|_note' -A8 tv15_docs.py | head -40; python3 -I - <<'EOF'\nimport sys, json; sys.path.insert(0,'.')\nimport tv15_docs as D\nfresh=json.loads(json.dumps(D.contract_doc(),sort_keys=True))\ncom=json.load(open(D.DOC_PATH)); com.pop('_note',None)\ndef diff(a,b,p=''):\n    if type(a)!=type(b): print(p,'type',repr(a)[:200],'|',repr(b)[:200]); return\n    if isinstance(a,dict):\n        for k in set(a)|set(b):\n            if k not in a: print(p+'/'+k,'only committed',repr(b[k])[:200])\n            elif k not in b: print(p+'/'+k,'only fresh',repr(a[k])[:200])\n            else: diff(a[k],b[k],p+'/'+k)\n    elif isinstance(a,list):\n        if len(a)!=len(b): print(p,'len',len(a),len(b))\n        for i,(x,y) in enumerate(zip(a,b)): diff(x,y,p+'/%d'%i)\n    elif a!=b: print(p,repr(a)[:200],'|',repr(b)[:200])\ndiff(fresh,com)\nEOF\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 --gate toolu_01R4nRPLi5rNtQgsu494w9NE (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-823535a0ed7a",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T21:43:16.896Z",
+  "due": "2026-12-16T21:43:19.205Z",
+  "fired_at": "2026-12-16T21:43:19.206Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01R4nRPLi5rNtQgsu494w9NE",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "87554d25-d4ef-4fe8-99fb-065e9ac4b0be"
+  },
+  "question": "Answer this uncovered gate? toolu_01R4nRPLi5rNtQgsu494w9NE",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 --gate toolu_01R4nRPLi5rNtQgsu494w9NE"
+    }
+  ]
+}
