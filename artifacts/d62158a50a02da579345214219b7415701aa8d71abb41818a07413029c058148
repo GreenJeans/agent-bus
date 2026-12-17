@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd gate toolu_01STRA9wPUtt5rbnPb55iVL1 (tool-confirmation) turn bcd87c0c-2ec6-4210-b32d-dfde95b8bc88. opened 2026-12-17T07:48:49.284Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/work/b3o2-bridge/agent-mesh/lanes/langgraph && /usr/bin/python3 -m unittest tests.test_driver_park_bridge 2>&1 | grep -m2 Error; T=$(mktemp -d); /usr/bin/python3 -I -c \"import ast,sys;ast.parse(open('lg_lane/park_bridge.py').read(), feature_version=(3,9));print('3.9 parse ok')\"; BOARD_EVENTS_PATH=$T/spool.jsonl /usr/bin/python3 tests/fixtures/board/board-event.py init; /usr/bin/python3 -I lg_lane/park_bridge.py relay-tick --runs-root ~/workspace/build-driver/runs --checkpoint $T/cp.json --emitter tests/fixtures/board/board-event.py --spool $T/spool.jsonl --status $T/STATUS.json | python3 -c \"import json,sys;d=json.load(sys.stdin);print(d['ok'],d['exit'],d['parks'],len(d['appended']),d['error'])\"; wc -l $T/spool.jsonl; ls -la ~/workspace/build-driver/trace.jsonl\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd --gate toolu_01STRA9wPUtt5rbnPb55iVL1 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-e5d103764a42",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T07:48:49.284Z",
+  "due": "2026-12-17T07:48:50.973Z",
+  "fired_at": "2026-12-17T07:48:50.974Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01STRA9wPUtt5rbnPb55iVL1",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bcd87c0c-2ec6-4210-b32d-dfde95b8bc88"
+  },
+  "question": "Answer this uncovered gate? toolu_01STRA9wPUtt5rbnPb55iVL1",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd --gate toolu_01STRA9wPUtt5rbnPb55iVL1"
+    }
+  ]
+}
