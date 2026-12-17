@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-e87567e20e3b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01DuixWjAitgNLz2v8gx8h7i",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c611a153-15c5-4d2f-b84e-f17c61b16577"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ../merged",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH && L=$PWD/../merged && (cd mcp-servers/agent-mesh && npm run build > $L/build.log 2>&1; echo \"build exit=$?\"; npm run lint > $L/lint.log 2>&1; echo \"lint exit=$?\"; npm test > $L/server.log 2>&1; echo \"server exit=$?\"); npm run test:docs > $L/docs.log 2>&1; echo \"docs exit=$?\"; for f in server docs; do echo \"== $f\"; grep -E '^\u2139 (tests|pass|fail|skipped)' $L/$f.log; done; git status --short | head",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && L=$PWD/../merged && (cd mcp-servers/agent-mesh && npm run build > $L/build.log 2>&1; echo \"build exit=$?\"; npm run lint > $L/lint.log 2>&1; echo \"lint exit=$?\"; npm test > $L/server.log 2>&1; echo \"server exit=$?\"); npm run test:docs > $L/docs.log 2>&1; echo \"docs exit=$?\"; for f in server docs; do echo \"== $f\"; grep -E '^\u2139 (tests|pass|fail|skipped)' $L/$f.log; done; git status --short | head",
+  "escalated_at": "2026-12-16T21:07:05.724Z",
+  "due": "2026-12-16T21:07:07.612Z",
+  "fired_at": "2026-12-16T21:07:07.613Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 gate toolu_01DuixWjAitgNLz2v8gx8h7i (tool-confirmation) turn c611a153-15c5-4d2f-b84e-f17c61b16577. opened 2026-12-16T21:07:05.724Z (1s ago). why uncovered: path outside workdir: ../merged. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH && L=$PWD/../merged && (cd mcp-servers/agent-mesh && npm run build > $L/build.log 2>&1; echo \"build exit=$?\"; npm run lint > $L/lint.log 2>&1; echo \"lint exit=$?\"; npm test > $L/server.log 2>&1; echo \"server exit=$?\"); npm run test:docs > $L/docs.log 2>&1; echo \"docs exit=$?\"; for f in server docs; do echo \"== $f\"; grep -E '^\u2139 (tests|pass|fail|skipped)' $L/$f.log; done; git status --short | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 --gate toolu_01DuixWjAitgNLz2v8gx8h7i (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
