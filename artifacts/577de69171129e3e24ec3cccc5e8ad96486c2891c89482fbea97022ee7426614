@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-d4de9e9faee2",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "turnId": "b648c02e-4cfd-49af-8bbd-29239ce57b8b",
+    "gateId": "toolu_01Ef9wQ49gfhpqDc3VP4LBaF",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; R=~/ahpd-spike/work/convene-records; shasum $R/room-20261216-step3-01/convene-record.json; for a in convened now; do node dist/room-cli.js budget --records-root $R --corr room-20261216-step3-01 --turns 5 --as-of $a | python3 -c \"import json,sys;d=json.load(sys.stdin);b=d['budget'];print(d['as_of'],{k:b[k] for k in ['n','median_s','p90_s','turns','budget_s','deadline','mark']}, b['basis'])\"; done; shasum $R/room-20261216-step3-01/convene-record.json",
+  "escalated_at": "2026-12-17T10:03:44.983Z",
+  "due": "2026-12-17T10:03:44.983Z",
+  "fired_at": "2026-12-17T10:03:45.157Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Ef9wQ49gfhpqDc3VP4LBaF (tool-confirmation) on ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-d4de9e9faee2 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; R=~/ahpd-spike/work/convene-records; shasum $R/room-20261216-step3-01/convene-record.json; for a in convened now; do node dist/room-cli.js budget --records-root $R",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
