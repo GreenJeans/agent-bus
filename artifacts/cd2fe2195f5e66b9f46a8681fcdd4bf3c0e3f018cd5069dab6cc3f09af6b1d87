@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-5061b0bdf017",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01NszovBXTJe8HxFM9FjT6a5",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/t2-a-tailer/evidence && /usr/bin/python3 -c \"\nimport json,collections\nd=json.load(open('feed.json'))\nprint(type(d), list(d.keys())[:10] if isinstance(d,dict) else len(d))\nev=d['events'] if isinstance(d,dict) else d\nprint(len(ev))\nc=collections.Counter((e['corr'],e['group'],e['kind']) for e in ev)\nfor k,v in sorted(c.items()): print(v,k)\nprint(json.dumps(ev[0],indent=1)[:1500])\n\"",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/t2-a-tailer/evidence && /usr/bin/python3 -c \"\nimport json,collections\nd=json.load(open('feed.json'))\nprint(type(d), list(d.keys())[:10] if isinstance(d,dict) else len(d))\nev=d['events'] if isinstance(d,dict) else d\nprint(len(ev))\nc=collections.Counter((e['corr'],e['group'],e['kind']) for e in ev)\nfor k,v in sorted(c.items()): print(v,k)\nprint(json.dumps(ev[0],indent=1)[:1500])\n\"",
+  "escalated_at": "2026-12-17T09:22:42.580Z",
+  "due": "2026-12-17T09:22:45.736Z",
+  "fired_at": "2026-12-17T09:22:45.737Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b gate toolu_01NszovBXTJe8HxFM9FjT6a5 (tool-confirmation) turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. opened 2026-12-17T09:22:42.580Z (3s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/work/t2-a-tailer/evidence && /usr/bin/python3 -c \"\nimport json,collections\nd=json.load(open('feed.json'))\nprint(type(d), list(d.keys())[:10] if isinstance(d,dict) else len(d))\nev=d['events'] if isinstance(d,dict) else d\nprint(len(ev))\nc=collections.Counter((e['corr'],e['group'],e['kind']) for e in ev)\nfor k,v in sorted(c.items()): print(v,k)\nprint(json.dumps(ev[0],indent=1)[:1500])\n\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01NszovBXTJe8HxFM9FjT6a5 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01NszovBXTJe8HxFM9FjT6a5",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01NszovBXTJe8HxFM9FjT6a5"
+    }
+  ]
+}
