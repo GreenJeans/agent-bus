@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-5938f9b76635",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_011Fbj3untej4xRzA6Vebh6z",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g1; grep -i \"grant\" evidence/daemon-1.out evidence/daemon-2.out | grep -v \"access deny\\|turn turn\" | cut -c1-400 | head; python3 -c \"import json;print(json.load(open('node_modules/@ahpd/bot/package.json')).get('ahpd',{}).get('grants'))\"",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g1; grep -i \"grant\" evidence/daemon-1.out evidence/daemon-2.out | grep -v \"access deny\\|turn turn\" | cut -c1-400 | head; python3 -c \"import json;print(json.load(open('node_modules/@ahpd/bot/package.json')).get('ahpd',{}).get('grants'))\"",
+  "escalated_at": "2026-12-16T22:25:44.031Z",
+  "due": "2026-12-16T22:25:49.279Z",
+  "fired_at": "2026-12-16T22:25:49.281Z",
+  "age_s": 5,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_011Fbj3untej4xRzA6Vebh6z (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T22:25:44.031Z (5s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/g1; grep -i \"grant\" evidence/daemon-1.out evidence/daemon-2.out | grep -v \"access deny\\|turn turn\" | cut -c1-400 | head; python3 -c \"import json;print(json.load(open('node_modules/@ahpd/bot/package.json')).get('ahpd',{}).get('grants'))\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_011Fbj3untej4xRzA6Vebh6z (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
