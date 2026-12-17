@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-d9ee7f851d4c",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97",
+    "turnId": "a37ff134-29da-4696-bc21-2125d15ce6c2",
+    "gateId": "toolu_01Amui2LENF7BqCCaYmThGro",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/d0084-fix3 && diff ../../taskings/verify-counting-d0084-fix2/work/verifier_harness.py verifier_harness_fix3.py | grep -c '^>'; shasum -a 256 PACKET.md coverage_audit.py fix2-to-fix3.diff h4_cleanup.py test_d0084_fix.py test_d0084_fix3.py verifier_harness_fix3.py > SHA256SUMS.txt && cat SHA256SUMS.txt && shasum -a 256 -c SHA256SUMS.txt | grep -vc OK$; echo \"== re-run suites from the staged packet\"; D0084_TOOLS=$PWD python3 -I ",
+  "escalated_at": "2026-12-17T07:53:18.158Z",
+  "due": "2026-12-17T07:53:18.158Z",
+  "fired_at": "2026-12-17T07:53:18.326Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Amui2LENF7BqCCaYmThGro (tool-confirmation) on ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97 turn a37ff134-29da-4696-bc21-2125d15ce6c2. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-d9ee7f851d4c --by <hand>. command: cd ~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/d0084-fix3 && diff ../../taskings/verify-counting-d0084-fix2/work/verifier_harness.py verifier_harness_fix3.py | grep -c '^>'; sh",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
