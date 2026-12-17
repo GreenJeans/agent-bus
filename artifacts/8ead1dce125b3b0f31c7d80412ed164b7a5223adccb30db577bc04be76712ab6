@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-d74bc5225adc",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "turnId": "1a7eaf40-d6a4-480a-98ed-507a105ff82d",
+    "gateId": "toolu_0115sQiAT3DKzrmM7bC9RNQB",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv24-fix && python3 - <<'EOF'\np='DONE-FTV24.md'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert s.count(a)==1,a; s=s.replace(a,b)\nrep('''COMPLETE \u2014 F-TV-24 Held premise pass: all four fixes landed on `build/tv24-held-premise` @ `2edf97c`. kit-foundation-cont stays in Held as DONE-UNCLOSED at its briefed shape. Two disclosures: the deployed record has since been reported, and the exhibit \"after\" rows come from reconstructed records. See Findings.''',\n'''COMPLETE \u2014 F-TV",
+  "escalated_at": "2026-12-17T04:10:38.852Z",
+  "due": "2026-12-17T04:15:38.852Z",
+  "fired_at": "2026-12-17T04:15:38.853Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_0115sQiAT3DKzrmM7bC9RNQB (tool-confirmation) on ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 turn 1a7eaf40-d6a4-480a-98ed-507a105ff82d. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-d74bc5225adc --by <hand>. command: cd ~/ahpd-spike/work/tv24-fix && python3 - <<'EOF'\np='DONE-FTV24.md'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert s.count(a)==1,a; s=s.replace(a,b)\nrep('''COMPLETE \u2014 F-TV-24 Held premise pas",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
