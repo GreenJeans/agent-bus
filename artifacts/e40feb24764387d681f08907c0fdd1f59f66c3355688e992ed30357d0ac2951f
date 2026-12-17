@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 gate toolu_01Fydt1L2ErgQfPeZ8CRjWxL (tool-confirmation) turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. opened 2026-12-17T11:11:31.531Z (1s ago). why uncovered: path outside workdir: /fixtures/advance-room.mjs. exact gate text:\npython3 - <<'EOF'\np='tests/room-budget.test.mjs'\ns=open(p).read()\na=\"\"\"  const { roomInputs, SYN_WAKE } = await import('./fixtures/advance-room.mjs');\"\"\"\ns=s.replace(a,\"\"\"  const { roomInputs, SYN_WAKE, twoRounds } = await import('./fixtures/advance-room.mjs');\"\"\")\na=\"\"\"roomInputs(path.join(root, 'room-bud-0003'), 'room-bud-0003', []);\"\"\"\nassert s.count(a)==1\ns=s.replace(a,\"\"\"roomInputs(path.join(root, 'room-bud-0003'), 'room-bud-0003', twoRounds()); // the spec is not passed: a spec-less room\"\"\")\nopen(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH; node --test tests/room-budget.test.mjs 2>&1 | grep -E '^(\u2714|\u2716|\u2139 (pass|fail))|Error|!==' | head; node --test --test-name-pattern RB-3 tests/room-budget.test.mjs 2>&1 | grep -A15 'failing tests' | head -20\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_01Fydt1L2ErgQfPeZ8CRjWxL (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-d2b7705df67b",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T11:11:31.531Z",
+  "due": "2026-12-17T11:11:33.071Z",
+  "fired_at": "2026-12-17T11:11:33.073Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01Fydt1L2ErgQfPeZ8CRjWxL",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b648c02e-4cfd-49af-8bbd-29239ce57b8b"
+  },
+  "question": "Answer this uncovered gate? toolu_01Fydt1L2ErgQfPeZ8CRjWxL",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_01Fydt1L2ErgQfPeZ8CRjWxL"
+    }
+  ]
+}
