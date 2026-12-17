@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-ca778dc36bca",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f",
+    "gateId": "toolu_01GCWHdh4dWA6VLmpYAAAfby",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; G=ahp-session:/66a72c15-ff31-4c08-8cb3-5ef175f7ded8; E=../evidence/item6\ndate -u +%FT%TZ > $E-posts.txt\nnode gsay.mjs peer $G - 'OBS-PEER-LINE-4410: peer text in the observe group' >> $E-posts.txt 2>&1\nnode gsay.mjs tyler $G obs '@obs please reply with the word OBS-CALLED' 40 >> $E-posts.txt 2>&1\ncat $E-posts.txt; ls -la ../xdg/ahpd/bots/obs/ ../xdg/ahpd/bots/obs/* 2>&1 | head -30; grep -E \"obs|66a72c15\" ../evidence/daemon-4.out | gr",
+  "escalated_at": "2026-12-16T23:45:59.045Z",
+  "due": "2026-12-16T23:45:59.045Z",
+  "fired_at": "2026-12-16T23:45:59.165Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01GCWHdh4dWA6VLmpYAAAfby (tool-confirmation) on ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-ca778dc36bca --by <hand>. command: cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; G=ahp-session:/66a72c15-ff31-4c08-8cb3-5ef175f7ded8; E=../evidence/item6\ndate -u +%FT%TZ > $E-posts.txt\nnode gsay.mjs peer $G - 'OBS-PEER",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
