@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-45119585b449",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01HEjceCxRkQRUqZRsf3CRUm",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4fa41a8-655a-4d1a-9b97-1a4d5e835719"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: gh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/turn-timing/scratch && python3 -I - <<'EOF' > tables.md\nimport json\nS=json.load(open('summary.json')); P=json.load(open('thru_pc4.json'))\ndef hms(s):\n    if s is None: return '\u2014'\n    neg = s<0; s=abs(s); h=int(s//3600); m=int(s%3600//60); x=s%60\n    return ('-' if neg else '')+(f'{h}h{m:02d}m{x:04.1f}s' if h else f'{m}m{x:04.1f}s' if m else f'{x:.3f}s')\ndef t(x): return x[11:23]+'Z' if x else 'UNRECOVERABLE'\nprint('### Per-turn rows (all stamps 2026-12-16, UTC)\\n')\nprint('| # | turn | seat | round | dispatched_at | started_at | landed_at | turn time | gate wait | inter-round gap |')\nprint('|---|---|---|---|---|---|---|---|---|---|')\nfor i,r in enumerate(S['full_chain']['turns'],1):\n    g = r['gate_wait_secs']; \n    print(f\"| {i} | `{r['turn_id']}` | {r['seat']} | {r['round']} | {t(r['dispatched_at'])} | {t(r['started_at'])} | {t(r['landed_at'])} | {hms(r['turn_secs']) if r['turn_secs'] is not None else 'UNRECOVERABLE'} | {('UNRECOVERABLE' if g is None else hms(g)+f' ({g}s)')} | {hms(r['inter_round_gap_secs']) if r['inter_round_gap_secs'] is not None else ('\u2014 (first round)' if r['round'].startswith('O') else 'UNRECOVERABLE')} |\")\nprint('\\n### Per-round rows\\n')\nprint('| round | turns | first dispatch | last landing | span | gap before it |')\nprint('|---|---|---|---|---|---|')\nfor r in S['full_chain']['rounds']:\n    print(f\"| {r['round']} | {r['turns']} | {t(r['dispatched_at'])} | {t(r['landed_at'])} | {hms(r['span_secs'])} | {hms(r['gap_secs']) if r['gap_secs'] is not None else ('\u2014 (first)' if r['round'].startswith('O') else 'UNRECOVERABLE')} |\")\nprint('\\n### Totals, three windows\\n')\nprint('| window | first dispatch | last landing | wall clock | summed turn time | summed gate wait | summed inter-round gap | gap share of wall |')\nprint('|---|---|---|---|---|---|---|---|')\nfor name,s in [('In-room: opening \u2192 R4 landing', S['in_room']), ('Through PC4 (R3 verifier verdict)', P), ('Full chain through PC5 sign-off landing', S['full_chain'])]:\n    x=s['totals']\n    print(f\"| {name} | {t(x['first_dispatched_at'])} | {t(x['last_landed_at'])} | {hms(x['wall_clock_secs'])} ({x['wall_clock_secs']}s) | {hms(x['turn_secs'])} ({x['turn_secs']}s) | {hms(x['gate_wait_secs'])} ({x['gate_wait_secs']}s) | {hms(x['inter_round_gap_secs'])} ({x['inter_round_gap_secs']}s) | **{x['gap_share_of_wall']*100:.2f}%** |\")\nEOF\ncat tables.md",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/turn-timing/scratch && python3 -I - <<'EOF' > tables.md\nimport json\nS=json.load(open('summary.json')); P=json.load(open('thru_pc4.json'))\ndef hms(s):\n    if s is None: return '\u2014'\n    neg = s<0; s=abs(s); h=int(s//3600); m=int(s%3600//60); x=s%60\n    return ('-' if neg else '')+(f'{h}h{m:02d}m{x:04.1f}s' if h else f'{m}m{x:04.1f}s' if m else f'{x:.3f}s')\ndef t(x): return x[11:23]+'Z' if x else 'UNRECOVERABLE'\nprint('### Per-turn rows (all stamps 2026-12-16, UTC)\\n')\nprint('| # | turn | seat | round | dispatched_at | started_at | landed_at | turn time | gate wait | inter-round gap |')\nprint('|---|---|---|---|---|---|---|---|---|---|')\nfor i,r in enumerate(S['full_chain']['turns'],1):\n    g = r['gate_wait_secs']; \n    print(f\"| {i} | `{r['turn_id']}` | {r['seat']} | {r['round']} | {t(r['dispatched_at'])} | {t(r['started_at'])} | {t(r['landed_at'])} | {hms(r['turn_secs']) if r['turn_secs'] is not None else 'UNRECOVERABLE'} | {('UNRECOVERABLE' if g is None else hms(g)+f' ({g}s)')} | {hms(r['inter_round_gap_secs']) if r['inter_round_gap_secs'] is not None else ('\u2014 (first round)' if r['round'].startswith('O') else 'UNRECOVERABLE')} |\")\nprint('\\n### Per-round rows\\n')\nprint('| round | turns | first dispatch | last landing | span | gap before it |')\nprint('|---|---|---|---|---|---|')\nfor r in S['full_chain']['rounds']:\n    print(f\"| {r['round']} | {r['turns']} | {t(r['dispatched_at'])} | {t(r['landed_at'])} | {hms(r['span_secs'])} | {hms(r['gap_secs']) if r['gap_secs'] is not None else ('\u2014 (first)' if r['round'].startswith('O') else 'UNRECOVERABLE')} |\")\nprint('\\n### Totals, three windows\\n')\nprint('| window | first dispatch | last landing | wall clock | summed turn time | summed gate wait | summed inter-round gap | gap share of wall |')\nprint('|---|---|---|---|---|---|---|---|')\nfor name,s in [('In-room: opening \u2192 R4 landing', S['in_room']), ('Through PC4 (R3 verifier verdict)', P), ('Full chain through PC5 sign-off landing', S['full_chain'])]:\n    x=s['totals']\n    print(f\"| {name} | {t(x['first_dispatched_at'])} | {t(x['last_landed_at'])} | {hms(x['wall_clock_secs'])} ({x['wall_clock_secs']}s) | {hms(x['turn_secs'])} ({x['turn_secs']}s) | {hms(x['gate_wait_secs'])} ({x['gate_wait_secs']}s) | {hms(x['inter_round_gap_secs'])} ({x['inter_round_gap_secs']}s) | **{x['gap_share_of_wall']*100:.2f}%** |\")\nEOF\ncat tables.md",
+  "escalated_at": "2026-12-16T21:55:59.548Z",
+  "due": "2026-12-16T21:56:01.041Z",
+  "fired_at": "2026-12-16T21:56:01.044Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 gate toolu_01HEjceCxRkQRUqZRsf3CRUm (tool-confirmation) turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. opened 2026-12-16T21:55:59.548Z (1s ago). why uncovered: forbidden: gh. exact gate text:\ncd ~/ahpd-spike/work/turn-timing/scratch && python3 -I - <<'EOF' > tables.md\nimport json\nS=json.load(open('summary.json')); P=json.load(open('thru_pc4.json'))\ndef hms(s):\n    if s is None: return '\u2014'\n    neg = s<0; s=abs(s); h=int(s//3600); m=int(s%3600//60); x=s%60\n    return ('-' if neg else '')+(f'{h}h{m:02d}m{x:04.1f}s' if h else f'{m}m{x:04.1f}s' if m else f'{x:.3f}s')\ndef t(x): return x[11:23]+'Z' if x else 'UNRECOVERABLE'\nprint('### Per-turn rows (all stamps 2026-12-16, UTC)\\n')\nprint('| # | turn | seat | round | dispatched_at | started_at | landed_at | turn time | gate wait | inter-round gap |')\nprint('|---|---|---|---|---|---|---|---|---|---|')\nfor i,r in enumerate(S['full_chain']['turns'],1):\n    g = r['gate_wait_secs']; \n    print(f\"| {i} | `{r['turn_id']}` | {r['seat']} | {r['round']} | {t(r['dispatched_at'])} | {t(r['started_at'])} | {t(r['landed_at'])} | {hms(r['turn_secs']) if r['turn_secs'] is not None else 'UNRECOVERABLE'} | {('UNRECOVERABLE' if g is None else hms(g)+f' ({g}s)')} | {hms(r['inter_round_gap_secs']) if r['inter_round_gap_secs'] is not None else ('\u2014 (first round)' if r['round'].startswith('O') else 'UNRECOVERABLE')} |\")\nprint('\\n### Per-round rows\\n')\nprint('| round | turns | first dispatch | last landing | span | gap before it |')\nprint('|---|---|---|---|---|---|')\nfor r in S['full_chain']['rounds']:\n    print(f\"| {r['round']} | {r['turns']} | {t(r['dispatched_at'])} | {t(r['landed_at'])} | {hms(r['span_secs'])} | {hms(r['gap_secs']) if r['gap_secs'] is not None else ('\u2014 (first)' if r['round'].startswith('O') else 'UNRECOVERABLE')} |\")\nprint('\\n### Totals, three windows\\n')\nprint('| window | first dispatch | last landing | wall clock | summed turn time | summed gate wait | summed inter-round gap | gap share of wall |')\nprint('|---|---|---|---|---|---|---|---|')\nfor name,s in [('In-room: opening \u2192 R4 landing', S['in_room']), ('Through PC4 (R3 verifier verdict)', P), ('Full chain through PC5 sign-off landing', S['full_chain'])]:\n    x=s['totals']\n    print(f\"| {name} | {t(x['first_dispatched_at'])} | {t(x['last_landed_at'])} | {hms(x['wall_clock_secs'])} ({x['wall_clock_secs']}s) | {hms(x['turn_secs'])} ({x['turn_secs']}s) | {hms(x['gate_wait_secs'])} ({x['gate_wait_secs']}s) | {hms(x['inter_round_gap_secs'])} ({x['inter_round_gap_secs']}s) | **{x['gap_share_of_wall']*100:.2f}%** |\")\nEOF\ncat tables.md\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 --gate toolu_01HEjceCxRkQRUqZRsf3CRUm (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
