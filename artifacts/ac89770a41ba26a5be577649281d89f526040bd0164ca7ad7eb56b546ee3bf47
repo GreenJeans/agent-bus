@@ -1,0 +1,11 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 gate toolu_01PMH4fGGi75c555ekdhaQg6 (tool-confirmation) turn 8dc2e7b3-64d9-45c8-af99-f1ed5afab767. opened 2026-12-17T09:22:42.585Z (5s ago). why uncovered: command not in envelope: if. exact gate text:
+python3 - <<'EOF'
+p='src/seat-host.ts'; s=open(p).read()
+a="    if (pw.gateId) return refuse(`wake ${pw.wakeId} is parked at gate ${pw.gateId}`);\n"
+assert s.count(a)==1; s=s.replace(a,""); open(p,'w').write(s)
+p='tests/seat-amend-close.test.mjs'; s=open(p).read()
+s=s.replace(r"/outside the registration-divergence class \(.*continuity.*memory.*\)/", r"/outside the registration-divergence class \(memory, counter, continuity\)/")
+open(p,'w').write(s)
+EOF
+export PATH=/opt/homebrew/bin:$PATH TMPDIR=/Users/tylermorita/ahpd-spike/work/amend-close/tmp && npx tsc -b && node --test tests/seat-amend-close.test.mjs 2>&1 | grep -E "^not ok|^ok|^# (pass|fail)|expected|actual" | head -40
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 --gate toolu_01PMH4fGGi75c555ekdhaQg6 (keyed ticket)
