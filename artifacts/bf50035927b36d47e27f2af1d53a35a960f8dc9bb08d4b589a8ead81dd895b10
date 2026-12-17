@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-b6a191821fd2",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+    "turnId": "e4fa41a8-655a-4d1a-9b97-1a4d5e835719",
+    "gateId": "toolu_012KZGDSPadKyCr78LsWeeoP",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work && for s in 010f3343 38d25443 37c630f3 b06f39f6 95545aab fe8deaf6; do python3 -I -c \"\nimport json,sys\nf=sys.argv[1];first=None;last=None;n=0\nfor ln in open(f):\n  try:o=json.loads(ln)\n  except: continue\n  ts=o.get('timestamp')\n  if ts: last=ts\n  if o.get('type')=='user' and first is None:\n    c=o['message']['content']; first=(ts,(c if isinstance(c,str) else str(c))[:250])\nprint(f[:8],first,'last',last)\n\" $s*.jsonl; done",
+  "escalated_at": "2026-12-16T21:24:07.559Z",
+  "due": "2026-12-16T21:24:07.559Z",
+  "fired_at": "2026-12-16T21:24:07.672Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_012KZGDSPadKyCr78LsWeeoP (tool-confirmation) on ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-b6a191821fd2 --by <hand>. command: cd ~/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work && for s in 010f3343 38d25443 37c630f3 b06f39f6 95545aab fe8deaf6; do python3 -I -c \"\nimport json,sys\nf=sys.argv[1];first=None",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
