@@ -1,0 +1,23 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97 gate toolu_01UE5i9UC9bKsLfscUKS4EBf (tool-confirmation) turn a37ff134-29da-4696-bc21-2125d15ce6c2. opened 2026-12-17T07:22:20.158Z (7s ago). why uncovered: forbidden: pkill. exact gate text:
+cd ~/ahpd-spike/work/d0084-fix3/work && python3 -I - <<'EOF'
+src = open("verifier_harness_fix2.py").read()
+subs = [
+ ('def writes(ev): return [e for e in ev if e.startswith(("WRITE", "COPY", "POPEN", "RUN pkill"))]',
+  'def writes(ev): return [e for e in ev if e.startswith(("WRITE", "COPY", "POPEN", "RUN pkill")) and "h4-force-close.log" not in e]  # fix3: coverage writes only; the E-1 log append is checked separately'),
+ ('check("B3 record fields", sorted(rec), ["actor", "answers", "gates", "reason", "ref", "session", "ts"])',
+  'check("B3 record fields (+outcome, fix3 E-1)", sorted(rec), ["actor", "answers", "gates", "outcome", "reason", "ref", "session", "ts"])'),
+ ('check("B6 [observation] denies sent on failed drain, log written?", any(e.startswith("WRITE(a)") for e in ev), False)',
+  'check("B6 [fix3] denies sent on failed drain, log written", any(e.startswith("WRITE(a)") for e in ev), True)'),
+ ('check("B7 [observation] \'--ref --actor --reason x\' accepted", rc, 0)',
+  'check("B7 [fix3] \'--ref --actor --reason x\' refused -> exit 5", rc, 5)'),
+ ('check("C2 [observation] ledger read fails -> silent registry-only clean pass", (rc, out.strip()), (0, "audited=1 gaps=0"))',
+  'check("C2 [fix3] ledger read fails -> LEDGER READ FAILED, exit 2", (rc, "LEDGER READ FAILED" in out, "audited=" in out), (2, True, False))'),
+]
+for a, b in subs:
+    assert src.count(a) == 1, a
+    src = src.replace(a, b)
+src = src.replace('harness for d0084-fix2:', 'harness for d0084-fix2, expectations updated for fix3 (7 rows: B1/B2/B4 coverage-writes exclude the E-1 log; B3 +outcome; B6/B7/C2 flipped):', 1)
+open("verifier_harness_fix3.py", "w").write(src)
+EOF
+python3 -I verifier_harness_fix3.py . | grep -E '^FAIL|failed|ALL'; python3 -I verifier_harness_fix3.py . | grep -c ^PASS; echo "== updated harness vs fix2 baseline (should fail B3/B6/B7/C2)"; python3 -I verifier_harness_fix3.py ../baseline | grep -E '^FAIL|failed'; diff verifier_harness_fix2.py verifier_harness_fix3.py | grep -c '^>'
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e5212722-f28e-4674-8022-567b4fff5d97 --gate toolu_01UE5i9UC9bKsLfscUKS4EBf (keyed ticket)
