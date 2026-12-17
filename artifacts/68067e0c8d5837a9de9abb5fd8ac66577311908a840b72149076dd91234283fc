@@ -1,0 +1,30 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 gate toolu_016GzRtzMXLhESihZFUva5Wx (tool-confirmation) turn 0a807307-fb37-4593-b505-6c3265e2e63c. opened 2026-12-17T05:43:52.705Z (1s ago). why uncovered: command not in envelope: [],. exact gate text:
+python3 - <<'EOF'
+p='traceview/collectors.py'; s=open(p).read()
+s=s.replace('''"rejected": [], "notes": [], "files": []}''','''"rejected": [], "notes": [], "files": [], "archived": []}''',1)
+s=s.replace('''    def note(self, msg):
+        self.d["notes"].append(msg)
+''','''    def note(self, msg):
+        self.d["notes"].append(msg)
+
+    def archive(self, entity, path, state):
+        """A record its own source says is retired (F-TV-25).
+
+        Not a note: the Sources section rolls these up into one count line
+        per source and file instead of one live line per retired thing. The
+        caller decides from the record's own state, never from a name list,
+        so a record that returns to a live state is listed again by the same
+        derivation."""
+        self.d["archived"].append({"entity": entity, "file": os.path.basename(path), "state": state})
+''',1)
+s=s.replace('''        if st == "archived":
+            report.note("seat %s is archived in %s: not listed" % (sid, os.path.basename(path)))
+            continue''','''        if st == "archived":
+            # F-TV-25: retired by the registry. Not an entity row and not a
+            # per-seat live source line; the Sources section rolls these up.
+            report.archive(sid, path, st)
+            continue''',1)
+open(p,'w').write(s)
+EOF
+git diff --stat
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/0226f47a-874d-45d1-bfa7-f72ab9db3f95 --gate toolu_016GzRtzMXLhESihZFUva5Wx (keyed ticket)
