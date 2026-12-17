@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-bfc435bafc39",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01YEahPdGpgkRFz69XCS5ii3",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6b91f679-fe6e-4576-81e8-1dff0c6712cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: for",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-vff/logs; for s in docs server; do grep -E '\u2139 (tests|pass|fail|skipped)' branch-head-$s.log | tr '\\n' ' '; echo; done\npython3 - <<'EOF'\nimport re\ndef names(f):\n    out=[]\n    for l in open(f,encoding='utf-8'):\n        m=re.match(r'^\\s*(\u2714|\u2716|\ufe63)\\s+(.*?)(?: \\([\\d.]+m?s\\))?(?: # SKIP.*)?$',l.rstrip('\\n'))\n        if m: out.append(m.group(2))\n    return out\nfor s in ['docs','server']:\n    b,m,g=[names(f'{t}-{s}.log') for t in ('branch-head','main-base','agent-mesh')]\n    B,M,G=set(b),set(m),set(g)\n    print(s,'lines',len(b),len(m),len(g),'unique',len(B),len(M),len(G),'shared',len(B&M),'union',len(B|M),'merged==union',G==(B|M),'lost',len((B|M)-G),'dups',len(g)-len(G))\n    print('  branch-only:',sorted(B-M)[:20])\n    print('  main-only count',len(M-B), sorted(M-B)[:5])\nEOF",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-vff/logs; for s in docs server; do grep -E '\u2139 (tests|pass|fail|skipped)' branch-head-$s.log | tr '\\n' ' '; echo; done\npython3 - <<'EOF'\nimport re\ndef names(f):\n    out=[]\n    for l in open(f,encoding='utf-8'):\n        m=re.match(r'^\\s*(\u2714|\u2716|\ufe63)\\s+(.*?)(?: \\([\\d.]+m?s\\))?(?: # SKIP.*)?$',l.rstrip('\\n'))\n        if m: out.append(m.group(2))\n    return out\nfor s in ['docs','server']:\n    b,m,g=[names(f'{t}-{s}.log') for t in ('branch-head','main-base','agent-mesh')]\n    B,M,G=set(b),set(m),set(g)\n    print(s,'lines',len(b),len(m),len(g),'unique',len(B),len(M),len(G),'shared',len(B&M),'union',len(B|M),'merged==union',G==(B|M),'lost',len((B|M)-G),'dups',len(g)-len(G))\n    print('  branch-only:',sorted(B-M)[:20])\n    print('  main-only count',len(M-B), sorted(M-B)[:5])\nEOF",
+  "escalated_at": "2026-12-16T22:42:45.359Z",
+  "due": "2026-12-16T22:42:48.941Z",
+  "fired_at": "2026-12-16T22:42:48.942Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/799c7636-a648-4878-84a0-261f35857237 gate toolu_01YEahPdGpgkRFz69XCS5ii3 (tool-confirmation) turn 6b91f679-fe6e-4576-81e8-1dff0c6712cd. opened 2026-12-16T22:42:45.359Z (3s ago). why uncovered: command not in envelope: for. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/merge-lane-vff/logs; for s in docs server; do grep -E '\u2139 (tests|pass|fail|skipped)' branch-head-$s.log | tr '\\n' ' '; echo; done\npython3 - <<'EOF'\nimport re\ndef names(f):\n    out=[]\n    for l in open(f,encoding='utf-8'):\n        m=re.match(r'^\\s*(\u2714|\u2716|\ufe63)\\s+(.*?)(?: \\([\\d.]+m?s\\))?(?: # SKIP.*)?$',l.rstrip('\\n'))\n        if m: out.append(m.group(2))\n    return out\nfor s in ['docs','server']:\n    b,m,g=[names(f'{t}-{s}.log') for t in ('branch-head','main-base','agent-mesh')]\n    B,M,G=set(b),set(m),set(g)\n    print(s,'lines',len(b),len(m),len(g),'unique',len(B),len(M),len(G),'shared',len(B&M),'union',len(B|M),'merged==union',G==(B|M),'lost',len((B|M)-G),'dups',len(g)-len(G))\n    print('  branch-only:',sorted(B-M)[:20])\n    print('  main-only count',len(M-B), sorted(M-B)[:5])\nEOF\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/799c7636-a648-4878-84a0-261f35857237 --gate toolu_01YEahPdGpgkRFz69XCS5ii3 (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
