@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe gate toolu_01UMobQNyVF24TUttftVVdU5 (tool-confirmation) turn a2b527bb-8164-4a6a-8435-8979faa8377b. opened 2026-12-16T23:14:28.733Z (3s ago). why uncovered: path outside workdir: //. exact gate text:\npython3 - <<'EOF'\nf='tests/fixtures/advance-room.mjs'\ns=open(f).read()\na=\"\"\"export async function convene({ corr = 'room-adv-0001', rounds = twoRounds(), root = tmp('room-adv-'), withSpec = true } = {}) {\n  const w = seatWorld();\n  const recordsRoot = path.join(root, 'convene-records');\n  const inp = roomInputs(root, corr, rounds);\n  const { conveningSpec, ...rest } = inp;\n  const r = await instantiateRoom({ ...rest, ...(withSpec ? { conveningSpec } : {}), wakeProfile: SYN_WAKE, recordsRoot, env: w.env });\n  const feed = path.join(root, 'gate-events.jsonl');\n  fs.writeFileSync(feed, ''); // a scratch feed with no gates: gate wait 0, measured (never the live feed)\n  return { w, r, root, recordsRoot, dir: r.dir, corr, stateDir: path.join(root, 'advance-state'), feed, log: path.join(root, 'seat-cli.jsonl'), inp };\"\"\"\nb=\"\"\"export async function convene({ corr = 'room-adv-0001', rounds = twoRounds(), root = tmp('room-adv-'), recordsRoot = path.join(root, 'convene-records'), withSpec = true } = {}) {\n  const w = seatWorld();\n  // the scratch gate-events feed (no gates: gate wait 0, measured \u2014 never the live feed), in the fake host's state dir so the\n  // instantiator's opening rows read it too; the watcher's landing stamps are pointed at the same file\n  const feed = path.join(w.stateDir, 'gate-events.jsonl');\n  fs.writeFileSync(feed, '');\n  const inp = roomInputs(path.join(root, corr), corr, rounds);\n  const { conveningSpec, ...rest } = inp;\n  const r = await instantiateRoom({ ...rest, ...(withSpec ? { conveningSpec } : {}), wakeProfile: SYN_WAKE, recordsRoot, env: w.env });\n  return { w, r, root, recordsRoot, dir: r.dir, corr, stateDir: path.join(root, 'advance-state'), feed, log: path.join(root, 'seat-cli.jsonl'), inp };\"\"\"\nassert s.count(a)==1; s=s.replace(a,b)\nopen(f,'w').write(s)\nf='tests/room-advance.test.mjs'\ns=open(f).read()\na=\"const plain = await convene({ corr: 'room-adv-ra12b', withSpec: false, root: room.root });\"\nb=\"const plain = await convene({ corr: 'room-adv-ra12b', withSpec: false, root: room.root, recordsRoot: room.recordsRoot });\"\nassert s.count(a)==1; s=s.replace(a,b)\na=\"fs.readFileSync(path.join(room.root, 'inputs', 'packets', 'r1-chair.md'), 'utf8')\"\nb=\"fs.readFileSync(path.join(room.root, room.corr, 'inputs', 'packets', 'r1-chair.md'), 'utf8')\"\nassert s.count(a)==1; s=s.replace(a,b)\nopen(f,'w').write(s)\nEOF\ngrep -n \"room.root\" tests/room-advance.test.mjs\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe --gate toolu_01UMobQNyVF24TUttftVVdU5 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-3f47c4dc2b39",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T23:14:28.733Z",
+  "due": "2026-12-16T23:14:31.964Z",
+  "fired_at": "2026-12-16T23:14:31.966Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01UMobQNyVF24TUttftVVdU5",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "a2b527bb-8164-4a6a-8435-8979faa8377b"
+  },
+  "question": "Answer this uncovered gate? toolu_01UMobQNyVF24TUttftVVdU5",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe --gate toolu_01UMobQNyVF24TUttftVVdU5"
+    }
+  ]
+}
