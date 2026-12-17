@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-14c38235b740",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "turnId": "b648c02e-4cfd-49af-8bbd-29239ce57b8b",
+    "gateId": "toolu_01Hbc9SK8kmEyQ5PrSCr3WMe",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='tests/room-instantiator.test.mjs'\ns=open(p).read()\na=\"\"\"'turns', 'outcome', 'timing']);\"\"\"\nassert s.count(a)==1\ns=s.replace(a,\"\"\"'turns', 'outcome', 'timing', 'budget']);\n  assert.equal(rec.budget.kind, 'room-budget/0', 'the computed budget block (room-budget.ts), additive after timing');\"\"\")\nopen(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH; node --test tests/room-instantiator.test.mjs tests/room-advance.test.mjs tests/convene-timing.test.mjs tests/room-budget.te",
+  "escalated_at": "2026-12-17T11:30:13.511Z",
+  "due": "2026-12-17T11:30:13.511Z",
+  "fired_at": "2026-12-17T11:30:13.838Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Hbc9SK8kmEyQ5PrSCr3WMe (tool-confirmation) on ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-14c38235b740 --by <hand>. command: python3 - <<'EOF'\np='tests/room-instantiator.test.mjs'\ns=open(p).read()\na=\"\"\"'turns', 'outcome', 'timing']);\"\"\"\nassert s.count(a)==1\ns=s.replace(a,\"\"\"'turns', 'outcome', 'timing', 'budget']);\n  assert",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
