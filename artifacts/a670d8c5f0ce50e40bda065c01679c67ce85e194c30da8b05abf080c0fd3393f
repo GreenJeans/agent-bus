@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-817f60c09e16",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_011TSwYGpFqHa9KM3azduss4",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "5c53f1f2-c35e-4cd0-b3a0-0c392197622e"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "git --version && git add -A && git commit -q -m \"lane: seam fixes per coordinator ruling (finding 1 candidate A, finding 2 alias form intake)\" && L=$(git rev-parse HEAD) && GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git fetch -q github && M=$(git rev-parse github/main) && echo \"L=$L M=$M\" && T=$(git merge-tree --write-tree $L $M) && echo T=$T && git diff --stat 50d2912 $L > /tmp/a && git diff --stat $M $T > /tmp/b && diff /tmp/a /tmp/b && echo \"union property holds: (main->merged) == (50d2912->lane)\"",
+  "gate_text_truncated": false,
+  "command_shape": "git --version && git add -A && git commit -q -m \"lane: seam fixes per coordinator ruling (finding 1 candidate A, finding 2 alias form intake)\" && L=$(git rev-parse HEAD) && GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git fetch -q github && M=$(git rev-parse github/main) && echo \"L=$L M=$M\" && T=$(git merge-tree --write-tree $L $M) && echo T=$T && git diff --stat 50d2912 $L > /tmp/a && git diff --stat $M $T > /tmp/b && diff /tmp/a /tmp/b && echo \"union property holds: (main->merged) == (50d2912->lane)\"",
+  "escalated_at": "2026-12-16T23:33:54.719Z",
+  "due": "2026-12-16T23:33:57.332Z",
+  "fired_at": "2026-12-16T23:33:57.333Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_011TSwYGpFqHa9KM3azduss4 (tool-confirmation) turn 5c53f1f2-c35e-4cd0-b3a0-0c392197622e. opened 2026-12-16T23:33:54.719Z (2s ago). why uncovered: command substitution. exact gate text:\ngit --version && git add -A && git commit -q -m \"lane: seam fixes per coordinator ruling (finding 1 candidate A, finding 2 alias form intake)\" && L=$(git rev-parse HEAD) && GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git fetch -q github && M=$(git rev-parse github/main) && echo \"L=$L M=$M\" && T=$(git merge-tree --write-tree $L $M) && echo T=$T && git diff --stat 50d2912 $L > /tmp/a && git diff --stat $M $T > /tmp/b && diff /tmp/a /tmp/b && echo \"union property holds: (main->merged) == (50d2912->lane)\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_011TSwYGpFqHa9KM3azduss4 (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
