@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-e9c1d519cdb0",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01H4ECUFLCiYv1h3RvfdZHJ4",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/36b60c8c-d1f8-46a5-9c01-ca60b0a27957",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "943d0210-5a0a-4267-83d9-59352ce1e041"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0062-delta",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/fix-d0062 && P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0062-delta && rm -rf scratch-after scratch-neg && mkdir scratch-after scratch-neg && cp $P/{collect.py,cap_detector.py,test_collect.py,test_cap_detector.py} scratch-after/ && cp $P/{cap_detector.py,test_collect.py,test_cap_detector.py} scratch-neg/ && cp pre-fix/collect.py scratch-neg/ && { cd scratch-after; echo \"== new test\"; python3 -m unittest -v test_collect.TopologyAuditTests.test_non_utf8_ledger_yields_no_rows_and_does_not_raise 2>&1 | tail -5; echo \"== full suite\"; python3 -m unittest test_collect test_cap_detector 2>&1 | tail -4; echo \"== test_collect\"; python3 -m unittest test_collect 2>&1 | tail -3; echo \"== test_cap_detector\"; python3 -m unittest test_cap_detector 2>&1 | tail -3; cd ../scratch-neg; echo \"== NEGATIVE: new test vs pre-fix collect.py\"; python3 -m unittest test_collect.TopologyAuditTests.test_non_utf8_ledger_yields_no_rows_and_does_not_raise 2>&1 | tail -6; } 2>&1 | tee test-evidence.txt; cd ..; diff -u pre-fix/collect.py $P/collect.py > collect.py.fix-d0062.diff; diff -u pre-fix/test_collect.py $P/test_collect.py > test_collect.py.fix-d0062.diff; cat *.diff",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/fix-d0062 && P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0062-delta && rm -rf scratch-after scratch-neg && mkdir scratch-after scratch-neg && cp $P/{collect.py,cap_detector.py,test_collect.py,test_cap_detector.py} scratch-after/ && cp $P/{cap_detector.py,test_collect.py,test_cap_detector.py} scratch-neg/ && cp pre-fix/collect.py scratch-neg/ && { cd scratch-after; echo \"== new test\"; python3 -m unittest -v test_collect.TopologyAuditTests.test_non_utf8_ledger_yields_no_rows_and_does_not_raise 2>&1 | tail -5; echo \"== full suite\"; python3 -m unittest test_collect test_cap_detector 2>&1 | tail -4; echo \"== test_collect\"; python3 -m unittest test_collect 2>&1 | tail -3; echo \"== test_cap_detector\"; python3 -m unittest test_cap_detector 2>&1 | tail -3; cd ../scratch-neg; echo \"== NEGATIVE: new test vs pre-fix collect.py\"; python3 -m unittest test_collect.TopologyAuditTests.test_non_utf8_ledger_yields_no_rows_and_does_not_raise 2>&1 | tail -6; } 2>&1 | tee test-evidence.txt; cd ..; diff -u pre-fix/collect.py $P/collect.py > collect.py.fix-d0062.diff; diff -u pre-fix/test_collect.py $P/test_collect.py > test_collect.py.fix-d0062.diff; cat *.diff",
+  "escalated_at": "2026-12-17T07:53:40.469Z",
+  "due": "2026-12-17T07:53:42.303Z",
+  "fired_at": "2026-12-17T07:53:42.305Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/36b60c8c-d1f8-46a5-9c01-ca60b0a27957",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/36b60c8c-d1f8-46a5-9c01-ca60b0a27957 gate toolu_01H4ECUFLCiYv1h3RvfdZHJ4 (tool-confirmation) turn 943d0210-5a0a-4267-83d9-59352ce1e041. opened 2026-12-17T07:53:40.469Z (1s ago). why uncovered: path outside workdir: /ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0062-delta. exact gate text:\ncd ~/ahpd-spike/work/fix-d0062 && P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0062-delta && rm -rf scratch-after scratch-neg && mkdir scratch-after scratch-neg && cp $P/{collect.py,cap_detector.py,test_collect.py,test_cap_detector.py} scratch-after/ && cp $P/{cap_detector.py,test_collect.py,test_cap_detector.py} scratch-neg/ && cp pre-fix/collect.py scratch-neg/ && { cd scratch-after; echo \"== new test\"; python3 -m unittest -v test_collect.TopologyAuditTests.test_non_utf8_ledger_yields_no_rows_and_does_not_raise 2>&1 | tail -5; echo \"== full suite\"; python3 -m unittest test_collect test_cap_detector 2>&1 | tail -4; echo \"== test_collect\"; python3 -m unittest test_collect 2>&1 | tail -3; echo \"== test_cap_detector\"; python3 -m unittest test_cap_detector 2>&1 | tail -3; cd ../scratch-neg; echo \"== NEGATIVE: new test vs pre-fix collect.py\"; python3 -m unittest test_collect.TopologyAuditTests.test_non_utf8_ledger_yields_no_rows_and_does_not_raise 2>&1 | tail -6; } 2>&1 | tee test-evidence.txt; cd ..; diff -u pre-fix/collect.py $P/collect.py > collect.py.fix-d0062.diff; diff -u pre-fix/test_collect.py $P/test_collect.py > test_collect.py.fix-d0062.diff; cat *.diff\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/36b60c8c-d1f8-46a5-9c01-ca60b0a27957 --gate toolu_01H4ECUFLCiYv1h3RvfdZHJ4 (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
