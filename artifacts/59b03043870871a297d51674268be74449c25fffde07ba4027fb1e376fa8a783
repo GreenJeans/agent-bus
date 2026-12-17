@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-103798990a96",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6",
+    "turnId": "8dc2e7b3-64d9-45c8-af99-f1ed5afab767",
+    "gateId": "toolu_01FULopqvdgdxZvjAGHonRz7",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/amend-close/agent-mesh && export PATH=/opt/homebrew/bin:$PATH TMPDIR=/Users/tylermorita/ahpd-spike/work/amend-close/tmp COPYFILE_DISABLE=1 && npm run test:server > ../branch-server.log 2>&1; echo server=$?; npm run test:docs > ../branch-docs.log 2>&1; echo docs=$?; for f in branch-server branch-docs; do echo $f; grep -E \"^\u2139 (tests|pass|fail|skipped)\" ../$f.log; grep -E \"^\u2716\" ../$f.log | head; done",
+  "escalated_at": "2026-12-17T10:49:27.813Z",
+  "due": "2026-12-17T10:49:27.813Z",
+  "fired_at": "2026-12-17T10:49:27.990Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01FULopqvdgdxZvjAGHonRz7 (tool-confirmation) on ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 turn 8dc2e7b3-64d9-45c8-af99-f1ed5afab767. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-103798990a96 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/amend-close/agent-mesh && export PATH=/opt/homebrew/bin:$PATH TMPDIR=/Users/tylermorita/ahpd-spike/work/amend-close/tmp COPYFILE_DISABLE=1 && npm run test:server ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
