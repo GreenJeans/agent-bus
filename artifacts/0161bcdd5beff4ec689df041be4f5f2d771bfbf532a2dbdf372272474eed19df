@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-c248d787f8e6",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee",
+    "gateId": "toolu_01QkFZWZRqwbwmBbKLx9uGuA",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv14-panel/repo && /usr/bin/python3 -B -c \"\nfrom traceview import gateclass as G\nwd='/Users/tylermorita/ahpd-spike/work/tv14-panel/proof/lane'\nfor c in ['echo \\$(date -u +%FT%TZ) > proof-marker.txt && cat proof-marker.txt', 'touch proof-marker.txt']:\n    print(repr(c), G.classify_command(c, wd, '/Users/tylermorita'))\n\"",
+  "escalated_at": "2026-12-16T21:32:19.294Z",
+  "due": "2026-12-16T21:32:19.294Z",
+  "fired_at": "2026-12-16T21:32:19.395Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01QkFZWZRqwbwmBbKLx9uGuA (tool-confirmation) on ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-c248d787f8e6 --by <hand>. command: cd ~/ahpd-spike/work/tv14-panel/repo && /usr/bin/python3 -B -c \"\nfrom traceview import gateclass as G\nwd='/Users/tylermorita/ahpd-spike/work/tv14-panel/proof/lane'\nfor c in ['echo \\$(date -u +%FT%TZ) ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
