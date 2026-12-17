@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_01FtHweCe9yHCxDW6RbsGgbK (tool-confirmation) turn f6294024-e2a6-4736-b625-f5f6cdad175f. opened 2026-12-17T02:16:22.720Z (1s ago). why uncovered: command not in envelope: builds. exact gate text:\ncd ~/ahpd-spike/work/tv24-fix/agent-mesh && python3 - <<'EOF'\np='traceview/tests/test_ahp_client.py'\ns=open(p).read()\na='''        builds = page[page.index('<section data-section=\"builds\"'):]\n        builds = builds[:builds.find('<section data-section=', 1) % (len(builds) + 1)]\n'''\nb='''        i = page.index('<section data-section=\"builds\"')\n        j = page.find('<section data-section=', i + 1)\n        builds = page[i:j if j != -1 else None]\n'''\nassert s.count(a)==1; s=s.replace(a,b)\nopen(p,'w').write(s)\nEOF\nsed -n 1,80p traceview/tests/rooms_fixtures.py | head -5; ls traceview/tests/*.py; grep -n \"^def \\|^FIX\\|^NOW\\|^REPO\" traceview/tests/test_collectors.py | head; head -40 traceview/tests/test_tv22_fix.py; cat traceview/tests/fixtures/synthetic/seat-availability-flint.json\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01FtHweCe9yHCxDW6RbsGgbK (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-698b957c9682",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T02:16:22.720Z",
+  "due": "2026-12-17T02:16:24.377Z",
+  "fired_at": "2026-12-17T02:16:24.379Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01FtHweCe9yHCxDW6RbsGgbK",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f6294024-e2a6-4736-b625-f5f6cdad175f"
+  },
+  "question": "Answer this uncovered gate? toolu_01FtHweCe9yHCxDW6RbsGgbK",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/177bed45-ba91-4648-86da-c0730b80e210"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01FtHweCe9yHCxDW6RbsGgbK"
+    }
+  ]
+}
