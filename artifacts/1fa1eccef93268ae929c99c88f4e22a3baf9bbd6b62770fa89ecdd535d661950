@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253 gate toolu_015V9V3D9Acfj6PAwAFjxbgS (tool-confirmation) turn 5a2259a5-6653-4bed-a7dd-9e0083b25b49. opened 2026-12-16T22:33:12.606Z (4s ago). why uncovered: command substitution. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/merge-lane-tt && cat > count.sh <<'EOF'\n#!/bin/sh\n# usage: count.sh <rev> -> per-suite test definitions + assertion lines\n# server: mcp-servers/agent-mesh/tests/*.test.mjs  def=^\\s*test\\(  assert=line containing assert. / assert(\n# docs:   tests/*.test.mjs                          same patterns\n# tvpy:   traceview/tests/*.py (run by docs TV-1)   def=^\\s*def test  assert=\\bassert\nrev=$1; cd \"$(dirname \"$0\")/agent-mesh\"\ncnt() { # dir glob defpat assertpat\n  t=0; a=0\n  for f in $(git ls-tree --name-only \"$rev\" \"$1/\" | grep -E \"$2\"); do\n    n=$(git show \"$rev:$f\" | grep -cE \"$3\"); m=$(git show \"$rev:$f\" | grep -cE \"$4\")\n    t=$((t+n)); a=$((a+m))\n  done; echo \"$t $a\"\n}\necho \"$rev server $(cnt mcp-servers/agent-mesh/tests '\\.test\\.mjs$' '^\\s*test\\(' '\\bassert(\\.|\\()')\"\necho \"$rev docs   $(cnt tests '\\.test\\.mjs$' '^\\s*test\\(' '\\bassert(\\.|\\()')\"\necho \"$rev tvpy   $(cnt traceview/tests '\\.py$' '^\\s*def test' '\\bassert')\"\nEOF\nchmod +x count.sh; for r in c5476d2 50d2912 7c88d5e 22a7232; do ./count.sh $r; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253 --gate toolu_015V9V3D9Acfj6PAwAFjxbgS (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-d107bdfe2797",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T22:33:12.606Z",
+  "due": "2026-12-16T22:33:16.740Z",
+  "fired_at": "2026-12-16T22:33:16.742Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_015V9V3D9Acfj6PAwAFjxbgS",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "5a2259a5-6653-4bed-a7dd-9e0083b25b49"
+  },
+  "question": "Answer this uncovered gate? toolu_015V9V3D9Acfj6PAwAFjxbgS",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253 --gate toolu_015V9V3D9Acfj6PAwAFjxbgS"
+    }
+  ]
+}
