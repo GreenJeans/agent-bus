@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-da719b72a3ff",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+    "turnId": "6b91f679-fe6e-4576-81e8-1dff0c6712cd",
+    "gateId": "toolu_01QKPu6GsEuF4xYPEa13ktnq",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; cd /Users/tylermorita/ahpd-spike/work/merge-lane-vff; mkdir -p logs/round1-50d2912 && mv logs/agent-mesh-* logs/main-base-* logs/union-arithmetic.txt logs/round1-50d2912/; (cd main-base/mcp-servers/agent-mesh && npm ci --silent >/dev/null 2>&1; echo ci $?); L=$PWD/logs; for t in agent-mesh main-base; do (cd $t && npm run test:docs >$L/$t-docs.log 2>&1; echo \"docs $?\" >>$L/$t-rc; npm run test:server >$L/$t-server.log 2>&1; echo \"server $?\" >>$L/$t-rc; cd mcp-s",
+  "escalated_at": "2026-12-16T22:54:51.806Z",
+  "due": "2026-12-16T22:54:51.806Z",
+  "fired_at": "2026-12-16T22:54:51.923Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01QKPu6GsEuF4xYPEa13ktnq (tool-confirmation) on ahp-session:/799c7636-a648-4878-84a0-261f35857237 turn 6b91f679-fe6e-4576-81e8-1dff0c6712cd. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-da719b72a3ff --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; cd /Users/tylermorita/ahpd-spike/work/merge-lane-vff; mkdir -p logs/round1-50d2912 && mv logs/agent-mesh-* logs/main-base-* logs/union-arithmetic.txt logs/round1-5",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
