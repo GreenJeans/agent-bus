@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-2eb2e3451291",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01FwT8psniyaGL8hGbQogG38",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\ndef sub(p, a, b):\n    s=open(p).read(); assert s.count(a)==1,(p,a[:60]); s=s.replace(a,b); open(p,'w').write(s)\nT='traceview/tests/test_tv15_render.py'\nsub(T,'''            row = re.search(r'<tr data-entity=\"%s\".*?</tr>' % re.escape(r[\"entity\"]), page, re.S).group(0)\n            claim = re.search(r'<div class=\"claim\" data-claim=\"([a-z]+)\">(.*?)</div>', row, re.S)\n            self.assertEqual(claim.group(1), expect[r[\"state\"]], r[\"entity\"])''','''            row = re.search(r'<tr data-entity=\"%s\".*?</tr>' % re.escape(r[\"entity\"]), page, re.S).group(0)\n            claim = re.search(r'<div class=\"claim\" data-claim=\"([a-z]+)\">(.*?)</div>', row, re.S)\n            if skin.is_registration(r):\n                # F-TV-22 item 2 (pin update): a registration makes no live claim.\n                self.assertEqual(claim.group(1), \"registration\", r[\"entity\"])\n                continue\n            self.assertEqual(claim.group(1), expect[r[\"state\"]], r[\"entity\"])''')\nsub(T,'''            outs = [p for p in a[\"sessions\"] if p.get(\"follow\") != \"history\" and any(t.get(\"output\") for t in p[\"turns\"])]\n            if a.get(\"history\") or not outs:''','''            outs = [p for p in a[\"sessions\"] if p.get(\"follow\") != \"history\" and any(t.get(\"output\") for t in p[\"turns\"])]\n            # F-TV-22 item 2 (pin update): a registration is not a live object; its output folds like history.\n            if a.get(\"history\") or not outs or skin.is_registration(r):''')\nEOF\ncd traceview/tests && python3 -c 'import tv15_docs; tv15_docs.write_fixture()' && cd ../.. && git status --short && python3 -m unittest discover -s traceview/tests 2>&1 | grep -E '^(FAIL|ERROR):|^Ran|^OK|FAILED'",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\ndef sub(p, a, b):\n    s=open(p).read(); assert s.count(a)==1,(p,a[:60]); s=s.replace(a,b); open(p,'w').write(s)\nT='traceview/tests/test_tv15_render.py'\nsub(T,'''            row = re.search(r'<tr data-entity=\"%s\".*?</tr>' % re.escape(r[\"entity\"]), page, re.S).group(0)\n            claim = re.search(r'<div class=\"claim\" data-claim=\"([a-z]+)\">(.*?)</div>', row, re.S)\n            self.assertEqual(claim.group(1), expect[r[\"state\"]], r[\"entity\"])''','''            row = re.search(r'<tr data-entity=\"%s\".*?</tr>' % re.escape(r[\"entity\"]), page, re.S).group(0)\n            claim = re.search(r'<div class=\"claim\" data-claim=\"([a-z]+)\">(.*?)</div>', row, re.S)\n            if skin.is_registration(r):\n                # F-TV-22 item 2 (pin update): a registration makes no live claim.\n                self.assertEqual(claim.group(1), \"registration\", r[\"entity\"])\n                continue\n            self.assertEqual(claim.group(1), expect[r[\"state\"]], r[\"entity\"])''')\nsub(T,'''            outs = [p for p in a[\"sessions\"] if p.get(\"follow\") != \"history\" and any(t.get(\"output\") for t in p[\"turns\"])]\n            if a.get(\"history\") or not outs:''','''            outs = [p for p in a[\"sessions\"] if p.get(\"follow\") != \"history\" and any(t.get(\"output\") for t in p[\"turns\"])]\n            # F-TV-22 item 2 (pin update): a registration is not a live object; its output folds like history.\n            if a.get(\"history\") or not outs or skin.is_registration(r):''')\nEOF\ncd traceview/tests && python3 -c 'import tv15_docs; tv15_docs.write_fixture()' && cd ../.. && git status --short && python3 -m unittest discover -s traceview/tests 2>&1 | grep -E '^(FAIL|ERROR):|^Ran|^OK|FAILED'",
+  "escalated_at": "2026-12-16T23:14:49.868Z",
+  "due": "2026-12-16T23:14:51.249Z",
+  "fired_at": "2026-12-16T23:14:51.251Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01FwT8psniyaGL8hGbQogG38 (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T23:14:49.868Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\npython3 - <<'EOF'\ndef sub(p, a, b):\n    s=open(p).read(); assert s.count(a)==1,(p,a[:60]); s=s.replace(a,b); open(p,'w').write(s)\nT='traceview/tests/test_tv15_render.py'\nsub(T,'''            row = re.search(r'<tr data-entity=\"%s\".*?</tr>' % re.escape(r[\"entity\"]), page, re.S).group(0)\n            claim = re.search(r'<div class=\"claim\" data-claim=\"([a-z]+)\">(.*?)</div>', row, re.S)\n            self.assertEqual(claim.group(1), expect[r[\"state\"]], r[\"entity\"])''','''            row = re.search(r'<tr data-entity=\"%s\".*?</tr>' % re.escape(r[\"entity\"]), page, re.S).group(0)\n            claim = re.search(r'<div class=\"claim\" data-claim=\"([a-z]+)\">(.*?)</div>', row, re.S)\n            if skin.is_registration(r):\n                # F-TV-22 item 2 (pin update): a registration makes no live claim.\n                self.assertEqual(claim.group(1), \"registration\", r[\"entity\"])\n                continue\n            self.assertEqual(claim.group(1), expect[r[\"state\"]], r[\"entity\"])''')\nsub(T,'''            outs = [p for p in a[\"sessions\"] if p.get(\"follow\") != \"history\" and any(t.get(\"output\") for t in p[\"turns\"])]\n            if a.get(\"history\") or not outs:''','''            outs = [p for p in a[\"sessions\"] if p.get(\"follow\") != \"history\" and any(t.get(\"output\") for t in p[\"turns\"])]\n            # F-TV-22 item 2 (pin update): a registration is not a live object; its output folds like history.\n            if a.get(\"history\") or not outs or skin.is_registration(r):''')\nEOF\ncd traceview/tests && python3 -c 'import tv15_docs; tv15_docs.write_fixture()' && cd ../.. && git status --short && python3 -m unittest discover -s traceview/tests 2>&1 | grep -E '^(FAIL|ERROR):|^Ran|^OK|FAILED'\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01FwT8psniyaGL8hGbQogG38 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01FwT8psniyaGL8hGbQogG38",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01FwT8psniyaGL8hGbQogG38"
+    }
+  ]
+}
