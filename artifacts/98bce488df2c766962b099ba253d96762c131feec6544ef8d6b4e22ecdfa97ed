@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-019b6ae323e0",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01WNbeewtstu2aviTLrVa2Wm",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "a2b527bb-8164-4a6a-8435-8979faa8377b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: ps",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "ps -o command= -p 84098 | tr ' ' '\\n' | grep -E \"test\\.mjs|\\.mjs$\" | head; lsof -p 84098 2>/dev/null | grep -E \"\\.mjs|sock|TCP\" | head",
+  "gate_text_truncated": false,
+  "command_shape": "ps -o command= -p 84098 | tr ' ' '\\n' | grep -E \"test\\.mjs|\\.mjs$\" | head; lsof -p 84098 2>/dev/null | grep -E \"\\.mjs|sock|TCP\" | head",
+  "escalated_at": "2026-12-16T23:24:00.658Z",
+  "due": "2026-12-16T23:24:03.898Z",
+  "fired_at": "2026-12-16T23:24:03.900Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe gate toolu_01WNbeewtstu2aviTLrVa2Wm (tool-confirmation) turn a2b527bb-8164-4a6a-8435-8979faa8377b. opened 2026-12-16T23:24:00.658Z (3s ago). why uncovered: command not in envelope: ps. exact gate text:\nps -o command= -p 84098 | tr ' ' '\\n' | grep -E \"test\\.mjs|\\.mjs$\" | head; lsof -p 84098 2>/dev/null | grep -E \"\\.mjs|sock|TCP\" | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe --gate toolu_01WNbeewtstu2aviTLrVa2Wm (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
