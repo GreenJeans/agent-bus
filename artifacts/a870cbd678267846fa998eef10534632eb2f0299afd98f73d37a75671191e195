@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-4a8580ab5453",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f",
+    "gateId": "toolu_0198mFzeLwnGhdZuzxX9aFg7",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; cat > autowake.mjs <<'EOF'\n// usage: node autowake.mjs <bot> <text>\nimport { connect, out, sleep } from './ahp.mjs';\nconst [bot, text] = process.argv.slice(2);\nconst c = await connect('tyler');\nawait c.call('subscribe', { channel: 'ahp-automations://' });\nconst resource = `ahp-automation:/wake-${bot}-${Date.now()}`;\nc.dispatch('ahp-automations://', { type: 'automation/createRequested', resource, definition: {\n  title: `G1 wake ${bot}",
+  "escalated_at": "2026-12-16T22:16:09.873Z",
+  "due": "2026-12-16T22:16:09.873Z",
+  "fired_at": "2026-12-16T22:16:09.980Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_0198mFzeLwnGhdZuzxX9aFg7 (tool-confirmation) on ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-4a8580ab5453 --by <hand>. command: cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; cat > autowake.mjs <<'EOF'\n// usage: node autowake.mjs <bot> <text>\nimport { connect, out, sleep } from './ahp.mjs';\nconst [bot, text] = ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
