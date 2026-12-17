@@ -1,0 +1,36 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_01T74MwnbzkEPqdupEo2gdrw (tool-confirmation) on ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 turn 6ace89f7-996d-4c4b-ab28-4e8349dd5114. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-2c347e754201 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/rubric-verify-r2 && ls -la r3-delta && shasum -a 256 r3-delta/* /Users/tylermorita/ahpd-spike/work/convening/RUBRIC-V1.md && wc -c r3-delta/RUBRIC-V1.1-R1FIX.md &",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gx-2c347e754201",
+  "effect": "card",
+  "exception_type": "gate",
+  "escalated_at": "2026-12-16T21:00:02.000Z",
+  "due": "2026-12-16T21:30:02.000Z",
+  "fired_at": "2026-12-16T21:30:02.000Z",
+  "ack": null,
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950",
+    "turnId": "6ace89f7-996d-4c4b-ab28-4e8349dd5114",
+    "gateId": "toolu_01T74MwnbzkEPqdupEo2gdrw",
+    "kind": "tool-confirmation"
+  },
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-2c347e754201 --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950"
+    }
+  ]
+}
