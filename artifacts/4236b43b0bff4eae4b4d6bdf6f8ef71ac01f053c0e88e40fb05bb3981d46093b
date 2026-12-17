@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-bd7cf018a8e7",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01CESVdvMEt2N1sZRmP16uiL",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "31d82b8c-393c-4c03-9a1b-a380333d9405"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: curl",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/t2-a-tailer/agent-mesh/tools/event-feed && export PATH=/opt/homebrew/bin:$PATH && T=$(mktemp -d) && (node stub-receiver.mjs --port 18791 --log $T/stub.log & echo $! > $T/pid) && sleep 1 && AHP_EVENT_RECEIVER_URL=http://127.0.0.1:18791 node emitter.mjs --once --state-dir $T/state; AHP_EVENT_RECEIVER_URL=http://127.0.0.1:18791 node emitter.mjs --once --state-dir $T/state; curl -s 127.0.0.1:18791/_stub/stats | head -c 200; echo; curl -s '127.0.0.1:18791/api/v1/events' | node -e 'const j=JSON.parse(require(\"fs\").readFileSync(0));const c={};for(const e of j.events){const k=e.group+\"/\"+e.kind+(e.at?\"\":\"(null)\");c[k]=(c[k]||0)+1};console.log(c);console.log(JSON.stringify(j.events.find(e=>e.source.path.includes(\"receipts\")),null,1))'; node -e 'const l=require(process.argv[1]);console.log(JSON.stringify({sources:l.sources,null_at_counts:l.null_at_counts,nholes:l.holes.length},null,1))' $T/state/liveness.json; kill $(cat $T/pid); echo $T",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/t2-a-tailer/agent-mesh/tools/event-feed && export PATH=/opt/homebrew/bin:$PATH && T=$(mktemp -d) && (node stub-receiver.mjs --port 18791 --log $T/stub.log & echo $! > $T/pid) && sleep 1 && AHP_EVENT_RECEIVER_URL=http://127.0.0.1:18791 node emitter.mjs --once --state-dir $T/state; AHP_EVENT_RECEIVER_URL=http://127.0.0.1:18791 node emitter.mjs --once --state-dir $T/state; curl -s 127.0.0.1:18791/_stub/stats | head -c 200; echo; curl -s '127.0.0.1:18791/api/v1/events' | node -e 'const j=JSON.parse(require(\"fs\").readFileSync(0));const c={};for(const e of j.events){const k=e.group+\"/\"+e.kind+(e.at?\"\":\"(null)\");c[k]=(c[k]||0)+1};console.log(c);console.log(JSON.stringify(j.events.find(e=>e.source.path.includes(\"receipts\")),null,1))'; node -e 'const l=require(process.argv[1]);console.log(JSON.stringify({sources:l.sources,null_at_counts:l.null_at_counts,nholes:l.holes.length},null,1))' $T/state/liveness.json; kill $(cat $T/pid); echo $T",
+  "escalated_at": "2026-12-17T07:55:11.446Z",
+  "due": "2026-12-17T07:55:13.038Z",
+  "fired_at": "2026-12-17T07:55:13.039Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7 gate toolu_01CESVdvMEt2N1sZRmP16uiL (tool-confirmation) turn 31d82b8c-393c-4c03-9a1b-a380333d9405. opened 2026-12-17T07:55:11.446Z (1s ago). why uncovered: forbidden: curl. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/t2-a-tailer/agent-mesh/tools/event-feed && export PATH=/opt/homebrew/bin:$PATH && T=$(mktemp -d) && (node stub-receiver.mjs --port 18791 --log $T/stub.log & echo $! > $T/pid) && sleep 1 && AHP_EVENT_RECEIVER_URL=http://127.0.0.1:18791 node emitter.mjs --once --state-dir $T/state; AHP_EVENT_RECEIVER_URL=http://127.0.0.1:18791 node emitter.mjs --once --state-dir $T/state; curl -s 127.0.0.1:18791/_stub/stats | head -c 200; echo; curl -s '127.0.0.1:18791/api/v1/events' | node -e 'const j=JSON.parse(require(\"fs\").readFileSync(0));const c={};for(const e of j.events){const k=e.group+\"/\"+e.kind+(e.at?\"\":\"(null)\");c[k]=(c[k]||0)+1};console.log(c);console.log(JSON.stringify(j.events.find(e=>e.source.path.includes(\"receipts\")),null,1))'; node -e 'const l=require(process.argv[1]);console.log(JSON.stringify({sources:l.sources,null_at_counts:l.null_at_counts,nholes:l.holes.length},null,1))' $T/state/liveness.json; kill $(cat $T/pid); echo $T\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7 --gate toolu_01CESVdvMEt2N1sZRmP16uiL (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
