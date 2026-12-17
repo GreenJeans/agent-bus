@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-2612c72afd64",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+    "turnId": "2c976643-cd82-4d30-b817-7e055127f866",
+    "gateId": "toolu_011qGD6b4CsRwzTf6YzRVU9Z",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np=\"traceview/feedskin.py\"\ns=open(p).read()\ns=s.replace('SILENT %s past expectation','silent for %s, past expectation')\nopen(p,\"w\").write(s)\np=\"traceview/cli.py\"\ns=open(p).read()\ns=s.replace(\"from . import api, library, model, panelcontrol\",\"from . import api, feedskin, library, model, panelcontrol\")\ns=s.replace('''    a = p.parse_args(argv)\n''','''    f = sub.add_parser(\"feed\", help=\"S1: render a sitting from the ahp-event/0 feed alone (file or receiver URL)\")\n    f.add_argumen",
+  "escalated_at": "2026-12-17T15:38:05.236Z",
+  "due": "2026-12-17T15:38:05.236Z",
+  "fired_at": "2026-12-17T15:38:05.427Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_011qGD6b4CsRwzTf6YzRVU9Z (tool-confirmation) on ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 turn 2c976643-cd82-4d30-b817-7e055127f866. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-2612c72afd64 --by <hand>. command: python3 - <<'EOF'\np=\"traceview/feedskin.py\"\ns=open(p).read()\ns=s.replace('SILENT %s past expectation','silent for %s, past expectation')\nopen(p,\"w\").write(s)\np=\"traceview/cli.py\"\ns=open(p).read()\ns=s.",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
