@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-faefe871019a",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "turnId": "f6294024-e2a6-4736-b625-f5f6cdad175f",
+    "gateId": "toolu_01DFVMZbo64KKv3DSvYJX2hT",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv24-fix/agent-mesh && python3 - <<'EOF'\np='traceview/tests/test_tv24_held_premise.py'\ns=open(p).read()\ndef rep(a,b,n=1):\n    global s\n    assert s.count(a)==n,(a,s.count(a)); s=s.replace(a,b)\nrep('''        c = F.fixture_config()\n        with open''','''        with open''')\nrep('''def held_entities(page):''','''def flint_capped(test):\n    \"\"\"An availability record shaped like the live flint row (#389 marking): a cap, nothing else.\"\"\"\n    d = tempfile.mkdtemp()\n    test.add",
+  "escalated_at": "2026-12-17T02:25:36.914Z",
+  "due": "2026-12-17T02:25:36.914Z",
+  "fired_at": "2026-12-17T02:25:37.048Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01DFVMZbo64KKv3DSvYJX2hT (tool-confirmation) on ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 turn f6294024-e2a6-4736-b625-f5f6cdad175f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-faefe871019a --by <hand>. command: cd ~/ahpd-spike/work/tv24-fix/agent-mesh && python3 - <<'EOF'\np='traceview/tests/test_tv24_held_premise.py'\ns=open(p).read()\ndef rep(a,b,n=1):\n    global s\n    assert s.count(a)==n,(a,s.count(a)); s=s",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
