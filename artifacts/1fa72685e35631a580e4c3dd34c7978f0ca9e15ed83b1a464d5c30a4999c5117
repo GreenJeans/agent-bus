@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-a0c5af5ab3db",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_013jqjFSioxmHyokGazBqwRB",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: file_path\":",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "{\n  \"file_path\": \"/Users/tylermorita/repos/cb-seats-live-convenings/convenings-collector.py\",\n  \"old_string\": \"        st[\\\"read_status\\\"] = {\\\"ok\\\": False, \\\"error\\\": err, \\\"read_at\\\": iso(now),\\n                             \\\"last_ok_at\\\": prs.get(\\\"last_ok_at\\\") if prs.get(\\\"ok\\\") is not False\\n                             else prs.get(\\\"last_ok_at\\\"),\\n                             \\\"consecutive_failures\\\": fails, \\\"failing_since\\\": streak}\\n        if prs.get(\\\"ok\\\"):\\n            st[\\\"read_status\\\"][\\\"last_ok_at\\\"] = prs.get(\\\"read_at\\\")\\n        st[\\\"convenings\\\"] = []   # never serve a stale convening as live\",\n  \"new_string\": \"        last_ok = prs.get(\\\"read_at\\\") if prs.get(\\\"ok\\\") else prs.get(\\\"last_ok_at\\\")\\n        st[\\\"read_status\\\"] = {\\\"ok\\\": False, \\\"error\\\": err, \\\"read_at\\\": iso(now),\\n                             \\\"last_ok_at\\\": last_ok,\\n                             \\\"consecutive_failures\\\": fails, \\\"failing_since\\\": streak}\\n        st[\\\"convenings\\\"] = []   # never serve a stale convening as live\",\n  \"replace_all\": false\n}",
+  "gate_text_truncated": false,
+  "command_shape": "{\n  \"file_path\": \"/Users/tylermorita/repos/cb-seats-live-convenings/convenings-collector.py\",\n  \"old_string\": \"        st[\\\"read_status\\\"] = {\\\"ok\\\": False, \\\"error\\\": err, \\\"read_at\\\": iso(now),\\n                             \\\"last_ok_at\\\": prs.get(\\\"last_ok_at\\\") if prs.get(\\\"ok\\\") is not False\\n                             else prs.get(\\\"last_ok_at\\\"),\\n                             \\\"consecutive_failures\\\": fails, \\\"failing_since\\\": streak}\\n        if prs.get(\\\"ok\\\"):\\n            st[\\\"read_status\\\"][\\\"last_ok_at\\\"] = prs.get(\\\"read_at\\\")\\n        st[\\\"convenings\\\"] = []   # never serve a stale convening as live\",\n  \"new_string\": \"        last_ok = prs.get(\\\"read_at\\\") if prs.get(\\\"ok\\\") else prs.get(\\\"last_ok_at\\\")\\n        st[\\\"read_status\\\"] = {\\\"ok\\\": False, \\\"error\\\": err, \\\"read_at\\\": iso(now),\\n                             \\\"last_ok_at\\\": last_ok,\\n                             \\\"consecutive_failures\\\": fails, \\\"failing_since\\\": streak}\\n        st[\\\"convenings\\\"] = []   # never serve a stale convening as live\",\n  \"replace_all\": false\n}",
+  "escalated_at": "2026-12-17T16:28:02.352Z",
+  "due": "2026-12-17T16:28:04.340Z",
+  "fired_at": "2026-12-17T16:28:04.341Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_013jqjFSioxmHyokGazBqwRB (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T16:28:02.352Z (1s ago). why uncovered: command not in envelope: file_path\":. exact gate text:\n{\n  \"file_path\": \"/Users/tylermorita/repos/cb-seats-live-convenings/convenings-collector.py\",\n  \"old_string\": \"        st[\\\"read_status\\\"] = {\\\"ok\\\": False, \\\"error\\\": err, \\\"read_at\\\": iso(now),\\n                             \\\"last_ok_at\\\": prs.get(\\\"last_ok_at\\\") if prs.get(\\\"ok\\\") is not False\\n                             else prs.get(\\\"last_ok_at\\\"),\\n                             \\\"consecutive_failures\\\": fails, \\\"failing_since\\\": streak}\\n        if prs.get(\\\"ok\\\"):\\n            st[\\\"read_status\\\"][\\\"last_ok_at\\\"] = prs.get(\\\"read_at\\\")\\n        st[\\\"convenings\\\"] = []   # never serve a stale convening as live\",\n  \"new_string\": \"        last_ok = prs.get(\\\"read_at\\\") if prs.get(\\\"ok\\\") else prs.get(\\\"last_ok_at\\\")\\n        st[\\\"read_status\\\"] = {\\\"ok\\\": False, \\\"error\\\": err, \\\"read_at\\\": iso(now),\\n                             \\\"last_ok_at\\\": last_ok,\\n                             \\\"consecutive_failures\\\": fails, \\\"failing_since\\\": streak}\\n        st[\\\"convenings\\\"] = []   # never serve a stale convening as live\",\n  \"replace_all\": false\n}\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_013jqjFSioxmHyokGazBqwRB (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
