@@ -1,0 +1,19 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7 gate toolu_01EQa3adwh4uwE8ZVtwxjU21 (tool-confirmation) turn 31d82b8c-393c-4c03-9a1b-a380333d9405. opened 2026-12-17T09:25:00.513Z (2s ago). why uncovered: command not in envelope: T-A:. exact gate text:
+git add tools/event-feed && git status --short tools/event-feed && git commit -q -F - <<'EOF'
+T-A: ahp-event/0 tailer/emitter (stage T piece A) under tools/event-feed
+
+Mac-side, read-only derive-at-tail emitter for the frozen ahp-event/0
+envelope. Tails convene-records (record, convene-timing, receipts, turn
+files) and build records; POSTs JSONL to the receiver's /append
+(AHP_EVENT_RECEIVER_URL, default http://127.0.0.1:8791).
+
+- at = the source's own write-once stamp, or null as a named hole
+- event_id content-addressed per fact: restart/re-derivation idempotent
+- per-surface liveness stamp with named holes and not-covered surfaces
+- writes only its own --state-dir (refused inside a watched root)
+- dev stub of the wire contract + node:test suite (TA-1..TA-4)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+EOF
+git log --oneline -2
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ccdfc24f-ed49-42ee-8429-abb0dfe200c7 --gate toolu_01EQa3adwh4uwE8ZVtwxjU21 (keyed ticket)
