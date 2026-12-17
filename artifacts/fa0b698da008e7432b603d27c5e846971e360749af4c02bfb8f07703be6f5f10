@@ -1,0 +1,59 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 gate toolu_018PiadhCYzc4jAP7DheAo6Z (tool-confirmation) turn 66546774-3447-444a-a2e1-4e7b93ae43ce. opened 2026-12-17T16:29:11.846Z (1s ago). why uncovered: command not in envelope: if. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh && python3 - <<'EOF'
+p='traceview/collectors.py'
+s=open(p).read()
+s=s.replace('''        if status == "input_needed" or s.get("gate_id"):
+            ans = s.get("answerer")''','''        sd_entry = (cfg.get("_stood_down") or {}).get(str(s["id"]))
+        if sd_entry and (status == "input_needed" or s.get("gate_id")):
+            # F-TV-27: a stood-down session's gate is a designed park: history, never WAITING-GATE.
+            ob.claim("CLOSED", _stood_down_detail(sd_entry, "gate %s parked, not waiting" % (
+                s.get("gate_id") or "(unnamed)")), basis=BASIS_STOOD_DOWN, since=sd_entry.get("stood_down_at"))
+        elif status == "input_needed" or s.get("gate_id"):
+            ans = s.get("answerer")''',1)
+s=s.replace('''    obs, reports = [], []
+    for name in ENUMERATING:
+        scfg = sources.get(name) or {}
+        rep = Report(name, bool(scfg.get("enabled")))
+        reports.append(rep)
+        if not rep.d["enabled"]:
+            continue
+        try:
+            got = _ENUM_FNS''','''    obs, reports = [], []
+    # F-TV-27: the disposition registry is read first, fresh every pass, so each
+    # collector that can claim WAITING-GATE consults the current disposition.
+    stood_down, sd_ok, sd_on = {}, True, False
+    for name in DISPOSITION:
+        scfg = sources.get(name) or {}
+        rep = Report(name, bool(scfg.get("enabled")))
+        reports.append(rep)
+        if not rep.d["enabled"]:
+            continue
+        sd_on = True
+        try:
+            stood_down, sd_ok = load_stood_down(scfg, base_dir, rep)
+        except Exception as e:
+            rep.error("collector error: %s: %s" % (e.__class__.__name__, e))
+            stood_down, sd_ok = {}, False
+        extras["stood_down"] = {"ok": sd_ok, "sessions": sorted(stood_down)}
+    sources = {k: (dict(v, _stood_down=stood_down) if k in ("sessions", "ahp") and isinstance(v, dict) else v)
+               for k, v in sources.items()}
+    for name in ENUMERATING:
+        scfg = sources.get(name) or {}
+        rep = Report(name, bool(scfg.get("enabled")))
+        reports.append(rep)
+        if not rep.d["enabled"]:
+            continue
+        try:
+            got = _ENUM_FNS''',1)
+s=s.replace('''    for name in unknown:
+        rep = Report(name, True)''','''    if sd_on and not sd_ok:
+        # The disposition could not be read: a WAITING-GATE claim stands unchecked, and says so.
+        for ob in obs:
+            if ob.kind != "source" and any(c.state == "WAITING-GATE" for c in ob.claims):
+                ob.degraded.append("stood_down")
+    for name in unknown:
+        rep = Report(name, True)''',1)
+open(p,'w').write(s)
+EOF
+grep -n "SOURCE_NAMES\|\"liveness\"" traceview/*.py | grep -v "^traceview/collectors.py:4" | head; grep -n "stood_down\|Report(" traceview/collectors.py | head -3
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 --gate toolu_018PiadhCYzc4jAP7DheAo6Z (keyed ticket)
