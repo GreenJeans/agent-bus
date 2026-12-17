@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-e07d4807e6ea",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "turnId": "485eb97c-34a3-4894-81ba-c1ef91d8b586",
+    "gateId": "toolu_01PMtzzgkfQqZbJr7nBnS6m4",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='traceview/panelcontrol.py'; s=open(p).read()\ns=s.replace('''and ``GET /api/v1/actions`` serves the action log as data.''','''plus ``POST /api/v1/actions/gate-answer`` (``GATE_ANSWER_ROUTE``), the\nF-TV-15 render's route: an alias whose body is ``{gate_id, session,\ncommand_hash, class}`` -- the answer-gate intent without its verb. It is\ntranslated to ``verb: \"answer-gate\"`` and handed to the same ``submit``\n(``Guest.submit_gate_answer``), so validation, idempotency (one intent",
+  "escalated_at": "2026-12-16T22:34:37.278Z",
+  "due": "2026-12-16T22:34:37.278Z",
+  "fired_at": "2026-12-16T22:34:37.382Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01PMtzzgkfQqZbJr7nBnS6m4 (tool-confirmation) on ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 turn 485eb97c-34a3-4894-81ba-c1ef91d8b586. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-e07d4807e6ea --by <hand>. command: python3 - <<'EOF'\np='traceview/panelcontrol.py'; s=open(p).read()\ns=s.replace('''and ``GET /api/v1/actions`` serves the action log as data.''','''plus ``POST /api/v1/actions/gate-answer`` (``GATE_ANSW",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
