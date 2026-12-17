@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-6384a85c704a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_013wYAK913HFnBSEkc8iwLnN",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bcd87c0c-2ec6-4210-b32d-dfde95b8bc88"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /ahpd-spike/work/park-graph-venv",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/b3o2-bridge/agent-mesh/lanes/langgraph && export PATH=/opt/homebrew/bin:$PATH LANE_LANGGRAPH_VENV=~/ahpd-spike/work/park-graph-venv && SOAK_SEAT_HOST_CLI=/nonexistent $LANE_LANGGRAPH_VENV/bin/python -m unittest discover -s tests -p 'test_*.py' > ~/ahpd-spike/work/b3o2-bridge/full-suite.log 2>&1; tail -4 ~/ahpd-spike/work/b3o2-bridge/full-suite.log",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/b3o2-bridge/agent-mesh/lanes/langgraph && export PATH=/opt/homebrew/bin:$PATH LANE_LANGGRAPH_VENV=~/ahpd-spike/work/park-graph-venv && SOAK_SEAT_HOST_CLI=/nonexistent $LANE_LANGGRAPH_VENV/bin/python -m unittest discover -s tests -p 'test_*.py' > ~/ahpd-spike/work/b3o2-bridge/full-suite.log 2>&1; tail -4 ~/ahpd-spike/work/b3o2-bridge/full-suite.log",
+  "escalated_at": "2026-12-17T12:50:43.204Z",
+  "due": "2026-12-17T12:50:45.067Z",
+  "fired_at": "2026-12-17T12:50:45.068Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd gate toolu_013wYAK913HFnBSEkc8iwLnN (tool-confirmation) turn bcd87c0c-2ec6-4210-b32d-dfde95b8bc88. opened 2026-12-17T12:50:43.204Z (1s ago). why uncovered: path outside workdir: /ahpd-spike/work/park-graph-venv. exact gate text:\ncd ~/ahpd-spike/work/b3o2-bridge/agent-mesh/lanes/langgraph && export PATH=/opt/homebrew/bin:$PATH LANE_LANGGRAPH_VENV=~/ahpd-spike/work/park-graph-venv && SOAK_SEAT_HOST_CLI=/nonexistent $LANE_LANGGRAPH_VENV/bin/python -m unittest discover -s tests -p 'test_*.py' > ~/ahpd-spike/work/b3o2-bridge/full-suite.log 2>&1; tail -4 ~/ahpd-spike/work/b3o2-bridge/full-suite.log\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd --gate toolu_013wYAK913HFnBSEkc8iwLnN (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_013wYAK913HFnBSEkc8iwLnN",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd --gate toolu_013wYAK913HFnBSEkc8iwLnN"
+    }
+  ]
+}
