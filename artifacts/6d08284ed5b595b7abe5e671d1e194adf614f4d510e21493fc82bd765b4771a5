@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-b8cbdb625915",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+    "turnId": "f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4",
+    "gateId": "toolu_013UVVVH1y2eCDZE8g3JjMAL",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/g0 && cat daemon.pid 2>/dev/null; ps -p $(cat daemon.pid 2>/dev/null || echo 1) -o pid,command 2>/dev/null | tail -1; mkdir -p ~/ahpd-spike/work/b1b-follow/demo && nohup ./run-daemon-g0.sh > ~/ahpd-spike/work/b1b-follow/demo/g0-daemon.out 2>&1 & echo $! > ~/ahpd-spike/work/b1b-follow/demo/g0.pid; sleep 1; for i in 1 2 3 4 5 6 7 8 9 10; do lsof -nP -iTCP:9192 -sTCP:LISTEN >/dev/null && break; sleep 1; done; lsof -nP -iTCP:9192 -sTCP:LISTEN | tail -1; tail -5 ~/ahpd-spike/work/b1b-",
+  "escalated_at": "2026-12-17T12:01:51.771Z",
+  "due": "2026-12-17T12:06:51.771Z",
+  "fired_at": "2026-12-17T12:06:51.773Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_013UVVVH1y2eCDZE8g3JjMAL (tool-confirmation) on ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 turn f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-b8cbdb625915 --by <hand>. command: cd ~/ahpd-spike/g0 && cat daemon.pid 2>/dev/null; ps -p $(cat daemon.pid 2>/dev/null || echo 1) -o pid,command 2>/dev/null | tail -1; mkdir -p ~/ahpd-spike/work/b1b-follow/demo && nohup ./run-daemon-g",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
