@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-1744e1f5fb1e",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_016JNpu7yk4jXyecBh7NWJpE",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "485eb97c-34a3-4894-81ba-c1ef91d8b586"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv14 && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git clone -o github git@github.com:GreenJeans/agent-mesh.git agent-mesh 2>&1 | tail -2 && cd agent-mesh && git config user.email 1087709+GreenJeans@users.noreply.github.com && git config user.name GreenJeans && git fetch github build/tv14-panel-control 2>&1|tail -1; git rev-parse github/main github/build/tv14-panel-control; git log --oneline -8 github/main; git merge-base github/main 4b58cbdaf95d812dd772e135446e3242d5fe986f",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tv14 && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git clone -o github git@github.com:GreenJeans/agent-mesh.git agent-mesh 2>&1 | tail -2 && cd agent-mesh && git config user.email 1087709+GreenJeans@users.noreply.github.com && git config user.name GreenJeans && git fetch github build/tv14-panel-control 2>&1|tail -1; git rev-parse github/main github/build/tv14-panel-control; git log --oneline -8 github/main; git merge-base github/main 4b58cbdaf95d812dd772e135446e3242d5fe986f",
+  "escalated_at": "2026-12-16T22:25:44.028Z",
+  "due": "2026-12-16T22:25:46.756Z",
+  "fired_at": "2026-12-16T22:25:46.759Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_016JNpu7yk4jXyecBh7NWJpE (tool-confirmation) turn 485eb97c-34a3-4894-81ba-c1ef91d8b586. opened 2026-12-16T22:25:44.028Z (2s ago). why uncovered: forbidden: ssh. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/merge-lane-tv14 && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git clone -o github git@github.com:GreenJeans/agent-mesh.git agent-mesh 2>&1 | tail -2 && cd agent-mesh && git config user.email 1087709+GreenJeans@users.noreply.github.com && git config user.name GreenJeans && git fetch github build/tv14-panel-control 2>&1|tail -1; git rev-parse github/main github/build/tv14-panel-control; git log --oneline -8 github/main; git merge-base github/main 4b58cbdaf95d812dd772e135446e3242d5fe986f\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_016JNpu7yk4jXyecBh7NWJpE (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_016JNpu7yk4jXyecBh7NWJpE",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_016JNpu7yk4jXyecBh7NWJpE"
+    }
+  ]
+}
