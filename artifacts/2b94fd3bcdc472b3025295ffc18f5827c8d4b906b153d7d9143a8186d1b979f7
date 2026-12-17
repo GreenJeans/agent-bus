@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-e7294110c2a4",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_0154Lay4wAyAymvAoLt6xNNN",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "87554d25-d4ef-4fe8-99fb-065e9ac4b0be"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: import",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\nimport re\np='traceview/cli.py'\ns=open(p).read()\ns=s.replace(\"\"\"<<<<<<< HEAD\nfrom urllib.parse import parse_qs, quote, unquote\n=======\nfrom urllib.parse import unquote\n>>>>>>> 40cc7f9\n\"\"\",\"from urllib.parse import parse_qs, unquote\\n\")\na=s.index(\"<<<<<<< HEAD\\n# The hosted dashboard (design\")\nb=s.index(\"=======\\n\",a); c=s.index(\">>>>>>> 40cc7f9\\n\",b)\ns=s[:a]+s[b+len(\"=======\\n\"):c]+s[c+len(\">>>>>>> 40cc7f9\\n\"):]\ns=s.replace(\"from .skin import REFRESH_S, _clip, fmt_age, render_html, why_line  # noqa: E402,F401\",\n\"from .skin import REFRESH_S, _clip, fmt_age, render_add_creator_page, render_html, why_line  # noqa: E402,F401\")\nopen(p,'w').write(s)\nEOF\ngrep -n '<<<<<<<\\|>>>>>>>\\|quote\\|_h(\\|_CSS' traceview/cli.py",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\nimport re\np='traceview/cli.py'\ns=open(p).read()\ns=s.replace(\"\"\"<<<<<<< HEAD\nfrom urllib.parse import parse_qs, quote, unquote\n=======\nfrom urllib.parse import unquote\n>>>>>>> 40cc7f9\n\"\"\",\"from urllib.parse import parse_qs, unquote\\n\")\na=s.index(\"<<<<<<< HEAD\\n# The hosted dashboard (design\")\nb=s.index(\"=======\\n\",a); c=s.index(\">>>>>>> 40cc7f9\\n\",b)\ns=s[:a]+s[b+len(\"=======\\n\"):c]+s[c+len(\">>>>>>> 40cc7f9\\n\"):]\ns=s.replace(\"from .skin import REFRESH_S, _clip, fmt_age, render_html, why_line  # noqa: E402,F401\",\n\"from .skin import REFRESH_S, _clip, fmt_age, render_add_creator_page, render_html, why_line  # noqa: E402,F401\")\nopen(p,'w').write(s)\nEOF\ngrep -n '<<<<<<<\\|>>>>>>>\\|quote\\|_h(\\|_CSS' traceview/cli.py",
+  "escalated_at": "2026-12-16T21:37:58.280Z",
+  "due": "2026-12-16T21:38:00.055Z",
+  "fired_at": "2026-12-16T21:38:00.056Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 gate toolu_0154Lay4wAyAymvAoLt6xNNN (tool-confirmation) turn 87554d25-d4ef-4fe8-99fb-065e9ac4b0be. opened 2026-12-16T21:37:58.280Z (1s ago). why uncovered: command not in envelope: import. exact gate text:\npython3 - <<'EOF'\nimport re\np='traceview/cli.py'\ns=open(p).read()\ns=s.replace(\"\"\"<<<<<<< HEAD\nfrom urllib.parse import parse_qs, quote, unquote\n=======\nfrom urllib.parse import unquote\n>>>>>>> 40cc7f9\n\"\"\",\"from urllib.parse import parse_qs, unquote\\n\")\na=s.index(\"<<<<<<< HEAD\\n# The hosted dashboard (design\")\nb=s.index(\"=======\\n\",a); c=s.index(\">>>>>>> 40cc7f9\\n\",b)\ns=s[:a]+s[b+len(\"=======\\n\"):c]+s[c+len(\">>>>>>> 40cc7f9\\n\"):]\ns=s.replace(\"from .skin import REFRESH_S, _clip, fmt_age, render_html, why_line  # noqa: E402,F401\",\n\"from .skin import REFRESH_S, _clip, fmt_age, render_add_creator_page, render_html, why_line  # noqa: E402,F401\")\nopen(p,'w').write(s)\nEOF\ngrep -n '<<<<<<<\\|>>>>>>>\\|quote\\|_h(\\|_CSS' traceview/cli.py\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 --gate toolu_0154Lay4wAyAymvAoLt6xNNN (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_0154Lay4wAyAymvAoLt6xNNN",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 --gate toolu_0154Lay4wAyAymvAoLt6xNNN"
+    }
+  ]
+}
