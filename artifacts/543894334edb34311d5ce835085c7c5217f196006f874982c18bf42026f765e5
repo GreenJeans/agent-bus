@@ -1,0 +1,15 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/68fab88f-94ef-41de-8ae0-85d29350f0e5 gate toolu_018EPyQjBaHsC6hwPXuCQEar (tool-confirmation) turn 9849c179-bdef-44ce-866f-7199cf5c372f. opened 2026-12-17T07:02:26.919Z (3s ago). why uncovered: forbidden: ssh. exact gate text:
+git add tools/event-feed/receiver && git status --short && git commit -q -F - <<'EOF'
+Stage T piece B: ahp-event/0 receiver + cursor endpoint
+
+tools/event-feed/receiver/: zero-dependency Node service. POST /append
+(JSONL, dedupe by event_id, per-line refusal of malformed envelopes,
+single fsynced append) and GET /api/v1/events?since=<cursor> over ONE
+append-only feed.jsonl. Restart reloads with dedupe intact; a torn final
+line is kept, skipped, and newline-terminated. Pins TB-1..TB-5 (+TB-3b)
+in receiver.test.mjs. Imports node built-ins only; no control surface.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+EOF
+git log --oneline -2 && GIT_SSH_COMMAND="ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes" git push -u origin build/t-b-receiver 2>&1 | tail -4
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/68fab88f-94ef-41de-8ae0-85d29350f0e5 --gate toolu_018EPyQjBaHsC6hwPXuCQEar (keyed ticket)
