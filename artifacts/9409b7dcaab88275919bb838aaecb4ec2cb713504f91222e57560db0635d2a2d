@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-79757d5a9233",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe",
+    "turnId": "a2b527bb-8164-4a6a-8435-8979faa8377b",
+    "gateId": "toolu_0138HrenV9gotKCcSFVzq36Y",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\nimport re\nf='src/room-instantiate.ts'\ns=open(f).read()\ndef rep(a,b,cnt=1):\n    global s\n    assert s.count(a)==cnt,(a,s.count(a))\n    s=s.replace(a,b)\nrep(\"import { STAMP_SOURCES, TIMING_KIND, gateFeedPath, gateWaitFromFeed, timingBlock, type TimingTurn } from './convene-timing.js';\",\n\"import { STAMP_SOURCES, TIMING_KIND, gateFeedPath, gateWaitFromFeed, timingBlock, type TimingTurn } from './convene-timing.js';\\nimport { SPEC_FILE, SpecError, filedPacket, packetSource, readConv",
+  "escalated_at": "2026-12-16T22:59:57.003Z",
+  "due": "2026-12-16T22:59:57.003Z",
+  "fired_at": "2026-12-16T22:59:57.155Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_0138HrenV9gotKCcSFVzq36Y (tool-confirmation) on ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe turn a2b527bb-8164-4a6a-8435-8979faa8377b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-79757d5a9233 --by <hand>. command: python3 - <<'EOF'\nimport re\nf='src/room-instantiate.ts'\ns=open(f).read()\ndef rep(a,b,cnt=1):\n    global s\n    assert s.count(a)==cnt,(a,s.count(a))\n    s=s.replace(a,b)\nrep(\"import { STAMP_SOURCES, TI",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
