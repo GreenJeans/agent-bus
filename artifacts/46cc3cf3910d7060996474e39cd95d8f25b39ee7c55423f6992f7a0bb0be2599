@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a gate toolu_012efkQqMHKGRtcpR7kDqTxf (tool-confirmation) turn 6afea647-bc1c-4c7e-93ae-2049914b5469. opened 2026-12-17T00:21:34.600Z (3s ago). why uncovered: path outside workdir: /tmp/n-main. exact gate text:\ncomm -23 /tmp/n-main /tmp/n-m; comm -13 /tmp/n-main /tmp/n-m | grep -i co12; git diff bc0f7c8 HEAD -- traceview/tests/*.py tools/traceview-e2e/tests | grep -E '^-[^-]'; echo ===; git diff 184ff4b HEAD -- traceview/tests/*.py tools/traceview-e2e/tests | grep -E '^[-+][^-+]'\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a --gate toolu_012efkQqMHKGRtcpR7kDqTxf (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-9b946585049b",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T00:21:34.600Z",
+  "due": "2026-12-17T00:21:37.865Z",
+  "fired_at": "2026-12-17T00:21:37.867Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_012efkQqMHKGRtcpR7kDqTxf",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6afea647-bc1c-4c7e-93ae-2049914b5469"
+  },
+  "question": "Answer this uncovered gate? toolu_012efkQqMHKGRtcpR7kDqTxf",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a --gate toolu_012efkQqMHKGRtcpR7kDqTxf"
+    }
+  ]
+}
