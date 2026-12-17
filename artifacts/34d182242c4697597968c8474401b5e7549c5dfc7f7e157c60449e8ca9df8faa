@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-e61fc9b3a0c9",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01BJ2saJgbhmMSySH3h5dxxx",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c8ac9660-4a22-4908-a4ff-7d38705f3a67"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "set -e; PB=/Users/tylermorita/ahpd-spike/work/kit-foundation/pack-builder; T=$(mktemp -d /tmp/f28-score.XXXX); cd /Users/tylermorita/ahpd-spike/work/kit-foundation/repo && git archive origin/main | tar -x -C $T; cd $T; sed -n '/^def main/,/^def \\|^if __name__/p' $PB/tools/harness.py | grep -n 'run\\|argv' | head -12; echo T=$T",
+  "gate_text_truncated": false,
+  "command_shape": "set -e; PB=/Users/tylermorita/ahpd-spike/work/kit-foundation/pack-builder; T=$(mktemp -d /tmp/f28-score.XXXX); cd /Users/tylermorita/ahpd-spike/work/kit-foundation/repo && git archive origin/main | tar -x -C $T; cd $T; sed -n '/^def main/,/^def \\|^if __name__/p' $PB/tools/harness.py | grep -n 'run\\|argv' | head -12; echo T=$T",
+  "escalated_at": "2026-12-17T02:18:51.776Z",
+  "due": "2026-12-17T02:18:53.371Z",
+  "fired_at": "2026-12-17T02:18:53.374Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f gate toolu_01BJ2saJgbhmMSySH3h5dxxx (tool-confirmation) turn c8ac9660-4a22-4908-a4ff-7d38705f3a67. opened 2026-12-17T02:18:51.776Z (1s ago). why uncovered: command substitution. exact gate text:\nset -e; PB=/Users/tylermorita/ahpd-spike/work/kit-foundation/pack-builder; T=$(mktemp -d /tmp/f28-score.XXXX); cd /Users/tylermorita/ahpd-spike/work/kit-foundation/repo && git archive origin/main | tar -x -C $T; cd $T; sed -n '/^def main/,/^def \\|^if __name__/p' $PB/tools/harness.py | grep -n 'run\\|argv' | head -12; echo T=$T\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f --gate toolu_01BJ2saJgbhmMSySH3h5dxxx (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
