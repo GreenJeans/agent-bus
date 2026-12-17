@@ -1,0 +1,13 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01YXa4WkhXZwUFDEVa42mfva (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T23:54:06.016Z (3s ago). why uncovered: command substitution. exact gate text:
+export PATH=/usr/local/bin:/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/g1; M=$(docker ps --filter label=ahpd.keeper=bot:mgr --format '{{.Names}}'); echo machine=$M
+f=$(docker exec $M sh -c 'ls /ahpd/claude/projects/*/*.jsonl'); echo $f; docker exec $M cat $f | python3 -I tools/rawtools.py "" 500 | grep -v '^ ' | tee evidence/item7-mgr-raw-tools.txt
+docker exec $M sh -c 'ls -la /tmp/mgr-bash-outside.txt /root/mgr-bash-home.txt; ls /opt/ahpd'
+docker inspect $M --format 'SecOpt={{.HostConfig.SecurityOpt}} Devices={{.HostConfig.Devices}} Priv={{.HostConfig.Privileged}} Labels={{json .Config.Labels}}' | tee evidence/item7-mgr-docker.txt
+cd probe; cat > sbstate.mjs <<'EOF'
+import { connect, out } from './ahp.mjs';
+const c = await connect('tyler', { log: null });
+for (const s of process.argv.slice(2)) { const r = await c.call('subscribe', { channel: s }); const m = r.snapshot.state._meta ?? {}; out(s, { sandboxState: m['vscode.sandboxState'], policy: m['vscode.resolvedSandboxPolicy'], computer: r.snapshot.state.config?.values?.computer }); }
+process.exit(0);
+EOF
+S=$(grep '^session=' ../evidence/item7-mgr.out | cut -d= -f2); echo $S; node sbstate.mjs $S | tee ../evidence/item7-sandboxstate.txt
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01YXa4WkhXZwUFDEVa42mfva (keyed ticket)
