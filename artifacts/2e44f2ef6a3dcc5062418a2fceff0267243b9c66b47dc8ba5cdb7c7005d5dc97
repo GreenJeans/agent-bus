@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-9b2ad3691ce0",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+    "turnId": "66546774-3447-444a-a2e1-4e7b93ae43ce",
+    "gateId": "toolu_018PiadhCYzc4jAP7DheAo6Z",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh && python3 - <<'EOF'\np='traceview/collectors.py'\ns=open(p).read()\ns=s.replace('''        if status == \"input_needed\" or s.get(\"gate_id\"):\n            ans = s.get(\"answerer\")''','''        sd_entry = (cfg.get(\"_stood_down\") or {}).get(str(s[\"id\"]))\n        if sd_entry and (status == \"input_needed\" or s.get(\"gate_id\")):\n            # F-TV-27: a stood-down session's gate is a designed park: history, never WAITING-GATE.\n            ob.claim(\"",
+  "escalated_at": "2026-12-17T16:29:11.846Z",
+  "due": "2026-12-17T16:29:11.846Z",
+  "fired_at": "2026-12-17T16:29:12.032Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_018PiadhCYzc4jAP7DheAo6Z (tool-confirmation) on ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 turn 66546774-3447-444a-a2e1-4e7b93ae43ce. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-9b2ad3691ce0 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh && python3 - <<'EOF'\np='traceview/collectors.py'\ns=open(p).read()\ns=s.replace('''        if status == \"input_needed\" or s.get(\"gate_id\"):\n    ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
