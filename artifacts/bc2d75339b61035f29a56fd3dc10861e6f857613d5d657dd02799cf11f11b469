@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-53d525453ece",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Gje67US6MCfLSpX1jts8Uq",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cbd38a1d-442c-4fb5-a3b8-835fd141af03"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "redirect outside workdir: /tmp/q4e-full.txt",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH COPYFILE_DISABLE=1; npm run build 2>&1 | tail -3; timeout 580 node --test --test-concurrency=1 \"tests/*.test.mjs\" > /tmp/q4e-full.txt 2>&1; grep -E \"^\u2139 (tests|pass|fail)\" /tmp/q4e-full.txt; grep -E \"^\u2716\" /tmp/q4e-full.txt | sort -u | head -30",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH COPYFILE_DISABLE=1; npm run build 2>&1 | tail -3; timeout 580 node --test --test-concurrency=1 \"tests/*.test.mjs\" > /tmp/q4e-full.txt 2>&1; grep -E \"^\u2139 (tests|pass|fail)\" /tmp/q4e-full.txt; grep -E \"^\u2716\" /tmp/q4e-full.txt | sort -u | head -30",
+  "escalated_at": "2026-12-17T15:36:57.569Z",
+  "due": "2026-12-17T15:36:59.388Z",
+  "fired_at": "2026-12-17T15:36:59.391Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 gate toolu_01Gje67US6MCfLSpX1jts8Uq (tool-confirmation) turn cbd38a1d-442c-4fb5-a3b8-835fd141af03. opened 2026-12-17T15:36:57.569Z (1s ago). why uncovered: redirect outside workdir: /tmp/q4e-full.txt. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH COPYFILE_DISABLE=1; npm run build 2>&1 | tail -3; timeout 580 node --test --test-concurrency=1 \"tests/*.test.mjs\" > /tmp/q4e-full.txt 2>&1; grep -E \"^\u2139 (tests|pass|fail)\" /tmp/q4e-full.txt; grep -E \"^\u2716\" /tmp/q4e-full.txt | sort -u | head -30\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 --gate toolu_01Gje67US6MCfLSpX1jts8Uq (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01Gje67US6MCfLSpX1jts8Uq",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 --gate toolu_01Gje67US6MCfLSpX1jts8Uq"
+    }
+  ]
+}
