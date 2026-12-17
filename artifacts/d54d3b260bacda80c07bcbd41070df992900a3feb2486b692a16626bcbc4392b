@@ -1,0 +1,121 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_01G9qSLtZpvQakxrfnnXjjPE (tool-confirmation) turn 5c53f1f2-c35e-4cd0-b3a0-0c392197622e. opened 2026-12-16T23:30:23.279Z (2s ago). why uncovered: command not in envelope: if. exact gate text:
+python3 - <<'EOF'
+p='traceview/tests/test_panel_control.py'; s=open(p).read()
+anchor='''
+
+if __name__ == "__main__":'''
+add='''
+
+# ---------------------------------------------------------------- merge reconcile: the render's native form post
+
+
+class RenderFormPost(unittest.TestCase):
+    """Coordinator ruling (merge-tv14 seam, finding 2): the alias alone also takes
+    the render's script-free form post (urlencoded), same-origin only, with
+    exactly the form's field set, into the same submit_gate_answer intake."""
+
+    setUp = Routes.setUp
+    req = Routes.req
+    live_doc = RenderRouteAlias.live_doc
+    render_body = RenderRouteAlias.render_body
+
+    def form(self, path, fields, origin="SAME", base=None):
+        base = base or self.base
+        data = urllib.parse.urlencode(fields).encode() if isinstance(fields, (dict, list)) else fields
+        r = urllib.request.Request(base + path, data=data, method="POST")
+        r.add_header("Content-Type", P.FORM_CTYPE)
+        if origin == "SAME":
+            origin = base
+        if origin is not None:
+            r.add_header("Origin", origin)
+        try:
+            with urllib.request.urlopen(r) as resp:
+                return resp.status, json.loads(resp.read())
+        except urllib.error.HTTPError as e:
+            return e.code, json.loads(e.read() or b"{}")
+
+    def nothing_stored(self):
+        guest = P.guest_for(self.c)
+        self.assertEqual(guest._intents()["intents"], {})
+        self.assertEqual(guest.actions(), [])
+
+    def test_PC36_a_same_origin_form_post_is_accepted_executes_once_and_logs_the_frozen_record(self):
+        route, fields = self.render_body(self.live_doc())
+        code, resp = self.form(route, fields)
+        self.assertEqual((code, resp["duplicate"]), (202, False))
+        it = resp["intent"]
+        self.assertEqual((it["intent_id"], it["verb"], it["gate_id"], it["session"], it["command_hash"], it["class"]),
+                         ("gate:" + fields["gate_id"], P.ANSWER_INTENT, fields["gate_id"], SESSION,
+                          fields["command_hash"], fields["class"]))
+        self.assertEqual(self.req("POST", route, fields)[1]["intent"], it)  # the JSON path sees the same intent
+        guest = P.guest_for(self.c)
+        ex = P.Executor(self.c, run=self.lane, http=InProcessGuest(guest))
+        self.lane.calls.clear()
+        self.assertEqual(ex.cycle()["executed"], [it["intent_id"]])
+        self.assertEqual(self.lane.verbs(), ["gates", "answer", "answer"])
+        log = self.req("GET", "/api/v1/actions")[1]["actions"]
+        self.assertEqual(len(log), 1)
+        rec = log[0]
+        self.assertEqual(sorted(rec), sorted(P.RECORD_KEYS))
+        self.assertTrue(P.valid_record(rec))
+        self.assertEqual((rec["gate_id"], rec["session"], rec["command_hash"], rec["class"], rec["actor"]),
+                         (fields["gate_id"], SESSION, fields["command_hash"], fields["class"], "panel"))
+        self.assertEqual(self.form(route, fields)[1]["intent"]["state"], "done")  # a re-click never re-executes
+        self.lane.calls.clear()
+        ex.cycle()
+        self.assertNotIn("answer", self.lane.verbs())
+        self.assertEqual(len(P.read_log(ex.log_path)), 1)
+
+    def test_PC37_a_foreign_origin_form_post_is_403_and_nothing_is_stored_or_executed(self):
+        route, fields = self.render_body(self.live_doc())
+        for origin in ("http://evil.example", "https://127.0.0.1.evil.example", "http://localhost:1",
+                       self.base + "/page", "null"):
+            code, resp = self.form(route, fields, origin=origin)
+            self.assertEqual(code, 403, origin)
+        self.nothing_stored()
+        guest = P.guest_for(self.c)
+        ex = P.Executor(self.c, run=self.lane, http=InProcessGuest(guest))
+        self.lane.calls.clear()
+        self.assertEqual(ex.cycle()["executed"], [])
+        self.assertNotIn("answer", self.lane.verbs())
+        self.nothing_stored()
+
+    def test_PC38_a_form_post_without_an_origin_is_403(self):
+        route, fields = self.render_body(self.live_doc())
+        self.assertEqual(self.form(route, fields, origin=None)[0], 403)
+        self.assertEqual(self.form(route, fields, origin="")[0], 403)
+        self.nothing_stored()
+
+    def test_PC39_the_form_field_set_is_exact(self):
+        route, fields = self.render_body(self.live_doc())
+        self.assertEqual(self.form(route, dict(fields, verb=P.ANSWER_INTENT))[0], 400)
+        self.assertEqual(self.form(route, dict(fields, extra="1"))[0], 400)
+        for k in fields:
+            self.assertEqual(self.form(route, {f: v for f, v in fields.items() if f != k})[0], 400, k)
+        self.assertEqual(self.form(route, list(fields.items()) + [("gate_id", fields["gate_id"])])[0], 400)
+        self.assertEqual(self.form(route, {"verb": P.RING_INTENT, "session": SESSION})[0], 400)
+        self.nothing_stored()
+
+    def test_PC40_only_the_alias_takes_a_form_and_a_configured_public_origin_is_the_only_origin(self):
+        route, fields = self.render_body(self.live_doc())
+        self.assertEqual(self.form(P.INTENT_ROUTE, dict(fields, verb=P.ANSWER_INTENT))[0], 415)
+        self.nothing_stored()
+        c = json.loads(json.dumps(self.c))
+        c["control"]["guest"]["public_origin"] = "https://panel.example:8443/"
+        srv = cli.make_server(c, 0)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        self.addCleanup(srv.server_close)
+        self.addCleanup(srv.shutdown)
+        base = "http://127.0.0.1:%d" % srv.server_address[1]
+        self.assertEqual(self.form(route, fields, base=base)[0], 403)  # Host matches, but not the public origin
+        self.assertEqual(self.form(route, fields, origin="https://panel.example", base=base)[0], 403)
+        self.nothing_stored()
+        self.assertEqual(self.form(route, fields, origin="https://panel.example:8443", base=base)[0], 202)
+'''
+assert anchor in s
+s=s.replace(anchor, add+anchor,1)
+s=s.replace("import urllib.error\nimport urllib.request\n","import urllib.error\nimport urllib.parse\nimport urllib.request\n",1)
+open(p,'w').write(s)
+EOF
+python3 -m unittest discover -s traceview/tests 2>&1 | tail -3; cd traceview/tests && python3 -m unittest test_panel_control.RenderFormPost test_panel_control.RenderRouteAlias 2>&1 | tail -3
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01G9qSLtZpvQakxrfnnXjjPE (keyed ticket)
