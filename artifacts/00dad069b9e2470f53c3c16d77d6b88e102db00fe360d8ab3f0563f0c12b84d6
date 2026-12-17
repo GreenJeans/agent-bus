@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-8a725ea144e2",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01VzoWtqeVVp4eyaVdpenUrC",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/68fab88f-94ef-41de-8ae0-85d29350f0e5",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "9849c179-bdef-44ce-866f-7199cf5c372f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /tmp/tb-test.txt",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH && node --test tools/event-feed/receiver/receiver.test.mjs 2>&1 | grep -E \"^[\u2714\u2716]|^\u2139 (pass|fail)\" | tee /tmp/tb-test.txt; ls tests/*.test.mjs | head -3; grep -rn \"tools/\" tests/*.test.mjs | head",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && node --test tools/event-feed/receiver/receiver.test.mjs 2>&1 | grep -E \"^[\u2714\u2716]|^\u2139 (pass|fail)\" | tee /tmp/tb-test.txt; ls tests/*.test.mjs | head -3; grep -rn \"tools/\" tests/*.test.mjs | head",
+  "escalated_at": "2026-12-17T06:41:28.121Z",
+  "due": "2026-12-17T06:41:31.669Z",
+  "fired_at": "2026-12-17T06:41:31.670Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/68fab88f-94ef-41de-8ae0-85d29350f0e5",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/68fab88f-94ef-41de-8ae0-85d29350f0e5 gate toolu_01VzoWtqeVVp4eyaVdpenUrC (tool-confirmation) turn 9849c179-bdef-44ce-866f-7199cf5c372f. opened 2026-12-17T06:41:28.121Z (3s ago). why uncovered: path outside workdir: /tmp/tb-test.txt. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH && node --test tools/event-feed/receiver/receiver.test.mjs 2>&1 | grep -E \"^[\u2714\u2716]|^\u2139 (pass|fail)\" | tee /tmp/tb-test.txt; ls tests/*.test.mjs | head -3; grep -rn \"tools/\" tests/*.test.mjs | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/68fab88f-94ef-41de-8ae0-85d29350f0e5 --gate toolu_01VzoWtqeVVp4eyaVdpenUrC (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
