@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-10e48589f443",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee",
+    "gateId": "toolu_01UQ2BBeLUGPRy18Rc2BGTLd",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv14-panel/proof && C=\"/opt/homebrew/bin/node $HOME/.npm/_npx/303bee86304614f6/node_modules/ahp-devtunnel-cli/dist/cli.js\"; T=\"--url ws://127.0.0.1:9191 --token-file $HOME/ahpd-spike/token.txt\"; S=ahp-session:/663406de-8f3e-402b-a953-abf4956f1051; cat gates-live.json | head -c 600; echo; AHP_DEVTUNNEL_HOME=$PWD/cli-home eval $C read --session $S --turns 2 $T --json 2>/dev/null | head -c 2500; echo; grep 663406de \"$HOME/Library/Application Support/ahp-devtunnel-cli/gate-event",
+  "escalated_at": "2026-12-16T21:29:24.890Z",
+  "due": "2026-12-16T21:29:24.890Z",
+  "fired_at": "2026-12-16T21:29:24.986Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01UQ2BBeLUGPRy18Rc2BGTLd (tool-confirmation) on ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-10e48589f443 --by <hand>. command: cd ~/ahpd-spike/work/tv14-panel/proof && C=\"/opt/homebrew/bin/node $HOME/.npm/_npx/303bee86304614f6/node_modules/ahp-devtunnel-cli/dist/cli.js\"; T=\"--url ws://127.0.0.1:9191 --token-file $HOME/ahpd-sp",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
