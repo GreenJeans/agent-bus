@@ -1,0 +1,6 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a gate toolu_01JVmZyuFHDxZrNkbSKy6sbL (tool-confirmation) turn eed740e7-5aec-44cd-9d90-1e409ae7d8ee. opened 2026-12-17T11:07:05.027Z (1s ago). why uncovered: path outside workdir: ~/repos/fb1-panel-lint/fixtures. exact gate text:
+cd ~/ahpd-spike/work/fix-d0082 && mkdir -p runs/fb1 && cp -Rp ~/repos/fb1-panel-lint/fixtures runs/fb1/fixtures && (cd runs/fb1/fixtures && shasum -a 256 -c SHA256-MANIFEST.txt | grep -vc ': OK$'; shasum -a 256 -c SHA256-MANIFEST.txt | grep -c ': OK$')
+cp -p ~/repos/fb1-panel-lint/panel-lint.py runs/fb1/panel-lint.fb1-v0.py
+cp -p ~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/d0101-full-reverify/packet/panel-lint.py runs/fb1/panel-lint.d0101.py
+python3 -I runs/fb1/panel-lint.d0101.py --help 2>&1 | head -30
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a --gate toolu_01JVmZyuFHDxZrNkbSKy6sbL (keyed ticket)
