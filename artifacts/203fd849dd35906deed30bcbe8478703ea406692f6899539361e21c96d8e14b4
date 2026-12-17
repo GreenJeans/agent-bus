@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-d96f96c9e89f",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_012G3DMKBcsbCZnuV6ZQW9Jx",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6b91f679-fe6e-4576-81e8-1dff0c6712cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git fetch -q github && git log --format='%h %an %s' 50d2912..github/main; git diff --stat 50d2912 github/main | tail -3; git merge-base --is-ancestor 50d2912 github/main && echo fast-forward-of-old-main",
+  "gate_text_truncated": false,
+  "command_shape": "export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git fetch -q github && git log --format='%h %an %s' 50d2912..github/main; git diff --stat 50d2912 github/main | tail -3; git merge-base --is-ancestor 50d2912 github/main && echo fast-forward-of-old-main",
+  "escalated_at": "2026-12-16T22:48:46.125Z",
+  "due": "2026-12-16T22:48:50.398Z",
+  "fired_at": "2026-12-16T22:48:50.400Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/799c7636-a648-4878-84a0-261f35857237 gate toolu_012G3DMKBcsbCZnuV6ZQW9Jx (tool-confirmation) turn 6b91f679-fe6e-4576-81e8-1dff0c6712cd. opened 2026-12-16T22:48:46.125Z (4s ago). why uncovered: forbidden: ssh. exact gate text:\nexport GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git fetch -q github && git log --format='%h %an %s' 50d2912..github/main; git diff --stat 50d2912 github/main | tail -3; git merge-base --is-ancestor 50d2912 github/main && echo fast-forward-of-old-main\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/799c7636-a648-4878-84a0-261f35857237 --gate toolu_012G3DMKBcsbCZnuV6ZQW9Jx (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
