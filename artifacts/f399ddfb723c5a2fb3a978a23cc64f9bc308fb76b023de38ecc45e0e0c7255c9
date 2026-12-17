@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a gate toolu_01T8SZCrUwLVaGtZJk1awQAN (tool-confirmation) turn 6a43a196-fa49-48a7-bc46-8fe8dcc24d63. opened 2026-12-17T06:41:28.118Z (1s ago). why uncovered: forbidden: node -e. exact gate text:\ncd ~/ahpd-spike/work/convene-records && ls -la room-20261216-step3-01 archive; for d in room-*/ archive/*/; do f=$d/convene-record.json; [ -f $f ] && /opt/homebrew/bin/node -e '\nconst r=require(process.argv[1]);const t=(r.timing&&r.timing.turns)||[];\nconsole.log(process.argv[1], r.state, \"timing:\", r.timing?.kind, \"turns:\", t.length, \"landed:\", t.filter(x=>x.landed_at).length, \"turns[]:\", (r.turns||[]).length);\nfor (const x of t) console.log(\"   \", x.turn_id, x.round, x.dispatched_at, x.started_at, x.landed_at, x.dispatched_at&&x.landed_at?((Date.parse(x.landed_at)-Date.parse(x.dispatched_at))/1000):null)' $PWD/$f; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a --gate toolu_01T8SZCrUwLVaGtZJk1awQAN (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-07247dff2f0c",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T06:41:28.118Z",
+  "due": "2026-12-17T06:41:29.367Z",
+  "fired_at": "2026-12-17T06:41:29.484Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01T8SZCrUwLVaGtZJk1awQAN",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6a43a196-fa49-48a7-bc46-8fe8dcc24d63"
+  },
+  "question": "Answer this uncovered gate? toolu_01T8SZCrUwLVaGtZJk1awQAN",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a --gate toolu_01T8SZCrUwLVaGtZJk1awQAN"
+    }
+  ]
+}
