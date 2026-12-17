@@ -1,0 +1,12 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01UVQmh1WMKzxY481rbdKc5z (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-17T00:06:07.568Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/g1. exact gate text:
+export PATH=/usr/local/bin:$PATH; cd ~/ahpd-spike/g1; docker ps -a --filter label=ahpd.computer=1 --format '{{.Names}} {{.Status}} {{.Label "ahpd.keeper"}}'; docker volume ls --filter name=ahpd-git; docker pull -q buildpack-deps:bookworm-scm && docker run --rm buildpack-deps:bookworm-scm git --version
+python3 - <<'EOF'
+import json
+p='xdg/ahpd/config.json'; c=json.load(open(p))
+for pl in c['plugins']:
+    if isinstance(pl,dict) and pl['name'].endswith('computer'):
+        pr=pl['options']['profiles']; pr['seatgit']=dict(pr['seat'], title='G1 seat+git', image='buildpack-deps:bookworm-scm')
+json.dump(c,open(p,'w'),indent=2)
+EOF
+grep -A3 seatgit xdg/ahpd/config.json | head -5
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01UVQmh1WMKzxY481rbdKc5z (keyed ticket)
