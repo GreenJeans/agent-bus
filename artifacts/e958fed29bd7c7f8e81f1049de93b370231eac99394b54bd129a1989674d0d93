@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-28b227f54191",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d",
+    "gateId": "toolu_01YHi2pB4w9ibxDKLj61HbM7",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike && grep -rl \"47ae262e-9d65-4483-9278-8e8042062bad\\|6c4e4d22-9a5d-4559-9b02-0c6e3d4fe962\" --include=*.jsonl --include=*.json . 2>/dev/null | grep -v \"convene-records/room-20261216-w0290-02/\" | head -20; cat ~/ahpd-spike/work/convene-records/room-20261216-w0290-02/adapter-state/calls.jsonl | cut -c1-300; sed -n 375,420p /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/repo/traceview/ahpclient.py",
+  "escalated_at": "2026-12-17T12:31:47.118Z",
+  "due": "2026-12-17T12:36:47.118Z",
+  "fired_at": "2026-12-17T12:36:47.144Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01YHi2pB4w9ibxDKLj61HbM7 (tool-confirmation) on ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-28b227f54191 --by <hand>. command: cd ~/ahpd-spike && grep -rl \"47ae262e-9d65-4483-9278-8e8042062bad\\|6c4e4d22-9a5d-4559-9b02-0c6e3d4fe962\" --include=*.jsonl --include=*.json . 2>/dev/null | grep -v \"convene-records/room-20261216-w0290",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
