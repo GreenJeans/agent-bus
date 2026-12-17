@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-baa74cee9909",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "turnId": "f6294024-e2a6-4736-b625-f5f6cdad175f",
+    "gateId": "toolu_015CbwY12omP66yCYoxADGBS",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "mkdir -p ~/ahpd-spike/work/tv24-fix/evidence && cp /tmp/tv-live.json ~/ahpd-spike/work/tv24-fix/evidence/live-entities-before.json && cd ~/ahpd-spike/work/tv24-fix && python3 -I -c \"\nimport json;d=json.load(open('evidence/live-entities-before.json'))\nprint(d.keys() if isinstance(d,dict) else type(d)); print(d.get('generated_at'))\nents=d.get('entities') or d\nfor r in ents:\n  if r['state'] in ('BLOCKED','DONE-UNCLOSED','CAPPED','CREDENTIAL-FAULT','WAITING-RULING','WAITING') :\n    print(r['kind'],r",
+  "escalated_at": "2026-12-17T01:56:46.219Z",
+  "due": "2026-12-17T01:56:46.219Z",
+  "fired_at": "2026-12-17T01:56:46.356Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_015CbwY12omP66yCYoxADGBS (tool-confirmation) on ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 turn f6294024-e2a6-4736-b625-f5f6cdad175f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-baa74cee9909 --by <hand>. command: mkdir -p ~/ahpd-spike/work/tv24-fix/evidence && cp /tmp/tv-live.json ~/ahpd-spike/work/tv24-fix/evidence/live-entities-before.json && cd ~/ahpd-spike/work/tv24-fix && python3 -I -c \"\nimport json;d=jso",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
