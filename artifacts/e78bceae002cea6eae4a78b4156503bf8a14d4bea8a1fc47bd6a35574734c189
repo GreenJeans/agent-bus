@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-c94c3db22b61",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322",
+    "turnId": "7ba0f533-dcb2-4682-bc16-edb7650eab65",
+    "gateId": "toolu_01F7bRhsahJzf6VvVXwRyyro",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "pkill -f \"emitter.mjs\" ; sleep 1; W=/Users/tylermorita/ahpd-spike/work/s0-replay; ls $W/scratch; wc -l $W/scratch/recv-*/feed.jsonl; cat > $W/replay.sh <<'E'\n#!/bin/zsh\n# usage: replay.sh <room-suffix e.g. obsleg> <port> <runN>\nexport PATH=/opt/homebrew/bin:$PATH\nW=/Users/tylermorita/ahpd-spike/work/s0-replay\nR=/Users/tylermorita/ahpd-spike/work/convene-records\nn=$1; port=$2; run=$3\ncd $W/agent-mesh\ntimeout 90 node tools/event-feed/emitter.mjs --records-root $R --room room-20261216-$n-01 --stop-",
+  "escalated_at": "2026-12-17T11:32:03.891Z",
+  "due": "2026-12-17T11:37:03.891Z",
+  "fired_at": "2026-12-17T11:37:03.893Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01F7bRhsahJzf6VvVXwRyyro (tool-confirmation) on ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 turn 7ba0f533-dcb2-4682-bc16-edb7650eab65. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-c94c3db22b61 --by <hand>. command: pkill -f \"emitter.mjs\" ; sleep 1; W=/Users/tylermorita/ahpd-spike/work/s0-replay; ls $W/scratch; wc -l $W/scratch/recv-*/feed.jsonl; cat > $W/replay.sh <<'E'\n#!/bin/zsh\n# usage: replay.sh <room-suffix",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
