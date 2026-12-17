@@ -1,0 +1,65 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 gate toolu_01AnvpbkPecZ9zHJwae7K1X9 (tool-confirmation) turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. opened 2026-12-16T21:31:58.195Z (1s ago). why uncovered: command not in envelope: def. exact gate text:
+cd ~/ahpd-spike/work/turn-timing/repo/mcp-servers/agent-mesh && python3 - <<'EOF'
+p='src/room-cli.ts'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1,(a[:60],s.count(a)); s=s.replace(a,b)
+rep("""//                                     --closed-by <who>
+//
+""","""//                                     --closed-by <who>
+//   node dist/room-cli.js turn        --records-root <dir> --corr <corr> --event dispatched|started|landed --turn-id <id>
+//                                     [--seat <seat>] [--round <label>] [--session <ahp-session uri>] [--gate-feed <file>]
+//                                     (stamps one turn event into the record's timing block AT the event: the stamp is now, there
+//                                     is no time flag. Run it when you dispatch a turn, when the seat's session accepts it, and on
+//                                     its landing; the landing reads the turn session's gate wait from the gate-events feed,
+//                                     default <ahp-devtunnel state dir>/gate-events.jsonl. Prints the record's timing summary.)
+//   node dist/room-cli.js timing      --records-root <dir> --corr <corr>
+//                                     (the record's timing summary: per-turn rows, rounds, totals, the gap's share of wall clock;
+//                                     a record from before the timing block renders from turns[] and the manifest)
+//
+""")
+rep("""const USAGE = 'usage: room-cli.js plan|instantiate|close (see the header of src/room-cli.ts)';""","""const USAGE = 'usage: room-cli.js plan|instantiate|close|turn|timing (see the header of src/room-cli.ts)';
+const VERBS = ['plan', 'instantiate', 'close', 'turn', 'timing'];""")
+rep("""'--outcome-kind', '--outcome-ref', '--closed-by'];""","""'--outcome-kind', '--outcome-ref', '--closed-by', '--event', '--turn-id', '--seat', '--round', '--session', '--gate-feed'];""")
+rep("""export interface RoomMainInject {
+  env?: HostEnv;""","""export interface RoomMainInject {
+  env?: HostEnv;
+  /** the clock `turn` stamps with (tests); default the wall clock */
+  now?: () => Date;""")
+rep("""    if (!verb || !['plan', 'instantiate', 'close'].includes(verb)) throw new UsageError(USAGE);""","""    if (!verb || !VERBS.includes(verb)) throw new UsageError(USAGE);""")
+rep("""    const inputs = {""","""    if (verb === 'turn' || verb === 'timing') {
+      const corr = one('--corr') as string;
+      if (!CORR_RE.test(corr)) throw new UsageError(`--corr ${JSON.stringify(corr)} is not a convening id`);
+      const recordFile = path.join(path.resolve(one('--records-root') as string), corr, 'convene-record.json');
+      if (verb === 'turn') {
+        const event = one('--event') as string;
+        if (!['dispatched', 'started', 'landed'].includes(event)) throw new UsageError('--event is dispatched | started | landed');
+        const rec = stampTurn({ recordFile, event: event as TurnEvent, turnId: one('--turn-id') as string, seat: one('--seat', false), round: one('--round', false), session: one('--session', false), gateFeed: one('--gate-feed', false) ?? gateFeedPath(ahpDevtunnelStateDir()), now: inject.now ?? (() => new Date()) });
+        out({ ok: true, verb, corr, event, turn_id: one('--turn-id'), timing: (rec.timing as { summary: unknown }).summary });
+        return 0;
+      }
+      if (!fs.existsSync(recordFile)) throw new RoomError(`no convene record for ${corr} at ${recordFile} (no convene record, no room)`);
+      const rec = JSON.parse(fs.readFileSync(recordFile, 'utf8')) as Record<string, unknown>;
+      const mf = (rec.manifest as { path?: unknown } | undefined)?.path;
+      let manifest: Record<string, unknown> | null = null;
+      try {
+        manifest = typeof mf === 'string' && fs.existsSync(mf) ? (JSON.parse(fs.readFileSync(mf, 'utf8')) as Record<string, unknown>) : null;
+      } catch {
+        manifest = null;
+      }
+      out({ ok: true, verb, corr, state: rec.state ?? null, timing: recordTimingSummary(rec, manifest) });
+      return 0;
+    }
+    const inputs = {""")
+rep("""    out({ ok: false, verb: verb ?? null, error: usage ? 'usage' : e instanceof RoomError""","""    if (e instanceof TimingError) {
+      out({ ok: false, verb: verb ?? null, error: 'refused', message: redact(e.message) });
+      return 1;
+    }
+    out({ ok: false, verb: verb ?? null, error: usage ? 'usage' : e instanceof RoomError""")
+rep("""import fs from 'node:fs';""","""import fs from 'node:fs';
+import { TimingError, gateFeedPath, recordTimingSummary, stampTurn, type TurnEvent } from './convene-timing.js';""")
+open(p,'w').write(s)
+EOF
+grep -n "CORR_RE" src/room-instantiate.ts | head -2
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 --gate toolu_01AnvpbkPecZ9zHJwae7K1X9 (keyed ticket)
