@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-a5a1fefa8bc4",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+    "turnId": "bcd87c0c-2ec6-4210-b32d-dfde95b8bc88",
+    "gateId": "toolu_017CxY7GdzfhJehBoAoX3qAe",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/b3o2-bridge/agent-mesh/lanes/langgraph && export PATH=/opt/homebrew/bin:$PATH LANE_LANGGRAPH_VENV=~/ahpd-spike/work/park-graph-venv && $LANE_LANGGRAPH_VENV/bin/python -m unittest tests.test_driver_park_bridge 2>&1 | tail -40",
+  "escalated_at": "2026-12-17T07:22:41.928Z",
+  "due": "2026-12-17T07:27:41.928Z",
+  "fired_at": "2026-12-17T07:27:42.864Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_017CxY7GdzfhJehBoAoX3qAe (tool-confirmation) on ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd turn bcd87c0c-2ec6-4210-b32d-dfde95b8bc88. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-a5a1fefa8bc4 --by <hand>. command: cd ~/ahpd-spike/work/b3o2-bridge/agent-mesh/lanes/langgraph && export PATH=/opt/homebrew/bin:$PATH LANE_LANGGRAPH_VENV=~/ahpd-spike/work/park-graph-venv && $LANE_LANGGRAPH_VENV/bin/python -m unittest ",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
