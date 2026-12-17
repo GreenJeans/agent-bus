@@ -1,0 +1,15 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe gate toolu_0186iZMTmwCtqSyTrTnABzwD (tool-confirmation) turn a2b527bb-8164-4a6a-8435-8979faa8377b. opened 2026-12-16T23:12:42.552Z (1s ago). why uncovered: command not in envelope: fileReceipt. exact gate text:
+python3 - <<'EOF'
+f='tests/room-advance.test.mjs'
+s=open(f).read()
+a="""const fileReceipt = (room, rel, body = '{"done":true}') => {
+  const ws = JSON.parse(fs.readFileSync(path.join(room.dir, 'instantiation-manifest.json'), 'utf8')).participants.find((p) => rel.includes(p.participant === 'chair' ? 'r1-' : 'r2-')).workspace;"""
+b="""/** The seat files a turn receipt in its workspace (r1-* receipts are the chair's, r2-* the compiler's, as twoRounds declares). */
+const fileReceipt = (room, rel, body = '{"done":true}') => {
+  const who = path.basename(rel).startsWith('r1-') ? 'chair' : 'compiler';
+  const ws = JSON.parse(fs.readFileSync(path.join(room.dir, 'instantiation-manifest.json'), 'utf8')).participants.find((p) => p.participant === who).workspace;"""
+assert s.count(a)==1; s=s.replace(a,b)
+open(f,'w').write(s)
+EOF
+export PATH=/opt/homebrew/bin:$PATH TMPDIR=/tmp/ta-build; mkdir -p $TMPDIR; npx tsc -b && node --test tests/room-advance.test.mjs 2>&1 | grep -E "^(✔|✖|ℹ)|Error|assert|expected|actual" | head -60
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/adbb81d6-7e92-4cbb-b769-820bb79525fe --gate toolu_0186iZMTmwCtqSyTrTnABzwD (keyed ticket)
