@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-9459ab97eac5",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "turnId": "b648c02e-4cfd-49af-8bbd-29239ce57b8b",
+    "gateId": "toolu_01N7SHzxbimgKfy3JUVPUtzA",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='rooms/README.md'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert s.count(a)==1, a\n    s=s.replace(a,b)\nrep(\"\"\"node dist/room-cli.js timing      --records-root <dir> --corr <corr>\n\"\"\",\"\"\"node dist/room-cli.js timing      --records-root <dir> --corr <corr>\nnode dist/room-cli.js budget      --records-root <dir> --corr <corr> [--turns <n>] [--as-of convened|now|<iso>]\n\"\"\")\nrep(\"\"\"`plan` and `instantiate` also take an optional `--convening-spec <spec.json>`\"\"\",\"\"\"`plan` an",
+  "escalated_at": "2026-12-17T12:20:03.571Z",
+  "due": "2026-12-17T12:20:03.571Z",
+  "fired_at": "2026-12-17T12:20:03.742Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01N7SHzxbimgKfy3JUVPUtzA (tool-confirmation) on ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-9459ab97eac5 --by <hand>. command: python3 - <<'EOF'\np='rooms/README.md'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert s.count(a)==1, a\n    s=s.replace(a,b)\nrep(\"\"\"node dist/room-cli.js timing      --records-root <dir> --corr ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
