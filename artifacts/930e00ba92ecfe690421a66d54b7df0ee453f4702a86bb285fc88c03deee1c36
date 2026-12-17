@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-f9354cf1fa4d",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Rt8X3BZuSUQf6tyufVJ47t",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f6294024-e2a6-4736-b625-f5f6cdad175f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "redirect outside workdir: /tmp/tv24-server-branch.log",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH && cd ~/ahpd-spike/work/tv24-fix/agent-mesh && npm ci --silent 2>&1 | tail -2; npm run test:server > /tmp/tv24-server-branch.log 2>&1; echo exit=$?; grep -E \"^# (tests|pass|fail|skipped|cancelled|todo)|^not ok\" /tmp/tv24-server-branch.log | head",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && cd ~/ahpd-spike/work/tv24-fix/agent-mesh && npm ci --silent 2>&1 | tail -2; npm run test:server > /tmp/tv24-server-branch.log 2>&1; echo exit=$?; grep -E \"^# (tests|pass|fail|skipped|cancelled|todo)|^not ok\" /tmp/tv24-server-branch.log | head",
+  "escalated_at": "2026-12-17T02:39:51.468Z",
+  "due": "2026-12-17T02:39:53.192Z",
+  "fired_at": "2026-12-17T02:39:53.193Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 gate toolu_01Rt8X3BZuSUQf6tyufVJ47t (tool-confirmation) turn f6294024-e2a6-4736-b625-f5f6cdad175f. opened 2026-12-17T02:39:51.468Z (1s ago). why uncovered: redirect outside workdir: /tmp/tv24-server-branch.log. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH && cd ~/ahpd-spike/work/tv24-fix/agent-mesh && npm ci --silent 2>&1 | tail -2; npm run test:server > /tmp/tv24-server-branch.log 2>&1; echo exit=$?; grep -E \"^# (tests|pass|fail|skipped|cancelled|todo)|^not ok\" /tmp/tv24-server-branch.log | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 --gate toolu_01Rt8X3BZuSUQf6tyufVJ47t (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
