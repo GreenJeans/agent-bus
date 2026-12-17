@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-31d03f5b5393",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_012btYe46sJPaCAf2eFBua5e",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "02cd9189-1241-4e05-8626-269011a9e5e4"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/lang-inventory/agent-mesh && GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git fetch -q github '+refs/heads/*:refs/remotes/github/*' 2>&1|tail -2; git rev-parse --short github/main github/build/turn-advancement 2>&1; git merge-base --is-ancestor github/build/turn-advancement github/main && echo TA-MERGED || echo TA-notmerged; git diff --stat 22a7232 github/build/turn-advancement | tail -12; git grep -n -i -E \"langgraph|lg_lane|lanes/langgraph\" github/build/turn-advancement -- mcp-servers | head -3; echo \"lang-rc=$?\"",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/lang-inventory/agent-mesh && GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git fetch -q github '+refs/heads/*:refs/remotes/github/*' 2>&1|tail -2; git rev-parse --short github/main github/build/turn-advancement 2>&1; git merge-base --is-ancestor github/build/turn-advancement github/main && echo TA-MERGED || echo TA-notmerged; git diff --stat 22a7232 github/build/turn-advancement | tail -12; git grep -n -i -E \"langgraph|lg_lane|lanes/langgraph\" github/build/turn-advancement -- mcp-servers | head -3; echo \"lang-rc=$?\"",
+  "escalated_at": "2026-12-17T00:49:49.688Z",
+  "due": "2026-12-17T00:49:51.916Z",
+  "fired_at": "2026-12-17T00:49:51.918Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 gate toolu_012btYe46sJPaCAf2eFBua5e (tool-confirmation) turn 02cd9189-1241-4e05-8626-269011a9e5e4. opened 2026-12-17T00:49:49.688Z (2s ago). why uncovered: forbidden: ssh. exact gate text:\ncd ~/ahpd-spike/work/lang-inventory/agent-mesh && GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git fetch -q github '+refs/heads/*:refs/remotes/github/*' 2>&1|tail -2; git rev-parse --short github/main github/build/turn-advancement 2>&1; git merge-base --is-ancestor github/build/turn-advancement github/main && echo TA-MERGED || echo TA-notmerged; git diff --stat 22a7232 github/build/turn-advancement | tail -12; git grep -n -i -E \"langgraph|lg_lane|lanes/langgraph\" github/build/turn-advancement -- mcp-servers | head -3; echo \"lang-rc=$?\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_012btYe46sJPaCAf2eFBua5e (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
