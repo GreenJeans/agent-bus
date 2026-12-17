@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-99dd4ffeacb3",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01KXLgMTepyWagD6FsBRGj7S",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c8ac9660-4a22-4908-a4ff-7d38705f3a67"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "C=$(mktemp -d /tmp/f28-clone.XXXX)/kit; git clone -q --no-local /Users/tylermorita/ahpd-spike/work/kit-foundation/repo $C 2>&1 | tail -2; cd $C && git checkout -q 9537f44 && git log -1 --oneline && export PATH=/opt/homebrew/bin:$PATH PACK_BUILDER_TOOLS=/Users/tylermorita/ahpd-spike/work/kit-foundation/pack-builder/tools && timeout 600 python3 -m unittest tests.test_foundation7_ledger 2>&1 | tail -25; echo C=$C",
+  "gate_text_truncated": false,
+  "command_shape": "C=$(mktemp -d /tmp/f28-clone.XXXX)/kit; git clone -q --no-local /Users/tylermorita/ahpd-spike/work/kit-foundation/repo $C 2>&1 | tail -2; cd $C && git checkout -q 9537f44 && git log -1 --oneline && export PATH=/opt/homebrew/bin:$PATH PACK_BUILDER_TOOLS=/Users/tylermorita/ahpd-spike/work/kit-foundation/pack-builder/tools && timeout 600 python3 -m unittest tests.test_foundation7_ledger 2>&1 | tail -25; echo C=$C",
+  "escalated_at": "2026-12-17T02:24:54.299Z",
+  "due": "2026-12-17T02:24:55.756Z",
+  "fired_at": "2026-12-17T02:24:55.759Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f gate toolu_01KXLgMTepyWagD6FsBRGj7S (tool-confirmation) turn c8ac9660-4a22-4908-a4ff-7d38705f3a67. opened 2026-12-17T02:24:54.299Z (1s ago). why uncovered: command substitution. exact gate text:\nC=$(mktemp -d /tmp/f28-clone.XXXX)/kit; git clone -q --no-local /Users/tylermorita/ahpd-spike/work/kit-foundation/repo $C 2>&1 | tail -2; cd $C && git checkout -q 9537f44 && git log -1 --oneline && export PATH=/opt/homebrew/bin:$PATH PACK_BUILDER_TOOLS=/Users/tylermorita/ahpd-spike/work/kit-foundation/pack-builder/tools && timeout 600 python3 -m unittest tests.test_foundation7_ledger 2>&1 | tail -25; echo C=$C\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f0f63fa6-eeaf-4519-b3c8-76687b9cb40f --gate toolu_01KXLgMTepyWagD6FsBRGj7S (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
