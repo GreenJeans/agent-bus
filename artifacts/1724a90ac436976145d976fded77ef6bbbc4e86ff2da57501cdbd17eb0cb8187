@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-1b07ec02fee1",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01MK4chrmcZRuchjvP8567wD",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/36b60c8c-d1f8-46a5-9c01-ca60b0a27957",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "943d0210-5a0a-4267-83d9-59352ce1e041"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0062-delta",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/fix-d0062 && P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0062-delta && mkdir -p pre-fix scratch-before && cp -p $P/{collect.py,cap_detector.py,test_collect.py,test_cap_detector.py,SHA256SUMS.txt} pre-fix/ && cp pre-fix/*.py scratch-before/ && cd scratch-before && python3 --version && python3 -m unittest test_collect test_cap_detector 2>&1 | tail -4 && printf '\\xff\\xfe\\x00garbage' > bad.json && python3 -I -c \"\nimport sys; sys.path.insert(0,'.'); import collect; from pathlib import Path\ntry: print(collect._ledger_rows(Path('bad.json')))\nexcept Exception as e: print('RAISES', type(e).__name__, e)\"",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/fix-d0062 && P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0062-delta && mkdir -p pre-fix scratch-before && cp -p $P/{collect.py,cap_detector.py,test_collect.py,test_cap_detector.py,SHA256SUMS.txt} pre-fix/ && cp pre-fix/*.py scratch-before/ && cd scratch-before && python3 --version && python3 -m unittest test_collect test_cap_detector 2>&1 | tail -4 && printf '\\xff\\xfe\\x00garbage' > bad.json && python3 -I -c \"\nimport sys; sys.path.insert(0,'.'); import collect; from pathlib import Path\ntry: print(collect._ledger_rows(Path('bad.json')))\nexcept Exception as e: print('RAISES', type(e).__name__, e)\"",
+  "escalated_at": "2026-12-17T07:24:30.324Z",
+  "due": "2026-12-17T07:24:32.153Z",
+  "fired_at": "2026-12-17T07:24:32.155Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/36b60c8c-d1f8-46a5-9c01-ca60b0a27957",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/36b60c8c-d1f8-46a5-9c01-ca60b0a27957 gate toolu_01MK4chrmcZRuchjvP8567wD (tool-confirmation) turn 943d0210-5a0a-4267-83d9-59352ce1e041. opened 2026-12-17T07:24:30.324Z (1s ago). why uncovered: path outside workdir: /ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0062-delta. exact gate text:\ncd ~/ahpd-spike/work/fix-d0062 && P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0062-delta && mkdir -p pre-fix scratch-before && cp -p $P/{collect.py,cap_detector.py,test_collect.py,test_cap_detector.py,SHA256SUMS.txt} pre-fix/ && cp pre-fix/*.py scratch-before/ && cd scratch-before && python3 --version && python3 -m unittest test_collect test_cap_detector 2>&1 | tail -4 && printf '\\xff\\xfe\\x00garbage' > bad.json && python3 -I -c \"\nimport sys; sys.path.insert(0,'.'); import collect; from pathlib import Path\ntry: print(collect._ledger_rows(Path('bad.json')))\nexcept Exception as e: print('RAISES', type(e).__name__, e)\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/36b60c8c-d1f8-46a5-9c01-ca60b0a27957 --gate toolu_01MK4chrmcZRuchjvP8567wD (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
