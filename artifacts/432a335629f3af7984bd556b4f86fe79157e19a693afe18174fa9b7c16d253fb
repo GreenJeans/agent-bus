@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-108db61f966a",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a",
+    "turnId": "6afea647-bc1c-4c7e-93ae-2049914b5469",
+    "gateId": "toolu_01AvZKnDWVAGstQ5Ld5sot5j",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && E=/Users/tylermorita/ahpd-spike/work/merge-lane-tv22/evidence && R=/Users/tylermorita/ahpd-spike/work/merge-lane-tv22/agent-mesh && npm ci --silent > /tmp/tv22-e2e-ci.log 2>&1; echo ci=$?; npx -y -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck --typeRoots $R/mcp-servers/agent-mesh/node_modules/@types --types node harness.config.ts playwright.config.ts tests/*.ts > $E/e2e-tsc.log 2>&1; echo e",
+  "escalated_at": "2026-12-17T00:33:57.972Z",
+  "due": "2026-12-17T00:33:57.972Z",
+  "fired_at": "2026-12-17T00:33:58.087Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01AvZKnDWVAGstQ5Ld5sot5j (tool-confirmation) on ahp-session:/b518bbba-8c1b-4008-a4dc-1d088476732a turn 6afea647-bc1c-4c7e-93ae-2049914b5469. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-108db61f966a --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH && E=/Users/tylermorita/ahpd-spike/work/merge-lane-tv22/evidence && R=/Users/tylermorita/ahpd-spike/work/merge-lane-tv22/agent-mesh && npm ci --silent > /tmp/tv22-e",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
