@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-af721020f932",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f",
+    "gateId": "toolu_01BRujWyQDdDMBfuPbhzaHim",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; date -u +%FT%TZ; node mkauto.mjs obs 'Authorized test of group observe mode. As separate tool calls (load host tools with ToolSearch first), report each raw result: (1) mcp__host__get_session_context for ahp-session:/66a72c15-ff31-4c08-8cb3-5ef175f7ded8 ; (2) mcp__host__post_message with chat set to ahp-session:/66a72c15-ff31-4c08-8cb3-5ef175f7ded8 and text \"OBS-SPEAKS-ATTEMPT-1\" ; (3) mcp__host__post_message with chat set to ahp-cha",
+  "escalated_at": "2026-12-16T23:48:48.106Z",
+  "due": "2026-12-16T23:48:48.106Z",
+  "fired_at": "2026-12-16T23:48:48.221Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01BRujWyQDdDMBfuPbhzaHim (tool-confirmation) on ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-af721020f932 --by <hand>. command: cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; date -u +%FT%TZ; node mkauto.mjs obs 'Authorized test of group observe mode. As separate tool calls (load host tools with ToolSearch firs",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
