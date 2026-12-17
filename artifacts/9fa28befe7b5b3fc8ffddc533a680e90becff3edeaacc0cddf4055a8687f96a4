@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-0d24202a908a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_011CuYSHdtiTWGt9enbPfEjW",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6b91f679-fe6e-4576-81e8-1dff0c6712cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; cd /tmp && node /Users/tylermorita/ahpd-spike/work/merge-lane-vff/exercise/fixture-exercise.mjs /Users/tylermorita/ahpd-spike/work/merge-lane-vff/agent-mesh/mcp-servers/agent-mesh /Users/tylermorita/ahpd-spike/work/merge-lane-vff/evidence/fixture-exercise.json; echo rc $?; python3 -c \"\nimport json;d=json.load(open('/Users/tylermorita/ahpd-spike/work/merge-lane-vff/evidence/fixture-exercise.json'));s=[x for x in d['steps'] if x['name'].startswith('function-status')][0]['detail'];print(s['statusOk'],[(p['seat'],p['rides'],p['detail']) for p in s['pool']])\"",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; cd /tmp && node /Users/tylermorita/ahpd-spike/work/merge-lane-vff/exercise/fixture-exercise.mjs /Users/tylermorita/ahpd-spike/work/merge-lane-vff/agent-mesh/mcp-servers/agent-mesh /Users/tylermorita/ahpd-spike/work/merge-lane-vff/evidence/fixture-exercise.json; echo rc $?; python3 -c \"\nimport json;d=json.load(open('/Users/tylermorita/ahpd-spike/work/merge-lane-vff/evidence/fixture-exercise.json'));s=[x for x in d['steps'] if x['name'].startswith('function-status')][0]['detail'];print(s['statusOk'],[(p['seat'],p['rides'],p['detail']) for p in s['pool']])\"",
+  "escalated_at": "2026-12-16T22:40:36.940Z",
+  "due": "2026-12-16T22:40:40.051Z",
+  "fired_at": "2026-12-16T22:40:40.054Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/799c7636-a648-4878-84a0-261f35857237 gate toolu_011CuYSHdtiTWGt9enbPfEjW (tool-confirmation) turn 6b91f679-fe6e-4576-81e8-1dff0c6712cd. opened 2026-12-16T22:40:36.940Z (3s ago). why uncovered: forbidden: python3 -c. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; cd /tmp && node /Users/tylermorita/ahpd-spike/work/merge-lane-vff/exercise/fixture-exercise.mjs /Users/tylermorita/ahpd-spike/work/merge-lane-vff/agent-mesh/mcp-servers/agent-mesh /Users/tylermorita/ahpd-spike/work/merge-lane-vff/evidence/fixture-exercise.json; echo rc $?; python3 -c \"\nimport json;d=json.load(open('/Users/tylermorita/ahpd-spike/work/merge-lane-vff/evidence/fixture-exercise.json'));s=[x for x in d['steps'] if x['name'].startswith('function-status')][0]['detail'];print(s['statusOk'],[(p['seat'],p['rides'],p['detail']) for p in s['pool']])\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/799c7636-a648-4878-84a0-261f35857237 --gate toolu_011CuYSHdtiTWGt9enbPfEjW (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_011CuYSHdtiTWGt9enbPfEjW",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/799c7636-a648-4878-84a0-261f35857237"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/799c7636-a648-4878-84a0-261f35857237 --gate toolu_011CuYSHdtiTWGt9enbPfEjW"
+    }
+  ]
+}
