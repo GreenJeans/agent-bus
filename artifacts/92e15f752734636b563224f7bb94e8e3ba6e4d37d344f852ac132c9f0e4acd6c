@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-9850d0a0f9fd",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+    "turnId": "bcd87c0c-2ec6-4210-b32d-dfde95b8bc88",
+    "gateId": "toolu_01WZFAg5xUfqD6ubRnque94A",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "R=~/ahpd-spike/work/b3o2-bridge/rehearsal; mkdir -p $R && cd $R && BOARD_EVENTS_PATH=$R/vm-board-events.jsonl /usr/bin/python3 -I ~/workspace/driver-park-relay/board/board-event.py init && for i in 1 2; do /usr/bin/python3 -I ~/ahpd-spike/work/b3o2-bridge/agent-mesh/lanes/langgraph/lg_lane/park_bridge.py pull --state $R/bridge-state.json --emitter ~/workspace/driver-park-relay/board/board-event.py --intake $R/vm-board-events.jsonl --remote \"sh -c\" > pass$i.json; echo \"exit $?\"; python3 -c \"impor",
+  "escalated_at": "2026-12-17T11:51:33.250Z",
+  "due": "2026-12-17T11:51:33.250Z",
+  "fired_at": "2026-12-17T11:51:33.423Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01WZFAg5xUfqD6ubRnque94A (tool-confirmation) on ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd turn bcd87c0c-2ec6-4210-b32d-dfde95b8bc88. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-9850d0a0f9fd --by <hand>. command: R=~/ahpd-spike/work/b3o2-bridge/rehearsal; mkdir -p $R && cd $R && BOARD_EVENTS_PATH=$R/vm-board-events.jsonl /usr/bin/python3 -I ~/workspace/driver-park-relay/board/board-event.py init && for i in 1 ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
