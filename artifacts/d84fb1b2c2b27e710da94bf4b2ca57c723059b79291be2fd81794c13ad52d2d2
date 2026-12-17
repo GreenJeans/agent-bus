@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-5ff7f1187388",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+    "turnId": "cf1cd9ae-0726-4449-86f4-39dd90e16b60",
+    "gateId": "toolu_01QZQJeCajrcqGiN4dPFSB9c",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/b4-coverage/agent-mesh/gate-router && python3 - <<'EOF'\np='gate_answer_leg.py'\ns=open(p).read()\nold='''import gate_router as gr  # noqa: E402\n'''\nnew='''import gate_router as gr  # noqa: E402\nimport build_registry as br  # noqa: E402  (B4: the registry coverage join)\n'''\ns=s.replace(old,new,1)\n\nold='''        if ev.get(\"classification\") == \"in-envelope\":\n            self.state[\"seen\"][key] = {\"at\": gr.iso(self.clock()), \"verdict\": \"attend-answers\"}\n         ",
+  "escalated_at": "2026-12-17T05:40:58.827Z",
+  "due": "2026-12-17T05:45:58.827Z",
+  "fired_at": "2026-12-17T05:45:58.829Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01QZQJeCajrcqGiN4dPFSB9c (tool-confirmation) on ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-5ff7f1187388 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/b4-coverage/agent-mesh/gate-router && python3 - <<'EOF'\np='gate_answer_leg.py'\ns=open(p).read()\nold='''import gate_router as gr  # noqa: E402\n'''\nnew='''import ga",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
