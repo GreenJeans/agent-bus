@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-7b7f952caaf7",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01HSX4WeRCEQ1Jdo494ZtpqJ",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6b91f679-fe6e-4576-81e8-1dff0c6712cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: for",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; cd /Users/tylermorita/ahpd-spike/work/merge-lane-vff/agent-mesh/mcp-servers/agent-mesh && for i in 1 2 3 4 5; do node --test tests/topic-single-owner.test.mjs 2>&1 | grep -E '\u2139 (pass|fail)' | tr '\\n' ' '; echo; done; sed -n 251,266p tests/topic-single-owner.test.mjs; git -C /Users/tylermorita/ahpd-spike/work/merge-lane-vff/agent-mesh log --oneline -1 -- mcp-servers/agent-mesh/tests/topic-single-owner.test.mjs",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; cd /Users/tylermorita/ahpd-spike/work/merge-lane-vff/agent-mesh/mcp-servers/agent-mesh && for i in 1 2 3 4 5; do node --test tests/topic-single-owner.test.mjs 2>&1 | grep -E '\u2139 (pass|fail)' | tr '\\n' ' '; echo; done; sed -n 251,266p tests/topic-single-owner.test.mjs; git -C /Users/tylermorita/ahpd-spike/work/merge-lane-vff/agent-mesh log --oneline -1 -- mcp-servers/agent-mesh/tests/topic-single-owner.test.mjs",
+  "escalated_at": "2026-12-16T23:03:07.484Z",
+  "due": "2026-12-16T23:03:11.714Z",
+  "fired_at": "2026-12-16T23:03:11.715Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/799c7636-a648-4878-84a0-261f35857237 gate toolu_01HSX4WeRCEQ1Jdo494ZtpqJ (tool-confirmation) turn 6b91f679-fe6e-4576-81e8-1dff0c6712cd. opened 2026-12-16T23:03:07.484Z (4s ago). why uncovered: command not in envelope: for. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; cd /Users/tylermorita/ahpd-spike/work/merge-lane-vff/agent-mesh/mcp-servers/agent-mesh && for i in 1 2 3 4 5; do node --test tests/topic-single-owner.test.mjs 2>&1 | grep -E '\u2139 (pass|fail)' | tr '\\n' ' '; echo; done; sed -n 251,266p tests/topic-single-owner.test.mjs; git -C /Users/tylermorita/ahpd-spike/work/merge-lane-vff/agent-mesh log --oneline -1 -- mcp-servers/agent-mesh/tests/topic-single-owner.test.mjs\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/799c7636-a648-4878-84a0-261f35857237 --gate toolu_01HSX4WeRCEQ1Jdo494ZtpqJ (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01HSX4WeRCEQ1Jdo494ZtpqJ",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/799c7636-a648-4878-84a0-261f35857237"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/799c7636-a648-4878-84a0-261f35857237 --gate toolu_01HSX4WeRCEQ1Jdo494ZtpqJ"
+    }
+  ]
+}
