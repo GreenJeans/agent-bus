@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-c55aeab05f3b",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a",
+    "turnId": "eed740e7-5aec-44cd-9d90-1e409ae7d8ee",
+    "gateId": "toolu_014UDA3CNEC58wvWLDA9QCgK",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/fix-d0082/runs/fb1 && rm -f fb1-*.json fb1-*.err && bash -c '\nfor v in d0101; do for facts in with-facts no-facts; do\n if [ $facts = with-facts ]; then FA=(--facts fixtures/fs-facts.json); else FA=(); fi\n python3 -I panel-lint.$v.py --panels-root fixtures/panels \"${FA[@]}\" --dispositions fixtures/dispositions.yaml --close-check --json > fb1-$v-$facts.json 2> fb1-$v-$facts.err; echo \"$v $facts exit=$?\"; done; done\npython3 -I panel-lint.fb1-v0.py --panels-root fixtures/panels ",
+  "escalated_at": "2026-12-17T11:53:01.971Z",
+  "due": "2026-12-17T11:58:01.971Z",
+  "fired_at": "2026-12-17T11:58:01.972Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_014UDA3CNEC58wvWLDA9QCgK (tool-confirmation) on ahp-session:/9478adb0-468d-45e7-be6d-599881bad43a turn eed740e7-5aec-44cd-9d90-1e409ae7d8ee. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-c55aeab05f3b --by <hand>. command: cd ~/ahpd-spike/work/fix-d0082/runs/fb1 && rm -f fb1-*.json fb1-*.err && bash -c '\nfor v in d0101; do for facts in with-facts no-facts; do\n if [ $facts = with-facts ]; then FA=(--facts fixtures/fs-fac",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
