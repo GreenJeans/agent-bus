@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-fc1630b6e054",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+    "turnId": "e4fa41a8-655a-4d1a-9b97-1a4d5e835719",
+    "gateId": "toolu_01LeYfp6as9N7ipDzoUmm94N",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/turn-timing/repo/mcp-servers/agent-mesh && sed -i '' 's/^const CORR_RE = /export const CORR_RE = /' src/room-instantiate.ts && sed -i '' \"s/import { RoomError, closeRoom, instantiateRoom,/import { CORR_RE, RoomError, closeRoom, instantiateRoom,/\" src/room-cli.ts && export PATH=/opt/homebrew/bin:$PATH && ls node_modules >/dev/null 2>&1 || npm ci --silent 2>&1 | tail -3; npx tsc -b 2>&1 | head -30 && npx eslint src 2>&1 | tail -20",
+  "escalated_at": "2026-12-16T21:33:22.727Z",
+  "due": "2026-12-16T21:33:22.727Z",
+  "fired_at": "2026-12-16T21:33:22.844Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01LeYfp6as9N7ipDzoUmm94N (tool-confirmation) on ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-fc1630b6e054 --by <hand>. command: cd ~/ahpd-spike/work/turn-timing/repo/mcp-servers/agent-mesh && sed -i '' 's/^const CORR_RE = /export const CORR_RE = /' src/room-instantiate.ts && sed -i '' \"s/import { RoomError, closeRoom, instanti",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
