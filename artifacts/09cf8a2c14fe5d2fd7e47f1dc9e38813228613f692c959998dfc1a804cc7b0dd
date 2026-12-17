@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01EVr9zE9Q1Nbf1fQWLkEtWi (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T15:45:19.272Z (2s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/work/convene-records; for d in room-*; do python3 -c '\nimport json,sys,os\nd=sys.argv[1]\nr=json.load(open(d+\"/convene-record.json\"))\nprint(d, r[\"state\"], [(x.get(\"seat\"), x[\"descriptor\"].split(\" / \")[0], x.get(\"session_uri\")) for x in r.get(\"roster_as_opened\",[])])\nsp=d+\"/convening-spec.json\"\nif os.path.exists(sp):\n  s=json.load(open(sp)); print(\"   spec keys\", list(s.keys()))\n' $d; done; ls -la ~/ahpd-spike/work/verify-function-form/; wc -l ~/ahpd-spike/work/verify-function-form/KEEL-SEAT-INVENTORY.md\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01EVr9zE9Q1Nbf1fQWLkEtWi (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-e71e716b6702",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T15:45:19.272Z",
+  "due": "2026-12-17T15:45:21.307Z",
+  "fired_at": "2026-12-17T15:45:21.309Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01EVr9zE9Q1Nbf1fQWLkEtWi",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "question": "Answer this uncovered gate? toolu_01EVr9zE9Q1Nbf1fQWLkEtWi",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01EVr9zE9Q1Nbf1fQWLkEtWi"
+    }
+  ]
+}
