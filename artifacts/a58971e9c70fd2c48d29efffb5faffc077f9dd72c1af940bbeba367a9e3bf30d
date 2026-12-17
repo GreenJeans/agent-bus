@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-e8bf17563930",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+    "turnId": "cf1cd9ae-0726-4449-86f4-39dd90e16b60",
+    "gateId": "toolu_01HkV4ZKU3k4Nwt4oQTQCqrw",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 --version; /usr/bin/python3 --version && /usr/bin/python3 -m unittest discover -s gate-router/tests 2>&1 | tail -3; git add -A gate-router && git commit -q -m \"B4 steps 3-4: first-gate registry check on the answer path, coverage exception rung\n\ngate_answer_leg: before anything answers, build_registry.coverage() checks the session's\nregistry entry exists and the gate kind is in its gate_inventory. Out-of-inventory or\nunregistered -> gate_coverage_exception (never answered, build identity ",
+  "escalated_at": "2026-12-17T06:44:22.565Z",
+  "due": "2026-12-17T06:49:22.565Z",
+  "fired_at": "2026-12-17T06:49:22.567Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01HkV4ZKU3k4Nwt4oQTQCqrw (tool-confirmation) on ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-e8bf17563930 --by <hand>. command: python3 --version; /usr/bin/python3 --version && /usr/bin/python3 -m unittest discover -s gate-router/tests 2>&1 | tail -3; git add -A gate-router && git commit -q -m \"B4 steps 3-4: first-gate registr",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
