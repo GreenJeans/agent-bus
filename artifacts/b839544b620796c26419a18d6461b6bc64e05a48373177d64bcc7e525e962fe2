@@ -1,0 +1,29 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 gate toolu_01XnD7fQ3cbLR3YEwkoFYaDe (tool-confirmation) turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. opened 2026-12-17T12:22:16.956Z (1s ago). why uncovered: command not in envelope: import. exact gate text:
+python3 - > evidence/stats-breakdown.txt <<'EOF'
+import json,glob,os
+from datetime import datetime
+R='/Users/tylermorita/ahpd-spike/work/convene-records'
+cut=datetime.fromisoformat('2026-12-17T03:57:01.418+00:00').timestamp()
+def p(s): return datetime.fromisoformat(s.replace('Z','+00:00')).timestamp()
+def q(xs,f):
+    xs=sorted(xs); k=(len(xs)-1)*f; lo=int(k); hi=min(lo+1,len(xs)-1); return xs[lo]+(xs[hi]-xs[lo])*(k-lo)
+rows=[]
+for f in sorted(glob.glob(R+'/*/convene-record.json')):
+    corr=f.split('/')[-2]
+    if corr=='room-20261216-step3-01': continue
+    r=json.load(open(f))
+    for t in (r.get('timing') or {}).get('turns',[]):
+        if t.get('dispatched_at') and t.get('landed_at'):
+            l=p(t['landed_at'])
+            if l>cut: continue
+            src=(t.get('sources') or {}).get('landed_at') or ''
+            kind='machine (instantiator/watcher)' if src.startswith('record-writer: instantiator') or 'advancement-watcher' in src else 'manual (room-cli turn by hand)'
+            rows.append((corr,t['turn_id'],t.get('round'),round(l-p(t['dispatched_at']),1),kind))
+print('History as of step3-01 convened_at 2026-12-17T03:57:01.418Z, step3-01 excluded (timing-block rooms only; +legacy proving-01/rubric-01 rows 73.7-77.2 s add 9 more in the tool)')
+for k in sorted(set(r[4] for r in rows)):
+    xs=[r[3] for r in rows if r[4]==k]
+    print(f'{k}: n={len(xs)} median={q(xs,.5):.1f} p90={q(xs,.9):.1f} min={min(xs)} max={max(xs)}')
+for r in rows: print('  ',*r)
+EOF
+cat evidence/stats-breakdown.txt
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_01XnD7fQ3cbLR3YEwkoFYaDe (keyed ticket)
