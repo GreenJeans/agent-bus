@@ -1,0 +1,54 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gx-15a02bbf85f6",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/da527c5a-060a-450e-83c2-2b4579c6013e",
+    "turnId": "dd0c513a-4745-40b3-9514-22b0ad792d72",
+    "gateId": "toolu_0157SJNc9bB4TZ9CFnXo9KR3",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/convene-records && python3 -I - room-20261216-step3-01/convene-record.json <<'EOF'\nimport json,sys,hashlib,os,re\nd=json.load(open(sys.argv[1]))\nmp=d['manifest']['path']\nprint(\"manifest exists:\",os.path.exists(mp), hashlib.sha256(open(mp,'rb').read()).hexdigest())\nprint(\"id:\",d['corr'], bool(re.match(r'^[a-z0-9]+(-[a-z0-9]+)*$',d['corr'])))\nprint(\"turns:\",len(d['turns']))\nfor t in d['turns']: print(\"  \",t.get('seat'),t.get('turn'),t.get('outcome'),\"receipt=\",t.get('receipt') ",
+  "escalated_at": "2026-12-17T08:53:20.322Z",
+  "due": "2026-12-17T09:23:20.322Z",
+  "fired_at": "2026-12-17T09:23:20.324Z",
+  "age_s": 1800,
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_0157SJNc9bB4TZ9CFnXo9KR3 (tool-confirmation) on ahp-session:/da527c5a-060a-450e-83c2-2b4579c6013e turn dd0c513a-4745-40b3-9514-22b0ad792d72. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-15a02bbf85f6 --by <hand>. command: cd ~/ahpd-spike/work/convene-records && python3 -I - room-20261216-step3-01/convene-record.json <<'EOF'\nimport json,sys,hashlib,os,re\nd=json.load(open(sys.argv[1]))\nmp=d['manifest']['path']\nprint(\"man",
+  "ack": null,
+  "surface": "MAIN CHAT",
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-15a02bbf85f6 --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/da527c5a-060a-450e-83c2-2b4579c6013e"
+    }
+  ]
+}
