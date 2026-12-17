@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-7f4e35bbc73e",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd",
+    "turnId": "bcd87c0c-2ec6-4210-b32d-dfde95b8bc88",
+    "gateId": "toolu_019VhEskrUJCmeKKskanEhzX",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "ssh -o BatchMode=yes -o ConnectTimeout=5 localhost 'echo ssh-ok; hostname' 2>&1 | tail -2; grep -c . ~/.ssh/authorized_keys; awk '{print $NF}' ~/.ssh/authorized_keys",
+  "escalated_at": "2026-12-17T10:50:39.267Z",
+  "due": "2026-12-17T10:55:39.267Z",
+  "fired_at": "2026-12-17T10:55:39.269Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_019VhEskrUJCmeKKskanEhzX (tool-confirmation) on ahp-session:/85dac471-4b5e-44f6-bad0-67b51deaa9cd turn bcd87c0c-2ec6-4210-b32d-dfde95b8bc88. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-7f4e35bbc73e --by <hand>. command: ssh -o BatchMode=yes -o ConnectTimeout=5 localhost 'echo ssh-ok; hostname' 2>&1 | tail -2; grep -c . ~/.ssh/authorized_keys; awk '{print $NF}' ~/.ssh/authorized_keys",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
