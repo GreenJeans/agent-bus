@@ -1,0 +1,9 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a gate toolu_01FbNZJqR79btiHbLb5UHcBN (tool-confirmation) turn aa3a25b7-8e8c-404e-a5ee-8cbe0991e026. opened 2026-12-17T04:50:17.955Z (2s ago). why uncovered: forbidden: python3 -c. exact gate text:
+cd ~/ahpd-spike/work/convene-records; for r in room-*; do python3 -c "
+import json;d=json.load(open('$r/convene-record.json'))
+print('==',d['id'],d['state'],d['convened_at'],d.get('closed_at'),d['convened_by'],d['expected_outcome'],d['motion_window'])
+print('  Q:',d['question'][:150])
+print('  outcome:',json.dumps(d.get('outcome'))[:600])
+print('  timing:',json.dumps(d.get('timing'))[:300])
+"; done; ls archive; ls room-20261216-queue-01/turns room-20261216-queue-01/inputs
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a --gate toolu_01FbNZJqR79btiHbLb5UHcBN (keyed ticket)
