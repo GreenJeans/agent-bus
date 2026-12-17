@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-57b94cae7b7d",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e",
+    "turnId": "09172c4c-25b4-4a46-893a-a09dde20c530",
+    "gateId": "toolu_01NWDSPeVhkwphXpRvgimx4F",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "set -e; cd /Users/tylermorita/ahpd-spike/work/merge-lane-tadv/agent-mesh/mcp-servers/agent-mesh; DIST=$PWD/dist; RR=/Users/tylermorita/ahpd-spike/work/convene-records; SD=/Users/tylermorita/ahpd-spike/work/room-advance-state; P=$HOME/Library/LaunchAgents/com.greenjeans.room-advance.plist\nls -la $P 2>&1 || true; mkdir -p $SD\nsed -e \"s|@DIST@|$DIST|g\" -e \"s|@RECORDS_ROOT@|$RR|g\" -e \"s|@STATE_DIR@|$SD|g\" rooms/advancement/com.greenjeans.room-advance.plist > $P\ngrep -c '@' $P | xargs echo \"remaining",
+  "escalated_at": "2026-12-17T01:19:01.730Z",
+  "due": "2026-12-17T01:19:01.730Z",
+  "fired_at": "2026-12-17T01:19:01.860Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01NWDSPeVhkwphXpRvgimx4F (tool-confirmation) on ahp-session:/1ee6295f-d648-4402-84dc-745e8bd7316e turn 09172c4c-25b4-4a46-893a-a09dde20c530. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-57b94cae7b7d --by <hand>. command: set -e; cd /Users/tylermorita/ahpd-spike/work/merge-lane-tadv/agent-mesh/mcp-servers/agent-mesh; DIST=$PWD/dist; RR=/Users/tylermorita/ahpd-spike/work/convene-records; SD=/Users/tylermorita/ahpd-spike",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
