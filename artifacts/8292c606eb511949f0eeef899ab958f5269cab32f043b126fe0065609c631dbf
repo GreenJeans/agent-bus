@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-89abb2a5dd92",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01BrWQQCv6i6LUT5pojWvQVp",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "5a2259a5-6653-4bed-a7dd-9e0083b25b49"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "redirect outside workdir: /tmp/x",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tt && cp smoke/run3.out evidence/smoke.out && cp smoke/run3.err evidence/smoke.err && sed -n 96,119p smoke/run3.out && sed -n 361,460p smoke/run3.out > /tmp/x && wc -l /tmp/x",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tt && cp smoke/run3.out evidence/smoke.out && cp smoke/run3.err evidence/smoke.err && sed -n 96,119p smoke/run3.out && sed -n 361,460p smoke/run3.out > /tmp/x && wc -l /tmp/x",
+  "escalated_at": "2026-12-16T22:44:53.182Z",
+  "due": "2026-12-16T22:44:57.536Z",
+  "fired_at": "2026-12-16T22:44:57.539Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253 gate toolu_01BrWQQCv6i6LUT5pojWvQVp (tool-confirmation) turn 5a2259a5-6653-4bed-a7dd-9e0083b25b49. opened 2026-12-16T22:44:53.182Z (4s ago). why uncovered: redirect outside workdir: /tmp/x. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/merge-lane-tt && cp smoke/run3.out evidence/smoke.out && cp smoke/run3.err evidence/smoke.err && sed -n 96,119p smoke/run3.out && sed -n 361,460p smoke/run3.out > /tmp/x && wc -l /tmp/x\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253 --gate toolu_01BrWQQCv6i6LUT5pojWvQVp (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01BrWQQCv6i6LUT5pojWvQVp",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/1271aa97-0f5b-4533-b31d-3ccb156e2253 --gate toolu_01BrWQQCv6i6LUT5pojWvQVp"
+    }
+  ]
+}
