@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-78b9f6fb7e4e",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_019w4362srt5urt5G27EetrH",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b648c02e-4cfd-49af-8bbd-29239ce57b8b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "grep -n \"export\" src/convening-spec.ts; python3 -c \"\nimport json;s=json.load(open('/Users/tylermorita/ahpd-spike/work/convene-records/room-20261216-w0290-01/convening-spec.json'));print([(r['id'],r['trigger'],len(r['turns']),r.get('hold')) for r in s['rounds']])\"",
+  "gate_text_truncated": false,
+  "command_shape": "grep -n \"export\" src/convening-spec.ts; python3 -c \"\nimport json;s=json.load(open('/Users/tylermorita/ahpd-spike/work/convene-records/room-20261216-w0290-01/convening-spec.json'));print([(r['id'],r['trigger'],len(r['turns']),r.get('hold')) for r in s['rounds']])\"",
+  "escalated_at": "2026-12-17T09:44:49.296Z",
+  "due": "2026-12-17T09:44:50.613Z",
+  "fired_at": "2026-12-17T09:44:50.615Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 gate toolu_019w4362srt5urt5G27EetrH (tool-confirmation) turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. opened 2026-12-17T09:44:49.296Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\ngrep -n \"export\" src/convening-spec.ts; python3 -c \"\nimport json;s=json.load(open('/Users/tylermorita/ahpd-spike/work/convene-records/room-20261216-w0290-01/convening-spec.json'));print([(r['id'],r['trigger'],len(r['turns']),r.get('hold')) for r in s['rounds']])\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_019w4362srt5urt5G27EetrH (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
