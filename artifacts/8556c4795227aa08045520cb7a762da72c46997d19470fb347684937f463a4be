@@ -1,0 +1,54 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gx-79e8a92ea208",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d",
+    "gateId": "toolu_01TnEQQKuFvyPN228eAhYJ1D",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/convene-records && ls -la room-20261216-w0290-02 room-20261216-w0290-01; /usr/bin/python3 -c \"\nimport json\nfor r in ['room-20261216-w0290-02']:\n  d=json.load(open(r+'/convene-record.json'))\n  print(json.dumps(d,indent=1)[:9000])\n\"",
+  "escalated_at": "2026-12-17T09:59:42.949Z",
+  "due": "2026-12-17T10:29:42.949Z",
+  "fired_at": "2026-12-17T10:29:42.951Z",
+  "age_s": 1800,
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_01TnEQQKuFvyPN228eAhYJ1D (tool-confirmation) on ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-79e8a92ea208 --by <hand>. command: cd ~/ahpd-spike/work/convene-records && ls -la room-20261216-w0290-02 room-20261216-w0290-01; /usr/bin/python3 -c \"\nimport json\nfor r in ['room-20261216-w0290-02']:\n  d=json.load(open(r+'/convene-reco",
+  "ack": null,
+  "surface": "MAIN CHAT",
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-79e8a92ea208 --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b"
+    }
+  ]
+}
