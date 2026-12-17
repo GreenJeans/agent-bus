@@ -1,0 +1,120 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01XBoYn8KdFWbVQHC2VZFPbN (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T22:59:35.005Z (4s ago). why uncovered: path outside workdir: /span. exact gate text:
+python3 - <<'EOF'
+p='traceview/skin.py'
+s=open(p).read()
+reps=[
+('''def _html_row(r):
+    why = ('<span class="why">%s</span>' % _h(why_line(r))) if r.get("why") else \\
+        '<span class="why missing">WHY MISSING</span>'
+    entity = '<div class="name" id="%s">%s</div><div class="kind">%s</div>%s' % (
+        _anchor(r["kind"], r["entity"]), _h(r["entity"]), _h(r["kind"]), _existence_line(r))
+    if r["kind"] == "agent" and "properties" in r and not r.get("properties"):
+        entity += '<div class="exist" data-no-sheet>no instantiation manifest on record: no property sheet</div>'
+    state = " ".join(_state_parts(r))
+    if r["kind"] != "room":  # a room's lifecycle is its own grammar (lifespan + progress, below)
+        state = claim_html(r, brief=True) + state
+    cells = [
+        '<td class="c-entity">%s</td>' % entity,
+        '<td class="c-state" data-label="state">%s</td>' % state,
+        '<td class="nowrap" data-label="age">%s</td>' % _age_cell(r),''',
+'''def is_unowned_session(r):
+    return r["kind"] == "session" and bool((r.get("ahp") or {}).get("unowned"))
+
+
+def is_registration(r):
+    """F-TV-22 item 2: an agent row the API placed in the registration stratum."""
+    return r["kind"] == "agent" and (r.get("stratum") or {}).get("tier") == model.STRATUM_REGISTRATION
+
+
+def _unowned_panel(r):
+    for p in (r.get("ahp") or {}).get("sessions") or []:
+        if p.get("follow") == "unowned":
+            return p
+    return ((r.get("ahp") or {}).get("sessions") or [{}])[0]
+
+
+def session_label(r):
+    """F-TV-22 item 5: an unowned session row's title, from the record's own
+    fields -- short id · model · lane -- never the session's prompt text."""
+    p = _unowned_panel(r)
+    return "%s · %s · %s" % (_short_uri(p.get("session") or r["entity"]) or NR,
+                             r.get("model") or "model not on record", p.get("lane") or "lane not on record")
+
+
+def display_name(r):
+    return session_label(r) if is_unowned_session(r) else r["entity"]
+
+
+def _session_why(r):
+    """The why cell of an unowned session: provenance, then the full title in a disclosure."""
+    w = r.get("why") or {}
+    parts = [x for x in (("by %s" % w["created_by"]) if w.get("created_by") else None,
+                         ("at %s" % w["created_at"]) if w.get("created_at") else None) if x]
+    title = _unowned_panel(r).get("title") or (str(w.get("charter") or "")[len("title: "):]
+                                               if str(w.get("charter") or "").startswith("title: ") else w.get("charter"))
+    out = '<span class="why">%s</span>' % _h(" · ".join(parts)) if parts else ""
+    if title:
+        out += ('<details data-session-title><summary>session title (%d chars)</summary><div class="detail">%s</div>'
+                '</details>' % (len(title), _h(title)))
+    elif not parts:
+        out = '<span class="why missing">WHY MISSING</span>'
+    return out
+
+
+def _registration_state(r):
+    """A registration's state cell: what it is and why it is here; the last
+    claim on record printed as recorded text, never as a live badge."""
+    st = r.get("stratum") or {}
+    return ('<div class="claim" data-claim="registration">%s<b>registration</b> — %s</div>'
+            '<div class="detail" data-recorded-claim>claim on record: <code>%s</code>%s</div>' % (
+                sig("registration"), _h(st.get("basis") or NR), _h(r["state"]),
+                (" " + _h(r["state_detail"])) if r.get("state_detail") else ""))
+
+
+def _html_row(r):
+    why = ('<span class="why">%s</span>' % _h(why_line(r))) if r.get("why") else \\
+        '<span class="why missing">WHY MISSING</span>'
+    if is_unowned_session(r):
+        why = _session_why(r)
+        entity = '<div class="name" id="%s" data-session-label>%s</div><div class="kind">%s <code>%s</code></div>%s' % (
+            _anchor(r["kind"], r["entity"]), _h(session_label(r)), _h(r["kind"]), _h(r["entity"]), _existence_line(r))
+    else:
+        entity = '<div class="name" id="%s">%s</div><div class="kind">%s</div>%s' % (
+            _anchor(r["kind"], r["entity"]), _h(r["entity"]), _h(r["kind"]), _existence_line(r))
+    if r["kind"] == "agent" and "properties" in r and not r.get("properties"):
+        entity += '<div class="exist" data-no-sheet>no instantiation manifest on record: no property sheet</div>'
+    if is_registration(r):
+        state = _registration_state(r)
+        age = _h(("newest evidence %s" % r["last_motion_at"]) if r.get("last_motion_at") else "no evidence time on record")
+    else:
+        state = " ".join(_state_parts(r))
+        if r["kind"] != "room":  # a room's lifecycle is its own grammar (lifespan + progress, below)
+            state = claim_html(r, brief=True) + state
+        age = _age_cell(r)
+    cells = [
+        '<td class="c-entity">%s</td>' % entity,
+        '<td class="c-state" data-label="state">%s</td>' % state,
+        '<td class="nowrap" data-label="age">%s</td>' % age,'''),
+# property sheet: registration variant
+('''def _property_sheet(r, ctx):
+    p = r["properties"]''','''def _property_sheet(r, ctx):
+    """The property sheet: invoked-with + observed live state. A registration
+    (F-TV-22 item 2) carries only its recorded fields: no live block."""
+    p = r["properties"]'''),
+('''    inv.append("</div>")
+
+    live = ['<div class="live" data-block="observed"><h3>Observed live state</h3>',''',
+'''    inv.append("</div>")
+    if is_registration(r):
+        return ('<tr class="sub" data-properties-for="%s"><td colspan="6"><details data-properties data-registration-record>'
+                '<summary>Registration record <span class="kind">%s</span></summary><div class="sheet">%s</div>'
+                '</details></td></tr>' % (_h(r["entity"]), _h(head), "".join(inv)))
+
+    live = ['<div class="live" data-block="observed"><h3>Observed live state</h3>','''),
+]
+for a,b in reps:
+    assert s.count(a)==1,a[:70]
+    s=s.replace(a,b)
+open(p,'w').write(s)
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01XBoYn8KdFWbVQHC2VZFPbN (keyed ticket)
