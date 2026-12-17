@@ -1,0 +1,36 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_011qGD6b4CsRwzTf6YzRVU9Z (tool-confirmation) on ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 turn 2c976643-cd82-4d30-b817-7e055127f866. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-2612c72afd64 --by <hand>. command: python3 - <<'EOF'\np=\"traceview/feedskin.py\"\ns=open(p).read()\ns=s.replace('SILENT %s past expectation','silent for %s, past expectation')\nopen(p,\"w\").write(s)\np=\"traceview/cli.py\"\ns=open(p).read()\ns=s.",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gx-2612c72afd64",
+  "effect": "card",
+  "exception_type": "gate",
+  "escalated_at": "2026-12-17T15:38:05.236Z",
+  "due": "2026-12-17T16:08:05.236Z",
+  "fired_at": "2026-12-17T16:08:05.322Z",
+  "ack": null,
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+    "turnId": "2c976643-cd82-4d30-b817-7e055127f866",
+    "gateId": "toolu_011qGD6b4CsRwzTf6YzRVU9Z",
+    "kind": "tool-confirmation"
+  },
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-2612c72afd64 --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8"
+    }
+  ]
+}
