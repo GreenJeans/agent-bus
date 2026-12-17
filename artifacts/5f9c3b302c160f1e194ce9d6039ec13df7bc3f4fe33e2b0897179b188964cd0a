@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-d41749f73363",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01NSsGdAPDxRu9EK52yWco1Q",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/756027d6-eec5-457f-8802-b4c4743f383f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "20188be0-0cae-4dec-bb16-10c3ee21a548"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "git subcommand not in envelope: merge-base",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "git merge-base --is-ancestor cc3180d HEAD && echo cc3180d-is-ancestor; ls -la tools; cat package.json | head -30; ls tools/*/ 2>/dev/null | head; python3 --version; export PATH=/opt/homebrew/bin:$PATH; node --version",
+  "gate_text_truncated": false,
+  "command_shape": "git merge-base --is-ancestor cc3180d HEAD && echo cc3180d-is-ancestor; ls -la tools; cat package.json | head -30; ls tools/*/ 2>/dev/null | head; python3 --version; export PATH=/opt/homebrew/bin:$PATH; node --version",
+  "escalated_at": "2026-12-17T06:41:06.018Z",
+  "due": "2026-12-17T06:41:07.360Z",
+  "fired_at": "2026-12-17T06:41:08.107Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/756027d6-eec5-457f-8802-b4c4743f383f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/756027d6-eec5-457f-8802-b4c4743f383f gate toolu_01NSsGdAPDxRu9EK52yWco1Q (tool-confirmation) turn 20188be0-0cae-4dec-bb16-10c3ee21a548. opened 2026-12-17T06:41:06.018Z (2s ago). why uncovered: git subcommand not in envelope: merge-base. exact gate text:\ngit merge-base --is-ancestor cc3180d HEAD && echo cc3180d-is-ancestor; ls -la tools; cat package.json | head -30; ls tools/*/ 2>/dev/null | head; python3 --version; export PATH=/opt/homebrew/bin:$PATH; node --version\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/756027d6-eec5-457f-8802-b4c4743f383f --gate toolu_01NSsGdAPDxRu9EK52yWco1Q (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01NSsGdAPDxRu9EK52yWco1Q",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/756027d6-eec5-457f-8802-b4c4743f383f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/756027d6-eec5-457f-8802-b4c4743f383f --gate toolu_01NSsGdAPDxRu9EK52yWco1Q"
+    }
+  ]
+}
