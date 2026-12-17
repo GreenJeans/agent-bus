@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-6deffeac2b0f",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2",
+    "turnId": "c1346c76-059e-4856-bb60-90cd23dfe0e3",
+    "gateId": "toolu_01NbptiY5jXQ3CLzX8iH8KbM",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "set -e; W=~/ahpd-spike/work/fix-d0126; P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0126-delta\ncd $W\n# verify pins again (full hash prefix check) before copying\nfor f in approval_check.py:7ac99fbf rb_gated.py:58134e00 rb_post.py:7eb95c98; do n=${f%%:*}; want=${f##*:}; got=$(shasum -a 256 vm104-bytes/$n | cut -c1-8); [ \"$got\" = \"$want\" ] && echo \"OK $n $got\" || { echo \"MISMATCH $n $got\"; exit 1; }; done\nmkdir -p prefix-staged-copies\ncp -p $P/approval_chec",
+  "escalated_at": "2026-12-17T09:02:42.801Z",
+  "due": "2026-12-17T09:07:42.801Z",
+  "fired_at": "2026-12-17T09:07:42.803Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01NbptiY5jXQ3CLzX8iH8KbM (tool-confirmation) on ahp-session:/9e358c6a-251a-447e-96ee-eb9580fe79a2 turn c1346c76-059e-4856-bb60-90cd23dfe0e3. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-6deffeac2b0f --by <hand>. command: set -e; W=~/ahpd-spike/work/fix-d0126; P=~/ahpd-spike/work/seat-host-spike/seat-data/seats/reed-keel/packets/fanout-20261216/d0126-delta\ncd $W\n# verify pins again (full hash prefix check) before copyi",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
