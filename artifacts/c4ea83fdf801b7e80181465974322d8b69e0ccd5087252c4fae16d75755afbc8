@@ -1,0 +1,10 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01BmezihTqdZb59MQh8Nh4P1 (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T22:35:40.796Z (2s ago). why uncovered: command substitution. exact gate text:
+export PATH=/usr/local/bin:$PATH; cd ~/ahpd-spike/g1; out=evidence/item1-machines.txt; {
+echo "## $(date -u +%FT%TZ) docker ps (ahpd machines)"; docker ps -a --filter label=ahpd.computer=1 --format 'table {{.ID}}\t{{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Label "ahpd.keeper"}}\t{{.Label "ahpd.agents"}}\t{{.Label "ahpd.state"}}';
+echo; echo "## docker volume ls"; docker volume ls;
+for m in $(docker ps --filter label=ahpd.computer=1 --format '{{.Names}}'); do echo; echo "## mounts $m"; docker inspect $m --format '{{range .Mounts}}{{.Type}} {{.Name}} {{.Source}} -> {{.Destination}} rw={{.RW}}{{println}}{{end}}'; echo "## security $m"; docker inspect $m --format 'User={{.Config.User}} Priv={{.HostConfig.Privileged}} SecOpt={{.HostConfig.SecurityOpt}} CapAdd={{.HostConfig.CapAdd}} Devices={{.HostConfig.Devices}} Env={{range .Config.Env}}{{.}} {{end}}' | sed 's/TOKEN=[^ ]*/TOKEN=<redacted>/g'; done
+echo; echo "## host-side daemon state per bot"; for b in alpha beta; do find xdg/ahpd/bots/$b -type f | sort; done
+echo; echo "## host bot folders"; ls -la bots/alpha bots/beta
+echo; echo "## host-side CLI config dirs (should hold no bot transcripts)"; find home claude-config -maxdepth 3 | head -30
+} > $out 2>&1; cat $out
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01BmezihTqdZb59MQh8Nh4P1 (keyed ticket)
