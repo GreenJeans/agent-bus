@@ -1,0 +1,16 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 gate toolu_01TuqYwfHX77yosVeTA87Nmj (tool-confirmation) turn 00d1290d-62ec-4376-a11e-d5c00e9da532. opened 2026-12-16T21:44:41.736Z (2s ago). why uncovered: path outside workdir: /tmp/v5. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/rubric-verify-r2 && ls -la r3-delta && shasum -a 256 r3-delta/* r3/RUBRIC-V1.1-FINAL.md /Users/tylermorita/ahpd-spike/work/convening/RUBRIC-V1.md
+rm -rf /tmp/v5 && mkdir /tmp/v5 && cp r3/RUBRIC-V1.1-FINAL.md /tmp/v5/a.md && patch -s /tmp/v5/a.md < r3-delta/R1-FIX-DIFF.diff && echo "patched:" && shasum -a 256 /tmp/v5/a.md
+echo "--- full diff 909dfb61 vs f8727b6f"; diff r3/RUBRIC-V1.1-FINAL.md r3-delta/RUBRIC-V1.1-R1FIX.md | grep -c '^[<>]'; diff r3/RUBRIC-V1.1-FINAL.md r3-delta/RUBRIC-V1.1-R1FIX.md | grep '^[0-9]'
+echo "--- diff hunks in the patch file:"; grep -c '^@@' r3-delta/R1-FIX-DIFF.diff; grep '^@@' r3-delta/R1-FIX-DIFF.diff
+echo "--- L336 + dependents"; sed -n 336p r3-delta/RUBRIC-V1.1-R1FIX.md; grep -n 'more than 20 clauses' r3-delta/RUBRIC-V1.1-R1FIX.md | cut -c1-160; grep -n '45\.5' r3-delta/RUBRIC-V1.1-R1FIX.md | cut -c1-140
+python3 -I - <<'EOF'
+import json
+r=json.load(open('r3-delta/convene-record.json'))
+print('outcome',json.dumps(r['outcome']))
+oc=r['outcome_corrections']; print('entries',len(oc))
+for i,e in enumerate(oc,1): print(i,json.dumps(e)[:700])
+print('state',r['state'],'turns',len(r['turns']))
+EOF
+echo "--- addendum"; grep -n -i -A40 'R-1\|round-3 delta\|Round-3 R-1' r3-delta/OUTCOME-CORRECTION.md | tail -60
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e98e9438-aeb2-444a-8fcf-39d2b5838950 --gate toolu_01TuqYwfHX77yosVeTA87Nmj (keyed ticket)
