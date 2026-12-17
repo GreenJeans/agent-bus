@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-f77c12631383",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01QGypD3mUGip1QZ88ZyYjNE",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/workspace/gate-router",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "ls ~/workspace/gate-router 2>/dev/null | head; grep -rn -i -E '\"default\"|answerer' ~/workspace/gate-router/*.json 2>/dev/null | head -20; ls /Users/tylermorita/ahpd-spike/work/tv15-render/live/; grep -o '\"answerer[a-z_]*\": *\"[^\"]*\"' /Users/tylermorita/ahpd-spike/work/tv15-render/live/live-served-doc.json | sort | uniq -c | head -20",
+  "gate_text_truncated": false,
+  "command_shape": "ls ~/workspace/gate-router 2>/dev/null | head; grep -rn -i -E '\"default\"|answerer' ~/workspace/gate-router/*.json 2>/dev/null | head -20; ls /Users/tylermorita/ahpd-spike/work/tv15-render/live/; grep -o '\"answerer[a-z_]*\": *\"[^\"]*\"' /Users/tylermorita/ahpd-spike/work/tv15-render/live/live-served-doc.json | sort | uniq -c | head -20",
+  "escalated_at": "2026-12-16T22:33:12.604Z",
+  "due": "2026-12-16T22:33:14.362Z",
+  "fired_at": "2026-12-16T22:33:14.363Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 gate toolu_01QGypD3mUGip1QZ88ZyYjNE (tool-confirmation) turn 193c7ebd-cb6b-45bd-98a1-ee0dcc6854d2. opened 2026-12-16T22:33:12.604Z (1s ago). why uncovered: path outside workdir: ~/workspace/gate-router. exact gate text:\nls ~/workspace/gate-router 2>/dev/null | head; grep -rn -i -E '\"default\"|answerer' ~/workspace/gate-router/*.json 2>/dev/null | head -20; ls /Users/tylermorita/ahpd-spike/work/tv15-render/live/; grep -o '\"answerer[a-z_]*\": *\"[^\"]*\"' /Users/tylermorita/ahpd-spike/work/tv15-render/live/live-served-doc.json | sort | uniq -c | head -20\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/73917edc-9a7b-4fa6-9bdc-1b7f7b8fb977 --gate toolu_01QGypD3mUGip1QZ88ZyYjNE (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
