@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-6d97b925aee6",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Qttcudjuh6TcyobGYo1rjX",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/b1b-follow/cli && export PATH=/opt/homebrew/bin:$PATH && for i in 1 2; do /usr/bin/time -p env AHP_DEVTUNNEL_HOME=/tmp/b1b-ro.JFy1 node --import tsx src/cli.ts sessions --url ws://127.0.0.1:9191 --token-file ~/ahpd-spike/token.txt --json 2>&1 >/tmp/b1b-ro.JFy1/out.json | tail -3; done; python3 -c \"import json;d=json.load(open('/tmp/b1b-ro.JFy1/out.json'));print(len(d.get('sessions',d.get('rows',[]))), d.get('enumeration'))\"",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/b1b-follow/cli && export PATH=/opt/homebrew/bin:$PATH && for i in 1 2; do /usr/bin/time -p env AHP_DEVTUNNEL_HOME=/tmp/b1b-ro.JFy1 node --import tsx src/cli.ts sessions --url ws://127.0.0.1:9191 --token-file ~/ahpd-spike/token.txt --json 2>&1 >/tmp/b1b-ro.JFy1/out.json | tail -3; done; python3 -c \"import json;d=json.load(open('/tmp/b1b-ro.JFy1/out.json'));print(len(d.get('sessions',d.get('rows',[]))), d.get('enumeration'))\"",
+  "escalated_at": "2026-12-17T08:56:37.493Z",
+  "due": "2026-12-17T08:56:40.349Z",
+  "fired_at": "2026-12-17T08:56:40.352Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 gate toolu_01Qttcudjuh6TcyobGYo1rjX (tool-confirmation) turn f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4. opened 2026-12-17T08:56:37.493Z (2s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/work/b1b-follow/cli && export PATH=/opt/homebrew/bin:$PATH && for i in 1 2; do /usr/bin/time -p env AHP_DEVTUNNEL_HOME=/tmp/b1b-ro.JFy1 node --import tsx src/cli.ts sessions --url ws://127.0.0.1:9191 --token-file ~/ahpd-spike/token.txt --json 2>&1 >/tmp/b1b-ro.JFy1/out.json | tail -3; done; python3 -c \"import json;d=json.load(open('/tmp/b1b-ro.JFy1/out.json'));print(len(d.get('sessions',d.get('rows',[]))), d.get('enumeration'))\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 --gate toolu_01Qttcudjuh6TcyobGYo1rjX (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01Qttcudjuh6TcyobGYo1rjX",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 --gate toolu_01Qttcudjuh6TcyobGYo1rjX"
+    }
+  ]
+}
