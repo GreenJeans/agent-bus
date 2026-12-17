@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-a9581eed27ee",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "turnId": "b648c02e-4cfd-49af-8bbd-29239ce57b8b",
+    "gateId": "toolu_012RHzVqrQQRQYpXowAiunsC",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='tests/room-budget.test.mjs'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert s.count(a)==1, a\n    s=s.replace(a,b)\nrep(\"\"\"  assert.equal(collectTurnSamples(root, { asOf: new Date(T0 + 45_000) }).samples.length, 4); // a.t0..t3 landed by +40 s; c landed +1000 s\"\"\",\n\"\"\"  // by T0 + 1500 s only a.t0 (+10 s), b.t0 (+60 s) and c.t0 (+1000 s) had landed (later rows dispatch an hour apart; legacy lands +2000 s)\n  assert.deepEqual(collectTurnSamples(root, { asOf: new Date(T0 +",
+  "escalated_at": "2026-12-17T10:37:56.606Z",
+  "due": "2026-12-17T10:42:56.606Z",
+  "fired_at": "2026-12-17T10:42:56.608Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_012RHzVqrQQRQYpXowAiunsC (tool-confirmation) on ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-a9581eed27ee --by <hand>. command: python3 - <<'EOF'\np='tests/room-budget.test.mjs'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert s.count(a)==1, a\n    s=s.replace(a,b)\nrep(\"\"\"  assert.equal(collectTurnSamples(root, { asOf: new",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
