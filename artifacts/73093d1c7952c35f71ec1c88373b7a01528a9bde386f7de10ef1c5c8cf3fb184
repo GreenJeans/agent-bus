@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-375c06194d1b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01X4z1zWxkdcKYFpru1332q9",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bdc82845-9c51-4d67-b0b2-7be546f6549a"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/lang-inventory/agent-mesh && for r in $(git for-each-ref --format='%(refname)' refs/remotes/github); do git ls-tree -r --name-only $r lanes/langgraph 2>/dev/null | grep -iE \"panel|relay|settle|f13|killwatch\" | sed \"s|^|$r: |\"; done | sort -u | head; echo; git log --all --oneline -i --grep='panel graph\\|panel_graph\\|queue #4\\|queue 4' | head",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/lang-inventory/agent-mesh && for r in $(git for-each-ref --format='%(refname)' refs/remotes/github); do git ls-tree -r --name-only $r lanes/langgraph 2>/dev/null | grep -iE \"panel|relay|settle|f13|killwatch\" | sed \"s|^|$r: |\"; done | sort -u | head; echo; git log --all --oneline -i --grep='panel graph\\|panel_graph\\|queue #4\\|queue 4' | head",
+  "escalated_at": "2026-12-17T00:15:55.511Z",
+  "due": "2026-12-17T00:15:57.143Z",
+  "fired_at": "2026-12-17T00:15:57.144Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 gate toolu_01X4z1zWxkdcKYFpru1332q9 (tool-confirmation) turn bdc82845-9c51-4d67-b0b2-7be546f6549a. opened 2026-12-17T00:15:55.511Z (1s ago). why uncovered: command substitution. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/lang-inventory/agent-mesh && for r in $(git for-each-ref --format='%(refname)' refs/remotes/github); do git ls-tree -r --name-only $r lanes/langgraph 2>/dev/null | grep -iE \"panel|relay|settle|f13|killwatch\" | sed \"s|^|$r: |\"; done | sort -u | head; echo; git log --all --oneline -i --grep='panel graph\\|panel_graph\\|queue #4\\|queue 4' | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 --gate toolu_01X4z1zWxkdcKYFpru1332q9 (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
