@@ -1,0 +1,5 @@
+escalated gate toolu_01W8Ey5Wspcfp9cM2bq8k1Hj (tool-confirmation) on ahp-session:/3f85a8f6-ad44-43f5-9a2d-b03e064ee322 turn 7ba0f533-dcb2-4682-bc16-edb7650eab65. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-8e58a17b01f2 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/s0-replay; python3 - <<'E'
+import json
+for l in open('scratch/recv-obsleg/feed.jsonl'):
+    e=json.loads(l)
+    if e['kind']=='turn-file' and (e['payload'].get('t
