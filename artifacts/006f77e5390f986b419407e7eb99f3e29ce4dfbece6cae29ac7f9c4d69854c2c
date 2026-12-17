@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-975dcf5b7e6f",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01N9Zbo1wB8ShJvM2QcfwJxs",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/g1/bots/gamma",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/g1/bots/gamma && git -C .. rev-parse --show-toplevel 2>&1; git init -q -b main && git -c user.name=g1 -c user.email=g1@local add -A && git -c user.name=g1 -c user.email=g1@local commit -qm \"gamma seed\" && git log --oneline && git for-each-ref",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/g1/bots/gamma && git -C .. rev-parse --show-toplevel 2>&1; git init -q -b main && git -c user.name=g1 -c user.email=g1@local add -A && git -c user.name=g1 -c user.email=g1@local commit -qm \"gamma seed\" && git log --oneline && git for-each-ref",
+  "escalated_at": "2026-12-16T21:50:00.540Z",
+  "due": "2026-12-16T21:50:05.710Z",
+  "fired_at": "2026-12-16T21:50:05.711Z",
+  "age_s": 5,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 gate toolu_01N9Zbo1wB8ShJvM2QcfwJxs (tool-confirmation) turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. opened 2026-12-16T21:50:00.540Z (5s ago). why uncovered: path outside workdir: ~/ahpd-spike/g1/bots/gamma. exact gate text:\ncd ~/ahpd-spike/g1/bots/gamma && git -C .. rev-parse --show-toplevel 2>&1; git init -q -b main && git -c user.name=g1 -c user.email=g1@local add -A && git -c user.name=g1 -c user.email=g1@local commit -qm \"gamma seed\" && git log --oneline && git for-each-ref\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01N9Zbo1wB8ShJvM2QcfwJxs (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01N9Zbo1wB8ShJvM2QcfwJxs",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 --gate toolu_01N9Zbo1wB8ShJvM2QcfwJxs"
+    }
+  ]
+}
