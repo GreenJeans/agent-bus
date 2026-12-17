@@ -1,0 +1,21 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 gate toolu_01AgfkbrWTAXmdb83EmNvkST (tool-confirmation) turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. opened 2026-12-17T08:30:36.734Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/work/convene-records. exact gate text:
+cd ~/ahpd-spike/work/convene-records && python3 - <<'EOF'
+import json,glob,statistics
+from datetime import datetime
+def p(s): return datetime.fromisoformat(s.replace('Z','+00:00')).timestamp()
+def pct(xs,q):
+    xs=sorted(xs); 
+    # linear interp
+    k=(len(xs)-1)*q; f=int(k); c=min(f+1,len(xs)-1); return xs[f]+(xs[c]-xs[f])*(k-f)
+for exclude in [[],['room-20261216-w0290-01']]:
+  sl=[];dl=[]
+  for f in sorted(glob.glob('*/convene-record.json')):
+    if f.split('/')[0] in exclude: continue
+    r=json.load(open(f))
+    for x in (r.get('timing') or {}).get('turns',[]):
+        if x.get('started_at') and x.get('landed_at'): sl.append(p(x['landed_at'])-p(x['started_at']))
+        if x.get('dispatched_at') and x.get('landed_at') and x.get('started_at'): dl.append(p(x['landed_at'])-p(x['dispatched_at']))
+  for nm,xs in [('start->land',sl),('disp->land(started)',dl)]:
+    print(exclude,nm,len(xs),round(statistics.median(xs),1),round(pct(xs,.9),1), sorted(round(x,1) for x in xs))
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_01AgfkbrWTAXmdb83EmNvkST (keyed ticket)
