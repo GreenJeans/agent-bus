@@ -1,0 +1,16 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 gate toolu_01HKkoJpbbcQtqeGUoYpWyNA (tool-confirmation) turn 8dc2e7b3-64d9-45c8-af99-f1ed5afab767. opened 2026-12-17T08:48:33.122Z (1s ago). why uncovered: command not in envelope: if. exact gate text:
+python3 - <<'EOF'
+p='src/seat-host.ts'; s=open(p).read()
+a="""    if (pw.gateId) return refuse(`wake ${pw.wakeId} is parked at gate ${pw.gateId}`);
+    const session = requireSession(seat);
+    const file = path.join(p.receipts(seatId), `${pw.wakeId}.json`);
+    if (!fs.existsSync(file)) return refuse(`wake ${pw.wakeId} has no filed receipt; only a filed, unverified wake can be amended`);
+"""
+b="""    const file = path.join(p.receipts(seatId), `${pw.wakeId}.json`);
+    if (!fs.existsSync(file)) return refuse(`wake ${pw.wakeId} has no filed receipt; only a filed, unverified wake can be amended`);
+    if (pw.gateId) return refuse(`wake ${pw.wakeId} is parked at gate ${pw.gateId}`);
+    const session = requireSession(seat);
+"""
+assert s.count(a)==1; s=s.replace(a,b); open(p,'w').write(s)
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/6c497ca3-be1f-48b2-86a8-2180b4f4f1f6 --gate toolu_01HKkoJpbbcQtqeGUoYpWyNA (keyed ticket)
