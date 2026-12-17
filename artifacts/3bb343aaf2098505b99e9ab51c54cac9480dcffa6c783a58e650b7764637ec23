@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-4d7c6e58f85c",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b",
+    "gateId": "toolu_01AU8S9RqEyuKx52crxV9Mur",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/workspace/gate-answer-leg && python3 - <<'E'\nimport json,collections\nev=[json.loads(l) for l in open('out/leg-events.jsonl')]\nprint(collections.Counter(e['type'] for e in ev))\nprint(collections.Counter(e.get('classification') for e in ev).most_common(12))\nprint(ev[0].keys()); print(json.dumps(ev[-1])[:1200])\nprint(ev[0]['ts'],ev[-1]['ts'])\n# Write/Edit shape\nfor e in ev:\n    if e['type']=='gate_uncovered' and e.get('gate_text','').startswith('{'):\n        print(e['gate_text'][:400]); break\n",
+  "escalated_at": "2026-12-17T14:36:41.774Z",
+  "due": "2026-12-17T14:41:41.774Z",
+  "fired_at": "2026-12-17T14:41:41.775Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01AU8S9RqEyuKx52crxV9Mur (tool-confirmation) on ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-4d7c6e58f85c --by <hand>. command: cd ~/workspace/gate-answer-leg && python3 - <<'E'\nimport json,collections\nev=[json.loads(l) for l in open('out/leg-events.jsonl')]\nprint(collections.Counter(e['type'] for e in ev))\nprint(collections.C",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
