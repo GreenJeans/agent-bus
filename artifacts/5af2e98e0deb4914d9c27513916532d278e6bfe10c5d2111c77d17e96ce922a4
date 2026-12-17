@@ -1,0 +1,16 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 gate toolu_01PSy7YggPsdUBJ7K2et8NSY (tool-confirmation) turn 66546774-3447-444a-a2e1-4e7b93ae43ce. opened 2026-12-17T16:47:04.900Z (2s ago). why uncovered: redirect outside workdir: /tmp/shot27.mjs. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh/tools/traceview-e2e && export PATH=/opt/homebrew/bin:$PATH && cat > /tmp/shot27.mjs <<'EOF'
+import { chromium } from '/Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh/tools/traceview-e2e/node_modules/@playwright/test/index.mjs';
+const W='/Users/tylermorita/ahpd-spike/work/tv27-fix/evidence';
+const b=await chromium.launch(); const p=await b.newPage({viewport:{width:1280,height:900}});
+for (const t of ['after','before-no-disposition']) {
+  await p.goto('file://'+W+'/render-'+t+'.html');
+  await p.evaluate(()=>document.querySelectorAll('details[data-dwell-history]').forEach(d=>d.open=true));
+  const sec=p.locator('[data-section=dwell]');
+  await sec.screenshot({path:W+'/dwell-'+t+'.png'});
+  await p.screenshot({path:W+'/page-'+t+'.png',fullPage:true});
+}
+await b.close();
+EOF
+cp /tmp/shot27.mjs ./../../../shot27.mjs && node ../../../shot27.mjs && ls ../../../evidence
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 --gate toolu_01PSy7YggPsdUBJ7K2et8NSY (keyed ticket)
