@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-9fc3823216cb",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01QHFdFMZH1KcZfZREuRxzFt",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /ahpd-spike/work/convene-records/room-20261217-tvdesign-01",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/repo && R=~/ahpd-spike/work/convene-records/room-20261217-tvdesign-01; find $R -type f -not -path '*/.git/*' -print0 | xargs -0 shasum -a 256 | sort -k2 > ../scratch/tvd-before.txt; NOW=$(date -u +%Y-%m-%dT%H:%M:%SZ); /usr/bin/python3 -m traceview.cli sitting --records $R --now $NOW > ../scratch/tvdesign-live-render.txt; find $R -type f -not -path '*/.git/*' -print0 | xargs -0 shasum -a 256 | sort -k2 > ../scratch/tvd-after.txt; diff ../scratch/tvd-before.txt ../scratch/tvd-after.txt && echo READONLY-OK; echo NOW=$NOW; grep -v \"^      \\(charter\\|evidence\\|provenance\\|memory\\)\" ../scratch/tvdesign-live-render.txt | grep -v \"^  - at:null\" | head -120",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/repo && R=~/ahpd-spike/work/convene-records/room-20261217-tvdesign-01; find $R -type f -not -path '*/.git/*' -print0 | xargs -0 shasum -a 256 | sort -k2 > ../scratch/tvd-before.txt; NOW=$(date -u +%Y-%m-%dT%H:%M:%SZ); /usr/bin/python3 -m traceview.cli sitting --records $R --now $NOW > ../scratch/tvdesign-live-render.txt; find $R -type f -not -path '*/.git/*' -print0 | xargs -0 shasum -a 256 | sort -k2 > ../scratch/tvd-after.txt; diff ../scratch/tvd-before.txt ../scratch/tvd-after.txt && echo READONLY-OK; echo NOW=$NOW; grep -v \"^      \\(charter\\|evidence\\|provenance\\|memory\\)\" ../scratch/tvdesign-live-render.txt | grep -v \"^  - at:null\" | head -120",
+  "escalated_at": "2026-12-17T15:36:57.573Z",
+  "due": "2026-12-17T15:37:02.011Z",
+  "fired_at": "2026-12-17T15:37:02.014Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b gate toolu_01QHFdFMZH1KcZfZREuRxzFt (tool-confirmation) turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. opened 2026-12-17T15:36:57.573Z (4s ago). why uncovered: path outside workdir: /ahpd-spike/work/convene-records/room-20261217-tvdesign-01. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/repo && R=~/ahpd-spike/work/convene-records/room-20261217-tvdesign-01; find $R -type f -not -path '*/.git/*' -print0 | xargs -0 shasum -a 256 | sort -k2 > ../scratch/tvd-before.txt; NOW=$(date -u +%Y-%m-%dT%H:%M:%SZ); /usr/bin/python3 -m traceview.cli sitting --records $R --now $NOW > ../scratch/tvdesign-live-render.txt; find $R -type f -not -path '*/.git/*' -print0 | xargs -0 shasum -a 256 | sort -k2 > ../scratch/tvd-after.txt; diff ../scratch/tvd-before.txt ../scratch/tvd-after.txt && echo READONLY-OK; echo NOW=$NOW; grep -v \"^      \\(charter\\|evidence\\|provenance\\|memory\\)\" ../scratch/tvdesign-live-render.txt | grep -v \"^  - at:null\" | head -120\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01QHFdFMZH1KcZfZREuRxzFt (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
