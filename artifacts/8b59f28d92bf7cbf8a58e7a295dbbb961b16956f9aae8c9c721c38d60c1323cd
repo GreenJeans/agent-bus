@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-92acd69369d4",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01GrqbJM1Eq7QM7vMzGZLrbn",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6a43a196-fa49-48a7-bc46-8fe8dcc24d63"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git clone -q -o github git@github.com:GreenJeans/agent-mesh.git agent-mesh && cd agent-mesh && git checkout -q -b build/room-budget github/main && git log --oneline -5 && ls mcp-servers/agent-mesh mcp-servers/agent-mesh/src | head -100",
+  "gate_text_truncated": false,
+  "command_shape": "GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git clone -q -o github git@github.com:GreenJeans/agent-mesh.git agent-mesh && cd agent-mesh && git checkout -q -b build/room-budget github/main && git log --oneline -5 && ls mcp-servers/agent-mesh mcp-servers/agent-mesh/src | head -100",
+  "escalated_at": "2026-12-17T06:28:28.717Z",
+  "due": "2026-12-17T06:28:30.279Z",
+  "fired_at": "2026-12-17T06:28:30.280Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a gate toolu_01GrqbJM1Eq7QM7vMzGZLrbn (tool-confirmation) turn 6a43a196-fa49-48a7-bc46-8fe8dcc24d63. opened 2026-12-17T06:28:28.717Z (1s ago). why uncovered: forbidden: ssh. exact gate text:\nGIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git clone -q -o github git@github.com:GreenJeans/agent-mesh.git agent-mesh && cd agent-mesh && git checkout -q -b build/room-budget github/main && git log --oneline -5 && ls mcp-servers/agent-mesh mcp-servers/agent-mesh/src | head -100\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/537a3210-95e4-457e-a65d-41b6d6befa6a --gate toolu_01GrqbJM1Eq7QM7vMzGZLrbn (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
