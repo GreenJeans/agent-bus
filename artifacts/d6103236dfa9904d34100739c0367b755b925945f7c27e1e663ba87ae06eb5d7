@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-7a72a456e319",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Pu9gip5mqQwqasseEZzvDb",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "d3d29dd6-ce35-4bc6-9b0d-daa1e1637ac0"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /Users/tylermorita/ahpd-spike/work/s0-replay",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/s0-replay && head -60 DONE-S0.md; cd agent-mesh && git branch --show-current; git status -s | head; git ls-tree -r --name-only HEAD | grep -i event-feed | head -30; git log --oneline | head -5",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/s0-replay && head -60 DONE-S0.md; cd agent-mesh && git branch --show-current; git status -s | head; git ls-tree -r --name-only HEAD | grep -i event-feed | head -30; git log --oneline | head -5",
+  "escalated_at": "2026-12-17T14:46:04.113Z",
+  "due": "2026-12-17T14:46:06.879Z",
+  "fired_at": "2026-12-17T14:46:07.125Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af gate toolu_01Pu9gip5mqQwqasseEZzvDb (tool-confirmation) turn d3d29dd6-ce35-4bc6-9b0d-daa1e1637ac0. opened 2026-12-17T14:46:04.113Z (3s ago). why uncovered: path outside workdir: /Users/tylermorita/ahpd-spike/work/s0-replay. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/s0-replay && head -60 DONE-S0.md; cd agent-mesh && git branch --show-current; git status -s | head; git ls-tree -r --name-only HEAD | grep -i event-feed | head -30; git log --oneline | head -5\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af --gate toolu_01Pu9gip5mqQwqasseEZzvDb (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01Pu9gip5mqQwqasseEZzvDb",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af --gate toolu_01Pu9gip5mqQwqasseEZzvDb"
+    }
+  ]
+}
