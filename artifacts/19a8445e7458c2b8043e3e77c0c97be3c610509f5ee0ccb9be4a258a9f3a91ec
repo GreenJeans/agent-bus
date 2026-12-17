@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-52dae7fdb84b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01WgtR7wdJbCpdZKWffZ5Daz",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e4fa41a8-655a-4d1a-9b97-1a4d5e835719"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work && python3 -I - e98e9438-aeb2-444a-8fcf-39d2b5838950.jsonl <<'EOF'\nimport json,sys\nfor ln in open(sys.argv[1]):\n    o=json.loads(ln); ts=o.get('timestamp') or ''\n    if not ('2026-12-16T18:1' <= ts <= '2026-12-16T19:07'): continue\n    t=o.get('type')\n    if t=='assistant':\n        for c in o['message'].get('content',[]):\n            if c.get('type')=='tool_use': print(ts,'TOOL',c['name'],json.dumps(c['input'])[:160])\n            elif c.get('type')=='text': print(ts,'TEXT',c['text'][:200].replace('\\n',' '))\n    elif t=='user':\n        c=o['message']['content']\n        if isinstance(c,list):\n            for x in c:\n                if x.get('type')=='tool_result': print(ts,'RESULT',str(x.get('content'))[:120].replace('\\n',' '))\n        else: print(ts,'USER',c[:150])\n    elif t=='system': print(ts,'SYS',o.get('subtype'),str(o.get('content',''))[:150])\nEOF",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work && python3 -I - e98e9438-aeb2-444a-8fcf-39d2b5838950.jsonl <<'EOF'\nimport json,sys\nfor ln in open(sys.argv[1]):\n    o=json.loads(ln); ts=o.get('timestamp') or ''\n    if not ('2026-12-16T18:1' <= ts <= '2026-12-16T19:07'): continue\n    t=o.get('type')\n    if t=='assistant':\n        for c in o['message'].get('content',[]):\n            if c.get('type')=='tool_use': print(ts,'TOOL',c['name'],json.dumps(c['input'])[:160])\n            elif c.get('type')=='text': print(ts,'TEXT',c['text'][:200].replace('\\n',' '))\n    elif t=='user':\n        c=o['message']['content']\n        if isinstance(c,list):\n            for x in c:\n                if x.get('type')=='tool_result': print(ts,'RESULT',str(x.get('content'))[:120].replace('\\n',' '))\n        else: print(ts,'USER',c[:150])\n    elif t=='system': print(ts,'SYS',o.get('subtype'),str(o.get('content',''))[:150])\nEOF",
+  "escalated_at": "2026-12-16T21:42:34.454Z",
+  "due": "2026-12-16T21:42:36.286Z",
+  "fired_at": "2026-12-16T21:42:36.287Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 gate toolu_01WgtR7wdJbCpdZKWffZ5Daz (tool-confirmation) turn e4fa41a8-655a-4d1a-9b97-1a4d5e835719. opened 2026-12-16T21:42:34.454Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work. exact gate text:\ncd ~/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work && python3 -I - e98e9438-aeb2-444a-8fcf-39d2b5838950.jsonl <<'EOF'\nimport json,sys\nfor ln in open(sys.argv[1]):\n    o=json.loads(ln); ts=o.get('timestamp') or ''\n    if not ('2026-12-16T18:1' <= ts <= '2026-12-16T19:07'): continue\n    t=o.get('type')\n    if t=='assistant':\n        for c in o['message'].get('content',[]):\n            if c.get('type')=='tool_use': print(ts,'TOOL',c['name'],json.dumps(c['input'])[:160])\n            elif c.get('type')=='text': print(ts,'TEXT',c['text'][:200].replace('\\n',' '))\n    elif t=='user':\n        c=o['message']['content']\n        if isinstance(c,list):\n            for x in c:\n                if x.get('type')=='tool_result': print(ts,'RESULT',str(x.get('content'))[:120].replace('\\n',' '))\n        else: print(ts,'USER',c[:150])\n    elif t=='system': print(ts,'SYS',o.get('subtype'),str(o.get('content',''))[:150])\nEOF\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/2c0e4d6f-cf1b-4da2-9e82-750d884f5754 --gate toolu_01WgtR7wdJbCpdZKWffZ5Daz (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
