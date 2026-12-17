@@ -1,0 +1,118 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_01Nd9vAmuRmvsRz1XAkej6mk (tool-confirmation) turn 485eb97c-34a3-4894-81ba-c1ef91d8b586. opened 2026-12-16T22:36:44.119Z (1s ago). why uncovered: command not in envelope: if. exact gate text:
+python3 - <<'EOF'
+p='traceview/tests/test_panel_control.py'; s=open(p).read()
+anchor='''
+
+if __name__ == "__main__":'''
+add='''
+
+# ---------------------------------------------------------------- merge reconcile: the render's route
+
+
+class RenderRouteAlias(Routes):
+    """Merge lane F-TV-14 x F-TV-15: the render posts {gate_id, session, command_hash,
+    class} to skin.GATE_ANSWER_ROUTE; the backend serves it as an alias into the same
+    intake as POST /api/v1/actions {verb: "answer-gate", ...}."""
+
+    def live_doc(self):
+        self.assertEqual(self.req("GET", "/api/v1/control/pending?mode=live&answering=1&ring=1",
+                                  token="tok-fixture")[0], 200)
+        return self.req("GET", "/api/v1/entities")[1]
+
+    def render_body(self, doc):
+        """The render's exact form, read from the served page: route + hidden fields."""
+        page = cli.render_html(doc)
+        forms = re.findall(r'<form method="post" action="([^"]+)" data-gate-answer>(.*?)</form>', page, re.S)
+        self.assertEqual(len(forms), 1)
+        route, inner = forms[0]
+        fields = dict(re.findall(r'<input type="hidden" name="([^"]+)" value="([^"]*)">', inner))
+        return route, fields
+
+    def test_PC31_the_render_route_is_the_backend_route(self):
+        self.assertEqual(P.GATE_ANSWER_ROUTE, skin.GATE_ANSWER_ROUTE)
+        route, fields = self.render_body(self.live_doc())
+        self.assertEqual(route, P.GATE_ANSWER_ROUTE)
+        self.assertEqual(sorted(fields), ["class", "command_hash", "gate_id", "session"])
+
+    def test_PC32_the_render_body_on_the_render_route_is_accepted_into_the_same_intake(self):
+        doc = self.live_doc()
+        route, fields = self.render_body(doc)
+        g = open_gates(doc)[0][fields["gate_id"]]
+        self.assertEqual((fields["session"], fields["command_hash"], fields["class"]),
+                         (SESSION, g["command_hash"], g["class"]))
+        self.assertEqual(self.req("POST", route, fields, ctype="text/plain")[0], 415)  # same JSON-only guard
+        code, resp = self.req("POST", route, fields)
+        self.assertEqual((code, resp["duplicate"]), (202, False))
+        it = resp["intent"]
+        self.assertEqual((it["intent_id"], it["verb"], it["gate_id"], it["session"], it["command_hash"], it["class"]),
+                         ("gate:" + g["gate_id"], P.ANSWER_INTENT, g["gate_id"], SESSION, g["command_hash"],
+                          g["class"]))
+        # One intent per gate id, whichever route it arrives by.
+        body = dict(fields, verb=P.ANSWER_INTENT)
+        code2, resp2 = self.req("POST", P.INTENT_ROUTE, body)
+        self.assertEqual((code2, resp2["duplicate"], resp2["intent"]), (200, True, it))
+        code3, resp3 = self.req("POST", route, fields)
+        self.assertEqual((code3, resp3["duplicate"], resp3["intent"]), (200, True, it))
+        self.assertEqual(self.req("GET", "/api/v1/actions")[1]["actions"], [])  # appended on execution only
+
+    def test_PC33_the_alias_refuses_exactly_what_the_intake_refuses_and_never_rings(self):
+        doc = self.live_doc()
+        _, fields = self.render_body(doc)
+        guest = P.guest_for(self.c)
+        for k, v in (("command_hash", "0" * 64), ("class", G.BRIEF_STEPS), ("gate_id", "toolu_nope"), ("session", "")):
+            bad = dict(fields, **{k: v})
+            want = guest.submit(dict(bad, verb=P.ANSWER_INTENT), doc)
+            self.assertEqual(self.req("POST", P.GATE_ANSWER_ROUTE, bad), want, k)
+        missing = {k: v for k, v in fields.items() if k != "command_hash"}
+        self.assertEqual(self.req("POST", P.GATE_ANSWER_ROUTE, missing)[0], 400)
+        self.assertEqual(self.req("POST", P.GATE_ANSWER_ROUTE, {"verb": P.RING_INTENT, "session": SESSION})[0], 400)
+        self.assertEqual(self.req("POST", P.GATE_ANSWER_ROUTE, [fields])[0], 400)
+        self.assertEqual(self.req("GET", "/api/v1/actions")[1]["actions"], [])
+
+    def test_PC34_an_intent_by_either_route_executes_once_and_logs_the_frozen_record(self):
+        for route in (P.GATE_ANSWER_ROUTE, P.INTENT_ROUTE):
+            with self.subTest(route=route):
+                tmp, c, lane = deployment(self, ["read-only recon"])
+                srv = cli.make_server(c, 0)
+                threading.Thread(target=srv.serve_forever, daemon=True).start()
+                self.addCleanup(srv.server_close)
+                self.addCleanup(srv.shutdown)
+                self.base, self.c = "http://127.0.0.1:%d" % srv.server_address[1], c
+                guest = P.guest_for(c)
+                ex = P.Executor(c, run=lane, http=InProcessGuest(guest))
+                ex.cycle()  # the leg goes live
+                _, fields = self.render_body(self.req("GET", "/api/v1/entities")[1])
+                body = fields if route == P.GATE_ANSWER_ROUTE else dict(fields, verb=P.ANSWER_INTENT)
+                self.assertEqual(self.req("POST", route, body)[0], 202)
+                lane.calls.clear()
+                self.assertEqual(ex.cycle()["delivered"], 1)
+                self.assertEqual(lane.verbs(), ["gates", "answer", "answer"])
+                log = self.req("GET", "/api/v1/actions")[1]["actions"]
+                self.assertEqual(len(log), 1)
+                rec = log[0]
+                self.assertEqual(sorted(rec), sorted(P.RECORD_KEYS))
+                self.assertEqual((rec["gate_id"], rec["session"], rec["command_hash"], rec["class"], rec["actor"]),
+                                 (fields["gate_id"], SESSION, fields["command_hash"], fields["class"], "panel"))
+                self.assertEqual((rec["result"]["verb"], rec["result"]["status"]), (P.ANSWER_INTENT, "answered"))
+                self.assertTrue(P.valid_record(rec))
+                self.assertEqual(self.req("POST", route, body)[1]["intent"]["state"], "done")  # never twice
+                ex.cycle()
+                self.assertEqual(len(P.read_log(ex.log_path)), 1)
+
+    def test_PC35_without_a_control_block_the_render_route_is_405(self):
+        c = dict(self.c)
+        c.pop("control")
+        srv = cli.make_server(c, 0)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        self.addCleanup(srv.server_close)
+        self.addCleanup(srv.shutdown)
+        self.base = "http://127.0.0.1:%d" % srv.server_address[1]
+        self.assertEqual(self.req("POST", P.GATE_ANSWER_ROUTE, {"gate_id": "x"})[0], 405)
+'''
+assert anchor in s
+s=s.replace(anchor, add+anchor,1)
+s=s.replace("from traceview import api, cli, gateclass as G, panelcontrol as P","from traceview import api, cli, gateclass as G, panelcontrol as P, skin")
+open(p,'w').write(s)
+EOF
+python3 -m unittest traceview.tests.test_panel_control 2>&1 | tail -30 || true; cd traceview/tests && python3 -m unittest test_panel_control 2>&1 | tail -30
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01Nd9vAmuRmvsRz1XAkej6mk (keyed ticket)
