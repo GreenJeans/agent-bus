@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 gate toolu_01GWycAiUueARzBdqX3HYxbX (tool-confirmation) turn cf1cd9ae-0726-4449-86f4-39dd90e16b60. opened 2026-12-17T11:46:00.247Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\nR=~/workspace/builds; B=/Users/tylermorita/ahpd-spike/work/b4-coverage/agent-mesh; (cd $R && ls -la; shasum -a 256 *.json) > /tmp/b4-demo/before.txt 2>&1; python3 -I $B/gate-router/bin/gate-router census --registry $R > /tmp/b4-demo/census.json; echo rc=$?; (cd $R && ls -la; shasum -a 256 *.json) > /tmp/b4-demo/after.txt 2>&1; cmp /tmp/b4-demo/before.txt /tmp/b4-demo/after.txt && echo \"REGISTRY UNCHANGED (ls -la + sha256 of every entry identical)\"; python3 -c \"\nimport json;c=json.load(open('/tmp/b4-demo/census.json'));print(c['entries'],c['counts']);print(c['legacy'][:8])\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01GWycAiUueARzBdqX3HYxbX (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-1292740b9768",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T11:46:00.247Z",
+  "due": "2026-12-17T11:46:01.656Z",
+  "fired_at": "2026-12-17T11:46:01.658Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01GWycAiUueARzBdqX3HYxbX",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cf1cd9ae-0726-4449-86f4-39dd90e16b60"
+  },
+  "question": "Answer this uncovered gate? toolu_01GWycAiUueARzBdqX3HYxbX",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/ffa4e217-1690-4387-832c-c6c93ea5ae88 --gate toolu_01GWycAiUueARzBdqX3HYxbX"
+    }
+  ]
+}
