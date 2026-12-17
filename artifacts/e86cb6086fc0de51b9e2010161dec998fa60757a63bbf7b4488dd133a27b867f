@@ -1,0 +1,12 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_01PNuewJBreKAzNvGAAPFof7 (tool-confirmation) turn e88b8428-f2cb-475a-a7ea-686fb9a32f04. opened 2026-12-16T23:22:35.569Z (1s ago). why uncovered: command substitution. exact gate text:
+python3 - <<'EOF'
+p='DONE-MERGE-TV14.md'; s=open(p).read()
+old='''  - `22a7232ac328ddae36c9475f0134cfb2eb811dc1  refs/heads/main` (another lane's merge, not mine)'''
+assert old in s
+s=s.replace(old, old+'''
+  - At the ruling follow-up, `ls-remote` showed main at `a979445202c5c394e8bc4318dd8e7713e61c712b`. Other lanes are still merging, and this lane pushed nothing.''')
+s=s.replace('(≥ `22a7232`)','(≥ `a979445`)')
+open(p,'w').write(s)
+EOF
+grep -n 'a979445' DONE-MERGE-TV14.md | cut -c1-100
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01PNuewJBreKAzNvGAAPFof7 (keyed ticket)
