@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a gate toolu_015EM4gXzF2UrBLHBGtGVLAp (tool-confirmation) turn aa3a25b7-8e8c-404e-a5ee-8cbe0991e026. opened 2026-12-17T06:30:17.261Z (2s ago). why uncovered: forbidden: sed -i. exact gate text:\ncd ~/ahpd-spike/work/queue-impl && sed -i '' -e 's/5a93ab2f\u20266f8b/5a93ab2f\u20260f8b/' -e 's/9cfb22da\u20268f81/9cfb22da\u20267481/' -e 's/634e8c0b\u20261ceb7/634e8c0b\u2026ceb7/' DONE-QIMPL.md && grep -o '`[0-9a-f]\\{8\\}\u2026[0-9a-f]*`' DONE-QIMPL.md && head -1 DONE-QIMPL.md\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a --gate toolu_015EM4gXzF2UrBLHBGtGVLAp (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-eb08c994f680",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T06:30:17.261Z",
+  "due": "2026-12-17T06:30:20.229Z",
+  "fired_at": "2026-12-17T06:30:20.235Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_015EM4gXzF2UrBLHBGtGVLAp",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "aa3a25b7-8e8c-404e-a5ee-8cbe0991e026"
+  },
+  "question": "Answer this uncovered gate? toolu_015EM4gXzF2UrBLHBGtGVLAp",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/77d94790-0e3d-47bd-8ce9-c53e18cc0d2a --gate toolu_015EM4gXzF2UrBLHBGtGVLAp"
+    }
+  ]
+}
