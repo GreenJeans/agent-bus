@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-32a07ee2a7dd",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01CkKLqdEgUibk4gqUQkuLzG",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2c976643-cd82-4d30-b817-7e055127f866"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: node -e",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; node -e '\nconst fs=require(\"fs\");\nfor(const f of [\"obsleg-01\",\"rubric-01\",\"stage-t-run\"]){\nconst ev=fs.readFileSync(f+\".feed.jsonl\",\"utf8\").trim().split(\"\\n\").map(JSON.parse);\nlet prev=null,ooo=[];ev.forEach((e,i)=>{if(e.at){if(prev&&e.at<prev.at)ooo.push([i,e.at,prev.at]);prev=e}});\nconsole.log(f,\"ooo\",JSON.stringify(ooo),\"formats\",[...new Set(ev.map(e=>e.source.format))]);\n}'; grep -n '\"gates\":\\[{' *.jsonl | cut -c1-1500 | head -3; cd ../agent-mesh; grep -rln \"expected \u2264\\|liveness\" tools docs traceview 2>/dev/null| grep -v node_modules|head; ls tools/event-feed/harness/evidence | head",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; node -e '\nconst fs=require(\"fs\");\nfor(const f of [\"obsleg-01\",\"rubric-01\",\"stage-t-run\"]){\nconst ev=fs.readFileSync(f+\".feed.jsonl\",\"utf8\").trim().split(\"\\n\").map(JSON.parse);\nlet prev=null,ooo=[];ev.forEach((e,i)=>{if(e.at){if(prev&&e.at<prev.at)ooo.push([i,e.at,prev.at]);prev=e}});\nconsole.log(f,\"ooo\",JSON.stringify(ooo),\"formats\",[...new Set(ev.map(e=>e.source.format))]);\n}'; grep -n '\"gates\":\\[{' *.jsonl | cut -c1-1500 | head -3; cd ../agent-mesh; grep -rln \"expected \u2264\\|liveness\" tools docs traceview 2>/dev/null| grep -v node_modules|head; ls tools/event-feed/harness/evidence | head",
+  "escalated_at": "2026-12-17T15:24:00.512Z",
+  "due": "2026-12-17T15:24:03.200Z",
+  "fired_at": "2026-12-17T15:24:03.205Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 gate toolu_01CkKLqdEgUibk4gqUQkuLzG (tool-confirmation) turn 2c976643-cd82-4d30-b817-7e055127f866. opened 2026-12-17T15:24:00.512Z (2s ago). why uncovered: forbidden: node -e. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; node -e '\nconst fs=require(\"fs\");\nfor(const f of [\"obsleg-01\",\"rubric-01\",\"stage-t-run\"]){\nconst ev=fs.readFileSync(f+\".feed.jsonl\",\"utf8\").trim().split(\"\\n\").map(JSON.parse);\nlet prev=null,ooo=[];ev.forEach((e,i)=>{if(e.at){if(prev&&e.at<prev.at)ooo.push([i,e.at,prev.at]);prev=e}});\nconsole.log(f,\"ooo\",JSON.stringify(ooo),\"formats\",[...new Set(ev.map(e=>e.source.format))]);\n}'; grep -n '\"gates\":\\[{' *.jsonl | cut -c1-1500 | head -3; cd ../agent-mesh; grep -rln \"expected \u2264\\|liveness\" tools docs traceview 2>/dev/null| grep -v node_modules|head; ls tools/event-feed/harness/evidence | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 --gate toolu_01CkKLqdEgUibk4gqUQkuLzG (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01CkKLqdEgUibk4gqUQkuLzG",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 --gate toolu_01CkKLqdEgUibk4gqUQkuLzG"
+    }
+  ]
+}
