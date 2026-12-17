@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-54319ff59a1c",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01HWR2Q7KWabpcfuZnmXG18K",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "55ab5742-2ffa-4027-bb29-1573ec823d37"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /Library/Application",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "S=~/Library/Application\\ Support/ahp-devtunnel-cli; ls -la \"$S\" | head -30; tail -c 600 \"$S/gate-events.jsonl\"; echo; wc -l \"$S/gate-events.jsonl\" \"$S/attend-actions.jsonl\"; cat ~/ahpd-spike/work/attend-heartbeat.json 2>/dev/null | head -20",
+  "gate_text_truncated": false,
+  "command_shape": "S=~/Library/Application\\ Support/ahp-devtunnel-cli; ls -la \"$S\" | head -30; tail -c 600 \"$S/gate-events.jsonl\"; echo; wc -l \"$S/gate-events.jsonl\" \"$S/attend-actions.jsonl\"; cat ~/ahpd-spike/work/attend-heartbeat.json 2>/dev/null | head -20",
+  "escalated_at": "2026-12-17T10:44:58.550Z",
+  "due": "2026-12-17T10:45:01.068Z",
+  "fired_at": "2026-12-17T10:45:01.070Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924 gate toolu_01HWR2Q7KWabpcfuZnmXG18K (tool-confirmation) turn 55ab5742-2ffa-4027-bb29-1573ec823d37. opened 2026-12-17T10:44:58.550Z (2s ago). why uncovered: path outside workdir: /Library/Application. exact gate text:\nS=~/Library/Application\\ Support/ahp-devtunnel-cli; ls -la \"$S\" | head -30; tail -c 600 \"$S/gate-events.jsonl\"; echo; wc -l \"$S/gate-events.jsonl\" \"$S/attend-actions.jsonl\"; cat ~/ahpd-spike/work/attend-heartbeat.json 2>/dev/null | head -20\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924 --gate toolu_01HWR2Q7KWabpcfuZnmXG18K (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01HWR2Q7KWabpcfuZnmXG18K",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/a2b383ef-de7c-43b9-85dd-9926a90cd924 --gate toolu_01HWR2Q7KWabpcfuZnmXG18K"
+    }
+  ]
+}
