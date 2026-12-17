@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-76fd45500cc5",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01QWEUkWEVCJC3Z5KChymgi6",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "564e4921-32a8-4a73-8cd4-15677d43b0ee"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tv14-panel/repo && python3 -c \"\nfrom traceview import panelcontrol as P; print(P.ANSWER_SHA256); print(P.RING_SHA256)\"; rm ~/ahpd-spike/work/tv14-panel/proof/sessions-probe.json",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tv14-panel/repo && python3 -c \"\nfrom traceview import panelcontrol as P; print(P.ANSWER_SHA256); print(P.RING_SHA256)\"; rm ~/ahpd-spike/work/tv14-panel/proof/sessions-probe.json",
+  "escalated_at": "2026-12-16T20:55:25.739Z",
+  "due": "2026-12-16T20:55:29.482Z",
+  "fired_at": "2026-12-16T20:55:29.484Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c gate toolu_01QWEUkWEVCJC3Z5KChymgi6 (tool-confirmation) turn 564e4921-32a8-4a73-8cd4-15677d43b0ee. opened 2026-12-16T20:55:25.739Z (3s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/work/tv14-panel/repo && python3 -c \"\nfrom traceview import panelcontrol as P; print(P.ANSWER_SHA256); print(P.RING_SHA256)\"; rm ~/ahpd-spike/work/tv14-panel/proof/sessions-probe.json\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/55e45b91-bc51-4f0d-912e-c71ad2c5590c --gate toolu_01QWEUkWEVCJC3Z5KChymgi6 (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
