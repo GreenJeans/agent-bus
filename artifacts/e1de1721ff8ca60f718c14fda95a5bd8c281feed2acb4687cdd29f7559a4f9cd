@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-8e77ad40621e",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "turnId": "f6294024-e2a6-4736-b625-f5f6cdad175f",
+    "gateId": "toolu_0196X9dihbHraJ2Rr2qHho4p",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv24-fix && python3 -I -c \"\nimport json;d=json.load(open('evidence/live-entities-before.json'))\nfor r in d['entities']:\n  if 'kit-foundation-cont' in r['entity'] or r['entity'] in ('d0016-exhibit2','merge-lane-round2','flint') or r['entity'].endswith(('11879c71-698d-4683-8dcc-7c16f5268f3a','8a3aacc4-c4a1-4a11-9324-c1baf422dfc0')):\n    print(json.dumps({k:r.get(k) for k in ('kind','entity','state','state_detail','also','last_motion_at','age_s','window_s','stratum','existence'",
+  "escalated_at": "2026-12-17T01:58:12.318Z",
+  "due": "2026-12-17T01:58:12.318Z",
+  "fired_at": "2026-12-17T01:58:12.451Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_0196X9dihbHraJ2Rr2qHho4p (tool-confirmation) on ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 turn f6294024-e2a6-4736-b625-f5f6cdad175f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-8e77ad40621e --by <hand>. command: cd ~/ahpd-spike/work/tv24-fix && python3 -I -c \"\nimport json;d=json.load(open('evidence/live-entities-before.json'))\nfor r in d['entities']:\n  if 'kit-foundation-cont' in r['entity'] or r['entity'] in",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
