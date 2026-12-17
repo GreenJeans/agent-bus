@@ -1,0 +1,18 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/799c7636-a648-4878-84a0-261f35857237 gate toolu_01YEahPdGpgkRFz69XCS5ii3 (tool-confirmation) turn 6b91f679-fe6e-4576-81e8-1dff0c6712cd. opened 2026-12-16T22:42:45.359Z (3s ago). why uncovered: command not in envelope: for. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/merge-lane-vff/logs; for s in docs server; do grep -E 'ℹ (tests|pass|fail|skipped)' branch-head-$s.log | tr '\n' ' '; echo; done
+python3 - <<'EOF'
+import re
+def names(f):
+    out=[]
+    for l in open(f,encoding='utf-8'):
+        m=re.match(r'^\s*(✔|✖|﹣)\s+(.*?)(?: \([\d.]+m?s\))?(?: # SKIP.*)?$',l.rstrip('\n'))
+        if m: out.append(m.group(2))
+    return out
+for s in ['docs','server']:
+    b,m,g=[names(f'{t}-{s}.log') for t in ('branch-head','main-base','agent-mesh')]
+    B,M,G=set(b),set(m),set(g)
+    print(s,'lines',len(b),len(m),len(g),'unique',len(B),len(M),len(G),'shared',len(B&M),'union',len(B|M),'merged==union',G==(B|M),'lost',len((B|M)-G),'dups',len(g)-len(G))
+    print('  branch-only:',sorted(B-M)[:20])
+    print('  main-only count',len(M-B), sorted(M-B)[:5])
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/799c7636-a648-4878-84a0-261f35857237 --gate toolu_01YEahPdGpgkRFz69XCS5ii3 (keyed ticket)
