@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-8bd260ca832e",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01PG1q78H93fpW6Y1Ti9MGVL",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e88b8428-f2cb-475a-a7ea-686fb9a32f04"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: for",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "git branch --list; E=../evidence; for r in 50d2912 4b58cbd 9d85a45; do git worktree add -q --detach ../wt-$r $r && (cd ../wt-$r && python3 -m unittest discover -s traceview/tests > $E/python-$r.log 2>&1; echo \"$r: $(grep -E '^Ran ' $E/python-$r.log) $(tail -1 $E/python-$r.log)\"; grep '^FAIL:' $E/python-$r.log); git worktree remove --force ../wt-$r; done; git worktree list",
+  "gate_text_truncated": false,
+  "command_shape": "git branch --list; E=../evidence; for r in 50d2912 4b58cbd 9d85a45; do git worktree add -q --detach ../wt-$r $r && (cd ../wt-$r && python3 -m unittest discover -s traceview/tests > $E/python-$r.log 2>&1; echo \"$r: $(grep -E '^Ran ' $E/python-$r.log) $(tail -1 $E/python-$r.log)\"; grep '^FAIL:' $E/python-$r.log); git worktree remove --force ../wt-$r; done; git worktree list",
+  "escalated_at": "2026-12-16T23:15:32.087Z",
+  "due": "2026-12-16T23:15:33.439Z",
+  "fired_at": "2026-12-16T23:15:33.441Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 gate toolu_01PG1q78H93fpW6Y1Ti9MGVL (tool-confirmation) turn e88b8428-f2cb-475a-a7ea-686fb9a32f04. opened 2026-12-16T23:15:32.087Z (1s ago). why uncovered: command not in envelope: for. exact gate text:\ngit branch --list; E=../evidence; for r in 50d2912 4b58cbd 9d85a45; do git worktree add -q --detach ../wt-$r $r && (cd ../wt-$r && python3 -m unittest discover -s traceview/tests > $E/python-$r.log 2>&1; echo \"$r: $(grep -E '^Ran ' $E/python-$r.log) $(tail -1 $E/python-$r.log)\"; grep '^FAIL:' $E/python-$r.log); git worktree remove --force ../wt-$r; done; git worktree list\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/50721bc8-5a05-440f-aeb9-5ab0e6914b01 --gate toolu_01PG1q78H93fpW6Y1Ti9MGVL (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
