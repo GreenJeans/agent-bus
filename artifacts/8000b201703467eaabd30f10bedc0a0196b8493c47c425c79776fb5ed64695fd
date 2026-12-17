@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-196162098591",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "turnId": "f6294024-e2a6-4736-b625-f5f6cdad175f",
+    "gateId": "toolu_01TPK8ULzs1QyaEC5RG47Qdx",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tv24-fix/agent-mesh && python3 -c \"import json;d=json.load(open('traceview/tests/fixtures/soak-state.json'));print({k:(v if not isinstance(v,(dict,list)) else type(v).__name__) for k,v in d.items()})\"",
+  "escalated_at": "2026-12-17T01:59:59.997Z",
+  "due": "2026-12-17T01:59:59.997Z",
+  "fired_at": "2026-12-17T02:00:00.124Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01TPK8ULzs1QyaEC5RG47Qdx (tool-confirmation) on ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 turn f6294024-e2a6-4736-b625-f5f6cdad175f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-196162098591 --by <hand>. command: cd ~/ahpd-spike/work/tv24-fix/agent-mesh && python3 -c \"import json;d=json.load(open('traceview/tests/fixtures/soak-state.json'));print({k:(v if not isinstance(v,(dict,list)) else type(v).__name__) fo",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
