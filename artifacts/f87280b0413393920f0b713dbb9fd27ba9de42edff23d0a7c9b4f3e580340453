@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 gate toolu_0169owPZLgFzUdocaLk8SsbD (tool-confirmation) turn b648c02e-4cfd-49af-8bbd-29239ce57b8b. opened 2026-12-17T07:53:18.152Z (2s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/work/convene-records && ls room-20261216-step3-01 archive; python3 -c \"\nimport json;r=json.load(open('room-20261216-step3-01/convene-record.json'));print(list(r.keys()));print(r['state'],r['convened_at']);print(json.dumps(r['timing']['turns'],indent=0)[:3000]); print(r.get('outcome'))\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_0169owPZLgFzUdocaLk8SsbD (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-3062b40cacca",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T07:53:18.152Z",
+  "due": "2026-12-17T07:53:19.999Z",
+  "fired_at": "2026-12-17T07:53:20.851Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_0169owPZLgFzUdocaLk8SsbD",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b648c02e-4cfd-49af-8bbd-29239ce57b8b"
+  },
+  "question": "Answer this uncovered gate? toolu_0169owPZLgFzUdocaLk8SsbD",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/eaccf9a1-013a-4182-bb14-08459cf0fac0 --gate toolu_0169owPZLgFzUdocaLk8SsbD"
+    }
+  ]
+}
