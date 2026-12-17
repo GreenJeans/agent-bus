@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-ef7ed75050cf",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01TK9mscJZ7s5xgnsemzZYdG",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6b91f679-fe6e-4576-81e8-1dff0c6712cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: for",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-vff/logs; ls -la; for f in *-docs.log *-server.log; do echo \"== $f\"; grep -E '(\u2139|#) (tests|suites|pass|fail|skip|todo|cancelled)' $f | tr '\\n' ' '; echo; done; cat *-tsc.log *-eslint.log | tail",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-vff/logs; ls -la; for f in *-docs.log *-server.log; do echo \"== $f\"; grep -E '(\u2139|#) (tests|suites|pass|fail|skip|todo|cancelled)' $f | tr '\\n' ' '; echo; done; cat *-tsc.log *-eslint.log | tail",
+  "escalated_at": "2026-12-16T22:27:29.833Z",
+  "due": "2026-12-16T22:27:31.707Z",
+  "fired_at": "2026-12-16T22:27:31.713Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/799c7636-a648-4878-84a0-261f35857237",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/799c7636-a648-4878-84a0-261f35857237 gate toolu_01TK9mscJZ7s5xgnsemzZYdG (tool-confirmation) turn 6b91f679-fe6e-4576-81e8-1dff0c6712cd. opened 2026-12-16T22:27:29.833Z (1s ago). why uncovered: command not in envelope: for. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/merge-lane-vff/logs; ls -la; for f in *-docs.log *-server.log; do echo \"== $f\"; grep -E '(\u2139|#) (tests|suites|pass|fail|skip|todo|cancelled)' $f | tr '\\n' ' '; echo; done; cat *-tsc.log *-eslint.log | tail\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/799c7636-a648-4878-84a0-261f35857237 --gate toolu_01TK9mscJZ7s5xgnsemzZYdG (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
