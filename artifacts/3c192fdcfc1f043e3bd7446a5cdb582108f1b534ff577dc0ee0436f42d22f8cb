@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-abf3873f3e64",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/177bed45-ba91-4648-86da-c0730b80e210",
+    "turnId": "f6294024-e2a6-4736-b625-f5f6cdad175f",
+    "gateId": "toolu_01TWB4dXxVZNHXGLKZUjHb12",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work && ls -la traceview-truth-fix/; python3 -c \"\nimport json;d=json.load(open('traceview-truth-fix/snapshot-2026-12-15-2219.json'))\nprint(d.get('generated_at'), [ (s.get('name'), s.get('paths')) for s in d['sources']][:12])\nfor r in d['entities']:\n  if r['entity'] in ('kit-foundation-cont','d0016-exhibit2','merge-lane-round4','merge-lane-round2','flint') or r['state'] in('BLOCKED','DONE-UNCLOSED','CAPPED'):\n    print(r['kind'],r['entity'],r['state'],r['state_detail'],r['sources'",
+  "escalated_at": "2026-12-17T01:50:00.564Z",
+  "due": "2026-12-17T01:50:00.564Z",
+  "fired_at": "2026-12-17T01:50:00.692Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01TWB4dXxVZNHXGLKZUjHb12 (tool-confirmation) on ahp-session:/177bed45-ba91-4648-86da-c0730b80e210 turn f6294024-e2a6-4736-b625-f5f6cdad175f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-abf3873f3e64 --by <hand>. command: cd ~/ahpd-spike/work && ls -la traceview-truth-fix/; python3 -c \"\nimport json;d=json.load(open('traceview-truth-fix/snapshot-2026-12-15-2219.json'))\nprint(d.get('generated_at'), [ (s.get('name'), s.ge",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
