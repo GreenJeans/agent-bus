@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-c10cb8961bf8",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5",
+    "turnId": "bdc82845-9c51-4d67-b0b2-7be546f6549a",
+    "gateId": "toolu_016diRgtJHZhMzmCcgKrLWd2",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git clone -o github git@github.com:GreenJeans/agent-mesh.git agent-mesh 2>&1 | tail -3 && cd agent-mesh && git fetch github '+refs/heads/*:refs/remotes/github/*' --prune 2>&1 | tail -2 && git log -1 --format='%H %cI %s' github/main && git branch -r | wc -l && git branch -r | grep -iE 'lang|park|settle|replay|verify-fanout|soak|panel|killwatch|f13|turn|convene|room' ",
+  "escalated_at": "2026-12-16T23:40:38.277Z",
+  "due": "2026-12-16T23:40:38.277Z",
+  "fired_at": "2026-12-16T23:40:38.400Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_016diRgtJHZhMzmCcgKrLWd2 (tool-confirmation) on ahp-session:/3ee752d9-016c-43a2-8390-1fcb7e7cafa5 turn bdc82845-9c51-4d67-b0b2-7be546f6549a. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-c10cb8961bf8 --by <hand>. command: export GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git clone -o github git@github.com:GreenJeans/agent-mesh.git agent-mesh 2>&1 | tail -3 && c",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
