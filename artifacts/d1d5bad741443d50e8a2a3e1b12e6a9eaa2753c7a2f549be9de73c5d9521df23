@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 gate toolu_01BrpFEGAzVnz5qmRFybw61h (tool-confirmation) turn c611a153-15c5-4d2f-b84e-f17c61b16577. opened 2026-12-16T20:58:14.853Z (2s ago). why uncovered: command not in envelope: Merge. exact gate text:\ngit add tools/traceview-e2e/harness.config.ts traceview/README.md && git diff --cached --name-only --diff-filter=U && git commit -q -F - <<'EOF'\nMerge branch 'build/tv18-library-section' (F-TV-18 Library section)\n\nMerges build/tv18-library-section @ ae07a0b onto main @ c5476d2.\n\nConflicts (both additive, kept both sides):\n- traceview/README.md: module table keeps tv11's AHP read client row and\n  adds tv18's Library row.\n- tools/traceview-e2e/harness.config.ts: header keeps main's TRACE_VIEW_AHP_URL\n  and fixtures/truth.json default, adds TRACE_VIEW_LIBRARY_URL; drops the\n  branch's stale scenarios/truth.json line (main moved that file).\n\nMerge resolution: LIBRARY_SURFACE moves from port 8745 to 8746. main's ahp\nsurface (F-TV-11) already serves on 8745 and Playwright starts both, so the\nunion merge fails with \"8745/healthz is already used\".\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log -1 --format='%H%nparents: %P'; git diff --stat ae07a0b HEAD\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 --gate toolu_01BrpFEGAzVnz5qmRFybw61h (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-501fa1584539",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-16T20:58:14.853Z",
+  "due": "2026-12-16T20:58:17.057Z",
+  "fired_at": "2026-12-16T20:58:17.059Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01BrpFEGAzVnz5qmRFybw61h",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c611a153-15c5-4d2f-b84e-f17c61b16577"
+  },
+  "question": "Answer this uncovered gate? toolu_01BrpFEGAzVnz5qmRFybw61h",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/86e7c549-9e6a-4001-b4b2-4f1fbf3149b8 --gate toolu_01BrpFEGAzVnz5qmRFybw61h"
+    }
+  ]
+}
