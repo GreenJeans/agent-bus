@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-2540c047588b",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871",
+    "turnId": "87554d25-d4ef-4fe8-99fb-065e9ac4b0be",
+    "gateId": "toolu_01VE4SavdhbrUyihb2T8TNrg",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; R=/Users/tylermorita/ahpd-spike/work/merge-lane-tv15/agent-mesh; E=/Users/tylermorita/ahpd-spike/work/merge-lane-tv15/evidence; cd $R/mcp-servers/agent-mesh && (npx tsc -b > $E/tsc.log 2>&1; echo tsc $?) && (npx eslint src > $E/eslint.log 2>&1; echo eslint $?); cd $R/tools/traceview-e2e && (npx -y -p typescript@5 tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext --skipLibCheck --typeRoots $R/mcp-servers/agent-mesh/node_module",
+  "escalated_at": "2026-12-16T22:03:26.789Z",
+  "due": "2026-12-16T22:03:26.789Z",
+  "fired_at": "2026-12-16T22:03:26.829Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01VE4SavdhbrUyihb2T8TNrg (tool-confirmation) on ahp-session:/7eb2fd96-d31c-47cf-85ce-883bcfa17871 turn 87554d25-d4ef-4fe8-99fb-065e9ac4b0be. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-2540c047588b --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; R=/Users/tylermorita/ahpd-spike/work/merge-lane-tv15/agent-mesh; E=/Users/tylermorita/ahpd-spike/work/merge-lane-tv15/evidence; cd $R/mcp-servers/agent-mesh && (np",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
