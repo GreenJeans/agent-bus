@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-b42335775245",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094",
+    "turnId": "0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f",
+    "gateId": "toolu_017E7wFzGUY8y8JUNEnqic9x",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; cat > whoami.mjs <<'EOF'\nimport { connect, out } from './ahp.mjs';\nfor (const who of ['tyler','peer']) { const c = await connect(who, { log: null }); out(who, { principal: c.init._meta?.['ahpd.principal'] ?? Object.keys(c.init._meta ?? {}).filter(k => /princ|user|who/i.test(k)) }); c.close(); }\nprocess.exit(0);\nEOF\nnode whoami.mjs; grep -n \"g1-peer\" ../evidence/daemon-4.out | head -5 | cut -c1-200; sed -n 36,40p ../evidence/daemon-4.",
+  "escalated_at": "2026-12-16T23:23:39.446Z",
+  "due": "2026-12-16T23:23:39.446Z",
+  "fired_at": "2026-12-16T23:23:39.557Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_017E7wFzGUY8y8JUNEnqic9x (tool-confirmation) on ahp-session:/967749a5-5b35-49a1-aaec-1f4fb15af094 turn 0dfb2a5f-2b91-40f5-8e5e-f70d298e2a1f. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-b42335775245 --by <hand>. command: cd ~/ahpd-spike/g1/probe; export PATH=/opt/homebrew/bin:$PATH; cat > whoami.mjs <<'EOF'\nimport { connect, out } from './ahp.mjs';\nfor (const who of ['tyler','peer']) { const c = await connect(who, { l",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
