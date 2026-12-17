@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-be46a83ff31c",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+    "turnId": "2c976643-cd82-4d30-b817-7e055127f866",
+    "gateId": "toolu_01MZxj9mVyW24CKGrJ1VbcdH",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\nimport re\np=\"traceview/feedskin.py\"\ns=open(p).read()\na=s.index(\"def _label(e):\")\nb=s.index(\"def build_feed_doc\")\ns=s[:a]+'''def _label(e):\n    p = e.get(\"payload\") or {}\n    t = p.get(\"turn\")\n    return p.get(\"turn_id\") or p.get(\"wakeId\") or (t.get(\"id\") if isinstance(t, dict) else t)\n\n\n'''+s[b:]\nopen(p,\"w\").write(s)\nEOF\npython3 - <<'EOF'\nfrom traceview import feedskin as f\nfor n in [\"obsleg-01\",\"rubric-01\",\"stage-t-run\"]:\n    ev=f.load_events(\"../inputs/%s.feed.jsonl\"%n)\n    d",
+  "escalated_at": "2026-12-17T15:37:42.850Z",
+  "due": "2026-12-17T15:37:42.850Z",
+  "fired_at": "2026-12-17T15:37:43.039Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01MZxj9mVyW24CKGrJ1VbcdH (tool-confirmation) on ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 turn 2c976643-cd82-4d30-b817-7e055127f866. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-be46a83ff31c --by <hand>. command: python3 - <<'EOF'\nimport re\np=\"traceview/feedskin.py\"\ns=open(p).read()\na=s.index(\"def _label(e):\")\nb=s.index(\"def build_feed_doc\")\ns=s[:a]+'''def _label(e):\n    p = e.get(\"payload\") or {}\n    t = p.ge",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}

@@ -1,0 +1,9 @@
+escalated gate toolu_01MZxj9mVyW24CKGrJ1VbcdH (tool-confirmation) on ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 turn 2c976643-cd82-4d30-b817-7e055127f866. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-be46a83ff31c --by <hand>. command: python3 - <<'EOF'
+import re
+p="traceview/feedskin.py"
+s=open(p).read()
+a=s.index("def _label(e):")
+b=s.index("def build_feed_doc")
+s=s[:a]+'''def _label(e):
+    p = e.get("payload") or {}
+    t = p.ge
