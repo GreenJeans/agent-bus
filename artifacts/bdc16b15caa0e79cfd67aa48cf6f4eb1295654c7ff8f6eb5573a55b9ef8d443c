@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 gate toolu_013UVVVH1y2eCDZE8g3JjMAL (tool-confirmation) turn f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4. opened 2026-12-17T12:01:51.771Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/g0. exact gate text:\ncd ~/ahpd-spike/g0 && cat daemon.pid 2>/dev/null; ps -p $(cat daemon.pid 2>/dev/null || echo 1) -o pid,command 2>/dev/null | tail -1; mkdir -p ~/ahpd-spike/work/b1b-follow/demo && nohup ./run-daemon-g0.sh > ~/ahpd-spike/work/b1b-follow/demo/g0-daemon.out 2>&1 & echo $! > ~/ahpd-spike/work/b1b-follow/demo/g0.pid; sleep 1; for i in 1 2 3 4 5 6 7 8 9 10; do lsof -nP -iTCP:9192 -sTCP:LISTEN >/dev/null && break; sleep 1; done; lsof -nP -iTCP:9192 -sTCP:LISTEN | tail -1; tail -5 ~/ahpd-spike/work/b1b-follow/demo/g0-daemon.out\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 --gate toolu_013UVVVH1y2eCDZE8g3JjMAL (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-b8cbdb625915",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T12:01:51.771Z",
+  "due": "2026-12-17T12:01:53.440Z",
+  "fired_at": "2026-12-17T12:01:53.442Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_013UVVVH1y2eCDZE8g3JjMAL",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f3d428a5-0c2d-43d8-b6b0-6dcb7fe96ee4"
+  },
+  "question": "Answer this uncovered gate? toolu_013UVVVH1y2eCDZE8g3JjMAL",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/7bb83d17-0b32-432a-af0e-4a9f753d69b6 --gate toolu_013UVVVH1y2eCDZE8g3JjMAL"
+    }
+  ]
+}
