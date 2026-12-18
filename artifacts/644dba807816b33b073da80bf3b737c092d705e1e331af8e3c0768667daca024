@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-db5d3a74ecfa",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01MP5DYjonUE9nguK3zw9yo3",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/bce8710b-7efa-4a94-a17e-1539f33e034e",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2ddbb5b3-3001-4045-988d-66461bafb0c3"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "subshell group",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/merge-d0221-main/repo && echo \"$(date '+%F %T') step2 merged clean aa2cb77, no conflicts\" >> ../PROGRESS.md\nexport PATH=/opt/homebrew/bin:$PATH; cd mcp-servers/agent-mesh && ls package.json && grep -n '\"test\\|\"build' package.json; (ls node_modules >/dev/null 2>&1 && echo nm) || (npm ci 2>&1 | tail -3)",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/merge-d0221-main/repo && echo \"$(date '+%F %T') step2 merged clean aa2cb77, no conflicts\" >> ../PROGRESS.md\nexport PATH=/opt/homebrew/bin:$PATH; cd mcp-servers/agent-mesh && ls package.json && grep -n '\"test\\|\"build' package.json; (ls node_modules >/dev/null 2>&1 && echo nm) || (npm ci 2>&1 | tail -3)",
+  "escalated_at": "2026-12-18T05:18:56.091Z",
+  "due": "2026-12-18T05:18:57.916Z",
+  "fired_at": "2026-12-18T05:18:57.916Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/bce8710b-7efa-4a94-a17e-1539f33e034e",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/bce8710b-7efa-4a94-a17e-1539f33e034e gate toolu_01MP5DYjonUE9nguK3zw9yo3 (tool-confirmation) turn 2ddbb5b3-3001-4045-988d-66461bafb0c3. opened 2026-12-18T05:18:56.091Z (1s ago). why uncovered: subshell group. exact gate text:\ncd ~/ahpd-spike/work/merge-d0221-main/repo && echo \"$(date '+%F %T') step2 merged clean aa2cb77, no conflicts\" >> ../PROGRESS.md\nexport PATH=/opt/homebrew/bin:$PATH; cd mcp-servers/agent-mesh && ls package.json && grep -n '\"test\\|\"build' package.json; (ls node_modules >/dev/null 2>&1 && echo nm) || (npm ci 2>&1 | tail -3)\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/bce8710b-7efa-4a94-a17e-1539f33e034e --gate toolu_01MP5DYjonUE9nguK3zw9yo3 (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
