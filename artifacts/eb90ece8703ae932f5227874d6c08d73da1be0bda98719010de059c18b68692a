@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-5a60b1873e7e",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01LAAY5gYNEPEHT5auMGJdmu",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/dbc215a9-7504-4d66-8b6c-f8ea6de7f1c3",
+    "target": "ws://100.68.246.116:9191/",
+    "turnId": "ca029c53-6702-4458-ad78-d83e6ac43e16"
+  },
+  "target": "ws://100.68.246.116:9191/",
+  "why": "no registered workdir for the session (no-registered-workdir)",
+  "classification": "uncovered:no-workdir",
+  "gate_text": "whoami; hostname; crontab -l 2>&1 | head; ls /etc/cron* 2>/dev/null; systemctl list-timers --all 2>/dev/null | head -40; ls /var/lib/ahpd | head -50",
+  "gate_text_truncated": false,
+  "command_shape": "whoami; hostname; crontab -l 2>&1 | head; ls /etc/cron* 2>/dev/null; systemctl list-timers --all 2>/dev/null | head -40; ls /var/lib/ahpd | head -50",
+  "escalated_at": "2026-12-18T22:48:31.497Z",
+  "due": "2026-12-18T22:48:32.991Z",
+  "fired_at": "2026-12-18T22:48:32.993Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/dbc215a9-7504-4d66-8b6c-f8ea6de7f1c3",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/dbc215a9-7504-4d66-8b6c-f8ea6de7f1c3 gate toolu_01LAAY5gYNEPEHT5auMGJdmu (tool-confirmation) turn ca029c53-6702-4458-ad78-d83e6ac43e16. opened 2026-12-18T22:48:31.497Z (1s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:\nwhoami; hostname; crontab -l 2>&1 | head; ls /etc/cron* 2>/dev/null; systemctl list-timers --all 2>/dev/null | head -40; ls /var/lib/ahpd | head -50\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/dbc215a9-7504-4d66-8b6c-f8ea6de7f1c3 --gate toolu_01LAAY5gYNEPEHT5auMGJdmu (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01LAAY5gYNEPEHT5auMGJdmu",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/dbc215a9-7504-4d66-8b6c-f8ea6de7f1c3"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/dbc215a9-7504-4d66-8b6c-f8ea6de7f1c3 --gate toolu_01LAAY5gYNEPEHT5auMGJdmu"
+    }
+  ]
+}
