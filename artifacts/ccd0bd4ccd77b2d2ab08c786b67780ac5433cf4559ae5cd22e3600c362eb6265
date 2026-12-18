@@ -1,0 +1,13 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 gate toolu_01QekzYxaCkaBTRUtW9bjDLy (tool-confirmation) turn bc4553b2-4d31-41bf-a989-b0d5a38265ef. opened 2026-12-17T18:49:28.204Z (2s ago). why uncovered: command not in envelope: const. exact gate text:
+export PATH=/opt/homebrew/bin:$PATH && python3 - <<'EOF'
+p='tests/planner-pass-s15.test.mjs'
+s=open(p).read()
+s=s.replace("""  const role = e.refusals.find((r) => r.axis === 'seating.odd');
+  assert.equal(role.value, 'oracle');""","""  assert.equal(e.refusals.find((r) => r.axis === 'seating.odd').value, 'odd', 'a seated participant whose descriptor did not load is named');
+  const role = refusals(() => planRoom(inputs(D, { seating: { chair: 'oracel', verifier: 'verifier', compiler: 'compile' } }))).refusals.find((r) => r.axis === 'seating.chair');
+  assertContract(role);
+  assert.deepEqual([role.value, role.nearest], ['oracel', undefined]);""")
+open(p,'w').write(s)
+EOF
+node --test tests/planner-pass-s15.test.mjs 2>&1 | grep -E "^✖|^ℹ (pass|fail)|Error"
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 --gate toolu_01QekzYxaCkaBTRUtW9bjDLy (keyed ticket)
