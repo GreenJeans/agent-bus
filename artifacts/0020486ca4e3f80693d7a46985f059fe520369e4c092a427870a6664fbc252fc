@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-556fcb306853",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01SFPCHURYFoiuGRgaKYSDQp",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/b8111866-b5b4-4762-b97e-2f5c36989efe",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e950ab59-1df1-482e-af31-dc9cc6fedfb5"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: curl",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/meta-adapter; cat KICKOFF.txt session.txt spec.json; mkdir -p scratch && curl -fsSL https://dev.meta.ai/install.sh -o scratch/install.sh; wc -c scratch/install.sh; cat scratch/install.sh",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/meta-adapter; cat KICKOFF.txt session.txt spec.json; mkdir -p scratch && curl -fsSL https://dev.meta.ai/install.sh -o scratch/install.sh; wc -c scratch/install.sh; cat scratch/install.sh",
+  "escalated_at": "2026-12-18T03:17:58.563Z",
+  "due": "2026-12-18T03:18:00.713Z",
+  "fired_at": "2026-12-18T03:18:00.715Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/b8111866-b5b4-4762-b97e-2f5c36989efe",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/b8111866-b5b4-4762-b97e-2f5c36989efe gate toolu_01SFPCHURYFoiuGRgaKYSDQp (tool-confirmation) turn e950ab59-1df1-482e-af31-dc9cc6fedfb5. opened 2026-12-18T03:17:58.563Z (2s ago). why uncovered: forbidden: curl. exact gate text:\ncd ~/ahpd-spike/work/meta-adapter; cat KICKOFF.txt session.txt spec.json; mkdir -p scratch && curl -fsSL https://dev.meta.ai/install.sh -o scratch/install.sh; wc -c scratch/install.sh; cat scratch/install.sh\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b8111866-b5b4-4762-b97e-2f5c36989efe --gate toolu_01SFPCHURYFoiuGRgaKYSDQp (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
