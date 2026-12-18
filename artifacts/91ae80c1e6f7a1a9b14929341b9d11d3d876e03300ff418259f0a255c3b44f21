@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-2f442ed824a0",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01PGJEDHoRWjA9jBwFZEkMrk",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/fbfa545e-a3d1-448d-a535-b334ad5bebde",
+    "target": "ws://100.68.246.116:9191/",
+    "turnId": "0ac57b0a-177c-4f49-9874-1ac20111b14f"
+  },
+  "target": "ws://100.68.246.116:9191/",
+  "why": "no registered workdir for the session (no-registered-workdir)",
+  "classification": "uncovered:no-workdir",
+  "gate_text": "cd /var/lib/ahpd/work/r26-f14; sha256sum compile.md; sed -n 105,130p compile.md; cd /var/lib/ahpd/repos/agent-mesh; git status -sb | head; git log --oneline | head -5; ls; git config user.name; git config user.email; git remote -v",
+  "gate_text_truncated": false,
+  "command_shape": "cd /var/lib/ahpd/work/r26-f14; sha256sum compile.md; sed -n 105,130p compile.md; cd /var/lib/ahpd/repos/agent-mesh; git status -sb | head; git log --oneline | head -5; ls; git config user.name; git config user.email; git remote -v",
+  "escalated_at": "2026-12-18T19:48:52.159Z",
+  "due": "2026-12-18T19:49:01.555Z",
+  "fired_at": "2026-12-18T19:49:01.561Z",
+  "age_s": 9,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/fbfa545e-a3d1-448d-a535-b334ad5bebde",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/fbfa545e-a3d1-448d-a535-b334ad5bebde gate toolu_01PGJEDHoRWjA9jBwFZEkMrk (tool-confirmation) turn 0ac57b0a-177c-4f49-9874-1ac20111b14f. opened 2026-12-18T19:48:52.159Z (9s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:\ncd /var/lib/ahpd/work/r26-f14; sha256sum compile.md; sed -n 105,130p compile.md; cd /var/lib/ahpd/repos/agent-mesh; git status -sb | head; git log --oneline | head -5; ls; git config user.name; git config user.email; git remote -v\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/fbfa545e-a3d1-448d-a535-b334ad5bebde --gate toolu_01PGJEDHoRWjA9jBwFZEkMrk (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
