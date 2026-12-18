@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-f1a8e4dc1767",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01NNiFdVqW1DqyWriRtSHZQH",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /Users/tylermorita/repos/cb-seats-live-convenings",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'\np=\"tests/test_convenings_collector.py\"\ns=open(p).read()\ni=s.index(\"class Env:\"); j=s.index(\"# ------------------------------------------------------------- the collector\")\ns=s[:i]+s[j:]\nopen(p,\"w\").write(s)\np=\"tests/test_seats_live_convenings.py\"\ns=open(p).read()\nimport re\nfor name in (\"copy\",):\n    uses=len(re.findall(r\"\\b%s\\.\" % name, s))\n    print(name, \"uses\", uses)\n    if uses==0: s=s.replace(\"import %s\\n\" % name,\"\",1)\nopen(p,\"w\").write(s)\nfor p in (\"tests/test_convenings_collector.py\",\"tests/test_seats_live_convenings.py\"):\n    s=open(p).read()\n    for mod in (\"copy\",\"datetime\",\"importlib\",\"json\",\"os\",\"re\",\"sys\",\"tempfile\",\"mock\",\"pa\",\"wr\",\"C\",\"cc\",\"board\"):\n        n=len(re.findall(r\"\\b%s\\b\" % mod, s))\n        if n<=1: print(p, mod, n)\nEOF\npython3 -m unittest tests.test_convenings_collector tests.test_seats_live_convenings 2>&1 | tail -2",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'\np=\"tests/test_convenings_collector.py\"\ns=open(p).read()\ni=s.index(\"class Env:\"); j=s.index(\"# ------------------------------------------------------------- the collector\")\ns=s[:i]+s[j:]\nopen(p,\"w\").write(s)\np=\"tests/test_seats_live_convenings.py\"\ns=open(p).read()\nimport re\nfor name in (\"copy\",):\n    uses=len(re.findall(r\"\\b%s\\.\" % name, s))\n    print(name, \"uses\", uses)\n    if uses==0: s=s.replace(\"import %s\\n\" % name,\"\",1)\nopen(p,\"w\").write(s)\nfor p in (\"tests/test_convenings_collector.py\",\"tests/test_seats_live_convenings.py\"):\n    s=open(p).read()\n    for mod in (\"copy\",\"datetime\",\"importlib\",\"json\",\"os\",\"re\",\"sys\",\"tempfile\",\"mock\",\"pa\",\"wr\",\"C\",\"cc\",\"board\"):\n        n=len(re.findall(r\"\\b%s\\b\" % mod, s))\n        if n<=1: print(p, mod, n)\nEOF\npython3 -m unittest tests.test_convenings_collector tests.test_seats_live_convenings 2>&1 | tail -2",
+  "escalated_at": "2026-12-17T18:04:16.366Z",
+  "due": "2026-12-17T18:04:19.811Z",
+  "fired_at": "2026-12-17T18:04:19.812Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01NNiFdVqW1DqyWriRtSHZQH (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T18:04:16.366Z (3s ago). why uncovered: path outside workdir: /Users/tylermorita/repos/cb-seats-live-convenings. exact gate text:\ncd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'\np=\"tests/test_convenings_collector.py\"\ns=open(p).read()\ni=s.index(\"class Env:\"); j=s.index(\"# ------------------------------------------------------------- the collector\")\ns=s[:i]+s[j:]\nopen(p,\"w\").write(s)\np=\"tests/test_seats_live_convenings.py\"\ns=open(p).read()\nimport re\nfor name in (\"copy\",):\n    uses=len(re.findall(r\"\\b%s\\.\" % name, s))\n    print(name, \"uses\", uses)\n    if uses==0: s=s.replace(\"import %s\\n\" % name,\"\",1)\nopen(p,\"w\").write(s)\nfor p in (\"tests/test_convenings_collector.py\",\"tests/test_seats_live_convenings.py\"):\n    s=open(p).read()\n    for mod in (\"copy\",\"datetime\",\"importlib\",\"json\",\"os\",\"re\",\"sys\",\"tempfile\",\"mock\",\"pa\",\"wr\",\"C\",\"cc\",\"board\"):\n        n=len(re.findall(r\"\\b%s\\b\" % mod, s))\n        if n<=1: print(p, mod, n)\nEOF\npython3 -m unittest tests.test_convenings_collector tests.test_seats_live_convenings 2>&1 | tail -2\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01NNiFdVqW1DqyWriRtSHZQH (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
