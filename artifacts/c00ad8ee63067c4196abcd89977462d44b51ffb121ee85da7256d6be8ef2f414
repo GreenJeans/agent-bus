@@ -1,0 +1,7 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/15e7e4dd-329d-4664-940b-6a968bb45e60 gate toolu_016b3KHdyoNLhMYk6NC1tWSC (tool-confirmation) turn 3dc10199-7ae5-4db4-bc94-2a427732cee4. opened 2026-12-18T05:11:19.846Z (4s ago). why uncovered: executor: TICKET-FAIL toolu_016b3KHdyoNLhMYk6NC1tWSC
+{
+  "error": "not-allowlisted",
+  "message": "session not in .write-sessions allowlist: ahp-session:/15e7e4dd-329d-4664-940b-6a968bb45e60"
+}. exact gate text:
+cd ~/ahpd-spike/work/meta-adapter && cat tools/register.mjs; cat tools/acp_probe.py | head -60; export PATH=/opt/homebrew/bin:$PATH; date; node tools/register.mjs 2>&1 | tail -20
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/15e7e4dd-329d-4664-940b-6a968bb45e60 --gate toolu_016b3KHdyoNLhMYk6NC1tWSC (keyed ticket)

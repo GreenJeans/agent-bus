@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-c541de215de2",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_016b3KHdyoNLhMYk6NC1tWSC",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/15e7e4dd-329d-4664-940b-6a968bb45e60",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "3dc10199-7ae5-4db4-bc94-2a427732cee4"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "executor: TICKET-FAIL toolu_016b3KHdyoNLhMYk6NC1tWSC\n{\n  \"error\": \"not-allowlisted\",\n  \"message\": \"session not in .write-sessions allowlist: ahp-session:/15e7e4dd-329d-4664-940b-6a968bb45e60\"\n}",
+  "classification": "uncovered:answer-failed",
+  "gate_text": "cd ~/ahpd-spike/work/meta-adapter && cat tools/register.mjs; cat tools/acp_probe.py | head -60; export PATH=/opt/homebrew/bin:$PATH; date; node tools/register.mjs 2>&1 | tail -20",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/meta-adapter && cat tools/register.mjs; cat tools/acp_probe.py | head -60; export PATH=/opt/homebrew/bin:$PATH; date; node tools/register.mjs 2>&1 | tail -20",
+  "escalated_at": "2026-12-18T05:11:19.846Z",
+  "due": "2026-12-18T05:11:24.208Z",
+  "fired_at": "2026-12-18T05:11:24.209Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/15e7e4dd-329d-4664-940b-6a968bb45e60",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/15e7e4dd-329d-4664-940b-6a968bb45e60 gate toolu_016b3KHdyoNLhMYk6NC1tWSC (tool-confirmation) turn 3dc10199-7ae5-4db4-bc94-2a427732cee4. opened 2026-12-18T05:11:19.846Z (4s ago). why uncovered: executor: TICKET-FAIL toolu_016b3KHdyoNLhMYk6NC1tWSC\n{\n  \"error\": \"not-allowlisted\",\n  \"message\": \"session not in .write-sessions allowlist: ahp-session:/15e7e4dd-329d-4664-940b-6a968bb45e60\"\n}. exact gate text:\ncd ~/ahpd-spike/work/meta-adapter && cat tools/register.mjs; cat tools/acp_probe.py | head -60; export PATH=/opt/homebrew/bin:$PATH; date; node tools/register.mjs 2>&1 | tail -20\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/15e7e4dd-329d-4664-940b-6a968bb45e60 --gate toolu_016b3KHdyoNLhMYk6NC1tWSC (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
