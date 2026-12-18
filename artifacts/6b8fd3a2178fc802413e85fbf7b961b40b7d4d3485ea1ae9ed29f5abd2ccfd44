@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-2e219dbce2f8",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d",
+    "gateId": "toolu_019pusyDcwZiCGDkP2iCbgGc",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git add traceview/sitting.py && git -c user.name=\"$(git log -1 --format=%an fdb539b)\" -c user.email=\"$(git log -1 --format=%ae fdb539b)\" commit -q -F - <<'EOF'\nF-TV-28: bind owed/tripwire to the F-TV-26 confirmed fields\n\nSpec-less rooms that declared a count at instantiate owe budget.turns beyond\ntheir non-opening dispatched rows (declared-turn-<n>, as room-tripwire names\nthem). The tripwire line renders the fired detail (idle_s, last motion, owed,\nbudget_deadline, past_deadline) or the re-arm's",
+  "escalated_at": "2026-12-17T22:31:29.606Z",
+  "due": "2026-12-17T22:31:29.606Z",
+  "fired_at": "2026-12-17T22:31:29.896Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_019pusyDcwZiCGDkP2iCbgGc (tool-confirmation) on ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-2e219dbce2f8 --by <hand>. command: git add traceview/sitting.py && git -c user.name=\"$(git log -1 --format=%an fdb539b)\" -c user.email=\"$(git log -1 --format=%ae fdb539b)\" commit -q -F - <<'EOF'\nF-TV-28: bind owed/tripwire to the F-TV-",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
