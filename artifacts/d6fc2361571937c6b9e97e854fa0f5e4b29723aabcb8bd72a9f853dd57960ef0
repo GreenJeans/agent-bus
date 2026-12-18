@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-1c5289eba873",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/f93dc1f3-0fc5-40ff-b567-5179026d1dd4",
+    "turnId": "219983b1-2bf5-4200-8b68-0307ef03e716",
+    "gateId": "toolu_01CJkRXSBtankFrG8vFsTvZR",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/workspace/gate-router; grep -A12 ProgramArguments ~/Library/LaunchAgents/com.greenjeans.gate-answer-leg.plist; sed -n 30,70p gate_classes.py; sed -n 740,860p gate_classes.py; sed -n 910,930p gate_classes.py; diff gate_classes.py ~/workspace/pve2-gate-leg/bin/gate_classes.py | head -5",
+  "escalated_at": "2026-12-18T13:54:52.598Z",
+  "due": "2026-12-18T13:59:52.598Z",
+  "fired_at": "2026-12-18T13:59:52.599Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01CJkRXSBtankFrG8vFsTvZR (tool-confirmation) on ahp-session:/f93dc1f3-0fc5-40ff-b567-5179026d1dd4 turn 219983b1-2bf5-4200-8b68-0307ef03e716. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-1c5289eba873 --by <hand>. command: cd ~/workspace/gate-router; grep -A12 ProgramArguments ~/Library/LaunchAgents/com.greenjeans.gate-answer-leg.plist; sed -n 30,70p gate_classes.py; sed -n 740,860p gate_classes.py; sed -n 910,930p gate",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
