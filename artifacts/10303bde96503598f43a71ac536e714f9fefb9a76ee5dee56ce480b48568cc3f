@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-ef2959bf380c",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/82664570-3eba-464c-83ca-a72fe97d6a5f",
+    "turnId": "a96719d6-8f71-4885-838f-3d7799a41cce",
+    "gateId": "toolu_01Y1DV144nowxfK63LbGeEVj",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "mkdir -p /tmp/b2check && cat > /tmp/b2check/check.py <<'EOF'\nimport json,sys\nd=json.load(open(sys.argv[1]))\nreq=[\"store_id\",\"name\",\"location\",\"format\",\"id_scheme\",\"domain\",\"authority\",\"single_writer\",\"projection_targets\",\"retention\",\"born\",\"status\"]\ngapids=set()\nfor k,v in d[\"gaps\"].items():\n    for g in v:\n        if \"gap_id\" in g: gapids.add(g[\"gap_id\"])\nids=[s[\"store_id\"] for s in d[\"stores\"]]\nassert len(ids)==len(set(ids)),\"dup ids\"\ntot=0\nfor s in d[\"stores\"]:\n    for f in req: assert f in s",
+  "escalated_at": "2026-12-18T17:53:57.226Z",
+  "due": "2026-12-18T17:53:57.226Z",
+  "fired_at": "2026-12-18T17:53:57.435Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Y1DV144nowxfK63LbGeEVj (tool-confirmation) on ahp-session:/82664570-3eba-464c-83ca-a72fe97d6a5f turn a96719d6-8f71-4885-838f-3d7799a41cce. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-ef2959bf380c --by <hand>. command: mkdir -p /tmp/b2check && cat > /tmp/b2check/check.py <<'EOF'\nimport json,sys\nd=json.load(open(sys.argv[1]))\nreq=[\"store_id\",\"name\",\"location\",\"format\",\"id_scheme\",\"domain\",\"authority\",\"single_writer\",",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
