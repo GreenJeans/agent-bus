@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-ebf3bbf58f88",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/cb08c746-2994-41b1-9544-29e2c88daaf0",
+    "turnId": "8487ee22-76a9-49e1-a6e8-4091288bc370",
+    "gateId": "toolu_017srDSMoZNNZsSUXBiX3Pti",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "mkdir -p /Users/tylermorita/ahpd-spike/work/shape-package/render && cd /Users/tylermorita/ahpd-spike/work/shape-package/render\ncat > row-a.json <<'EOF'\n{\n  \"rowId\": \"specialist-verifier-spike\",\n  \"tools\": [\"Read\", \"Glob\", \"Grep\", \"Write\", \"Bash\"],\n  \"mcpServers\": [],\n  \"mcpStub\": { \"name\": \"stub-notes\", \"command\": \"node\", \"args\": [\"stub-notes-server.mjs\"], \"confinement\": { \"enabled\": false, \"reason\": \"spike stub, rendered for inspection only\", \"network\": \"none\", \"fsWrite\": [\"${WORKSPACE}\"], \"all",
+  "escalated_at": "2026-12-17T22:55:21.386Z",
+  "due": "2026-12-17T23:00:21.386Z",
+  "fired_at": "2026-12-17T23:00:21.388Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_017srDSMoZNNZsSUXBiX3Pti (tool-confirmation) on ahp-session:/cb08c746-2994-41b1-9544-29e2c88daaf0 turn 8487ee22-76a9-49e1-a6e8-4091288bc370. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-ebf3bbf58f88 --by <hand>. command: mkdir -p /Users/tylermorita/ahpd-spike/work/shape-package/render && cd /Users/tylermorita/ahpd-spike/work/shape-package/render\ncat > row-a.json <<'EOF'\n{\n  \"rowId\": \"specialist-verifier-spike\",\n  \"too",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
