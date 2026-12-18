@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-ada3a864be29",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/faadc26d-42bc-4c02-8fab-3ff325ce5af2",
+    "turnId": "946c4da1-1a0e-49b4-a409-89c3c5f9c946",
+    "gateId": "toolu_01Fhk8NknxSra2UR735qY2Zr",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\nimport re\np='src/curate.py'; s=open(p).read()\ns=s.replace('''            if hit and sel[\"source\"] == \"memory_md\":\n                owned_lines.append(sha256_text(raw))\n''','')\ns=s.replace('''                hit = True\n''','''                hit = True\n                if sel[\"source\"] == \"memory_md\":\n                    owned_lines.append(sha256_text(txt))\n''')\ns=s.replace('\"owned_memory_md_line_sha256\"','\"owned_memory_md_sentence_sha256\"')\nopen(p,'w').write(s)\np='src/extract.py'",
+  "escalated_at": "2026-12-18T15:38:11.255Z",
+  "due": "2026-12-18T15:38:11.255Z",
+  "fired_at": "2026-12-18T15:38:11.689Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Fhk8NknxSra2UR735qY2Zr (tool-confirmation) on ahp-session:/faadc26d-42bc-4c02-8fab-3ff325ce5af2 turn 946c4da1-1a0e-49b4-a409-89c3c5f9c946. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-ada3a864be29 --by <hand>. command: python3 - <<'EOF'\nimport re\np='src/curate.py'; s=open(p).read()\ns=s.replace('''            if hit and sel[\"source\"] == \"memory_md\":\n                owned_lines.append(sha256_text(raw))\n''','')\ns=s.rep",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
