@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/a0afbe1c-b589-4329-9717-1fdec38b5052",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/a0afbe1c-b589-4329-9717-1fdec38b5052 gate toolu_01QXvd38z5mVLWtq4ahX5kiA (tool-confirmation) turn 4f5cd339-79da-4f98-9050-da30c094c122. opened 2026-12-18T14:08:25.086Z (1s ago). why uncovered: path outside workdir: ~/repos/hostline-fleet-v1-wt. exact gate text:\ncd ~/repos/hostline-fleet-v1-wt && git checkout -b build/r35-step1 2>&1 | tail -1; cat core-ahp/src/main/kotlin/dev/ahpclient/state/NeedsYouTriage.kt core-ahp/src/main/kotlin/dev/ahpclient/state/NeedsYou.kt; sed -n 130,320p app/src/commonUi/kotlin/dev/ahpclient/ui/SessionsDrawer.kt\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/a0afbe1c-b589-4329-9717-1fdec38b5052 --gate toolu_01QXvd38z5mVLWtq4ahX5kiA (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-604071bcc14f",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-18T14:08:25.086Z",
+  "due": "2026-12-18T14:08:26.520Z",
+  "fired_at": "2026-12-18T14:08:26.527Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01QXvd38z5mVLWtq4ahX5kiA",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/a0afbe1c-b589-4329-9717-1fdec38b5052",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "4f5cd339-79da-4f98-9050-da30c094c122"
+  },
+  "question": "Answer this uncovered gate? toolu_01QXvd38z5mVLWtq4ahX5kiA",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/a0afbe1c-b589-4329-9717-1fdec38b5052"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/a0afbe1c-b589-4329-9717-1fdec38b5052 --gate toolu_01QXvd38z5mVLWtq4ahX5kiA"
+    }
+  ]
+}
