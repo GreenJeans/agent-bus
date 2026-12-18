@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/bce8710b-7efa-4a94-a17e-1539f33e034e",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/bce8710b-7efa-4a94-a17e-1539f33e034e gate toolu_01VEN9CEZ9j4yAq4RSxugv4r (tool-confirmation) turn turn-1797572618173. opened 2026-12-18T05:45:22.468Z (4s ago). why uncovered: the loop's classifier refuses a tier-1 shape the leg's class set covers (command not in envelope: COMPLETE): the narrower reading wins until reconciled. exact gate text:\ncd ~/ahpd-spike/work/merge-d0221-main && echo \"$(date '+%F %T') step4 pushed main aa2cb77, ls-remote verified\" >> PROGRESS.md\ncat > DONE-MERGE-D0221-MAIN.md <<'EOF'\nCOMPLETE\n\n- Merged head (origin/main): aa2cb77302022976dcaea593367e41c0f4448cd1 (--no-ff merge of origin/build/d0221-merge-up e4956d3 into main b84ca41). Clean merge, no conflicts.\n- Identity: Tyler Morita <1087709+GreenJeans@users.noreply.github.com>\n- tsc -b: clean\n- Targeted (mcp-loadout, seat-host, room-advance-keyed, room-instantiator, seat-confine, home-root-guard): 78 tests, 78 pass, 0 fail\n- Full node suite (--test-concurrency=1): 2630 tests, 2627 pass, 0 fail, 0 cancelled, 3 skipped (meets baseline)\n- Push: b84ca41..aa2cb77 main -> main (deploy key accepted)\n- ls-remote: aa2cb77302022976dcaea593367e41c0f4448cd1\trefs/heads/main\n- Not re-run: live g0 proof (not in scope). No other branches touched.\nEOF\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/bce8710b-7efa-4a94-a17e-1539f33e034e --gate toolu_01VEN9CEZ9j4yAq4RSxugv4r (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-bdb25d49b3b0",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-18T05:45:22.468Z",
+  "due": "2026-12-18T05:45:26.706Z",
+  "fired_at": "2026-12-18T05:45:26.707Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01VEN9CEZ9j4yAq4RSxugv4r",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/bce8710b-7efa-4a94-a17e-1539f33e034e",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "turn-1797572618173"
+  },
+  "question": "Answer this uncovered gate? toolu_01VEN9CEZ9j4yAq4RSxugv4r",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/bce8710b-7efa-4a94-a17e-1539f33e034e"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/bce8710b-7efa-4a94-a17e-1539f33e034e --gate toolu_01VEN9CEZ9j4yAq4RSxugv4r"
+    }
+  ]
+}
