@@ -1,0 +1,51 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "dm-1f7508da45de",
+  "exception_type": "driver_mode_alarm",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": null,
+    "turnId": null,
+    "gateId": null,
+    "kind": null
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "ping failed: ping timed out after 5000ms",
+  "classification": "driver_mode_alarm",
+  "driver": {
+    "mode": "fallback",
+    "previous": "follow",
+    "alarm": "DRIVER-MODE-FALLBACK",
+    "reason": "ping failed: ping timed out after 5000ms"
+  },
+  "escalated_at": "2026-12-18T17:15:48.369Z",
+  "due": "2026-12-18T17:15:48.369Z",
+  "fired_at": "2026-12-18T17:15:49.244Z",
+  "age_s": 0,
+  "ack": null,
+  "title": "Driver-mode FALLBACK: ws://127.0.0.1:9191/",
+  "text": "DRIVER-MODE FALLBACK - attend lost its follow stream and is polling (slower gate pickup) until it recovers. target ws://127.0.0.1:9191/, follow -> fallback, alarm DRIVER-MODE-FALLBACK, reason: ping failed: ping timed out after 5000ms. raised 2026-12-18T17:15:48.369Z (0s ago).",
+  "surface": "MAIN CHAT",
+  "question": "attend is in FALLBACK (polling). Acknowledge?",
+  "options": [
+    {
+      "label": "Check attend / the host stream",
+      "do": "tail attend log; heartbeat driverAlarm"
+    }
+  ]
+}
