@@ -1,0 +1,124 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_01Hat2p3mMmJttYyDXkCxhfz (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T20:21:55.356Z (1s ago). why uncovered: command substitution: empty. exact gate text:
+python3 - <<'EOF'
+p='skin.py'; s=open(p).read()
+
+a=s.index("def gate_census(rows, ctx):")
+b=s.index("def leg_claim(claim):")
+new='''def gate_census(rows, ctx):
+    """Every open gate in the live stratum, once: ``[(row, gate|None)]``.
+
+    ``None`` is a WAITING-GATE row with no structured gate (the answerer and
+    the command are not on record). This is the ONE derivation the header
+    claim, the panel-actions line and the counts read: a claim about gates is
+    computed from the same rows the page draws."""
+    out = []
+    for r in rows:
+        if r["state"] in HISTORY_STATES:
+            continue
+        gates = [g for p in (r.get("ahp") or {}).get("sessions") or [] for g in p.get("open_gates") or []]
+        for g in gates:
+            out.append((r, g))
+        if not gates and r["state"] == "WAITING-GATE":
+            out.append((r, None))
+    return out
+
+
+def gate_claim(rows, ctx):
+    """The page's claim about gates, COMPUTED from ``gate_census`` + ``gate_phase`` +
+    ``gate_slot_state`` -- the very derivations the rows draw (F-TV-31 items 2 and 4;
+    OQ-4: one derivation per claim, so a chip and its rows cannot disagree).
+
+    ``total``      gates still waiting on a person (open, failed, outcome unknown, no record)
+    ``answerable`` of those, the ones a control is offered on (A, or F = retry)
+    ``sending`` / ``answered``  gates the panel has acted on that still await the session
+    ``rows``       WAITING-GATE rows that still need a person (what the state chip counts)"""
+    census = gate_census(rows, ctx)
+    c = {"total": 0, "answerable": 0, "sending": 0, "answered": 0, "capable": ctx["capable"], "rows": 0,
+         "waiting_entities": set()}
+    for r, g in census:
+        phase = gate_phase(g, ctx)[0]
+        if phase == "sending":
+            c["sending"] += 1
+        elif phase == "answered":
+            c["answered"] += 1
+        else:
+            c["total"] += 1
+            c["waiting_entities"].add(r["entity"])
+            if g is not None and gate_slot_state(g, r, ctx, row_gate_tier(r))[0] in ("A", "F"):
+                c["answerable"] += 1
+    c["rows"] = sum(1 for r in rows if r["state"] == "WAITING-GATE" and r["entity"] in c["waiting_entities"])
+    del c["waiting_entities"]
+    return c
+
+
+def header_claim(claim):
+    """The header's capability sentence, derived from ``gate_claim``. While no
+    gate is answerable here the interim wording (F-TV-31) stands: it is the
+    honest sentence, and it is the one this derivation produces at zero."""
+    flight = []
+    if claim["sending"]:
+        flight.append("%d sending" % claim["sending"])
+    if claim["answered"]:
+        flight.append("%d answered, awaiting the session" % claim["answered"])
+    tail = (" (%s)" % ", ".join(flight)) if flight else ""
+    if claim["answerable"] == 0:
+        return "read-only \\u2014 gates cannot be answered from this page (F-TV-31)" + tail
+    return "read-only except gate answers: %d of %d open gate%s answerable here%s" % (
+        claim["answerable"], claim["total"], "" if claim["total"] == 1 else "s", tail)
+
+
+'''
+s=s[:a]+new+s[b:]
+
+# chips override
+old='''def _chips(rows, states, label):
+    counts = {}
+    for r in rows:
+        counts[r["state"]] = counts.get(r["state"], 0) + 1'''
+new='''def _chips(rows, states, label, override=None):
+    counts = {}
+    for r in rows:
+        counts[r["state"]] = counts.get(r["state"], 0) + 1
+    for k, v in (override or {}).items():
+        if k in counts:
+            counts[k] = v  # a count the page derives elsewhere (F-TV-31: WAITING-GATE reads the gate census)'''
+assert old in s; s=s.replace(old,new)
+old='''        _chips(rows, states, "entities per state"),'''
+new='''        _chips(rows, states, "entities per state", {"WAITING-GATE": ctx["claim"]["rows"]}),'''
+assert old in s; s=s.replace(old,new)
+
+# ctx pending
+old='''    ctx["generated_at"] = doc.get("generated_at")'''
+new='''    ctx["pending"] = {}
+    for p in (ctx["leg"] or {}).get("pending_gates") or [] if isinstance(doc.get("control"), dict) else []:
+        if isinstance(p, dict) and p.get("gate_id"):
+            ctx["pending"].setdefault(p["gate_id"], []).append(p)
+    ctx["generated_at"] = doc.get("generated_at")'''
+assert old in s; s=s.replace(old,new)
+# ordering: leg must be set before pending
+s=s.replace('''    ctx["pending"] = {}
+    for p in (ctx["leg"] or {}).get("pending_gates") or [] if isinstance(doc.get("control"), dict) else []:
+        if isinstance(p, dict) and p.get("gate_id"):
+            ctx["pending"].setdefault(p["gate_id"], []).append(p)
+    ctx["generated_at"] = doc.get("generated_at")
+    ctx["leg"] = doc.get("control") if isinstance(doc.get("control"), dict) else None''','''    ctx["generated_at"] = doc.get("generated_at")
+    ctx["leg"] = doc.get("control") if isinstance(doc.get("control"), dict) else None
+    ctx["pending"] = {}
+    for p in (ctx["leg"] or {}).get("pending_gates") or []:
+        if isinstance(p, dict) and p.get("gate_id"):
+            ctx["pending"].setdefault(p["gate_id"], []).append(p)''')
+
+# now items: phase attr/class
+old='''            state, _w = gate_slot_state(g, r, ctx, row_gate_tier(r))
+            age = fmt_age(g.get("age_s")) if g.get("age_s") is not None else "(age not on record)"
+            items.append('<li data-now-item="gated" data-now-for="%s" data-gate-id="%s" data-age-s="%s">%s%s\''''
+new='''            state, _w = gate_slot_state(g, r, ctx, row_gate_tier(r))
+            phase = gate_phase(g, ctx)[0]
+            age = fmt_age(g.get("age_s")) if g.get("age_s") is not None else "(age not on record)"
+            items.append('<li data-now-item="gated" data-now-for="%s" data-gate-id="%s" data-age-s="%s" '
+                         'data-gate-phase="' + phase + '" class="phase-' + phase + '">%s%s\''''
+assert old in s; s=s.replace(old,new)
+open(p,'w').write(s)
+EOF
+grep -n "def group" -B2 -A5 skin.py | head; grep -n 'group("gated"' skin.py
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01Hat2p3mMmJttYyDXkCxhfz (keyed ticket)
