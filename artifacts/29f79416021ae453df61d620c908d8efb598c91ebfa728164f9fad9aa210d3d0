@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_01DMEZVbKWyU35ZAprNsKsC1 (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T17:45:43.454Z (1s ago). why uncovered: forbidden: ssh. exact gate text:\npython3 - <<'EOF'\np='test_tv31_controls.py'\ns=open(p).read()\ns=s.replace('''import re\nimport unittest\n\nimport tv15_docs as D\nfrom traceview import cli, skin\n''','''import re\nimport unittest\n\nimport test_panel_control as T\nimport tv15_docs as D\nfrom traceview import api, cli, gateclass as G, panelcontrol as P, skin\n''')\ns=s.replace('''\n\nif __name__ == \"__main__\":''','''\n\nclass WidenedClass(unittest.TestCase):\n    \"\"\"Decision #417: tool-confirmation substance joins the panel-answerable class set.\"\"\"\n\n    def gate(self, kind=\"tool-confirmation\", cmd=\"ssh mac 'ls ~'\"):\n        return {\"kind\": kind, \"id\": \"g1\", \"toolInput\": cmd}\n\n    def test_W1_the_set_is_the_standing_classes_plus_tool_confirmation_and_nothing_else(self):\n        self.assertEqual(G.PANEL_ANSWERABLE_CLASSES, G.STANDING_CLASSES + (G.TOOL_CONFIRMATION,))\n        self.assertEqual(len(G.STANDING_CLASSES), 7)  # the standing set itself is unchanged\n\n    def test_W2_a_standing_class_is_never_relabelled(self):\n        c = G.classify_gate(self.gate(cmd=\"ls -la\"), T.WD, T.HOME, \"x\")\n        self.assertEqual(c[\"class\"], G.RECON)\n\n    def test_W3_an_excluded_command_is_answerable_as_tool_confirmation_with_the_envelopes_words_kept(self):\n        c = G.classify_gate(self.gate(), T.WD, T.HOME, \"x\")\n        self.assertEqual(c[\"class\"], G.TOOL_CONFIRMATION)\n        self.assertIn(\"forbidden: ssh\", c[\"reason\"])\n        self.assertEqual(c[\"command_hash\"], G.command_hash(\"ssh mac 'ls ~'\"))\n\n    def test_W4_what_stays_out_of_class(self):\n        out = lambda g, wd=T.WD, home=T.HOME, src=\"x\": G.classify_gate(g, wd, home, src)[\"class\"]\n        self.assertIsNone(out(self.gate(kind=\"input\", cmd=None)))            # not a tool-confirmation\n        self.assertIsNone(out(self.gate(cmd=None)))                          # no exact command on record\n        self.assertIsNone(out(self.gate(cmd=\"   \")))                         # blank is not a command\n        self.assertIsNone(out(self.gate(), home=None))                       # classification off\n        self.assertIsNone(out(self.gate(), wd=None, src=\"registry-terminal:done\"))  # residue (OQ-5)\n        self.assertEqual(out(self.gate(), wd=None, src=\"no-registered-workdir\"), G.TOOL_CONFIRMATION)\n\n    def test_W5_a_non_string_tool_input_binds_by_its_canonical_json(self):\n        g = self.gate(cmd={\"command\": \"ls\"})\n        c = G.classify_gate(g, T.WD, T.HOME, \"x\")\n        self.assertEqual((c[\"class\"], c[\"command_hash\"]), (G.TOOL_CONFIRMATION, G.command_hash({\"command\": \"ls\"})))\n\n    def test_W6_the_record_validator_and_collector_accept_the_widened_class(self):\n        rec = {\"gate_id\": \"g\", \"session\": \"s\", \"command_hash\": \"h\", \"class\": G.TOOL_CONFIRMATION,\n               \"at\": \"2026-12-17T08:00:00Z\", \"actor\": \"panel\",\n               \"result\": {\"verb\": P.ANSWER_INTENT, \"status\": \"answered\"}}\n        self.assertTrue(P.valid_record(rec))\n        self.assertFalse(P.valid_record(dict(rec, **{\"class\": \"anything-else\"})))\n\n\nclass WidenedLeg(unittest.TestCase):\n    build = T.ExecutorLeg.build\n    submit = T.ExecutorLeg.submit\n\n    def test_W7_an_ssh_gate_is_answered_through_the_return_leg_under_the_widened_class(self):\n        self.build([\"ssh\"])\n        it = self.submit(\"ssh\")\n        self.assertEqual(it[\"class\"], G.TOOL_CONFIRMATION)\n        self.lane.calls.clear()\n        r = self.ex.cycle()\n        self.assertEqual((r[\"executed\"], r[\"delivered\"]), ([it[\"intent_id\"]], 1))\n        rec = api.build_snapshot(self.c)[\"actions\"][0]\n        self.assertEqual((rec[\"class\"], rec[\"actor\"], rec[\"result\"][\"status\"]),\n                         (G.TOOL_CONFIRMATION, \"panel\", \"answered\"))\n        self.assertEqual(rec[\"command_hash\"], G.command_hash(T.fx(\"ssh\")[\"gate\"][\"toolInput\"]))\n\n    def test_W8_the_executor_still_refuses_a_class_that_is_not_the_fresh_classification(self):\n        self.build([\"ssh\"])\n        it = self.submit(\"ssh\")\n        it = dict(it)\n        # an intent that claims a standing class for a command the envelope refuses is refused at the executor\n        status, detail, _ = self.ex._answer(dict(it, **{\"class\": G.RECON}))\n        self.assertEqual(status, \"refused\")\n        self.assertIn(\"live classification\", detail)\n\n\nif __name__ == \"__main__\":''')\nopen(p,'w').write(s)\nEOF\ncd ../.. && PYTHONPATH=. python3 -m unittest traceview/tests/test_tv31_controls.py 2>&1 | grep -v Warn | tail -20\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01DMEZVbKWyU35ZAprNsKsC1 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-231aa6ea6a36",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T17:45:43.454Z",
+  "due": "2026-12-17T17:45:45.053Z",
+  "fired_at": "2026-12-17T17:45:45.055Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01DMEZVbKWyU35ZAprNsKsC1",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "36c98097-6768-4388-abf8-6fca3028e2cd"
+  },
+  "question": "Answer this uncovered gate? toolu_01DMEZVbKWyU35ZAprNsKsC1",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01DMEZVbKWyU35ZAprNsKsC1"
+    }
+  ]
+}
