@@ -1,0 +1,96 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_01MatYxHHpJhxqZa4cM3gAVV (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T20:22:38.822Z (1s ago). why uncovered: forbidden: open. exact gate text:
+python3 - <<'EOF'
+p='skin.py'; s=open(p).read()
+old='''    def group(key, title, claim, items, empty_line):
+        return ('<div data-now-group="%s"><h3>%s%s <span class="n">%d</span></h3><ul>%s</ul></div>' % (
+            key, sig(claim), _h(title), len(items), "".join(items) or empty_line))
+'''
+new='''    def group(key, title, claim, items, empty_line, count=None, note=""):
+        return ('<div data-now-group="%s"><h3>%s%s <span class="n">%d</span></h3>%s<ul>%s</ul></div>' % (
+            key, sig(claim), _h(title), len(items) if count is None else count, note, "".join(items) or empty_line))
+
+    claim = ctx["claim"]
+    # The gated group's number is the claim's: gates still waiting on a person. A gate the panel has
+    # answered stays as a de-emphasized row but no longer counts (one derivation, OQ-4).
+    gate_note = ('<p class="meta" data-gate-lifecycle>%d gate%s waiting on a person on %d row%s · %d answerable here'
+                 '%s%s</p>' % (
+                     claim["total"], "" if claim["total"] == 1 else "s", claim["rows"], "" if claim["rows"] == 1 else "s",
+                     claim["answerable"],
+                     (" · %d sending" % claim["sending"]) if claim["sending"] else "",
+                     (" · %d answered, awaiting the session" % claim["answered"]) if claim["answered"] else ""))
+'''
+assert old in s; s=s.replace(old,new)
+old='''           group("gated", "Waiting on a person", "gated", gated, empty("no open gate observed", gate_basis)),'''
+new='''           group("gated", "Waiting on a person", "gated", gated + _answered_recent(doc, rows, ctx),
+                 empty("no open gate observed", gate_basis), count=claim["total"], note=gate_note),'''
+assert old in s; s=s.replace(old,new)
+
+# answered-recent helper before _now_section
+old='''def _now_section(doc, rows, ctx):'''
+new='''RECENT_S = 3600
+
+
+def _answered_recent(doc, rows, ctx):
+    """Gates the panel answered in the last hour that have left the open set (Resolved):
+    a short strip so an answer that vanished from the list is still on the page."""
+    now = ctx["now"]
+    open_ids = {g.get("gate_id") for _r, g in gate_census(rows, ctx) if g}
+    out, seen = [], set()
+    for a in sorted(ctx["actions"], key=lambda a: str(a.get("at") or ""), reverse=True):
+        at, gid = _ts(a.get("at")), a.get("gate_id")
+        if not gid or gid in open_ids or gid in seen or at is None or now is None:
+            continue
+        if (a.get("result") or {}).get("status") != "answered" or not 0 <= (now - at).total_seconds() <= RECENT_S:
+            continue
+        seen.add(gid)
+        out.append('<li data-now-item="answered-recent" data-gate-id="%s" class="phase-resolved">'
+                   '<span class="kind">Resolved \\u00b7 answered %s ago by %s \\u00b7 %s \\u00b7 gate %s · %s</span></li>' % (
+                       _h(gid), _h(fmt_age(int((now - at).total_seconds()))), _h(a.get("actor") or NR),
+                       _h(_short_uri(a.get("session")) or NR), _h(gid), _h(result_words(a))))
+    return out
+
+
+def _now_section(doc, rows, ctx):'''
+assert old in s; s=s.replace(old,new,1)
+
+# actions table: words + JSON disclosure + fix truncated NR; acted line
+old='''                       '<td>%s</td><td data-action-result><b>%s</b></td></tr>' % ('''
+new='''                       '<td>%s</td><td data-action-result><b>%s</b>%s</td></tr>' % ('''
+assert old in s; s=s.replace(old,new)
+old='''                           _h(a.get("class") or NR), _h((a.get("command_hash") or NR)[:12]),
+                           _h(a.get("actor") or NR), _h(_val(a.get("result")) or NR)))'''
+new='''                           _h(a.get("class") or NR), _h(a["command_hash"][:12] if a.get("command_hash") else NR),
+                           _h(a.get("actor") or NR), _h(result_words(a)), _record_json(a)))'''
+assert old in s; s=s.replace(old,new)
+old='''def _actions_section(doc, ctx):'''
+new='''def _record_json(rec):
+    """The action record as it is, behind a disclosure: the sentence is for the operator, this is the evidence."""
+    if not isinstance(rec.get("result"), dict):
+        return ""
+    return ('<details class="rawrec"><summary>record (JSON)</summary><pre data-record-json>%s</pre></details>' % _h(
+        json.dumps(rec, indent=1, sort_keys=True, ensure_ascii=False)))
+
+
+def _actions_section(doc, ctx):'''
+assert old in s; s=s.replace(old,new,1)
+old='''        out.append('<div class="acted" data-gate-action>panel action %s · %s · class %s · result <b>%s</b></div>' % (
+            _h(a.get("at") or "time not on record"), _h(a.get("actor") or NR), _h(a.get("class") or NR),
+            _h(_val(a.get("result")) or NR)))'''
+new='''        out.append('<div class="acted" data-gate-action>panel action %s · %s · class %s · result <b>%s</b></div>' % (
+            _h(a.get("at") or "time not on record"), _h(a.get("actor") or NR), _h(a.get("class") or NR),
+            _h(result_words(a))))'''
+assert old in s; s=s.replace(old,new)
+# css
+old='''.copyable{'''
+new='''.phase-answered .ask,.phase-sending .ask,.phase-resolved{color:var(--grey-700);font-weight:400}
+.phase-answered,.phase-sending,.phase-resolved{border-left:2px solid var(--grey-300);padding-left:var(--s2)}
+.slot-r .slot-words,.slot-s .slot-words{color:var(--grey-800);font-size:var(--t-sm)}
+.slot-f .slot-words{color:var(--bad-800);background:var(--bad-50);border-left:3px solid var(--bad-600);padding:var(--s1) var(--s2);font-size:var(--t-sm)}
+.slot-u .slot-words{color:var(--warn-800);background:var(--warn-50);border-left:3px solid var(--warn-500);padding:var(--s1) var(--s2);font-size:var(--t-sm)}
+.rawrec{margin-top:2px}.rawrec pre{max-height:240px;overflow:auto;font:var(--t-sm)/1.4 var(--mono);background:var(--grey-50);padding:var(--s2)}
+.copyable{'''
+assert old in s; s=s.replace(old,new,1)
+open(p,'w').write(s)
+EOF
+cd .. && export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=. python3 -m unittest discover -s traceview/tests 2>&1 | grep -E "^(FAIL|ERROR|Ran|OK|FAILED)"
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01MatYxHHpJhxqZa4cM3gAVV (keyed ticket)
