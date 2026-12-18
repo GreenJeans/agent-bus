@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_01VkhqMXdfLfrhJuP1XzMLXC (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T22:07:44.763Z (2s ago). why uncovered: forbidden: ssh. exact gate text:\nsed -n 36,42p test_panel_control.py; sed -n 146,150p test_panel_control.py; sed -n 243,250p test_panel_control.py; mkdir -p ../../tools/traceview-e2e/scenarios && cat > ../../tools/traceview-e2e/scenarios/ftv31_live.py <<'EOF'\n\"\"\"F-TV-31 live capture: a real traceview server over a control deployment (the panel-control test\nfixture: a build registry, an ahp snapshot written by the real producer over a fake lane, a gate-event\nfeed, both control blocks), with the return leg live and one gate whose command is long.\n\nWrites into the directory given as argv[1] the bytes the server actually answered:\n\n  page.html            GET /                                  the board, state A on the real gate\n  refusal-changed.html POST gate-answer, a stale command_hash  409, the words\n  refusal-gone.html    POST gate-answer, a gate not open       409, the words\n  sent.html            POST gate-answer, the matching hash     202\n  command.txt          the exact command the card must show\n\nRun from the repo root:  python3 tools/traceview-e2e/scenarios/ftv31_live.py <outdir>\n\"\"\"\nimport copy\nimport json\nimport os\nimport shutil\nimport sys\nimport threading\nimport urllib.error\nimport urllib.parse\nimport urllib.request\n\nREPO = os.path.abspath(os.path.join(os.path.dirname(__file__), \"..\", \"..\", \"..\"))\nsys.path[:0] = [REPO, os.path.join(REPO, \"traceview\", \"tests\")]\n\nimport test_panel_control as T  # noqa: E402\nfrom traceview import api, cli, gateclass as G, panelcontrol as P  # noqa: E402\n\nLONG = (\"cd ~/ahpd-spike/work/ftv31 && \" + \" && \".join(\n    \"echo 'step %02d: collecting evidence for the gate under review'\" % i for i in range(1, 15))\n    + \" && ssh mac 'tail -n 20 ~/ahpd-spike/work/ftv31/DONE-FTV31.md'\")\n\n\nclass Shim(object):\n    def __init__(self):\n        self.cleanups = []\n\n    def addCleanup(self, fn, *a):\n        self.cleanups.append((fn, a))\n\n\ndef post(base, fields, accept=\"text/html\"):\n    r = urllib.request.Request(base + P.GATE_ANSWER_ROUTE, data=urllib.parse.urlencode(fields).encode(), method=\"POST\")\n    r.add_header(\"Content-Type\", P.FORM_CTYPE)\n    r.add_header(\"Origin\", base)\n    r.add_header(\"Accept\", accept)\n    try:\n        with urllib.request.urlopen(r) as resp:\n            return resp.status, resp.read().decode()\n    except urllib.error.HTTPError as e:\n        return e.code, e.read().decode()\n\n\ndef main(out):\n    os.makedirs(out, exist_ok=True)\n    shim = Shim()\n    gate = copy.deepcopy(T.fx(\"ssh\")[\"gate\"])\n    gate[\"toolInput\"] = LONG\n    real = T.cli_gate_rows\n    T.cli_gate_rows = lambda names: [gate]\n    try:\n        tmp, c, lane = T.deployment(shim, [\"LONG\"])\n    finally:\n        T.cli_gate_rows = real\n    guest = P.guest_for(c)\n    T.beat(guest)\n    srv = cli.make_server(c, 0)\n    threading.Thread(target=srv.serve_forever, daemon=True).start()\n    base = \"http://127.0.0.1:%d\" % srv.server_address[1]\n    try:\n        with urllib.request.urlopen(base + \"/\") as resp:\n            page = resp.read().decode()\n        with open(os.path.join(out, \"page.html\"), \"w\") as fh:\n            fh.write(page)\n        with open(os.path.join(out, \"command.txt\"), \"w\") as fh:\n            fh.write(LONG)\n        doc = api.build_snapshot(c)\n        g = T.open_gates(doc)[0][gate[\"id\"]]\n        assert g[\"class\"] == G.TOOL_CONFIRMATION, g[\"class\"]\n        fields = {\"gate_id\": g[\"gate_id\"], \"session\": T.SESSION, \"command_hash\": g[\"command_hash\"], \"class\": g[\"class\"]}\n        results = {}\n        results[\"refusal-changed\"] = post(base, dict(fields, command_hash=G.command_hash(\"the command before it changed\")))\n        results[\"refusal-gone\"] = post(base, dict(fields, gate_id=\"toolu_already_gone\"))\n        results[\"sent\"] = post(base, fields)\n        for name, (code, body) in results.items():\n            with open(os.path.join(out, name + \".html\"), \"w\") as fh:\n                fh.write(body)\n        json.dump({k: v[0] for k, v in results.items()}, sys.stdout)\n        print()\n        assert guest._intents()[\"intents\"].keys() == {\"gate:\" + g[\"gate_id\"]}, \"only the matching post stored an intent\"\n    finally:\n        srv.shutdown()\n        srv.server_close()\n        for fn, a in shim.cleanups:\n            fn(*a)\n\n\nif __name__ == \"__main__\":\n    main(sys.argv[1])\nEOF\ncd ../.. && export PATH=/opt/homebrew/bin:$PATH && python3 tools/traceview-e2e/scenarios/ftv31_live.py /tmp/ftv31-live && ls -la /tmp/ftv31-live && grep -o 'data-slot-state=\"[A-Z]\"' /tmp/ftv31-live/page.html | sort | uniq -c; grep -o 'data-answer-words>[^<]*' /tmp/ftv31-live/refusal-*.html\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01VkhqMXdfLfrhJuP1XzMLXC (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-e8ba542bfb7b",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T22:07:44.763Z",
+  "due": "2026-12-17T22:07:46.795Z",
+  "fired_at": "2026-12-17T22:07:46.796Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01VkhqMXdfLfrhJuP1XzMLXC",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "36c98097-6768-4388-abf8-6fca3028e2cd"
+  },
+  "question": "Answer this uncovered gate? toolu_01VkhqMXdfLfrhJuP1XzMLXC",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01VkhqMXdfLfrhJuP1XzMLXC"
+    }
+  ]
+}
