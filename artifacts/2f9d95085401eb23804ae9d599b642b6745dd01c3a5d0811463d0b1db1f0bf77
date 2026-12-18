@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-21089863bc9d",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Tn1SNvoMYw3qKqsnyMUsea",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9079bcd2-28d6-480a-b641-65a0c12db1df",
+    "target": "ws://100.68.246.116:9191/",
+    "turnId": "7a6611b6-cc8f-40b6-8709-0ca4d84a1e21"
+  },
+  "target": "ws://100.68.246.116:9191/",
+  "why": "no registered workdir for the session (no-registered-workdir)",
+  "classification": "uncovered:no-workdir",
+  "gate_text": "cd /var/lib/ahpd/work; ls | head -400 | tr '\\n' ' '; echo; ls -d */ | grep -iE 'mesh|devtunnel|hostline|ahp' ; git config --global -l 2>/dev/null; ls ~/.ssh 2>/dev/null; which gh git npm",
+  "gate_text_truncated": false,
+  "command_shape": "cd /var/lib/ahpd/work; ls | head -400 | tr '\\n' ' '; echo; ls -d */ | grep -iE 'mesh|devtunnel|hostline|ahp' ; git config --global -l 2>/dev/null; ls ~/.ssh 2>/dev/null; which gh git npm",
+  "escalated_at": "2026-12-18T23:40:28.294Z",
+  "due": "2026-12-18T23:40:30.081Z",
+  "fired_at": "2026-12-18T23:40:30.084Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/9079bcd2-28d6-480a-b641-65a0c12db1df",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9079bcd2-28d6-480a-b641-65a0c12db1df gate toolu_01Tn1SNvoMYw3qKqsnyMUsea (tool-confirmation) turn 7a6611b6-cc8f-40b6-8709-0ca4d84a1e21. opened 2026-12-18T23:40:28.294Z (1s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:\ncd /var/lib/ahpd/work; ls | head -400 | tr '\\n' ' '; echo; ls -d */ | grep -iE 'mesh|devtunnel|hostline|ahp' ; git config --global -l 2>/dev/null; ls ~/.ssh 2>/dev/null; which gh git npm\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9079bcd2-28d6-480a-b641-65a0c12db1df --gate toolu_01Tn1SNvoMYw3qKqsnyMUsea (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01Tn1SNvoMYw3qKqsnyMUsea",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/9079bcd2-28d6-480a-b641-65a0c12db1df"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/9079bcd2-28d6-480a-b641-65a0c12db1df --gate toolu_01Tn1SNvoMYw3qKqsnyMUsea"
+    }
+  ]
+}
