@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-1874fc4de0dc",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01YGWGQc2DVkgsHTXCBQM24f",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /Users/tylermorita/repos/cb-seats-live-convenings",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/repos/cb-seats-live-convenings && python3 -m unittest discover -s tests > /tmp/seats395/after1.txt 2>&1; grep -E \"^(FAIL|ERROR):\" /tmp/seats395/after1.txt; grep -E \"^(Ran|FAILED|OK)\" /tmp/seats395/after1.txt",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/repos/cb-seats-live-convenings && python3 -m unittest discover -s tests > /tmp/seats395/after1.txt 2>&1; grep -E \"^(FAIL|ERROR):\" /tmp/seats395/after1.txt; grep -E \"^(Ran|FAILED|OK)\" /tmp/seats395/after1.txt",
+  "escalated_at": "2026-12-17T17:49:55.711Z",
+  "due": "2026-12-17T17:49:57.662Z",
+  "fired_at": "2026-12-17T17:49:57.664Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01YGWGQc2DVkgsHTXCBQM24f (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T17:49:55.711Z (1s ago). why uncovered: path outside workdir: /Users/tylermorita/repos/cb-seats-live-convenings. exact gate text:\ncd /Users/tylermorita/repos/cb-seats-live-convenings && python3 -m unittest discover -s tests > /tmp/seats395/after1.txt 2>&1; grep -E \"^(FAIL|ERROR):\" /tmp/seats395/after1.txt; grep -E \"^(Ran|FAILED|OK)\" /tmp/seats395/after1.txt\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01YGWGQc2DVkgsHTXCBQM24f (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
