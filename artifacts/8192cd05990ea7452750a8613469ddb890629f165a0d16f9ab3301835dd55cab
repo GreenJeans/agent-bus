@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-604071bcc14f",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01QXvd38z5mVLWtq4ahX5kiA",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/a0afbe1c-b589-4329-9717-1fdec38b5052",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "4f5cd339-79da-4f98-9050-da30c094c122"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/repos/hostline-fleet-v1-wt",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/repos/hostline-fleet-v1-wt && git checkout -b build/r35-step1 2>&1 | tail -1; cat core-ahp/src/main/kotlin/dev/ahpclient/state/NeedsYouTriage.kt core-ahp/src/main/kotlin/dev/ahpclient/state/NeedsYou.kt; sed -n 130,320p app/src/commonUi/kotlin/dev/ahpclient/ui/SessionsDrawer.kt",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/repos/hostline-fleet-v1-wt && git checkout -b build/r35-step1 2>&1 | tail -1; cat core-ahp/src/main/kotlin/dev/ahpclient/state/NeedsYouTriage.kt core-ahp/src/main/kotlin/dev/ahpclient/state/NeedsYou.kt; sed -n 130,320p app/src/commonUi/kotlin/dev/ahpclient/ui/SessionsDrawer.kt",
+  "escalated_at": "2026-12-18T14:08:25.086Z",
+  "due": "2026-12-18T14:08:26.520Z",
+  "fired_at": "2026-12-18T14:08:26.527Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/a0afbe1c-b589-4329-9717-1fdec38b5052",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/a0afbe1c-b589-4329-9717-1fdec38b5052 gate toolu_01QXvd38z5mVLWtq4ahX5kiA (tool-confirmation) turn 4f5cd339-79da-4f98-9050-da30c094c122. opened 2026-12-18T14:08:25.086Z (1s ago). why uncovered: path outside workdir: ~/repos/hostline-fleet-v1-wt. exact gate text:\ncd ~/repos/hostline-fleet-v1-wt && git checkout -b build/r35-step1 2>&1 | tail -1; cat core-ahp/src/main/kotlin/dev/ahpclient/state/NeedsYouTriage.kt core-ahp/src/main/kotlin/dev/ahpclient/state/NeedsYou.kt; sed -n 130,320p app/src/commonUi/kotlin/dev/ahpclient/ui/SessionsDrawer.kt\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/a0afbe1c-b589-4329-9717-1fdec38b5052 --gate toolu_01QXvd38z5mVLWtq4ahX5kiA (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
