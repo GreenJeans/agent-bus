@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/5bf8f175-2400-495e-ac6c-0d8405fc15b4",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5bf8f175-2400-495e-ac6c-0d8405fc15b4 gate toolu_01GDKk421guWouG2xYKTfvkC (tool-confirmation) turn c8b9f45c-c372-4713-aa06-fdd17c252024. opened 2026-12-18T14:38:16.646Z (2s ago). why uncovered: path outside workdir: ~/workspace/tools. exact gate text:\ncd ~/workspace/tools; cat build-register.sh | head -80; export PATH=/opt/homebrew/bin:$PATH; npm ls -g 2>/dev/null | grep -i ahp; ls ~/.npm/_npx 2>/dev/null | head; grep -rl \"registered_by\" ~/.npm/_npx --include=*.js 2>/dev/null | head; grep -rl \"registered_by\" ~/ahpd-spike --include=*.js --include=*.mjs --include=*.ts -s 2>/dev/null | grep -v node_modules/.cache | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5bf8f175-2400-495e-ac6c-0d8405fc15b4 --gate toolu_01GDKk421guWouG2xYKTfvkC (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-05a227ff1f0a",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-18T14:38:16.646Z",
+  "due": "2026-12-18T14:38:19.197Z",
+  "fired_at": "2026-12-18T14:38:19.198Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01GDKk421guWouG2xYKTfvkC",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5bf8f175-2400-495e-ac6c-0d8405fc15b4",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c8b9f45c-c372-4713-aa06-fdd17c252024"
+  },
+  "question": "Answer this uncovered gate? toolu_01GDKk421guWouG2xYKTfvkC",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/5bf8f175-2400-495e-ac6c-0d8405fc15b4"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/5bf8f175-2400-495e-ac6c-0d8405fc15b4 --gate toolu_01GDKk421guWouG2xYKTfvkC"
+    }
+  ]
+}
