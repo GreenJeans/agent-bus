@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-556fcb306853",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b8111866-b5b4-4762-b97e-2f5c36989efe",
+    "turnId": "e950ab59-1df1-482e-af31-dc9cc6fedfb5",
+    "gateId": "toolu_01SFPCHURYFoiuGRgaKYSDQp",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/meta-adapter; cat KICKOFF.txt session.txt spec.json; mkdir -p scratch && curl -fsSL https://dev.meta.ai/install.sh -o scratch/install.sh; wc -c scratch/install.sh; cat scratch/install.sh",
+  "escalated_at": "2026-12-18T03:17:58.563Z",
+  "due": "2026-12-18T03:22:58.563Z",
+  "fired_at": "2026-12-18T03:22:58.565Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01SFPCHURYFoiuGRgaKYSDQp (tool-confirmation) on ahp-session:/b8111866-b5b4-4762-b97e-2f5c36989efe turn e950ab59-1df1-482e-af31-dc9cc6fedfb5. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-556fcb306853 --by <hand>. command: cd ~/ahpd-spike/work/meta-adapter; cat KICKOFF.txt session.txt spec.json; mkdir -p scratch && curl -fsSL https://dev.meta.ai/install.sh -o scratch/install.sh; wc -c scratch/install.sh; cat scratch/ins",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
