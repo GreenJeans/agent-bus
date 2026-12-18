@@ -1,0 +1,33 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/82664570-3eba-464c-83ca-a72fe97d6a5f gate toolu_01Y1DV144nowxfK63LbGeEVj (tool-confirmation) turn a96719d6-8f71-4885-838f-3d7799a41cce. opened 2026-12-18T17:53:57.226Z (2s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:
+mkdir -p /tmp/b2check && cat > /tmp/b2check/check.py <<'EOF'
+import json,sys
+d=json.load(open(sys.argv[1]))
+req=["store_id","name","location","format","id_scheme","domain","authority","single_writer","projection_targets","retention","born","status"]
+gapids=set()
+for k,v in d["gaps"].items():
+    for g in v:
+        if "gap_id" in g: gapids.add(g["gap_id"])
+ids=[s["store_id"] for s in d["stores"]]
+assert len(ids)==len(set(ids)),"dup ids"
+tot=0
+for s in d["stores"]:
+    for f in req: assert f in s,(s["store_id"],f)
+    actual=[]
+    for f in req:
+        if f=="authority":
+            for sf in ("role","source","instrument"):
+                if s["authority"][sf]=="UNVERIFIED": actual.append("authority."+sf)
+        elif s[f]=="UNVERIFIED": actual.append(f)
+    if sorted(actual)!=sorted(s["unverified_fields"]): print("MISMATCH",s["store_id"],sorted(set(actual)^set(s["unverified_fields"])))
+    for g in s["gap_refs"]:
+        if g not in gapids: print("BADREF",s["store_id"],g)
+    tot+=len(actual)
+    print(f'{s["scope"]:32} {s["store_id"]:42} {len(actual)}')
+print("stores",len(ids),"unverified total",tot)
+for k,v in d["gaps"].items():
+    for g in v:
+        for st in ([g["store"]] if "store" in g else g.get("stores",[])) if isinstance(g.get("stores",[]),list) else []:
+            if st not in ids: print("gap store not indexed",g.get("gap_id"),st)
+EOF
+cd /Users/tylermorita/ahpd-spike/work/b2-register-of-registers && python3 -I /tmp/b2check/check.py register-of-registers.json
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/82664570-3eba-464c-83ca-a72fe97d6a5f --gate toolu_01Y1DV144nowxfK63LbGeEVj (keyed ticket)
