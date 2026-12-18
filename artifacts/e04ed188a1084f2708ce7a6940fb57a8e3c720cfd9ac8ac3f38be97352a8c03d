@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-acda5b8d6a09",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/edb14624-24d0-43e8-a201-1d52ed530a73",
+    "turnId": "223afa70-5287-4c12-8b96-28f3b462edb4",
+    "gateId": "toolu_011ver4kEBTsBvXb55N17b28",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~; echo \"--- ssh config pve entries\"; grep -n -i -B1 -A8 'pve' ~/.ssh/config 2>/dev/null | sed 's/\\(IdentityFile\\).*/\\1 <path elided>/' | head -60; echo \"--- ssh dir names\"; ls ~/.ssh | head -30; echo \"--- tailscale\"; (which tailscale; ls /Applications | grep -i tailscale; /Applications/Tailscale.app/Contents/MacOS/Tailscale status 2>&1 | head -30) 2>&1; echo \"--- env var names\"; env | grep -i -E 'pve|proxmox' | sed 's/=.*/=<elided>/'",
+  "escalated_at": "2026-12-18T01:39:28.442Z",
+  "due": "2026-12-18T01:44:28.442Z",
+  "fired_at": "2026-12-18T01:44:28.623Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_011ver4kEBTsBvXb55N17b28 (tool-confirmation) on ahp-session:/edb14624-24d0-43e8-a201-1d52ed530a73 turn 223afa70-5287-4c12-8b96-28f3b462edb4. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-acda5b8d6a09 --by <hand>. command: cd ~; echo \"--- ssh config pve entries\"; grep -n -i -B1 -A8 'pve' ~/.ssh/config 2>/dev/null | sed 's/\\(IdentityFile\\).*/\\1 <path elided>/' | head -60; echo \"--- ssh dir names\"; ls ~/.ssh | head -30; e",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
