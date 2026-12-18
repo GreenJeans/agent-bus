@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-64215b7489fa",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/d67d541a-2563-481e-ad89-3991be0fa0d3",
+    "turnId": "d4680a60-aead-4950-acd5-5575e813ade7",
+    "gateId": "toolu_01JTLD1LTzuUvrQ8RrCX6ASW",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/convene-records/room-20261217-r33-01 && python3 - <<'E'\nimport json\nm=json.load(open('instantiation-manifest.json'))\nprint(list(m.keys()))\nfor k,v in m.items():\n    if k not in('registry','room'): print(k, json.dumps(v)[:700])\nc=json.load(open('convene-record.json')); print(list(c.keys()))\nfor k,v in c.items():\n    if k not in('question','why'): print(k, json.dumps(v)[:500])\ns=json.load(open('convening-spec.json')); print(list(s.keys()))\nfor k,v in s.items():\n    if k!='roun",
+  "escalated_at": "2026-12-17T23:16:16.403Z",
+  "due": "2026-12-17T23:21:16.403Z",
+  "fired_at": "2026-12-17T23:21:16.565Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01JTLD1LTzuUvrQ8RrCX6ASW (tool-confirmation) on ahp-session:/d67d541a-2563-481e-ad89-3991be0fa0d3 turn d4680a60-aead-4950-acd5-5575e813ade7. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-64215b7489fa --by <hand>. command: cd ~/ahpd-spike/work/convene-records/room-20261217-r33-01 && python3 - <<'E'\nimport json\nm=json.load(open('instantiation-manifest.json'))\nprint(list(m.keys()))\nfor k,v in m.items():\n    if k not in('r",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
