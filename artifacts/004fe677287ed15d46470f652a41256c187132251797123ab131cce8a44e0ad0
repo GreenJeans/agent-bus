@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 gate toolu_01YE1jGPMXVTqDTwVjCynAzu (tool-confirmation) turn bc4553b2-4d31-41bf-a989-b0d5a38265ef. opened 2026-12-17T19:31:15.610Z (2s ago). why uncovered: command not in envelope: (node. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/s15-planner-pass/agent-mesh/mcp-servers/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && npx eslint src 2>&1 | tail -15; (node --test \"tests/*.test.mjs\" > /Users/tylermorita/ahpd-spike/work/s15-planner-pass/evidence/full-suite.out 2>&1; echo done >> /Users/tylermorita/ahpd-spike/work/s15-planner-pass/evidence/full-suite.done) &\nsleep 1; echo started\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 --gate toolu_01YE1jGPMXVTqDTwVjCynAzu (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-21b7440964e1",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T19:31:15.610Z",
+  "due": "2026-12-17T19:31:18.571Z",
+  "fired_at": "2026-12-17T19:31:18.572Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01YE1jGPMXVTqDTwVjCynAzu",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bc4553b2-4d31-41bf-a989-b0d5a38265ef"
+  },
+  "question": "Answer this uncovered gate? toolu_01YE1jGPMXVTqDTwVjCynAzu",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 --gate toolu_01YE1jGPMXVTqDTwVjCynAzu"
+    }
+  ]
+}
