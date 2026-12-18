@@ -1,0 +1,36 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_01PSS2WLTdY1GXHffmp6Dx67 (tool-confirmation) on ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-708480b2124b --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/tv28-live-sitting && export PATH=/opt/homebrew/bin:$PATH && cd repo/mcp-servers/agent-mesh && F1=$(grep -l \"R7 a request pending when the host drops\" tests/*.mjs)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gx-708480b2124b",
+  "effect": "card",
+  "exception_type": "gate",
+  "escalated_at": "2026-12-17T17:30:37.547Z",
+  "due": "2026-12-17T18:00:37.547Z",
+  "fired_at": "2026-12-17T18:00:37.548Z",
+  "ack": null,
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d",
+    "gateId": "toolu_01PSS2WLTdY1GXHffmp6Dx67",
+    "kind": "tool-confirmation"
+  },
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-708480b2124b --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b"
+    }
+  ]
+}
