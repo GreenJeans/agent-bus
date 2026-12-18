@@ -1,0 +1,93 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01WQP9wotRtEpkTeqQen2thi (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T19:40:30.440Z (7s ago). why uncovered: forbidden: open. exact gate text:
+cd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'
+p="convenings-collector.py"
+s=open(p).read()
+for a,b in [
+('''  2. build(): pure mapping snapshot -> cache. Each record joins its
+     participants' session URIs to tracker entries; an entry is CURRENT when
+     its lastSeen is within session_current_s of the newest lastSeen in the
+     tracker (attend's currency rule; the six frozen Dec-11 entries never
+     read as live). A record is open unless its state is CLOSED.''',
+'''  2. build(): pure mapping snapshot -> cache. Each record joins its
+     participants' session URIs to tracker entries; an entry is CURRENT when
+     its lastSeen is within session_current_s of the reader's own clock on
+     the Mac (one host's clock — no VM/Mac skew). attend refreshes lastSeen
+     on its sweep, not every 20-s cycle (spread of 2+ min observed live
+     2026-12-17), so the window is the collector cadence (900 s); the frozen
+     Dec-11 entries (days old) never read as live. A snapshot without the
+     reader's clock falls back to the tracker's newest lastSeen. A record is
+     open unless its state is CLOSED.'''),
+('''import glob, json, os, sys
+rd = os.path.expanduser(sys.argv[1]); sd = os.path.expanduser(sys.argv[2])
+out = {"records_dir": rd, "records": [], "unreadable": []}''',
+'''import datetime, glob, json, os, sys
+rd = os.path.expanduser(sys.argv[1]); sd = os.path.expanduser(sys.argv[2])
+out = {"records_dir": rd, "records": [], "unreadable": [],
+       "read_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"}'''),
+('''    seen = [parse_ts(v.get("lastSeen")) for v in sessions.values()]
+    seen = [t for t in seen if t]
+    newest = max(seen) if seen else None
+    window = float(cfg.get("session_current_s") or 60)''',
+'''    seen = [parse_ts(v.get("lastSeen")) for v in sessions.values()]
+    seen = [t for t in seen if t]
+    newest = max(seen) if seen else None
+    ref = parse_ts(snap.get("read_at")) or newest   # the Mac reader's clock
+    window = float(cfg.get("session_current_s") or 900)'''),
+('''                cur = bool(ls and newest and (newest - ls).total_seconds() <= window)''',
+'''                cur = bool(ls and ref and (ref - ls).total_seconds() <= window)'''),
+('''    tr = {"ok": tracker is not None, "error": snap.get("tracker_error"),
+          "sessions": len(sessions), "newest_last_seen": iso(newest) if newest else None}''',
+'''    tr = {"ok": tracker is not None, "error": snap.get("tracker_error"),
+          "sessions": len(sessions), "newest_last_seen": iso(newest) if newest else None,
+          "current_ref": iso(ref) if ref else None,
+          "current_ref_source": "mac reader clock" if snap.get("read_at") else "newest lastSeen"}'''),
+('''    cfg.setdefault("session_current_s", 60)''','''    cfg.setdefault("session_current_s", 900)'''),
+]:
+    assert a in s, a[:50]; s=s.replace(a,b)
+open(p,"w").write(s)
+p="collectors/convenings.json"
+s=open(p).read()
+a='''  "session_current_s": 60,
+  "session_current_s_note": "a tracker entry is CURRENT when its lastSeen is within this window of the newest lastSeen in the tracker (attend's currency rule; 60 s = the CLI dead rule 3 x cadenceS 20 s, the attend-gates driver_dead_s value)",'''
+b='''  "session_current_s": 900,
+  "session_current_s_note": "a tracker entry is CURRENT when its lastSeen is within this window of the Mac reader's own clock (one host, no skew). attend refreshes lastSeen on its sweep, not every 20-s cycle (spread of 2+ min observed live 2026-12-17, attend heartbeat via=stream), so a newest-lastSeen anchor or a 60-s window mislabels live sessions; 900 s = this collector's cadence. Days-old frozen entries never read as live.",'''
+assert a in s; s=s.replace(a,b); open(p,"w").write(s)
+for p in ("tests/test_convenings_collector.py","tests/test_seats_live_convenings.py"):
+    s=open(p).read()
+    a='CFG = {"session_current_s": 60, "mac_records_dir": "x", "mac_state_dir": "y"}'
+    assert a in s; s=s.replace(a,'CFG = {"session_current_s": 900, "mac_records_dir": "x", "mac_state_dir": "y"}')
+    open(p,"w").write(s)
+p="tests/test_convenings_collector.py"
+s=open(p).read()
+a='''        self.assertEqual(cc.load_config()["session_current_s"], 60)'''
+b='''        self.assertEqual(cc.load_config()["session_current_s"], 900)'''
+assert a in s; s=s.replace(a,b)
+a='''    def test_flip_to_closed(self):'''
+b='''    def test_currency_is_judged_on_the_mac_readers_clock(self):
+        # attend's sweep leaves lastSeen spread by minutes: one freshly
+        # touched entry must not make the room's sessions read stale.
+        s = snapshot()
+        s["read_at"] = "2026-12-17T16:02:30.000Z"
+        s["tracker"]["sessions"]["ws://127.0.0.1:9191|ahp-session:/fresh"] = {
+            "lastSeen": "2026-12-17T16:02:29.000Z", "status": "idle"}
+        st = cc.build(s, READ_AT, CFG)
+        c = [x for x in st["convenings"] if x["id"] == OPEN_ID][0]
+        self.assertEqual(c["sessions"]["current"], 3)
+        self.assertEqual(st["read_status"]["tracker"]["current_ref_source"], "mac reader clock")
+        # 16 min later on the Mac clock, nothing is current
+        s["read_at"] = "2026-12-17T16:16:00.000Z"
+        c = [x for x in cc.build(s, READ_AT, CFG)["convenings"] if x["id"] == OPEN_ID][0]
+        self.assertEqual(c["sessions"]["current"], 0)
+
+    def test_flip_to_closed(self):'''
+assert a in s; s=s.replace(a,b)
+a='''        snap = cc.fetch_local(CFG, records_dir=rd, state_dir=sd)
+        raw = json.dumps(snap)'''
+b='''        snap = cc.fetch_local(CFG, records_dir=rd, state_dir=sd)
+        self.assertIsNotNone(cc.parse_ts(snap["read_at"]))
+        raw = json.dumps(snap)'''
+assert a in s; s=s.replace(a,b)
+open(p,"w").write(s)
+EOF
+python3 -m unittest tests.test_convenings_collector tests.test_seats_live_convenings 2>&1 | tail -2
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01WQP9wotRtEpkTeqQen2thi (keyed ticket)
