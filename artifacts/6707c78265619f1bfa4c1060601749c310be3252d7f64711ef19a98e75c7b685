@@ -1,0 +1,49 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01QreAV5uZU2aN4aquztoGA8 (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T19:18:13.584Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:
+cat > /tmp/seats395/acceptance.sh <<'SH'
+#!/usr/bin/env bash
+# SEATS-395 acceptance (a)-(c) at the branch head; fixture paths via env.
+set -u
+WT=/Users/tylermorita/repos/cb-seats-live-convenings; A=/tmp/seats395/acc; FX=$WT/tests/fixtures/convenings
+rm -rf $A; mkdir -p $A
+export CONVENINGS_STATE=$A/convenings-state.json SEATS_KEEL_INVENTORY=$FX/KEEL-SEAT-INVENTORY-2026-12-16.md SEATS_FUNCTION_DEFS=$FX/function-defs HUB_DISPATCH_LEDGER=$FX/hub-ledger.json RELAY_STATUS=$A/relay.json
+R="python3 /tmp/seats395/render_seats.py $WT"
+echo "head: $(git -C $WT rev-parse HEAD)"
+echo "env: CONVENINGS_STATE=$CONVENINGS_STATE SEATS_KEEL_INVENTORY=<fixture> SEATS_FUNCTION_DEFS=<fixture> HUB_DISPATCH_LEDGER=<fixture>"
+echo; echo "===== (a)+(b) open convening present; four function states; sources named"
+cp $FX/snapshot-open.json $A/snapshot.json
+echo "\$ python3 convenings-collector.py --fixture \$A/snapshot.json"; python3 $WT/convenings-collector.py --fixture $A/snapshot.json
+echo "\$ render"; $R
+echo; echo "===== (a) flip the fixture record to CLOSED, re-collect, re-render"
+python3 -c '
+import json,sys; p=sys.argv[1]; s=json.load(open(p))
+for r in s["records"]:
+    if r["id"]=="room-20261217-fx-open-01": r["state"]="CLOSED"; r["closed_at"]="2026-12-17T15:58:00.000Z"
+json.dump(s,open(p,"w"),indent=1)' $A/snapshot.json
+python3 $WT/convenings-collector.py --fixture $A/snapshot.json
+$R
+echo "\$ render | grep -c room-20261217-fx-open-01  ->  $($R | grep -c room-20261217-fx-open-01)"
+echo; echo "===== (c1) cache removed -> BLIND"
+cp $FX/snapshot-open.json $A/snapshot.json; python3 $WT/convenings-collector.py --fixture $A/snapshot.json >/dev/null
+echo "\$ rm \$CONVENINGS_STATE"; rm $CONVENINGS_STATE
+$R --watchers
+echo; echo "===== (c2) cache backdated past 35 min -> STALE"
+python3 $WT/convenings-collector.py --fixture $A/snapshot.json >/dev/null
+python3 - $CONVENINGS_STATE <<'EOF'
+import json,sys,datetime
+p=sys.argv[1]; d=json.load(open(p))
+t=(datetime.datetime.now(datetime.timezone.utc)-datetime.timedelta(minutes=40)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+d["read_status"]["read_at"]=t; d["read_status"]["last_ok_at"]=t; d["ran_at"]=t
+json.dump(d,open(p,"w")); print("$ backdate read_at ->", t)
+EOF
+echo "\$ touch -A -004000 \$CONVENINGS_STATE"; touch -A -004000 $CONVENINGS_STATE
+$R --watchers
+echo; echo "===== (c3) extra: collector read fails (route missing) -> BLIND with reason"
+echo "\$ MAC_SSH=/nonexistent/mac-ssh.sh python3 convenings-collector.py"
+MAC_SSH=/nonexistent/mac-ssh.sh python3 $WT/convenings-collector.py
+$R
+echo; echo "===== extra: LIVE read of this Mac's real convene-records + daemon tracker (--local)"
+echo "\$ python3 convenings-collector.py --local"; python3 $WT/convenings-collector.py --local
+$R
+SH
+chmod +x /tmp/seats395/acceptance.sh; mkdir -p /Users/tylermorita/ahpd-spike/work/seats-live-convenings/evidence && /tmp/seats395/acceptance.sh > /Users/tylermorita/ahpd-spike/work/seats-live-convenings/evidence/acceptance-a-c.txt 2>&1; cp /tmp/seats395/acceptance.sh /tmp/seats395/render_seats.py /Users/tylermorita/ahpd-spike/work/seats-live-convenings/evidence/; wc -l /Users/tylermorita/ahpd-spike/work/seats-live-convenings/evidence/acceptance-a-c.txt; grep -n "=====\|BLIND —\|STALE —\|empty by fact\|grep -c\|^- room-\|^## Watchers\|^- .*convenings —\|HOOK_DECISION" /Users/tylermorita/ahpd-spike/work/seats-live-convenings/evidence/acceptance-a-c.txt | cut -c1-220
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01QreAV5uZU2aN4aquztoGA8 (keyed ticket)
