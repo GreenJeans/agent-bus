@@ -1,0 +1,138 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_01CG4juUsG3rNvjwS1t2J9Nu (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T19:31:03.006Z (1s ago). why uncovered: forbidden: ssh. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/tv31-controls/agent-mesh/traceview/tests && python3 - <<'EOF'
+p='test_tv31_controls.py'; s=open(p).read()
+s=s.replace('''
+
+class WidenedClass(unittest.TestCase):''','''
+
+def slots(page):
+    """[(where, gate_id, state)] for every slot on the page."""
+    return re.findall(r'data-gate-slot="([^"]+)" data-slot-state="([A-Za-z]+)" data-slot-where="([a-z]+)"', page)
+
+
+def now_section(page):
+    return re.search(r'<section data-section="now".*?(?=<section data-section=|</main>)', page, re.S).group(0)
+
+
+def widened_doc(capable=True):
+    """The contract doc with the IN_CLASS row's gate on the widened class (an ssh command)."""
+    doc = D.contract_doc(capable=capable, cls=None, actions=False)
+    row, gates = D._gates(doc, D.IN_CLASS_ROW)
+    g = gates[0][1]
+    g["question"] = g["command"] = "ssh mac 'launchctl list | grep gate-router'"
+    g.update(**{"class": G.TOOL_CONFIRMATION, "command_hash": D.sha(g["question"])})
+    return doc, g
+
+
+class GateActionSlot(unittest.TestCase):
+    """Item 1: every gate row always carries a slot -- a control or a worded reason."""
+
+    def test_S1_every_gate_has_a_slot_on_the_now_row_and_on_its_block(self):
+        for doc in (D.contract_doc(capable=True), D.contract_doc(capable=False), D.base_doc(), widened_doc()[0]):
+            page = cli.render_html(doc)
+            census = skin.gate_census(doc["entities"], {})
+            structured = [g for _r, g in census if g is not None]
+            got = slots(page)
+            for g in structured:
+                self.assertEqual(sorted(w for gid, _s, w in got if gid == g["gate_id"]), ["mirror", "now"], g["gate_id"])
+            for r, g in census:
+                if g is None:
+                    self.assertIn('data-now-for="%s"' % r["entity"], page)
+            # every Now gated item ends in a slot
+            for li in re.findall(r'<li data-now-item="gated".*?</li>', now_section(page), re.S):
+                self.assertIn("data-gate-slot=", li)
+
+    def test_S2_the_mirror_is_the_same_state_as_the_now_row(self):
+        page = cli.render_html(D.contract_doc(capable=True))
+        by = {}
+        for gid, state, where in slots(page):
+            by.setdefault(gid, {})[where] = state
+        self.assertTrue(by)
+        for gid, w in by.items():
+            self.assertEqual(w["now"], w["mirror"], gid)
+
+    def test_S3_state_A_for_a_widened_tool_confirmation_with_the_card_on_the_now_row(self):
+        doc, g = widened_doc()
+        page = cli.render_html(doc)
+        self.assertEqual({s for gid, s, _w in slots(page) if gid == g["gate_id"]}, {"A"})
+        li = re.search(r'<li data-now-item="gated"[^>]*data-gate-id="%s".*?</li>' % g["gate_id"],
+                       now_section(page), re.S).group(0)
+        self.assertIn("data-gate-answer", li)
+        self.assertIn(skin._h(g["command"]), li)
+        self.assertIn('value="%s"' % G.TOOL_CONFIRMATION, li)
+
+    def test_S4_state_B_words_the_reason_and_names_the_seat_host_surface(self):
+        doc = D.contract_doc(capable=True, cls=None, actions=False)
+        row, gates = D._gates(doc, D.IN_CLASS_ROW)
+        gates[0][1]["kind"] = "input"  # a free-answer gate stays outside the widened set
+        page = cli.render_html(doc)
+        li = re.search(r'<li data-now-item="gated"[^>]*data-gate-id="%s".*?</li>' % gates[0][1]["gate_id"],
+                       now_section(page), re.S).group(0)
+        self.assertIn('data-slot-state="B"', li)
+        self.assertIn("gate kind input is not a tool confirmation", li)
+        self.assertIn("Mac seat-host surface", li)
+        self.assertIn("coordinator hand via the ahpd gate path", li)
+        # the copy action: session + gate id, selectable in one click
+        self.assertRegex(li, r'<code class="copyable" data-slot-copy>session ahp-session:/[^<]+ \\u00b7 gate %s</code>' % g_id(gates))
+        for word in ("<form", "<button", "disabled"):
+            self.assertNotIn(word, li)
+
+    def test_S5_state_C_when_the_return_leg_is_down_and_the_gate_would_be_answerable(self):
+        doc = D.contract_doc(capable=False, actions=False)
+        doc["control"] = {"executor_mode": "live", "last_poll_at": "2026-12-16T15:40:00Z", "pending": 0}
+        page = cli.render_html(doc)
+        st = {s for gid, s, w in slots(page) if w == "now"}
+        self.assertIn("C", st)
+        self.assertIn("Answering unavailable", page)
+        self.assertIn("last executor poll 2026-12-16T15:40:00Z", page)
+        self.assertNotIn("data-gate-answer", page)
+
+    def test_S6_state_D_for_a_waiting_gate_row_with_no_gate_record(self):
+        doc = D.base_doc()
+        for r in doc["entities"]:
+            if r["entity"] == D.OUT_CLASS_ROW:
+                for p in r["ahp"]["sessions"]:
+                    p["open_gates"] = []
+        page = cli.render_html(doc)
+        li = re.search(r'<li data-now-item="gated" data-now-for="%s">.*?</li>' % D.OUT_CLASS_ROW,
+                       now_section(page), re.S).group(0)
+        self.assertIn('data-slot-state="D"', li)
+        self.assertIn("No answerer on record", li)
+        self.assertIn("routed to no one", li)
+
+    def test_S7_no_command_no_answer_even_for_a_classified_gate(self):
+        doc, g = widened_doc()
+        g["command"] = None
+        self.assertEqual({s for gid, s, _w in slots(cli.render_html(doc)) if gid == g["gate_id"]}, {"B"})
+        doc, g = widened_doc()
+        g["command"] = "something else than what was hashed"
+        page = cli.render_html(doc)
+        self.assertEqual({s for gid, s, _w in slots(page) if gid == g["gate_id"]}, {"B"})
+        self.assertIn("does not hash to the bound command_hash", page)
+
+    def test_S8_rows_lead_with_the_ask_never_a_bulk_allow(self):
+        doc, g = widened_doc()
+        page = cli.render_html(doc)
+        for li in re.findall(r'<li data-now-item="gated"[^>]*>(.*?)</li>', now_section(page), re.S):
+            self.assertRegex(li, r'^<span class="sig sig-gated"[^>]*></span><span class="ask" data-gate-ask>')
+            self.assertLess(li.index("data-gate-ask"), li.index("data-answerer") if "data-answerer" in li else len(li))
+        self.assertNotRegex(page.lower(), r"allow all|approve all|answer all")
+
+    def test_S9_the_header_counts_the_widened_class_as_answerable(self):
+        doc, g = widened_doc()
+        page = cli.render_html(doc)
+        claim = skin.gate_claim(doc["entities"], {"capable": True})
+        self.assertGreaterEqual(claim["answerable"], 1)
+        self.assertIn("read-only except gate answers: %d of %d" % (claim["answerable"], claim["total"]), header(page))
+
+
+def g_id(gates):
+    return gates[0][1]["gate_id"]
+
+
+class WidenedClass(unittest.TestCase):''',1)
+s=s.replace("from traceview import api, cli, gateclass as G, panelcontrol as P, skin","from traceview import api, cli, gateclass as G, panelcontrol as P, skin")
+open(p,'w').write(s)
+EOF
+cd ../.. && export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=.:traceview/tests python3 -m unittest test_tv31_controls 2>&1 | grep -v Warn | tail -40
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01CG4juUsG3rNvjwS1t2J9Nu (keyed ticket)
