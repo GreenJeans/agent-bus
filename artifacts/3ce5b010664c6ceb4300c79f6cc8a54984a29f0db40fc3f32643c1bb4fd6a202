@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-cbe2e00bf99c",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_014rrNqTn4efK9HqjTh6TnXm",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2c976643-cd82-4d30-b817-7e055127f866"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cat >> traceview/README.md <<'EOF'\n\n## Feed intake skin (S1)\n\n`feedskin.py` renders a sitting from the `ahp-event/0` feed alone (no config, no side data): `python3 -m traceview.cli feed --feed <feed.jsonl | receiver URL> [--now ISO] [--expect-s N] [--html | --json | --serve PORT]`. Rooms and timeline groups come from `corr`/`group`/`kind`; duplicate `event_id`s fold once; the timeline orders by `at`; `at: null` events are named holes outside the timeline order; a room is CLOSED by its `CLOSED` event's source stamp even when parentless null-at turn-files follow it in the literal feed (F-TV-29). Producer liveness (`producer X: last event at T, expected <= N s`) is per `source.format`, with a named hole when a producer feeding an open room is silent past N (the skin's own expectation, default 300 s; the feed carries none). Tests: `traceview/tests/test_s1_feed_intake.py` (runs on the staged feeds of record via `TV_FEEDS_DIR`, skips if absent). Endpoint evidence: `node tools/event-feed/receiver/s1-pulls.mjs <feed.jsonl>`.\nEOF\ngit add -A && git commit -qm \"S1 skin intake: feed skin (rooms, timeline by at, null-at holes, producer liveness, F-TV-29 terminality), cursor-pull evidence script, tests on feeds of record\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git -c core.sshCommand= push -u origin build/s1-skin 2>&1 | tail -3; git rev-parse HEAD; GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git -c core.sshCommand= ls-remote origin build/s1-skin",
+  "gate_text_truncated": false,
+  "command_shape": "cat >> traceview/README.md <<'EOF'\n\n## Feed intake skin (S1)\n\n`feedskin.py` renders a sitting from the `ahp-event/0` feed alone (no config, no side data): `python3 -m traceview.cli feed --feed <feed.jsonl | receiver URL> [--now ISO] [--expect-s N] [--html | --json | --serve PORT]`. Rooms and timeline groups come from `corr`/`group`/`kind`; duplicate `event_id`s fold once; the timeline orders by `at`; `at: null` events are named holes outside the timeline order; a room is CLOSED by its `CLOSED` event's source stamp even when parentless null-at turn-files follow it in the literal feed (F-TV-29). Producer liveness (`producer X: last event at T, expected <= N s`) is per `source.format`, with a named hole when a producer feeding an open room is silent past N (the skin's own expectation, default 300 s; the feed carries none). Tests: `traceview/tests/test_s1_feed_intake.py` (runs on the staged feeds of record via `TV_FEEDS_DIR`, skips if absent). Endpoint evidence: `node tools/event-feed/receiver/s1-pulls.mjs <feed.jsonl>`.\nEOF\ngit add -A && git commit -qm \"S1 skin intake: feed skin (rooms, timeline by at, null-at holes, producer liveness, F-TV-29 terminality), cursor-pull evidence script, tests on feeds of record\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git -c core.sshCommand= push -u origin build/s1-skin 2>&1 | tail -3; git rev-parse HEAD; GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git -c core.sshCommand= ls-remote origin build/s1-skin",
+  "escalated_at": "2026-12-17T20:28:14.705Z",
+  "due": "2026-12-17T20:28:16.250Z",
+  "fired_at": "2026-12-17T20:28:16.252Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 gate toolu_014rrNqTn4efK9HqjTh6TnXm (tool-confirmation) turn 2c976643-cd82-4d30-b817-7e055127f866. opened 2026-12-17T20:28:14.705Z (1s ago). why uncovered: command substitution. exact gate text:\ncat >> traceview/README.md <<'EOF'\n\n## Feed intake skin (S1)\n\n`feedskin.py` renders a sitting from the `ahp-event/0` feed alone (no config, no side data): `python3 -m traceview.cli feed --feed <feed.jsonl | receiver URL> [--now ISO] [--expect-s N] [--html | --json | --serve PORT]`. Rooms and timeline groups come from `corr`/`group`/`kind`; duplicate `event_id`s fold once; the timeline orders by `at`; `at: null` events are named holes outside the timeline order; a room is CLOSED by its `CLOSED` event's source stamp even when parentless null-at turn-files follow it in the literal feed (F-TV-29). Producer liveness (`producer X: last event at T, expected <= N s`) is per `source.format`, with a named hole when a producer feeding an open room is silent past N (the skin's own expectation, default 300 s; the feed carries none). Tests: `traceview/tests/test_s1_feed_intake.py` (runs on the staged feeds of record via `TV_FEEDS_DIR`, skips if absent). Endpoint evidence: `node tools/event-feed/receiver/s1-pulls.mjs <feed.jsonl>`.\nEOF\ngit add -A && git commit -qm \"S1 skin intake: feed skin (rooms, timeline by at, null-at holes, producer liveness, F-TV-29 terminality), cursor-pull evidence script, tests on feeds of record\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git -c core.sshCommand= push -u origin build/s1-skin 2>&1 | tail -3; git rev-parse HEAD; GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git -c core.sshCommand= ls-remote origin build/s1-skin\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 --gate toolu_014rrNqTn4efK9HqjTh6TnXm (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
