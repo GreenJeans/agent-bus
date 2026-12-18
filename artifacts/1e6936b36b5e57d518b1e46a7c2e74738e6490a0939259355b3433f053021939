@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-111bdce21010",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de",
+    "gateId": "toolu_01F1xSWzF549Eyap7VYNxfij",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/repos/cb-seats-live-convenings && git add coordinator-board.py tests/test_seats_live_convenings.py tests/test_contracts_v01.py && git commit -q -F - <<'EOF'\nSeats as-of: a failed collector read is undated, not fresh (#395, F-SEATS-WIDGET-LIVE-RENDER)\n\nCheckpoint 3 of SEATS-395 (found in acceptance exercise (c)). asof_seats\ndated the cache's read_at even when that read FAILED (ok=false), so the\nregistry's STALE self-flag stayed quiet beside the BLIND line. A BLIND\ncache now ",
+  "escalated_at": "2026-12-17T19:13:11.780Z",
+  "due": "2026-12-17T19:13:11.780Z",
+  "fired_at": "2026-12-17T19:13:12.007Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01F1xSWzF549Eyap7VYNxfij (tool-confirmation) on ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-111bdce21010 --by <hand>. command: cd /Users/tylermorita/repos/cb-seats-live-convenings && git add coordinator-board.py tests/test_seats_live_convenings.py tests/test_contracts_v01.py && git commit -q -F - <<'EOF'\nSeats as-of: a failed",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
