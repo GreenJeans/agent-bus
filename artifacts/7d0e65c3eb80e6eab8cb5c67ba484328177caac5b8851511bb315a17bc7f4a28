@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-a58ddbea2dc1",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Pdwxig8bzkFCbh7vAhM5y3",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: import",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && T=$(mktemp -d) && python3 - \"$T\" <<'E'\nimport json,sys,os\nt=sys.argv[1]\nc=json.load(open('answer-leg.example.json'))\nc['out']=t+'/out/leg-events.jsonl'; c['state_dir']=t+'/state'; c['ledger']=t+'/answers.jsonl'; c['stood_down_home']=t+'/sd.json'; c['mode']='classify-only'\njson.dump({\"sessions\":[]},open(t+'/sd.json','w'))\njson.dump(c,open(t+'/leg.json','w'))\nprint(t)\nE\n/usr/bin/python3 gate_answer_leg.py check-config --config $T/leg.json; /usr/bin/python3 gate_answer_leg.py once --config $T/leg.json; ls $T/state; git status --short ..",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && T=$(mktemp -d) && python3 - \"$T\" <<'E'\nimport json,sys,os\nt=sys.argv[1]\nc=json.load(open('answer-leg.example.json'))\nc['out']=t+'/out/leg-events.jsonl'; c['state_dir']=t+'/state'; c['ledger']=t+'/answers.jsonl'; c['stood_down_home']=t+'/sd.json'; c['mode']='classify-only'\njson.dump({\"sessions\":[]},open(t+'/sd.json','w'))\njson.dump(c,open(t+'/leg.json','w'))\nprint(t)\nE\n/usr/bin/python3 gate_answer_leg.py check-config --config $T/leg.json; /usr/bin/python3 gate_answer_leg.py once --config $T/leg.json; ls $T/state; git status --short ..",
+  "escalated_at": "2026-12-17T22:32:22.641Z",
+  "due": "2026-12-17T22:32:24.470Z",
+  "fired_at": "2026-12-17T22:32:24.471Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01Pdwxig8bzkFCbh7vAhM5y3 (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T22:32:22.641Z (1s ago). why uncovered: command not in envelope: import. exact gate text:\ncd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && T=$(mktemp -d) && python3 - \"$T\" <<'E'\nimport json,sys,os\nt=sys.argv[1]\nc=json.load(open('answer-leg.example.json'))\nc['out']=t+'/out/leg-events.jsonl'; c['state_dir']=t+'/state'; c['ledger']=t+'/answers.jsonl'; c['stood_down_home']=t+'/sd.json'; c['mode']='classify-only'\njson.dump({\"sessions\":[]},open(t+'/sd.json','w'))\njson.dump(c,open(t+'/leg.json','w'))\nprint(t)\nE\n/usr/bin/python3 gate_answer_leg.py check-config --config $T/leg.json; /usr/bin/python3 gate_answer_leg.py once --config $T/leg.json; ls $T/state; git status --short ..\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01Pdwxig8bzkFCbh7vAhM5y3 (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
