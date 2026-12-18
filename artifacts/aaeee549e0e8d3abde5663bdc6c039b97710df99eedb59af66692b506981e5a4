@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-e4fd6d280ff5",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01So72PpWiRYCsCVWE2tv77F",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/151630a7-80ee-4a24-a841-2237cc88355e",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "56128897-310d-45b6-9182-22dd88532958"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "no registered workdir for the session (no-registered-workdir)",
+  "classification": "uncovered:no-workdir",
+  "gate_text": "cd ~; (find ahpd-spike workspace -name 'seat-confine.ts' -not -path '*/node_modules/*' 2>/dev/null | head); ls ~/ahpd-spike; ls ~/ahpd-spike/g0; ls ~/workspace | head -50",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~; (find ahpd-spike workspace -name 'seat-confine.ts' -not -path '*/node_modules/*' 2>/dev/null | head); ls ~/ahpd-spike; ls ~/ahpd-spike/g0; ls ~/workspace | head -50",
+  "escalated_at": "2026-12-18T18:53:17.727Z",
+  "due": "2026-12-18T18:53:19.402Z",
+  "fired_at": "2026-12-18T18:53:19.405Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/151630a7-80ee-4a24-a841-2237cc88355e",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/151630a7-80ee-4a24-a841-2237cc88355e gate toolu_01So72PpWiRYCsCVWE2tv77F (tool-confirmation) turn 56128897-310d-45b6-9182-22dd88532958. opened 2026-12-18T18:53:17.727Z (1s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:\ncd ~; (find ahpd-spike workspace -name 'seat-confine.ts' -not -path '*/node_modules/*' 2>/dev/null | head); ls ~/ahpd-spike; ls ~/ahpd-spike/g0; ls ~/workspace | head -50\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/151630a7-80ee-4a24-a841-2237cc88355e --gate toolu_01So72PpWiRYCsCVWE2tv77F (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01So72PpWiRYCsCVWE2tv77F",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/151630a7-80ee-4a24-a841-2237cc88355e"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/151630a7-80ee-4a24-a841-2237cc88355e --gate toolu_01So72PpWiRYCsCVWE2tv77F"
+    }
+  ]
+}
