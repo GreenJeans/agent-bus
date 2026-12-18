@@ -1,0 +1,5 @@
+escalated gate toolu_01GwuNKywbrAtD9St2HEz23G (tool-confirmation) on ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af turn 8f364ee0-2a82-48de-ae4f-7570309ac2c0. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-7231f8ec1cf3 --by <hand>. command: python3 -I - <<'E'
+import json,collections
+ev=[json.loads(l) for l in open('evidence/hist/recv/feed.jsonl')]
+print([(e['kind'],e['at'],e['payload'].get('wakeId')) for e in ev])
+tr=[json.loads(l) for l

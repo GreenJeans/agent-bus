@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-7231f8ec1cf3",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af",
+    "turnId": "8f364ee0-2a82-48de-ae4f-7570309ac2c0",
+    "gateId": "toolu_01GwuNKywbrAtD9St2HEz23G",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 -I - <<'E'\nimport json,collections\nev=[json.loads(l) for l in open('evidence/hist/recv/feed.jsonl')]\nprint([(e['kind'],e['at'],e['payload'].get('wakeId')) for e in ev])\ntr=[json.loads(l) for l in open('/Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/trace/reed-keel.jsonl')]\nprint([(r['at'],r['op'],r.get('wakeId')) for r in tr if r['op'].startswith('wake')])\nE",
+  "escalated_at": "2026-12-17T19:46:43.092Z",
+  "due": "2026-12-17T19:46:43.092Z",
+  "fired_at": "2026-12-17T19:46:43.269Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01GwuNKywbrAtD9St2HEz23G (tool-confirmation) on ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af turn 8f364ee0-2a82-48de-ae4f-7570309ac2c0. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-7231f8ec1cf3 --by <hand>. command: python3 -I - <<'E'\nimport json,collections\nev=[json.loads(l) for l in open('evidence/hist/recv/feed.jsonl')]\nprint([(e['kind'],e['at'],e['payload'].get('wakeId')) for e in ev])\ntr=[json.loads(l) for l",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
