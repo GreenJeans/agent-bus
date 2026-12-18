@@ -1,0 +1,37 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01VZGMHDktCZHbgjkGLnb2wD (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T21:05:31.637Z (1s ago). why uncovered: command not in envelope: if. exact gate text:
+cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'
+p='gate_answer_leg.py'
+s=open(p).read()
+a='''        if workdir is None and not first and wsrc.startswith("registry-terminal"):'''
+assert a in s
+s=s.replace(a,'''        if not first and (registry_state(sess, self.cfg["registry_dir"]) in TERMINAL):
+            # liveness: the build registry says the session's build ended (an explicit sessions.json workdir does not
+            # keep a dead session answerable)
+            workdir, wsrc = None, "registry-terminal"
+        if workdir is None and not first and wsrc.startswith("registry-terminal"):''')
+s=s.replace('''def resolve_session(session,''','''def registry_state(session, registry_dir):
+    """The newest registry record's state for this session ('' when unregistered)."""
+    best = None
+    try:
+        names = sorted(os.listdir(registry_dir))
+    except OSError:
+        return ""
+    for n in names:
+        if not n.endswith(".json"):
+            continue
+        try:
+            with open(os.path.join(registry_dir, n)) as f:
+                d = json.load(f)
+        except (OSError, ValueError):
+            continue
+        if isinstance(d, dict) and d.get("ahpd_session") == session:
+            if best is None or str(d.get("started_at") or "") > str(best.get("started_at") or ""):
+                best = d
+    return str((best or {}).get("state") or "")
+
+
+def resolve_session(session,''',1)
+open(p,'w').write(s)
+E
+cd tests && python3 -W ignore -m unittest test_gate_leg_port test_gate_event_leg test_gate_classes 2>&1 | tail -4; cd .. && ls tests; 
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01VZGMHDktCZHbgjkGLnb2wD (keyed ticket)
