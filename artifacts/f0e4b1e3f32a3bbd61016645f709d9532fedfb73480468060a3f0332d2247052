@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 gate toolu_01Ge1K6kHDyLx695QshddMr4 (tool-confirmation) turn bc4553b2-4d31-41bf-a989-b0d5a38265ef. opened 2026-12-17T17:36:07.922Z (2s ago). why uncovered: command not in envelope: #. exact gate text:\npython3 - <<'EOF'\np='src/room-instantiate.ts'\ns=open(p).read()\n\n# imports\ns=s.replace(\"import { loadAxisRegistry, type AxisRegistry } from './room-registry.js';\",\"import { loadAxisRegistry, type AxisRegistry } from './room-registry.js';\\nimport { refusal, rendered, type RenderedRefusal } from './planner-refusal.js';\\nimport { DEFAULT_ALIAS_TABLE, aliasIdent, loadAliasTable, type AliasTable, type Mapping } from './room-alias.js';\\nimport { bindGrants, unenforceable, type EffectiveGrants } from './host-grants.js';\")\ns=s.replace(\"import { familyOf, loadDescriptor, printDescriptor, shortForms, tierOf, type Descriptor, type TupleEntry } from './room-descriptor.js';\",\"import { DescriptorError, familyOf, loadDescriptor, printDescriptor, shortForms, tierOf, type Descriptor, type TupleEntry } from './room-descriptor.js';\")\n\n# RoomError\ns=s.replace(\"\"\"export class RoomError extends Error {\n  constructor(\n    message: string,\n    readonly gaps: string[] = [],\n  ) {\n    super(message);\n  }\n}\"\"\",\"\"\"export class RoomError extends Error {\n  /** `gaps` are the refusals' rendered texts (what is printed and filed); `refusals` are the same refusals in the contract {axis, value, allowed, rule, fix}. */\n  readonly gaps: string[];\n  constructor(\n    message: string,\n    gaps: string[] = [],\n    readonly refusals: RenderedRefusal[] = [],\n  ) {\n    super(message);\n    this.gaps = refusals.length ? refusals.map((r) => r.text) : gaps;\n  }\n}\"\"\")\n\n# specProblems\na=s.index(\"function specProblems(\")\nb=s.index(\"// ---------------------------------------------------------------- the plan\")\nspec_new='''function specProblems(s: RoomSpec): RenderedRefusal[] {\n  const p: RenderedRefusal[] = [];\n  const r = (axis: string, value: unknown, allowed: string[] | string, message: string, rule: string, fix: string): void => void p.push(rendered(refusal({ where: 'room spec', axis, value, allowed, rule, fix }), message));\n  const known = ['kind', 'corr', 'question', 'why', 'mode', 'venue', 'record_path', 'convened_by', 'motion_window', 'seating', 'note_taker', 'room_memory'];\n  for (const k of Object.keys(s)) if (!known.includes(k)) r(k, (s as unknown as Record<string, unknown>)[k], known, `unknown field ${k}`, 'room-spec/0 field set is closed', `remove ${k} (fields: ${known.join(', ')})`);\n  for (const k of ['question', 'why', 'venue', 'record_path', 'convened_by', 'note_taker'] as const) if (typeof s[k] !== 'string' || !s[k].trim()) r(k, s[k], 'a non-empty string', `${k} is required (a non-empty string)${k === 'why' ? ' \u2014 a room without a WHY is flagged' : ''}`, 'room-spec/0: this field is required', `state ${k} in the room spec`);\n  if (!(s.mode in MODES)) r('mode', s.mode, Object.keys(MODES), `mode ${JSON.stringify(s.mode)} is not one of ${Object.keys(MODES).join(' / ')}`, 'room-spec/0: mode decides the outcome kind (MODES)', `set mode to one of ${Object.keys(MODES).join(' / ')}`);\n  if (typeof s.record_path === 'string' && !path.isAbsolute(s.record_path)) r('record_path', s.record_path, 'an absolute path', 'record_path must be absolute', 'room-spec/0: the record path is absolute', 'give the absolute path of the record folder');\n  if (s.corr !== undefined && !(typeof s.corr === 'string' && CORR_RE.test(s.corr))) r('corr', s.corr, String(CORR_RE), `corr ${JSON.stringify(s.corr)} must match ${CORR_RE}`, 'room-spec/0: corr is a convening id', `use a corr matching ${CORR_RE}, or omit it to have one generated`);\n  if (!('room_memory' in s)) r('room_memory', undefined, 'a room: reference, or null', 'room_memory must be stated (a room: reference, or null when the room has no set yet)', 'room-spec/0: the room memory is stated, never assumed', 'state room_memory (room:<name>@v<n> | @latest-verified, or null)');\n  if (typeof s.seating !== 'object' || s.seating === null || Array.isArray(s.seating)) r('seating', s.seating, 'an object of participant -> role(s)', 'seating must map each participant to its role(s)', 'room-spec/0: every participant is seated', 'state seating as { <participant>: <role> }');\n  return p;\n}\n\n'''\ns=s[:a]+spec_new+s[b:]\nopen(p,'w').write(s)\nEOF\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 --gate toolu_01Ge1K6kHDyLx695QshddMr4 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-a27641613872",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T17:36:07.922Z",
+  "due": "2026-12-17T17:36:10.256Z",
+  "fired_at": "2026-12-17T17:36:10.262Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01Ge1K6kHDyLx695QshddMr4",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bc4553b2-4d31-41bf-a989-b0d5a38265ef"
+  },
+  "question": "Answer this uncovered gate? toolu_01Ge1K6kHDyLx695QshddMr4",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 --gate toolu_01Ge1K6kHDyLx695QshddMr4"
+    }
+  ]
+}
