@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-bebc49395900",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Atkw5dPDip2Af19rs3Q89i",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/18b0ac22-e3f7-4304-8698-0c6d40831081",
+    "target": "ws://100.68.246.116:9191/",
+    "turnId": "d0b9cf52-a623-4388-8ede-a267fb8da13e"
+  },
+  "target": "ws://100.68.246.116:9191/",
+  "why": "no registered workdir for the session (no-registered-workdir)",
+  "classification": "uncovered:no-workdir",
+  "gate_text": "cd /var/lib/ahpd/repos/agent-mesh && git status --short | head; git branch -a | head -50; git fetch --all 2>&1 | tail -5; git log --oneline -3",
+  "gate_text_truncated": false,
+  "command_shape": "cd /var/lib/ahpd/repos/agent-mesh && git status --short | head; git branch -a | head -50; git fetch --all 2>&1 | tail -5; git log --oneline -3",
+  "escalated_at": "2026-12-18T23:28:17.906Z",
+  "due": "2026-12-18T23:28:20.963Z",
+  "fired_at": "2026-12-18T23:28:20.964Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/18b0ac22-e3f7-4304-8698-0c6d40831081",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/18b0ac22-e3f7-4304-8698-0c6d40831081 gate toolu_01Atkw5dPDip2Af19rs3Q89i (tool-confirmation) turn d0b9cf52-a623-4388-8ede-a267fb8da13e. opened 2026-12-18T23:28:17.906Z (3s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:\ncd /var/lib/ahpd/repos/agent-mesh && git status --short | head; git branch -a | head -50; git fetch --all 2>&1 | tail -5; git log --oneline -3\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/18b0ac22-e3f7-4304-8698-0c6d40831081 --gate toolu_01Atkw5dPDip2Af19rs3Q89i (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
