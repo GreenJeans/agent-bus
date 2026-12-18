@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-756cb89b353c",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Ng5Wu3N2YuGgdAqfqJWhe7",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/222ee8b3-ca6a-4dae-9273-52af90bc1a41",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "18c8a017-c382-426f-a69f-774e9aba6add"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/workspace/gate-router; grep -n \"executor\\|subprocess\\|gate_resolved\\|env=\" gate_answer_leg.py | head -40; grep -n \"answer_gate\\|subprocess\\|ANSWERS\" ~/ahpd-spike/work/gate-answer/gate-answer.py | head -20; F=~/Library/Application\\ Support/ahp-devtunnel-cli/gate-events.jsonl; ls -la \"$F\"; python3 -c \"\nimport json,collections,sys,os\nc=collections.Counter()\nfor l in open(os.path.expanduser('$F')):\n    try:r=json.loads(l)\n    except:continue\n    c[r.get('type') or r.get('event')]+=1\nprint(c)\"; grep -h gate_resolved \"$F\" | tail -2",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/workspace/gate-router; grep -n \"executor\\|subprocess\\|gate_resolved\\|env=\" gate_answer_leg.py | head -40; grep -n \"answer_gate\\|subprocess\\|ANSWERS\" ~/ahpd-spike/work/gate-answer/gate-answer.py | head -20; F=~/Library/Application\\ Support/ahp-devtunnel-cli/gate-events.jsonl; ls -la \"$F\"; python3 -c \"\nimport json,collections,sys,os\nc=collections.Counter()\nfor l in open(os.path.expanduser('$F')):\n    try:r=json.loads(l)\n    except:continue\n    c[r.get('type') or r.get('event')]+=1\nprint(c)\"; grep -h gate_resolved \"$F\" | tail -2",
+  "escalated_at": "2026-12-18T13:29:46.325Z",
+  "due": "2026-12-18T13:29:49.722Z",
+  "fired_at": "2026-12-18T13:29:49.723Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/222ee8b3-ca6a-4dae-9273-52af90bc1a41",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/222ee8b3-ca6a-4dae-9273-52af90bc1a41 gate toolu_01Ng5Wu3N2YuGgdAqfqJWhe7 (tool-confirmation) turn 18c8a017-c382-426f-a69f-774e9aba6add. opened 2026-12-18T13:29:46.325Z (3s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/workspace/gate-router; grep -n \"executor\\|subprocess\\|gate_resolved\\|env=\" gate_answer_leg.py | head -40; grep -n \"answer_gate\\|subprocess\\|ANSWERS\" ~/ahpd-spike/work/gate-answer/gate-answer.py | head -20; F=~/Library/Application\\ Support/ahp-devtunnel-cli/gate-events.jsonl; ls -la \"$F\"; python3 -c \"\nimport json,collections,sys,os\nc=collections.Counter()\nfor l in open(os.path.expanduser('$F')):\n    try:r=json.loads(l)\n    except:continue\n    c[r.get('type') or r.get('event')]+=1\nprint(c)\"; grep -h gate_resolved \"$F\" | tail -2\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/222ee8b3-ca6a-4dae-9273-52af90bc1a41 --gate toolu_01Ng5Wu3N2YuGgdAqfqJWhe7 (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
