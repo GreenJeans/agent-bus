@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-bbd30377f862",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+    "turnId": "36c98097-6768-4388-abf8-6fca3028e2cd",
+    "gateId": "toolu_01GmYHkeBGDfeQqGhAUuLzC6",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='panelcontrol.py'; s=open(p).read()\n\n# 1. structured refusals at intake\nold='''        if gate is None:\n            return 409, {\"error\": \"no control: gate %s is not open on %s in the model\" % (body[\"gate_id\"],\n                                                                                         body[\"session\"])}\n        if gate.get(\"class\") is None:\n            return 409, {\"error\": \"no control: not answerable here\"}\n        if gate.get(\"class\") != body[\"class\"] or gate.g",
+  "escalated_at": "2026-12-17T20:14:01.028Z",
+  "due": "2026-12-17T20:14:01.028Z",
+  "fired_at": "2026-12-17T20:14:01.239Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01GmYHkeBGDfeQqGhAUuLzC6 (tool-confirmation) on ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 turn 36c98097-6768-4388-abf8-6fca3028e2cd. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-bbd30377f862 --by <hand>. command: python3 - <<'EOF'\np='panelcontrol.py'; s=open(p).read()\n\n# 1. structured refusals at intake\nold='''        if gate is None:\n            return 409, {\"error\": \"no control: gate %s is not open on %s in ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
