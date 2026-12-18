@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/bd8ace30-d7c0-4a98-a3a7-23d027c1857a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/bd8ace30-d7c0-4a98-a3a7-23d027c1857a gate toolu_01RHcMR6WSRb8pSWF6qwfaqN (tool-confirmation) turn ddd969e7-b0fd-4aa2-be66-50c416fdfb6f. opened 2026-12-18T19:58:10.115Z (2s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/convene-records/room-20261216-step3-01; grep -n \"tpc/0.2\" turns/BRIEF.md | head; ls inputs packets turns | head -40; python3 -c \"\nimport json;d=json.load(open('convene-record.json'));print(list(d.keys()));print(json.dumps({k:d[k] for k in d if k in('status','state','closed','ruling','outcome')},indent=1)[:2000])\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/bd8ace30-d7c0-4a98-a3a7-23d027c1857a --gate toolu_01RHcMR6WSRb8pSWF6qwfaqN (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-f3806b77c442",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-18T19:58:10.115Z",
+  "due": "2026-12-18T19:58:12.824Z",
+  "fired_at": "2026-12-18T19:58:12.825Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01RHcMR6WSRb8pSWF6qwfaqN",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/bd8ace30-d7c0-4a98-a3a7-23d027c1857a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "ddd969e7-b0fd-4aa2-be66-50c416fdfb6f"
+  },
+  "question": "Answer this uncovered gate? toolu_01RHcMR6WSRb8pSWF6qwfaqN",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/bd8ace30-d7c0-4a98-a3a7-23d027c1857a"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/bd8ace30-d7c0-4a98-a3a7-23d027c1857a --gate toolu_01RHcMR6WSRb8pSWF6qwfaqN"
+    }
+  ]
+}
