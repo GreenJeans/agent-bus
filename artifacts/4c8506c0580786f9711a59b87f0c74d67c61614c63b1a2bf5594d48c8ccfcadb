@@ -1,0 +1,54 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gx-ecf576a2e46c",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+    "turnId": "d93b8fd5-ed81-45c9-9da9-159c4022c0d5",
+    "gateId": "toolu_01AXt1u3Xfx3UA29mTDNXuCa",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "{\n  \"url\": \"http://127.0.0.1:8797/\"\n}",
+  "escalated_at": "2026-12-17T21:40:59.628Z",
+  "due": "2026-12-17T22:10:59.628Z",
+  "fired_at": "2026-12-17T22:10:59.630Z",
+  "age_s": 1800,
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_01AXt1u3Xfx3UA29mTDNXuCa (tool-confirmation) on ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 turn d93b8fd5-ed81-45c9-9da9-159c4022c0d5. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-ecf576a2e46c --by <hand>. command: {\n  \"url\": \"http://127.0.0.1:8797/\"\n}",
+  "ack": null,
+  "surface": "MAIN CHAT",
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-ecf576a2e46c --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8"
+    }
+  ]
+}
