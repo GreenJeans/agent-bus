@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-29693fc67a56",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_015bwVPHxdn3uZWYNqhaWTQG",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 tools/leg_census.py --events ~/workspace/gate-answer-leg/out/leg-events.jsonl --since 2026-12-16T16:45:00Z --until 2026-12-17T06:13:21Z --sessions-file ~/ahpd-spike/work/gate-answer/sessions.json --registry-dir ~/workspace/builds --work-root ~/ahpd-spike/work --classifier ~/ahpd-spike/work/gate-answer/gate-answer.py --json ../census-baseline.json | python3 -c \"\nimport json,sys\nd=json.load(sys.stdin)\nfor k in ('events','answered_in_window','uncovered_in_window','baseline_uncovered_reasons','post_port','path_tool_inferred'): print(k,d[k])\nprint(d['still_uncovered_by_reason'])\nprint([ (x['leg'],x['loop'][:60]) for x in d['disagreements']])\nc=d['classes']; print({k:v for k,v in c.items() if not k.startswith('  ')})\n\"",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 tools/leg_census.py --events ~/workspace/gate-answer-leg/out/leg-events.jsonl --since 2026-12-16T16:45:00Z --until 2026-12-17T06:13:21Z --sessions-file ~/ahpd-spike/work/gate-answer/sessions.json --registry-dir ~/workspace/builds --work-root ~/ahpd-spike/work --classifier ~/ahpd-spike/work/gate-answer/gate-answer.py --json ../census-baseline.json | python3 -c \"\nimport json,sys\nd=json.load(sys.stdin)\nfor k in ('events','answered_in_window','uncovered_in_window','baseline_uncovered_reasons','post_port','path_tool_inferred'): print(k,d[k])\nprint(d['still_uncovered_by_reason'])\nprint([ (x['leg'],x['loop'][:60]) for x in d['disagreements']])\nc=d['classes']; print({k:v for k,v in c.items() if not k.startswith('  ')})\n\"",
+  "escalated_at": "2026-12-17T22:17:50.371Z",
+  "due": "2026-12-17T22:17:52.092Z",
+  "fired_at": "2026-12-17T22:17:52.096Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_015bwVPHxdn3uZWYNqhaWTQG (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T22:17:50.371Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 tools/leg_census.py --events ~/workspace/gate-answer-leg/out/leg-events.jsonl --since 2026-12-16T16:45:00Z --until 2026-12-17T06:13:21Z --sessions-file ~/ahpd-spike/work/gate-answer/sessions.json --registry-dir ~/workspace/builds --work-root ~/ahpd-spike/work --classifier ~/ahpd-spike/work/gate-answer/gate-answer.py --json ../census-baseline.json | python3 -c \"\nimport json,sys\nd=json.load(sys.stdin)\nfor k in ('events','answered_in_window','uncovered_in_window','baseline_uncovered_reasons','post_port','path_tool_inferred'): print(k,d[k])\nprint(d['still_uncovered_by_reason'])\nprint([ (x['leg'],x['loop'][:60]) for x in d['disagreements']])\nc=d['classes']; print({k:v for k,v in c.items() if not k.startswith('  ')})\n\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_015bwVPHxdn3uZWYNqhaWTQG (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
