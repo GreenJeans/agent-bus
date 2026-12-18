@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 gate toolu_0151GaxKmJXY9HfvDmUbnXnt (tool-confirmation) turn 98d42f8f-23fb-4a91-bd0d-daa2a595d981. opened 2026-12-17T19:04:56.266Z (1s ago). why uncovered: command not in envelope: description\":. exact gate text:\n{\n  \"description\": \"full test suite completion\",\n  \"timeout_ms\": 900000,\n  \"command\": \"until grep -q \\\"^\u2139 fail\\\" /tmp/cu-full.log 2>/dev/null; do sleep 3; done; grep \\\"^\u2139 \\\\(tests\\\\|pass\\\\|fail\\\\|skipped\\\\)\\\" /tmp/cu-full.log; grep \\\"^\u2716\\\" /tmp/cu-full.log | head -20\"\n}\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_0151GaxKmJXY9HfvDmUbnXnt (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-515170bc1848",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T19:04:56.266Z",
+  "due": "2026-12-17T19:04:57.653Z",
+  "fired_at": "2026-12-17T19:04:57.655Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_0151GaxKmJXY9HfvDmUbnXnt",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "98d42f8f-23fb-4a91-bd0d-daa2a595d981"
+  },
+  "question": "Answer this uncovered gate? toolu_0151GaxKmJXY9HfvDmUbnXnt",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_0151GaxKmJXY9HfvDmUbnXnt"
+    }
+  ]
+}
