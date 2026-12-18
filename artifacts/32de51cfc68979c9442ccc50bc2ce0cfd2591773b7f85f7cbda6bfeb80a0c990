@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af gate toolu_01L2dnLyFFFRggfKsSzAnbvU (tool-confirmation) turn 8f364ee0-2a82-48de-ae4f-7570309ac2c0. opened 2026-12-17T19:46:56.797Z (1s ago). why uncovered: path outside workdir: /ahpd-spike/work/seat-host-spike/seat-data. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH && E=$PWD/evidence && SD=~/ahpd-spike/work/seat-host-spike/seat-data && P=agent-mesh/tools/event-feed/pilot\nnode $P/measure.mjs --seat-data $SD --feed $E/hist/recv/feed.jsonl --state-dir $E/hist/state --out $E/hist/measure.json; python3 -I -c \"import json;d=json.load(open('$E/hist/measure.json'));print(json.dumps(d,indent=1)[:2800])\"\nnode $P/reconcile.mjs --seat-data $SD --feed $E/hist/recv/feed.jsonl --state-dir $E/hist/state --out $E/hist/reconcile.json; echo rc=$?; cat $E/hist/reconcile.json\nnode $P/audit.mjs p6 --seat-data $SD --since 2026-12-16T00:00:00.000Z --feed $E/hist/recv/feed.jsonl | tee $E/hist/p6.json | head -40\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af --gate toolu_01L2dnLyFFFRggfKsSzAnbvU (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-9ec78bfd36b1",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T19:46:56.797Z",
+  "due": "2026-12-17T19:46:58.534Z",
+  "fired_at": "2026-12-17T19:46:58.537Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01L2dnLyFFFRggfKsSzAnbvU",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8f364ee0-2a82-48de-ae4f-7570309ac2c0"
+  },
+  "question": "Answer this uncovered gate? toolu_01L2dnLyFFFRggfKsSzAnbvU",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af --gate toolu_01L2dnLyFFFRggfKsSzAnbvU"
+    }
+  ]
+}
