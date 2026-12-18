@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-b08da3bf5944",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b",
+    "gateId": "toolu_01SNDqB969WAdgnWPhytUamk",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='gate_classes.py'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert a in s,a[:70]\n    s=s.replace(a,b,1)\nrep('''        toks = inner.strip().split()\n        head = toks[0] if toks else \"\"\n        if head in (\"pwd\", \"mktemp\", \"date\", \"which\", \"ls\", \"cat\", \"echo\", \"basename\", \"dirname\", \"pgrep\", \"id\", \"uname\"):\n            continue\n        if head == \"git\" and len(toks) > 1 and toks[1] in GIT_READ_SUB:\n            ",
+  "escalated_at": "2026-12-17T20:17:59.375Z",
+  "due": "2026-12-17T20:22:59.375Z",
+  "fired_at": "2026-12-17T20:22:59.377Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01SNDqB969WAdgnWPhytUamk (tool-confirmation) on ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-b08da3bf5944 --by <hand>. command: cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='gate_classes.py'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert a in s,a[:70]\n    s=s.replace(a,b,1)\nrep('''    ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
