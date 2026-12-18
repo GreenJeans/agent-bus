@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-5e9efd6dac9a",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/7b1d92cd-7ccd-4cfa-8420-8dd192f9bd2f",
+    "turnId": "65d66e07-2d75-4885-ba8c-697b8d85dec0",
+    "gateId": "toolu_01DMdshZgW1N9SaSWVoTsDBu",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "B=http://127.0.0.1:9193; S=http://127.0.0.1:31546\nfor p in /fleet/v1/rooms /fleet/v1/config /fleet/v1/session-labels /fleet/v1/rooms/nonexistent/panel /fleet/v1/rooms/ /fleet/v1/ /health /; do printf \"GET %s -> \" $p; curl -s -o /dev/null -m 10 -w '%{http_code} %{size_download}B\\n' $B$p; done\nR=$(curl -s -m 10 $B/fleet/v1/rooms | /usr/bin/python3 -I -c 'import sys,json;r=json.load(sys.stdin)[\"rooms\"];print(len(r), r[0][\"id\"] if r else \"\")'); echo \"rooms: $R\"\nID=${R#* }; [ -n \"$ID\" ] && curl -s -o",
+  "escalated_at": "2026-12-18T13:41:44.397Z",
+  "due": "2026-12-18T13:41:44.397Z",
+  "fired_at": "2026-12-18T13:41:44.614Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01DMdshZgW1N9SaSWVoTsDBu (tool-confirmation) on ahp-session:/7b1d92cd-7ccd-4cfa-8420-8dd192f9bd2f turn 65d66e07-2d75-4885-ba8c-697b8d85dec0. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-5e9efd6dac9a --by <hand>. command: B=http://127.0.0.1:9193; S=http://127.0.0.1:31546\nfor p in /fleet/v1/rooms /fleet/v1/config /fleet/v1/session-labels /fleet/v1/rooms/nonexistent/panel /fleet/v1/rooms/ /fleet/v1/ /health /; do printf ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
