@@ -1,0 +1,52 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 gate toolu_01Ge1K6kHDyLx695QshddMr4 (tool-confirmation) turn bc4553b2-4d31-41bf-a989-b0d5a38265ef. opened 2026-12-17T17:36:07.922Z (2s ago). why uncovered: command not in envelope: #. exact gate text:
+python3 - <<'EOF'
+p='src/room-instantiate.ts'
+s=open(p).read()
+
+# imports
+s=s.replace("import { loadAxisRegistry, type AxisRegistry } from './room-registry.js';","import { loadAxisRegistry, type AxisRegistry } from './room-registry.js';\nimport { refusal, rendered, type RenderedRefusal } from './planner-refusal.js';\nimport { DEFAULT_ALIAS_TABLE, aliasIdent, loadAliasTable, type AliasTable, type Mapping } from './room-alias.js';\nimport { bindGrants, unenforceable, type EffectiveGrants } from './host-grants.js';")
+s=s.replace("import { familyOf, loadDescriptor, printDescriptor, shortForms, tierOf, type Descriptor, type TupleEntry } from './room-descriptor.js';","import { DescriptorError, familyOf, loadDescriptor, printDescriptor, shortForms, tierOf, type Descriptor, type TupleEntry } from './room-descriptor.js';")
+
+# RoomError
+s=s.replace("""export class RoomError extends Error {
+  constructor(
+    message: string,
+    readonly gaps: string[] = [],
+  ) {
+    super(message);
+  }
+}""","""export class RoomError extends Error {
+  /** `gaps` are the refusals' rendered texts (what is printed and filed); `refusals` are the same refusals in the contract {axis, value, allowed, rule, fix}. */
+  readonly gaps: string[];
+  constructor(
+    message: string,
+    gaps: string[] = [],
+    readonly refusals: RenderedRefusal[] = [],
+  ) {
+    super(message);
+    this.gaps = refusals.length ? refusals.map((r) => r.text) : gaps;
+  }
+}""")
+
+# specProblems
+a=s.index("function specProblems(")
+b=s.index("// ---------------------------------------------------------------- the plan")
+spec_new='''function specProblems(s: RoomSpec): RenderedRefusal[] {
+  const p: RenderedRefusal[] = [];
+  const r = (axis: string, value: unknown, allowed: string[] | string, message: string, rule: string, fix: string): void => void p.push(rendered(refusal({ where: 'room spec', axis, value, allowed, rule, fix }), message));
+  const known = ['kind', 'corr', 'question', 'why', 'mode', 'venue', 'record_path', 'convened_by', 'motion_window', 'seating', 'note_taker', 'room_memory'];
+  for (const k of Object.keys(s)) if (!known.includes(k)) r(k, (s as unknown as Record<string, unknown>)[k], known, `unknown field ${k}`, 'room-spec/0 field set is closed', `remove ${k} (fields: ${known.join(', ')})`);
+  for (const k of ['question', 'why', 'venue', 'record_path', 'convened_by', 'note_taker'] as const) if (typeof s[k] !== 'string' || !s[k].trim()) r(k, s[k], 'a non-empty string', `${k} is required (a non-empty string)${k === 'why' ? ' — a room without a WHY is flagged' : ''}`, 'room-spec/0: this field is required', `state ${k} in the room spec`);
+  if (!(s.mode in MODES)) r('mode', s.mode, Object.keys(MODES), `mode ${JSON.stringify(s.mode)} is not one of ${Object.keys(MODES).join(' / ')}`, 'room-spec/0: mode decides the outcome kind (MODES)', `set mode to one of ${Object.keys(MODES).join(' / ')}`);
+  if (typeof s.record_path === 'string' && !path.isAbsolute(s.record_path)) r('record_path', s.record_path, 'an absolute path', 'record_path must be absolute', 'room-spec/0: the record path is absolute', 'give the absolute path of the record folder');
+  if (s.corr !== undefined && !(typeof s.corr === 'string' && CORR_RE.test(s.corr))) r('corr', s.corr, String(CORR_RE), `corr ${JSON.stringify(s.corr)} must match ${CORR_RE}`, 'room-spec/0: corr is a convening id', `use a corr matching ${CORR_RE}, or omit it to have one generated`);
+  if (!('room_memory' in s)) r('room_memory', undefined, 'a room: reference, or null', 'room_memory must be stated (a room: reference, or null when the room has no set yet)', 'room-spec/0: the room memory is stated, never assumed', 'state room_memory (room:<name>@v<n> | @latest-verified, or null)');
+  if (typeof s.seating !== 'object' || s.seating === null || Array.isArray(s.seating)) r('seating', s.seating, 'an object of participant -> role(s)', 'seating must map each participant to its role(s)', 'room-spec/0: every participant is seated', 'state seating as { <participant>: <role> }');
+  return p;
+}
+
+'''
+s=s[:a]+spec_new+s[b:]
+open(p,'w').write(s)
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 --gate toolu_01Ge1K6kHDyLx695QshddMr4 (keyed ticket)
