@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-b1ee75857650",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_013KBMcqVz6tiJzYcefEw7A3",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/d0c6f91e-e156-4193-8cd7-94b9433b27da",
+    "target": "ws://100.68.246.116:9191/",
+    "turnId": "01d34810-f55b-4d3f-93f1-f4995eaa1a5e"
+  },
+  "target": "ws://100.68.246.116:9191/",
+  "why": "no registered workdir for the session (no-registered-workdir)",
+  "classification": "uncovered:no-workdir",
+  "gate_text": "cd /var/lib/ahpd/repos/agent-mesh && git status | head -5; git log --oneline | head -5; ls; git branch -a; git config user.name; git config user.email; git remote -v",
+  "gate_text_truncated": false,
+  "command_shape": "cd /var/lib/ahpd/repos/agent-mesh && git status | head -5; git log --oneline | head -5; ls; git branch -a; git config user.name; git config user.email; git remote -v",
+  "escalated_at": "2026-12-18T19:48:49.833Z",
+  "due": "2026-12-18T19:48:54.759Z",
+  "fired_at": "2026-12-18T19:48:54.762Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/d0c6f91e-e156-4193-8cd7-94b9433b27da",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/d0c6f91e-e156-4193-8cd7-94b9433b27da gate toolu_013KBMcqVz6tiJzYcefEw7A3 (tool-confirmation) turn 01d34810-f55b-4d3f-93f1-f4995eaa1a5e. opened 2026-12-18T19:48:49.833Z (4s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:\ncd /var/lib/ahpd/repos/agent-mesh && git status | head -5; git log --oneline | head -5; ls; git branch -a; git config user.name; git config user.email; git remote -v\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/d0c6f91e-e156-4193-8cd7-94b9433b27da --gate toolu_013KBMcqVz6tiJzYcefEw7A3 (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
