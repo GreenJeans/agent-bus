@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-47f08005ffc3",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Q7WNQV23vLduqp4vUk11w3",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/bea19418-286e-4dee-96f1-873485840d82",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c482faf8-2b90-49bb-924c-e67a85aff57c"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike && cat work/keel-addressable/spec.json; cat ~/Library/LaunchAgents/com.greenjeans.ahpd-spike.plist 2>/dev/null | sed -E 's/(TOKEN[^<]*<\\/key>\\s*<string>)[^<]*/\\1REDACTED/'; echo ---; sed -E 's/(\"[^\"]*(token|secret|key)[^\"]*\"\\s*:\\s*\")[^\"]*/\\1REDACTED/Ig' xdg/ahpd/config.json; echo ---; lsof -nP -iTCP:9191 -sTCP:LISTEN; ifconfig | grep -n \"100\\.120\\.174\\.49\"; ls /Applications | grep -i tailscale; which tailscale",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike && cat work/keel-addressable/spec.json; cat ~/Library/LaunchAgents/com.greenjeans.ahpd-spike.plist 2>/dev/null | sed -E 's/(TOKEN[^<]*<\\/key>\\s*<string>)[^<]*/\\1REDACTED/'; echo ---; sed -E 's/(\"[^\"]*(token|secret|key)[^\"]*\"\\s*:\\s*\")[^\"]*/\\1REDACTED/Ig' xdg/ahpd/config.json; echo ---; lsof -nP -iTCP:9191 -sTCP:LISTEN; ifconfig | grep -n \"100\\.120\\.174\\.49\"; ls /Applications | grep -i tailscale; which tailscale",
+  "escalated_at": "2026-12-17T23:59:34.769Z",
+  "due": "2026-12-17T23:59:36.617Z",
+  "fired_at": "2026-12-17T23:59:36.617Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/bea19418-286e-4dee-96f1-873485840d82",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/bea19418-286e-4dee-96f1-873485840d82 gate toolu_01Q7WNQV23vLduqp4vUk11w3 (tool-confirmation) turn c482faf8-2b90-49bb-924c-e67a85aff57c. opened 2026-12-17T23:59:34.769Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike. exact gate text:\ncd ~/ahpd-spike && cat work/keel-addressable/spec.json; cat ~/Library/LaunchAgents/com.greenjeans.ahpd-spike.plist 2>/dev/null | sed -E 's/(TOKEN[^<]*<\\/key>\\s*<string>)[^<]*/\\1REDACTED/'; echo ---; sed -E 's/(\"[^\"]*(token|secret|key)[^\"]*\"\\s*:\\s*\")[^\"]*/\\1REDACTED/Ig' xdg/ahpd/config.json; echo ---; lsof -nP -iTCP:9191 -sTCP:LISTEN; ifconfig | grep -n \"100\\.120\\.174\\.49\"; ls /Applications | grep -i tailscale; which tailscale\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/bea19418-286e-4dee-96f1-873485840d82 --gate toolu_01Q7WNQV23vLduqp4vUk11w3 (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
