@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-dea51e104ecd",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b",
+    "gateId": "toolu_014Hf7avqeYDy4sJFM7SA7ZQ",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='GATE-EVENT-LEG.md'\ns=open(p).read()\ns=s.replace('''- the gate was seen more than `max_open_age_s` (120 s) after it opened\n''','''- the gate's session is in the stood-down home (or the home is unreadable: fail closed)\n- the loop's classifier refuses a tier-1 shape the leg's own class set covers (the narrower reading wins)\n''')\ns=s.replace('''| **answer leg** (`gate_answer_leg.py`) | Executes the standing answers and n",
+  "escalated_at": "2026-12-17T22:31:06.233Z",
+  "due": "2026-12-17T22:31:06.233Z",
+  "fired_at": "2026-12-17T22:31:06.459Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_014Hf7avqeYDy4sJFM7SA7ZQ (tool-confirmation) on ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-dea51e104ecd --by <hand>. command: cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='GATE-EVENT-LEG.md'\ns=open(p).read()\ns=s.replace('''- the gate was seen more than `max_open_age_s` (120 s) after it opene",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
