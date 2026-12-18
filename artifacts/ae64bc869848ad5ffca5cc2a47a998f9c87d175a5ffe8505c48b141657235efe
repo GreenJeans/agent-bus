@@ -1,0 +1,109 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 gate toolu_01W6kT68F4ztofYfmgkwrX6D (tool-confirmation) turn a59126fa-5a38-4c86-90b1-7b65aad58378. opened 2026-12-17T20:19:43.216Z (1s ago). why uncovered: command not in envelope: import. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh/mcp-servers/agent-mesh; python3 - <<'EOF'
+import re
+def sub(p, pairs):
+    s=open(p).read()
+    for a,b in pairs:
+        assert a in s,(p,a[:60])
+        s=s.replace(a,b)
+    open(p,'w').write(s)
+
+sub('src/seat-receipt.ts',[
+("""  /** The coordinator's stated basis, verbatim. */
+  basis: string;
+""","""  /** The evidence reference the coordinator gave, as three distinct parts: who verified, on what surface, when (ISO-8601, as given). */
+  evidence: { verifiedBy: string; surface: string; at: string };
+"""),
+("runnerReceipt: { receiptHash: string; filedAt: string; digestHash: string; supersededTo: string; failedChecks: { id: string; detail: string }[] };",
+ "runnerReceipt: { receiptHash: string; filedAt: string; digestHash: string; supersededTo: string };\n  /** The OVERRIDE: every check the runner's own receipt failed, named by the verb from that receipt (never typed by the operator), with its value. */\n  overriddenChecks: { id: string; detail: string }[];"),
+])
+sub('src/seat-registry.ts',[
+("""  /** true when the wake was closed forward by an attested out-of-band close (closeUnverified with an attestation); verified is false too. */
+  attested?: boolean;""","""  /** Present ONLY when the wake was closed forward as an out-of-band OVERRIDE (closeUnverified with an attestation); verified is false too.
+   *  The registry records the override itself: the evidence reference and the check ids it overrode (their values are in the receipt). */
+  override?: { kind: 'out-of-band'; evidence: { verifiedBy: string; surface: string; at: string }; overriddenChecks: string[]; runnerReceiptHash: string };"""),
+])
+sub('seats/seat-registry.schema.json',[
+('"attested": { "type": "boolean" }','''"override": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "evidence", "overriddenChecks", "runnerReceiptHash"],
+              "properties": {
+                "kind": { "const": "out-of-band" },
+                "evidence": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["verifiedBy", "surface", "at"],
+                  "properties": { "verifiedBy": { "type": "string", "minLength": 1 }, "surface": { "type": "string", "minLength": 1 }, "at": { "type": "string", "minLength": 1 } }
+                },
+                "overriddenChecks": { "type": "array", "items": { "type": "string" } },
+                "runnerReceiptHash": { "$ref": "#/$defs/sha256" }
+              }
+            }'''),
+])
+sub('src/seat-host.ts',[
+("  if (attest !== undefined && !attest.basis?.trim()) throw new SeatHostError('an attested close needs a non-empty basis (what was verified, by whom, against what)');",
+"""  if (attest !== undefined) {
+    const e = attest as Partial<OutOfBandAttest>;
+    const missing = (['verifiedBy', 'surface', 'at'] as const).filter((k) => typeof e[k] !== 'string' || !(e[k] as string).trim());
+    if (missing.length) throw new SeatHostError(`an out-of-band close needs an evidence reference: missing ${missing.join(', ')} (who verified, what surface, when)`);
+    if (!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?(Z|[+-]\\d{2}:?\\d{2})$/.test((e.at as string).trim()) || Number.isNaN(Date.parse((e.at as string).trim()))) throw new SeatHostError(`evidence "at" must be an ISO-8601 timestamp with a zone (got "${String(e.at)}")`);
+    if (Date.parse((e.at as string).trim()) > env.now().getTime() + 60_000) throw new SeatHostError(`evidence "at" ${String(e.at)} is in the future`);
+  }"""),
+("""/** The coordinator's attestation for an out-of-band close: the basis (required, non-empty) and who is closing (optional, recorded as declared). */
+export interface OutOfBandAttest {
+  basis: string;
+  by?: string;
+}""","""/** The evidence reference for an out-of-band close, three required parts: who verified the work, on what surface, and when (ISO-8601 with zone). */
+export interface OutOfBandAttest {
+  verifiedBy: string;
+  surface: string;
+  at: string;
+}"""),
+(" * `wake --close-unverified --attest-out-of-band \"<basis>\"`:"," * `wake --close-unverified --attest-out-of-band --attest-verified-by <who> --attest-surface <what> --attest-at <iso>`:"),
+("basis: attest.basis, missing:","evidence: attest, missing:"),
+("  const failedChecks = runnerReceipt.checks.filter((c) => !c.ok).map((c) => ({ id: c.id, detail: c.detail }));","  // The override is named by the verb from the receipt's own failed-check list, never by the operator.\n  const failedChecks = runnerReceipt.checks.filter((c) => !c.ok).map((c) => ({ id: c.id, detail: c.detail }));\n  const evidence = { verifiedBy: attest.verifiedBy.trim(), surface: attest.surface.trim(), at: attest.at.trim() };"),
+("    basis: attest.basis,\n","    evidence,\n"),
+("digestHash: runnerReceipt.runner.digestHash, supersededTo, failedChecks },","digestHash: runnerReceipt.runner.digestHash, supersededTo },\n    overriddenChecks: failedChecks,"),
+("closedBy: { declared: attest.by?.trim() || null, user:","closedBy: { user:"),
+("verified: false, attested: true },","verified: false, override: { kind: 'out-of-band', evidence, overriddenChecks: failedChecks.map((c) => c.id), runnerReceiptHash: runnerReceipt.receiptHash } },"),
+("basis: attest.basis, closedBy:","evidence, overriddenChecks: failedChecks, closedBy:"),
+("closed forward ATTESTED out-of-band (","closed forward as an out-of-band OVERRIDE ("),
+])
+sub('src/seat-receipt.ts',[("closedBy: { declared: string | null; user: string;","closedBy: { user: string;")])
+
+# CLI
+sub('src/seat-host-cli.ts',[
+("""//   node dist/seat-host-cli.js wake      --registry <file> --seat <id> --close-unverified --attest-out-of-band "<basis>" [--attest-by <who>]""",
+"""//   node dist/seat-host-cli.js wake      --registry <file> --seat <id> --close-unverified --attest-out-of-band
+//                                        --attest-verified-by <who> --attest-surface <what> --attest-at <ISO-8601 with zone>"""),
+("[--attest-out-of-band <basis> [--attest-by <who>]]]","[--attest-out-of-band --attest-verified-by <who> --attest-surface <what> --attest-at <iso>]]"),
+("'--attest-out-of-band', '--attest-by',","'--attest-out-of-band', ...ATTEST_VALUED,"),
+])
+s=open('src/seat-host-cli.ts').read()
+s=s.replace("const WAKE_ONLY =","/** The evidence reference of an out-of-band close: three distinct, required parts. --attest-out-of-band itself is a switch. */\nconst ATTEST_VALUED = ['--attest-verified-by', '--attest-surface', '--attest-at'];\nconst WAKE_ONLY =",1)
+# valued set: the earlier replacement put ...ATTEST_VALUED in 'valued' and 'known' (spread ok) but --attest-out-of-band must not be valued
+s=s.replace("const valued = new Set(['--registry', '--seat', '--seat-def', '--decision', '--attest-out-of-band', ...ATTEST_VALUED,","const valued = new Set(['--registry', '--seat', '--seat-def', '--decision', ...ATTEST_VALUED,")
+# the flag lists elsewhere contain '--attest-out-of-band', ...ATTEST_VALUED inside arrays: fine.
+a=s.index("    if (args.includes('--attest-out-of-band') && !args.includes('--close-unverified'))")
+b=s.index("      out({ ok: true, verb, seat: await closeUnverified(env(), p, seatId, attest) });")
+new="""    const attesting = args.includes('--attest-out-of-band');
+    if ((attesting || ATTEST_VALUED.some((f) => args.includes(f))) && !args.includes('--close-unverified')) throw new UsageError('--attest-out-of-band and its evidence flags are only for wake --close-unverified');
+    if (!attesting && ATTEST_VALUED.some((f) => args.includes(f))) throw new UsageError(`${ATTEST_VALUED.filter((f) => args.includes(f)).join(', ')} only with --attest-out-of-band`);
+    if (args.includes('--close-unverified')) {
+      let attest: { verifiedBy: string; surface: string; at: string } | undefined;
+      if (attesting) {
+        // Never from the runner itself: a runner-launched wake carries --detached-child or packet flags; neither combines with a close.
+        for (const f of ['--detach', '--detached-child', '--packet', '--gated', '--resume']) if (args.includes(f)) throw new UsageError(`--attest-out-of-band does not combine with ${f}`);
+        const absent = ATTEST_VALUED.filter((f) => !args.includes(f));
+        if (absent.length) throw new UsageError(`--attest-out-of-band needs an evidence reference: missing ${absent.join(', ')} (who verified, what surface, when)`);
+        const [verifiedBy, surface, at] = ATTEST_VALUED.map((f) => flag(args, f) as string);
+        for (const [f, v] of [['--attest-verified-by', verifiedBy], ['--attest-surface', surface], ['--attest-at', at]] as const) if (!v.trim()) throw new UsageError(`${f} must not be blank`);
+        attest = { verifiedBy: verifiedBy as string, surface: surface as string, at: at as string };
+      }
+"""
+s=s[:a]+new+s[b:]
+open('src/seat-host-cli.ts','w').write(s)
+EOF
+export PATH=/opt/homebrew/bin:$PATH; npx tsc -b 2>&1 | head; sed -n 232,262p src/seat-host-cli.ts
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_01W6kT68F4ztofYfmgkwrX6D (keyed ticket)
