@@ -1,0 +1,7 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 gate toolu_01481kbNer3ejcMNb1p3GnZe (tool-confirmation) turn cbd38a1d-442c-4fb5-a3b8-835fd141af03. opened 2026-12-17T20:17:18.294Z (2s ago). why uncovered: command not in envelope: import. exact gate text:
+export PATH=/opt/homebrew/bin:$PATH; A=/Users/tylermorita/ahpd-spike/work/q4e-bump; M=$A/agent-mesh/mcp-servers/agent-mesh; S=$A/acceptance; rm -rf $S; mkdir -p $S/state $S/data; cp -R $M/seats/keel $S/keel-def; python3 - <<EOF
+import json
+p='$S/keel-def/seat.json'; d=json.load(open(p)); d['lane']['host']='ws://127.0.0.1:9192'; json.dump(d,open(p,'w'),indent=2)
+EOF
+cd $S && export AHP_DEVTUNNEL_HOME=$S/state SEAT_HOST_AHPD_AGENTS=/Users/tylermorita/ahpd-spike/g0/xdg/ahpd/agents; node $M/dist/seat-host-cli.js provision --registry $S/data/registry.json --seat keel --seat-def $S/keel-def --url ws://127.0.0.1:9192 --token-file /Users/tylermorita/ahpd-spike/g0/token.txt 2>&1 | tail -15
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 --gate toolu_01481kbNer3ejcMNb1p3GnZe (keyed ticket)
