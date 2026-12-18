@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/e1f9d4b9-c4cb-481e-8c6e-294af08b059e",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/e1f9d4b9-c4cb-481e-8c6e-294af08b059e gate toolu_01Ca8K5fVtbF6tvkupBH4Req (tool-confirmation) turn 8da0cf97-c914-441a-aaef-3341bbd3ca34. opened 2026-12-18T22:58:29.162Z (1s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:\ncd ~/ahpd-spike/work && ls -la tv28-live-sitting/ENVELOPE-FREEZE-AHP-EVENT-0.md keel-pilot/inputs/ENVELOPE-FREEZE-AHP-EVENT-0.md t2-b-receiver/FREEZE.md; md5 tv28-live-sitting/ENVELOPE-FREEZE-AHP-EVENT-0.md keel-pilot/inputs/ENVELOPE-FREEZE-AHP-EVENT-0.md t2-b-receiver/FREEZE.md t-b-receiver/FREEZE.md\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e1f9d4b9-c4cb-481e-8c6e-294af08b059e --gate toolu_01Ca8K5fVtbF6tvkupBH4Req (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-3078b05fb6f1",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-18T22:58:29.162Z",
+  "due": "2026-12-18T22:58:31.022Z",
+  "fired_at": "2026-12-18T22:58:31.023Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01Ca8K5fVtbF6tvkupBH4Req",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/e1f9d4b9-c4cb-481e-8c6e-294af08b059e",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8da0cf97-c914-441a-aaef-3341bbd3ca34"
+  },
+  "question": "Answer this uncovered gate? toolu_01Ca8K5fVtbF6tvkupBH4Req",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/e1f9d4b9-c4cb-481e-8c6e-294af08b059e"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/e1f9d4b9-c4cb-481e-8c6e-294af08b059e --gate toolu_01Ca8K5fVtbF6tvkupBH4Req"
+    }
+  ]
+}
