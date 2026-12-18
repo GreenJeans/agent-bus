@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-3e02fac53faf",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/f0922eff-7c2a-4ab1-ab72-7622188ae954",
+    "turnId": "c3ece2de-5d06-49c2-a28b-81c81f099198",
+    "gateId": "toolu_018cVDHhUxsMwMV7w5vzUX1M",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/fleet-data; cat fleet-data.log; grep -n -i -E \"needs|stuck|attention|blocked\" DONE-FLEET-DATA.md BRIEF.md | head -30; curl -s -m5 127.0.0.1:9193/health | head -c 500",
+  "escalated_at": "2026-12-18T13:30:57.598Z",
+  "due": "2026-12-18T13:35:57.598Z",
+  "fired_at": "2026-12-18T13:35:57.671Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_018cVDHhUxsMwMV7w5vzUX1M (tool-confirmation) on ahp-session:/f0922eff-7c2a-4ab1-ab72-7622188ae954 turn c3ece2de-5d06-49c2-a28b-81c81f099198. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-3e02fac53faf --by <hand>. command: cd ~/ahpd-spike/work/fleet-data; cat fleet-data.log; grep -n -i -E \"needs|stuck|attention|blocked\" DONE-FLEET-DATA.md BRIEF.md | head -30; curl -s -m5 127.0.0.1:9193/health | head -c 500",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
