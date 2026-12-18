@@ -1,0 +1,104 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/f0841622-c743-450b-b3a9-1049973e544f gate toolu_01LS7RmxeM5hwPiEzHQhET1J (tool-confirmation) turn 24c45bfc-b96a-4caa-af94-b8969352e634. opened 2026-12-17T22:51:17.382Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:
+mkdir -p spike fixtures state && cat > spike/verify_binding_hook.py <<'EOF'
+#!/usr/bin/env python3
+"""D-0223 spike hook: VERIFY-BINDING AT DISPATCH.
+Contract mirrors Claude Code PreToolUse: JSON on stdin, exit 0 = allow,
+exit 2 + stderr reason = block. Fails CLOSED on any parse/shape error.
+Receipt (one JSON line per firing, allowed or refused) appended to
+$HOOK_RECEIPTS (default state/receipts.jsonl) - the evidence-channel stand-in."""
+import json, sys, os, time, hashlib, uuid
+
+RECEIPTS = os.environ.get("HOOK_RECEIPTS", os.path.join(os.path.dirname(__file__), "..", "state", "receipts.jsonl"))
+
+def decide(payload):
+    spec = (payload.get("tool_input") or {}).get("spec")
+    if not isinstance(spec, dict):
+        return "refuse", "no-spec", "dispatch carries no parseable spec"
+    vb = (spec.get("build") or {}).get("verifyBinding")
+    if not isinstance(vb, dict):
+        return "refuse", "no-verify-binding", "build.verifyBinding missing"
+    for k in ("verifier", "check"):
+        if not isinstance(vb.get(k), str) or not vb[k].strip():
+            return "refuse", "incomplete-verify-binding", f"build.verifyBinding.{k} empty/missing"
+    return "allow", "bound", f"verifier={vb['verifier']}"
+
+def main():
+    raw = sys.stdin.read()
+    try:
+        payload = json.loads(raw)
+        verdict, code, why = decide(payload)
+    except Exception as e:  # fail closed
+        payload, verdict, code, why = {}, "refuse", "hook-error", f"unparseable input: {e}"
+    spec = (payload.get("tool_input") or {}).get("spec") or {}
+    rec = {
+        "receipt_id": str(uuid.uuid4()), "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "hook": "verify-binding-at-dispatch", "hook_version": 1,
+        "event": payload.get("hook_event_name", "PreToolUse"),
+        "tool": payload.get("tool_name"), "dispatch_name": (spec.get("build") or {}).get("name"),
+        "input_sha256": hashlib.sha256(raw.encode()).hexdigest(),
+        "verdict": verdict, "reason_code": code, "detail": why,
+    }
+    os.makedirs(os.path.dirname(os.path.abspath(RECEIPTS)), exist_ok=True)
+    with open(RECEIPTS, "a") as f:
+        f.write(json.dumps(rec) + "\n")
+    if verdict == "refuse":
+        sys.stderr.write(f"REFUSED by verify-binding hook: {code}: {why}\n")
+        sys.exit(2)
+    sys.exit(0)
+
+main()
+EOF
+cat > spike/dispatch_register.py <<'EOF'
+#!/usr/bin/env python3
+"""SPIKE-LOCAL stand-in for the dispatch-register CLI (isolated; never the live register).
+Usage: dispatch_register.py <spec.json>   env: REGISTER (jsonl), HOOKS_DIR (hook settings)
+Runs every PreToolUse hook configured in hooks.json for tool 'dispatch-register' BEFORE
+the write; non-zero 2 from a hook blocks the write. No hooks configured => see FAIL_MODE."""
+import json, sys, os, subprocess
+here = os.path.dirname(os.path.abspath(__file__))
+REGISTER = os.environ.get("REGISTER", os.path.join(here, "..", "state", "register.jsonl"))
+HOOKS = os.environ.get("HOOKS_CONFIG", os.path.join(here, "hooks.json"))
+FAIL_MODE = os.environ.get("HOOK_ABSENT_MODE", "closed")  # closed|open (spike demo of both)
+
+spec = json.load(open(sys.argv[1]))
+payload = json.dumps({"hook_event_name": "PreToolUse", "tool_name": "dispatch-register", "tool_input": {"spec": spec}})
+try:
+    cfg = json.load(open(HOOKS))
+    cmds = [h["command"] for h in cfg["hooks"]["PreToolUse"] if h["matcher"] == "dispatch-register"]
+except Exception:
+    cmds = []
+if not cmds:
+    if FAIL_MODE == "closed":
+        sys.stderr.write("REFUSED: no enforcement hook configured (fail-closed)\n"); sys.exit(3)
+    sys.stderr.write("WARN: no hook configured, proceeding (fail-open)\n")
+for c in cmds:
+    r = subprocess.run(c, shell=True, input=payload, text=True, capture_output=True)
+    if r.returncode != 0:
+        sys.stderr.write(r.stderr); print("DISPATCH BLOCKED"); sys.exit(2)
+os.makedirs(os.path.dirname(os.path.abspath(REGISTER)), exist_ok=True)
+with open(REGISTER, "a") as f: f.write(json.dumps(spec) + "\n")
+print("DISPATCH REGISTERED", spec["build"]["name"])
+EOF
+cat > spike/hooks.json <<EOF
+{"hooks":{"PreToolUse":[{"matcher":"dispatch-register","command":"python3 $PWD/spike/verify_binding_hook.py"}]}}
+EOF
+python3 - <<'EOF'
+import json
+s=json.load(open("spec-d0223.json"))
+u=json.loads(json.dumps(s)); u["build"]["name"]="fixture-unbound"
+b=json.loads(json.dumps(s)); b["build"]["name"]="fixture-bound"
+b["build"]["verifyBinding"]={"verifier":"seat-verifier-fixture","check":"test -s DONE-fixture.md"}
+json.dump(u,open("fixtures/unbound.json","w"),indent=1); json.dump(b,open("fixtures/bound.json","w"),indent=1)
+EOF
+rm -f state/*
+export REGISTER=$PWD/state/register.jsonl HOOK_RECEIPTS=$PWD/state/receipts.jsonl
+echo "== UNBOUND"; python3 spike/dispatch_register.py fixtures/unbound.json; echo "exit=$?"
+echo "register after: $(cat state/register.jsonl 2>/dev/null | wc -l) rows"
+echo "== BOUND"; python3 spike/dispatch_register.py fixtures/bound.json; echo "exit=$?"
+echo "register after: $(wc -l < state/register.jsonl) rows"
+echo "== FAIL MODES"
+echo "-- hook config absent, closed:"; HOOKS_CONFIG=/nonexistent python3 spike/dispatch_register.py fixtures/unbound.json; echo "exit=$?"
+echo "-- hook config absent, open:"; HOOK_ABSENT_MODE=open HOOKS_CONFIG=/nonexistent python3 spike/dispatch_register.py fixtures/unbound.json; echo "exit=$?"
+echo "-- garbage to hook directly:"; echo 'not json' | python3 spike/verify_binding_hook.py; echo "exit=$?"
+echo "== RECEIPTS"; cat state/receipts.jsonl; echo "register:"; cat state/register.jsonl | python3 -c "import sys,json;[print(json.loads(l)['build']['name']) for l in sys.stdin]"
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f0841622-c743-450b-b3a9-1049973e544f --gate toolu_01LS7RmxeM5hwPiEzHQhET1J (keyed ticket)
