@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-7231f8ec1cf3",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01GwuNKywbrAtD9St2HEz23G",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8f364ee0-2a82-48de-ae4f-7570309ac2c0"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: import",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 -I - <<'E'\nimport json,collections\nev=[json.loads(l) for l in open('evidence/hist/recv/feed.jsonl')]\nprint([(e['kind'],e['at'],e['payload'].get('wakeId')) for e in ev])\ntr=[json.loads(l) for l in open('/Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/trace/reed-keel.jsonl')]\nprint([(r['at'],r['op'],r.get('wakeId')) for r in tr if r['op'].startswith('wake')])\nE",
+  "gate_text_truncated": false,
+  "command_shape": "python3 -I - <<'E'\nimport json,collections\nev=[json.loads(l) for l in open('evidence/hist/recv/feed.jsonl')]\nprint([(e['kind'],e['at'],e['payload'].get('wakeId')) for e in ev])\ntr=[json.loads(l) for l in open('/Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/trace/reed-keel.jsonl')]\nprint([(r['at'],r['op'],r.get('wakeId')) for r in tr if r['op'].startswith('wake')])\nE",
+  "escalated_at": "2026-12-17T19:46:43.092Z",
+  "due": "2026-12-17T19:46:44.831Z",
+  "fired_at": "2026-12-17T19:46:44.833Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af gate toolu_01GwuNKywbrAtD9St2HEz23G (tool-confirmation) turn 8f364ee0-2a82-48de-ae4f-7570309ac2c0. opened 2026-12-17T19:46:43.092Z (1s ago). why uncovered: command not in envelope: import. exact gate text:\npython3 -I - <<'E'\nimport json,collections\nev=[json.loads(l) for l in open('evidence/hist/recv/feed.jsonl')]\nprint([(e['kind'],e['at'],e['payload'].get('wakeId')) for e in ev])\ntr=[json.loads(l) for l in open('/Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/trace/reed-keel.jsonl')]\nprint([(r['at'],r['op'],r.get('wakeId')) for r in tr if r['op'].startswith('wake')])\nE\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af --gate toolu_01GwuNKywbrAtD9St2HEz23G (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01GwuNKywbrAtD9St2HEz23G",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af --gate toolu_01GwuNKywbrAtD9St2HEz23G"
+    }
+  ]
+}
