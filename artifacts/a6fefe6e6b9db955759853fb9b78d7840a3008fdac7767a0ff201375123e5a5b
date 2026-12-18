@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-fbe5ab87bb97",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+    "turnId": "36c98097-6768-4388-abf8-6fca3028e2cd",
+    "gateId": "toolu_0141ocjJSRWPuX3RMfY9czKD",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='skin.py'\ns=open(p).read()\n\n# answered-by-panel state inside slot state (kept minimal; item 4 builds the lifecycle on it)\nold='''    cls, digest = gate_classifier(g, row)\n    kind = g.get(\"kind\")\n    if cls is None or digest is None or not command_verified(g, digest):'''\nnew='''    cls, digest = gate_classifier(g, row)\n    kind = g.get(\"kind\")\n    if digest is not None and any(a.get(\"gate_id\") == g.get(\"gate_id\") and a.get(\"command_hash\") == digest\n                           ",
+  "escalated_at": "2026-12-17T18:34:25.667Z",
+  "due": "2026-12-17T18:34:25.667Z",
+  "fired_at": "2026-12-17T18:34:25.872Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_0141ocjJSRWPuX3RMfY9czKD (tool-confirmation) on ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 turn 36c98097-6768-4388-abf8-6fca3028e2cd. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-fbe5ab87bb97 --by <hand>. command: python3 - <<'EOF'\np='skin.py'\ns=open(p).read()\n\n# answered-by-panel state inside slot state (kept minimal; item 4 builds the lifecycle on it)\nold='''    cls, digest = gate_classifier(g, row)\n    kind ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
