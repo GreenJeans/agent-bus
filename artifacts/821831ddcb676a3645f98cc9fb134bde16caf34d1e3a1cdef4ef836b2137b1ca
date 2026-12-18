@@ -1,0 +1,58 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01GWm8oS64p5gX6Rjr7cgS2x (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T22:16:50.877Z (1s ago). why uncovered: command not in envelope: def. exact gate text:
+cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'
+p='gate_classes.py'
+s=open(p).read()
+def rep(a,b,n=1):
+    global s
+    assert a in s,a[:70]
+    s=s.replace(a,b,n)
+rep('''        if t0 == "cd":
+            if len(toks) > 1:
+                cwd = ctx.norm(toks[1], cwd)
+                if not ctx.write_ok(cwd):
+                    return False, ""
+            continue''','''        if t0 == "cd":
+            if len(toks) > 1:
+                tgt = toks[1]
+                if "$" in tgt:  # a variable cd target is resolved from this command's own assignments or refused
+                    for _ in range(3):
+                        m = re.search(r"\\$(\\w+)|\\$\\{(\\w+)\\}", tgt)
+                        if not m:
+                            break
+                        var = m.group(1) or m.group(2)
+                        val = ctx.home if var == "HOME" else assigns.get(var)
+                        if val is None:
+                            return False, ""
+                        tgt = tgt.replace("${" + var + "}", val).replace("$" + var, val)
+                    if "$" in tgt:
+                        return False, ""
+                cwd = ctx.norm(tgt, cwd)
+                if not ctx.write_ok(cwd):
+                    return False, ""
+            continue''')
+rep('''        if t0 == "cd":
+            if len(toks) > 1:
+                cwd = ctx.norm(toks[1], cwd)
+                if not ctx.read_ok(cwd) or ctx.is_root_path(toks[1]):
+                    return False, ""
+            continue''','''        if t0 == "cd":
+            if len(toks) > 1:
+                if "$" in toks[1] and not toks[1].startswith("$HOME"):
+                    return False, ""  # an unresolved variable cd target: cwd unknown
+                cwd = ctx.norm(toks[1], cwd)
+                if not ctx.read_ok(cwd) or ctx.is_root_path(toks[1]):
+                    return False, ""
+            continue''')
+open(p,'w').write(s)
+p='tests/test_gate_classes.py'
+t=open(p).read()
+t=t.replace('''        self.assertFalse(cl("cd %s/x && (ls)" % W, W).ok)                     # cwd moved before the group: escalate''','''        self.assertTrue(cl("cd %s/x && (ls)" % W, W).ok)                      # cwd tracked into the group
+        self.assertFalse(cl("cd /etc && (ls)", W).ok)                          # tracked cwd outside every zone
+        self.assertFalse(cl("cd $X && (touch f)", W).ok)                       # unresolvable cd target
+        self.assertFalse(cl("X=/etc; cd $X && (touch f)", W).ok)
+        self.assertTrue(cl("echo $((1+2))", W).ok)''')
+t=t.replace("test_subshell_group_covered_when_cwd_is_untracked_free","test_subshell_group_cwd_is_tracked_into_the_group")
+open(p,'w').write(t)
+E
+cd tests && python3 -W ignore -m unittest test_gate_classes test_gate_leg_port test_gate_event_leg 2>&1 | tail -6
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01GWm8oS64p5gX6Rjr7cgS2x (keyed ticket)
