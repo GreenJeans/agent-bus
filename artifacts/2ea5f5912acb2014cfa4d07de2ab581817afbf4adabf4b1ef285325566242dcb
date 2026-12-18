@@ -1,0 +1,21 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_018bfVmNKKvDfgujDRxYpcdv (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T18:09:07.918Z (1s ago). why uncovered: path outside workdir: /Users/tylermorita/repos/cb-seats-live-convenings. exact gate text:
+cd /Users/tylermorita/repos/cb-seats-live-convenings && grep -n "\bboard\b\|\bC\b" tests/test_convenings_collector.py | head; python3 - <<'EOF'
+p="/Users/tylermorita/repos/cb-seats-live-convenings/tests/test_convenings_collector.py"
+s=open(p).read()
+a='''# ------------------------------------------------------ the alias map (read-side)'''
+b='''class Registration(unittest.TestCase):
+
+    def test_registration_validates_under_the_contract(self):
+        reg = C.load_collectors()["convenings"]
+        self.assertEqual(reg["intake_kinds"], ["note"])
+        self.assertEqual(reg["sources"], ["convenings"])
+        self.assertEqual(reg["state"], "~/workspace/agent-platforms/convenings-state.json")
+        self.assertEqual(reg["cadence_s"], 900)
+        self.assertEqual(cc.load_config()["session_current_s"], 60)
+
+
+# ------------------------------------------------------ the alias map (read-side)'''
+assert a in s; s=s.replace(a,b,1); open(p,"w").write(s)
+EOF
+python3 -m unittest tests.test_convenings_collector tests.test_seats_live_convenings 2>&1 | tail -2
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_018bfVmNKKvDfgujDRxYpcdv (keyed ticket)

@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-0e95b1eb59b0",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_018bfVmNKKvDfgujDRxYpcdv",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /Users/tylermorita/repos/cb-seats-live-convenings",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/repos/cb-seats-live-convenings && grep -n \"\\bboard\\b\\|\\bC\\b\" tests/test_convenings_collector.py | head; python3 - <<'EOF'\np=\"/Users/tylermorita/repos/cb-seats-live-convenings/tests/test_convenings_collector.py\"\ns=open(p).read()\na='''# ------------------------------------------------------ the alias map (read-side)'''\nb='''class Registration(unittest.TestCase):\n\n    def test_registration_validates_under_the_contract(self):\n        reg = C.load_collectors()[\"convenings\"]\n        self.assertEqual(reg[\"intake_kinds\"], [\"note\"])\n        self.assertEqual(reg[\"sources\"], [\"convenings\"])\n        self.assertEqual(reg[\"state\"], \"~/workspace/agent-platforms/convenings-state.json\")\n        self.assertEqual(reg[\"cadence_s\"], 900)\n        self.assertEqual(cc.load_config()[\"session_current_s\"], 60)\n\n\n# ------------------------------------------------------ the alias map (read-side)'''\nassert a in s; s=s.replace(a,b,1); open(p,\"w\").write(s)\nEOF\npython3 -m unittest tests.test_convenings_collector tests.test_seats_live_convenings 2>&1 | tail -2",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/repos/cb-seats-live-convenings && grep -n \"\\bboard\\b\\|\\bC\\b\" tests/test_convenings_collector.py | head; python3 - <<'EOF'\np=\"/Users/tylermorita/repos/cb-seats-live-convenings/tests/test_convenings_collector.py\"\ns=open(p).read()\na='''# ------------------------------------------------------ the alias map (read-side)'''\nb='''class Registration(unittest.TestCase):\n\n    def test_registration_validates_under_the_contract(self):\n        reg = C.load_collectors()[\"convenings\"]\n        self.assertEqual(reg[\"intake_kinds\"], [\"note\"])\n        self.assertEqual(reg[\"sources\"], [\"convenings\"])\n        self.assertEqual(reg[\"state\"], \"~/workspace/agent-platforms/convenings-state.json\")\n        self.assertEqual(reg[\"cadence_s\"], 900)\n        self.assertEqual(cc.load_config()[\"session_current_s\"], 60)\n\n\n# ------------------------------------------------------ the alias map (read-side)'''\nassert a in s; s=s.replace(a,b,1); open(p,\"w\").write(s)\nEOF\npython3 -m unittest tests.test_convenings_collector tests.test_seats_live_convenings 2>&1 | tail -2",
+  "escalated_at": "2026-12-17T18:09:07.918Z",
+  "due": "2026-12-17T18:09:09.732Z",
+  "fired_at": "2026-12-17T18:09:09.736Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_018bfVmNKKvDfgujDRxYpcdv (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T18:09:07.918Z (1s ago). why uncovered: path outside workdir: /Users/tylermorita/repos/cb-seats-live-convenings. exact gate text:\ncd /Users/tylermorita/repos/cb-seats-live-convenings && grep -n \"\\bboard\\b\\|\\bC\\b\" tests/test_convenings_collector.py | head; python3 - <<'EOF'\np=\"/Users/tylermorita/repos/cb-seats-live-convenings/tests/test_convenings_collector.py\"\ns=open(p).read()\na='''# ------------------------------------------------------ the alias map (read-side)'''\nb='''class Registration(unittest.TestCase):\n\n    def test_registration_validates_under_the_contract(self):\n        reg = C.load_collectors()[\"convenings\"]\n        self.assertEqual(reg[\"intake_kinds\"], [\"note\"])\n        self.assertEqual(reg[\"sources\"], [\"convenings\"])\n        self.assertEqual(reg[\"state\"], \"~/workspace/agent-platforms/convenings-state.json\")\n        self.assertEqual(reg[\"cadence_s\"], 900)\n        self.assertEqual(cc.load_config()[\"session_current_s\"], 60)\n\n\n# ------------------------------------------------------ the alias map (read-side)'''\nassert a in s; s=s.replace(a,b,1); open(p,\"w\").write(s)\nEOF\npython3 -m unittest tests.test_convenings_collector tests.test_seats_live_convenings 2>&1 | tail -2\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_018bfVmNKKvDfgujDRxYpcdv (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
