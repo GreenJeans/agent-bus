@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-504d82651b4a",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/f93dc1f3-0fc5-40ff-b567-5179026d1dd4",
+    "turnId": "219983b1-2bf5-4200-8b68-0307ef03e716",
+    "gateId": "toolu_01EfM2XwJVvDjriJKubE1fMQ",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/workspace/gate-router && python3 - <<'E'\np='gate_classes.py'\ns=open(p).read()\ns=s.replace('FLEET_READ_HEADS = EV_READ_HEADS | {\"cut\", \"sort\", \"uniq\", \"tr\", \"diff\", \"comm\", \"jq\"}',\n'''# D-0268: process/port/service read-heads (`which` is already in EV_READ_HEADS). `launchctl` is NOT a head here: only the\n# `launchctl list` verb is carved out below (_launchctl_list_ok); every other launchctl verb stays refused.\nFLEET_READ_HEADS = EV_READ_HEADS | {\"cut\", \"sort\", \"uniq\", \"tr\", \"diff\", \"comm\", \"",
+  "escalated_at": "2026-12-18T14:01:32.603Z",
+  "due": "2026-12-18T14:01:32.603Z",
+  "fired_at": "2026-12-18T14:01:32.846Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01EfM2XwJVvDjriJKubE1fMQ (tool-confirmation) on ahp-session:/f93dc1f3-0fc5-40ff-b567-5179026d1dd4 turn 219983b1-2bf5-4200-8b68-0307ef03e716. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-504d82651b4a --by <hand>. command: cd ~/workspace/gate-router && python3 - <<'E'\np='gate_classes.py'\ns=open(p).read()\ns=s.replace('FLEET_READ_HEADS = EV_READ_HEADS | {\"cut\", \"sort\", \"uniq\", \"tr\", \"diff\", \"comm\", \"jq\"}',\n'''# D-0268: pr",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
