@@ -1,0 +1,82 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_01UeY2ZB1Z3JR8n3aeWD3Lbs (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T17:18:28.747Z (1s ago). why uncovered: command substitution: empty. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/tv31-controls/agent-mesh/traceview && python3 - <<'EOF'
+p='skin.py'
+s=open(p).read()
+
+# 1. census + claim helpers, placed before _link
+anchor = "def _link(r):"
+helper = '''def gate_census(rows, ctx):
+    """Every open gate in the live stratum, once: ``[(row, gate|None)]``.
+
+    ``None`` is a WAITING-GATE row with no structured gate (the answerer and
+    the command are not on record). This is the ONE derivation the header
+    claim, the panel-actions line and (F-TV-31 item 4) the counts read: a
+    claim about gates is computed from the same rows the page draws."""
+    out = []
+    for r in rows:
+        if r["state"] in HISTORY_STATES:
+            continue
+        gates = [g for p in (r.get("ahp") or {}).get("sessions") or [] for g in p.get("open_gates") or []]
+        for g in gates:
+            out.append((r, g))
+        if not gates and r["state"] == "WAITING-GATE":
+            out.append((r, None))
+    return out
+
+
+def gate_claim(rows, ctx):
+    """The page's claim about gate answering, COMPUTED (F-TV-31 item 2): how many
+    of the open gates this page can answer, from the very predicate that decides
+    whether a row renders a control (``gate_answer_offered``). Never boilerplate."""
+    census = gate_census(rows, ctx)
+    total = len(census)
+    answerable = sum(1 for r, g in census if g is not None and gate_answer_offered(g, r, ctx["capable"], "live"))
+    return {"total": total, "answerable": answerable, "capable": ctx["capable"]}
+
+
+def header_claim(claim):
+    """The header's capability sentence, derived from ``gate_claim``. While no
+    gate is answerable here the interim wording (F-TV-31) stands: it is the
+    honest sentence, and it is the one this derivation produces at zero."""
+    if claim["answerable"] == 0:
+        return "read-only \\u2014 gates cannot be answered from this page (F-TV-31)"
+    return "read-only except gate answers: %d of %d open gate%s answerable here" % (
+        claim["answerable"], claim["total"], "" if claim["total"] == 1 else "s")
+
+
+def leg_claim(claim):
+    if not claim["capable"]:
+        return "not live \\u2014 no answer control renders"
+    return "live (capabilities.gate_answer); %d of %d open gate%s answerable here" % (
+        claim["answerable"], claim["total"], "" if claim["total"] == 1 else "s")
+
+
+'''
+assert anchor in s
+s=s.replace(anchor, helper+anchor,1)
+
+# 2. panel actions line
+old='''           'Gate answer return leg: %s.</p>' % ("live (capabilities.gate_answer)" if ctx["capable"]
+                                                 else "not live — no answer control renders")]'''
+new='''           'Gate answer return leg: %s.</p>' % leg_claim(ctx["claim"])]'''
+assert old in s; s=s.replace(old,new)
+
+# 3. ctx + header
+old='''        "functions": doc.get("functions") if isinstance(doc.get("functions"), list) else None,
+    }
+'''
+new='''        "functions": doc.get("functions") if isinstance(doc.get("functions"), list) else None,
+    }
+    ctx["claim"] = gate_claim(rows, ctx)
+'''
+assert old in s; s=s.replace(old,new)
+old='''        '<p class="meta">page generated %s · %d entities · read-only%s · refreshes every %ds</p>' % (
+            _h(doc.get("generated_at")), len(rows),
+            " except the gate answer" if ctx["capable"] else "", REFRESH_S),'''
+new='''        '<p class="meta" data-claim-header>page generated %s · %d entities · %s · refreshes every %ds</p>' % (
+            _h(doc.get("generated_at")), len(rows), _h(header_claim(ctx["claim"])), REFRESH_S),'''
+assert old in s; s=s.replace(old,new)
+open(p,'w').write(s)
+EOF
+grep -n "HISTORY_STATES =" skin.py | head -2; sed -n 270,295p tests/test_tv15_render.py
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01UeY2ZB1Z3JR8n3aeWD3Lbs (keyed ticket)
