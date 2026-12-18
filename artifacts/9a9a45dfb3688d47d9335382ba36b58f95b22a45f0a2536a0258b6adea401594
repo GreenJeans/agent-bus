@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-3b31959c6160",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01VqiSVEQ8Qnz7PMWKWMxpJT",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "36c98097-6768-4388-abf8-6fca3028e2cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: import",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=.:traceview/tests python3 - <<'EOF'\nimport tv15_docs as D, json\nd=D.contract_doc()\nr=[r for r in d['entities'] if r['entity']==D.IN_CLASS_ROW][0]\nprint(json.dumps(r['ahp']['sessions'][0]['open_gates'],indent=1)[:1500])\nprint(d.get('control'), d.get('capabilities'))\nprint([ (r['entity'],r['state'],len([g for p in (r.get('ahp') or {}).get('sessions') or [] for g in p['open_gates']])) for r in d['entities'] if r['state']=='WAITING-GATE'])\nEOF\ngrep -n \"def leg\" -A22 traceview/panelcontrol.py | head -40; grep -n \"def _ahp_gate\\|answerer\" traceview/collectors.py | head -20",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=.:traceview/tests python3 - <<'EOF'\nimport tv15_docs as D, json\nd=D.contract_doc()\nr=[r for r in d['entities'] if r['entity']==D.IN_CLASS_ROW][0]\nprint(json.dumps(r['ahp']['sessions'][0]['open_gates'],indent=1)[:1500])\nprint(d.get('control'), d.get('capabilities'))\nprint([ (r['entity'],r['state'],len([g for p in (r.get('ahp') or {}).get('sessions') or [] for g in p['open_gates']])) for r in d['entities'] if r['state']=='WAITING-GATE'])\nEOF\ngrep -n \"def leg\" -A22 traceview/panelcontrol.py | head -40; grep -n \"def _ahp_gate\\|answerer\" traceview/collectors.py | head -20",
+  "escalated_at": "2026-12-17T18:04:16.363Z",
+  "due": "2026-12-17T18:04:18.300Z",
+  "fired_at": "2026-12-17T18:04:18.301Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_01VqiSVEQ8Qnz7PMWKWMxpJT (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T18:04:16.363Z (1s ago). why uncovered: command not in envelope: import. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=.:traceview/tests python3 - <<'EOF'\nimport tv15_docs as D, json\nd=D.contract_doc()\nr=[r for r in d['entities'] if r['entity']==D.IN_CLASS_ROW][0]\nprint(json.dumps(r['ahp']['sessions'][0]['open_gates'],indent=1)[:1500])\nprint(d.get('control'), d.get('capabilities'))\nprint([ (r['entity'],r['state'],len([g for p in (r.get('ahp') or {}).get('sessions') or [] for g in p['open_gates']])) for r in d['entities'] if r['state']=='WAITING-GATE'])\nEOF\ngrep -n \"def leg\" -A22 traceview/panelcontrol.py | head -40; grep -n \"def _ahp_gate\\|answerer\" traceview/collectors.py | head -20\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01VqiSVEQ8Qnz7PMWKWMxpJT (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01VqiSVEQ8Qnz7PMWKWMxpJT",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01VqiSVEQ8Qnz7PMWKWMxpJT"
+    }
+  ]
+}
