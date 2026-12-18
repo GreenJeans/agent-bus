@@ -1,0 +1,50 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_011LFstjhuPDB4bpri4vzLte (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T22:30:24.863Z (1s ago). why uncovered: command not in envelope: import. exact gate text:
+cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'
+import json,collections
+FEED='/Users/tylermorita/Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl'
+ev=[json.loads(l) for l in open('/Users/tylermorita/workspace/gate-answer-leg/out/leg-events.jsonl')]
+first=ev[:932]
+ans=[e for e in first if e['type']=='gate_standing_answered']
+ids={e['gate']['gateId'] for e in ans}
+print('leg answered',len(ans),len(ids))
+feed=collections.defaultdict(list)
+for l in open(FEED):
+    try:e=json.loads(l)
+    except: continue
+    if e['gate'].get('gateId') in ids: feed[e['gate']['gateId']].append(e)
+c=collections.Counter(); cl=collections.Counter(); nores=0
+lat=[]
+for gid in ids:
+    r=[e for e in feed[gid] if e['type']=='gate_resolved']
+    o=[e for e in feed[gid] if e['type']=='gate_opened']
+    if not r: nores+=1; continue
+    c[(r[0]['answerer'],r[0]['how'])]+=1
+    cl[o[0]['classification'] if o else None]+=1
+print('feed resolutions for the 68:',c,'no resolve line',nores)
+print('attend classification at open:',cl)
+# loop answers.jsonl rows for same gates
+loop=[json.loads(l) for l in open('/Users/tylermorita/ahpd-spike/work/gate-answer/answers.jsonl')]
+print('loop answers rows',len(loop),'overlap with leg-answered gates',len({r['gate'] for r in loop}&ids))
+# receipts: leg receipt says resolution
+rc=collections.Counter()
+for e in ans:
+    import re
+    m=re.search(r"'resolution': '([^']+)'",e['receipt']); rc[m.group(1) if m else e['receipt'][:30]]+=1
+print('leg receipts resolution:',rc)
+# feed totals
+tot=collections.Counter(); 
+for l in open(FEED):
+    try:e=json.loads(l)
+    except: continue
+    if e['type']=='gate_resolved': tot[(e['answerer'],e['how'])]+=1
+print('feed-wide resolutions',tot)
+# time between leg answer and feed resolved
+import datetime
+def p(s): return datetime.datetime.strptime(s,'%Y-%m-%dT%H:%M:%S.%fZ')
+d=[]
+for e in ans:
+    r=[x for x in feed[e['gate']['gateId']] if x['type']=='gate_resolved']
+    if r: d.append((p(r[0]['ts'])-p(e['ts'])).total_seconds())
+d.sort(); print('feed resolved minus leg answered (s): min %.1f median %.1f max %.1f'%(d[0],d[len(d)//2],d[-1]), 'negative:',sum(1 for x in d if x<0))
+E
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_011LFstjhuPDB4bpri4vzLte (keyed ticket)
