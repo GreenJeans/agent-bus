@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-1ecd5b437c31",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07",
+    "turnId": "bc4553b2-4d31-41bf-a989-b0d5a38265ef",
+    "gateId": "toolu_01XEnhr8TdHFa9aPvcY5Pxu1",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && node --test tests/planner-pass-s15.test.mjs 2>&1 | grep -vE \"^\\s+at |duration_ms|^# \" | head -80",
+  "escalated_at": "2026-12-17T18:16:17.160Z",
+  "due": "2026-12-17T18:16:17.160Z",
+  "fired_at": "2026-12-17T18:16:17.394Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01XEnhr8TdHFa9aPvcY5Pxu1 (tool-confirmation) on ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 turn bc4553b2-4d31-41bf-a989-b0d5a38265ef. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-1ecd5b437c31 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH && node --test tests/planner-pass-s15.test.mjs 2>&1 | grep -vE \"^\\s+at |duration_ms|^# \" | head -80",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
