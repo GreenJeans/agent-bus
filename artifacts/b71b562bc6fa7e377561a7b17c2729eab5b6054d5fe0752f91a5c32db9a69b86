@@ -1,0 +1,9 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 gate toolu_01FqYRKX6YuMJf8xnXBVe1Eq (tool-confirmation) turn bc4553b2-4d31-41bf-a989-b0d5a38265ef. opened 2026-12-17T18:48:28.980Z (2s ago). why uncovered: command not in envelope: v. exact gate text:
+export PATH=/opt/homebrew/bin:$PATH && python3 - <<'EOF'
+p='src/planner-refusal.ts'
+s=open(p).read()
+s=s.replace("(typeof v === 'string' ? v : v === undefined","(typeof v === 'string' ? (v === '' ? '\"\"' : v) : v === undefined")
+open(p,'w').write(s)
+EOF
+npx tsc -b && node --test --test-name-pattern="PP-4" tests/planner-pass-s15.test.mjs 2>&1 | grep -A12 "TypeError" | head -20
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 --gate toolu_01FqYRKX6YuMJf8xnXBVe1Eq (keyed ticket)
