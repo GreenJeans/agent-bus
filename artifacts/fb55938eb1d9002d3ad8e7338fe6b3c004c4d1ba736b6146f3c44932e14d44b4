@@ -1,0 +1,7 @@
+escalated gate toolu_01Ex7qvv8uvYE1w7KELW42ug (tool-confirmation) on ahp-session:/222ee8b3-ca6a-4dae-9273-52af90bc1a41 turn 18c8a017-c382-426f-a69f-774e9aba6add. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-41e44a335502 --by <hand>. command: cd ~/ahpd-spike/work/gate-answer; python3 - <<'E'
+import json,collections
+c=collections.Counter()
+for l in open('answers.jsonl'):
+    try:r=json.loads(l)
+    except: c['bad']+=1;continue
+    c[(r.get(
