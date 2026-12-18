@@ -1,0 +1,9 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af gate toolu_01GwuNKywbrAtD9St2HEz23G (tool-confirmation) turn 8f364ee0-2a82-48de-ae4f-7570309ac2c0. opened 2026-12-17T19:46:43.092Z (1s ago). why uncovered: command not in envelope: import. exact gate text:
+python3 -I - <<'E'
+import json,collections
+ev=[json.loads(l) for l in open('evidence/hist/recv/feed.jsonl')]
+print([(e['kind'],e['at'],e['payload'].get('wakeId')) for e in ev])
+tr=[json.loads(l) for l in open('/Users/tylermorita/ahpd-spike/work/seat-host-spike/seat-data/trace/reed-keel.jsonl')]
+print([(r['at'],r['op'],r.get('wakeId')) for r in tr if r['op'].startswith('wake')])
+E
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af --gate toolu_01GwuNKywbrAtD9St2HEz23G (keyed ticket)
