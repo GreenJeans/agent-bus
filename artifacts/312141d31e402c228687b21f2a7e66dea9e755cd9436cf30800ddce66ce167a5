@@ -1,0 +1,9 @@
+escalated gate toolu_015TGPGqwJX9c9kPz9R8JmuP (tool-confirmation) on ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 turn 36c98097-6768-4388-abf8-6fca3028e2cd. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-5c511925f817 --by <hand>. command: python3 - <<'EOF'
+import re
+# ahp.spec AHP3
+p='tests/ahp.spec.ts'; s=open(p).read()
+old="""    await expect(page.locator('script')).toHaveCount(0);
+  });
+
+  test('AHP4"""
+new="""    await expect(page.

@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-5c511925f817",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+    "turnId": "36c98097-6768-4388-abf8-6fca3028e2cd",
+    "gateId": "toolu_015TGPGqwJX9c9kPz9R8JmuP",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\nimport re\n# ahp.spec AHP3\np='tests/ahp.spec.ts'; s=open(p).read()\nold=\"\"\"    await expect(page.locator('script')).toHaveCount(0);\n  });\n\n  test('AHP4\"\"\"\nnew=\"\"\"    await expect(page.locator('script')).toHaveCount(1); // F-TV-31 item 5: only the pausable refresh\n  });\n\n  test('AHP4\"\"\"\nassert old in s; s=s.replace(old,new); open(p,'w').write(s)\n\n# skin.spec T9\np='tests/skin.spec.ts'; s=open(p).read()\nold=\"\"\"  test('T9 dashboard carries a 60s meta refresh and no script', async ({ ",
+  "escalated_at": "2026-12-17T22:04:47.450Z",
+  "due": "2026-12-17T22:04:47.450Z",
+  "fired_at": "2026-12-17T22:04:47.779Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_015TGPGqwJX9c9kPz9R8JmuP (tool-confirmation) on ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 turn 36c98097-6768-4388-abf8-6fca3028e2cd. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-5c511925f817 --by <hand>. command: python3 - <<'EOF'\nimport re\n# ahp.spec AHP3\np='tests/ahp.spec.ts'; s=open(p).read()\nold=\"\"\"    await expect(page.locator('script')).toHaveCount(0);\n  });\n\n  test('AHP4\"\"\"\nnew=\"\"\"    await expect(page.",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
