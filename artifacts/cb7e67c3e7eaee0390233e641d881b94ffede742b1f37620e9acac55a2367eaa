@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-c1851f65830f",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/1c6111fc-26c7-49db-9eb7-f494d2d32602",
+    "turnId": "8debcc6d-04bf-4f14-bf60-2830cc0172e4",
+    "gateId": "toolu_015EvyPBJrNLuhvyYMR5TXmN",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/merge-lane-tadv/agent-mesh && git fetch github 2>&1 | tail -3; git branch -a | grep -i 'r26\\|a2a\\|fold' | head; grep -rIl -i 'a2a' --exclude-dir=node_modules --exclude-dir=.git . | head -30; grep -rIn '#426\\|T-5' --exclude-dir=node_modules --exclude-dir=.git . | head",
+  "escalated_at": "2026-12-18T19:44:57.782Z",
+  "due": "2026-12-18T19:44:57.782Z",
+  "fired_at": "2026-12-18T19:44:58.012Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_015EvyPBJrNLuhvyYMR5TXmN (tool-confirmation) on ahp-session:/1c6111fc-26c7-49db-9eb7-f494d2d32602 turn 8debcc6d-04bf-4f14-bf60-2830cc0172e4. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-c1851f65830f --by <hand>. command: cd ~/ahpd-spike/work/merge-lane-tadv/agent-mesh && git fetch github 2>&1 | tail -3; git branch -a | grep -i 'r26\\|a2a\\|fold' | head; grep -rIl -i 'a2a' --exclude-dir=node_modules --exclude-dir=.git . ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
