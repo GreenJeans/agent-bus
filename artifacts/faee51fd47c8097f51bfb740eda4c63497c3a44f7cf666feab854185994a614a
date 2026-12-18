@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-2204ac1ba932",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01G1DusxDv9uKX5U6JsCeBff",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /Users/tylermorita/repos/cb-seats-live-convenings",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/repos/cb-seats-live-convenings && { echo \"head: $(git rev-parse HEAD)\"; echo '$ git grep -n -e \"dispositions.yaml\" -e \"dispatch-ledger.jsonl\" -e \"RING_LEDGER\" -e \"DISPATCH_LEDGER_PATH\" -e \"seat_roster\" -- \"*.py\" \"*.sh\" \"*.json\" \"hooks/*\" \"cron/*\" \"collectors/*\"'; git grep -n -e \"dispositions.yaml\" -e \"dispatch-ledger.jsonl\" -e \"RING_LEDGER\" -e \"DISPATCH_LEDGER_PATH\" -e \"seat_roster\" -- \"*.py\" \"*.sh\" \"*.json\" \"hooks/*\" \"cron/*\" \"collectors/*\"; echo; echo '$ git grep -c -e \"dispositions.yaml\" -e \"dispatch-ledger.jsonl\" -e \"RING_LEDGER\"   (all tracked files)'; git grep -c -e \"dispositions.yaml\" -e \"dispatch-ledger.jsonl\" -e \"RING_LEDGER\"; echo; echo '$ git grep -n \"yaml\" -- coordinator-board.py'; git grep -n \"yaml\" -- coordinator-board.py; echo \"(exit $?)\"; } > /Users/tylermorita/ahpd-spike/work/seats-live-convenings/evidence/grep-d.txt 2>&1; tail -5 /Users/tylermorita/ahpd-spike/work/seats-live-convenings/evidence/grep-d.txt; ls /Users/tylermorita/ahpd-spike/work/seats-live-convenings/",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/repos/cb-seats-live-convenings && { echo \"head: $(git rev-parse HEAD)\"; echo '$ git grep -n -e \"dispositions.yaml\" -e \"dispatch-ledger.jsonl\" -e \"RING_LEDGER\" -e \"DISPATCH_LEDGER_PATH\" -e \"seat_roster\" -- \"*.py\" \"*.sh\" \"*.json\" \"hooks/*\" \"cron/*\" \"collectors/*\"'; git grep -n -e \"dispositions.yaml\" -e \"dispatch-ledger.jsonl\" -e \"RING_LEDGER\" -e \"DISPATCH_LEDGER_PATH\" -e \"seat_roster\" -- \"*.py\" \"*.sh\" \"*.json\" \"hooks/*\" \"cron/*\" \"collectors/*\"; echo; echo '$ git grep -c -e \"dispositions.yaml\" -e \"dispatch-ledger.jsonl\" -e \"RING_LEDGER\"   (all tracked files)'; git grep -c -e \"dispositions.yaml\" -e \"dispatch-ledger.jsonl\" -e \"RING_LEDGER\"; echo; echo '$ git grep -n \"yaml\" -- coordinator-board.py'; git grep -n \"yaml\" -- coordinator-board.py; echo \"(exit $?)\"; } > /Users/tylermorita/ahpd-spike/work/seats-live-convenings/evidence/grep-d.txt 2>&1; tail -5 /Users/tylermorita/ahpd-spike/work/seats-live-convenings/evidence/grep-d.txt; ls /Users/tylermorita/ahpd-spike/work/seats-live-convenings/",
+  "escalated_at": "2026-12-17T19:54:25.688Z",
+  "due": "2026-12-17T19:54:27.355Z",
+  "fired_at": "2026-12-17T19:54:27.357Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01G1DusxDv9uKX5U6JsCeBff (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T19:54:25.688Z (1s ago). why uncovered: path outside workdir: /Users/tylermorita/repos/cb-seats-live-convenings. exact gate text:\ncd /Users/tylermorita/repos/cb-seats-live-convenings && { echo \"head: $(git rev-parse HEAD)\"; echo '$ git grep -n -e \"dispositions.yaml\" -e \"dispatch-ledger.jsonl\" -e \"RING_LEDGER\" -e \"DISPATCH_LEDGER_PATH\" -e \"seat_roster\" -- \"*.py\" \"*.sh\" \"*.json\" \"hooks/*\" \"cron/*\" \"collectors/*\"'; git grep -n -e \"dispositions.yaml\" -e \"dispatch-ledger.jsonl\" -e \"RING_LEDGER\" -e \"DISPATCH_LEDGER_PATH\" -e \"seat_roster\" -- \"*.py\" \"*.sh\" \"*.json\" \"hooks/*\" \"cron/*\" \"collectors/*\"; echo; echo '$ git grep -c -e \"dispositions.yaml\" -e \"dispatch-ledger.jsonl\" -e \"RING_LEDGER\"   (all tracked files)'; git grep -c -e \"dispositions.yaml\" -e \"dispatch-ledger.jsonl\" -e \"RING_LEDGER\"; echo; echo '$ git grep -n \"yaml\" -- coordinator-board.py'; git grep -n \"yaml\" -- coordinator-board.py; echo \"(exit $?)\"; } > /Users/tylermorita/ahpd-spike/work/seats-live-convenings/evidence/grep-d.txt 2>&1; tail -5 /Users/tylermorita/ahpd-spike/work/seats-live-convenings/evidence/grep-d.txt; ls /Users/tylermorita/ahpd-spike/work/seats-live-convenings/\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01G1DusxDv9uKX5U6JsCeBff (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
