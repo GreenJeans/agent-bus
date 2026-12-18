@@ -1,0 +1,43 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01VQFhw8f5yXZy9ZLxcbd7rt (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T17:59:31.602Z (2s ago). why uncovered: path outside workdir: /Users/tylermorita/repos/cb-seats-live-convenings. exact gate text:
+cd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'
+p="tests/test_seats_live_convenings.py"
+s=open(p).read()
+# pieces
+head_end = s.index("# ------------------------------------------------------------- the collector")
+alias_start = s.index("# ------------------------------------------------------ the alias map (read-side)")
+block1_start = s.index("# ------------------------------------------------- Block 1: live convenings")
+reg_start = s.index("    def test_registration_validates_and_meets_the_widget_budget(self):")
+reg_end = s.index("# ------------------------------------------------------ the alias map")
+reg_test = s[reg_start:reg_end]
+collector_part = s[head_end:reg_start].rstrip()+"\n\n\n"
+alias_part = s[alias_start:block1_start]
+board_part = s[block1_start:]
+header = s[:head_end]
+coll_header = header.replace('''"""SEATS-395 (#395 no standing seats; F-SEATS-WIDGET-LIVE-RENDER;
+brief-seats-live-convenings.md): the convenings collector, the read-side
+provenance-alias map, the Seats widget's two blocks, and its blocked-state
+surface (BLIND vs STALE vs empty-by-fact — never merged).''','''"""SEATS-395 (#395 no standing seats; F-SEATS-WIDGET-LIVE-RENDER;
+brief-seats-live-convenings.md): the convenings collector (Mac read
+projection, record x tracker join, failed-read discipline, registration) and
+the read-side provenance-alias map. The board half is
+tests/test_seats_live_convenings.py.''').replace("Run: python3 -m unittest -v tests/test_seats_live_convenings.py","Run: python3 -m unittest -v tests/test_convenings_collector.py")
+coll_header = coll_header.replace('board = load("coordinator_board_seats395", "coordinator-board.py")\n','')
+coll_header = coll_header.replace("import widget_registry as wr  # noqa: E402\n","")
+coll_header = coll_header.replace("import copy\n","import copy\n").replace("from unittest import mock\n","from unittest import mock\n")
+coll = coll_header + collector_part + alias_part.rstrip() + '\n\n\nif __name__ == "__main__":\n    unittest.main()\n'
+# board file: header + registration test placed in a class + board part
+board_header = header.replace('''the convenings collector, the read-side
+provenance-alias map, the Seats widget's two blocks, and its blocked-state
+surface (BLIND vs STALE vs empty-by-fact — never merged).''','''the Seats widget's two blocks (live
+convenings from the cache; the four function states) and its blocked-state
+surface (BLIND vs STALE vs empty-by-fact — never merged); the watcher-rail
+convenings entry; the retirements. Collector + alias map:
+tests/test_convenings_collector.py.''')
+board_header = board_header.replace("import contracts_v01 as C  # noqa: E402\n","import contracts_v01 as C  # noqa: E402\n")
+reg_cls = "class Registration(unittest.TestCase):\n\n" + reg_test.rstrip() + "\n\n\n"
+brd = board_header + reg_cls + board_part
+open("tests/test_convenings_collector.py","w").write(coll)
+open(p,"w").write(brd)
+EOF
+python3 -m pyflakes --version >/dev/null 2>&1 && python3 -m pyflakes tests/test_convenings_collector.py tests/test_seats_live_convenings.py; python3 -m unittest tests.test_convenings_collector tests.test_seats_live_convenings 2>&1 | tail -3; grep -n "^class \|^import\|^board\|^cc" tests/test_convenings_collector.py tests/test_seats_live_convenings.py
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01VQFhw8f5yXZy9ZLxcbd7rt (keyed ticket)
