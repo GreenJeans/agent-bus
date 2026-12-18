@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-63a8356b3965",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01SHSSK1K82WuNVyzvcd2QVk",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "98d42f8f-23fb-4a91-bd0d-daa2a595d981"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: //127.0.0.1",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh/mcp-servers/agent-mesh; python3 - <<'EOF'\np='tests/seat-close-attested.test.mjs'\ns=open(p).read()\ns=s.replace(\"'--attest-by', 'coordinator', '--url', 'ws://127.0.0.1:9']\",\"'--attest-by', 'coordinator', '--url', 'ws://127.0.0.1:9191']\")\nopen(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH; node --test tests/seat-close-attested.test.mjs 2>&1 | grep \"^\u2139 \\(pass\\|fail\\)\"; (node --test \"tests/*.test.mjs\" > /tmp/cu-full.log 2>&1; grep \"^\u2139 \\(tests\\|pass\\|fail\\)\" /tmp/cu-full.log; grep \"^\u2716\" /tmp/cu-full.log | head -20)",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh/mcp-servers/agent-mesh; python3 - <<'EOF'\np='tests/seat-close-attested.test.mjs'\ns=open(p).read()\ns=s.replace(\"'--attest-by', 'coordinator', '--url', 'ws://127.0.0.1:9']\",\"'--attest-by', 'coordinator', '--url', 'ws://127.0.0.1:9191']\")\nopen(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH; node --test tests/seat-close-attested.test.mjs 2>&1 | grep \"^\u2139 \\(pass\\|fail\\)\"; (node --test \"tests/*.test.mjs\" > /tmp/cu-full.log 2>&1; grep \"^\u2139 \\(tests\\|pass\\|fail\\)\" /tmp/cu-full.log; grep \"^\u2716\" /tmp/cu-full.log | head -20)",
+  "escalated_at": "2026-12-17T18:47:56.235Z",
+  "due": "2026-12-17T18:47:58.565Z",
+  "fired_at": "2026-12-17T18:47:58.566Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 gate toolu_01SHSSK1K82WuNVyzvcd2QVk (tool-confirmation) turn 98d42f8f-23fb-4a91-bd0d-daa2a595d981. opened 2026-12-17T18:47:56.235Z (2s ago). why uncovered: path outside workdir: //127.0.0.1. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh/mcp-servers/agent-mesh; python3 - <<'EOF'\np='tests/seat-close-attested.test.mjs'\ns=open(p).read()\ns=s.replace(\"'--attest-by', 'coordinator', '--url', 'ws://127.0.0.1:9']\",\"'--attest-by', 'coordinator', '--url', 'ws://127.0.0.1:9191']\")\nopen(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH; node --test tests/seat-close-attested.test.mjs 2>&1 | grep \"^\u2139 \\(pass\\|fail\\)\"; (node --test \"tests/*.test.mjs\" > /tmp/cu-full.log 2>&1; grep \"^\u2139 \\(tests\\|pass\\|fail\\)\" /tmp/cu-full.log; grep \"^\u2716\" /tmp/cu-full.log | head -20)\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_01SHSSK1K82WuNVyzvcd2QVk (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
