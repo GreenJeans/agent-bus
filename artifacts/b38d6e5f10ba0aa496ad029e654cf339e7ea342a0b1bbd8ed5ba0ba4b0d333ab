@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-93f19d0202bf",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b8111866-b5b4-4762-b97e-2f5c36989efe",
+    "turnId": "e950ab59-1df1-482e-af31-dc9cc6fedfb5",
+    "gateId": "toolu_01X1PNzG3mgUtETWFsp7p7MZ",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/meta-adapter; curl -fsSL --proto '=https' https://api.meta.ai/muse-launcher.sh -o scratch/muse-launcher.sh; wc -l scratch/muse-launcher.sh; cat scratch/muse-launcher.sh",
+  "escalated_at": "2026-12-18T03:35:20.706Z",
+  "due": "2026-12-18T03:40:20.706Z",
+  "fired_at": "2026-12-18T03:40:20.707Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01X1PNzG3mgUtETWFsp7p7MZ (tool-confirmation) on ahp-session:/b8111866-b5b4-4762-b97e-2f5c36989efe turn e950ab59-1df1-482e-af31-dc9cc6fedfb5. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-93f19d0202bf --by <hand>. command: cd ~/ahpd-spike/work/meta-adapter; curl -fsSL --proto '=https' https://api.meta.ai/muse-launcher.sh -o scratch/muse-launcher.sh; wc -l scratch/muse-launcher.sh; cat scratch/muse-launcher.sh",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
