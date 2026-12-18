@@ -1,0 +1,12 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 gate toolu_01CecSY6LgjJzQrgPgHRUzUB (tool-confirmation) turn 98d42f8f-23fb-4a91-bd0d-daa2a595d981. opened 2026-12-17T18:00:42.011Z (1s ago). why uncovered: command not in envelope: \\(.*foreign:. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh/mcp-servers/agent-mesh; python3 - <<'EOF'
+p='tests/seat-close-attested.test.mjs'
+s=open(p).read()
+s=s.replace("k10","k02")
+s=s.replace("fs.writeFileSync(digestFile, d.replace(/^/, 'REWRITTEN '));","fs.appendFileSync(digestFile, 'someone-else | x1 | not this wake\\n');")
+s=s.replace("/digest-append-only/","/digest-lines-own \\(.*foreign: someone-else/")
+s=s.replace("a rewritten digest each","a foreign digest line each")
+open(p,'w').write(s)
+EOF
+export PATH=/opt/homebrew/bin:$PATH; node --test tests/seat-close-attested.test.mjs 2>&1 | grep -v "^#\|duration_ms\|^ *\.\.\.\|^ *---\|    at " | head -50
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_01CecSY6LgjJzQrgPgHRUzUB (keyed ticket)
