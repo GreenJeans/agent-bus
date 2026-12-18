@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 gate toolu_01LQLr9CiSQTXS8scVKXNdcf (tool-confirmation) turn turn-1797536759387. opened 2026-12-17T20:15:26.649Z (1s ago). why uncovered: command not in envelope: S15. exact gate text:\nrm -rf mcp-servers/agent-mesh/tests/.tmp-snapshot-*(N); git status --short; git add -A && git commit -q -F - <<'EOF'\nS15 planner pass: host x grant binding, alias table, self refusal, refusal contract, note-taker in manifest (decision #418)\n\nC2-a host x grant binding at plan; manifest records effective grants.\nC1-a versioned alias table (rooms/registry/alias-table.json), mapped_from in manifest.\nC3-a verification-requirement self refused on verify seats; axis enumerated and checked.\nC3-d refusal contract {axis,value,allowed,rule,fix,nearest}; ledger quotes verbatim.\nC1-b manifest names the note-taker and its posture.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2; git status --short | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 --gate toolu_01LQLr9CiSQTXS8scVKXNdcf (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-208581065004",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T20:15:26.649Z",
+  "due": "2026-12-17T20:15:28.182Z",
+  "fired_at": "2026-12-17T20:15:28.185Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01LQLr9CiSQTXS8scVKXNdcf",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "turn-1797536759387"
+  },
+  "question": "Answer this uncovered gate? toolu_01LQLr9CiSQTXS8scVKXNdcf",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 --gate toolu_01LQLr9CiSQTXS8scVKXNdcf"
+    }
+  ]
+}
