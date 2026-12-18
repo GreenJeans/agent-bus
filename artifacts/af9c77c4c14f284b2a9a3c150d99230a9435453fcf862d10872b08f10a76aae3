@@ -1,0 +1,6 @@
+escalated gate toolu_013MwnJo6ZqymTKScj1fhXLB (tool-confirmation) on ahp-session:/01e817c4-1f95-4c91-b168-338da987b8e4 turn 77d8a943-d1cb-479e-8225-7eb75e4bd45d. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-85cd363d2c79 --by <hand>. command: curl -s https://openrouter.ai/api/v1/models | /usr/bin/python3 -I -c "
+import json,sys
+d=json.load(sys.stdin)['data']
+print(len(d))
+for m in d:
+    if 'llama' in m['id'].lower() or m['id'].startswith(
