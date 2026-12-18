@@ -1,0 +1,13 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/aafaa10d-d8e6-4227-879c-03294e6e73f3 gate toolu_017ZQ315ghkzn5Pg792LFsgB (tool-confirmation) turn c2b380db-a829-4ae5-9e9c-9d6afb9930b4. opened 2026-12-18T13:06:45.913Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/work/fix-d0082/runs/home-current/workspace/tools. exact gate text:
+cd ~/ahpd-spike/work/fix-d0082/runs/home-current/workspace/tools; grep -n -E "add_parser|^def cmd_|OUTCOMES|add_argument" dispatch-register.py | head -90; python3 -I -c "
+import json
+d=json.load(open('$HOME/ahpd-spike/work/register-mcp/snapshot-live/dispatch-ledger.json'))
+r=d['dispatches']; print(len(r)); import collections
+print(sorted(set(k for x in r for k in x)))
+print(collections.Counter(x.get('outcome') for x in r))
+print(collections.Counter(x.get('kind') for x in r))
+print(collections.Counter(type(x.get('landing')).__name__ for x in r))
+print(sum(1 for x in r if x.get('successor_dispatch_id')))
+n=[n for x in r for n in (x.get('notes') or [])][:3]; print(n)
+"
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/aafaa10d-d8e6-4227-879c-03294e6e73f3 --gate toolu_017ZQ315ghkzn5Pg792LFsgB (keyed ticket)
