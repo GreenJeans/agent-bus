@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-7082739fea58",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+    "turnId": "cbd38a1d-442c-4fb5-a3b8-835fd141af03",
+    "gateId": "toolu_01QzeanfF3b7GVeDdh1hzYdK",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cat > /tmp/q4e-accept.sh <<'EOF'\n#!/bin/zsh\nexport PATH=/opt/homebrew/bin:$PATH\nA=/Users/tylermorita/ahpd-spike/work/q4e-bump; M=$A/agent-mesh/mcp-servers/agent-mesh; S=$A/acceptance\ncd $S; unset SEAT_HOST_AHP_CLI\nexport AHP_DEVTUNNEL_HOME=$S/state SEAT_HOST_AHPD_AGENTS=/Users/tylermorita/ahpd-spike/g0/xdg/ahpd/agents\nT=/Users/tylermorita/ahpd-spike/g0/token.txt; U=ws://127.0.0.1:9192\n# stop only my scratch attend (pids that hold my scratch lock)\npkill -f \"attend --url ws://127.0.0.1:9192\" ; sle",
+  "escalated_at": "2026-12-17T22:29:31.325Z",
+  "due": "2026-12-17T22:29:31.325Z",
+  "fired_at": "2026-12-17T22:29:31.540Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01QzeanfF3b7GVeDdh1hzYdK (tool-confirmation) on ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 turn cbd38a1d-442c-4fb5-a3b8-835fd141af03. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-7082739fea58 --by <hand>. command: cat > /tmp/q4e-accept.sh <<'EOF'\n#!/bin/zsh\nexport PATH=/opt/homebrew/bin:$PATH\nA=/Users/tylermorita/ahpd-spike/work/q4e-bump; M=$A/agent-mesh/mcp-servers/agent-mesh; S=$A/acceptance\ncd $S; unset SEAT",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
