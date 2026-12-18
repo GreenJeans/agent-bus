@@ -1,0 +1,6 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/0bad4016-045f-4117-9ba8-a95da1dea5e5 gate toolu_014LGaiZtrCwMHddmcFjsQxi (tool-confirmation) turn bc3ecc04-5fe7-4753-99dc-a6c4985a3a69. opened 2026-12-17T23:22:09.411Z (3s ago). why uncovered: forbidden: python3 -c. exact gate text:
+grep -rn "task-inputs\|task_inputs\|taskInputs" src rooms --include=* -l; grep -rn "task-inputs" src | head -30; cat ../../../../../convening-w0290-02/instantiate.log | head -40; echo ----; cat ../../../../../convening-w0290-02/instantiate2.log | head -40; python3 -c "
+import json,glob
+for f in sorted(glob.glob('/Users/tylermorita/ahpd-spike/work/convening-w0290-02/inputs/descriptors/*')):
+  print(f.split('/')[-1], json.load(open(f))['axes'].get('task-inputs'))"
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/0bad4016-045f-4117-9ba8-a95da1dea5e5 --gate toolu_014LGaiZtrCwMHddmcFjsQxi (keyed ticket)
