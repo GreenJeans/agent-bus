@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-0e95b1eb59b0",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de",
+    "gateId": "toolu_018bfVmNKKvDfgujDRxYpcdv",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/repos/cb-seats-live-convenings && grep -n \"\\bboard\\b\\|\\bC\\b\" tests/test_convenings_collector.py | head; python3 - <<'EOF'\np=\"/Users/tylermorita/repos/cb-seats-live-convenings/tests/test_convenings_collector.py\"\ns=open(p).read()\na='''# ------------------------------------------------------ the alias map (read-side)'''\nb='''class Registration(unittest.TestCase):\n\n    def test_registration_validates_under_the_contract(self):\n        reg = C.load_collectors()[\"convenings\"]\n    ",
+  "escalated_at": "2026-12-17T18:09:07.918Z",
+  "due": "2026-12-17T18:09:07.918Z",
+  "fired_at": "2026-12-17T18:09:08.125Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_018bfVmNKKvDfgujDRxYpcdv (tool-confirmation) on ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-0e95b1eb59b0 --by <hand>. command: cd /Users/tylermorita/repos/cb-seats-live-convenings && grep -n \"\\bboard\\b\\|\\bC\\b\" tests/test_convenings_collector.py | head; python3 - <<'EOF'\np=\"/Users/tylermorita/repos/cb-seats-live-convenings/tes",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
