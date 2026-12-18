@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-d08e31fbd274",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01EESKxWfVWmgM6UeFpmbdLq",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cbd38a1d-442c-4fb5-a3b8-835fd141af03"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: ps",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "ps -axo pid,lstart,command | grep -i \"ahp-devtunnel-cli\\|main.js\" | grep -v grep | cut -c1-200; echo; cat /Users/tylermorita/ahpd-spike/work/q4e-bump/acceptance/attend.log | cut -c1-200; ls -la /Users/tylermorita/ahpd-spike/work/q4e-bump/acceptance/state",
+  "gate_text_truncated": false,
+  "command_shape": "ps -axo pid,lstart,command | grep -i \"ahp-devtunnel-cli\\|main.js\" | grep -v grep | cut -c1-200; echo; cat /Users/tylermorita/ahpd-spike/work/q4e-bump/acceptance/attend.log | cut -c1-200; ls -la /Users/tylermorita/ahpd-spike/work/q4e-bump/acceptance/state",
+  "escalated_at": "2026-12-17T22:14:54.167Z",
+  "due": "2026-12-17T22:14:55.929Z",
+  "fired_at": "2026-12-17T22:14:55.930Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 gate toolu_01EESKxWfVWmgM6UeFpmbdLq (tool-confirmation) turn cbd38a1d-442c-4fb5-a3b8-835fd141af03. opened 2026-12-17T22:14:54.167Z (1s ago). why uncovered: command not in envelope: ps. exact gate text:\nps -axo pid,lstart,command | grep -i \"ahp-devtunnel-cli\\|main.js\" | grep -v grep | cut -c1-200; echo; cat /Users/tylermorita/ahpd-spike/work/q4e-bump/acceptance/attend.log | cut -c1-200; ls -la /Users/tylermorita/ahpd-spike/work/q4e-bump/acceptance/state\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 --gate toolu_01EESKxWfVWmgM6UeFpmbdLq (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
