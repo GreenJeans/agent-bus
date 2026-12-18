@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-2dd8dcad5b5b",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/cb08c746-2994-41b1-9544-29e2c88daaf0",
+    "turnId": "8487ee22-76a9-49e1-a6e8-4091288bc370",
+    "gateId": "toolu_01DXSauqNayNsTPFbE4YRbyE",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/seat-host-spike/agent-mesh/mcp-servers/agent-mesh; sed -n 1,21p src/seat-confine.ts; sed -n 84,156p src/seat-confine.ts; ls ~/ahpd-spike/g0/ahpd-g0 | head; ls ~/ahpd-spike/g0/ahpd-g0/agents 2>/dev/null|head; lsof -iTCP -sTCP:LISTEN -P 2>/dev/null | grep -E \"919[0-9]\"",
+  "escalated_at": "2026-12-17T22:51:41.759Z",
+  "due": "2026-12-17T22:51:41.759Z",
+  "fired_at": "2026-12-17T22:51:41.965Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01DXSauqNayNsTPFbE4YRbyE (tool-confirmation) on ahp-session:/cb08c746-2994-41b1-9544-29e2c88daaf0 turn 8487ee22-76a9-49e1-a6e8-4091288bc370. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-2dd8dcad5b5b --by <hand>. command: cd ~/ahpd-spike/work/seat-host-spike/agent-mesh/mcp-servers/agent-mesh; sed -n 1,21p src/seat-confine.ts; sed -n 84,156p src/seat-confine.ts; ls ~/ahpd-spike/g0/ahpd-g0 | head; ls ~/ahpd-spike/g0/ahpd",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
