@@ -1,0 +1,15 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_012sFr9HhrbHGEYMGFejQ6Xd (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T20:23:27.274Z (2s ago). why uncovered: command not in envelope: data-gate-phase=. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/tv31-controls/agent-mesh/traceview && python3 - <<'EOF'
+p='skin.py'; s=open(p).read()
+old='''                         'data-gate-phase="' + phase + '" class="phase-' + phase + '">%s%s\''''
+new='''                         'data-gate-phase="%s" class="phase-%s">%s%s\''''
+assert old in s; s=s.replace(old,new)
+old='''                             _h(g.get("age_s") if g.get("age_s") is not None else ""),
+                             sig("gated"), _ask_html(g, state),'''
+new='''                             _h(g.get("age_s") if g.get("age_s") is not None else ""), phase, phase,
+                             sig("gated"), _ask_html(g, state),'''
+assert old in s; s=s.replace(old,new)
+open(p,'w').write(s)
+EOF
+cd .. && export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=. python3 -m unittest discover -s traceview/tests 2>&1 | grep -E "^(FAIL|ERROR|Ran|OK|FAILED)"
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_012sFr9HhrbHGEYMGFejQ6Xd (keyed ticket)
