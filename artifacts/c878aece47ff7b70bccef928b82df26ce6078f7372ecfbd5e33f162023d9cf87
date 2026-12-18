@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-cc20250d29b7",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_0151WP2SgQ41Azu2m4kss35v",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f1e54ca0-e55b-4195-b935-3b5d9fe2d759",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "4ce5acb8-bae3-45c7-99d5-1a6731bbb88b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "no registered workdir for the session (no-registered-workdir)",
+  "classification": "uncovered:no-workdir",
+  "gate_text": "for f in HEALTH.json KICKOFF.txt SEND-LOG*.txt SPAWN-LOG*.txt spec.json cli-send.py cli-spawn.py; do echo \"== $f\"; cat \"$f\"; echo; done",
+  "gate_text_truncated": false,
+  "command_shape": "for f in HEALTH.json KICKOFF.txt SEND-LOG*.txt SPAWN-LOG*.txt spec.json cli-send.py cli-spawn.py; do echo \"== $f\"; cat \"$f\"; echo; done",
+  "escalated_at": "2026-12-18T18:49:39.055Z",
+  "due": "2026-12-18T18:49:40.607Z",
+  "fired_at": "2026-12-18T18:49:40.609Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f1e54ca0-e55b-4195-b935-3b5d9fe2d759",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f1e54ca0-e55b-4195-b935-3b5d9fe2d759 gate toolu_0151WP2SgQ41Azu2m4kss35v (tool-confirmation) turn 4ce5acb8-bae3-45c7-99d5-1a6731bbb88b. opened 2026-12-18T18:49:39.055Z (1s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:\nfor f in HEALTH.json KICKOFF.txt SEND-LOG*.txt SPAWN-LOG*.txt spec.json cli-send.py cli-spawn.py; do echo \"== $f\"; cat \"$f\"; echo; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e54ca0-e55b-4195-b935-3b5d9fe2d759 --gate toolu_0151WP2SgQ41Azu2m4kss35v (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_0151WP2SgQ41Azu2m4kss35v",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/f1e54ca0-e55b-4195-b935-3b5d9fe2d759"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e54ca0-e55b-4195-b935-3b5d9fe2d759 --gate toolu_0151WP2SgQ41Azu2m4kss35v"
+    }
+  ]
+}
