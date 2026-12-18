@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-782cac987c36",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01CaGQy7cR16DcGA9DShvY4q",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bc4553b2-4d31-41bf-a989-b0d5a38265ef"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: #",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "mkdir -p /Users/tylermorita/ahpd-spike/work/s15-planner-pass/evidence/w0290-02-sheet/descriptors && cd /Users/tylermorita/ahpd-spike/work/s15-planner-pass/evidence && cat > replay-acceptance.sh <<'EOF'\n#!/bin/zsh\n# S15 planner-pass acceptance replays (scripted checks; output captured in evidence/*.out). Run from anywhere.\nexport PATH=/opt/homebrew/bin:$PATH\nW=/Users/tylermorita/ahpd-spike/work\nE=$W/s15-planner-pass/evidence\nM=$W/s15-planner-pass/agent-mesh/mcp-servers/agent-mesh\nS=$W/convening-w0290-02/inputs\ncd $M || exit 1\n\n# --- 1. C1-a: re-plan the W-0290-02 sheet with zero hand mappings.\n# The sheet's own vocabulary is rebuilt from the staged (hand-mapped) descriptors by undoing deviations 4 and 5: tier 'standard' on the\n# standard-cost sonnet seats, persistence 'session' on every seat. Nothing else is touched; no mapping is made by hand.\npython3 - <<PY\nimport json,glob,os\nfor f in sorted(glob.glob(\"$S/descriptors/*.json\")):\n    d=json.load(open(f)); a=d[\"axes\"]\n    if a[\"model-family-tier\"]==\"claude-sonnet@medium\": a[\"model-family-tier\"]=\"claude-sonnet@standard\"\n    a[\"persistence\"]=\"session\"\n    json.dump(d,open(\"$E/w0290-02-sheet/descriptors/\"+os.path.basename(f),\"w\"),indent=1)\nPY\ncp $S/room-spec.json $E/w0290-02-sheet/room-spec.json\necho \"## sheet vocabulary present in the inputs:\"; grep -h '\"model-family-tier\"\\|\"persistence\"' $E/w0290-02-sheet/descriptors/*.json | sort | uniq -c\necho \"## plan the sheet as written (current planner):\"\nnode dist/room-cli.js plan --spec $E/w0290-02-sheet/room-spec.json $(for f in $E/w0290-02-sheet/descriptors/*.json; do echo --descriptor $f; done) \\\n  --sets-root $W/convening-w0290-02/sets --host-profile rooms/hosts/keel.json > $E/w0290-02-sheet.plan.json; echo \"exit $?\"\npython3 - <<PY\nimport json\nm=json.load(open(\"$E/w0290-02-sheet.plan.json\"))[\"manifest\"]\nprint(\"alias_table:\",m[\"alias_table\"][\"version\"],m[\"alias_table\"][\"sha256\"][:12])\nfor p in m[\"participants\"]:\n    print(p[\"participant\"],p[\"model\"],\"mapped_from=\",[(x[\"axis\"],x[\"from\"],\"->\",x[\"to\"],x[\"row\"]) for x in p[\"mapped_from\"]])\nprint(\"note_taker_posture:\",json.dumps(m[\"room\"][\"note_taker_posture\"]))\nPY\necho \"## the same sheet on the PRE-pass planner (main 1e2aaa3) for contrast:\"\ngit stash -q 2>/dev/null; true\nEOF\necho ok",
+  "gate_text_truncated": false,
+  "command_shape": "mkdir -p /Users/tylermorita/ahpd-spike/work/s15-planner-pass/evidence/w0290-02-sheet/descriptors && cd /Users/tylermorita/ahpd-spike/work/s15-planner-pass/evidence && cat > replay-acceptance.sh <<'EOF'\n#!/bin/zsh\n# S15 planner-pass acceptance replays (scripted checks; output captured in evidence/*.out). Run from anywhere.\nexport PATH=/opt/homebrew/bin:$PATH\nW=/Users/tylermorita/ahpd-spike/work\nE=$W/s15-planner-pass/evidence\nM=$W/s15-planner-pass/agent-mesh/mcp-servers/agent-mesh\nS=$W/convening-w0290-02/inputs\ncd $M || exit 1\n\n# --- 1. C1-a: re-plan the W-0290-02 sheet with zero hand mappings.\n# The sheet's own vocabulary is rebuilt from the staged (hand-mapped) descriptors by undoing deviations 4 and 5: tier 'standard' on the\n# standard-cost sonnet seats, persistence 'session' on every seat. Nothing else is touched; no mapping is made by hand.\npython3 - <<PY\nimport json,glob,os\nfor f in sorted(glob.glob(\"$S/descriptors/*.json\")):\n    d=json.load(open(f)); a=d[\"axes\"]\n    if a[\"model-family-tier\"]==\"claude-sonnet@medium\": a[\"model-family-tier\"]=\"claude-sonnet@standard\"\n    a[\"persistence\"]=\"session\"\n    json.dump(d,open(\"$E/w0290-02-sheet/descriptors/\"+os.path.basename(f),\"w\"),indent=1)\nPY\ncp $S/room-spec.json $E/w0290-02-sheet/room-spec.json\necho \"## sheet vocabulary present in the inputs:\"; grep -h '\"model-family-tier\"\\|\"persistence\"' $E/w0290-02-sheet/descriptors/*.json | sort | uniq -c\necho \"## plan the sheet as written (current planner):\"\nnode dist/room-cli.js plan --spec $E/w0290-02-sheet/room-spec.json $(for f in $E/w0290-02-sheet/descriptors/*.json; do echo --descriptor $f; done) \\\n  --sets-root $W/convening-w0290-02/sets --host-profile rooms/hosts/keel.json > $E/w0290-02-sheet.plan.json; echo \"exit $?\"\npython3 - <<PY\nimport json\nm=json.load(open(\"$E/w0290-02-sheet.plan.json\"))[\"manifest\"]\nprint(\"alias_table:\",m[\"alias_table\"][\"version\"],m[\"alias_table\"][\"sha256\"][:12])\nfor p in m[\"participants\"]:\n    print(p[\"participant\"],p[\"model\"],\"mapped_from=\",[(x[\"axis\"],x[\"from\"],\"->\",x[\"to\"],x[\"row\"]) for x in p[\"mapped_from\"]])\nprint(\"note_taker_posture:\",json.dumps(m[\"room\"][\"note_taker_posture\"]))\nPY\necho \"## the same sheet on the PRE-pass planner (main 1e2aaa3) for contrast:\"\ngit stash -q 2>/dev/null; true\nEOF\necho ok",
+  "escalated_at": "2026-12-17T19:00:43.842Z",
+  "due": "2026-12-17T19:00:45.394Z",
+  "fired_at": "2026-12-17T19:00:45.395Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 gate toolu_01CaGQy7cR16DcGA9DShvY4q (tool-confirmation) turn bc4553b2-4d31-41bf-a989-b0d5a38265ef. opened 2026-12-17T19:00:43.842Z (1s ago). why uncovered: command not in envelope: #. exact gate text:\nmkdir -p /Users/tylermorita/ahpd-spike/work/s15-planner-pass/evidence/w0290-02-sheet/descriptors && cd /Users/tylermorita/ahpd-spike/work/s15-planner-pass/evidence && cat > replay-acceptance.sh <<'EOF'\n#!/bin/zsh\n# S15 planner-pass acceptance replays (scripted checks; output captured in evidence/*.out). Run from anywhere.\nexport PATH=/opt/homebrew/bin:$PATH\nW=/Users/tylermorita/ahpd-spike/work\nE=$W/s15-planner-pass/evidence\nM=$W/s15-planner-pass/agent-mesh/mcp-servers/agent-mesh\nS=$W/convening-w0290-02/inputs\ncd $M || exit 1\n\n# --- 1. C1-a: re-plan the W-0290-02 sheet with zero hand mappings.\n# The sheet's own vocabulary is rebuilt from the staged (hand-mapped) descriptors by undoing deviations 4 and 5: tier 'standard' on the\n# standard-cost sonnet seats, persistence 'session' on every seat. Nothing else is touched; no mapping is made by hand.\npython3 - <<PY\nimport json,glob,os\nfor f in sorted(glob.glob(\"$S/descriptors/*.json\")):\n    d=json.load(open(f)); a=d[\"axes\"]\n    if a[\"model-family-tier\"]==\"claude-sonnet@medium\": a[\"model-family-tier\"]=\"claude-sonnet@standard\"\n    a[\"persistence\"]=\"session\"\n    json.dump(d,open(\"$E/w0290-02-sheet/descriptors/\"+os.path.basename(f),\"w\"),indent=1)\nPY\ncp $S/room-spec.json $E/w0290-02-sheet/room-spec.json\necho \"## sheet vocabulary present in the inputs:\"; grep -h '\"model-family-tier\"\\|\"persistence\"' $E/w0290-02-sheet/descriptors/*.json | sort | uniq -c\necho \"## plan the sheet as written (current planner):\"\nnode dist/room-cli.js plan --spec $E/w0290-02-sheet/room-spec.json $(for f in $E/w0290-02-sheet/descriptors/*.json; do echo --descriptor $f; done) \\\n  --sets-root $W/convening-w0290-02/sets --host-profile rooms/hosts/keel.json > $E/w0290-02-sheet.plan.json; echo \"exit $?\"\npython3 - <<PY\nimport json\nm=json.load(open(\"$E/w0290-02-sheet.plan.json\"))[\"manifest\"]\nprint(\"alias_table:\",m[\"alias_table\"][\"version\"],m[\"alias_table\"][\"sha256\"][:12])\nfor p in m[\"participants\"]:\n    print(p[\"participant\"],p[\"model\"],\"mapped_from=\",[(x[\"axis\"],x[\"from\"],\"->\",x[\"to\"],x[\"row\"]) for x in p[\"mapped_from\"]])\nprint(\"note_taker_posture:\",json.dumps(m[\"room\"][\"note_taker_posture\"]))\nPY\necho \"## the same sheet on the PRE-pass planner (main 1e2aaa3) for contrast:\"\ngit stash -q 2>/dev/null; true\nEOF\necho ok\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 --gate toolu_01CaGQy7cR16DcGA9DShvY4q (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
