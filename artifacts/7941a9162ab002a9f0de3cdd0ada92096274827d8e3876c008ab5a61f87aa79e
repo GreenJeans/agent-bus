@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-d44b261fc741",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01MbFaBKAdQ8NrvYu57vrdGr",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/56776c38-ea69-4a61-8fc8-0df6cf699a56",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "4a708b95-45a3-4a14-94b0-9997bc784688"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike; cat run-attend.sh; ls -d work/*/repo | head -20; cd work/merge-cli-events/repo; ls dist 2>/dev/null | head -3; git -C ../../r34-f3-wake/repo log --oneline | head -3; git -C ../../r34-f6-stamps/repo log --oneline | head -3; ls ~/workspace/builds/.* 2>/dev/null | head; ps aux | grep -i -E \"attend|registry-advance\" | grep -v grep | head",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike; cat run-attend.sh; ls -d work/*/repo | head -20; cd work/merge-cli-events/repo; ls dist 2>/dev/null | head -3; git -C ../../r34-f3-wake/repo log --oneline | head -3; git -C ../../r34-f6-stamps/repo log --oneline | head -3; ls ~/workspace/builds/.* 2>/dev/null | head; ps aux | grep -i -E \"attend|registry-advance\" | grep -v grep | head",
+  "escalated_at": "2026-12-18T15:20:48.312Z",
+  "due": "2026-12-18T15:20:49.972Z",
+  "fired_at": "2026-12-18T15:20:49.974Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/56776c38-ea69-4a61-8fc8-0df6cf699a56",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/56776c38-ea69-4a61-8fc8-0df6cf699a56 gate toolu_01MbFaBKAdQ8NrvYu57vrdGr (tool-confirmation) turn 4a708b95-45a3-4a14-94b0-9997bc784688. opened 2026-12-18T15:20:48.312Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike. exact gate text:\ncd ~/ahpd-spike; cat run-attend.sh; ls -d work/*/repo | head -20; cd work/merge-cli-events/repo; ls dist 2>/dev/null | head -3; git -C ../../r34-f3-wake/repo log --oneline | head -3; git -C ../../r34-f6-stamps/repo log --oneline | head -3; ls ~/workspace/builds/.* 2>/dev/null | head; ps aux | grep -i -E \"attend|registry-advance\" | grep -v grep | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/56776c38-ea69-4a61-8fc8-0df6cf699a56 --gate toolu_01MbFaBKAdQ8NrvYu57vrdGr (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
