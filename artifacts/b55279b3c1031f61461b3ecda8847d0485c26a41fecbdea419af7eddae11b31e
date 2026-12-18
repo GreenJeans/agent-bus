@@ -1,0 +1,32 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/f93dc1f3-0fc5-40ff-b567-5179026d1dd4 gate toolu_01EfM2XwJVvDjriJKubE1fMQ (tool-confirmation) turn 219983b1-2bf5-4200-8b68-0307ef03e716. opened 2026-12-18T14:01:32.603Z (2s ago). why uncovered: forbidden: launchctl. exact gate text:
+cd ~/workspace/gate-router && python3 - <<'E'
+p='gate_classes.py'
+s=open(p).read()
+s=s.replace('FLEET_READ_HEADS = EV_READ_HEADS | {"cut", "sort", "uniq", "tr", "diff", "comm", "jq"}',
+'''# D-0268: process/port/service read-heads (`which` is already in EV_READ_HEADS). `launchctl` is NOT a head here: only the
+# `launchctl list` verb is carved out below (_launchctl_list_ok); every other launchctl verb stays refused.
+FLEET_READ_HEADS = EV_READ_HEADS | {"cut", "sort", "uniq", "tr", "diff", "comm", "jq", "ps", "lsof"}''')
+s=s.replace('''        if bad == " sed ":
+            continue  # sed gets strict per-segment vetting
+        if bad in low:''','''        if bad == " sed ":
+            continue  # sed gets strict per-segment vetting
+        if bad == " launchctl":
+            continue  # only the `launchctl list` verb is admitted, vetted per segment below
+        if bad in low:''')
+s=s.replace('''        elif t0 == "sed":
+            if not _sed_read_ok(seg):
+                return False, ""
+            heads.append("sed -n")
+        elif t0 in FLEET_READ_HEADS:''','''        elif t0 == "sed":
+            if not _sed_read_ok(seg):
+                return False, ""
+            heads.append("sed -n")
+        elif t0 == "launchctl":
+            if len(toks) < 2 or toks[1] != "list":
+                return False, ""
+            heads.append("launchctl list")
+        elif t0 in FLEET_READ_HEADS:''')
+open(p,'w').write(s)
+E
+grep -n "launchctl" gate_classes.py | head -20
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f93dc1f3-0fc5-40ff-b567-5179026d1dd4 --gate toolu_01EfM2XwJVvDjriJKubE1fMQ (keyed ticket)

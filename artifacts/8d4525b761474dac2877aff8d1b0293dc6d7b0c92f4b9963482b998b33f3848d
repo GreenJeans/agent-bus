@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-504d82651b4a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01EfM2XwJVvDjriJKubE1fMQ",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f93dc1f3-0fc5-40ff-b567-5179026d1dd4",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "219983b1-2bf5-4200-8b68-0307ef03e716"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: launchctl",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/workspace/gate-router && python3 - <<'E'\np='gate_classes.py'\ns=open(p).read()\ns=s.replace('FLEET_READ_HEADS = EV_READ_HEADS | {\"cut\", \"sort\", \"uniq\", \"tr\", \"diff\", \"comm\", \"jq\"}',\n'''# D-0268: process/port/service read-heads (`which` is already in EV_READ_HEADS). `launchctl` is NOT a head here: only the\n# `launchctl list` verb is carved out below (_launchctl_list_ok); every other launchctl verb stays refused.\nFLEET_READ_HEADS = EV_READ_HEADS | {\"cut\", \"sort\", \"uniq\", \"tr\", \"diff\", \"comm\", \"jq\", \"ps\", \"lsof\"}''')\ns=s.replace('''        if bad == \" sed \":\n            continue  # sed gets strict per-segment vetting\n        if bad in low:''','''        if bad == \" sed \":\n            continue  # sed gets strict per-segment vetting\n        if bad == \" launchctl\":\n            continue  # only the `launchctl list` verb is admitted, vetted per segment below\n        if bad in low:''')\ns=s.replace('''        elif t0 == \"sed\":\n            if not _sed_read_ok(seg):\n                return False, \"\"\n            heads.append(\"sed -n\")\n        elif t0 in FLEET_READ_HEADS:''','''        elif t0 == \"sed\":\n            if not _sed_read_ok(seg):\n                return False, \"\"\n            heads.append(\"sed -n\")\n        elif t0 == \"launchctl\":\n            if len(toks) < 2 or toks[1] != \"list\":\n                return False, \"\"\n            heads.append(\"launchctl list\")\n        elif t0 in FLEET_READ_HEADS:''')\nopen(p,'w').write(s)\nE\ngrep -n \"launchctl\" gate_classes.py | head -20",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/workspace/gate-router && python3 - <<'E'\np='gate_classes.py'\ns=open(p).read()\ns=s.replace('FLEET_READ_HEADS = EV_READ_HEADS | {\"cut\", \"sort\", \"uniq\", \"tr\", \"diff\", \"comm\", \"jq\"}',\n'''# D-0268: process/port/service read-heads (`which` is already in EV_READ_HEADS). `launchctl` is NOT a head here: only the\n# `launchctl list` verb is carved out below (_launchctl_list_ok); every other launchctl verb stays refused.\nFLEET_READ_HEADS = EV_READ_HEADS | {\"cut\", \"sort\", \"uniq\", \"tr\", \"diff\", \"comm\", \"jq\", \"ps\", \"lsof\"}''')\ns=s.replace('''        if bad == \" sed \":\n            continue  # sed gets strict per-segment vetting\n        if bad in low:''','''        if bad == \" sed \":\n            continue  # sed gets strict per-segment vetting\n        if bad == \" launchctl\":\n            continue  # only the `launchctl list` verb is admitted, vetted per segment below\n        if bad in low:''')\ns=s.replace('''        elif t0 == \"sed\":\n            if not _sed_read_ok(seg):\n                return False, \"\"\n            heads.append(\"sed -n\")\n        elif t0 in FLEET_READ_HEADS:''','''        elif t0 == \"sed\":\n            if not _sed_read_ok(seg):\n                return False, \"\"\n            heads.append(\"sed -n\")\n        elif t0 == \"launchctl\":\n            if len(toks) < 2 or toks[1] != \"list\":\n                return False, \"\"\n            heads.append(\"launchctl list\")\n        elif t0 in FLEET_READ_HEADS:''')\nopen(p,'w').write(s)\nE\ngrep -n \"launchctl\" gate_classes.py | head -20",
+  "escalated_at": "2026-12-18T14:01:32.603Z",
+  "due": "2026-12-18T14:01:35.356Z",
+  "fired_at": "2026-12-18T14:01:35.357Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f93dc1f3-0fc5-40ff-b567-5179026d1dd4",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f93dc1f3-0fc5-40ff-b567-5179026d1dd4 gate toolu_01EfM2XwJVvDjriJKubE1fMQ (tool-confirmation) turn 219983b1-2bf5-4200-8b68-0307ef03e716. opened 2026-12-18T14:01:32.603Z (2s ago). why uncovered: forbidden: launchctl. exact gate text:\ncd ~/workspace/gate-router && python3 - <<'E'\np='gate_classes.py'\ns=open(p).read()\ns=s.replace('FLEET_READ_HEADS = EV_READ_HEADS | {\"cut\", \"sort\", \"uniq\", \"tr\", \"diff\", \"comm\", \"jq\"}',\n'''# D-0268: process/port/service read-heads (`which` is already in EV_READ_HEADS). `launchctl` is NOT a head here: only the\n# `launchctl list` verb is carved out below (_launchctl_list_ok); every other launchctl verb stays refused.\nFLEET_READ_HEADS = EV_READ_HEADS | {\"cut\", \"sort\", \"uniq\", \"tr\", \"diff\", \"comm\", \"jq\", \"ps\", \"lsof\"}''')\ns=s.replace('''        if bad == \" sed \":\n            continue  # sed gets strict per-segment vetting\n        if bad in low:''','''        if bad == \" sed \":\n            continue  # sed gets strict per-segment vetting\n        if bad == \" launchctl\":\n            continue  # only the `launchctl list` verb is admitted, vetted per segment below\n        if bad in low:''')\ns=s.replace('''        elif t0 == \"sed\":\n            if not _sed_read_ok(seg):\n                return False, \"\"\n            heads.append(\"sed -n\")\n        elif t0 in FLEET_READ_HEADS:''','''        elif t0 == \"sed\":\n            if not _sed_read_ok(seg):\n                return False, \"\"\n            heads.append(\"sed -n\")\n        elif t0 == \"launchctl\":\n            if len(toks) < 2 or toks[1] != \"list\":\n                return False, \"\"\n            heads.append(\"launchctl list\")\n        elif t0 in FLEET_READ_HEADS:''')\nopen(p,'w').write(s)\nE\ngrep -n \"launchctl\" gate_classes.py | head -20\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f93dc1f3-0fc5-40ff-b567-5179026d1dd4 --gate toolu_01EfM2XwJVvDjriJKubE1fMQ (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
