@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-d0fb76643c6b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01S1HhasQv2YT3kYwanc3u1p",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /Users/tylermorita/repos/cb-seats-live-convenings",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/repos/cb-seats-live-convenings && git status --short && git rev-parse HEAD && python3 -m unittest discover -s tests > /tmp/seats395/final.txt 2>&1; grep -E \"^(Ran|FAILED|OK)\" /tmp/seats395/final.txt; grep -E \"^(FAIL|ERROR):\" /tmp/seats395/final.txt | sort > /tmp/seats395/final.fails; echo \"new vs baseline:\"; comm -13 /tmp/seats395/base.fails /tmp/seats395/final.fails; echo \"gone vs baseline:\"; comm -23 /tmp/seats395/base.fails /tmp/seats395/final.fails; for f in test_convenings_collector test_seats_live_convenings test_ghost_render test_contracts_v01 test_followon_a; do printf \"%s: \" $f; python3 -m unittest tests.$f 2>&1 | grep -E \"^Ran\"; done; printf \"base test_ghost_render: \"; git show 114a9b2:tests/test_ghost_render.py > /tmp/seats395/old_ghost.py; grep -c \"    def test_\" /tmp/seats395/old_ghost.py; printf \"base test_seat_roster defs: \"; git show 114a9b2:tests/test_seat_roster.py | grep -c \"    def test_\"; cp /tmp/seats395/final.txt /Users/tylermorita/ahpd-spike/work/seats-live-convenings/evidence/suite-after.txt; cp /tmp/seats395-baseline-full.txt /Users/tylermorita/ahpd-spike/work/seats-live-convenings/evidence/suite-baseline-114a9b2.txt",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/repos/cb-seats-live-convenings && git status --short && git rev-parse HEAD && python3 -m unittest discover -s tests > /tmp/seats395/final.txt 2>&1; grep -E \"^(Ran|FAILED|OK)\" /tmp/seats395/final.txt; grep -E \"^(FAIL|ERROR):\" /tmp/seats395/final.txt | sort > /tmp/seats395/final.fails; echo \"new vs baseline:\"; comm -13 /tmp/seats395/base.fails /tmp/seats395/final.fails; echo \"gone vs baseline:\"; comm -23 /tmp/seats395/base.fails /tmp/seats395/final.fails; for f in test_convenings_collector test_seats_live_convenings test_ghost_render test_contracts_v01 test_followon_a; do printf \"%s: \" $f; python3 -m unittest tests.$f 2>&1 | grep -E \"^Ran\"; done; printf \"base test_ghost_render: \"; git show 114a9b2:tests/test_ghost_render.py > /tmp/seats395/old_ghost.py; grep -c \"    def test_\" /tmp/seats395/old_ghost.py; printf \"base test_seat_roster defs: \"; git show 114a9b2:tests/test_seat_roster.py | grep -c \"    def test_\"; cp /tmp/seats395/final.txt /Users/tylermorita/ahpd-spike/work/seats-live-convenings/evidence/suite-after.txt; cp /tmp/seats395-baseline-full.txt /Users/tylermorita/ahpd-spike/work/seats-live-convenings/evidence/suite-baseline-114a9b2.txt",
+  "escalated_at": "2026-12-17T19:48:15.777Z",
+  "due": "2026-12-17T19:48:17.236Z",
+  "fired_at": "2026-12-17T19:48:17.239Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01S1HhasQv2YT3kYwanc3u1p (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T19:48:15.777Z (1s ago). why uncovered: path outside workdir: /Users/tylermorita/repos/cb-seats-live-convenings. exact gate text:\ncd /Users/tylermorita/repos/cb-seats-live-convenings && git status --short && git rev-parse HEAD && python3 -m unittest discover -s tests > /tmp/seats395/final.txt 2>&1; grep -E \"^(Ran|FAILED|OK)\" /tmp/seats395/final.txt; grep -E \"^(FAIL|ERROR):\" /tmp/seats395/final.txt | sort > /tmp/seats395/final.fails; echo \"new vs baseline:\"; comm -13 /tmp/seats395/base.fails /tmp/seats395/final.fails; echo \"gone vs baseline:\"; comm -23 /tmp/seats395/base.fails /tmp/seats395/final.fails; for f in test_convenings_collector test_seats_live_convenings test_ghost_render test_contracts_v01 test_followon_a; do printf \"%s: \" $f; python3 -m unittest tests.$f 2>&1 | grep -E \"^Ran\"; done; printf \"base test_ghost_render: \"; git show 114a9b2:tests/test_ghost_render.py > /tmp/seats395/old_ghost.py; grep -c \"    def test_\" /tmp/seats395/old_ghost.py; printf \"base test_seat_roster defs: \"; git show 114a9b2:tests/test_seat_roster.py | grep -c \"    def test_\"; cp /tmp/seats395/final.txt /Users/tylermorita/ahpd-spike/work/seats-live-convenings/evidence/suite-after.txt; cp /tmp/seats395-baseline-full.txt /Users/tylermorita/ahpd-spike/work/seats-live-convenings/evidence/suite-baseline-114a9b2.txt\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01S1HhasQv2YT3kYwanc3u1p (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01S1HhasQv2YT3kYwanc3u1p",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01S1HhasQv2YT3kYwanc3u1p"
+    }
+  ]
+}
