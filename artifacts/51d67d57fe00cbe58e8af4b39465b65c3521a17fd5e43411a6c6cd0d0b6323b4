@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01FFZDCyML42yqe6nxwjpoeg (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T17:29:48.641Z (1s ago). why uncovered: path outside workdir: /Users/tylermorita/repos/cb-seats-live-convenings. exact gate text:\ncd /Users/tylermorita/repos/cb-seats-live-convenings && F=tests/fixtures/convenings && mkdir -p $F/function-defs/verification && { printf '<!-- Test fixture (SEATS-395): verbatim excerpt, lines 1-289 (header + class (i) + class (ii)),\\n     of the Mac copy of KEEL-SEAT-INVENTORY-2026-12-16.md (D-0125) at\\n     ~/ahpd-spike/work/verify-function-form/KEEL-SEAT-INVENTORY.md. The production\\n     file is VM-side: ~/workspace/agent-platforms/KEEL-SEAT-INVENTORY-2026-12-16.md. -->\\n'; sed -n 1,289p ~/ahpd-spike/work/verify-function-form/KEEL-SEAT-INVENTORY.md; } > $F/KEEL-SEAT-INVENTORY-2026-12-16.md && cp ~/ahpd-spike/work/w0290-q8a/agent-mesh/mcp-servers/agent-mesh/functions/verification/function.json $F/function-defs/verification/function.json && cat > $F/snapshot-open.json <<'EOF'\n{\n \"records_dir\": \"~/ahpd-spike/work/convene-records\",\n \"records\": [\n  {\"dir\": \"room-20261217-fx-open-01\", \"id\": \"room-20261217-fx-open-01\", \"kind\": \"convene-record/0\",\n   \"state\": \"CONVENED\", \"convened_at\": \"2026-12-17T14:34:13.778Z\", \"closed_at\": null,\n   \"convened_by\": \"milton\", \"mode\": \"Review\", \"expected_outcome\": \"Verdict\",\n   \"participants\": [\n    {\"seat\": \"coordinate-claude-haiku\", \"function_axis\": \"coordinate\", \"family_tier\": \"claude-haiku@low\",\n     \"roles\": [\"chair\"], \"session_uri\": \"ahp-session:/00000000-0000-4000-8000-00000000000a\", \"participation\": \"turned\"},\n    {\"seat\": \"verify-claude-opus\", \"function_axis\": \"verify\", \"family_tier\": \"claude-opus@high\",\n     \"roles\": [\"specialist\"], \"session_uri\": \"ahp-session:/00000000-0000-4000-8000-00000000000b\", \"participation\": \"turned\"},\n    {\"seat\": \"book-load-claude-sonnet\", \"function_axis\": \"book-load\", \"family_tier\": \"claude-sonnet@medium\",\n     \"roles\": [\"specialist\"], \"session_uri\": \"ahp-session:/00000000-0000-4000-8000-00000000000c\", \"participation\": \"turned\"},\n    {\"seat\": \"verify-claude-sonnet\", \"function_axis\": \"verify\", \"family_tier\": \"claude-sonnet@medium\",\n     \"roles\": [\"verifier\"], \"session_uri\": \"ahp-session:/00000000-0000-4000-8000-00000000000d\", \"participation\": \"turned\"},\n    {\"seat\": \"deliberate-claude-opus\", \"function_axis\": \"deliberate\", \"family_tier\": \"claude-opus@high\",\n     \"roles\": [\"specialist\"], \"session_uri\": \"ahp-session:/00000000-0000-4000-8000-00000000000e\", \"participation\": \"turned\"}\n   ]},\n  {\"dir\": \"room-20261216-fx-closed-01\", \"id\": \"room-20261216-fx-closed-01\", \"kind\": \"convene-record/0\",\n   \"state\": \"CLOSED\", \"convened_at\": \"2026-12-17T03:12:19.842Z\", \"closed_at\": \"2026-12-17T04:21:57.447Z\",\n   \"convened_by\": \"milton\", \"mode\": \"Decision\", \"expected_outcome\": \"Ruling\",\n   \"participants\": [\n    {\"seat\": \"verify-claude-opus\", \"function_axis\": \"verify\", \"family_tier\": \"claude-opus@high\",\n     \"roles\": [\"specialist\"], \"session_uri\": \"ahp-session:/00000000-0000-4000-8000-0000000000f1\", \"participation\": \"turned\"}\n   ]}\n ],\n \"unreadable\": [],\n \"tracker_path\": \"~/Library/Application Support/ahp-devtunnel-cli/.session-status.json\",\n \"tracker\": {\"version\": 1, \"sessions\": {\n  \"ws://127.0.0.1:9191|ahp-session:/00000000-0000-4000-8000-00000000000a\": {\"lastSeen\": \"2026-12-17T15:59:50.000Z\", \"status\": \"idle\"},\n  \"ws://127.0.0.1:9191|ahp-session:/00000000-0000-4000-8000-00000000000b\": {\"lastSeen\": \"2026-12-17T15:59:58.000Z\", \"status\": \"running\"},\n  \"ws://127.0.0.1:9191|ahp-session:/00000000-0000-4000-8000-00000000000c\": {\"lastSeen\": \"2026-12-17T15:59:59.500Z\", \"status\": \"input_needed\"},\n  \"ws://127.0.0.1:9191|ahp-session:/00000000-0000-4000-8000-00000000000d\": {\"lastSeen\": \"2026-12-11T05:37:40.291Z\", \"status\": \"idle\"},\n  \"ws://127.0.0.1:9191|ahp-session:/00000000-0000-4000-8000-0000000000f1\": {\"lastSeen\": \"2026-12-17T16:00:00.000Z\", \"status\": \"idle\"}\n }}\n}\nEOF\ncat > $F/hub-ledger.json <<'EOF'\n{\"dispatches\": [\n {\"dispatch_id\": \"D-9001\", \"opened_at\": \"2026-12-17T10:00:00Z\", \"owning_room\": \"Agent Platforms\",\n  \"kind\": \"verify\", \"executor\": \"Agent Platforms\", \"verifier\": \"Reed\", \"outcome\": null},\n {\"dispatch_id\": \"D-9002\", \"opened_at\": \"2026-12-17T10:05:00Z\", \"owning_room\": \"Agent Platforms\",\n  \"kind\": \"verify\", \"executor\": \"Vera (Deputy Compiler)\", \"outcome\": null},\n {\"dispatch_id\": \"D-9003\", \"opened_at\": \"2026-12-16T09:00:00Z\", \"owning_room\": \"Agent Platforms\",\n  \"kind\": \"verify\", \"executor\": \"Agent Platforms\", \"verifier\": \"reed\", \"outcome\": \"done\"},\n {\"dispatch_id\": \"D-9004\", \"opened_at\": \"2026-12-17T11:00:00Z\", \"owning_room\": \"Coordinator Board\",\n  \"kind\": \"follow-up\", \"executor\": \"Thistle\", \"outcome\": null},\n {\"dispatch_id\": \"D-9005\", \"opened_at\": \"2026-12-17T11:30:00Z\", \"owning_room\": \"Coordinator Board\",\n  \"kind\": \"verify\", \"executor\": \"Agent Platforms\", \"verifier\": \"verification (Reed)\", \"outcome\": null},\n {\"dispatch_id\": \"D-9006\", \"opened_at\": \"2026-12-17T12:00:00Z\", \"owning_room\": \"Coordinator Board\",\n  \"kind\": \"follow-up\", \"executor\": \"sage\", \"outcome\": null}\n]}\nEOF\nls -R $F | head; tail -3 $F/KEEL-SEAT-INVENTORY-2026-12-16.md\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01FFZDCyML42yqe6nxwjpoeg (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-e568802d7efb",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T17:29:48.641Z",
+  "due": "2026-12-17T17:29:50.619Z",
+  "fired_at": "2026-12-17T17:29:50.621Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01FFZDCyML42yqe6nxwjpoeg",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "question": "Answer this uncovered gate? toolu_01FFZDCyML42yqe6nxwjpoeg",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01FFZDCyML42yqe6nxwjpoeg"
+    }
+  ]
+}
