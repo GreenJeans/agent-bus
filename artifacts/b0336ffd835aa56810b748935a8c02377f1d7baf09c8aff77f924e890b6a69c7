@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-e94d835d5ac6",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01KQTKWDm1pMhA2QUbvfHnR2",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "98d42f8f-23fb-4a91-bd0d-daa2a595d981"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: sed -i",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh/mcp-servers/agent-mesh; sed -i \"s|assert.deepEqual(codes, \\[2, 2, 2, 2, 2, 2, 0\\]);|assert.deepEqual(codes, [2, 2, 2, 2, 2, 2, 0], chunks.join('').slice(-600));|\" tests/seat-close-attested.test.mjs; export PATH=/opt/homebrew/bin:$PATH; node --test tests/seat-close-attested.test.mjs 2>&1 | grep -A12 \"CU-CLI\" | grep -i \"message\\|error\" | head",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh/mcp-servers/agent-mesh; sed -i \"s|assert.deepEqual(codes, \\[2, 2, 2, 2, 2, 2, 0\\]);|assert.deepEqual(codes, [2, 2, 2, 2, 2, 2, 0], chunks.join('').slice(-600));|\" tests/seat-close-attested.test.mjs; export PATH=/opt/homebrew/bin:$PATH; node --test tests/seat-close-attested.test.mjs 2>&1 | grep -A12 \"CU-CLI\" | grep -i \"message\\|error\" | head",
+  "escalated_at": "2026-12-17T18:14:43.935Z",
+  "due": "2026-12-17T18:14:45.566Z",
+  "fired_at": "2026-12-17T18:14:45.578Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 gate toolu_01KQTKWDm1pMhA2QUbvfHnR2 (tool-confirmation) turn 98d42f8f-23fb-4a91-bd0d-daa2a595d981. opened 2026-12-17T18:14:43.935Z (1s ago). why uncovered: forbidden: sed -i. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh/mcp-servers/agent-mesh; sed -i \"s|assert.deepEqual(codes, \\[2, 2, 2, 2, 2, 2, 0\\]);|assert.deepEqual(codes, [2, 2, 2, 2, 2, 2, 0], chunks.join('').slice(-600));|\" tests/seat-close-attested.test.mjs; export PATH=/opt/homebrew/bin:$PATH; node --test tests/seat-close-attested.test.mjs 2>&1 | grep -A12 \"CU-CLI\" | grep -i \"message\\|error\" | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_01KQTKWDm1pMhA2QUbvfHnR2 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01KQTKWDm1pMhA2QUbvfHnR2",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_01KQTKWDm1pMhA2QUbvfHnR2"
+    }
+  ]
+}
