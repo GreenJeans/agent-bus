@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-2b62cd5ac243",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+    "turnId": "d93b8fd5-ed81-45c9-9da9-159c4022c0d5",
+    "gateId": "toolu_01SfWEkL4Cu4ed69g7vRAFPH",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np=\"traceview/feedskin.py\"\ns=open(p).read()\ns=s.replace(\"%s/%s %s %s</li>\\\" % (\",\"%s/%s %s %s\\\" % (\",1)\ns=s.replace(\"for g in x[\\\"gates\\\"]))\\n            parts.append(\\\"</ol>\\\")\",\"for g in x[\\\"gates\\\"]) + \\\"</li>\\\")\\n            parts.append(\\\"</ol>\\\")\",1)\nopen(p,\"w\").write(s)\np=\"traceview/tests/test_s1_feed_intake.py\"\ns=open(p).read()\ns=s.replace('''    # Case 5 + S1-4''','''    # Case 4: an answered gate. CONSTRUCTED feed carrying ONE real answered-gate row\n    # (gate-answer/",
+  "escalated_at": "2026-12-17T21:18:36.168Z",
+  "due": "2026-12-17T21:18:36.168Z",
+  "fired_at": "2026-12-17T21:18:36.383Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01SfWEkL4Cu4ed69g7vRAFPH (tool-confirmation) on ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 turn d93b8fd5-ed81-45c9-9da9-159c4022c0d5. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-2b62cd5ac243 --by <hand>. command: python3 - <<'EOF'\np=\"traceview/feedskin.py\"\ns=open(p).read()\ns=s.replace(\"%s/%s %s %s</li>\\\" % (\",\"%s/%s %s %s\\\" % (\",1)\ns=s.replace(\"for g in x[\\\"gates\\\"]))\\n            parts.append(\\\"</ol>\\\")\",\"for",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
