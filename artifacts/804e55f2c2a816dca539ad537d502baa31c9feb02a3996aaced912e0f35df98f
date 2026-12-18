@@ -1,0 +1,55 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01FbWD5n1vURynGFZo9acCdU (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T19:47:03.041Z (2s ago). why uncovered: forbidden: python3 -c. exact gate text:
+cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'
+p='gate_classes.py'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert a in s,a[:70]
+    s=s.replace(a,b,1)
+# do/then/else body vetting
+rep('''        t0 = toks[0]
+        base0 = os.path.basename(t0)
+        if t0 == "cd":
+            if len(toks) > 1:
+                cwd = ctx.norm(toks[1], cwd)
+                if not ctx.write_ok(cwd):
+                    return False, ""
+            continue''','''        # a loop/branch keyword fronting a command (`do cat x`) must not hide the command from vetting
+        while toks and toks[0] in ("do", "then", "else") and len(toks) > 1:
+            toks = toks[1:]
+            seg = " ".join(toks)
+        t0 = toks[0]
+        base0 = os.path.basename(t0)
+        if t0 == "cd":
+            if len(toks) > 1:
+                cwd = ctx.norm(toks[1], cwd)
+                if not ctx.write_ok(cwd):
+                    return False, ""
+            continue''')
+# bare interpreter in confined
+rep('''            if "/" in t0 and ctx.zone(ctx.norm(t0, cwd)) == "outside":
+                return False, ""''','''            if "/" in t0 and ctx.zone(ctx.norm(t0, cwd)) == "outside":
+                return False, ""
+            if base0 in ("python3", "python", "node", "ruby", "perl") and len(toks) < 2:
+                return False, ""  # a bare interpreter reads stdin: not a vetted program''')
+# fleet_read: no spans
+rep('''    cmd = re.sub(r"\\$\\(\\([^()]*\\)\\)", "0", cmd)
+    if "<<" in cmd:
+        return False, ""''','''    cmd = re.sub(r"\\$\\(\\([^()]*\\)\\)", "0", cmd)
+    if "<<" in cmd or _spans(cmd) != []:
+        return False, ""  # no heredoc, no substitution / process substitution / group in a pure-read class''')
+# bare / in envelope
+rep('''        for m in _PATH_TOKEN.finditer(seg):
+            tok = m.group(1)''','''        if re.search(r"(?:^|\\s)/(?=\\s|$)", seg):
+            return False, "path outside workdir: /", cwd
+        for m in _PATH_TOKEN.finditer(seg):
+            tok = m.group(1)''')
+open(p,'w').write(s)
+p='tests/test_gate_classes.py'
+t=open(p).read()
+t=t.replace('''        self.assertFalse(cl("/usr/bin/python3 -c 'import os'", W).ok)''','''        self.assertFalse(cl("/usr/bin/python3 -c 'import subprocess'", W).ok)''')
+t=t.replace('"git checkout main", ','')
+open(p,'w').write(t)
+E
+cd tests && python3 -m unittest test_gate_classes 2>&1 | grep -v "^  File\|^    " | head -40
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01FbWD5n1vURynGFZo9acCdU (keyed ticket)
