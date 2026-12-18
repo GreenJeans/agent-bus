@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-ab33cae67c85",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01VnVs9kFXC1GaPTRthLQwFT",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/3f19b611-ac0f-46f5-9adf-f048c86470fa",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "4b88e6f4-6a0f-429f-a947-a754d9b5753c"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "no registered workdir for the session (no-registered-workdir)",
+  "classification": "uncovered:no-workdir",
+  "gate_text": "cd ~/ahpd-spike/work && find . -name '*.json' -not -path '*/node_modules/*' | wc -l; find . -name '*.json' -not -path '*/node_modules/*' | awk -F/ '{print NF}' | sort | uniq -c; find . -name '*.json' -not -path '*/node_modules/*' | sed 's|.*/||' | sort | uniq -c | sort -rn | head -30",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work && find . -name '*.json' -not -path '*/node_modules/*' | wc -l; find . -name '*.json' -not -path '*/node_modules/*' | awk -F/ '{print NF}' | sort | uniq -c; find . -name '*.json' -not -path '*/node_modules/*' | sed 's|.*/||' | sort | uniq -c | sort -rn | head -30",
+  "escalated_at": "2026-12-18T18:43:57.182Z",
+  "due": "2026-12-18T18:43:59.213Z",
+  "fired_at": "2026-12-18T18:43:59.214Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/3f19b611-ac0f-46f5-9adf-f048c86470fa",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/3f19b611-ac0f-46f5-9adf-f048c86470fa gate toolu_01VnVs9kFXC1GaPTRthLQwFT (tool-confirmation) turn 4b88e6f4-6a0f-429f-a947-a754d9b5753c. opened 2026-12-18T18:43:57.182Z (2s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:\ncd ~/ahpd-spike/work && find . -name '*.json' -not -path '*/node_modules/*' | wc -l; find . -name '*.json' -not -path '*/node_modules/*' | awk -F/ '{print NF}' | sort | uniq -c; find . -name '*.json' -not -path '*/node_modules/*' | sed 's|.*/||' | sort | uniq -c | sort -rn | head -30\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/3f19b611-ac0f-46f5-9adf-f048c86470fa --gate toolu_01VnVs9kFXC1GaPTRthLQwFT (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
