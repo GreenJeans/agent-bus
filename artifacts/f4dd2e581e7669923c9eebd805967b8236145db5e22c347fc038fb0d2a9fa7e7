@@ -1,0 +1,14 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b gate toolu_019pusyDcwZiCGDkP2iCbgGc (tool-confirmation) turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. opened 2026-12-17T22:31:29.606Z (2s ago). why uncovered: command not in envelope: F-TV-28:. exact gate text:
+git add traceview/sitting.py && git -c user.name="$(git log -1 --format=%an fdb539b)" -c user.email="$(git log -1 --format=%ae fdb539b)" commit -q -F - <<'EOF'
+F-TV-28: bind owed/tripwire to the F-TV-26 confirmed fields
+
+Spec-less rooms that declared a count at instantiate owe budget.turns beyond
+their non-opening dispatched rows (declared-turn-<n>, as room-tripwire names
+them). The tripwire line renders the fired detail (idle_s, last motion, owed,
+budget_deadline, past_deadline) or the re-arm's motion, distinct from the
+collector-side over-budget verdict.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+EOF
+git log --oneline -3 && git rev-parse HEAD && git merge-tree --write-tree --name-only HEAD origin/main | head -3
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_019pusyDcwZiCGDkP2iCbgGc (keyed ticket)

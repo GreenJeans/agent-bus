@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-2e219dbce2f8",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_019pusyDcwZiCGDkP2iCbgGc",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: F-TV-28:",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "git add traceview/sitting.py && git -c user.name=\"$(git log -1 --format=%an fdb539b)\" -c user.email=\"$(git log -1 --format=%ae fdb539b)\" commit -q -F - <<'EOF'\nF-TV-28: bind owed/tripwire to the F-TV-26 confirmed fields\n\nSpec-less rooms that declared a count at instantiate owe budget.turns beyond\ntheir non-opening dispatched rows (declared-turn-<n>, as room-tripwire names\nthem). The tripwire line renders the fired detail (idle_s, last motion, owed,\nbudget_deadline, past_deadline) or the re-arm's motion, distinct from the\ncollector-side over-budget verdict.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -3 && git rev-parse HEAD && git merge-tree --write-tree --name-only HEAD origin/main | head -3",
+  "gate_text_truncated": false,
+  "command_shape": "git add traceview/sitting.py && git -c user.name=\"$(git log -1 --format=%an fdb539b)\" -c user.email=\"$(git log -1 --format=%ae fdb539b)\" commit -q -F - <<'EOF'\nF-TV-28: bind owed/tripwire to the F-TV-26 confirmed fields\n\nSpec-less rooms that declared a count at instantiate owe budget.turns beyond\ntheir non-opening dispatched rows (declared-turn-<n>, as room-tripwire names\nthem). The tripwire line renders the fired detail (idle_s, last motion, owed,\nbudget_deadline, past_deadline) or the re-arm's motion, distinct from the\ncollector-side over-budget verdict.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -3 && git rev-parse HEAD && git merge-tree --write-tree --name-only HEAD origin/main | head -3",
+  "escalated_at": "2026-12-17T22:31:29.606Z",
+  "due": "2026-12-17T22:31:32.278Z",
+  "fired_at": "2026-12-17T22:31:32.280Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b gate toolu_019pusyDcwZiCGDkP2iCbgGc (tool-confirmation) turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. opened 2026-12-17T22:31:29.606Z (2s ago). why uncovered: command not in envelope: F-TV-28:. exact gate text:\ngit add traceview/sitting.py && git -c user.name=\"$(git log -1 --format=%an fdb539b)\" -c user.email=\"$(git log -1 --format=%ae fdb539b)\" commit -q -F - <<'EOF'\nF-TV-28: bind owed/tripwire to the F-TV-26 confirmed fields\n\nSpec-less rooms that declared a count at instantiate owe budget.turns beyond\ntheir non-opening dispatched rows (declared-turn-<n>, as room-tripwire names\nthem). The tripwire line renders the fired detail (idle_s, last motion, owed,\nbudget_deadline, past_deadline) or the re-arm's motion, distinct from the\ncollector-side over-budget verdict.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -3 && git rev-parse HEAD && git merge-tree --write-tree --name-only HEAD origin/main | head -3\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_019pusyDcwZiCGDkP2iCbgGc (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
