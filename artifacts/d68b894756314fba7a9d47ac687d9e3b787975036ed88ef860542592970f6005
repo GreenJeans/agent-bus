@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-283dded65e40",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01STLjv93mDuuN9dmu1kPhNx",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/2c4751e8-c33c-491c-a545-8950b98485f8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "4e6fd06e-8aff-406f-be3a-6945338e8f07"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/xdg/ahpd",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/xdg/ahpd; ls -la . agents; cat agents/codex.json; ls; cat config.json 2>/dev/null | head -60; ps -o command= -p 96377 | tr ' ' '\\n' | grep -v -i -E \"token|key|secret\" | head -40",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/xdg/ahpd; ls -la . agents; cat agents/codex.json; ls; cat config.json 2>/dev/null | head -60; ps -o command= -p 96377 | tr ' ' '\\n' | grep -v -i -E \"token|key|secret\" | head -40",
+  "escalated_at": "2026-12-18T02:18:24.292Z",
+  "due": "2026-12-18T02:18:25.908Z",
+  "fired_at": "2026-12-18T02:18:25.909Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/2c4751e8-c33c-491c-a545-8950b98485f8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/2c4751e8-c33c-491c-a545-8950b98485f8 gate toolu_01STLjv93mDuuN9dmu1kPhNx (tool-confirmation) turn 4e6fd06e-8aff-406f-be3a-6945338e8f07. opened 2026-12-18T02:18:24.292Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/xdg/ahpd. exact gate text:\ncd ~/ahpd-spike/xdg/ahpd; ls -la . agents; cat agents/codex.json; ls; cat config.json 2>/dev/null | head -60; ps -o command= -p 96377 | tr ' ' '\\n' | grep -v -i -E \"token|key|secret\" | head -40\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/2c4751e8-c33c-491c-a545-8950b98485f8 --gate toolu_01STLjv93mDuuN9dmu1kPhNx (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
