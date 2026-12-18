@@ -1,0 +1,157 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_01CwsFSSnRst8PukHED7K5jd (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T20:16:32.021Z (2s ago). why uncovered: forbidden: ssh. exact gate text:
+python3 - <<'EOF'
+p='test_tv31_controls.py'; s=open(p).read()
+s=s.replace('''import re
+import unittest
+''','''import copy
+import re
+import unittest
+import urllib.error
+import urllib.parse
+import urllib.request
+''',1)
+s=s.replace('''
+
+if __name__ == "__main__":''','''
+
+LONG = ("cd ~/ahpd-spike/work/x && " + " && ".join("echo step-%03d-%s" % (i, "y" * 20) for i in range(40))
+        + " && ssh mac 'tail -n 5 /var/log/system.log'")
+
+
+class ConfirmationCard(unittest.TestCase):
+    """Item 3: the card shows the whole command and the facts that identify the gate."""
+
+    def card(self, cmd=LONG):
+        doc, g = widened_doc()
+        g["question"] = g["command"] = cmd
+        g["command_hash"] = D.sha(cmd)
+        page = cli.render_html(doc)
+        m = re.search(r'<div class="confirm" data-confirm-card data-gate-id="%s">(.*?)</details>' % g["gate_id"], page, re.S)
+        return page, m.group(1), g
+
+    def test_K1_the_card_holds_the_full_untruncated_command_bound_to_the_gate_id(self):
+        self.assertGreater(len(LONG), 1000)
+        page, card, g = self.card()
+        pre = re.search(r'<pre data-gate-command>(.*?)</pre>', card, re.S).group(1)
+        self.assertEqual(pre, skin._h(LONG))
+        self.assertNotIn("\\u2026", pre)
+        form = re.search(r'<form.*?</form>', card, re.S).group(0)
+        self.assertIn('name="gate_id" value="%s"' % g["gate_id"], form)
+        self.assertIn('name="command_hash" value="%s"' % D.sha(LONG), form)
+        # the mirror line carries the whole command too, not a 500-char clip
+        self.assertIn(skin._h(LONG), re.search(r'<div data-gate="%s".*?</div>' % g["gate_id"], page, re.S).group(0))
+
+    def test_K2_the_card_names_session_gate_age_answerer_class_and_hash(self):
+        _page, card, g = self.card()
+        for needle in ("data-card-session", "data-card-gate", "data-card-age", "data-card-answerer",
+                       'class <b>tool-confirmation</b>', "data-command-hash", D.sha(LONG)):
+            self.assertIn(needle, card)
+        self.assertIn("open 30m", card)
+        self.assertIn(g["gate_id"], card)
+
+    def test_K3_the_verb_label_restates_the_action_and_there_is_no_lookalike_pair(self):
+        _page, card, _g = self.card()
+        self.assertEqual(len(re.findall("<button", card)), 1)
+        self.assertIn(">Allow this exact command once</button>", card)
+        self.assertIn("Deny is not an action this panel has", card)
+        self.assertNotRegex(card, r">\\s*Deny\\s*<")
+
+    def test_K4_the_confirmation_weight_is_one_isolated_decision_point_and_held(self):
+        self.assertIsNone(skin.COMMIT_WEIGHT)
+        with self.assertRaises(NotImplementedError):
+            skin.commit_controls("x", "", weight="one-tap")
+        with self.assertRaises(NotImplementedError):
+            skin.commit_controls("x", "", weight="two-step")
+        # the commit flow is built in exactly one function: the form and its button appear nowhere else
+        import inspect
+        src = inspect.getsource(skin)
+        self.assertEqual(src.count('data-gate-answer>'), 1)
+        self.assertEqual(src.count('data-verb="allow"'), 1)
+
+
+class CompareAndSet(unittest.TestCase):
+    """Item 3 / OQ-3: an answer executes only against the gate whose current command_hash matches the
+    observed one; a changed or already-resolved gate refuses in words, and nothing is stored."""
+
+    setUp = T.Routes.setUp
+    req = T.Routes.req
+    live_doc = T.RenderRouteAlias.live_doc
+    render_body = T.RenderRouteAlias.render_body
+
+    def post_html(self, fields):
+        r = urllib.request.Request(self.base + P.GATE_ANSWER_ROUTE, data=urllib.parse.urlencode(fields).encode(),
+                                   method="POST")
+        r.add_header("Content-Type", P.FORM_CTYPE)
+        r.add_header("Origin", self.base)
+        r.add_header("Accept", "text/html,application/xhtml+xml")
+        try:
+            with urllib.request.urlopen(r) as resp:
+                return resp.status, resp.headers.get("Content-Type"), resp.read().decode()
+        except urllib.error.HTTPError as e:
+            return e.code, e.headers.get("Content-Type"), e.read().decode()
+
+    def nothing_stored(self):
+        guest = P.guest_for(self.c)
+        self.assertEqual(guest._intents()["intents"], {})
+        self.assertEqual(guest.actions(), [])
+
+    def test_K5_a_changed_command_refuses_in_words_and_sends_nothing(self):
+        route, fields = self.render_body(self.live_doc())
+        stale = dict(fields, command_hash=G.command_hash("the command the card showed, before it changed"))
+        code, ctype, page = self.post_html(stale)
+        self.assertEqual(code, 409)
+        self.assertIn("text/html", ctype)
+        words = re.search(r'data-answer-words>(.*?)</p>', page, re.S).group(1)
+        self.assertIn("changed since you opened the card", words)
+        self.assertIn("the card bound sha256 %s" % stale["command_hash"][:12], words)
+        self.assertIn("the gate now carries %s" % fields["command_hash"][:12], words)
+        self.assertTrue(words.endswith("Nothing sent \\u2014 reload the page and review the new command."))
+        self.nothing_stored()
+
+    def test_K6_a_gate_no_longer_open_refuses_as_already_resolved(self):
+        route, fields = self.render_body(self.live_doc())
+        code, _ct, page = self.post_html(dict(fields, gate_id="toolu_gone"))
+        self.assertEqual(code, 409)
+        words = re.search(r'data-answer-words>(.*?)</p>', page, re.S).group(1)
+        self.assertIn("Already resolved", words)
+        self.assertTrue(words.endswith("Nothing sent."))
+        self.nothing_stored()
+
+    def test_K7_already_resolved_names_the_time_and_actor_when_the_log_has_them(self):
+        guest = P.guest_for(self.c)
+        rec = {"gate_id": "toolu_done", "session": T.SESSION, "command_hash": "a" * 64, "class": G.RECON,
+               "at": "2026-12-17T08:10:00Z", "actor": "panel",
+               "result": {"verb": P.ANSWER_INTENT, "status": "answered"}}
+        P._append_jsonl(guest.log_path, rec)
+        self.live_doc()
+        code, resp = guest.submit_gate_answer({"gate_id": "toolu_done", "session": T.SESSION,
+                                               "command_hash": "a" * 64, "class": G.RECON},
+                                              api.build_snapshot(self.c))
+        self.assertEqual((code, resp["refusal"]), (409, "resolved"))
+        self.assertEqual(P.refusal_words(code, resp, {"gate_id": "toolu_done"}),
+                         "Already resolved at 2026-12-17T08:10:00Z by panel \\u2014 nothing sent.")
+
+    def test_K8_the_matching_hash_goes_through_and_says_sent(self):
+        route, fields = self.render_body(self.live_doc())
+        code, _ct, page = self.post_html(fields)
+        self.assertEqual(code, 202)
+        self.assertIn("Sent.", page)
+        code, _ct, page = self.post_html(fields)  # the double click
+        self.assertEqual(code, 200)
+        self.assertIn("nothing sent again", page)
+
+    def test_K9_without_an_html_accept_the_form_post_still_answers_json(self):
+        route, fields = self.render_body(self.live_doc())
+        r = urllib.request.Request(self.base + P.GATE_ANSWER_ROUTE, data=urllib.parse.urlencode(fields).encode(),
+                                   method="POST")
+        r.add_header("Content-Type", P.FORM_CTYPE)
+        r.add_header("Origin", self.base)
+        with urllib.request.urlopen(r) as resp:
+            self.assertIn("application/json", resp.headers.get("Content-Type"))
+
+
+if __name__ == "__main__":''')
+open(p,'w').write(s)
+EOF
+cd ../.. && export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=.:traceview/tests python3 -m unittest test_tv31_controls 2>&1 | grep -v Warn | tail -30
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01CwsFSSnRst8PukHED7K5jd (keyed ticket)
