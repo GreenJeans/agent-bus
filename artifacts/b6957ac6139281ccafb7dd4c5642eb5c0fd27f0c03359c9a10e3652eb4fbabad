@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01FWH9sT3nj5rcZkoF55QqHw (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T18:49:26.365Z (2s ago). why uncovered: forbidden: open. exact gate text:\ncd /Users/tylermorita/repos/cb-seats-live-convenings && git add -A coordinator-board.py seat_roster.py tests/fixtures/seat-roster tests/test_seat_roster.py tests/test_contracts_v01.py tests/test_followon_a.py tests/test_ghost_render.py tests/test_seats_live_convenings.py && git status --short && git commit -q -F - <<'EOF'\nSeats widget: live convenings + function states; roster machinery retired (#395, F-SEATS-WIDGET-LIVE-RENDER)\n\nDecision #395 (no standing seats; tasking #393), register home D-0120,\nbrief-seats-live-convenings.md. Checkpoint 2 of SEATS-395.\n\nSeats widget rewrite (coordinator-board.py seats section, stash, watcher\nline, registration):\n- Block 1 live convenings from the convenings cache ONLY (never the Mac at\n  render). The record's state is the authority: CLOSED drops off; absence\n  is the render for a function not convened.\n- Block 2 the four working functions (coordination, verification-counting,\n  verification-independent-sample, librarian-book-load): CONVENED / TASKED\n  / CONTINUOUS / NOT CONVENED / UNKNOWN \u2014 no idle state \u2014 derived from\n  convening activity + the function-def registry + the D-0125 inventory,\n  open hub-ledger labels resolved read-side via provenance_alias. Each\n  input is named per-source in the registration and on a rendered\n  sources line.\n- Blocked-state surface: BLIND (cache missing / unreadable / collector\n  read failed, with reason) vs STALE (read > 35 min; open convenings not\n  presented as live) vs \"No open convenings \u2014 empty by fact\". Block 2\n  renders UNKNOWN, never NOT CONVENED, while the source is BLIND/STALE.\n  Widget budget 2100 s (as_of = cache read_at), collectors=(\"convenings\",);\n  sec_watchers gains a `convenings` file entry with a 35-min budget.\n- Stash: board[\"seats\"] = {retired marker (queue_block reads it),\n  convenings, functions, sources}; board[\"roster\"] removed.\n\nRetirements: seat_roster.py + tests/test_seat_roster.py + its fixtures\ndeleted; the dead OpenBot probe (SEAT_PROBE, seat_probe_run, SEATS map,\nSEAT_PROBE_CACHE) and the roster inputs (_roster_inputs, DISPOSITIONS,\nSEAT_AVAIL) removed \u2014 no board code path opens dispositions.yaml.\nRING_LEDGER read dropped: F-RING-LEDGER-FROZEN-SOURCE (the ring book is a\nclosed historical record, Registrar ruling 2026-12-17).\ntest_ghost_render keeps ring-rule coverage directly on ghost_render;\ntest_contracts_v01 / test_followon_a pin the new budget and collector.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -3; git status --short\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01FWH9sT3nj5rcZkoF55QqHw (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-cda79f6183e6",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T18:49:26.365Z",
+  "due": "2026-12-17T18:49:28.663Z",
+  "fired_at": "2026-12-17T18:49:28.953Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01FWH9sT3nj5rcZkoF55QqHw",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "question": "Answer this uncovered gate? toolu_01FWH9sT3nj5rcZkoF55QqHw",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01FWH9sT3nj5rcZkoF55QqHw"
+    }
+  ]
+}
