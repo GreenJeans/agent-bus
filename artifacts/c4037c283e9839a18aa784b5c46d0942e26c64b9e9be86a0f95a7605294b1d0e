@@ -1,0 +1,20 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01SPNEAdKafYQEWpMhrAkPHY (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T19:03:17.902Z (3s ago). why uncovered: path outside workdir: /tmp/seats395/render_seats.py. exact gate text:
+WT=/Users/tylermorita/repos/cb-seats-live-convenings; A=/tmp/seats395/acc; FX=$WT/tests/fixtures/convenings
+export CONVENINGS_STATE=$A/convenings-state.json SEATS_KEEL_INVENTORY=$FX/KEEL-SEAT-INVENTORY-2026-12-16.md SEATS_FUNCTION_DEFS=$FX/function-defs HUB_DISPATCH_LEDGER=$FX/hub-ledger.json RELAY_STATUS=$A/relay.json
+cp $FX/snapshot-open.json $A/snapshot.json; python3 $WT/convenings-collector.py --fixture $A/snapshot.json >/dev/null
+echo '### (c1) cache removed: rm $CONVENINGS_STATE'; rm $A/convenings-state.json
+python3 /tmp/seats395/render_seats.py $WT --watchers | grep -v "^- \(coordination\|verification\|librarian\|sources\|provenance\)" ; python3 /tmp/seats395/render_seats.py $WT | grep -E "^- (coordination|verification-|librarian)" | cut -c1-120
+echo; echo '### (c2) cache backdated 40 min: read_at rewritten + mtime touched'
+python3 $WT/convenings-collector.py --fixture $A/snapshot.json >/dev/null
+python3 - $A/convenings-state.json <<'EOF'
+import json,sys,datetime,os
+p=sys.argv[1]; d=json.load(open(p))
+t=(datetime.datetime.now(datetime.timezone.utc)-datetime.timedelta(minutes=40)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+d["read_status"]["read_at"]=t; d["read_status"]["last_ok_at"]=t; d["ran_at"]=t
+json.dump(d,open(p,"w")); print("read_at ->",t)
+EOF
+touch -A -004000 $A/convenings-state.json; ls -lT $A/convenings-state.json
+python3 /tmp/seats395/render_seats.py $WT --watchers | grep -v "^- \(sources\|provenance\)" | cut -c1-260
+echo; echo '### (c3) collector read failed (unreachable route)'
+MAC_SSH=/nonexistent/mac-ssh.sh python3 $WT/convenings-collector.py; python3 /tmp/seats395/render_seats.py $WT | sed -n 1,3p | cut -c1-260
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01SPNEAdKafYQEWpMhrAkPHY (keyed ticket)
