@@ -1,0 +1,12 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01Pdwxig8bzkFCbh7vAhM5y3 (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T22:32:22.641Z (1s ago). why uncovered: command not in envelope: import. exact gate text:
+cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && T=$(mktemp -d) && python3 - "$T" <<'E'
+import json,sys,os
+t=sys.argv[1]
+c=json.load(open('answer-leg.example.json'))
+c['out']=t+'/out/leg-events.jsonl'; c['state_dir']=t+'/state'; c['ledger']=t+'/answers.jsonl'; c['stood_down_home']=t+'/sd.json'; c['mode']='classify-only'
+json.dump({"sessions":[]},open(t+'/sd.json','w'))
+json.dump(c,open(t+'/leg.json','w'))
+print(t)
+E
+/usr/bin/python3 gate_answer_leg.py check-config --config $T/leg.json; /usr/bin/python3 gate_answer_leg.py once --config $T/leg.json; ls $T/state; git status --short ..
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01Pdwxig8bzkFCbh7vAhM5y3 (keyed ticket)
