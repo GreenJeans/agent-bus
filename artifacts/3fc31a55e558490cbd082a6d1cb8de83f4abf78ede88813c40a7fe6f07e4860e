@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-bff2ffdac410",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Fsdp8mrxxBYY8eJcTPy5PY",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "36c98097-6768-4388-abf8-6fca3028e2cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution: empty",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\np='skin.py'; s=open(p).read()\ns=s.replace('''def gate_census(rows, ctx):''','''def row_gate_tier(r):\n    \"\"\"The stratum a row's gates sit in: ``history`` when the row's ahp block says so.\"\"\"\n    return \"history\" if (r.get(\"ahp\") or {}).get(\"history\") else \"live\"\n\n\ndef gate_census(rows, ctx):''',1)\ns=s.replace('''                     if g is not None and gate_slot_state(g, r, ctx, \"live\")[0] == \"A\")''','''                     if g is not None and gate_slot_state(g, r, ctx, row_gate_tier(r))[0] == \"A\")''')\ns=s.replace('''            state, _w = gate_slot_state(g, r, ctx, \"live\")''','''            state, _w = gate_slot_state(g, r, ctx, row_gate_tier(r))''')\ns=s.replace('''gate_slot_html(g, r, p.get(\"session\"), ctx, \"live\", \"now\")))''','''gate_slot_html(g, r, p.get(\"session\"), ctx, row_gate_tier(r), \"now\")))''')\nopen(p,'w').write(s)\n\np='tests/tv15_docs.py'; s=open(p).read()\nold='''        else:\n            for a in row[\"activity\"]:'''\nnew='''        else:\n            g[\"command\"] = g.get(\"question\")  # the event carries class + hash; the gate entry carries the command\n            for a in row[\"activity\"]:'''\nassert old in s; s=s.replace(old,new); open(p,'w').write(s)\n\np='tests/test_tv15_render.py'; s=open(p).read()\nold='''        self.assertNotIn(\"answer\", gate_div(page, oid).replace(\"answerer\", \"\"))'''\nnew='''        out = gate_div(page, oid)\n        self.assertIn('data-slot-state=\"B\"', out)  # F-TV-31: a worded slot, never a control\n        for word in (\"<form\", \"<button\", \"data-gate-answer\"):\n            self.assertNotIn(word, out)'''\nassert old in s; s=s.replace(old,new)\nold='''        for slug in (\"shapes\", \"hosts\", \"dwell\", \"sources\", \"now\", \"actions\"):\n            sec = section(page, slug)\n            if sec:\n                self.assertNotIn(\"<form\", sec, slug)\n                self.assertNotIn(\"<button\", sec, slug)'''\nnew='''        self.assertEqual(len(re.findall(\"<form\", section(page, \"now\"))), 1)  # F-TV-31: the primary control is on Now\n        for slug in (\"shapes\", \"hosts\", \"dwell\", \"sources\", \"actions\"):\n            sec = section(page, slug)\n            if sec:\n                self.assertNotIn(\"<form\", sec, slug)\n                self.assertNotIn(\"<button\", sec, slug)'''\nassert old in s; s=s.replace(old,new)\nopen(p,'w').write(s)\nEOF\ncd tests && export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=../.. python3 -c 'import tv15_docs; tv15_docs.write_fixture()' && cd ../.. && PYTHONPATH=. python3 -m unittest discover -s traceview/tests 2>&1 | grep -E \"^(FAIL|ERROR|Ran|OK|FAILED)\"",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\np='skin.py'; s=open(p).read()\ns=s.replace('''def gate_census(rows, ctx):''','''def row_gate_tier(r):\n    \"\"\"The stratum a row's gates sit in: ``history`` when the row's ahp block says so.\"\"\"\n    return \"history\" if (r.get(\"ahp\") or {}).get(\"history\") else \"live\"\n\n\ndef gate_census(rows, ctx):''',1)\ns=s.replace('''                     if g is not None and gate_slot_state(g, r, ctx, \"live\")[0] == \"A\")''','''                     if g is not None and gate_slot_state(g, r, ctx, row_gate_tier(r))[0] == \"A\")''')\ns=s.replace('''            state, _w = gate_slot_state(g, r, ctx, \"live\")''','''            state, _w = gate_slot_state(g, r, ctx, row_gate_tier(r))''')\ns=s.replace('''gate_slot_html(g, r, p.get(\"session\"), ctx, \"live\", \"now\")))''','''gate_slot_html(g, r, p.get(\"session\"), ctx, row_gate_tier(r), \"now\")))''')\nopen(p,'w').write(s)\n\np='tests/tv15_docs.py'; s=open(p).read()\nold='''        else:\n            for a in row[\"activity\"]:'''\nnew='''        else:\n            g[\"command\"] = g.get(\"question\")  # the event carries class + hash; the gate entry carries the command\n            for a in row[\"activity\"]:'''\nassert old in s; s=s.replace(old,new); open(p,'w').write(s)\n\np='tests/test_tv15_render.py'; s=open(p).read()\nold='''        self.assertNotIn(\"answer\", gate_div(page, oid).replace(\"answerer\", \"\"))'''\nnew='''        out = gate_div(page, oid)\n        self.assertIn('data-slot-state=\"B\"', out)  # F-TV-31: a worded slot, never a control\n        for word in (\"<form\", \"<button\", \"data-gate-answer\"):\n            self.assertNotIn(word, out)'''\nassert old in s; s=s.replace(old,new)\nold='''        for slug in (\"shapes\", \"hosts\", \"dwell\", \"sources\", \"now\", \"actions\"):\n            sec = section(page, slug)\n            if sec:\n                self.assertNotIn(\"<form\", sec, slug)\n                self.assertNotIn(\"<button\", sec, slug)'''\nnew='''        self.assertEqual(len(re.findall(\"<form\", section(page, \"now\"))), 1)  # F-TV-31: the primary control is on Now\n        for slug in (\"shapes\", \"hosts\", \"dwell\", \"sources\", \"actions\"):\n            sec = section(page, slug)\n            if sec:\n                self.assertNotIn(\"<form\", sec, slug)\n                self.assertNotIn(\"<button\", sec, slug)'''\nassert old in s; s=s.replace(old,new)\nopen(p,'w').write(s)\nEOF\ncd tests && export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=../.. python3 -c 'import tv15_docs; tv15_docs.write_fixture()' && cd ../.. && PYTHONPATH=. python3 -m unittest discover -s traceview/tests 2>&1 | grep -E \"^(FAIL|ERROR|Ran|OK|FAILED)\"",
+  "escalated_at": "2026-12-17T19:16:44.484Z",
+  "due": "2026-12-17T19:16:46.595Z",
+  "fired_at": "2026-12-17T19:16:46.596Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_01Fsdp8mrxxBYY8eJcTPy5PY (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T19:16:44.484Z (2s ago). why uncovered: command substitution: empty. exact gate text:\npython3 - <<'EOF'\np='skin.py'; s=open(p).read()\ns=s.replace('''def gate_census(rows, ctx):''','''def row_gate_tier(r):\n    \"\"\"The stratum a row's gates sit in: ``history`` when the row's ahp block says so.\"\"\"\n    return \"history\" if (r.get(\"ahp\") or {}).get(\"history\") else \"live\"\n\n\ndef gate_census(rows, ctx):''',1)\ns=s.replace('''                     if g is not None and gate_slot_state(g, r, ctx, \"live\")[0] == \"A\")''','''                     if g is not None and gate_slot_state(g, r, ctx, row_gate_tier(r))[0] == \"A\")''')\ns=s.replace('''            state, _w = gate_slot_state(g, r, ctx, \"live\")''','''            state, _w = gate_slot_state(g, r, ctx, row_gate_tier(r))''')\ns=s.replace('''gate_slot_html(g, r, p.get(\"session\"), ctx, \"live\", \"now\")))''','''gate_slot_html(g, r, p.get(\"session\"), ctx, row_gate_tier(r), \"now\")))''')\nopen(p,'w').write(s)\n\np='tests/tv15_docs.py'; s=open(p).read()\nold='''        else:\n            for a in row[\"activity\"]:'''\nnew='''        else:\n            g[\"command\"] = g.get(\"question\")  # the event carries class + hash; the gate entry carries the command\n            for a in row[\"activity\"]:'''\nassert old in s; s=s.replace(old,new); open(p,'w').write(s)\n\np='tests/test_tv15_render.py'; s=open(p).read()\nold='''        self.assertNotIn(\"answer\", gate_div(page, oid).replace(\"answerer\", \"\"))'''\nnew='''        out = gate_div(page, oid)\n        self.assertIn('data-slot-state=\"B\"', out)  # F-TV-31: a worded slot, never a control\n        for word in (\"<form\", \"<button\", \"data-gate-answer\"):\n            self.assertNotIn(word, out)'''\nassert old in s; s=s.replace(old,new)\nold='''        for slug in (\"shapes\", \"hosts\", \"dwell\", \"sources\", \"now\", \"actions\"):\n            sec = section(page, slug)\n            if sec:\n                self.assertNotIn(\"<form\", sec, slug)\n                self.assertNotIn(\"<button\", sec, slug)'''\nnew='''        self.assertEqual(len(re.findall(\"<form\", section(page, \"now\"))), 1)  # F-TV-31: the primary control is on Now\n        for slug in (\"shapes\", \"hosts\", \"dwell\", \"sources\", \"actions\"):\n            sec = section(page, slug)\n            if sec:\n                self.assertNotIn(\"<form\", sec, slug)\n                self.assertNotIn(\"<button\", sec, slug)'''\nassert old in s; s=s.replace(old,new)\nopen(p,'w').write(s)\nEOF\ncd tests && export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=../.. python3 -c 'import tv15_docs; tv15_docs.write_fixture()' && cd ../.. && PYTHONPATH=. python3 -m unittest discover -s traceview/tests 2>&1 | grep -E \"^(FAIL|ERROR|Ran|OK|FAILED)\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01Fsdp8mrxxBYY8eJcTPy5PY (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01Fsdp8mrxxBYY8eJcTPy5PY",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01Fsdp8mrxxBYY8eJcTPy5PY"
+    }
+  ]
+}
