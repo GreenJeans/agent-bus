@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-0b5eb27be480",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01NbRJdSmU2XnWRZ1MCHhvxa",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "66546774-3447-444a-a2e1-4e7b93ae43ce"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: tee",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh/mcp-servers/agent-mesh && export PATH=/opt/homebrew/bin:$PATH COPYFILE_DISABLE=1; npm test 2>&1 | tail -9 | tee ../../../branch-server.txt; cd ../.. && git status --short",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh/mcp-servers/agent-mesh && export PATH=/opt/homebrew/bin:$PATH COPYFILE_DISABLE=1; npm test 2>&1 | tail -9 | tee ../../../branch-server.txt; cd ../.. && git status --short",
+  "escalated_at": "2026-12-17T18:50:27.679Z",
+  "due": "2026-12-17T18:50:29.410Z",
+  "fired_at": "2026-12-17T18:50:29.412Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 gate toolu_01NbRJdSmU2XnWRZ1MCHhvxa (tool-confirmation) turn 66546774-3447-444a-a2e1-4e7b93ae43ce. opened 2026-12-17T18:50:27.679Z (1s ago). why uncovered: command not in envelope: tee. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh/mcp-servers/agent-mesh && export PATH=/opt/homebrew/bin:$PATH COPYFILE_DISABLE=1; npm test 2>&1 | tail -9 | tee ../../../branch-server.txt; cd ../.. && git status --short\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 --gate toolu_01NbRJdSmU2XnWRZ1MCHhvxa (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
