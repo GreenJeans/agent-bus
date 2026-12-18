@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/35bdc866-440b-4701-ad8e-ef756232e922",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/35bdc866-440b-4701-ad8e-ef756232e922 gate toolu_01TxerCLBg2S8jJKRaRRXrxA (tool-confirmation) turn b6178b35-7fb0-4215-a824-233c9d135d43. opened 2026-12-18T16:27:32.985Z (3s ago). why uncovered: forbidden: kill. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work && pkill -f \"find \\./ \" 2>/dev/null; ls tyler-specialist-v0 tyler-specialist-v0/registry | head -30; ls | grep -i -E \"lang-road|library|specialist|roadmap\"; ls -d */BRIEF-LANG* 2>/dev/null\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/35bdc866-440b-4701-ad8e-ef756232e922 --gate toolu_01TxerCLBg2S8jJKRaRRXrxA (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-f49d6d1a59d5",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-18T16:27:32.985Z",
+  "due": "2026-12-18T16:27:36.412Z",
+  "fired_at": "2026-12-18T16:27:36.857Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01TxerCLBg2S8jJKRaRRXrxA",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/35bdc866-440b-4701-ad8e-ef756232e922",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "b6178b35-7fb0-4215-a824-233c9d135d43"
+  },
+  "question": "Answer this uncovered gate? toolu_01TxerCLBg2S8jJKRaRRXrxA",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/35bdc866-440b-4701-ad8e-ef756232e922"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/35bdc866-440b-4701-ad8e-ef756232e922 --gate toolu_01TxerCLBg2S8jJKRaRRXrxA"
+    }
+  ]
+}
