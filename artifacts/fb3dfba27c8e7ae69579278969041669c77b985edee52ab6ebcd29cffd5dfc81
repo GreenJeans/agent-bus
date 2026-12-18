@@ -1,0 +1,14 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 gate toolu_01LWr2zKU1ddQUsbXbrsUPRM (tool-confirmation) turn cbd38a1d-442c-4fb5-a3b8-835fd141af03. opened 2026-12-17T19:02:05.060Z (1s ago). why uncovered: command not in envelope: const. exact gate text:
+export PATH=/opt/homebrew/bin:$PATH COPYFILE_DISABLE=1; python3 - <<'EOF'
+p='tests/fixtures/seat-host-fakes.mjs'
+s=open(p).read()
+s=s.replace("  const secret = crypto.randomBytes(32);","  const secret = restore?.secret ? Buffer.from(restore.secret, 'hex') : crypto.randomBytes(32);")
+s=s.replace("snapshot: () => ({ n, sessions:","snapshot: () => ({ n, secret: secret.toString('hex'), sessions:")
+open(p,'w').write(s)
+p='tests/seat-confine.test.mjs'
+s=open(p).read()
+s=s.replace("(args[0] === 'archive' ? { code: 1","(args[0] === 'archive' && !args.includes('--dry-run') ? { code: 1")
+open(p,'w').write(s)
+EOF
+node --test tests/seat-confine.test.mjs tests/seat-wakeowed.test.mjs 2>&1 | grep -E "^✖|^ℹ (pass|fail)"
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 --gate toolu_01LWr2zKU1ddQUsbXbrsUPRM (keyed ticket)
