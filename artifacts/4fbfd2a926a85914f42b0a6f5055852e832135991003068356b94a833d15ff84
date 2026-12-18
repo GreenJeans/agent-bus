@@ -1,0 +1,28 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 gate toolu_01QRpjbU1L41ihKpCEJsxQYv (tool-confirmation) turn 21ee2449-7660-41b1-8df6-c564f818b0c7. opened 2026-12-17T20:43:05.311Z (1s ago). why uncovered: command substitution. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/tv27-fix && python3 - <<'EOF'
+p='DONE-FTV27.md'
+s=open(p).read()
+s=s.replace('head `38b70ed695996db7736c2054d0bf00fc879cbec9` (base origin/main 3e3e475, one commit)','head `2269a56c31816a76b078239c999aa7aa29f0b8ce` (base origin/main 3e3e475, two commits: 38b70ed build, 2269a56 census-parity alignment)')
+s=s.replace('`ls-remote origin build/tv27-dwell-labels` returns the same sha.','`ls-remote origin build/tv27-dwell-labels` returns 2269a56.')
+s=s.replace('## What changed (derivation/render only)','''## Census-parity supplement (inputs/blocked-census.py, staged after the first push)
+`load_stood_down` now follows the census loader's read semantics exactly:
+- Fresh read per pass. It takes the envelope or a bare list, with no `kind` check.
+- Membership is by session suffix (`re.split(r"[/:]", s)[-1]`), so a bare uuid and a prefixed URI name the same session. Entries without a `session`, and non-dicts, are skipped.
+- An entry with no `source` inherits `written_by` plus `stood_down_at`.
+- An unreadable file means no parks, so the WAITING-GATE claim stands. This matches the census. I keep the `stood_down` degraded flag and source error as extra disclosure. It does not change membership.
+- This reverses two things in my first version: I had required the exact `kind` and exact URI equality. The tests that pinned those were replaced with census-parity tests: envelope, bare list, other kind, junk entries, suffix membership, source inheritance.
+- Parity check: running the staged census `load_stood_down` and mine on the staged registry gives identical results (6 entries, same keys, same `source` strings).
+- I did not have `tests/test_census_stood_down.py`, so parity rests on the loader code itself.
+
+## What changed (derivation/render only)''',1)
+s=s.replace('- Membership means the gate\'s session URI equals an entry\'s `session` field. Presence is the disposition.','- Membership is the gate\'s session matched against an entry\'s `session` by suffix, as the census does (see the supplement below). Presence is the disposition.')
+s=s.replace('- If the registry is unreadable or has the wrong kind, the WAITING-GATE claim stands','- If the registry is unreadable, the WAITING-GATE claim stands')
+s=s.replace('  - A wrong `kind`, a bare uuid and a non-matching URI each leave WAITING-GATE.','  - The census read semantics are pinned (see the supplement), and a non-matching session leaves WAITING-GATE.')
+s=s.replace('| Python (`unittest discover traceview/tests`) | 330 OK | 339 OK (+9 new TV27) |','| Python (`unittest discover traceview/tests`) | 330 OK | 340 OK (+10 new TV27) |')
+s=s.replace('| Playwright (`tools/traceview-e2e`, `npx playwright test`) | 91 passed | 91 passed |','| Playwright (`tools/traceview-e2e`, `npx playwright test`) | 91 passed | 91 passed (re-run at 2269a56) |')
+s=s.replace('| Server (`mcp-servers/agent-mesh` `npm test`, `COPYFILE_DISABLE=1`) | 2589 tests, 2586 pass, 3 skipped, 0 fail | 2589 tests, 2586 pass, 3 skipped, 0 fail |','| Server (`mcp-servers/agent-mesh` `npm test`, `COPYFILE_DISABLE=1`) | 2589 tests, 2586 pass, 3 skipped, 0 fail | same, run at 38b70ed; not re-run at 2269a56 (that commit touches only `traceview/` Python, no server code) |')
+s=s.replace('Branch 38b70ed |','Branch |')
+open(p,'w').write(s)
+EOF
+head -4 DONE-FTV27.md
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 --gate toolu_01QRpjbU1L41ihKpCEJsxQYv (keyed ticket)
