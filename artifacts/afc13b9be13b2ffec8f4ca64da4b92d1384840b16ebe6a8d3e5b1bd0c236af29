@@ -1,0 +1,38 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/faadc26d-42bc-4c02-8fab-3ff325ce5af2 gate toolu_01Fhk8NknxSra2UR735qY2Zr (tool-confirmation) turn 946c4da1-1a0e-49b4-a409-89c3c5f9c946. opened 2026-12-18T15:38:11.255Z (2s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:
+python3 - <<'EOF'
+import re
+p='src/curate.py'; s=open(p).read()
+s=s.replace('''            if hit and sel["source"] == "memory_md":
+                owned_lines.append(sha256_text(raw))
+''','')
+s=s.replace('''                hit = True
+''','''                hit = True
+                if sel["source"] == "memory_md":
+                    owned_lines.append(sha256_text(txt))
+''')
+s=s.replace('"owned_memory_md_line_sha256"','"owned_memory_md_sentence_sha256"')
+open(p,'w').write(s)
+p='src/extract.py'; s=open(p).read()
+s=s.replace('''def redact(raw, excluder):
+    kept, dropped = [], []
+    for s in split_sentences(raw):
+        r = excluder.reason(s)''','''def redact(raw, excluder, owned=()):
+    kept, dropped = [], []
+    for s in split_sentences(raw):
+        if owned and sha256_text(normalize(s)) in owned:
+            dropped.append("owned-by-curated-artifact")
+            continue
+        r = excluder.reason(s)''')
+s=s.replace('def extract_memory_md(recipe, skip_line_hashes=()):','def extract_memory_md(recipe, owned_sentence_hashes=()):')
+s=s.replace('''            line_hash = sha256_text(raw)
+            if line_hash in skip_line_hashes:
+                audit["skipped_curated_lines"] += 1
+                audit["traces"].append({"line": ln, "line_sha256": line_hash, "disposition": "owned-by-curated-artifact"})
+                continue
+            text, dropped = redact(raw, excluder)''','''            line_hash = sha256_text(raw)
+            text, dropped = redact(raw, excluder, set(owned_sentence_hashes))''')
+s=s.replace('"skipped_curated_lines": 0, ','')
+open(p,'w').write(s)
+EOF
+grep -n 'owned\|skip' src/extract.py src/curate.py
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/faadc26d-42bc-4c02-8fab-3ff325ce5af2 --gate toolu_01Fhk8NknxSra2UR735qY2Zr (keyed ticket)
