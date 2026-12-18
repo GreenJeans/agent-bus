@@ -1,0 +1,32 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01MTMH7d6SKHc9n59ZNCyJVp (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T22:28:40.441Z (1s ago). why uncovered: command not in envelope: import. exact gate text:
+cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'
+import json,sys,collections,re
+sys.path.insert(0,'.')
+import gate_classes as gc, gate_answer_leg as leg
+W='/Users/tylermorita/ahpd-spike/work'
+ev=[json.loads(l) for l in open('/Users/tylermorita/workspace/gate-answer-leg/out/leg-events.jsonl')]
+unc=[e for e in ev if e['type']=='gate_uncovered' and e['opened_ts']<'2026-12-17T06:13:21Z']
+cache={}
+toks=collections.Counter(); ex={}
+for e in unc:
+    s=e['gate']['sessionUri']
+    ws=cache.setdefault(s,leg.resolve_session(s,W+'/gate-answer/sessions.json','/Users/tylermorita/workspace/builds',W))
+    if not ws['workdir']: continue
+    d=gc._tool_dict(e['gate_text'])
+    v=gc.classify_gate(gc.infer_tool(d) if d else None, d or e['gate_text'], ws['workdir'], fleet_work=W)
+    if v.ok or v.refuse: continue
+    r=v.reason
+    m=re.match(r'(path outside workdir|redirect outside workdir|write path outside workdir): (.*)',r)
+    if m:
+        tok=m.group(2)
+        # bucket by location
+        if tok.startswith('/tmp') : b='/tmp'
+        elif tok.startswith('/Users/tylermorita/ahpd-spike/work'): b='fleet-work(write/other)'
+        elif tok.startswith('/Users/tylermorita/ahpd-spike'): b='ahpd-spike other'
+        elif tok.startswith('/Users/tylermorita/workspace') or tok.startswith('~/workspace'): b='workspace'
+        elif tok.startswith('../'): b='../'
+        else: b=tok[:30]
+        toks[b]+=1; ex.setdefault(b,(tok,e['gate_text'][:110],ws['workdir'][-30:]))
+for k,v in toks.most_common(14): print(v,k,ex[k])
+E
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01MTMH7d6SKHc9n59ZNCyJVp (keyed ticket)

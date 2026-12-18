@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-a4ce01c3941d",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01MTMH7d6SKHc9n59ZNCyJVp",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: import",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\nimport json,sys,collections,re\nsys.path.insert(0,'.')\nimport gate_classes as gc, gate_answer_leg as leg\nW='/Users/tylermorita/ahpd-spike/work'\nev=[json.loads(l) for l in open('/Users/tylermorita/workspace/gate-answer-leg/out/leg-events.jsonl')]\nunc=[e for e in ev if e['type']=='gate_uncovered' and e['opened_ts']<'2026-12-17T06:13:21Z']\ncache={}\ntoks=collections.Counter(); ex={}\nfor e in unc:\n    s=e['gate']['sessionUri']\n    ws=cache.setdefault(s,leg.resolve_session(s,W+'/gate-answer/sessions.json','/Users/tylermorita/workspace/builds',W))\n    if not ws['workdir']: continue\n    d=gc._tool_dict(e['gate_text'])\n    v=gc.classify_gate(gc.infer_tool(d) if d else None, d or e['gate_text'], ws['workdir'], fleet_work=W)\n    if v.ok or v.refuse: continue\n    r=v.reason\n    m=re.match(r'(path outside workdir|redirect outside workdir|write path outside workdir): (.*)',r)\n    if m:\n        tok=m.group(2)\n        # bucket by location\n        if tok.startswith('/tmp') : b='/tmp'\n        elif tok.startswith('/Users/tylermorita/ahpd-spike/work'): b='fleet-work(write/other)'\n        elif tok.startswith('/Users/tylermorita/ahpd-spike'): b='ahpd-spike other'\n        elif tok.startswith('/Users/tylermorita/workspace') or tok.startswith('~/workspace'): b='workspace'\n        elif tok.startswith('../'): b='../'\n        else: b=tok[:30]\n        toks[b]+=1; ex.setdefault(b,(tok,e['gate_text'][:110],ws['workdir'][-30:]))\nfor k,v in toks.most_common(14): print(v,k,ex[k])\nE",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\nimport json,sys,collections,re\nsys.path.insert(0,'.')\nimport gate_classes as gc, gate_answer_leg as leg\nW='/Users/tylermorita/ahpd-spike/work'\nev=[json.loads(l) for l in open('/Users/tylermorita/workspace/gate-answer-leg/out/leg-events.jsonl')]\nunc=[e for e in ev if e['type']=='gate_uncovered' and e['opened_ts']<'2026-12-17T06:13:21Z']\ncache={}\ntoks=collections.Counter(); ex={}\nfor e in unc:\n    s=e['gate']['sessionUri']\n    ws=cache.setdefault(s,leg.resolve_session(s,W+'/gate-answer/sessions.json','/Users/tylermorita/workspace/builds',W))\n    if not ws['workdir']: continue\n    d=gc._tool_dict(e['gate_text'])\n    v=gc.classify_gate(gc.infer_tool(d) if d else None, d or e['gate_text'], ws['workdir'], fleet_work=W)\n    if v.ok or v.refuse: continue\n    r=v.reason\n    m=re.match(r'(path outside workdir|redirect outside workdir|write path outside workdir): (.*)',r)\n    if m:\n        tok=m.group(2)\n        # bucket by location\n        if tok.startswith('/tmp') : b='/tmp'\n        elif tok.startswith('/Users/tylermorita/ahpd-spike/work'): b='fleet-work(write/other)'\n        elif tok.startswith('/Users/tylermorita/ahpd-spike'): b='ahpd-spike other'\n        elif tok.startswith('/Users/tylermorita/workspace') or tok.startswith('~/workspace'): b='workspace'\n        elif tok.startswith('../'): b='../'\n        else: b=tok[:30]\n        toks[b]+=1; ex.setdefault(b,(tok,e['gate_text'][:110],ws['workdir'][-30:]))\nfor k,v in toks.most_common(14): print(v,k,ex[k])\nE",
+  "escalated_at": "2026-12-17T22:28:40.441Z",
+  "due": "2026-12-17T22:28:41.824Z",
+  "fired_at": "2026-12-17T22:28:41.827Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01MTMH7d6SKHc9n59ZNCyJVp (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T22:28:40.441Z (1s ago). why uncovered: command not in envelope: import. exact gate text:\ncd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\nimport json,sys,collections,re\nsys.path.insert(0,'.')\nimport gate_classes as gc, gate_answer_leg as leg\nW='/Users/tylermorita/ahpd-spike/work'\nev=[json.loads(l) for l in open('/Users/tylermorita/workspace/gate-answer-leg/out/leg-events.jsonl')]\nunc=[e for e in ev if e['type']=='gate_uncovered' and e['opened_ts']<'2026-12-17T06:13:21Z']\ncache={}\ntoks=collections.Counter(); ex={}\nfor e in unc:\n    s=e['gate']['sessionUri']\n    ws=cache.setdefault(s,leg.resolve_session(s,W+'/gate-answer/sessions.json','/Users/tylermorita/workspace/builds',W))\n    if not ws['workdir']: continue\n    d=gc._tool_dict(e['gate_text'])\n    v=gc.classify_gate(gc.infer_tool(d) if d else None, d or e['gate_text'], ws['workdir'], fleet_work=W)\n    if v.ok or v.refuse: continue\n    r=v.reason\n    m=re.match(r'(path outside workdir|redirect outside workdir|write path outside workdir): (.*)',r)\n    if m:\n        tok=m.group(2)\n        # bucket by location\n        if tok.startswith('/tmp') : b='/tmp'\n        elif tok.startswith('/Users/tylermorita/ahpd-spike/work'): b='fleet-work(write/other)'\n        elif tok.startswith('/Users/tylermorita/ahpd-spike'): b='ahpd-spike other'\n        elif tok.startswith('/Users/tylermorita/workspace') or tok.startswith('~/workspace'): b='workspace'\n        elif tok.startswith('../'): b='../'\n        else: b=tok[:30]\n        toks[b]+=1; ex.setdefault(b,(tok,e['gate_text'][:110],ws['workdir'][-30:]))\nfor k,v in toks.most_common(14): print(v,k,ex[k])\nE\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01MTMH7d6SKHc9n59ZNCyJVp (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
