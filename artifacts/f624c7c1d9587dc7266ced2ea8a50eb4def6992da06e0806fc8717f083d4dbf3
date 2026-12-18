@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-8d008407bbfe",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_011HgoQC318kkwk61H5EgQJt",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cbd38a1d-442c-4fb5-a3b8-835fd141af03"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: description\":",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "{\n  \"description\": \"rest-of-suite completion\",\n  \"timeout_ms\": 500000,\n  \"command\": \"until grep -q \\\"^done\\\" /tmp/q4e-rest-out.txt 2>/dev/null; do sleep 3; done; grep -E \\\"^\u2139 (tests|pass|fail|cancelled)\\\" /tmp/q4e-rest-out.txt\"\n}",
+  "gate_text_truncated": false,
+  "command_shape": "{\n  \"description\": \"rest-of-suite completion\",\n  \"timeout_ms\": 500000,\n  \"command\": \"until grep -q \\\"^done\\\" /tmp/q4e-rest-out.txt 2>/dev/null; do sleep 3; done; grep -E \\\"^\u2139 (tests|pass|fail|cancelled)\\\" /tmp/q4e-rest-out.txt\"\n}",
+  "escalated_at": "2026-12-17T18:03:53.177Z",
+  "due": "2026-12-17T18:03:58.027Z",
+  "fired_at": "2026-12-17T18:03:58.027Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 gate toolu_011HgoQC318kkwk61H5EgQJt (tool-confirmation) turn cbd38a1d-442c-4fb5-a3b8-835fd141af03. opened 2026-12-17T18:03:53.177Z (4s ago). why uncovered: command not in envelope: description\":. exact gate text:\n{\n  \"description\": \"rest-of-suite completion\",\n  \"timeout_ms\": 500000,\n  \"command\": \"until grep -q \\\"^done\\\" /tmp/q4e-rest-out.txt 2>/dev/null; do sleep 3; done; grep -E \\\"^\u2139 (tests|pass|fail|cancelled)\\\" /tmp/q4e-rest-out.txt\"\n}\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 --gate toolu_011HgoQC318kkwk61H5EgQJt (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
