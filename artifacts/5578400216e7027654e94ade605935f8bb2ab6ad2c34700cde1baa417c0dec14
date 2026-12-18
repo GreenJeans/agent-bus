@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-9ec78bfd36b1",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af",
+    "turnId": "8f364ee0-2a82-48de-ae4f-7570309ac2c0",
+    "gateId": "toolu_01L2dnLyFFFRggfKsSzAnbvU",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && E=$PWD/evidence && SD=~/ahpd-spike/work/seat-host-spike/seat-data && P=agent-mesh/tools/event-feed/pilot\nnode $P/measure.mjs --seat-data $SD --feed $E/hist/recv/feed.jsonl --state-dir $E/hist/state --out $E/hist/measure.json; python3 -I -c \"import json;d=json.load(open('$E/hist/measure.json'));print(json.dumps(d,indent=1)[:2800])\"\nnode $P/reconcile.mjs --seat-data $SD --feed $E/hist/recv/feed.jsonl --state-dir $E/hist/state --out $E/hist/reconcile.json; ech",
+  "escalated_at": "2026-12-17T19:46:56.797Z",
+  "due": "2026-12-17T19:51:56.797Z",
+  "fired_at": "2026-12-17T19:51:56.799Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01L2dnLyFFFRggfKsSzAnbvU (tool-confirmation) on ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af turn 8f364ee0-2a82-48de-ae4f-7570309ac2c0. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-9ec78bfd36b1 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH && E=$PWD/evidence && SD=~/ahpd-spike/work/seat-host-spike/seat-data && P=agent-mesh/tools/event-feed/pilot\nnode $P/measure.mjs --seat-data $SD --feed $E/hist/recv/",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
