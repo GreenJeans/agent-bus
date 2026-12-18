@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-07d239c69552",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de",
+    "gateId": "toolu_01URVJQcX2D626ydcumwdrht",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/repos/cb-seats-live-convenings && git status --short && git log --oneline 114a9b2..HEAD && git diff --stat 114a9b2..HEAD | tail -30; sed -n 1,33p /Users/tylermorita/ahpd-spike/work/seats-live-convenings/evidence/acceptance-a-c.txt | cut -c1-400",
+  "escalated_at": "2026-12-17T19:59:19.053Z",
+  "due": "2026-12-17T20:04:19.053Z",
+  "fired_at": "2026-12-17T20:04:19.055Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01URVJQcX2D626ydcumwdrht (tool-confirmation) on ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-07d239c69552 --by <hand>. command: cd /Users/tylermorita/repos/cb-seats-live-convenings && git status --short && git log --oneline 114a9b2..HEAD && git diff --stat 114a9b2..HEAD | tail -30; sed -n 1,33p /Users/tylermorita/ahpd-spike/wo",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
