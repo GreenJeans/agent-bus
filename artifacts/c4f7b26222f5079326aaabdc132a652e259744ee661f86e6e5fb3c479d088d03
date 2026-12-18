@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-33109a8cb229",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/a40756aa-5341-49f3-87bc-b34a2818783e",
+    "turnId": "a02bc193-a92b-438b-9d94-15e833b8d92c",
+    "gateId": "toolu_01PHb4hom9tyg6W3zA56CTSt",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/r34-f8-canaries; rm -f canary-log.jsonl; rm -rf scratch/builds-canary/* scratch/builds-canary/.landing* scratch/landings/*; export PATH=/opt/homebrew/bin:$PATH\nR=~/ahpd-spike/work/merge-cli-events/repo; $R/node_modules/.bin/tsx tools/seed.ts 2>&1 | tail -15; cat canary-log.jsonl | cut -c1-200",
+  "escalated_at": "2026-12-18T13:43:08.249Z",
+  "due": "2026-12-18T13:43:08.249Z",
+  "fired_at": "2026-12-18T13:43:08.253Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01PHb4hom9tyg6W3zA56CTSt (tool-confirmation) on ahp-session:/a40756aa-5341-49f3-87bc-b34a2818783e turn a02bc193-a92b-438b-9d94-15e833b8d92c. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-33109a8cb229 --by <hand>. command: cd ~/ahpd-spike/work/r34-f8-canaries; rm -f canary-log.jsonl; rm -rf scratch/builds-canary/* scratch/builds-canary/.landing* scratch/landings/*; export PATH=/opt/homebrew/bin:$PATH\nR=~/ahpd-spike/work",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
