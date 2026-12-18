@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-0055e970bbe7",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/75f5faeb-8457-4872-a027-9b3b6b20d120",
+    "turnId": "c16840c1-9b33-4263-aace-6d85537332c6",
+    "gateId": "toolu_012QLEo2Fk5SpaL72diFvspL",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "mkdir -p ~/ahpd-spike/work/approval-verification/build && cd ~/ahpd-spike/work/approval-verification/build && cat > approval_store.py <<'EOF'\n\"\"\"Append-only approval store (D-0242 / M-028, Option A).\n\nLayout under STORE_DIR:\n  ledger.jsonl        approval records, hash-chained, written ONLY by ApprovalRecorder.record_approval\n  consumed/<nonce>    one file per consumed nonce, created O_EXCL by ConsumptionMarker (the executing connector)\nNo update or delete code path exists anywhere in this modul",
+  "escalated_at": "2026-12-18T03:36:29.482Z",
+  "due": "2026-12-18T03:36:29.482Z",
+  "fired_at": "2026-12-18T03:36:29.485Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_012QLEo2Fk5SpaL72diFvspL (tool-confirmation) on ahp-session:/75f5faeb-8457-4872-a027-9b3b6b20d120 turn c16840c1-9b33-4263-aace-6d85537332c6. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-0055e970bbe7 --by <hand>. command: mkdir -p ~/ahpd-spike/work/approval-verification/build && cd ~/ahpd-spike/work/approval-verification/build && cat > approval_store.py <<'EOF'\n\"\"\"Append-only approval store (D-0242 / M-028, Option A).\n",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
