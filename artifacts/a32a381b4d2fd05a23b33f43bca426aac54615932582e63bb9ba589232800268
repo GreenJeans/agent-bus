@@ -1,0 +1,121 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01SEMRgbZDMTSoHzHWJ4JG66 (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T21:19:47.799Z (1s ago). why uncovered: forbidden: gh. exact gate text:
+mkdir -p ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router/tools && cat > ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router/tools/leg_census.py <<'EOF'
+#!/usr/bin/env python3
+"""leg_census: replay a leg's recorded gates (leg-events.jsonl: gate_uncovered / gate_standing_answered lines carry the
+gate's exact text) through the leg's CURRENT class set and report what the widened classes would have covered. Offline,
+read-only, no execution. The leg log has no tool name: path-tool gates (Write/Edit/Read) are inferred from the
+toolInput JSON keys (gate_classes.infer_tool), and that inference is reported.
+
+  leg_census.py --events leg-events.jsonl --since 2026-12-16T16:45:00Z --until 2026-12-17T06:36:00Z \
+      --sessions-file sessions.json --registry-dir ~/workspace/builds --work-root ~/ahpd-spike/work \
+      [--classifier gate-answer.py] [--json out.json]
+"""
+import argparse
+import collections
+import importlib.util
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+import gate_answer_leg as leg  # noqa: E402
+import gate_classes as gc  # noqa: E402
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--events", required=True)
+    ap.add_argument("--since")
+    ap.add_argument("--until")
+    ap.add_argument("--sessions-file", required=True)
+    ap.add_argument("--registry-dir", required=True)
+    ap.add_argument("--work-root", required=True)
+    ap.add_argument("--classifier")
+    ap.add_argument("--json")
+    ns = ap.parse_args()
+    loop = None
+    if ns.classifier:
+        spec = importlib.util.spec_from_file_location("ga", os.path.expanduser(ns.classifier))
+        loop = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(loop)
+    rows = []
+    with open(ns.events) as f:
+        for line in f:
+            try:
+                e = json.loads(line)
+            except ValueError:
+                continue
+            if e.get("type") not in ("gate_uncovered", "gate_standing_answered"):
+                continue
+            ts = e.get("opened_ts") or e["ts"]
+            if (ns.since and ts < ns.since) or (ns.until and ts > ns.until):
+                continue
+            rows.append(e)
+    answered = [r for r in rows if r["type"] == "gate_standing_answered"]
+    unc = [r for r in rows if r["type"] == "gate_uncovered"]
+    work_root = os.path.abspath(os.path.expanduser(ns.work_root))
+    res = collections.Counter()
+    cls = collections.Counter()
+    why = collections.Counter()
+    base_reason = collections.Counter()
+    disagree = []
+    examples = collections.defaultdict(list)
+    inferred = 0
+    for r in unc:
+        base_reason[r["classification"]] += 1
+        sess = r["gate"]["sessionUri"]
+        ws = leg.resolve_session(sess, os.path.expanduser(ns.sessions_file), os.path.expanduser(ns.registry_dir), work_root)
+        if r["classification"] == "uncovered:kind":
+            res["not-tool-kind"] += 1
+            continue
+        if ws["workdir"] is None:
+            res["no-workdir:" + ws["source"].split(":")[0]] += 1
+            continue
+        text = r.get("gate_text") or ""
+        tool, ti = None, text
+        d = gc._tool_dict(text)
+        if d is not None:
+            tool = gc.infer_tool(d)
+            ti = d
+            inferred += 1
+        v = gc.classify_gate(tool, ti, ws["workdir"], also_write=ws["also_write"], fleet_work=work_root)
+        if v.refuse:
+            res["refused-and-steered"] += 1
+            cls[v.cls] += 1
+            continue
+        if v.ok:
+            if loop is not None and v.cls.startswith("standing:") and set(v.tags) & set(leg.TIER1_TAGS) \
+                    and not set(v.tags) & set(leg.LEG_ONLY_TAGS):
+                try:
+                    ok, w = loop.classify(ti, ws["workdir"], tool)
+                except Exception as ex:  # noqa: BLE001
+                    ok, w = False, "loop error %s" % type(ex).__name__
+                if not ok:
+                    res["covered-but-loop-disagrees(escalates)"] += 1
+                    disagree.append({"gate": r["gate"]["gateId"], "leg": v.cls, "loop": w, "text": text[:160]})
+                    continue
+            res["would-cover"] += 1
+            cls[v.cls.split(":")[0] + ":" + (v.cls.split(":")[1] if v.cls.count(":") else "")] += 1
+            cls["  " + v.cls] += 1
+        else:
+            res["still-uncovered"] += 1
+            key = v.reason.split(":")[0][:60]
+            why[key] += 1
+            if len(examples[key]) < 2:
+                examples[key].append(text[:140])
+    out = {"window": {"since": ns.since, "until": ns.until}, "events": len(rows), "answered_in_window": len(answered),
+           "uncovered_in_window": len(unc), "baseline_uncovered_reasons": dict(base_reason),
+           "post_port": dict(res), "classes": dict(cls), "still_uncovered_by_reason": dict(why.most_common()),
+           "still_uncovered_examples": examples, "path_tool_inferred": inferred, "disagreements": disagree}
+    print(json.dumps(out, indent=1, default=list))
+    if ns.json:
+        with open(ns.json, "w") as f:
+            json.dump(out, f, indent=1, default=list)
+
+
+if __name__ == "__main__":
+    main()
+EOF
+cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 tools/leg_census.py --events ~/workspace/gate-answer-leg/out/leg-events.jsonl --since 2026-12-16T16:45:00Z --until 2026-12-17T06:36:59Z --sessions-file ~/ahpd-spike/work/gate-answer/sessions.json --registry-dir ~/workspace/builds --work-root ~/ahpd-spike/work --classifier ~/ahpd-spike/work/gate-answer/gate-answer.py --json ../../census-raw.json | head -90
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01SEMRgbZDMTSoHzHWJ4JG66 (keyed ticket)
