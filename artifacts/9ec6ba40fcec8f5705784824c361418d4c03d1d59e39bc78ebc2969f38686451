@@ -1,0 +1,54 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gx-8d008407bbfe",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+    "turnId": "cbd38a1d-442c-4fb5-a3b8-835fd141af03",
+    "gateId": "toolu_011HgoQC318kkwk61H5EgQJt",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "{\n  \"description\": \"rest-of-suite completion\",\n  \"timeout_ms\": 500000,\n  \"command\": \"until grep -q \\\"^done\\\" /tmp/q4e-rest-out.txt 2>/dev/null; do sleep 3; done; grep -E \\\"^\u2139 (tests|pass|fail|cancelled)\\\" /tmp/q4e-rest-out.txt\"\n}",
+  "escalated_at": "2026-12-17T18:03:53.177Z",
+  "due": "2026-12-17T18:33:53.177Z",
+  "fired_at": "2026-12-17T18:33:53.179Z",
+  "age_s": 1800,
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_011HgoQC318kkwk61H5EgQJt (tool-confirmation) on ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 turn cbd38a1d-442c-4fb5-a3b8-835fd141af03. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-8d008407bbfe --by <hand>. command: {\n  \"description\": \"rest-of-suite completion\",\n  \"timeout_ms\": 500000,\n  \"command\": \"until grep -q \\\"^done\\\" /tmp/q4e-rest-out.txt 2>/dev/null; do sleep 3; done; grep -E \\\"^\u2139 (tests|pass|fail|cancelle",
+  "ack": null,
+  "surface": "MAIN CHAT",
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-8d008407bbfe --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0"
+    }
+  ]
+}
