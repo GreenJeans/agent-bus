@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 gate toolu_01NpJmrqZfFUPyt97Zexq2Qo (tool-confirmation) turn 98d42f8f-23fb-4a91-bd0d-daa2a595d981. opened 2026-12-17T20:09:01.233Z (1s ago). why uncovered: forbidden: ssh. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh; export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git add -A && git -c user.name=\"${GIT_AUTHOR_NAME:-build}\" -c user.email=\"${GIT_AUTHOR_EMAIL:-build@localhost}\" commit -q -F - <<'EOF'\nseat-host: wake --close-unverified --attest-out-of-band, an out-of-band completion path\n\nWhen a wake's completion happened outside the runner, the runner's own receipt stays unverified\nand close-unverified can only validate that receipt, so pendingWake never clears. With\n--attest-out-of-band \"<basis>\" the verb verifies against the seat's own records (outbox receipt,\ndigest lines for the wake's items, memory wakeCount) and closes forward, writing a verified:false\nreceipt that carries the basis verbatim, the runner receipt's failed checks as findings, count\nmismatches as findings, and the closer's identity. The runner's receipt is kept in superseded/.\nWithout the flag the path is unchanged.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -1; git -c core.sshCommand= push -q -u github build/close-unverified-path 2>&1 | tail -3; git -c core.sshCommand= ls-remote github refs/heads/build/close-unverified-path; git rev-parse HEAD\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_01NpJmrqZfFUPyt97Zexq2Qo (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-c00ff9acced1",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T20:09:01.233Z",
+  "due": "2026-12-17T20:09:03.147Z",
+  "fired_at": "2026-12-17T20:09:03.150Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01NpJmrqZfFUPyt97Zexq2Qo",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "98d42f8f-23fb-4a91-bd0d-daa2a595d981"
+  },
+  "question": "Answer this uncovered gate? toolu_01NpJmrqZfFUPyt97Zexq2Qo",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_01NpJmrqZfFUPyt97Zexq2Qo"
+    }
+  ]
+}
