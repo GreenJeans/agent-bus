@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 gate toolu_01XYyDdo1ggnANAQ8BpyuCB1 (tool-confirmation) turn 66546774-3447-444a-a2e1-4e7b93ae43ce. opened 2026-12-17T18:32:40.463Z (7s ago). why uncovered: command substitution. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && python3 - <<'EOF'\np='traceview/README.md'\ns=open(p).read()\ns=s.replace('### Panel control, tier B (F-TV-14)','''### Stood-down disposition (F-TV-27)\n\nOptional source `stood_down` (`path`): the census's stood-down registry (`stood-down-sessions/1`,\n`sessions[].session` = the session URI), read in place on every pass and never copied or cached. Presence is\nthe disposition. A listed session's gate observations are kept on its panel (`stood_down.parked_gates`) but never\nclaim WAITING-GATE and are not counted open; an unowned session row becomes CLOSED (basis `stood-down`) and renders\nin the history stratum. The census sessions source applies the same check. Unreadable registry: claims stand and\nthe rows say `stood_down` degraded. The Dwell section lists only open rows; closed-state rows go to its History fold.\n\n### Panel control, tier B (F-TV-14)''',1)\nopen(p,'w').write(s)\nEOF\ncd tools/traceview-e2e && npx playwright test 2>&1 | tail -3; cd ../.. && git checkout -- tools/traceview-e2e/evidence && git clean -fdq tools/traceview-e2e/evidence; git status --short\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 --gate toolu_01XYyDdo1ggnANAQ8BpyuCB1 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-c66ef531420e",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T18:32:40.463Z",
+  "due": "2026-12-17T18:32:47.711Z",
+  "fired_at": "2026-12-17T18:32:48.143Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01XYyDdo1ggnANAQ8BpyuCB1",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "66546774-3447-444a-a2e1-4e7b93ae43ce"
+  },
+  "question": "Answer this uncovered gate? toolu_01XYyDdo1ggnANAQ8BpyuCB1",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 --gate toolu_01XYyDdo1ggnANAQ8BpyuCB1"
+    }
+  ]
+}
