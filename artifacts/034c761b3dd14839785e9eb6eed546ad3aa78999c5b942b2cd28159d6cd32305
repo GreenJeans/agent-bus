@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 gate toolu_01YDLYNuAeKUeBS4jJJHXTwr (tool-confirmation) turn 98d42f8f-23fb-4a91-bd0d-daa2a595d981. opened 2026-12-17T19:40:35.164Z (7s ago). why uncovered: command not in envelope: const. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh/mcp-servers/agent-mesh; export PATH=/opt/homebrew/bin:$PATH; python3 - <<'EOF'\np='src/seat-host.ts'\ns=open(p).read()\ns=s.replace(\"  const { receiptHash: _old, ...body } = runnerReceipt;\\n\",\"  const body: Omit<MergedReceipt, 'receiptHash'> = { ...runnerReceipt };\\n  delete (body as { receiptHash?: string }).receiptHash;\\n\",1)\nopen(p,'w').write(s)\nEOF\nnpx tsc -b && npx eslint src/seat-host.ts src/seat-receipt.ts src/seat-host-cli.ts tests/seat-close-attested.test.mjs 2>&1 | tail -5; node --test tests/seat-close-attested.test.mjs tests/seat-host.test.mjs 2>&1 | grep \"^\u2139 \\(tests\\|pass\\|fail\\)\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_01YDLYNuAeKUeBS4jJJHXTwr (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-e454defc34e1",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T19:40:35.164Z",
+  "due": "2026-12-17T19:40:42.832Z",
+  "fired_at": "2026-12-17T19:40:42.834Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01YDLYNuAeKUeBS4jJJHXTwr",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "98d42f8f-23fb-4a91-bd0d-daa2a595d981"
+  },
+  "question": "Answer this uncovered gate? toolu_01YDLYNuAeKUeBS4jJJHXTwr",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_01YDLYNuAeKUeBS4jJJHXTwr"
+    }
+  ]
+}
