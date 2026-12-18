@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-61779fae405f",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+    "turnId": "36c98097-6768-4388-abf8-6fca3028e2cd",
+    "gateId": "toolu_01PuassY5kj8E36JqwiFpMbz",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "grep -n \"gated_items\" -B2 -A10 test_tv22_fix.py | sed -n 1,60p; sed -n 275,330p test_tv22_fix.py; cd ../.. && export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=. python3 -m unittest discover -s traceview/tests 2>&1 | grep -E \"^(FAIL|ERROR)\" | sed 's/(.*//' | sort | uniq -c | sort -rn | head -30",
+  "escalated_at": "2026-12-17T18:47:44.043Z",
+  "due": "2026-12-17T18:47:44.043Z",
+  "fired_at": "2026-12-17T18:47:44.050Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01PuassY5kj8E36JqwiFpMbz (tool-confirmation) on ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 turn 36c98097-6768-4388-abf8-6fca3028e2cd. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-61779fae405f --by <hand>. command: grep -n \"gated_items\" -B2 -A10 test_tv22_fix.py | sed -n 1,60p; sed -n 275,330p test_tv22_fix.py; cd ../.. && export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=. python3 -m unittest discover -s tracev",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
