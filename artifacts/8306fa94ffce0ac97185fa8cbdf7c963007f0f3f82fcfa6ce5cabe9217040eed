@@ -1,0 +1,53 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01SNDqB969WAdgnWPhytUamk (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T20:17:59.375Z (1s ago). why uncovered: forbidden: git reset. exact gate text:
+cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'
+p='gate_classes.py'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert a in s,a[:70]
+    s=s.replace(a,b,1)
+rep('''        toks = inner.strip().split()
+        head = toks[0] if toks else ""
+        if head in ("pwd", "mktemp", "date", "which", "ls", "cat", "echo", "basename", "dirname", "pgrep", "id", "uname"):
+            continue
+        if head == "git" and len(toks) > 1 and toks[1] in GIT_READ_SUB:
+            continue
+        return False''','''        toks = inner.strip().split()
+        head = toks[0] if toks else ""
+        if head in ("pwd", "mktemp", "date", "which", "ls", "cat", "echo", "basename", "dirname", "pgrep", "id", "uname"):
+            if _paths_ok(inner, ctx, ctx.workdir, False) and not re.search(r"(?:^|\\s)(/|~)(?=\\s|$)", inner):
+                continue
+            return False
+        if head == "git" and len(toks) > 1 and toks[1] in GIT_READ_SUB and _paths_ok(inner, ctx, ctx.workdir, False):
+            continue
+        return False''')
+rep('''        if t0 == "for":
+            if saw_for or not _paths_ok(seg, ctx, cwd, True):
+                return False, ""''','''        if t0 == "for":
+            # a loop over a substitution iterates over output the vetter never saw: only literal item lists
+            if saw_for or "$(" in seg or "`" in seg or not _paths_ok(seg, ctx, cwd, True):
+                return False, ""''')
+open(p,'w').write(s)
+p='tests/test_gate_classes.py'
+t=open(p).read()
+t=t.replace('''"python3 -c 'print(1)'", "node -e 'console.log(1)'", ''','')
+t=t.replace('''    def test_bare_push_and_unpinned_keys(self):''','''    def test_inline_interpreter_body_vetting(self):
+        # Tyler's 23:50 ruling widened inline interpreter code whose body passes body-vetting (confined:run)
+        self.assertEqual(cl("python3 -c 'print(1)'", W).cls, "confined:run")
+        for cmd in ("python3 -c 'import subprocess'", "node -e 'require(\\"child_process\\")'", "python3 -c 'import socket'",
+                    "python3 -c \\"print(1)\\"", "python3 - <<'EOF'\\nimport urllib.request\\nEOF"):
+            self.assertFalse(cl(cmd, W).ok, cmd)
+
+    def test_state_changing_git_inside_the_clone_is_the_widened_scope(self):
+        # superseded wording: checkout/switch/restore/stash in the session clone are reversible local work (sitter parity)
+        self.assertEqual(cl("git checkout -b build/x", W).cls, "confined:run")
+        self.assertFalse(cl("git reset --hard origin/main", W).ok)
+        self.assertFalse(cl("git clean -fdx", W).ok)
+
+    def test_bare_push_and_unpinned_keys(self):''')
+t=t.replace('''self.assertFalse(cl("for f in $(ls); do cat $f; done", W).ok)''','''self.assertFalse(cl("for f in $(ls); do cat $f; done", W).ok)
+        self.assertFalse(cl("for f in $(ls -d /etc/*); do cat $f; done", W).ok)''')
+open(p,'w').write(t)
+E
+cd tests && python3 -m unittest test_gate_classes 2>&1 | grep -v "^  File\|^    " | head -30
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01SNDqB969WAdgnWPhytUamk (keyed ticket)
