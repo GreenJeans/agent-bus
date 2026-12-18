@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-70cb92ab759d",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b4ebf406-08fb-4b5e-9831-33af4c029f29",
+    "turnId": "9303a59c-279b-4057-8a8c-99a81d8c2fe5",
+    "gateId": "toolu_01Ekot551Bv7Y19h6AfiPSuE",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cat > regmcp/server.py <<'EOF'\n\"\"\"register-mcp: read-only MCP server (stdio, MCP 2024-11-05, hand-rolled JSON-RPC,\nstdlib only) over the dispatch + decision registers, served from a stamped snapshot.\nNo tool writes; this process opens no file for writing (tests/test_regmcp.py greps for it).\"\"\"\nimport argparse\nimport json\nimport sys\n\nfrom . import reader as R\n\nPROTO = \"2024-11-05\"\nNAME = \"register\"\nVERSION = \"0.1.0\"\n\nEMPTY = {\"type\": \"object\", \"properties\": {}, \"additionalProperties\": False}\nSCHE",
+  "escalated_at": "2026-12-18T00:28:49.359Z",
+  "due": "2026-12-18T00:28:49.359Z",
+  "fired_at": "2026-12-18T00:28:49.591Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Ekot551Bv7Y19h6AfiPSuE (tool-confirmation) on ahp-session:/b4ebf406-08fb-4b5e-9831-33af4c029f29 turn 9303a59c-279b-4057-8a8c-99a81d8c2fe5. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-70cb92ab759d --by <hand>. command: cat > regmcp/server.py <<'EOF'\n\"\"\"register-mcp: read-only MCP server (stdio, MCP 2024-11-05, hand-rolled JSON-RPC,\nstdlib only) over the dispatch + decision registers, served from a stamped snapshot.\n",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
