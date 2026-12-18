@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-a84ea4ac0f7d",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/75f5faeb-8457-4872-a027-9b3b6b20d120",
+    "turnId": "c16840c1-9b33-4263-aace-6d85537332c6",
+    "gateId": "toolu_01Vkx3QWoCmyK4mmogGxisxC",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/approval-verification/build && sed -i '' 's/cli = lambda \\*a_:/cli = lambda a_:/' proofs.py && python3 proofs.py 2>&1 | tee ../proofs-run.log",
+  "escalated_at": "2026-12-18T04:00:05.297Z",
+  "due": "2026-12-18T04:00:05.297Z",
+  "fired_at": "2026-12-18T04:00:05.427Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Vkx3QWoCmyK4mmogGxisxC (tool-confirmation) on ahp-session:/75f5faeb-8457-4872-a027-9b3b6b20d120 turn c16840c1-9b33-4263-aace-6d85537332c6. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-a84ea4ac0f7d --by <hand>. command: cd ~/ahpd-spike/work/approval-verification/build && sed -i '' 's/cli = lambda \\*a_:/cli = lambda a_:/' proofs.py && python3 proofs.py 2>&1 | tee ../proofs-run.log",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
