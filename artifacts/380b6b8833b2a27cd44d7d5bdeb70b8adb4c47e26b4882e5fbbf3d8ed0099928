@@ -1,0 +1,23 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01W6faP8fPt76YT2LbfHPUxR (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T19:01:55.068Z (1s ago). why uncovered: command not in envelope: self.cfg_path. exact gate text:
+cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'
+p='tests/test_gate_event_leg.py'
+s=open(p).read()
+s=s.replace('''        self.cfg_path = os.path.join(self.dir, "leg.json")''','''        self.ledger = os.path.join(self.dir, "answers.jsonl")
+        self.stood_down = os.path.join(self.dir, "stood-down.json")
+        with open(self.stood_down, "w") as f:
+            json.dump({"sessions": []}, f)
+        cfg["ledger"] = self.ledger
+        cfg["stood_down_home"] = self.stood_down
+        self.cfg_path = os.path.join(self.dir, "leg.json")''')
+open(p,'w').write(s)
+p='answer-leg.example.json'
+s=open(p).read()
+s=s.replace('''  "max_open_age_s": 120,''','''  "max_open_age_s": 120,
+  "ledger": "~/ahpd-spike/work/gate-answer/answers.jsonl",
+  "stood_down_home": "~/workspace/builds/stood-down.json",
+  "recheck_s": 20,
+  "steer": true,''')
+open(p,'w').write(s)
+E
+cd tests && export PATH=/opt/homebrew/bin:$PATH; python3 -m unittest test_gate_event_leg 2>&1 | tail -40
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01W6faP8fPt76YT2LbfHPUxR (keyed ticket)
