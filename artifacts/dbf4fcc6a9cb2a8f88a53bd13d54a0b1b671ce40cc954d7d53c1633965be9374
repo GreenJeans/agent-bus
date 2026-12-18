@@ -1,0 +1,8 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_01VmmbAZf7mpXkxvG1Kprb2h (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T17:21:34.503Z (1s ago). why uncovered: forbidden: sed -i. exact gate text:
+sed -i '' 's/(Tyler, 2026-12-17 07:51 PT) widens/(2026-12-17 07:51 PT) widens/' gateclass.py && grep -n "07:51" gateclass.py; python3 - <<'EOF'
+import json
+d=json.load(open('tests/fixtures/control/gates.json'))
+rows=d['gates'] if isinstance(d,dict) else d
+for r in rows: print(r['group'],'|',r['name'],'|',r['expect_class'],'|',r['gate'].get('kind'),'|',str(r['gate'].get('toolInput'))[:50])
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01VmmbAZf7mpXkxvG1Kprb2h (keyed ticket)
