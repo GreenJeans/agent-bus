@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/c5d521b6-3d98-48f4-8b0c-2f62c9a880a8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/c5d521b6-3d98-48f4-8b0c-2f62c9a880a8 gate toolu_01FHKkJs16EHS1dEFAHwjcY4 (tool-confirmation) turn f80dba79-442f-4ac4-a586-93e634c5595b. opened 2026-12-18T19:44:36.047Z (13s ago). why uncovered: git config: only --get/--get-all/--list/--get-regexp are read-only. exact gate text:\ncd ~/ahpd-spike/work/merge-lane-tadv/agent-mesh && git remote -v; git config core.sshCommand; ls ~/.ssh; grep -rIl \"\u27e6pkt\" ~/ahpd-spike ~/workspace ~/repos 2>/dev/null --exclude-dir=node_modules --exclude-dir=.git | head -50\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/c5d521b6-3d98-48f4-8b0c-2f62c9a880a8 --gate toolu_01FHKkJs16EHS1dEFAHwjcY4 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-13539138c087",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-18T19:44:36.047Z",
+  "due": "2026-12-18T19:44:49.175Z",
+  "fired_at": "2026-12-18T19:44:49.606Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01FHKkJs16EHS1dEFAHwjcY4",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/c5d521b6-3d98-48f4-8b0c-2f62c9a880a8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "f80dba79-442f-4ac4-a586-93e634c5595b"
+  },
+  "question": "Answer this uncovered gate? toolu_01FHKkJs16EHS1dEFAHwjcY4",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/c5d521b6-3d98-48f4-8b0c-2f62c9a880a8"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/c5d521b6-3d98-48f4-8b0c-2f62c9a880a8 --gate toolu_01FHKkJs16EHS1dEFAHwjcY4"
+    }
+  ]
+}
