@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-989a6f4dfc1a",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+    "turnId": "36c98097-6768-4388-abf8-6fca3028e2cd",
+    "gateId": "toolu_01RuMGjhphzFmXW8Tno4cnYb",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/tv31-controls/agent-mesh/traceview/tests && python3 - <<'EOF'\np='test_skin.py'; s=open(p).read()\nold='''        self.assertNotIn(\"<script\", page)  # no client code: text-first, no build step'''\nnew='''        # text-first, no build step: the page's one script is the pausable refresh (F-TV-31 item 5);\n        # it has no src and nothing else in the page carries client code\n        self.assertEqual(page.count(\"<script\"), 1)\n        self.assertNotIn(\"<script sr",
+  "escalated_at": "2026-12-17T21:12:43.018Z",
+  "due": "2026-12-17T21:12:43.018Z",
+  "fired_at": "2026-12-17T21:12:43.227Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01RuMGjhphzFmXW8Tno4cnYb (tool-confirmation) on ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 turn 36c98097-6768-4388-abf8-6fca3028e2cd. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-989a6f4dfc1a --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/tv31-controls/agent-mesh/traceview/tests && python3 - <<'EOF'\np='test_skin.py'; s=open(p).read()\nold='''        self.assertNotIn(\"<script\", page)  # no client cod",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
