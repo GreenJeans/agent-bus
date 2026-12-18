@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-c729f357bf1f",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01481kbNer3ejcMNb1p3GnZe",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cbd38a1d-442c-4fb5-a3b8-835fd141af03"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: import",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; A=/Users/tylermorita/ahpd-spike/work/q4e-bump; M=$A/agent-mesh/mcp-servers/agent-mesh; S=$A/acceptance; rm -rf $S; mkdir -p $S/state $S/data; cp -R $M/seats/keel $S/keel-def; python3 - <<EOF\nimport json\np='$S/keel-def/seat.json'; d=json.load(open(p)); d['lane']['host']='ws://127.0.0.1:9192'; json.dump(d,open(p,'w'),indent=2)\nEOF\ncd $S && export AHP_DEVTUNNEL_HOME=$S/state SEAT_HOST_AHPD_AGENTS=/Users/tylermorita/ahpd-spike/g0/xdg/ahpd/agents; node $M/dist/seat-host-cli.js provision --registry $S/data/registry.json --seat keel --seat-def $S/keel-def --url ws://127.0.0.1:9192 --token-file /Users/tylermorita/ahpd-spike/g0/token.txt 2>&1 | tail -15",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; A=/Users/tylermorita/ahpd-spike/work/q4e-bump; M=$A/agent-mesh/mcp-servers/agent-mesh; S=$A/acceptance; rm -rf $S; mkdir -p $S/state $S/data; cp -R $M/seats/keel $S/keel-def; python3 - <<EOF\nimport json\np='$S/keel-def/seat.json'; d=json.load(open(p)); d['lane']['host']='ws://127.0.0.1:9192'; json.dump(d,open(p,'w'),indent=2)\nEOF\ncd $S && export AHP_DEVTUNNEL_HOME=$S/state SEAT_HOST_AHPD_AGENTS=/Users/tylermorita/ahpd-spike/g0/xdg/ahpd/agents; node $M/dist/seat-host-cli.js provision --registry $S/data/registry.json --seat keel --seat-def $S/keel-def --url ws://127.0.0.1:9192 --token-file /Users/tylermorita/ahpd-spike/g0/token.txt 2>&1 | tail -15",
+  "escalated_at": "2026-12-17T20:17:18.294Z",
+  "due": "2026-12-17T20:17:20.304Z",
+  "fired_at": "2026-12-17T20:17:20.304Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 gate toolu_01481kbNer3ejcMNb1p3GnZe (tool-confirmation) turn cbd38a1d-442c-4fb5-a3b8-835fd141af03. opened 2026-12-17T20:17:18.294Z (2s ago). why uncovered: command not in envelope: import. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; A=/Users/tylermorita/ahpd-spike/work/q4e-bump; M=$A/agent-mesh/mcp-servers/agent-mesh; S=$A/acceptance; rm -rf $S; mkdir -p $S/state $S/data; cp -R $M/seats/keel $S/keel-def; python3 - <<EOF\nimport json\np='$S/keel-def/seat.json'; d=json.load(open(p)); d['lane']['host']='ws://127.0.0.1:9192'; json.dump(d,open(p,'w'),indent=2)\nEOF\ncd $S && export AHP_DEVTUNNEL_HOME=$S/state SEAT_HOST_AHPD_AGENTS=/Users/tylermorita/ahpd-spike/g0/xdg/ahpd/agents; node $M/dist/seat-host-cli.js provision --registry $S/data/registry.json --seat keel --seat-def $S/keel-def --url ws://127.0.0.1:9192 --token-file /Users/tylermorita/ahpd-spike/g0/token.txt 2>&1 | tail -15\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 --gate toolu_01481kbNer3ejcMNb1p3GnZe (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01481kbNer3ejcMNb1p3GnZe",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 --gate toolu_01481kbNer3ejcMNb1p3GnZe"
+    }
+  ]
+}
