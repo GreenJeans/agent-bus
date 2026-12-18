@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-ef2959bf380c",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Y1DV144nowxfK63LbGeEVj",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/82664570-3eba-464c-83ca-a72fe97d6a5f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "a96719d6-8f71-4885-838f-3d7799a41cce"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "no registered workdir for the session (no-registered-workdir)",
+  "classification": "uncovered:no-workdir",
+  "gate_text": "mkdir -p /tmp/b2check && cat > /tmp/b2check/check.py <<'EOF'\nimport json,sys\nd=json.load(open(sys.argv[1]))\nreq=[\"store_id\",\"name\",\"location\",\"format\",\"id_scheme\",\"domain\",\"authority\",\"single_writer\",\"projection_targets\",\"retention\",\"born\",\"status\"]\ngapids=set()\nfor k,v in d[\"gaps\"].items():\n    for g in v:\n        if \"gap_id\" in g: gapids.add(g[\"gap_id\"])\nids=[s[\"store_id\"] for s in d[\"stores\"]]\nassert len(ids)==len(set(ids)),\"dup ids\"\ntot=0\nfor s in d[\"stores\"]:\n    for f in req: assert f in s,(s[\"store_id\"],f)\n    actual=[]\n    for f in req:\n        if f==\"authority\":\n            for sf in (\"role\",\"source\",\"instrument\"):\n                if s[\"authority\"][sf]==\"UNVERIFIED\": actual.append(\"authority.\"+sf)\n        elif s[f]==\"UNVERIFIED\": actual.append(f)\n    if sorted(actual)!=sorted(s[\"unverified_fields\"]): print(\"MISMATCH\",s[\"store_id\"],sorted(set(actual)^set(s[\"unverified_fields\"])))\n    for g in s[\"gap_refs\"]:\n        if g not in gapids: print(\"BADREF\",s[\"store_id\"],g)\n    tot+=len(actual)\n    print(f'{s[\"scope\"]:32} {s[\"store_id\"]:42} {len(actual)}')\nprint(\"stores\",len(ids),\"unverified total\",tot)\nfor k,v in d[\"gaps\"].items():\n    for g in v:\n        for st in ([g[\"store\"]] if \"store\" in g else g.get(\"stores\",[])) if isinstance(g.get(\"stores\",[]),list) else []:\n            if st not in ids: print(\"gap store not indexed\",g.get(\"gap_id\"),st)\nEOF\ncd /Users/tylermorita/ahpd-spike/work/b2-register-of-registers && python3 -I /tmp/b2check/check.py register-of-registers.json",
+  "gate_text_truncated": false,
+  "command_shape": "mkdir -p /tmp/b2check && cat > /tmp/b2check/check.py <<'EOF'\nimport json,sys\nd=json.load(open(sys.argv[1]))\nreq=[\"store_id\",\"name\",\"location\",\"format\",\"id_scheme\",\"domain\",\"authority\",\"single_writer\",\"projection_targets\",\"retention\",\"born\",\"status\"]\ngapids=set()\nfor k,v in d[\"gaps\"].items():\n    for g in v:\n        if \"gap_id\" in g: gapids.add(g[\"gap_id\"])\nids=[s[\"store_id\"] for s in d[\"stores\"]]\nassert len(ids)==len(set(ids)),\"dup ids\"\ntot=0\nfor s in d[\"stores\"]:\n    for f in req: assert f in s,(s[\"store_id\"],f)\n    actual=[]\n    for f in req:\n        if f==\"authority\":\n            for sf in (\"role\",\"source\",\"instrument\"):\n                if s[\"authority\"][sf]==\"UNVERIFIED\": actual.append(\"authority.\"+sf)\n        elif s[f]==\"UNVERIFIED\": actual.append(f)\n    if sorted(actual)!=sorted(s[\"unverified_fields\"]): print(\"MISMATCH\",s[\"store_id\"],sorted(set(actual)^set(s[\"unverified_fields\"])))\n    for g in s[\"gap_refs\"]:\n        if g not in gapids: print(\"BADREF\",s[\"store_id\"],g)\n    tot+=len(actual)\n    print(f'{s[\"scope\"]:32} {s[\"store_id\"]:42} {len(actual)}')\nprint(\"stores\",len(ids),\"unverified total\",tot)\nfor k,v in d[\"gaps\"].items():\n    for g in v:\n        for st in ([g[\"store\"]] if \"store\" in g else g.get(\"stores\",[])) if isinstance(g.get(\"stores\",[]),list) else []:\n            if st not in ids: print(\"gap store not indexed\",g.get(\"gap_id\"),st)\nEOF\ncd /Users/tylermorita/ahpd-spike/work/b2-register-of-registers && python3 -I /tmp/b2check/check.py register-of-registers.json",
+  "escalated_at": "2026-12-18T17:53:57.226Z",
+  "due": "2026-12-18T17:53:59.496Z",
+  "fired_at": "2026-12-18T17:53:59.498Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/82664570-3eba-464c-83ca-a72fe97d6a5f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/82664570-3eba-464c-83ca-a72fe97d6a5f gate toolu_01Y1DV144nowxfK63LbGeEVj (tool-confirmation) turn a96719d6-8f71-4885-838f-3d7799a41cce. opened 2026-12-18T17:53:57.226Z (2s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:\nmkdir -p /tmp/b2check && cat > /tmp/b2check/check.py <<'EOF'\nimport json,sys\nd=json.load(open(sys.argv[1]))\nreq=[\"store_id\",\"name\",\"location\",\"format\",\"id_scheme\",\"domain\",\"authority\",\"single_writer\",\"projection_targets\",\"retention\",\"born\",\"status\"]\ngapids=set()\nfor k,v in d[\"gaps\"].items():\n    for g in v:\n        if \"gap_id\" in g: gapids.add(g[\"gap_id\"])\nids=[s[\"store_id\"] for s in d[\"stores\"]]\nassert len(ids)==len(set(ids)),\"dup ids\"\ntot=0\nfor s in d[\"stores\"]:\n    for f in req: assert f in s,(s[\"store_id\"],f)\n    actual=[]\n    for f in req:\n        if f==\"authority\":\n            for sf in (\"role\",\"source\",\"instrument\"):\n                if s[\"authority\"][sf]==\"UNVERIFIED\": actual.append(\"authority.\"+sf)\n        elif s[f]==\"UNVERIFIED\": actual.append(f)\n    if sorted(actual)!=sorted(s[\"unverified_fields\"]): print(\"MISMATCH\",s[\"store_id\"],sorted(set(actual)^set(s[\"unverified_fields\"])))\n    for g in s[\"gap_refs\"]:\n        if g not in gapids: print(\"BADREF\",s[\"store_id\"],g)\n    tot+=len(actual)\n    print(f'{s[\"scope\"]:32} {s[\"store_id\"]:42} {len(actual)}')\nprint(\"stores\",len(ids),\"unverified total\",tot)\nfor k,v in d[\"gaps\"].items():\n    for g in v:\n        for st in ([g[\"store\"]] if \"store\" in g else g.get(\"stores\",[])) if isinstance(g.get(\"stores\",[]),list) else []:\n            if st not in ids: print(\"gap store not indexed\",g.get(\"gap_id\"),st)\nEOF\ncd /Users/tylermorita/ahpd-spike/work/b2-register-of-registers && python3 -I /tmp/b2check/check.py register-of-registers.json\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/82664570-3eba-464c-83ca-a72fe97d6a5f --gate toolu_01Y1DV144nowxfK63LbGeEVj (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01Y1DV144nowxfK63LbGeEVj",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/82664570-3eba-464c-83ca-a72fe97d6a5f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/82664570-3eba-464c-83ca-a72fe97d6a5f --gate toolu_01Y1DV144nowxfK63LbGeEVj"
+    }
+  ]
+}
