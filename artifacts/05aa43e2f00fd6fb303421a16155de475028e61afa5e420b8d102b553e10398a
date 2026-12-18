@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-d0a1b7e1a9fb",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_014dbXJwzEsCAgzur4B8eNy8",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: def",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='gate_classes.py'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert a in s,a[:70]\n    s=s.replace(a,b,1)\nrep('''        return self.under(p, self.fleet_work) or self.under(p, os.path.dirname(self.workdir))\n\n    def is_root_path''','''        return (self.under(p, self.fleet_work) or self.under(p, os.path.dirname(self.workdir))\n                or any(self.under(p, r) for r in self.probe_trees))\n\n    def is_root_path''')\nrep('''        self.declared = False\n        self.tags = []''','''        # the fleet's probe trees (Amendment 2 / L6): readable like the build tree, never writable without a declaration\n        self.probe_trees = [os.path.join(self.home, \"ahpd-spike\", \"g0\"), os.path.join(self.home, \"ahpd-spike\", \"g1\")]\n        self.declared = False\n        self.tags = []''')\n# cd allowance in envelope: probe trees too\nrep('''                if not (self.within(args[0], cwd) or ctx.under(rp, os.path.dirname(ctx.workdir))\n                        or ctx.under(rp, ctx.fleet_work)):''','''                if not (self.within(args[0], cwd) or ctx.env_read_ok(rp)):''')\nopen(p,'w').write(s)\np='tests/test_gate_classes.py'\nt=open(p).read()\nt=t.replace('''        for p in (FW + \"/g0/x.log\", FW + \"/g1/y.json\"):''','''        for p in (H + \"/ahpd-spike/g0/x.log\", H + \"/ahpd-spike/g1/y.json\", H + \"/ahpd-spike/g1/evidence/z.md\"):''')\nt=t.replace('''    def test_read_tool_path_gate(self):''','''    def test_probe_tree_cd_then_write_stays_confined_unless_declared(self):\n        cmd = \"cd %s/ahpd-spike/g0/probe && cat > p0.mjs <<'EOF'\\\\nconsole.log(1)\\\\nEOF\" % H\n        self.assertFalse(cl(cmd, W).ok)\n        v = cl(cmd, W, also=[H + \"/ahpd-spike/g0/probe\"])\n        self.assertTrue(v.ok, v.reason)\n        self.assertTrue(v.cls.startswith(\"declared:also_write:\"), v.cls)\n        self.assertTrue(cl(\"cd %s/ahpd-spike/g1 && ls && git log --oneline | head -3\" % H, W).ok)\n\n    def test_read_tool_path_gate(self):''')\nopen(p,'w').write(t)\nE\ncd tests && python3 -W ignore -m unittest test_gate_classes 2>&1 | grep -v \"^  File\\|^    \" | tail -12",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='gate_classes.py'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert a in s,a[:70]\n    s=s.replace(a,b,1)\nrep('''        return self.under(p, self.fleet_work) or self.under(p, os.path.dirname(self.workdir))\n\n    def is_root_path''','''        return (self.under(p, self.fleet_work) or self.under(p, os.path.dirname(self.workdir))\n                or any(self.under(p, r) for r in self.probe_trees))\n\n    def is_root_path''')\nrep('''        self.declared = False\n        self.tags = []''','''        # the fleet's probe trees (Amendment 2 / L6): readable like the build tree, never writable without a declaration\n        self.probe_trees = [os.path.join(self.home, \"ahpd-spike\", \"g0\"), os.path.join(self.home, \"ahpd-spike\", \"g1\")]\n        self.declared = False\n        self.tags = []''')\n# cd allowance in envelope: probe trees too\nrep('''                if not (self.within(args[0], cwd) or ctx.under(rp, os.path.dirname(ctx.workdir))\n                        or ctx.under(rp, ctx.fleet_work)):''','''                if not (self.within(args[0], cwd) or ctx.env_read_ok(rp)):''')\nopen(p,'w').write(s)\np='tests/test_gate_classes.py'\nt=open(p).read()\nt=t.replace('''        for p in (FW + \"/g0/x.log\", FW + \"/g1/y.json\"):''','''        for p in (H + \"/ahpd-spike/g0/x.log\", H + \"/ahpd-spike/g1/y.json\", H + \"/ahpd-spike/g1/evidence/z.md\"):''')\nt=t.replace('''    def test_read_tool_path_gate(self):''','''    def test_probe_tree_cd_then_write_stays_confined_unless_declared(self):\n        cmd = \"cd %s/ahpd-spike/g0/probe && cat > p0.mjs <<'EOF'\\\\nconsole.log(1)\\\\nEOF\" % H\n        self.assertFalse(cl(cmd, W).ok)\n        v = cl(cmd, W, also=[H + \"/ahpd-spike/g0/probe\"])\n        self.assertTrue(v.ok, v.reason)\n        self.assertTrue(v.cls.startswith(\"declared:also_write:\"), v.cls)\n        self.assertTrue(cl(\"cd %s/ahpd-spike/g1 && ls && git log --oneline | head -3\" % H, W).ok)\n\n    def test_read_tool_path_gate(self):''')\nopen(p,'w').write(t)\nE\ncd tests && python3 -W ignore -m unittest test_gate_classes 2>&1 | grep -v \"^  File\\|^    \" | tail -12",
+  "escalated_at": "2026-12-17T22:29:48.145Z",
+  "due": "2026-12-17T22:29:49.916Z",
+  "fired_at": "2026-12-17T22:29:49.919Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_014dbXJwzEsCAgzur4B8eNy8 (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T22:29:48.145Z (1s ago). why uncovered: command not in envelope: def. exact gate text:\ncd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='gate_classes.py'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert a in s,a[:70]\n    s=s.replace(a,b,1)\nrep('''        return self.under(p, self.fleet_work) or self.under(p, os.path.dirname(self.workdir))\n\n    def is_root_path''','''        return (self.under(p, self.fleet_work) or self.under(p, os.path.dirname(self.workdir))\n                or any(self.under(p, r) for r in self.probe_trees))\n\n    def is_root_path''')\nrep('''        self.declared = False\n        self.tags = []''','''        # the fleet's probe trees (Amendment 2 / L6): readable like the build tree, never writable without a declaration\n        self.probe_trees = [os.path.join(self.home, \"ahpd-spike\", \"g0\"), os.path.join(self.home, \"ahpd-spike\", \"g1\")]\n        self.declared = False\n        self.tags = []''')\n# cd allowance in envelope: probe trees too\nrep('''                if not (self.within(args[0], cwd) or ctx.under(rp, os.path.dirname(ctx.workdir))\n                        or ctx.under(rp, ctx.fleet_work)):''','''                if not (self.within(args[0], cwd) or ctx.env_read_ok(rp)):''')\nopen(p,'w').write(s)\np='tests/test_gate_classes.py'\nt=open(p).read()\nt=t.replace('''        for p in (FW + \"/g0/x.log\", FW + \"/g1/y.json\"):''','''        for p in (H + \"/ahpd-spike/g0/x.log\", H + \"/ahpd-spike/g1/y.json\", H + \"/ahpd-spike/g1/evidence/z.md\"):''')\nt=t.replace('''    def test_read_tool_path_gate(self):''','''    def test_probe_tree_cd_then_write_stays_confined_unless_declared(self):\n        cmd = \"cd %s/ahpd-spike/g0/probe && cat > p0.mjs <<'EOF'\\\\nconsole.log(1)\\\\nEOF\" % H\n        self.assertFalse(cl(cmd, W).ok)\n        v = cl(cmd, W, also=[H + \"/ahpd-spike/g0/probe\"])\n        self.assertTrue(v.ok, v.reason)\n        self.assertTrue(v.cls.startswith(\"declared:also_write:\"), v.cls)\n        self.assertTrue(cl(\"cd %s/ahpd-spike/g1 && ls && git log --oneline | head -3\" % H, W).ok)\n\n    def test_read_tool_path_gate(self):''')\nopen(p,'w').write(t)\nE\ncd tests && python3 -W ignore -m unittest test_gate_classes 2>&1 | grep -v \"^  File\\|^    \" | tail -12\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_014dbXJwzEsCAgzur4B8eNy8 (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}

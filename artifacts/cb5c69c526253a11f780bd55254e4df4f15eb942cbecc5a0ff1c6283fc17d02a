@@ -1,0 +1,39 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_014dbXJwzEsCAgzur4B8eNy8 (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T22:29:48.145Z (1s ago). why uncovered: command not in envelope: def. exact gate text:
+cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'
+p='gate_classes.py'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert a in s,a[:70]
+    s=s.replace(a,b,1)
+rep('''        return self.under(p, self.fleet_work) or self.under(p, os.path.dirname(self.workdir))
+
+    def is_root_path''','''        return (self.under(p, self.fleet_work) or self.under(p, os.path.dirname(self.workdir))
+                or any(self.under(p, r) for r in self.probe_trees))
+
+    def is_root_path''')
+rep('''        self.declared = False
+        self.tags = []''','''        # the fleet's probe trees (Amendment 2 / L6): readable like the build tree, never writable without a declaration
+        self.probe_trees = [os.path.join(self.home, "ahpd-spike", "g0"), os.path.join(self.home, "ahpd-spike", "g1")]
+        self.declared = False
+        self.tags = []''')
+# cd allowance in envelope: probe trees too
+rep('''                if not (self.within(args[0], cwd) or ctx.under(rp, os.path.dirname(ctx.workdir))
+                        or ctx.under(rp, ctx.fleet_work)):''','''                if not (self.within(args[0], cwd) or ctx.env_read_ok(rp)):''')
+open(p,'w').write(s)
+p='tests/test_gate_classes.py'
+t=open(p).read()
+t=t.replace('''        for p in (FW + "/g0/x.log", FW + "/g1/y.json"):''','''        for p in (H + "/ahpd-spike/g0/x.log", H + "/ahpd-spike/g1/y.json", H + "/ahpd-spike/g1/evidence/z.md"):''')
+t=t.replace('''    def test_read_tool_path_gate(self):''','''    def test_probe_tree_cd_then_write_stays_confined_unless_declared(self):
+        cmd = "cd %s/ahpd-spike/g0/probe && cat > p0.mjs <<'EOF'\\nconsole.log(1)\\nEOF" % H
+        self.assertFalse(cl(cmd, W).ok)
+        v = cl(cmd, W, also=[H + "/ahpd-spike/g0/probe"])
+        self.assertTrue(v.ok, v.reason)
+        self.assertTrue(v.cls.startswith("declared:also_write:"), v.cls)
+        self.assertTrue(cl("cd %s/ahpd-spike/g1 && ls && git log --oneline | head -3" % H, W).ok)
+
+    def test_read_tool_path_gate(self):''')
+open(p,'w').write(t)
+E
+cd tests && python3 -W ignore -m unittest test_gate_classes 2>&1 | grep -v "^  File\|^    " | tail -12
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_014dbXJwzEsCAgzur4B8eNy8 (keyed ticket)
