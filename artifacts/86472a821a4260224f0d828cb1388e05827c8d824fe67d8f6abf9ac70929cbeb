@@ -1,0 +1,116 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_012uzBkZEdc9oCeDQvgvnUK3 (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T22:13:18.945Z (1s ago). why uncovered: forbidden: open. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/tv31-controls/agent-mesh/tools/traceview-e2e && grep -n "export async function openDashboard" -A8 tests/fixtures.ts; cat > tests/tv31.spec.ts <<'EOF'
+/**
+ * F-TV-31: the controls bundle, in headless Chromium.
+ *
+ *  - state B on real tool-confirmation rows, the computed header wording visible (served ahp surface)
+ *  - the confirmation card with a full untruncated command, and the compare-and-set refusals in words:
+ *    scenarios/ftv31_live.py runs a REAL traceview server over the panel-control deployment (return leg
+ *    live, a long command) and captures the bytes it answers; this spec renders those bytes
+ *  - the 60s reload pausing while a disclosure is open (Playwright's fake clock), and resuming
+ */
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { EVIDENCE_DIR, PYTHON, REPO_ROOT, SURFACES } from '../harness.config';
+import { expect, openDashboard, test } from './fixtures';
+
+let live: string;
+test.beforeAll(() => {
+  live = fs.mkdtempSync(path.join(os.tmpdir(), 'ftv31-live-'));
+  execFileSync(PYTHON, [path.join(REPO_ROOT, 'tools/traceview-e2e/scenarios/ftv31_live.py'), live], { cwd: REPO_ROOT });
+});
+test.afterAll(() => fs.rmSync(live, { recursive: true, force: true }));
+
+const html = (name: string) => fs.readFileSync(path.join(live, name), 'utf8');
+
+test.describe('F-TV-31 controls bundle', () => {
+  test('F31-1 state B on real tool-confirmation rows; the header claim is computed (interim wording)', async ({ page }) => {
+    await openDashboard(page, SURFACES.ahp.url);
+    await expect(page.locator('[data-claim-header]')).toContainText('read-only — gates cannot be answered from this page (F-TV-31)');
+    const items = page.locator('section[data-section="now"] [data-now-item="gated"]');
+    const n = await items.count();
+    expect(n).toBeGreaterThan(0);
+    for (let i = 0; i < n; i++) {
+      const li = items.nth(i);
+      const slot = li.locator('[data-gate-slot]');
+      await expect(slot).toHaveCount(1);
+      await expect(slot).toHaveAttribute('data-slot-state', /^[BCD]$/);
+      await expect(slot.locator('[data-slot-words]')).not.toBeEmpty();
+      await expect(slot.locator('button, form')).toHaveCount(0);
+      if ((await slot.getAttribute('data-slot-state')) === 'B') {
+        await expect(slot).toContainText('Mac seat-host surface');
+        await expect(slot.locator('[data-slot-copy]')).toContainText('session ahp-session:/');
+      }
+    }
+    await expect(items.first().locator('[data-gate-ask]')).toBeVisible(); // rows lead with the ask
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.locator('body').screenshot({ path: path.join(EVIDENCE_DIR, 'tv31-state-b-1280.png'), clip: { x: 0, y: 0, width: 1280, height: 900 } });
+  });
+
+  test('F31-2 the confirmation card shows the full untruncated command, bound to the gate id', async ({ page }) => {
+    const command = fs.readFileSync(path.join(live, 'command.txt'), 'utf8');
+    expect(command.length).toBeGreaterThan(500);
+    await page.setContent(html('page.html'), { waitUntil: 'load' });
+    await expect(page.locator('[data-claim-header]')).toContainText('1 of 1 open gate answerable here');
+    const card = page.locator('section[data-section="now"] [data-gate-answer-for]');
+    await expect(card).toHaveCount(1);
+    await expect(card.locator('[data-confirm-card]')).toBeHidden();
+    await card.locator('summary').click();
+    const pre = card.locator('[data-gate-command]');
+    await expect(pre).toBeVisible();
+    expect(await pre.textContent()).toBe(command); // not one character clipped
+    for (const k of ['data-card-session', 'data-card-gate', 'data-card-age', 'data-card-answerer']) await expect(card.locator(`[${k}]`)).not.toBeEmpty();
+    await expect(card.locator('button')).toHaveCount(1);
+    await expect(card.locator('button')).toHaveText('Allow this exact command once');
+    await expect(card).toContainText('Deny is not an action this panel has');
+    const gid = await card.locator('input[name="gate_id"]').inputValue();
+    await expect(card.locator('[data-confirm-card]')).toHaveAttribute('data-gate-id', gid);
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await card.screenshot({ path: path.join(EVIDENCE_DIR, 'tv31-card-1280.png') });
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  });
+
+  test('F31-3 compare-and-set: a changed command and a gate no longer open refuse in words, nothing sent', async ({ page }) => {
+    await page.setViewportSize({ width: 900, height: 360 });
+    await page.setContent(html('refusal-changed.html'), { waitUntil: 'load' });
+    const words = page.locator('[data-answer-words]');
+    await expect(words).toContainText('changed since you opened the card');
+    await expect(words).toContainText('Nothing sent — reload the page and review the new command.');
+    await page.screenshot({ path: path.join(EVIDENCE_DIR, 'tv31-refusal-changed.png') });
+    await page.setContent(html('refusal-gone.html'), { waitUntil: 'load' });
+    await expect(words).toContainText('Already resolved');
+    await expect(words).toContainText('Nothing sent.');
+    await page.screenshot({ path: path.join(EVIDENCE_DIR, 'tv31-refusal-gone.png') });
+    await page.setContent(html('sent.html'), { waitUntil: 'load' });
+    await expect(words).toContainText('Sent.');
+  });
+
+  test('F31-4 the 60s reload pauses while a disclosure is open, says so, and resumes when it closes', async ({ page }) => {
+    await page.clock.install();
+    await openDashboard(page, SURFACES.ahp.url);
+    await page.evaluate(() => { (window as unknown as { __kept: number }).__kept = 1; });
+    const state = page.locator('[data-refresh-state]');
+    await expect(state).toBeEmpty();
+    // closed disclosures: the page really does reload by itself after its interval
+    const closed = page.locator('details:not([open])').first();
+    await closed.locator('> summary').first().click();
+    await expect(closed).toHaveAttribute('open', '');
+    await page.clock.runFor(125_000);
+    expect(await page.evaluate(() => (window as unknown as { __kept?: number }).__kept)).toBe(1); // not reloaded
+    await expect(state).toContainText('auto-refresh PAUSED (1 disclosure changed)');
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({ path: path.join(EVIDENCE_DIR, 'tv31-refresh-paused-1280.png'), clip: { x: 0, y: 0, width: 1280, height: 260 } });
+    // close it: after a full interval the page resumes refreshing (state gone with the reload)
+    await closed.locator('> summary').first().click();
+    await page.clock.runFor(1_000);
+    await expect(state).toBeEmpty();
+    await page.clock.runFor(61_000);
+    await expect.poll(() => page.evaluate(() => (window as unknown as { __kept?: number }).__kept ?? null)).toBeNull();
+  });
+});
+EOF
+export PATH=/opt/homebrew/bin:$PATH && npx playwright test tests/tv31.spec.ts 2>&1 | tail -40
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_012uzBkZEdc9oCeDQvgvnUK3 (keyed ticket)
