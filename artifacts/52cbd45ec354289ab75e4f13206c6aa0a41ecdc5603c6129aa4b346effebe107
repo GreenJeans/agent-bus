@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-e9fc120db32c",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/edb14624-24d0-43e8-a201-1d52ed530a73",
+    "turnId": "223afa70-5287-4c12-8b96-28f3b462edb4",
+    "gateId": "toolu_019mTcw2GUexKq6CrBP2eBp6",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "ssh-add -l 2>&1 | awk '{print $2,$4}' | head; echo \"--- ssh attempt (single, BatchMode)\"; ssh -o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=yes root@100.98.120.68 'hostname' 2>&1 | head -5; echo \"--- API 8006 reachability\"; curl -sk -m 8 -o /dev/null -w '%{http_code}\\n' https://100.98.120.68:8006/api2/json/version 2>&1",
+  "escalated_at": "2026-12-18T01:49:14.546Z",
+  "due": "2026-12-18T01:49:14.546Z",
+  "fired_at": "2026-12-18T01:49:14.552Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_019mTcw2GUexKq6CrBP2eBp6 (tool-confirmation) on ahp-session:/edb14624-24d0-43e8-a201-1d52ed530a73 turn 223afa70-5287-4c12-8b96-28f3b462edb4. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-e9fc120db32c --by <hand>. command: ssh-add -l 2>&1 | awk '{print $2,$4}' | head; echo \"--- ssh attempt (single, BatchMode)\"; ssh -o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=yes root@100.98.120.68 'hostname' 2>&1 | hea",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
