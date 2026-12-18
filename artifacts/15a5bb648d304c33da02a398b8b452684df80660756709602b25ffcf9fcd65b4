@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-25e151023135",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Xf3vAxi4nnTM2Aog4khezx",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "d93b8fd5-ed81-45c9-9da9-159c4022c0d5"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: _base((e.get(\"source\")",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\np=\"traceview/feedskin.py\"\ns=open(p).read()\ns=s.replace('''\"path\": _base((e.get(\"source\") or {}).get(\"path\")), \"causal\": e.get(\"causal\")}''','''\"path\": _base((e.get(\"source\") or {}).get(\"path\")), \"causal\": e.get(\"causal\"),\n                \"gates\": [g for g in ((e.get(\"payload\") or {}).get(\"gates\") or []) if isinstance(g, dict)]}''',1)\ns=s.replace('''def liveness_line(p):''','''def gate_line(g):\n    \"\"\"An answered gate, from the record's own fields only.\"\"\"\n    return \"gate %s answered at %s \\\\u2192 %s (session %s, tool %s\\\\u2026, answer %s\\\\u2026)\" % (\n        g.get(\"gate\"), g.get(\"at\") or \"time not on record\", g.get(\"resolution\") or \"resolution not on record\",\n        g.get(\"session\"), (g.get(\"tool_sha256\") or \"\")[:12], (g.get(\"answer_sha256\") or \"\")[:12])\n\n\ndef liveness_line(p):''',1)\ns=s.replace('''                    h(x[\"seat\"] or \"\"), h(x[\"label\"] or \"\")))\n''','''                    h(x[\"seat\"] or \"\"), h(x[\"label\"] or \"\")) + \"\".join(\n                    \"<div data-gate='%s' data-resolution='%s' class=mono>%s</div>\" % (h(g.get(\"gate\")), h(g.get(\"resolution\")), h(gate_line(g)))\n                    for g in x[\"gates\"]))\n''',1)\ns=s.replace('''-> out  ''','')\ns=s.replace('''\" \" + str(x[\"label\"]) if x[\"label\"] else \"\")\n                for x in r[\"timeline\"]]''','''\" \" + str(x[\"label\"]) if x[\"label\"] else \"\")\n                for x in r[\"timeline\"]]\n        out += [\"    \" + gate_line(g) for x in r[\"timeline\"] for g in x[\"gates\"]]''',1)\nopen(p,\"w\").write(s)\nEOF\ngrep -n 'for g in x\\[\"gates\"\\]' traceview/feedskin.py | head; sed -n '/<li data-event/,/+4p' traceview/feedskin.py | head -8",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\np=\"traceview/feedskin.py\"\ns=open(p).read()\ns=s.replace('''\"path\": _base((e.get(\"source\") or {}).get(\"path\")), \"causal\": e.get(\"causal\")}''','''\"path\": _base((e.get(\"source\") or {}).get(\"path\")), \"causal\": e.get(\"causal\"),\n                \"gates\": [g for g in ((e.get(\"payload\") or {}).get(\"gates\") or []) if isinstance(g, dict)]}''',1)\ns=s.replace('''def liveness_line(p):''','''def gate_line(g):\n    \"\"\"An answered gate, from the record's own fields only.\"\"\"\n    return \"gate %s answered at %s \\\\u2192 %s (session %s, tool %s\\\\u2026, answer %s\\\\u2026)\" % (\n        g.get(\"gate\"), g.get(\"at\") or \"time not on record\", g.get(\"resolution\") or \"resolution not on record\",\n        g.get(\"session\"), (g.get(\"tool_sha256\") or \"\")[:12], (g.get(\"answer_sha256\") or \"\")[:12])\n\n\ndef liveness_line(p):''',1)\ns=s.replace('''                    h(x[\"seat\"] or \"\"), h(x[\"label\"] or \"\")))\n''','''                    h(x[\"seat\"] or \"\"), h(x[\"label\"] or \"\")) + \"\".join(\n                    \"<div data-gate='%s' data-resolution='%s' class=mono>%s</div>\" % (h(g.get(\"gate\")), h(g.get(\"resolution\")), h(gate_line(g)))\n                    for g in x[\"gates\"]))\n''',1)\ns=s.replace('''-> out  ''','')\ns=s.replace('''\" \" + str(x[\"label\"]) if x[\"label\"] else \"\")\n                for x in r[\"timeline\"]]''','''\" \" + str(x[\"label\"]) if x[\"label\"] else \"\")\n                for x in r[\"timeline\"]]\n        out += [\"    \" + gate_line(g) for x in r[\"timeline\"] for g in x[\"gates\"]]''',1)\nopen(p,\"w\").write(s)\nEOF\ngrep -n 'for g in x\\[\"gates\"\\]' traceview/feedskin.py | head; sed -n '/<li data-event/,/+4p' traceview/feedskin.py | head -8",
+  "escalated_at": "2026-12-17T21:17:59.161Z",
+  "due": "2026-12-17T21:18:01.100Z",
+  "fired_at": "2026-12-17T21:18:01.138Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 gate toolu_01Xf3vAxi4nnTM2Aog4khezx (tool-confirmation) turn d93b8fd5-ed81-45c9-9da9-159c4022c0d5. opened 2026-12-17T21:17:59.161Z (1s ago). why uncovered: command not in envelope: _base((e.get(\"source\"). exact gate text:\npython3 - <<'EOF'\np=\"traceview/feedskin.py\"\ns=open(p).read()\ns=s.replace('''\"path\": _base((e.get(\"source\") or {}).get(\"path\")), \"causal\": e.get(\"causal\")}''','''\"path\": _base((e.get(\"source\") or {}).get(\"path\")), \"causal\": e.get(\"causal\"),\n                \"gates\": [g for g in ((e.get(\"payload\") or {}).get(\"gates\") or []) if isinstance(g, dict)]}''',1)\ns=s.replace('''def liveness_line(p):''','''def gate_line(g):\n    \"\"\"An answered gate, from the record's own fields only.\"\"\"\n    return \"gate %s answered at %s \\\\u2192 %s (session %s, tool %s\\\\u2026, answer %s\\\\u2026)\" % (\n        g.get(\"gate\"), g.get(\"at\") or \"time not on record\", g.get(\"resolution\") or \"resolution not on record\",\n        g.get(\"session\"), (g.get(\"tool_sha256\") or \"\")[:12], (g.get(\"answer_sha256\") or \"\")[:12])\n\n\ndef liveness_line(p):''',1)\ns=s.replace('''                    h(x[\"seat\"] or \"\"), h(x[\"label\"] or \"\")))\n''','''                    h(x[\"seat\"] or \"\"), h(x[\"label\"] or \"\")) + \"\".join(\n                    \"<div data-gate='%s' data-resolution='%s' class=mono>%s</div>\" % (h(g.get(\"gate\")), h(g.get(\"resolution\")), h(gate_line(g)))\n                    for g in x[\"gates\"]))\n''',1)\ns=s.replace('''-> out  ''','')\ns=s.replace('''\" \" + str(x[\"label\"]) if x[\"label\"] else \"\")\n                for x in r[\"timeline\"]]''','''\" \" + str(x[\"label\"]) if x[\"label\"] else \"\")\n                for x in r[\"timeline\"]]\n        out += [\"    \" + gate_line(g) for x in r[\"timeline\"] for g in x[\"gates\"]]''',1)\nopen(p,\"w\").write(s)\nEOF\ngrep -n 'for g in x\\[\"gates\"\\]' traceview/feedskin.py | head; sed -n '/<li data-event/,/+4p' traceview/feedskin.py | head -8\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 --gate toolu_01Xf3vAxi4nnTM2Aog4khezx (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01Xf3vAxi4nnTM2Aog4khezx",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 --gate toolu_01Xf3vAxi4nnTM2Aog4khezx"
+    }
+  ]
+}
