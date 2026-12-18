@@ -1,0 +1,4 @@
+escalated gate toolu_012DCMoiAdjr7EdbiCvbfo5W (tool-confirmation) on ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-7b2862a51fd1 --by <hand>. command: python3 -c '
+import json,os
+h=json.load(open(os.path.expanduser("~/ahpd-spike/work/attend-heartbeat.json")))
+print({k:h.get(k) for k in ("cadenceS","lastBeat","state","startedAt")}); lc=h.get("lastCyc
