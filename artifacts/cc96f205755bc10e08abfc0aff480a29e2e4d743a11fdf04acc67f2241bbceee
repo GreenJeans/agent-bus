@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-eeba5111681a",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b",
+    "gateId": "toolu_011mYmrp9NWVxaVdq9hz6hBh",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='gate_answer_leg.py'\ns=open(p).read()\na=s.index('        sd, sd_err = self.stood_down()\\n        if sd_err or sess in sd:')\nb=s.index('        if g[\"kind\"] not in self.cfg[\"kinds\"]:')\nnew='''        sd, sd_err = self.stood_down()\n        if sd_err or sess in sd:\n            code = \"do-not-serve-unreadable\" if sd_err else \"do-not-serve\"\n            rec = self.state[\"open\"].get(key) or {}\n            if first or (not sd",
+  "escalated_at": "2026-12-17T18:03:03.160Z",
+  "due": "2026-12-17T18:08:03.160Z",
+  "fired_at": "2026-12-17T18:08:03.160Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_011mYmrp9NWVxaVdq9hz6hBh (tool-confirmation) on ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-eeba5111681a --by <hand>. command: cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='gate_answer_leg.py'\ns=open(p).read()\na=s.index('        sd, sd_err = self.stood_down()\\n        if sd_err or sess in sd:",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
