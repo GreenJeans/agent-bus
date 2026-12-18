@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-fb5f3ce09d12",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01G2Gx1sapEEr9dcVLLHiYre",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ee57eb88-5935-4293-acc5-36d238f2ecb3",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cfd24cff-2d14-4110-a159-1e1963b87d2e"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/workspace",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/worktree-checker && python3 -I -c \"import ast,sys;ast.parse(open('worktree-check.py').read())\" && time python3 -I worktree-check.py ~/ahpd-spike/work ~/repos ~/workspace ~/ahpd-spike/g0 ~/ahpd-spike/g1 --json run.json 2>&1 | tail -5",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/worktree-checker && python3 -I -c \"import ast,sys;ast.parse(open('worktree-check.py').read())\" && time python3 -I worktree-check.py ~/ahpd-spike/work ~/repos ~/workspace ~/ahpd-spike/g0 ~/ahpd-spike/g1 --json run.json 2>&1 | tail -5",
+  "escalated_at": "2026-12-18T21:16:08.660Z",
+  "due": "2026-12-18T21:16:10.935Z",
+  "fired_at": "2026-12-18T21:16:10.936Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/ee57eb88-5935-4293-acc5-36d238f2ecb3",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ee57eb88-5935-4293-acc5-36d238f2ecb3 gate toolu_01G2Gx1sapEEr9dcVLLHiYre (tool-confirmation) turn cfd24cff-2d14-4110-a159-1e1963b87d2e. opened 2026-12-18T21:16:08.660Z (2s ago). why uncovered: path outside workdir: ~/workspace. exact gate text:\ncd ~/ahpd-spike/work/worktree-checker && python3 -I -c \"import ast,sys;ast.parse(open('worktree-check.py').read())\" && time python3 -I worktree-check.py ~/ahpd-spike/work ~/repos ~/workspace ~/ahpd-spike/g0 ~/ahpd-spike/g1 --json run.json 2>&1 | tail -5\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ee57eb88-5935-4293-acc5-36d238f2ecb3 --gate toolu_01G2Gx1sapEEr9dcVLLHiYre (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
