@@ -1,0 +1,151 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 gate toolu_018ZE64WTaqH8EEHrNmQTEW3 (tool-confirmation) turn bc4553b2-4d31-41bf-a989-b0d5a38265ef. opened 2026-12-17T17:37:17.151Z (1s ago). why uncovered: command substitution: unbalanced. exact gate text [TRUNCATED by the answer leg]:
+python3 - <<'EOF'
+p='src/room-instantiate.ts'
+s=open(p).read()
+
+s=s.replace("""  grants: string[];
+  memory: MemoryResolution;
+}
+
+export interface Plan {""","""  grants: string[];
+  /** The grants the seat will run with, from the host × grant binding (host-grants.ts). */
+  effective: EffectiveGrants;
+  /** Alias-table applications made to this descriptor's stated values (empty: none). */
+  mapped: Mapping[];
+  memory: MemoryResolution;
+}
+
+export interface Plan {""")
+s=s.replace("""  host: { value: HostProfile; file: string; sha256: string };
+  wake: { value: WakeProfile""","""  host: { value: HostProfile; file: string; sha256: string };
+  /** The alias table the planner applied (room-alias.ts); its version and hash are recorded in the manifest. */
+  aliases: AliasTable;
+  wake: { value: WakeProfile""")
+s=s.replace("""  hostProfile: string;
+  wakeProfile?: string;
+  /** optional convening-spec/0""","""  hostProfile: string;
+  /** The alias table file (default: the bundled rooms/registry/alias-table.json). */
+  aliasTable?: string;
+  wakeProfile?: string;
+  /** optional convening-spec/0""")
+
+a=s.index("/** Every check, before anything is made.")
+b=s.index("// ---------------------------------------------------------------- the manifest and the convene record")
+new_plan=r'''/** The function whose seats may not verify themselves (S15 C3-a, decision #418). */
+const SELF_REFUSED_ON = 'verify';
+
+/** Every check, before anything is made. Throws RoomError with every gap found, each a refusal in the contract (planner-refusal.ts). */
+export function planRoom(inp: PlanInputs): Plan {
+  const refusals: RenderedRefusal[] = [];
+  const refuse = (where: string, axis: string, value: unknown, allowed: string[] | string, message: string, rule: string, fix: string, nearest?: string | null): void => {
+    refusals.push(rendered(refusal({ where, axis, value, allowed, rule, fix, ...(nearest !== undefined ? { nearest } : {}) }), message));
+  };
+  /** A refusal that arrived as a thrown message from a lower layer (memory, convening spec): kept verbatim as the message. */
+  const wrap = (where: string, axis: string, value: unknown, allowed: string[] | string, e: unknown, rule: string, fix: string): void => refuse(where, axis, value, allowed, (e as Error).message, rule, fix);
+  const registry = loadAxisRegistry(inp.registryDoc);
+  const aliases = loadAliasTable(inp.aliasTable ?? DEFAULT_ALIAS_TABLE);
+  const spec = loadJson<RoomSpec>(inp.specFile, 'room-spec/0');
+  const host = loadJson<HostProfile>(inp.hostProfile, 'room-host-profile/0');
+  const wakeP = inp.wakeProfile ? loadJson<WakeProfile>(inp.wakeProfile, 'room-wake-profile/0') : null;
+  if (wakeP) {
+    const a = wakeP.value.adapter ?? {};
+    if (!['synthetic', 'organic'].includes(wakeP.value.transport)) refuse('wake profile', 'transport', wakeP.value.transport, ['synthetic', 'organic'], `transport ${JSON.stringify(wakeP.value.transport)} is not synthetic | organic`, 'room-wake-profile/0: transport is stated', 'set transport to synthetic or organic');
+    if (typeof wakeP.value.caveat !== 'string' || !wakeP.value.caveat.trim()) refuse('wake profile', 'caveat', wakeP.value.caveat, 'a non-empty string', 'the transport caveat must be stated', 'room-wake-profile/0: the transport caveat is never silent', 'state the caveat');
+    for (const k of ['gate', 'respond', 'mint'] as const) if (!Array.isArray(a[k]) || !a[k].length) refuse('wake profile', `adapter.${k}`, a[k], 'an argv template (non-empty array of strings)', `adapter.${k} is not an argv template`, 'room-wake-profile/0: the adapter verbs are argv templates', `give adapter.${k} as an argv array`);
+  }
+  const store = loadSetStore(inp.setsRoot);
+  const s = spec.value;
+  refusals.push(...specProblems(s));
+  const ctx: HostContext = { context: host.value.context, engagement: host.value.engagement ?? null };
+  if (!['fleet-internal', 'client-site'].includes(ctx.context)) refuse('host profile', 'context', ctx.context, ['fleet-internal', 'client-site'], `context ${JSON.stringify(ctx.context)} is not fleet-internal | client-site`, 'room-host-profile/0: the host states its context (memory-sets §4)', 'set context in the host profile');
+  // The host's own grant table must be enforceable by the seat host (S15 C2-a): a table that maps a grant to a tool the seat host cannot
+  // grant would pass plan and fail at provision. Refused once, here.
+  for (const [g, seatGrants] of Object.entries(host.value.toolGrants ?? {})) {
+    const bad = Array.isArray(seatGrants) ? unenforceable(seatGrants) : 'the entry is not a list of seat grants';
+    if (bad) refuse(`host profile ${host.value.host}`, `toolGrants.${g}`, seatGrants, 'seat grants the seat host can enforce (seat-confine.ts: built-in network or messaging tools by exact name)', `host table maps tool grant ${g} to seat grants the seat host cannot enforce: ${bad}`, 'host × grant binding (S15 C2-a): a table entry must be enforceable', `fix the toolGrants entry for ${g} in ${host.file} (a host-install change)`);
+  }
+  if (!inp.descriptorFiles.length) refuse('room', 'descriptors', '(none given)', 'at least one descriptor file', 'no descriptors given', 'a room has seats', 'pass --descriptor <file> for each seat');
+  const ds: Descriptor[] = [];
+  for (const f of inp.descriptorFiles) {
+    try {
+      ds.push(loadDescriptor(registry, f, aliases));
+    } catch (e) {
+      if (e instanceof DescriptorError && e.refusals.length) refusals.push(...e.refusals);
+      else wrap(`descriptor ${path.basename(f)}`, 'descriptor', f, 'a valid descriptor/0 file', e, 'descriptor scheme §1', 'repair the descriptor file');
+    }
+  }
+  const keys = ds.map((d) => d.key);
+  for (const k of new Set(keys)) if (keys.filter((x) => x === k).length > 1) refuse(`descriptor ${k}`, 'descriptor-key', k, 'each key once', `descriptor key ${k} is given twice`, 'a participant key names one descriptor', 'give each descriptor a distinct file name');
+  const seating = typeof s.seating === 'object' && s.seating ? s.seating : {};
+  for (const k of Object.keys(seating)) if (!keys.includes(k)) refuse('room spec', `seating.${k}`, k, keys, `room spec seats ${k}, but no descriptor ${k}.json was given`, 'every seated participant has a descriptor', `pass --descriptor ${k}.json or remove ${k} from seating`);
+  // verification-requirement must be an enumerated axis the planner can check (S15 C3-a): if the registry ever reads it as free text,
+  // `self` would pass again, so the planner refuses to plan at all rather than check nothing.
+  const vrAxis = registry.axes.find((a) => a.key === 'verification-requirement');
+  if (!vrAxis || vrAxis.kind.type !== 'enum') refuse('registry', 'verification-requirement', vrAxis ? vrAxis.valuesText : '(axis absent)', 'an enumeration (independent verifier · full · self)', 'the verification-requirement axis is not an enumerated value in the registry, so it cannot be checked at plan', 'S15 C3-a: the axis is an enumerated, checked value', `restore the "·"-separated enumeration in ${registry.source} §2 (Assurance)`);
+  let seats: string[] = [];
+  if (refusals.length === 0) {
+    try {
+      seats = shortForms(ds);
+    } catch (e) {
+      wrap('room', 'short-form', keys, '^[a-z][a-z0-9-]{1,31}$', e, 'descriptor scheme §1: the short form is the seat id', 'shorten the descriptor tuple or file name so the seat id fits');
+    }
+  }
+  const participants: Participant[] = [];
+  ds.forEach((d, i) => {
+    const where = `descriptor ${d.key}`;
+    const before = refusals.length;
+    const roles = asList(seating[d.key]);
+    if (!roles.length) refuse(where, `seating.${d.key}`, undefined, ROOM_ROLES as unknown as string[], `the room spec gives it no role (seating.${d.key})`, 'every participant has a room role', `add seating.${d.key} with one of ${ROOM_ROLES.join(', ')}`);
+    for (const r of roles) if (!(ROOM_ROLES as readonly string[]).includes(r)) refuse(where, `seating.${d.key}`, r, ROOM_ROLES as unknown as string[], `role ${r} is not one of ${ROOM_ROLES.join(', ')}`, 'room roles are a closed vocabulary (ROOM_ROLES)', `use one of ${ROOM_ROLES.join(', ')}`);
+    const noteTaker = s.note_taker === d.key;
+    if (noteTaker) {
+      const fn = String(d.tuple.function?.value);
+      if (!roles.includes('chair') && !['compile', 'book-load'].includes(fn)) refuse(where, 'note_taker', d.key, ['the room lead (chair)', 'a seated compile shape', 'a seated book-load shape'], `the note-taker must be the room lead (chair) or a seated compile / book-load shape (it is ${fn}, roles ${roles.join(',')})`, 'room-spec/0: who may take the room\'s notes (RS §1)', `set note_taker to the chair, a compile seat or a book-load seat (not ${d.key})`);
+      if (d.tuple['memory-generation-posture']?.value !== 'generate-candidates') refuse(where, 'memory-generation-posture', d.tuple['memory-generation-posture']?.value, ['generate-candidates'], `the note-taker curates the room set's candidates, so its memory-generation posture must be generate-candidates (it is ${String(d.tuple['memory-generation-posture']?.value)})`, 'the note-taker curates the room set\'s candidates (memory-sets §7)', `state memory-generation-posture: generate-candidates on ${d.key}`);
+    } else if (roles.includes('note-taker')) refuse(where, 'note_taker', s.note_taker, [d.key], `seated as note-taker but the room spec's note_taker is ${s.note_taker}`, 'one note-taker per room, named by note_taker', `set note_taker to ${d.key} or drop its note-taker role`);
+    // Claude shapes only; the host serves the family and the tier, or the shape is refused (never mapped by guess).
+    const family = familyOf(d);
+    const tier = tierOf(d);
+    const fam = host.value.families?.[family];
+    const families = Object.keys(host.value.families ?? {});
+    const tiers = Object.keys(host.value.tiers ?? {});
+    if (!family.startsWith('claude')) refuse(where, 'model-family-tier', family, families, `family ${family} — Claude shapes only in v1`, 'v1 instantiates Claude shapes only', `use a claude-* family (${families.join(', ')})`);
+    else if (!fam) refuse(where, 'model-family-tier', family, families, `family ${family} has no model on host ${host.value.host} (host profile families: ${families.join(', ')})`, `host × family binding: host ${host.value.host} serves the families in its profile`, `use a family the host serves (${families.join(', ')}) or add it to ${host.file}`);
+    else if (fam.engine !== 'claude') refuse(where, 'model-family-tier', family, families, `family ${family} maps to engine ${fam.engine}, not claude`, 'v1 instantiates the claude engine only', 'use a family the host maps to the claude engine');
+    const effort = host.value.tiers?.[tier];
+    if (!effort) refuse(where, 'model-family-tier', tier, tiers, `tier ${tier} has no effort on host ${host.value.host} (host profile tiers: ${tiers.join(', ')})`, `host × tier binding: host ${host.value.host} runs the tiers in its profile; the alias table (v${aliases.version}) maps only its listed sheet words`, `use a tier the host runs (${tiers.join(' · ')}) or add a row for ${JSON.stringify(tier)} to the alias table (rooms/registry/alias-table.json)`);
+    // family-lock on: the shape runs on its own family or not at all. The host profile maps a family to exactly one engine+model, so
+    // a lock holds by construction here; the check is that the mapping exists (above) and that the session lands on it (spawn).
+    const lock = d.tuple['family-lock']?.value;
+    if (lock !== 'on' && lock !== 'off') refuse(where, 'family-lock', lock, ['on', 'off'], `family-lock ${JSON.stringify(lock)} is not on | off`, 'descriptor scheme §2: family-lock is on | off', 'state family-lock: on or off');
+    const hostAxis = d.tuple['host-runtime']?.value;
+    if (hostAxis !== host.value.host) refuse(where, 'host-runtime', hostAxis, [host.value.host], `host/runtime ${String(hostAxis)} is not the host this profile serves (${host.value.host})`, 'host × descriptor binding: a room is planned against one host profile', `state host-runtime: ${host.value.host}, or plan this shape against the ${String(hostAxis)} host profile`);
+    const ctxAxis = String(d.tuple['instantiation-context']?.value);
+    if (ctxAxis.split(':')[0] !== ctx.context) refuse(where, 'instantiation-context', ctxAxis, [ctx.context], `instantiation context ${ctxAxis} disagrees with the host's own context ${ctx.context} (the host decides, memory-sets §4)`, 'memory-sets §4: the host decides the instantiation context', `state instantiation-context: ${ctx.context}`);
+    // Host × grant binding (S15 C2-a): each stated tool grant must have a seat grant on this host; credential scope must be one the host provisions.
+    const statedGrants = asList(d.tuple['tool-grants']?.value);
+    const credential = String(d.tuple['credential-scope']?.value);
+    const { effective, unbacked } = bindGrants({ host: host.value.host, toolGrants: host.value.toolGrants ?? {} }, statedGrants, credential);
+    const backed = Object.keys(host.value.toolGrants ?? {});
+    for (const g of unbacked) refuse(where, 'tool-grants', g, backed.length ? backed : ['none'], `tool grant ${g} has no seat grant on host ${host.value.host} (not enforceable; refused)`, `host × grant binding (S15 C2-a): host ${host.value.host} backs ${backed.length ? backed.join(', ') : 'no tool grant'}; a grant it does not back is refused at plan, not found at runtime`, `drop ${g} from tool-grants (state "none" or a backed grant), or have the host owner add "${g}": [<seat tools>] to toolGrants in ${host.file} (a host-install change) and re-plan`);
+    if (credential !== 'none') refuse(where, 'credential-scope', credential, ['none'], `credential scope ${credential} — the v1 instantiator provisions no credentials; refused`, `host × credential binding (S15 C2-a): host ${host.value.host} provisions no credentials in v1`, 'state credential-scope: none');
+    // C3-a: a verify seat is verified by someone else. `self` is a member of the enumeration (so the axis check passes it); the rule refuses it.
+    const vr = d.tuple['verification-requirement']?.value;
+    if (String(d.tuple.function?.value) === SELF_REFUSED_ON && vr === 'self') {
+      const allowed = vrAxis?.kind.type === 'enum' ? vrAxis.kind.values.filter((v) => v !== 'self') : ['independent verifier', 'full'];
+      refuse(where, 'verification-requirement', vr, allowed, `verification-requirement ${JSON.stringify(vr)} on a ${SELF_REFUSED_ON} seat: a verifier cannot verify itself`, `S15 C3-a (decision #418): self-verification is never valid on a ${SELF_REFUSED_ON} seat (descriptor scheme §2: "self (never for builds)"; V-µ B1-C7)`, `state verification-requirement: independent verifier (the default; omit the axis) or full — then a different seat verifies this one`);
+    }
+    let memory: MemoryResolution | null = null;
+    try {
+      memory = resolveMemory(registry, store, d, ctx, s.room_memory ?? null);
+    } catch (e) {
+      wrap(where, 'memory-sets', d.tuple['memory-sets']?.value, 'none | a label list of steward-admitted sets within max_class (inherit is refused in memory v1)', e, 'memory-sets schema v1: sets must resolve, be admitted, verified and admissible for the seat', 'state memory-sets as none, or name sets that exist at an admitted, verified version within the seat\'s max_class');
+    }
+    if (refusals.length === before && memory && fam && effort) {
+      const rs = noteTaker && !roles.includes('note-taker') ? [...roles, 'note-taker'] : roles;
+      participants.push({ key: d.key, seat: seats[i] as string, descriptor: d, printed: printDescriptor(registry, d), roles: rs, noteTaker, model: { id: fam.model, effort }, grants: effective.seat_grants, effective, mapped: d.mapped, memory });
+    }
+  });
+  if (typeof s.note_taker === 'string' && !keys.includes(s.note_taker)) refuse('room spec', 'note_taker', s.note_taker, keys, `note_taker ${s.note_taker} is not a given descriptor`, 'the note-taker is one of the room\'s participants', `set note_taker to one of ${keys.join(', ')}`);
+  // The convening spec (op
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 --gate toolu_018ZE64WTaqH8EEHrNmQTEW3 (keyed ticket)
