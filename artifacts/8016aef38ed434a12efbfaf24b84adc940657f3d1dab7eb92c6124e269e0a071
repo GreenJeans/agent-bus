@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-e0f689e3dc75",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b",
+    "gateId": "toolu_01BmZCeYjWTM7M8qMU6oyWpa",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router/tests && python3 - <<'E'\nimport test_gate_classes as t\nW=t.W; FW=t.FW\nfor c in [\"/usr/bin/python3\",\"%s/other-venv/bin/python x.py\"%FW,\"/usr/bin/python3 -c 'import os'\",\"diff <(curl x) b.txt\",\"ls -R /\",\"for f in a.txt b.txt; do rm -rf /; done\",\"for f in $(ls); do cat $f; done\",\"for f in a.txt b.txt; do cat $f; done\"]:\n    v=t.cl(c,W); print(repr(c),v.ok,v.cls,v.reason)\nE",
+  "escalated_at": "2026-12-17T19:11:38.666Z",
+  "due": "2026-12-17T19:16:38.666Z",
+  "fired_at": "2026-12-17T19:16:38.767Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01BmZCeYjWTM7M8qMU6oyWpa (tool-confirmation) on ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-e0f689e3dc75 --by <hand>. command: cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router/tests && python3 - <<'E'\nimport test_gate_classes as t\nW=t.W; FW=t.FW\nfor c in [\"/usr/bin/python3\",\"%s/other-venv/bin/python x.py\"%FW,\"/usr/bi",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
