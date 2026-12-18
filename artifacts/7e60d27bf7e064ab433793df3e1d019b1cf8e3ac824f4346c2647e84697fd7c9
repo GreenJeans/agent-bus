@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-ea45c41d5cf2",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/1f5e3cc9-989b-4944-b1ed-ad610494eb7d",
+    "turnId": "df2126c4-c9c6-40f1-874d-9a50d31ff8b7",
+    "gateId": "toolu_01QTmDSE6omBaTKpVRFtR43L",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/Library/LaunchAgents; cat com.greenjeans.gate-answer-leg.plist; grep -l -i LimitLoadToSessionType com.greenjeans.*.plist; for f in com.greenjeans.*.plist; do echo \"$f: $(grep -A1 LimitLoadToSessionType $f | tr -d '\\n' )\"; done; cat ~/workspace/gate-answer-leg/leg.json; cat ~/workspace/gate-router/INSTALLED-FROM.txt; ls ~/workspace/gate-router/launchd",
+  "escalated_at": "2026-12-18T19:29:35.780Z",
+  "due": "2026-12-18T19:29:35.780Z",
+  "fired_at": "2026-12-18T19:29:36.052Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01QTmDSE6omBaTKpVRFtR43L (tool-confirmation) on ahp-session:/1f5e3cc9-989b-4944-b1ed-ad610494eb7d turn df2126c4-c9c6-40f1-874d-9a50d31ff8b7. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-ea45c41d5cf2 --by <hand>. command: cd ~/Library/LaunchAgents; cat com.greenjeans.gate-answer-leg.plist; grep -l -i LimitLoadToSessionType com.greenjeans.*.plist; for f in com.greenjeans.*.plist; do echo \"$f: $(grep -A1 LimitLoadToSessi",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
