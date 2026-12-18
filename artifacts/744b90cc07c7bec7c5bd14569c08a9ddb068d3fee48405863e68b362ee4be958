@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-a2d11a92d64a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_015CFzMpZ4GkBq5P1e4B51we",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/89ab4594-1ffb-4840-8851-4f9df4a9bc75",
+    "target": "ws://100.68.246.116:9191/",
+    "turnId": "6db47fec-a92e-4f1d-ac4c-62efdf6dad57"
+  },
+  "target": "ws://100.68.246.116:9191/",
+  "why": "no registered workdir for the session (no-registered-workdir)",
+  "classification": "uncovered:no-workdir",
+  "gate_text": "cat spec.json; grep -n -i \"correction\" DONE-R26-F8.md | head -20; cd /var/lib/ahpd/repos/agent-mesh && git status | head -5; git branch -a | grep f4; git remote -v",
+  "gate_text_truncated": false,
+  "command_shape": "cat spec.json; grep -n -i \"correction\" DONE-R26-F8.md | head -20; cd /var/lib/ahpd/repos/agent-mesh && git status | head -5; git branch -a | grep f4; git remote -v",
+  "escalated_at": "2026-12-18T23:28:29.581Z",
+  "due": "2026-12-18T23:28:31.316Z",
+  "fired_at": "2026-12-18T23:28:31.320Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/89ab4594-1ffb-4840-8851-4f9df4a9bc75",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/89ab4594-1ffb-4840-8851-4f9df4a9bc75 gate toolu_015CFzMpZ4GkBq5P1e4B51we (tool-confirmation) turn 6db47fec-a92e-4f1d-ac4c-62efdf6dad57. opened 2026-12-18T23:28:29.581Z (1s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:\ncat spec.json; grep -n -i \"correction\" DONE-R26-F8.md | head -20; cd /var/lib/ahpd/repos/agent-mesh && git status | head -5; git branch -a | grep f4; git remote -v\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/89ab4594-1ffb-4840-8851-4f9df4a9bc75 --gate toolu_015CFzMpZ4GkBq5P1e4B51we (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_015CFzMpZ4GkBq5P1e4B51we",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/89ab4594-1ffb-4840-8851-4f9df4a9bc75"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/89ab4594-1ffb-4840-8851-4f9df4a9bc75 --gate toolu_015CFzMpZ4GkBq5P1e4B51we"
+    }
+  ]
+}
