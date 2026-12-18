@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-50d8112ef78e",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Rf8pCbM5dUT9v2GPaehGAS",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "36c98097-6768-4388-abf8-6fca3028e2cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /main",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\np='skin.py'; s=open(p).read()\nbad='''    out.append(\"</main><script>%s</script></body></html>\" % (_REFRESH_JS % REFRESH_S))'''\ngood='''    out.append(\"</main></body></html>\")'''\ni=s.index(bad)\ns=s[:i]+good+s[i+len(bad):]\nassert s.count(bad)==1\nopen(p,'w').write(s)\nEOF\nsed -n 2010,2020p skin.py; cd .. && export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=. python3 -m unittest discover -s traceview/tests 2>&1 | grep -E \"^(FAIL|ERROR|Ran|OK|FAILED)\"",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\np='skin.py'; s=open(p).read()\nbad='''    out.append(\"</main><script>%s</script></body></html>\" % (_REFRESH_JS % REFRESH_S))'''\ngood='''    out.append(\"</main></body></html>\")'''\ni=s.index(bad)\ns=s[:i]+good+s[i+len(bad):]\nassert s.count(bad)==1\nopen(p,'w').write(s)\nEOF\nsed -n 2010,2020p skin.py; cd .. && export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=. python3 -m unittest discover -s traceview/tests 2>&1 | grep -E \"^(FAIL|ERROR|Ran|OK|FAILED)\"",
+  "escalated_at": "2026-12-17T21:01:28.993Z",
+  "due": "2026-12-17T21:01:30.519Z",
+  "fired_at": "2026-12-17T21:01:30.521Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_01Rf8pCbM5dUT9v2GPaehGAS (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T21:01:28.993Z (1s ago). why uncovered: path outside workdir: /main. exact gate text:\npython3 - <<'EOF'\np='skin.py'; s=open(p).read()\nbad='''    out.append(\"</main><script>%s</script></body></html>\" % (_REFRESH_JS % REFRESH_S))'''\ngood='''    out.append(\"</main></body></html>\")'''\ni=s.index(bad)\ns=s[:i]+good+s[i+len(bad):]\nassert s.count(bad)==1\nopen(p,'w').write(s)\nEOF\nsed -n 2010,2020p skin.py; cd .. && export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=. python3 -m unittest discover -s traceview/tests 2>&1 | grep -E \"^(FAIL|ERROR|Ran|OK|FAILED)\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01Rf8pCbM5dUT9v2GPaehGAS (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
