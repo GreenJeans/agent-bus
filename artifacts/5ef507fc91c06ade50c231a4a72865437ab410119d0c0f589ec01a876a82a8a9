@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-9a04dec08e63",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01UqDeiDWwp47JvCtcnQANmt",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "36c98097-6768-4388-abf8-6fca3028e2cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: (npm",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/tv31-controls/agent-mesh/tools/traceview-e2e && export PATH=/opt/homebrew/bin:$PATH && (npm ci 2>&1 | tail -3); ls ~/Library/Caches/ms-playwright 2>/dev/null; sed -n 1,60p tests/render.spec.ts; cat playwright.config.ts | head -60",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/tv31-controls/agent-mesh/tools/traceview-e2e && export PATH=/opt/homebrew/bin:$PATH && (npm ci 2>&1 | tail -3); ls ~/Library/Caches/ms-playwright 2>/dev/null; sed -n 1,60p tests/render.spec.ts; cat playwright.config.ts | head -60",
+  "escalated_at": "2026-12-17T21:43:19.560Z",
+  "due": "2026-12-17T21:43:21.507Z",
+  "fired_at": "2026-12-17T21:43:21.508Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_01UqDeiDWwp47JvCtcnQANmt (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T21:43:19.560Z (1s ago). why uncovered: command not in envelope: (npm. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/tv31-controls/agent-mesh/tools/traceview-e2e && export PATH=/opt/homebrew/bin:$PATH && (npm ci 2>&1 | tail -3); ls ~/Library/Caches/ms-playwright 2>/dev/null; sed -n 1,60p tests/render.spec.ts; cat playwright.config.ts | head -60\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01UqDeiDWwp47JvCtcnQANmt (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01UqDeiDWwp47JvCtcnQANmt",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01UqDeiDWwp47JvCtcnQANmt"
+    }
+  ]
+}
