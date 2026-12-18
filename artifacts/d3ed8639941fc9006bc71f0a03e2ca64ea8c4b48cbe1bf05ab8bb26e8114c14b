@@ -1,0 +1,54 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gx-f8097b109e11",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/cf4a4344-0504-453d-bfc1-3f24fa82a81b",
+    "turnId": "04d74411-68c0-4433-9794-88e6976ad520",
+    "gateId": "toolu_01Ufe4SvC7m3MzgWy884jYGt",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/convene-records; for c in room-*; do node -e 'const r=JSON.parse(require(\"fs\").readFileSync(process.argv[1]+\"/convene-record.json\",\"utf8\"));const o=r.outcome;console.log(process.argv[1],r.state,o?JSON.stringify({s:o.summary,sha:o.sha256&&o.sha256.slice(0,8),rat:o.ratification,ref:o.ref}):\"-\")' $c; done",
+  "escalated_at": "2026-12-18T16:05:36.887Z",
+  "due": "2026-12-18T16:35:36.887Z",
+  "fired_at": "2026-12-18T16:35:36.888Z",
+  "age_s": 1800,
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_01Ufe4SvC7m3MzgWy884jYGt (tool-confirmation) on ahp-session:/cf4a4344-0504-453d-bfc1-3f24fa82a81b turn 04d74411-68c0-4433-9794-88e6976ad520. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-f8097b109e11 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; cd ~/ahpd-spike/work/convene-records; for c in room-*; do node -e 'const r=JSON.parse(require(\"fs\").readFileSync(process.argv[1]+\"/convene-record.json\",\"utf8\"));co",
+  "ack": null,
+  "surface": "MAIN CHAT",
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-f8097b109e11 --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/cf4a4344-0504-453d-bfc1-3f24fa82a81b"
+    }
+  ]
+}
