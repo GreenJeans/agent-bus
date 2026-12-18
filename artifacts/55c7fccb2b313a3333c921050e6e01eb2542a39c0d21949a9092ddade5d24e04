@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-2fa3ba38e65d",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+    "turnId": "cdae2e90-e3e6-4a13-9ab9-2017e36544d2",
+    "gateId": "toolu_01EDDE6ZbwpKVXNJk78DnB9K",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/tv27-fix && python3 - <<'EOF'\np='DONE-FTV27.md'\ns=open(p).read()\nhead,rest=s.split('\\n',1)\nblk='''\n\n## SUPERSEDES the earlier DONE (which described the 38b70ed push)\n1. **Head commit:** `build/tv27-dwell-labels` head is now `2269a56c31816a76b078239c999aa7aa29f0b8ce`, superseding `38b70ed` (`ls-remote origin` confirms). 2269a56 sits on 38b70ed on base 3e3e475.\n2. **Corrected stood-down read semantics, matching the census loader (`blocked-census.py` `load_stoo",
+  "escalated_at": "2026-12-17T20:43:35.121Z",
+  "due": "2026-12-17T20:43:35.121Z",
+  "fired_at": "2026-12-17T20:43:35.339Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01EDDE6ZbwpKVXNJk78DnB9K (tool-confirmation) on ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 turn cdae2e90-e3e6-4a13-9ab9-2017e36544d2. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-2fa3ba38e65d --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/tv27-fix && python3 - <<'EOF'\np='DONE-FTV27.md'\ns=open(p).read()\nhead,rest=s.split('\\n',1)\nblk='''\n\n## SUPERSEDES the earlier DONE (which described the 38b70ed pu",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
