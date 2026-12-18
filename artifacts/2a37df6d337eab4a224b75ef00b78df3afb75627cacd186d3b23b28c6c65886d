@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_01QvPNxwqBdRZGJNmNxbGnTi (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T17:22:20.025Z (2s ago). why uncovered: forbidden: ssh. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/tv31-controls/agent-mesh/traceview/tests && python3 - <<'EOF'\np='test_panel_control.py'\ns=open(p).read()\n\n# helper after fx()\nanchor=\"def load_live_answerer():\"\nhelper='''def widened(r):\n    \"\"\"The verdict under decision #417: the standing class when the envelope covers\n    the command; ``tool-confirmation`` for any other tool-confirmation gate with an\n    exact command on record; null for a gate of another kind or with no command.\"\"\"\n    if r[\"expect_class\"] is not None:\n        return r[\"expect_class\"]\n    g = r[\"gate\"]\n    return G.TOOL_CONFIRMATION if g.get(\"kind\") == \"tool-confirmation\" and g.get(\"toolInput\") is not None else None\n\n\n'''\nassert anchor in s; s=s.replace(anchor,helper+anchor,1)\n\ns=s.replace('''            c = G.classify_gate(r[\"gate\"], WD, HOME, \"fixture\")\n            self.assertEqual(c[\"class\"], r[\"expect_class\"], (r[\"name\"], c[\"reason\"]))\n            self.assertEqual(c[\"command_hash\"]''','''            c = G.classify_gate(r[\"gate\"], WD, HOME, \"fixture\", widen=False)\n            self.assertEqual(c[\"class\"], r[\"expect_class\"], (r[\"name\"], c[\"reason\"]))\n            self.assertEqual(widened(r) if r[\"expect_class\"] is None else r[\"expect_class\"],\n                             G.classify_gate(r[\"gate\"], WD, HOME, \"fixture\")[\"class\"], r[\"name\"])\n            self.assertEqual(c[\"command_hash\"]''')\n\nold='''        for r in FX[\"gates\"]:\n            if r[\"group\"] in (\"exclusion\", \"unclassifiable\"):\n                self.assertIsNone(G.classify_gate(r[\"gate\"], WD, HOME)[\"class\"], r[\"name\"])\n'''\nnew='''        for r in FX[\"gates\"]:\n            if r[\"group\"] in (\"exclusion\", \"unclassifiable\"):\n                # the standing envelope refuses every one, as ruled under #387 ...\n                self.assertIsNone(G.classify_gate(r[\"gate\"], WD, HOME, widen=False)[\"class\"], r[\"name\"])\n                # ... and under #417 a tool-confirmation with an exact command is panel-answerable anyway.\n                self.assertEqual(G.classify_gate(r[\"gate\"], WD, HOME)[\"class\"], widened(r), r[\"name\"])\n'''\nassert old in s; s=s.replace(old,new)\n\nold='''        self.assertIsNone(G.classify_gate(g, None, HOME, \"no-registered-workdir\")[\"class\"])\n        self.assertIsNone(G.classify_gate(g, WD, None)[\"class\"])'''\nnew='''        self.assertIsNone(G.classify_gate(g, None, HOME, \"no-registered-workdir\", widen=False)[\"class\"])\n        self.assertIsNone(G.classify_gate(g, WD, None)[\"class\"])'''\nassert old in s; s=s.replace(old,new)\n\nold='''        self.assertIsNone(G.classify_gate(g, deep, \"/home/vm\")[\"class\"])  # the VM's own $HOME would refuse it'''\nnew='''        # the VM's own $HOME would refuse it (standing verdict); #417 then names it by substance\n        self.assertIsNone(G.classify_gate(g, deep, \"/home/vm\", widen=False)[\"class\"])\n        self.assertEqual(G.classify_gate(g, deep, \"/home/vm\")[\"class\"], G.TOOL_CONFIRMATION)'''\nassert old in s; s=s.replace(old,new)\n\ns=s.replace('''            self.assertEqual(g[\"class\"], r[\"expect_class\"], r[\"name\"])\n            self.assertEqual(g[\"command\"]''','''            self.assertEqual(g[\"class\"], widened(r), r[\"name\"])\n            self.assertEqual(g[\"command\"]''')\ns=s.replace('''            self.assertEqual(gates[gid][\"class\"], r[\"expect_class\"], r[\"name\"])\n            self.assertEqual(events[gid][\"class\"], r[\"expect_class\"], r[\"name\"])''','''            self.assertEqual(gates[gid][\"class\"], widened(r), r[\"name\"])\n            self.assertEqual(events[gid][\"class\"], widened(r), r[\"name\"])''')\n\nold='''        ssh = gates[fx(\"ssh\")[\"gate\"][\"id\"]]\n        code, resp = self.guest.submit({\"verb\": P.ANSWER_INTENT, \"gate_id\": ssh[\"gate_id\"], \"session\": SESSION,\n                                        \"command_hash\": ssh[\"command_hash\"], \"class\": G.RECON}, self.doc())\n        self.assertEqual((code, resp[\"error\"]), (409, \"no control: not answerable here\"))'''\nnew='''        ssh = gates[fx(\"ssh\")[\"gate\"][\"id\"]]\n        # #417: ssh is a tool-confirmation, now answerable under the widened class -- but only as that class.\n        self.assertEqual(ssh[\"class\"], G.TOOL_CONFIRMATION)\n        code, resp = self.guest.submit({\"verb\": P.ANSWER_INTENT, \"gate_id\": ssh[\"gate_id\"], \"session\": SESSION,\n                                        \"command_hash\": ssh[\"command_hash\"], \"class\": G.RECON}, self.doc())\n        self.assertEqual(code, 409)\n        self.assertIn(\"does not match the gate's classification\", resp[\"error\"])'''\nassert old in s; s=s.replace(old,new)\nopen(p,'w').write(s)\nEOF\ncd ../.. && PYTHONPATH=. python3 -m unittest discover -s traceview/tests 2>&1 | grep -E \"^(FAIL|ERROR|Ran|OK|FAILED)\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01QvPNxwqBdRZGJNmNxbGnTi (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-da5fe497649e",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T17:22:20.025Z",
+  "due": "2026-12-17T17:22:22.166Z",
+  "fired_at": "2026-12-17T17:22:22.170Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01QvPNxwqBdRZGJNmNxbGnTi",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "36c98097-6768-4388-abf8-6fca3028e2cd"
+  },
+  "question": "Answer this uncovered gate? toolu_01QvPNxwqBdRZGJNmNxbGnTi",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01QvPNxwqBdRZGJNmNxbGnTi"
+    }
+  ]
+}
