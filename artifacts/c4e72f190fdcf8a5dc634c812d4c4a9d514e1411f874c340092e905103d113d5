@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-41e44a335502",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Ex7qvv8uvYE1w7KELW42ug",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/222ee8b3-ca6a-4dae-9273-52af90bc1a41",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "18c8a017-c382-426f-a69f-774e9aba6add"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/work/gate-answer",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/gate-answer; python3 - <<'E'\nimport json,collections\nc=collections.Counter()\nfor l in open('answers.jsonl'):\n    try:r=json.loads(l)\n    except: c['bad']+=1;continue\n    c[(r.get('answered_by'),r.get('kind'),'surface' in r)]+=1\nprint(c)\nE\ncat answer_gate.sh; cat answer_lp11.py; cat ~/workspace/gate-answer-leg/state/answer.json; sed -n 480,500p ~/workspace/gate-router/gate_answer_leg.py; ls ~/workspace/gate-router/tests | head -30; diff -rq ~/workspace/gate-router ~/ahpd-spike/work/merge-lane-gel 2>/dev/null | head -3; cat ~/workspace/gate-router/INSTALLED-FROM.txt",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/gate-answer; python3 - <<'E'\nimport json,collections\nc=collections.Counter()\nfor l in open('answers.jsonl'):\n    try:r=json.loads(l)\n    except: c['bad']+=1;continue\n    c[(r.get('answered_by'),r.get('kind'),'surface' in r)]+=1\nprint(c)\nE\ncat answer_gate.sh; cat answer_lp11.py; cat ~/workspace/gate-answer-leg/state/answer.json; sed -n 480,500p ~/workspace/gate-router/gate_answer_leg.py; ls ~/workspace/gate-router/tests | head -30; diff -rq ~/workspace/gate-router ~/ahpd-spike/work/merge-lane-gel 2>/dev/null | head -3; cat ~/workspace/gate-router/INSTALLED-FROM.txt",
+  "escalated_at": "2026-12-18T13:06:18.337Z",
+  "due": "2026-12-18T13:06:23.849Z",
+  "fired_at": "2026-12-18T13:06:23.850Z",
+  "age_s": 5,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/222ee8b3-ca6a-4dae-9273-52af90bc1a41",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/222ee8b3-ca6a-4dae-9273-52af90bc1a41 gate toolu_01Ex7qvv8uvYE1w7KELW42ug (tool-confirmation) turn 18c8a017-c382-426f-a69f-774e9aba6add. opened 2026-12-18T13:06:18.337Z (5s ago). why uncovered: path outside workdir: ~/ahpd-spike/work/gate-answer. exact gate text:\ncd ~/ahpd-spike/work/gate-answer; python3 - <<'E'\nimport json,collections\nc=collections.Counter()\nfor l in open('answers.jsonl'):\n    try:r=json.loads(l)\n    except: c['bad']+=1;continue\n    c[(r.get('answered_by'),r.get('kind'),'surface' in r)]+=1\nprint(c)\nE\ncat answer_gate.sh; cat answer_lp11.py; cat ~/workspace/gate-answer-leg/state/answer.json; sed -n 480,500p ~/workspace/gate-router/gate_answer_leg.py; ls ~/workspace/gate-router/tests | head -30; diff -rq ~/workspace/gate-router ~/ahpd-spike/work/merge-lane-gel 2>/dev/null | head -3; cat ~/workspace/gate-router/INSTALLED-FROM.txt\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/222ee8b3-ca6a-4dae-9273-52af90bc1a41 --gate toolu_01Ex7qvv8uvYE1w7KELW42ug (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01Ex7qvv8uvYE1w7KELW42ug",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/222ee8b3-ca6a-4dae-9273-52af90bc1a41"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/222ee8b3-ca6a-4dae-9273-52af90bc1a41 --gate toolu_01Ex7qvv8uvYE1w7KELW42ug"
+    }
+  ]
+}
