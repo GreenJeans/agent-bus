@@ -1,0 +1,64 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b gate toolu_01EKGA3z4ghN9UKitvVrorT3 (tool-confirmation) turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. opened 2026-12-17T21:45:54.450Z (1s ago). why uncovered: command substitution. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/repo/traceview && cat > /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/scratch/edit_owed.py <<'EOF'
+import sys
+p = sys.argv[1]
+s = open(p).read()
+old_a = '''    ref = x_at or now
+    for o_ in owed:
+        s0 = _ts(o_["since"])
+        o_["age_secs"] = _secs(s0, ref) if s0 and ref else None
+    bud_ev = (of("rooms", "room-budget/0") or [None])[-1]
+'''
+new_a = '''    bud_ev = (of("rooms", "room-budget/0") or [None])[-1]
+    # Spec-less room that declared a count at instantiate (FTV26-FIELDS / room-tripwire): the budget's `turns`
+    # beyond the non-opening dispatched rows are owed, named declared-turn-<n> as the tripwire names them.
+    bturns = ((bud_ev or {}).get("payload") or {}).get("turns")
+    if not spec and isinstance(bturns, int) and not isinstance(bturns, bool):
+        later = sum(1 for t in rows if t["round"] != "opening" and t["dispatched_at"])
+        for i in range(later, bturns):
+            owed.append({"turn_id": "declared-turn-%d" % (i + 1), "seat": None,
+                         "why": "declared-not-dispatched (budget.turns %d)" % bturns, "since": room["convened_at"]})
+    ref = x_at or now
+    for o_ in owed:
+        s0 = _ts(o_["since"])
+        o_["age_secs"] = _secs(s0, ref) if s0 and ref else None
+'''
+assert old_a in s; s = s.replace(old_a, new_a)
+old_b = '''        lastev = trip[-1]
+        tw = {"events": len(trip), "state": "STALLED (episode open)" if lastev["kind"] == "fired" else "armed",
+              "last": {"kind": lastev["kind"], "at": lastev.get("at")}}
+'''
+new_b = '''        lastev = trip[-1]
+        lp = lastev.get("payload") or {}
+        d = lp.get("detail") if isinstance(lp.get("detail"), dict) else {}
+        tw = {"events": len(trip), "fired": sum(1 for a in trip if a["kind"] == "fired"),
+              "state": "STALLED (episode open)" if lastev["kind"] == "fired" else "armed (last episode re-armed)",
+              "last": {"kind": lastev["kind"], "at": lastev.get("at"), "idle_s": lp.get("idle_s"),
+                       "last_motion_at": lp.get("last_motion_at"), "threshold_s": lp.get("threshold_s"),
+                       "owed": [o.get("turn_id") for o in (lp.get("owed") or []) if isinstance(o, dict)],
+                       "budget_deadline": d.get("budget_deadline"), "past_deadline": d.get("past_deadline"),
+                       "motion_at": d.get("motion_at")}}
+'''
+assert old_b in s; s = s.replace(old_b, new_b)
+old_c = '''    out.append("  tripwire: %s%s" % (ow["tripwire"]["state"], (" · last %s %s" % (
+        ow["tripwire"]["last"]["kind"], _hms(ow["tripwire"]["last"]["at"]))) if ow["tripwire"].get("last") else ""))
+'''
+new_c = '''    tw = ow["tripwire"]
+    if tw.get("last"):
+        la = tw["last"]
+        if la["kind"] == "fired":
+            tail = " · fired %s after %s with no motion (last motion %s; threshold %ss) · owed %s · budget deadline %s · past deadline %s" % (
+                _hms(la["at"]), fmt_dur(la["idle_s"]), _hms(la["last_motion_at"]), la["threshold_s"],
+                ", ".join(la["owed"]) or "none", la["budget_deadline"] or NR,
+                NR if la["past_deadline"] is None else ("YES" if la["past_deadline"] else "no"))
+        else:
+            tail = " · %s %s (motion at %s)" % (la["kind"], _hms(la["at"]), _hms(la["motion_at"]))
+        out.append("  tripwire: %s · %d events, %d fired%s" % (tw["state"], tw["events"], tw["fired"], tail))
+    else:
+        out.append("  tripwire: %s" % tw["state"])
+'''
+assert old_c in s; s = s.replace(old_c, new_c)
+open(p, "w").write(s)
+EOF
+/usr/bin/python3 -I /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/scratch/edit_owed.py sitting.py && cd .. && /usr/bin/python3 -m unittest discover -s traceview/tests 2>&1 | tail -3 && /usr/bin/python3 -m traceview.cli sitting --records /Users/tylermorita/ahpd-spike/work/convene-records/room-20261216-w0290-02 | diff - ../evidence/w0290-02-render.txt && echo RENDER-UNCHANGED
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01EKGA3z4ghN9UKitvVrorT3 (keyed ticket)
