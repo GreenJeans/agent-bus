@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-515170bc1848",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+    "turnId": "98d42f8f-23fb-4a91-bd0d-daa2a595d981",
+    "gateId": "toolu_0151GaxKmJXY9HfvDmUbnXnt",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "{\n  \"description\": \"full test suite completion\",\n  \"timeout_ms\": 900000,\n  \"command\": \"until grep -q \\\"^\u2139 fail\\\" /tmp/cu-full.log 2>/dev/null; do sleep 3; done; grep \\\"^\u2139 \\\\(tests\\\\|pass\\\\|fail\\\\|skipped\\\\)\\\" /tmp/cu-full.log; grep \\\"^\u2716\\\" /tmp/cu-full.log | head -20\"\n}",
+  "escalated_at": "2026-12-17T19:04:56.266Z",
+  "due": "2026-12-17T19:04:56.266Z",
+  "fired_at": "2026-12-17T19:04:56.485Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_0151GaxKmJXY9HfvDmUbnXnt (tool-confirmation) on ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 turn 98d42f8f-23fb-4a91-bd0d-daa2a595d981. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-515170bc1848 --by <hand>. command: {\n  \"description\": \"full test suite completion\",\n  \"timeout_ms\": 900000,\n  \"command\": \"until grep -q \\\"^\u2139 fail\\\" /tmp/cu-full.log 2>/dev/null; do sleep 3; done; grep \\\"^\u2139 \\\\(tests\\\\|pass\\\\|fail\\\\|skip",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
