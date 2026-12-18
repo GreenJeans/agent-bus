@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-d4d81f144746",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01EZjoFUQwgdPaQzpw98cMJ5",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "36c98097-6768-4388-abf8-6fca3028e2cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: rec",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/tv31-controls/agent-mesh/traceview && python3 - <<'EOF'\np='skin.py'; s=open(p).read()\nold='''    rec = acts[0]\n    status = (rec.get(\"result\") or {}).get(\"status\") if isinstance(rec.get(\"result\"), dict) else None\n    if status in RESOLVED_STATUSES or (status is None and isinstance(rec.get(\"result\"), str)\n                                       and rec[\"result\"].startswith(\"answered\")):\n        return \"answered\", rec\n    if status in FAILED_STATUSES or (status is None and isinstance(rec.get(\"result\"), str)\n                                     and rec[\"result\"].startswith((\"refused\", \"failed\"))):\n        return \"failed\", rec\n    if status == \"unknown\":'''\nnew='''    rec = acts[0]\n    status = result_status(rec)\n    if status in RESOLVED_STATUSES:\n        return \"answered\", rec\n    if status in FAILED_STATUSES:\n        return \"failed\", rec\n    if status == \"unknown\":'''\nassert old in s; s=s.replace(old,new)\nold='''def result_words(rec):'''\nnew='''def result_status(rec):\n    \"\"\"An action record's outcome status: the executor's ``result.status``; for a record whose\n    result is plain text (older logs), the leading word of the sentence; else None.\"\"\"\n    res = rec.get(\"result\")\n    if isinstance(res, dict):\n        return res.get(\"status\")\n    if isinstance(res, str) and res.strip():\n        return res.split()[0].rstrip(\":\").lower()\n    return None\n\n\ndef result_words(rec):'''\nassert old in s; s=s.replace(old,new,1)\ns=s.replace('''        if (a.get(\"result\") or {}).get(\"status\") != \"answered\" or not 0 <= (now - at).total_seconds() <= RECENT_S:''','''        if result_status(a) != \"answered\" or not 0 <= (now - at).total_seconds() <= RECENT_S:''')\n# slot R: rc/res handled; record may have string result\nopen(p,'w').write(s)\nEOF\ncd .. && export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=. python3 -m unittest discover -s traceview/tests 2>&1 | grep -E \"^(FAIL|ERROR|Ran|OK|FAILED)\"",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/tv31-controls/agent-mesh/traceview && python3 - <<'EOF'\np='skin.py'; s=open(p).read()\nold='''    rec = acts[0]\n    status = (rec.get(\"result\") or {}).get(\"status\") if isinstance(rec.get(\"result\"), dict) else None\n    if status in RESOLVED_STATUSES or (status is None and isinstance(rec.get(\"result\"), str)\n                                       and rec[\"result\"].startswith(\"answered\")):\n        return \"answered\", rec\n    if status in FAILED_STATUSES or (status is None and isinstance(rec.get(\"result\"), str)\n                                     and rec[\"result\"].startswith((\"refused\", \"failed\"))):\n        return \"failed\", rec\n    if status == \"unknown\":'''\nnew='''    rec = acts[0]\n    status = result_status(rec)\n    if status in RESOLVED_STATUSES:\n        return \"answered\", rec\n    if status in FAILED_STATUSES:\n        return \"failed\", rec\n    if status == \"unknown\":'''\nassert old in s; s=s.replace(old,new)\nold='''def result_words(rec):'''\nnew='''def result_status(rec):\n    \"\"\"An action record's outcome status: the executor's ``result.status``; for a record whose\n    result is plain text (older logs), the leading word of the sentence; else None.\"\"\"\n    res = rec.get(\"result\")\n    if isinstance(res, dict):\n        return res.get(\"status\")\n    if isinstance(res, str) and res.strip():\n        return res.split()[0].rstrip(\":\").lower()\n    return None\n\n\ndef result_words(rec):'''\nassert old in s; s=s.replace(old,new,1)\ns=s.replace('''        if (a.get(\"result\") or {}).get(\"status\") != \"answered\" or not 0 <= (now - at).total_seconds() <= RECENT_S:''','''        if result_status(a) != \"answered\" or not 0 <= (now - at).total_seconds() <= RECENT_S:''')\n# slot R: rc/res handled; record may have string result\nopen(p,'w').write(s)\nEOF\ncd .. && export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=. python3 -m unittest discover -s traceview/tests 2>&1 | grep -E \"^(FAIL|ERROR|Ran|OK|FAILED)\"",
+  "escalated_at": "2026-12-17T20:24:03.661Z",
+  "due": "2026-12-17T20:24:05.836Z",
+  "fired_at": "2026-12-17T20:24:05.838Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_01EZjoFUQwgdPaQzpw98cMJ5 (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T20:24:03.661Z (2s ago). why uncovered: command not in envelope: rec. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/tv31-controls/agent-mesh/traceview && python3 - <<'EOF'\np='skin.py'; s=open(p).read()\nold='''    rec = acts[0]\n    status = (rec.get(\"result\") or {}).get(\"status\") if isinstance(rec.get(\"result\"), dict) else None\n    if status in RESOLVED_STATUSES or (status is None and isinstance(rec.get(\"result\"), str)\n                                       and rec[\"result\"].startswith(\"answered\")):\n        return \"answered\", rec\n    if status in FAILED_STATUSES or (status is None and isinstance(rec.get(\"result\"), str)\n                                     and rec[\"result\"].startswith((\"refused\", \"failed\"))):\n        return \"failed\", rec\n    if status == \"unknown\":'''\nnew='''    rec = acts[0]\n    status = result_status(rec)\n    if status in RESOLVED_STATUSES:\n        return \"answered\", rec\n    if status in FAILED_STATUSES:\n        return \"failed\", rec\n    if status == \"unknown\":'''\nassert old in s; s=s.replace(old,new)\nold='''def result_words(rec):'''\nnew='''def result_status(rec):\n    \"\"\"An action record's outcome status: the executor's ``result.status``; for a record whose\n    result is plain text (older logs), the leading word of the sentence; else None.\"\"\"\n    res = rec.get(\"result\")\n    if isinstance(res, dict):\n        return res.get(\"status\")\n    if isinstance(res, str) and res.strip():\n        return res.split()[0].rstrip(\":\").lower()\n    return None\n\n\ndef result_words(rec):'''\nassert old in s; s=s.replace(old,new,1)\ns=s.replace('''        if (a.get(\"result\") or {}).get(\"status\") != \"answered\" or not 0 <= (now - at).total_seconds() <= RECENT_S:''','''        if result_status(a) != \"answered\" or not 0 <= (now - at).total_seconds() <= RECENT_S:''')\n# slot R: rc/res handled; record may have string result\nopen(p,'w').write(s)\nEOF\ncd .. && export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=. python3 -m unittest discover -s traceview/tests 2>&1 | grep -E \"^(FAIL|ERROR|Ran|OK|FAILED)\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01EZjoFUQwgdPaQzpw98cMJ5 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01EZjoFUQwgdPaQzpw98cMJ5",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01EZjoFUQwgdPaQzpw98cMJ5"
+    }
+  ]
+}
