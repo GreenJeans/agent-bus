@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-13c9ee7e0876",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+    "turnId": "36c98097-6768-4388-abf8-6fca3028e2cd",
+    "gateId": "toolu_01SenWEizxuJSx5RMBBURjNK",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='gateclass.py'\ns=open(p).read()\n\nold='''# The fleet's standing classes (decision #387). No other value is ever a class.\nSTANDING_CLASSES = (RECON, BRIEF_STEPS, PROBES, SUBSTITUTION, PARENT_PATHS, BOOKKEEPING, READ_GIT)\n'''\nnew='''# The fleet's standing classes (decision #387).\nSTANDING_CLASSES = (RECON, BRIEF_STEPS, PROBES, SUBSTITUTION, PARENT_PATHS, BOOKKEEPING, READ_GIT)\n# Decision #417 (Tyler, 2026-12-17 07:51 PT) widens ruling #392 tier B: a\n# tool-confirmation gate is p",
+  "escalated_at": "2026-12-17T17:20:24.708Z",
+  "due": "2026-12-17T17:20:24.708Z",
+  "fired_at": "2026-12-17T17:20:24.984Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01SenWEizxuJSx5RMBBURjNK (tool-confirmation) on ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 turn 36c98097-6768-4388-abf8-6fca3028e2cd. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-13c9ee7e0876 --by <hand>. command: python3 - <<'EOF'\np='gateclass.py'\ns=open(p).read()\n\nold='''# The fleet's standing classes (decision #387). No other value is ever a class.\nSTANDING_CLASSES = (RECON, BRIEF_STEPS, PROBES, SUBSTITUTION",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
