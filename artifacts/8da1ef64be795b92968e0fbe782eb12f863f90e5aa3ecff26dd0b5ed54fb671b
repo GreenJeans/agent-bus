@@ -1,0 +1,15 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01F1xSWzF549Eyap7VYNxfij (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T19:13:11.780Z (1s ago). why uncovered: path outside workdir: /Users/tylermorita/repos/cb-seats-live-convenings. exact gate text:
+cd /Users/tylermorita/repos/cb-seats-live-convenings && git add coordinator-board.py tests/test_seats_live_convenings.py tests/test_contracts_v01.py && git commit -q -F - <<'EOF'
+Seats as-of: a failed collector read is undated, not fresh (#395, F-SEATS-WIDGET-LIVE-RENDER)
+
+Checkpoint 3 of SEATS-395 (found in acceptance exercise (c)). asof_seats
+dated the cache's read_at even when that read FAILED (ok=false), so the
+registry's STALE self-flag stayed quiet beside the BLIND line. A BLIND
+cache now reports no datable source; only a good read dates the widget.
+Function-state qualifier reworded: "convening activity BLIND/STALE —
+unknown, not 'not convened'".
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+EOF
+git log --oneline -1
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01F1xSWzF549Eyap7VYNxfij (keyed ticket)
