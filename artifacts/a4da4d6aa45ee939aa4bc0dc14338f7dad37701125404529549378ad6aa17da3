@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-d3bb7620a1b2",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/bce8710b-7efa-4a94-a17e-1539f33e034e",
+    "turnId": "2ddbb5b3-3001-4045-988d-66461bafb0c3",
+    "gateId": "toolu_01Va8ev77GjKTtBfLumwguju",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/merge-d0221-main/repo/mcp-servers/agent-mesh && export PATH=/opt/homebrew/bin:$PATH COPYFILE_DISABLE=1\nnpx tsc -b 2>&1 | tail -5; echo tsc=$?\nnode --test --test-concurrency=1 tests/mcp-loadout.test.mjs tests/seat-host*.test.mjs tests/room-advance-keyed*.test.mjs tests/room-instantiator*.test.mjs tests/seat-confine*.test.mjs tests/home-root-guard*.test.mjs 2>&1 | grep -E '^# (tests|pass|fail|cancelled|skipped)'",
+  "escalated_at": "2026-12-18T05:30:38.746Z",
+  "due": "2026-12-18T05:30:38.746Z",
+  "fired_at": "2026-12-18T05:30:38.992Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Va8ev77GjKTtBfLumwguju (tool-confirmation) on ahp-session:/bce8710b-7efa-4a94-a17e-1539f33e034e turn 2ddbb5b3-3001-4045-988d-66461bafb0c3. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-d3bb7620a1b2 --by <hand>. command: cd ~/ahpd-spike/work/merge-d0221-main/repo/mcp-servers/agent-mesh && export PATH=/opt/homebrew/bin:$PATH COPYFILE_DISABLE=1\nnpx tsc -b 2>&1 | tail -5; echo tsc=$?\nnode --test --test-concurrency=1 test",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
