@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-db7c52f7b14b",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b",
+    "gateId": "toolu_01EpScMRqZYRJW6Y4Hh6g2wW",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router/tests && python3 -W ignore -m unittest discover -p \"test_*.py\" 2>&1 | tail -6; ls /usr/bin/python3 && /usr/bin/python3 --version && /usr/bin/python3 -W ignore -m unittest discover -p \"test_*.py\" 2>&1 | tail -5; cd ../../.. && git -C agent-mesh status --short; ls agent-mesh/tests/gate-router.test.mjs && head -20 agent-mesh/tests/gate-router.test.mjs",
+  "escalated_at": "2026-12-17T21:05:51.753Z",
+  "due": "2026-12-17T21:10:51.753Z",
+  "fired_at": "2026-12-17T21:10:51.754Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01EpScMRqZYRJW6Y4Hh6g2wW (tool-confirmation) on ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-db7c52f7b14b --by <hand>. command: cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router/tests && python3 -W ignore -m unittest discover -p \"test_*.py\" 2>&1 | tail -6; ls /usr/bin/python3 && /usr/bin/python3 --version && /usr/bin/p",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
