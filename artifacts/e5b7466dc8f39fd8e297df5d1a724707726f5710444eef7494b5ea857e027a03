@@ -1,0 +1,17 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 gate toolu_01STwu4QKJSi79Zd1tT9Z5pL (tool-confirmation) turn 66546774-3447-444a-a2e1-4e7b93ae43ce. opened 2026-12-17T17:52:59.344Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh && python3 - <<'EOF'
+import re
+p='traceview/config.example.json'
+s=open(p).read()
+s=s.replace(''' "sources": {
+  "seats": {''',''' "sources": {
+  "stood_down": {
+   "enabled": false,
+   "path": "/path/to/stood-down-sessions.json",
+   "_note": "F-TV-27: the census's stood-down registry (stood-down-sessions/1), READ in place each pass, never copied. A session listed here renders its gates as history (CLOSED, basis stood-down), never WAITING-GATE. Absent source = no disposition check."
+  },
+  "seats": {''',1)
+open(p,'w').write(s)
+EOF
+python3 -c "import json;json.load(open('traceview/config.example.json'))"; grep -n "^## \|^### " traceview/README.md | head -30
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 --gate toolu_01STwu4QKJSi79Zd1tT9Z5pL (keyed ticket)
