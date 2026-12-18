@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-62de266dfd68",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_011WzZGfxjbQLMq8gLwHYCex",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bc4553b2-4d31-41bf-a989-b0d5a38265ef"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: gh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\np='src/room-cli.ts'\ns=open(p).read()\ns=s.replace(\"'--registry-doc', '--wake-profile'\",\"'--registry-doc', '--alias-table', '--wake-profile'\",1)\ns=s.replace(\"[--registry-doc <descriptor scheme .md>]\",\"[--registry-doc <descriptor scheme .md>] [--alias-table <alias-table.json>]\",1)\ns=s.replace(\"const USAGE =\",\"\"\"/** A refusal as printed: every string field passes through the same redaction as the rest of the CLI's output. */\nconst redactRefusal = (r: RenderedRefusal): RenderedRefusal => ({ ...r, where: redact(r.where), value: redact(r.value), allowed: r.allowed.map((a) => redact(a)), rule: redact(r.rule), fix: redact(r.fix), ...(r.nearest ? { nearest: redact(r.nearest) } : {}), text: redact(r.text) });\n\nconst USAGE =\"\"\",1)\nopen(p,'w').write(s)\nEOF\ngrep -n \"^import\" src/room-cli.ts | head -20",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\np='src/room-cli.ts'\ns=open(p).read()\ns=s.replace(\"'--registry-doc', '--wake-profile'\",\"'--registry-doc', '--alias-table', '--wake-profile'\",1)\ns=s.replace(\"[--registry-doc <descriptor scheme .md>]\",\"[--registry-doc <descriptor scheme .md>] [--alias-table <alias-table.json>]\",1)\ns=s.replace(\"const USAGE =\",\"\"\"/** A refusal as printed: every string field passes through the same redaction as the rest of the CLI's output. */\nconst redactRefusal = (r: RenderedRefusal): RenderedRefusal => ({ ...r, where: redact(r.where), value: redact(r.value), allowed: r.allowed.map((a) => redact(a)), rule: redact(r.rule), fix: redact(r.fix), ...(r.nearest ? { nearest: redact(r.nearest) } : {}), text: redact(r.text) });\n\nconst USAGE =\"\"\",1)\nopen(p,'w').write(s)\nEOF\ngrep -n \"^import\" src/room-cli.ts | head -20",
+  "escalated_at": "2026-12-17T18:03:03.157Z",
+  "due": "2026-12-17T18:03:04.843Z",
+  "fired_at": "2026-12-17T18:03:05.604Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 gate toolu_011WzZGfxjbQLMq8gLwHYCex (tool-confirmation) turn bc4553b2-4d31-41bf-a989-b0d5a38265ef. opened 2026-12-17T18:03:03.157Z (2s ago). why uncovered: forbidden: gh. exact gate text:\npython3 - <<'EOF'\np='src/room-cli.ts'\ns=open(p).read()\ns=s.replace(\"'--registry-doc', '--wake-profile'\",\"'--registry-doc', '--alias-table', '--wake-profile'\",1)\ns=s.replace(\"[--registry-doc <descriptor scheme .md>]\",\"[--registry-doc <descriptor scheme .md>] [--alias-table <alias-table.json>]\",1)\ns=s.replace(\"const USAGE =\",\"\"\"/** A refusal as printed: every string field passes through the same redaction as the rest of the CLI's output. */\nconst redactRefusal = (r: RenderedRefusal): RenderedRefusal => ({ ...r, where: redact(r.where), value: redact(r.value), allowed: r.allowed.map((a) => redact(a)), rule: redact(r.rule), fix: redact(r.fix), ...(r.nearest ? { nearest: redact(r.nearest) } : {}), text: redact(r.text) });\n\nconst USAGE =\"\"\",1)\nopen(p,'w').write(s)\nEOF\ngrep -n \"^import\" src/room-cli.ts | head -20\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 --gate toolu_011WzZGfxjbQLMq8gLwHYCex (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
