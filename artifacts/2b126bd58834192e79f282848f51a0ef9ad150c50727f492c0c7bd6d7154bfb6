@@ -1,0 +1,36 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_01QJXpMdhgExkwK6LDZRqd9F (tool-confirmation) on ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af turn 8f364ee0-2a82-48de-ae4f-7570309ac2c0. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-3663cfb2c7ad --by <hand>. command: date -u +%FT%TZ; cat evidence/live/tail.log; wc -l evidence/live/recv/feed.jsonl; tail -1 ~/ahpd-spike/work/seat-host-spike/seat-data/trace/reed-keel.jsonl | cut -c1-100; ps aux | grep -c \"[p]ilot/tai",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gx-3663cfb2c7ad",
+  "effect": "card",
+  "exception_type": "gate",
+  "escalated_at": "2026-12-17T21:12:33.544Z",
+  "due": "2026-12-17T21:42:33.544Z",
+  "fired_at": "2026-12-17T21:42:33.545Z",
+  "ack": null,
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af",
+    "turnId": "8f364ee0-2a82-48de-ae4f-7570309ac2c0",
+    "gateId": "toolu_01QJXpMdhgExkwK6LDZRqd9F",
+    "kind": "tool-confirmation"
+  },
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-3663cfb2c7ad --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af"
+    }
+  ]
+}
