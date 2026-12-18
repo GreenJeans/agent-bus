@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01FbWD5n1vURynGFZo9acCdU (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T19:47:03.041Z (2s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='gate_classes.py'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert a in s,a[:70]\n    s=s.replace(a,b,1)\n# do/then/else body vetting\nrep('''        t0 = toks[0]\n        base0 = os.path.basename(t0)\n        if t0 == \"cd\":\n            if len(toks) > 1:\n                cwd = ctx.norm(toks[1], cwd)\n                if not ctx.write_ok(cwd):\n                    return False, \"\"\n            continue''','''        # a loop/branch keyword fronting a command (`do cat x`) must not hide the command from vetting\n        while toks and toks[0] in (\"do\", \"then\", \"else\") and len(toks) > 1:\n            toks = toks[1:]\n            seg = \" \".join(toks)\n        t0 = toks[0]\n        base0 = os.path.basename(t0)\n        if t0 == \"cd\":\n            if len(toks) > 1:\n                cwd = ctx.norm(toks[1], cwd)\n                if not ctx.write_ok(cwd):\n                    return False, \"\"\n            continue''')\n# bare interpreter in confined\nrep('''            if \"/\" in t0 and ctx.zone(ctx.norm(t0, cwd)) == \"outside\":\n                return False, \"\"''','''            if \"/\" in t0 and ctx.zone(ctx.norm(t0, cwd)) == \"outside\":\n                return False, \"\"\n            if base0 in (\"python3\", \"python\", \"node\", \"ruby\", \"perl\") and len(toks) < 2:\n                return False, \"\"  # a bare interpreter reads stdin: not a vetted program''')\n# fleet_read: no spans\nrep('''    cmd = re.sub(r\"\\\\$\\\\(\\\\([^()]*\\\\)\\\\)\", \"0\", cmd)\n    if \"<<\" in cmd:\n        return False, \"\"''','''    cmd = re.sub(r\"\\\\$\\\\(\\\\([^()]*\\\\)\\\\)\", \"0\", cmd)\n    if \"<<\" in cmd or _spans(cmd) != []:\n        return False, \"\"  # no heredoc, no substitution / process substitution / group in a pure-read class''')\n# bare / in envelope\nrep('''        for m in _PATH_TOKEN.finditer(seg):\n            tok = m.group(1)''','''        if re.search(r\"(?:^|\\\\s)/(?=\\\\s|$)\", seg):\n            return False, \"path outside workdir: /\", cwd\n        for m in _PATH_TOKEN.finditer(seg):\n            tok = m.group(1)''')\nopen(p,'w').write(s)\np='tests/test_gate_classes.py'\nt=open(p).read()\nt=t.replace('''        self.assertFalse(cl(\"/usr/bin/python3 -c 'import os'\", W).ok)''','''        self.assertFalse(cl(\"/usr/bin/python3 -c 'import subprocess'\", W).ok)''')\nt=t.replace('\"git checkout main\", ','')\nopen(p,'w').write(t)\nE\ncd tests && python3 -m unittest test_gate_classes 2>&1 | grep -v \"^  File\\|^    \" | head -40\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01FbWD5n1vURynGFZo9acCdU (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-99faa882da78",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T19:47:03.041Z",
+  "due": "2026-12-17T19:47:05.392Z",
+  "fired_at": "2026-12-17T19:47:05.395Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01FbWD5n1vURynGFZo9acCdU",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b"
+  },
+  "question": "Answer this uncovered gate? toolu_01FbWD5n1vURynGFZo9acCdU",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01FbWD5n1vURynGFZo9acCdU"
+    }
+  ]
+}
