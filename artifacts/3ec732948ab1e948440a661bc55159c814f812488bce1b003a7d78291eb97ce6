@@ -1,0 +1,36 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_01AdrSfULxKak7zfGmJ4c4Mk (tool-confirmation) on ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 turn cbd38a1d-442c-4fb5-a3b8-835fd141af03. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-ad8491b5101e --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH COPYFILE_DISABLE=1; grep -ln \"seat-host\\|room-advance\\|room-cli\" tests/remote-*.mjs | head -3; ls tests/remote-*.test.mjs | grep -v remote-e2e > /tmp/q4e-remote.txt",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gx-ad8491b5101e",
+  "effect": "card",
+  "exception_type": "gate",
+  "escalated_at": "2026-12-17T19:02:50.452Z",
+  "due": "2026-12-17T19:32:50.452Z",
+  "fired_at": "2026-12-17T19:32:50.453Z",
+  "ack": null,
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+    "turnId": "cbd38a1d-442c-4fb5-a3b8-835fd141af03",
+    "gateId": "toolu_01AdrSfULxKak7zfGmJ4c4Mk",
+    "kind": "tool-confirmation"
+  },
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-ad8491b5101e --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0"
+    }
+  ]
+}
