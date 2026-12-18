@@ -1,0 +1,44 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01RqNEeBuZSWPZrVUPCVci7Z (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T19:04:27.201Z (2s ago). why uncovered: forbidden: kill. exact gate text:
+cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'
+p='gate_classes.py'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert a in s,a[:70]
+    s=s.replace(a,b,1)
+
+# 1. timeout text strip
+rep('''def _unwrap_timeout(toks):''','''_TIMEOUT_TEXT = re.compile(
+    r"(^|[;&|(\\n]\\s*)g?timeout\\s+(?:-[-\\w]+(?:=\\S+)?\\s+(?:(?:KILL|TERM|HUP|INT|QUIT|\\d+[smhd]?)\\s+)?)*"
+    r"\\d+(?:\\.\\d+)?[smhd]?\\s+(?=\\S)")
+
+
+def strip_timeout_text(cmd):
+    """Remove `timeout [flags] DURATION` wrappers at segment heads so every tier vets the wrapped command (the wrapper
+    head was not in any class, and a signal name like `-s KILL` tripped the kill screen). Returns (cmd, stripped)."""
+    new, n = _TIMEOUT_TEXT.subn(lambda m: m.group(1), cmd)
+    return new, n > 0
+
+
+def _unwrap_timeout(toks):''')
+rep('''    cmd = tool_input
+    root = root_sweep(cmd, ctx)''','''    cmd = tool_input
+    cmd, tw = strip_timeout_text(cmd)
+    if tw:
+        ctx.tag("timeout-wrapper")
+    root = root_sweep(cmd, ctx)''')
+# envelope bucket: strip pinned
+rep('''    if not isinstance(cmd, str):
+        return "write"
+    for seg in segments(cmd):
+        toks = _env_strip(seg.strip().split())
+        t2 = _unwrap_timeout(toks)''','''    if not isinstance(cmd, str):
+        return "write"
+    cmd = _strip_pinned_ssh(cmd)[0]
+    for seg in segments(cmd):
+        toks = _env_strip(seg.strip().split())
+        t2 = _unwrap_timeout(toks)''')
+open(p,'w').write(s)
+E
+grep -n "class _Env" gate_classes.py
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01RqNEeBuZSWPZrVUPCVci7Z (keyed ticket)
