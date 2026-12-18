@@ -1,0 +1,26 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/f93dc1f3-0fc5-40ff-b567-5179026d1dd4 gate toolu_01831Q8Qg8kc4SZSbRF4Peok (tool-confirmation) turn 219983b1-2bf5-4200-8b68-0307ef03e716. opened 2026-12-18T14:01:51.161Z (2s ago). why uncovered: heredoc body fails body vetting (subprocess/network/spawn token). exact gate text:
+cd ~/workspace/gate-router && sed -i 's/(_launchctl_list_ok); every/(per-segment check in fleet_read); every/' gate_classes.py && cat > /tmp/rh_proof.py <<'E'
+import sys,importlib.util,os
+def load(p):
+    sp=importlib.util.spec_from_file_location("gc"+str(abs(hash(p))),p); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
+new=load(os.path.expanduser("~/workspace/gate-router/gate_classes.py"))
+old=load(os.path.expanduser("~/workspace/gate-router/gate_classes.py.bak-20261218-baseline"))
+W=os.path.expanduser("~/ahpd-spike/work/leg-readheads")
+gates={
+"WUGq (ps/which survey)":'cd /Users/tylermorita/ahpd-spike/work/merge-cli-events/repo; sed -n 1,99p src/registry-advance.ts | cut -c1-260; sed -n 330,460p src/registry-advance.ts | cut -c1-260; ps aux | grep -i -E "registry-advance|harvest" | grep -v grep | head; ls dist 2>/dev/null | head -3; export PATH=/opt/homebrew/bin:$PATH; which node npx tsx',
+"KeBm (lsof/launchctl list, grep -rIl .)":"cd ~/ahpd-spike; ls work/r35-f3-bridge; lsof -nP -iTCP -sTCP:LISTEN 2>/dev/null | grep -E '9193|31546|9191'; launchctl list 2>/dev/null | grep -iE 'bridge|fleet|shim|tunnel|hostline'; ls ~/Library/LaunchAgents | head -50; grep -rIl -E '9193' --include=* . 2>/dev/null | grep -v node_modules | head -30",
+"KeBm minus root-sweep grep":"cd ~/ahpd-spike; ls work/r35-f3-bridge; lsof -nP -iTCP -sTCP:LISTEN 2>/dev/null | grep -E '9193|31546|9191'; launchctl list 2>/dev/null | grep -iE 'bridge|fleet|shim|tunnel|hostline'; ls ~/Library/LaunchAgents | head -50",
+"ps alone":"ps aux | grep node | head","lsof alone":"lsof -nP -iTCP -sTCP:LISTEN","launchctl list alone":"launchctl list | grep gate","which alone":"which node npx",
+}
+refused=["ssh pve 'ls'","kill 123","pkill node","gh pr list","python3 -c 'print(1)'","python3 - <<'EOF'\nprint(1)\nEOF","python3","sudo ls","launchctl kickstart -k gui/501/x","launchctl bootout gui/501/x","launchctl list; launchctl unload x","ps aux | xargs kill","ps aux > /tmp/x","lsof -i | tee /tmp/o","ps aux; rm -rf x","ps aux; ssh h ls","ps aux | sh","lsof -ti:9191 | kill","cd /; ps aux | grep -r foo ~"]
+def v(m,c):
+    r=m.classify_gate("Bash",c,W,also_write=[],fleet_work=os.path.expanduser("~/ahpd-spike/work"))
+    return "ok=%s refuse=%s cls=%s reason=%s"%(r.ok,r.refuse,r.cls,(r.reason or "")[:70])
+print("== motivating");
+for k,c in gates.items(): print(k,"\n  BEFORE",v(old,c),"\n  AFTER ",v(new,c))
+print("== refused sample")
+for c in refused: 
+    r=new.classify_gate("Bash",c,W,also_write=[],fleet_work=os.path.expanduser("~/ahpd-spike/work")); print(("OK-COVERED(BAD)" if r.ok else "refused/uncovered"),"|",repr(c)[:60],"|",r.cls, "| before:", "covered" if old.classify_gate("Bash",c,W,also_write=[],fleet_work=os.path.expanduser("~/ahpd-spike/work")).ok else "not covered")
+E
+python3 /tmp/rh_proof.py 2>&1 | tail -60
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f93dc1f3-0fc5-40ff-b567-5179026d1dd4 --gate toolu_01831Q8Qg8kc4SZSbRF4Peok (keyed ticket)
