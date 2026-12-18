@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 gate toolu_01VfJSgXX2yjChvwux5ty5R4 (tool-confirmation) turn bc4553b2-4d31-41bf-a989-b0d5a38265ef. opened 2026-12-17T17:19:15.424Z (1s ago). why uncovered: command not in envelope: function. exact gate text:\npython3 - <<'EOF'\np='src/room-descriptor.ts'\ns=open(p).read()\ns=s.replace(\"\"\"export function loadDescriptor(\"\"\",\"\"\"/** A refusal about the descriptor file itself (name, kind, shape), in the contract. */\nfunction fileError(where: string, axis: string, value: unknown, allowed: string, message: string, fix: string): DescriptorError {\n  const r = rendered(refusal({ where, axis, value, allowed, rule: 'descriptor/0 file format (descriptor scheme \u00a71)', fix }), message);\n  return new DescriptorError(r.text, [r]);\n}\n\nexport function loadDescriptor(\"\"\",1)\ns=s.replace(\"\"\"throw new DescriptorError(`descriptor file name ${path.basename(abs)} must be <key>.json, key [a-z0-9-]`);\"\"\",\"\"\"throw fileError(`descriptor ${abs}`, 'file-name', path.basename(abs), '<key>.json, key [a-z0-9-]', `descriptor file name ${path.basename(abs)} must be <key>.json, key [a-z0-9-]`, 'rename the file <key>.json with key characters [a-z0-9-]');\"\"\")\ns=s.replace(\"\"\"throw new DescriptorError(`descriptor ${abs} is unreadable: ${(e as Error).message}`);\"\"\",\"\"\"throw fileError(`descriptor ${abs}`, 'file', abs, 'a readable JSON file', `descriptor ${abs} is unreadable: ${(e as Error).message}`, 'give a readable descriptor/0 JSON file');\"\"\")\ns=s.replace(\"\"\"throw new DescriptorError(`descriptor ${abs}: kind is ${JSON.stringify(o?.kind)}, not \"descriptor/0\"`);\"\"\",\"\"\"throw fileError(`descriptor ${abs}`, 'kind', o?.kind, 'descriptor/0', `descriptor ${abs}: kind is ${JSON.stringify(o?.kind)}, not \"descriptor/0\"`, 'set \"kind\": \"descriptor/0\"');\"\"\")\ns=s.replace(\"\"\"throw new DescriptorError(`descriptor ${abs}: \"axes\" is not an object`);\"\"\",\"\"\"throw fileError(`descriptor ${abs}`, 'axes', o.axes, 'an object of axis -> value', `descriptor ${abs}: \"axes\" is not an object`, 'put the axis tuple under \"axes\" as an object');\"\"\")\ns=s.replace(\"\"\"throw new DescriptorError(`descriptor ${abs}: unknown top-level field(s) ${extra.join(', ')} (axes go under \"axes\")`);\"\"\",\"\"\"throw fileError(`descriptor ${abs}`, extra.join(','), extra.join(', '), 'kind, axes', `descriptor ${abs}: unknown top-level field(s) ${extra.join(', ')} (axes go under \"axes\")`, 'move the field under \"axes\" (as a registry axis) or remove it');\"\"\")\nopen(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH; npx tsc -b 2>&1 | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 --gate toolu_01VfJSgXX2yjChvwux5ty5R4 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-a6f9bcb54d22",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T17:19:15.424Z",
+  "due": "2026-12-17T17:19:16.799Z",
+  "fired_at": "2026-12-17T17:19:16.800Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01VfJSgXX2yjChvwux5ty5R4",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bc4553b2-4d31-41bf-a989-b0d5a38265ef"
+  },
+  "question": "Answer this uncovered gate? toolu_01VfJSgXX2yjChvwux5ty5R4",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 --gate toolu_01VfJSgXX2yjChvwux5ty5R4"
+    }
+  ]
+}
