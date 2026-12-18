@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-2f68375cd09c",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01SPNEAdKafYQEWpMhrAkPHY",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /tmp/seats395/render_seats.py",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "WT=/Users/tylermorita/repos/cb-seats-live-convenings; A=/tmp/seats395/acc; FX=$WT/tests/fixtures/convenings\nexport CONVENINGS_STATE=$A/convenings-state.json SEATS_KEEL_INVENTORY=$FX/KEEL-SEAT-INVENTORY-2026-12-16.md SEATS_FUNCTION_DEFS=$FX/function-defs HUB_DISPATCH_LEDGER=$FX/hub-ledger.json RELAY_STATUS=$A/relay.json\ncp $FX/snapshot-open.json $A/snapshot.json; python3 $WT/convenings-collector.py --fixture $A/snapshot.json >/dev/null\necho '### (c1) cache removed: rm $CONVENINGS_STATE'; rm $A/convenings-state.json\npython3 /tmp/seats395/render_seats.py $WT --watchers | grep -v \"^- \\(coordination\\|verification\\|librarian\\|sources\\|provenance\\)\" ; python3 /tmp/seats395/render_seats.py $WT | grep -E \"^- (coordination|verification-|librarian)\" | cut -c1-120\necho; echo '### (c2) cache backdated 40 min: read_at rewritten + mtime touched'\npython3 $WT/convenings-collector.py --fixture $A/snapshot.json >/dev/null\npython3 - $A/convenings-state.json <<'EOF'\nimport json,sys,datetime,os\np=sys.argv[1]; d=json.load(open(p))\nt=(datetime.datetime.now(datetime.timezone.utc)-datetime.timedelta(minutes=40)).strftime(\"%Y-%m-%dT%H:%M:%S.000Z\")\nd[\"read_status\"][\"read_at\"]=t; d[\"read_status\"][\"last_ok_at\"]=t; d[\"ran_at\"]=t\njson.dump(d,open(p,\"w\")); print(\"read_at ->\",t)\nEOF\ntouch -A -004000 $A/convenings-state.json; ls -lT $A/convenings-state.json\npython3 /tmp/seats395/render_seats.py $WT --watchers | grep -v \"^- \\(sources\\|provenance\\)\" | cut -c1-260\necho; echo '### (c3) collector read failed (unreachable route)'\nMAC_SSH=/nonexistent/mac-ssh.sh python3 $WT/convenings-collector.py; python3 /tmp/seats395/render_seats.py $WT | sed -n 1,3p | cut -c1-260",
+  "gate_text_truncated": false,
+  "command_shape": "WT=/Users/tylermorita/repos/cb-seats-live-convenings; A=/tmp/seats395/acc; FX=$WT/tests/fixtures/convenings\nexport CONVENINGS_STATE=$A/convenings-state.json SEATS_KEEL_INVENTORY=$FX/KEEL-SEAT-INVENTORY-2026-12-16.md SEATS_FUNCTION_DEFS=$FX/function-defs HUB_DISPATCH_LEDGER=$FX/hub-ledger.json RELAY_STATUS=$A/relay.json\ncp $FX/snapshot-open.json $A/snapshot.json; python3 $WT/convenings-collector.py --fixture $A/snapshot.json >/dev/null\necho '### (c1) cache removed: rm $CONVENINGS_STATE'; rm $A/convenings-state.json\npython3 /tmp/seats395/render_seats.py $WT --watchers | grep -v \"^- \\(coordination\\|verification\\|librarian\\|sources\\|provenance\\)\" ; python3 /tmp/seats395/render_seats.py $WT | grep -E \"^- (coordination|verification-|librarian)\" | cut -c1-120\necho; echo '### (c2) cache backdated 40 min: read_at rewritten + mtime touched'\npython3 $WT/convenings-collector.py --fixture $A/snapshot.json >/dev/null\npython3 - $A/convenings-state.json <<'EOF'\nimport json,sys,datetime,os\np=sys.argv[1]; d=json.load(open(p))\nt=(datetime.datetime.now(datetime.timezone.utc)-datetime.timedelta(minutes=40)).strftime(\"%Y-%m-%dT%H:%M:%S.000Z\")\nd[\"read_status\"][\"read_at\"]=t; d[\"read_status\"][\"last_ok_at\"]=t; d[\"ran_at\"]=t\njson.dump(d,open(p,\"w\")); print(\"read_at ->\",t)\nEOF\ntouch -A -004000 $A/convenings-state.json; ls -lT $A/convenings-state.json\npython3 /tmp/seats395/render_seats.py $WT --watchers | grep -v \"^- \\(sources\\|provenance\\)\" | cut -c1-260\necho; echo '### (c3) collector read failed (unreachable route)'\nMAC_SSH=/nonexistent/mac-ssh.sh python3 $WT/convenings-collector.py; python3 /tmp/seats395/render_seats.py $WT | sed -n 1,3p | cut -c1-260",
+  "escalated_at": "2026-12-17T19:03:17.902Z",
+  "due": "2026-12-17T19:03:20.902Z",
+  "fired_at": "2026-12-17T19:03:20.904Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01SPNEAdKafYQEWpMhrAkPHY (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T19:03:17.902Z (3s ago). why uncovered: path outside workdir: /tmp/seats395/render_seats.py. exact gate text:\nWT=/Users/tylermorita/repos/cb-seats-live-convenings; A=/tmp/seats395/acc; FX=$WT/tests/fixtures/convenings\nexport CONVENINGS_STATE=$A/convenings-state.json SEATS_KEEL_INVENTORY=$FX/KEEL-SEAT-INVENTORY-2026-12-16.md SEATS_FUNCTION_DEFS=$FX/function-defs HUB_DISPATCH_LEDGER=$FX/hub-ledger.json RELAY_STATUS=$A/relay.json\ncp $FX/snapshot-open.json $A/snapshot.json; python3 $WT/convenings-collector.py --fixture $A/snapshot.json >/dev/null\necho '### (c1) cache removed: rm $CONVENINGS_STATE'; rm $A/convenings-state.json\npython3 /tmp/seats395/render_seats.py $WT --watchers | grep -v \"^- \\(coordination\\|verification\\|librarian\\|sources\\|provenance\\)\" ; python3 /tmp/seats395/render_seats.py $WT | grep -E \"^- (coordination|verification-|librarian)\" | cut -c1-120\necho; echo '### (c2) cache backdated 40 min: read_at rewritten + mtime touched'\npython3 $WT/convenings-collector.py --fixture $A/snapshot.json >/dev/null\npython3 - $A/convenings-state.json <<'EOF'\nimport json,sys,datetime,os\np=sys.argv[1]; d=json.load(open(p))\nt=(datetime.datetime.now(datetime.timezone.utc)-datetime.timedelta(minutes=40)).strftime(\"%Y-%m-%dT%H:%M:%S.000Z\")\nd[\"read_status\"][\"read_at\"]=t; d[\"read_status\"][\"last_ok_at\"]=t; d[\"ran_at\"]=t\njson.dump(d,open(p,\"w\")); print(\"read_at ->\",t)\nEOF\ntouch -A -004000 $A/convenings-state.json; ls -lT $A/convenings-state.json\npython3 /tmp/seats395/render_seats.py $WT --watchers | grep -v \"^- \\(sources\\|provenance\\)\" | cut -c1-260\necho; echo '### (c3) collector read failed (unreachable route)'\nMAC_SSH=/nonexistent/mac-ssh.sh python3 $WT/convenings-collector.py; python3 /tmp/seats395/render_seats.py $WT | sed -n 1,3p | cut -c1-260\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01SPNEAdKafYQEWpMhrAkPHY (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
