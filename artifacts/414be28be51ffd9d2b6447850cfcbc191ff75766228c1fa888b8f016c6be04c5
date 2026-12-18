@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-d25762167a74",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Umcsft7dACcNg4mAm68o3D",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/workspace/builds",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && ls ~/workspace/builds | wc -l; python3 - <<'E'\nimport json,time,sys,signal\nsys.path.insert(0,'.')\nimport gate_classes as gc\nev=[json.loads(l) for l in open('/Users/tylermorita/workspace/gate-answer-leg/out/leg-events.jsonl')]\nunc=[e for e in ev if e['type']=='gate_uncovered' and e['opened_ts']<'2026-12-17T06:37:00Z']\nprint(len(unc))\nslow=[]\nclass TO(Exception):pass\ndef h(*a): raise TO()\nsignal.signal(signal.SIGALRM,h)\nfor i,e in enumerate(unc):\n    t=time.time()\n    signal.alarm(3)\n    try:\n        d=gc._tool_dict(e['gate_text']); \n        gc.classify_gate(gc.infer_tool(d) if d else None, d or e['gate_text'], '/Users/tylermorita/ahpd-spike/work/x')\n    except TO:\n        slow.append((i,len(e['gate_text']),e['gate_text'][:100]))\n    finally: signal.alarm(0)\n    if time.time()-t>0.3: print('slow',i,round(time.time()-t,2),len(e['gate_text']))\nprint(len(slow)); [print(s) for s in slow[:5]]\nE",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && ls ~/workspace/builds | wc -l; python3 - <<'E'\nimport json,time,sys,signal\nsys.path.insert(0,'.')\nimport gate_classes as gc\nev=[json.loads(l) for l in open('/Users/tylermorita/workspace/gate-answer-leg/out/leg-events.jsonl')]\nunc=[e for e in ev if e['type']=='gate_uncovered' and e['opened_ts']<'2026-12-17T06:37:00Z']\nprint(len(unc))\nslow=[]\nclass TO(Exception):pass\ndef h(*a): raise TO()\nsignal.signal(signal.SIGALRM,h)\nfor i,e in enumerate(unc):\n    t=time.time()\n    signal.alarm(3)\n    try:\n        d=gc._tool_dict(e['gate_text']); \n        gc.classify_gate(gc.infer_tool(d) if d else None, d or e['gate_text'], '/Users/tylermorita/ahpd-spike/work/x')\n    except TO:\n        slow.append((i,len(e['gate_text']),e['gate_text'][:100]))\n    finally: signal.alarm(0)\n    if time.time()-t>0.3: print('slow',i,round(time.time()-t,2),len(e['gate_text']))\nprint(len(slow)); [print(s) for s in slow[:5]]\nE",
+  "escalated_at": "2026-12-17T22:04:47.460Z",
+  "due": "2026-12-17T22:04:58.346Z",
+  "fired_at": "2026-12-17T22:04:58.350Z",
+  "age_s": 10,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01Umcsft7dACcNg4mAm68o3D (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T22:04:47.460Z (10s ago). why uncovered: path outside workdir: ~/workspace/builds. exact gate text:\ncd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && ls ~/workspace/builds | wc -l; python3 - <<'E'\nimport json,time,sys,signal\nsys.path.insert(0,'.')\nimport gate_classes as gc\nev=[json.loads(l) for l in open('/Users/tylermorita/workspace/gate-answer-leg/out/leg-events.jsonl')]\nunc=[e for e in ev if e['type']=='gate_uncovered' and e['opened_ts']<'2026-12-17T06:37:00Z']\nprint(len(unc))\nslow=[]\nclass TO(Exception):pass\ndef h(*a): raise TO()\nsignal.signal(signal.SIGALRM,h)\nfor i,e in enumerate(unc):\n    t=time.time()\n    signal.alarm(3)\n    try:\n        d=gc._tool_dict(e['gate_text']); \n        gc.classify_gate(gc.infer_tool(d) if d else None, d or e['gate_text'], '/Users/tylermorita/ahpd-spike/work/x')\n    except TO:\n        slow.append((i,len(e['gate_text']),e['gate_text'][:100]))\n    finally: signal.alarm(0)\n    if time.time()-t>0.3: print('slow',i,round(time.time()-t,2),len(e['gate_text']))\nprint(len(slow)); [print(s) for s in slow[:5]]\nE\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01Umcsft7dACcNg4mAm68o3D (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01Umcsft7dACcNg4mAm68o3D",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01Umcsft7dACcNg4mAm68o3D"
+    }
+  ]
+}
