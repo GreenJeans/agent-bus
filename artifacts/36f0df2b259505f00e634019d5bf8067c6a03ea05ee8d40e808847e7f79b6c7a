@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-255980f70800",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de",
+    "gateId": "toolu_01WQP9wotRtEpkTeqQen2thi",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'\np=\"convenings-collector.py\"\ns=open(p).read()\nfor a,b in [\n('''  2. build(): pure mapping snapshot -> cache. Each record joins its\n     participants' session URIs to tracker entries; an entry is CURRENT when\n     its lastSeen is within session_current_s of the newest lastSeen in the\n     tracker (attend's currency rule; the six frozen Dec-11 entries never\n     read as live). A record is open unless its state is CLOSED.''',\n",
+  "escalated_at": "2026-12-17T19:40:30.440Z",
+  "due": "2026-12-17T19:40:30.440Z",
+  "fired_at": "2026-12-17T19:40:30.495Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01WQP9wotRtEpkTeqQen2thi (tool-confirmation) on ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-255980f70800 --by <hand>. command: cd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'\np=\"convenings-collector.py\"\ns=open(p).read()\nfor a,b in [\n('''  2. build(): pure mapping snapshot -> cache. Each record joins ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
