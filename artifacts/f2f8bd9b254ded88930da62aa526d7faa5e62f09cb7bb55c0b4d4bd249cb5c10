@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-64215b7489fa",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01JTLD1LTzuUvrQ8RrCX6ASW",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/d67d541a-2563-481e-ad89-3991be0fa0d3",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "d4680a60-aead-4950-acd5-5575e813ade7"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/work/convene-records/room-20261217-r33-01",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/convene-records/room-20261217-r33-01 && python3 - <<'E'\nimport json\nm=json.load(open('instantiation-manifest.json'))\nprint(list(m.keys()))\nfor k,v in m.items():\n    if k not in('registry','room'): print(k, json.dumps(v)[:700])\nc=json.load(open('convene-record.json')); print(list(c.keys()))\nfor k,v in c.items():\n    if k not in('question','why'): print(k, json.dumps(v)[:500])\ns=json.load(open('convening-spec.json')); print(list(s.keys()))\nfor k,v in s.items():\n    if k!='rounds': print(k,json.dumps(v)[:500])\nE\ncat inputs/descriptors/seat6-verify.json; ls seat-data/seats/*/turns seat-data/receipts | head -40; ls seat-defs",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/convene-records/room-20261217-r33-01 && python3 - <<'E'\nimport json\nm=json.load(open('instantiation-manifest.json'))\nprint(list(m.keys()))\nfor k,v in m.items():\n    if k not in('registry','room'): print(k, json.dumps(v)[:700])\nc=json.load(open('convene-record.json')); print(list(c.keys()))\nfor k,v in c.items():\n    if k not in('question','why'): print(k, json.dumps(v)[:500])\ns=json.load(open('convening-spec.json')); print(list(s.keys()))\nfor k,v in s.items():\n    if k!='rounds': print(k,json.dumps(v)[:500])\nE\ncat inputs/descriptors/seat6-verify.json; ls seat-data/seats/*/turns seat-data/receipts | head -40; ls seat-defs",
+  "escalated_at": "2026-12-17T23:16:16.403Z",
+  "due": "2026-12-17T23:16:17.992Z",
+  "fired_at": "2026-12-17T23:16:17.995Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/d67d541a-2563-481e-ad89-3991be0fa0d3",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/d67d541a-2563-481e-ad89-3991be0fa0d3 gate toolu_01JTLD1LTzuUvrQ8RrCX6ASW (tool-confirmation) turn d4680a60-aead-4950-acd5-5575e813ade7. opened 2026-12-17T23:16:16.403Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/work/convene-records/room-20261217-r33-01. exact gate text:\ncd ~/ahpd-spike/work/convene-records/room-20261217-r33-01 && python3 - <<'E'\nimport json\nm=json.load(open('instantiation-manifest.json'))\nprint(list(m.keys()))\nfor k,v in m.items():\n    if k not in('registry','room'): print(k, json.dumps(v)[:700])\nc=json.load(open('convene-record.json')); print(list(c.keys()))\nfor k,v in c.items():\n    if k not in('question','why'): print(k, json.dumps(v)[:500])\ns=json.load(open('convening-spec.json')); print(list(s.keys()))\nfor k,v in s.items():\n    if k!='rounds': print(k,json.dumps(v)[:500])\nE\ncat inputs/descriptors/seat6-verify.json; ls seat-data/seats/*/turns seat-data/receipts | head -40; ls seat-defs\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/d67d541a-2563-481e-ad89-3991be0fa0d3 --gate toolu_01JTLD1LTzuUvrQ8RrCX6ASW (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
