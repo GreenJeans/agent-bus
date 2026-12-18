@@ -1,0 +1,165 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/b4ebf406-08fb-4b5e-9831-33af4c029f29 gate toolu_01MEH2fYs5AHn5sARj4LjwnM (tool-confirmation) turn 9303a59c-279b-4057-8a8c-99a81d8c2fe5. opened 2026-12-18T00:29:20.715Z (1s ago). why uncovered: heredoc body fails body vetting (subprocess/network/spawn token). exact gate text:
+mkdir -p tools && cat > tools/make-asof.py <<'EOF'
+#!/usr/bin/env python3
+"""Stage a register snapshot: given a directory already holding byte copies of the
+register files, write AS-OF.json (sha256 of each) and make the files read-only.
+--captured-at must be when the bytes were read from the canonical host (the puller's
+clock), not when this script runs. Touches only the snapshot directory."""
+import argparse, hashlib, json, os, stat, sys
+FILES = ["dispatch-ledger.json", "decision-queue.md", "decision-queue.meta.json"]
+ap = argparse.ArgumentParser()
+ap.add_argument("dir")
+ap.add_argument("--captured-at", required=True, help="ISO-8601 with timezone")
+ap.add_argument("--source-host", required=True)
+ap.add_argument("--captured-by", required=True)
+ap.add_argument("--cadence-seconds", type=int, required=True)
+ap.add_argument("--note")
+a = ap.parse_args()
+sha, paths = {}, {
+    "dispatch-ledger.json": "~/workspace/goals/morning-brief/hidden_files/dispatch-ledger.json",
+    "decision-queue.md": "~/workspace/goals/morning-brief/hidden_files/decision-queue.md",
+    "decision-queue.meta.json": "~/workspace/goals/morning-brief/hidden_files/decision-queue.meta.json"}
+for f in FILES:
+    p = os.path.join(a.dir, f)
+    if not os.path.exists(p):
+        if f == "decision-queue.meta.json":
+            del paths[f]; continue
+        sys.exit("missing %s" % p)
+    os.chmod(p, 0o644)
+    sha[f] = hashlib.sha256(open(p, "rb").read()).hexdigest()
+    os.chmod(p, 0o444)
+st = {"captured_at": a.captured_at, "source_host": a.source_host, "source_paths": paths,
+      "captured_by": a.captured_by, "cadence_seconds": a.cadence_seconds, "sha256": sha}
+if a.note: st["note"] = a.note
+out = os.path.join(a.dir, "AS-OF.json")
+if os.path.exists(out): os.chmod(out, 0o644)
+open(out, "w").write(json.dumps(st, indent=1) + "\n"); os.chmod(out, 0o444)
+print(json.dumps(st, indent=1))
+EOF
+cat > tests/test_regmcp.py <<'EOF'
+import hashlib, json, os, re, stat, subprocess, sys, tempfile, unittest
+from datetime import datetime, timedelta, timezone
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from regmcp import server, reader as R
+
+def row(i, outcome=None, kind="build", verify=True, vat=None):
+    return {"dispatch_id": i, "opened_at": "2026-12-17T10:00:00-08:00", "owning_room": "r", "kind": kind, "ticket_ref": None,
+            "done_looks_like": "x", "executor": "e", "outcome": outcome, "successor_dispatch_id": None,
+            "closed_at": None if outcome is None else "2026-12-17T11:00:00-08:00", "verified_by": None, "record_ref": "rec" if outcome else None,
+            "notes": [], "verify_owed": verify, "verifier": "v", "verify_due_at": None, "verified_at": vat, "verify_outcome": "pass" if vat else None}
+LEDGER = {"version": 1, "next_seq": 5, "dispatches": [row("D-0001", "done", vat="t"), row("D-0002"), row("D-0003", "blocked"), row("D-0004", kind="send", verify=False)]}
+QUEUE = "# Q\n\n## Open\n\n7. **Pick a colour**\n   body about teal\n\n## Resolved\n\n3. **Old thing**\n   STATUS: answered teal\n36b. **Sub item**\n"
+META = {"items": {"3": {"answer": {"value": "teal"}}}}
+
+def stage(d, captured, cadence=900, tamper=False):
+    files = {"dispatch-ledger.json": json.dumps(LEDGER), "decision-queue.md": QUEUE, "decision-queue.meta.json": json.dumps(META)}
+    sha = {}
+    for f, t in files.items():
+        open(os.path.join(d, f), "w").write(t); sha[f] = hashlib.sha256(t.encode()).hexdigest()
+    st = {"captured_at": captured, "source_host": "TEST-FIXTURE", "cadence_seconds": cadence, "sha256": sha}
+    open(os.path.join(d, "AS-OF.json"), "w").write(json.dumps(st))
+    if tamper: open(os.path.join(d, "dispatch-ledger.json"), "a").write(" ")
+
+def rpc(snapdir, calls):
+    msgs = [{"jsonrpc": "2.0", "id": 0, "method": "initialize", "params": {}}]
+    msgs += [{"jsonrpc": "2.0", "id": i + 1, **c} for i, c in enumerate(calls)]
+    p = subprocess.run([sys.executable, "-I", "-m", "regmcp", "--snapshot", snapdir], input="\n".join(map(json.dumps, msgs)) + "\n",
+                       capture_output=True, text=True, cwd=ROOT, env={"PYTHONPATH": ROOT, "PATH": os.environ["PATH"]})
+    return [json.loads(l) for l in p.stdout.splitlines()], p
+
+def tc(name, **a): return {"method": "tools/call", "params": {"name": name, "arguments": a}}
+def text(r): return r["result"]["content"][0]["text"]
+def now_iso(delta=0): return (datetime.now(timezone.utc) - timedelta(seconds=delta)).isoformat()
+
+class T(unittest.TestCase):
+    def setUp(self):
+        self.t = tempfile.TemporaryDirectory(); self.d = self.t.name
+    def tearDown(self):
+        self.t.cleanup()
+
+    def test_r1_tool_list_has_no_write_verbs(self):
+        stage(self.d, now_iso())
+        r, _ = rpc(self.d, [{"method": "tools/list"}])
+        names = [t["name"] for t in r[1]["result"]["tools"]]
+        self.assertEqual(sorted(names), sorted(server.TOOL_NAMES))
+        self.assertFalse([n for n in names if re.search(r"(write|open|close|note|verify_|answer|add|merge|withdraw|label|set|put|delete)", n.replace("dispatch_", "").replace("decision_", ""))], names)
+        self.assertTrue(all(t["annotations"]["readOnlyHint"] for t in r[1]["result"]["tools"]))
+        r, _ = rpc(self.d, [tc("dispatch_open", room="x")])
+        self.assertIn("error", r[1])
+
+    def test_r2_source_opens_nothing_for_writing(self):
+        bad = re.compile(r"open\([^)]*[\"'][wax+]|O_WRONLY|O_RDWR|O_CREAT|O_APPEND|\.write\(|os\.(remove|rename|replace|unlink|mkdir|chmod)|shutil|subprocess|socket|urllib|http")
+        for f in ("reader.py", "server.py"):
+            for n, l in enumerate(open(os.path.join(ROOT, "regmcp", f)), 1):
+                if "sys.stdout.write" in l: continue
+                self.assertFalse(bad.search(l), "%s:%d %s" % (f, n, l))
+
+    def test_r3_works_on_readonly_dir_and_files_unchanged(self):
+        stage(self.d, now_iso())
+        for f in os.listdir(self.d): os.chmod(os.path.join(self.d, f), 0o444)
+        os.chmod(self.d, 0o555)
+        before = {f: open(os.path.join(self.d, f), "rb").read() for f in os.listdir(self.d)}
+        try:
+            r, p = rpc(self.d, [tc("dispatch_row", id="D-0002"), tc("decision_ruling", number="7")])
+        finally:
+            os.chmod(self.d, 0o755)
+        self.assertIn("D-0002", text(r[1])); self.assertIn("teal", text(r[2]))
+        self.assertEqual(before, {f: open(os.path.join(self.d, f), "rb").read() for f in os.listdir(self.d)})
+        self.assertEqual(sorted(os.listdir(self.d)), sorted(before))
+
+    def test_r4_every_tool_response_carries_as_of(self):
+        cap = now_iso(10); stage(self.d, cap)
+        calls = [tc("register_status"), tc("dispatch_row", id="D-0001"), tc("dispatch_row", id="D-9999"), tc("dispatch_open_census"),
+                 tc("dispatch_balance"), tc("decision_ruling", number="36b"), tc("decision_ruling", number="999"), tc("decision_search", term="teal")]
+        r, _ = rpc(self.d, calls)
+        for x in r[1:]:
+            tx = text(x)
+            self.assertTrue(tx.startswith("as-of " + cap), tx[:80])
+            self.assertIn('"as_of"', tx); self.assertIn('"stale": false', tx)
+
+    def test_r5_stale_snapshot_is_loud(self):
+        stage(self.d, now_iso(5000), cadence=900)
+        r, _ = rpc(self.d, [tc("dispatch_balance"), tc("register_status"), tc("decision_search", term="teal")])
+        for x in r[1:]:
+            tx = text(x)
+            self.assertTrue(tx.startswith("STALE SNAPSHOT, NOT LIVE"), tx[:80])
+            self.assertIn('"stale": true', tx); self.assertIn("NOT the live register", tx)
+
+    def test_r6_tampered_or_unstamped_refused(self):
+        stage(self.d, now_iso(), tamper=True)
+        r, _ = rpc(self.d, [tc("dispatch_balance")])
+        self.assertTrue(r[1]["result"]["isError"]); self.assertIn("refusing", text(r[1]))
+        os.remove(os.path.join(self.d, "AS-OF.json"))
+        r, _ = rpc(self.d, [tc("dispatch_balance")])
+        self.assertTrue(r[1]["result"]["isError"]); self.assertIn("no as-of stamp", text(r[1]))
+        r, _ = rpc(self.d + "/nonexistent", [tc("dispatch_row", id="D-0001")])
+        self.assertTrue(r[1]["result"]["isError"])
+
+    def test_r7_contents(self):
+        stage(self.d, now_iso())
+        r, _ = rpc(self.d, [tc("dispatch_row", id="d-0001"), tc("dispatch_open_census"), tc("dispatch_balance"), tc("decision_ruling", number="#36B"), tc("decision_search", term="TEAL")])
+        row1 = json.loads(text(r[1]).split("\n", 1)[1])["result"]
+        self.assertEqual((row1["state"], row1["verify_state"], row1["landing"]["record_ref"]), ("closed:done", "verified:pass", "rec"))
+        c = json.loads(text(r[2]).split("\n", 1)[1])["result"]
+        self.assertEqual((c["open"], c["total"], sorted(c["open_ids"])), (2, 4, ["D-0002", "D-0004"]))
+        b = json.loads(text(r[3]).split("\n", 1)[1])["result"]
+        self.assertEqual((b["opened"], b["done"], b["blocked"], b["open"], b["balanced"]), (4, 1, 1, 2, True))
+        self.assertIn("Sub item", text(r[4]))
+        s = json.loads(text(r[5]).split("\n", 1)[1])["result"]
+        self.assertEqual(sorted(i["number"] for i in s["items"]), ["3", "7"])
+
+    def test_r8_refresh_picked_up_without_restart(self):
+        # snapshot is re-read per call: re-staging between calls is visible
+        stage(self.d, now_iso()); snap = R.Snapshot(self.d)
+        a1 = server.call(snap, "dispatch_balance", {})
+        LEDGER["dispatches"].append(row("D-0005")); stage(self.d, now_iso())
+        try: a2 = server.call(snap, "dispatch_balance", {})
+        finally: LEDGER["dispatches"].pop()
+        self.assertIn('"opened": 4', a1); self.assertIn('"opened": 5', a2)
+
+if __name__ == "__main__":
+    unittest.main()
+EOF
+python3 -m unittest discover -s tests 2>&1 | tail -20
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b4ebf406-08fb-4b5e-9831-33af4c029f29 --gate toolu_01MEH2fYs5AHn5sARj4LjwnM (keyed ticket)
