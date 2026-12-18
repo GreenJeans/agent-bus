@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-c2d4079dd933",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/aabee29e-0bcf-480d-bc52-362b7e27221b",
+    "turnId": "b928d999-337e-4bea-825f-6ccd6595c165",
+    "gateId": "toolu_01Fe2x1mxGGokE1XkWJtghQR",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~; (lsof -iTCP -sTCP:LISTEN -nP 2>/dev/null | grep -i -E \"postgres|5432|543\") ; env | grep -i -E \"PG|DATABASE_URL|POSTGRES\"; grep -rIl -i -E \"postgres\" ~/workspace ~/ahpd-spike --include=*.md --include=*.env --include=*.json --include=*.yml --include=*.plist -s 2>/dev/null | head -20; ls /Applications | grep -i postgres; ls /opt/homebrew/opt | grep -i -E \"postgres|libpq\"; pip list 2>/dev/null | grep -i -E \"dbos|psycopg\"",
+  "escalated_at": "2026-12-18T16:33:48.963Z",
+  "due": "2026-12-18T16:33:48.963Z",
+  "fired_at": "2026-12-18T16:33:49.485Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Fe2x1mxGGokE1XkWJtghQR (tool-confirmation) on ahp-session:/aabee29e-0bcf-480d-bc52-362b7e27221b turn b928d999-337e-4bea-825f-6ccd6595c165. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-c2d4079dd933 --by <hand>. command: cd ~; (lsof -iTCP -sTCP:LISTEN -nP 2>/dev/null | grep -i -E \"postgres|5432|543\") ; env | grep -i -E \"PG|DATABASE_URL|POSTGRES\"; grep -rIl -i -E \"postgres\" ~/workspace ~/ahpd-spike --include=*.md --inc",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
