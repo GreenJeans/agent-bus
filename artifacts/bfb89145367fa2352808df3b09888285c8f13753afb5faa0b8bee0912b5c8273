@@ -1,0 +1,22 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 gate toolu_01EDDE6ZbwpKVXNJk78DnB9K (tool-confirmation) turn cdae2e90-e3e6-4a13-9ab9-2017e36544d2. opened 2026-12-17T20:43:35.121Z (1s ago). why uncovered: command not in envelope: head,rest=s.split('\n',1). exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/tv27-fix && python3 - <<'EOF'
+p='DONE-FTV27.md'
+s=open(p).read()
+head,rest=s.split('\n',1)
+blk='''
+
+## SUPERSEDES the earlier DONE (which described the 38b70ed push)
+1. **Head commit:** `build/tv27-dwell-labels` head is now `2269a56c31816a76b078239c999aa7aa29f0b8ce`, superseding `38b70ed` (`ls-remote origin` confirms). 2269a56 sits on 38b70ed on base 3e3e475.
+2. **Corrected stood-down read semantics, matching the census loader (`blocked-census.py` `load_stood_down`):**
+   - Membership is by session suffix via `_session_suffix`, the last segment of `re.split(r"[/:]", s)`. It is not URI equality, which is what the 38b70ed commit did.
+   - A bare list is accepted as well as the envelope.
+   - There is no `kind` check.
+   - An entry without a `source` inherits `written_by` plus `stood_down_at`.
+   - The registry is read fresh each pass, and an unreadable file means no parks.
+   - Parity check: the census loader and mine return identical results on the staged registry.
+3. **F-TV-26 remainder:** F-TV-26 closes only PARTIALLY on this landing family. This build is the F-TV-27 dwell/label work only, and it does not close F-TV-26. The budget leg is a HOLE. The W-0290-02 record carries no room-budget/0 block, so the budget verdict is not computable. F-TV-26 is not fully closed. I didn't verify the W-0290-02 record myself, because it isn't in my lane. This is the coordinator's statement, carried here as the remainder to name.
+'''
+open(p,'w').write(head+blk+rest)
+EOF
+head -16 DONE-FTV27.md | cut -c1-160; cd agent-mesh && git status --short | head -2
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 --gate toolu_01EDDE6ZbwpKVXNJk78DnB9K (keyed ticket)
