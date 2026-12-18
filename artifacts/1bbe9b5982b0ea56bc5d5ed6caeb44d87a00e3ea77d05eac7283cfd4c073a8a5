@@ -1,0 +1,15 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01Ktnc7658CrsCtiTz84NTFP (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T17:25:02.975Z (2s ago). why uncovered: path outside workdir: /Users/tylermorita/repos/cb-seats-live-convenings. exact gate text:
+cd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'
+p="coordinator-board.py"
+s=open(p).read()
+old='''    bits.append("D-0125 %s%s" % (inv["entry"], (" “%s”" % inv["title"][:70]) if inv["title"]
+                                 else " (inventory entry not in hand)"))'''
+new='''    title = inv["title"] or ""
+    if len(title) > 90:
+        title = title[:89] + "…"
+    bits.append("D-0125 %s%s" % (inv["entry"], (" “%s”" % title) if title
+                                 else " (inventory entry not in hand)"))'''
+assert old in s; s=s.replace(old,new); open(p,"w").write(s)
+EOF
+sed -n 1,60p tests/test_watchers_hook_list.py; sed -n 286,292p ~/ahpd-spike/work/verify-function-form/KEEL-SEAT-INVENTORY.md
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01Ktnc7658CrsCtiTz84NTFP (keyed ticket)
