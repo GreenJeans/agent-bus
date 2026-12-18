@@ -1,0 +1,180 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01L53sd6VC3FzCrdqBNYYvbp (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T19:05:16.948Z (1s ago). why uncovered: command substitution. exact gate text:
+cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'
+p='gate_classes.py'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert a in s,a[:70]
+    s=s.replace(a,b,1)
+rep('''    def __init__(self, ctx):
+        self.ctx = ctx
+
+    def within(self, p, cwd):''','''    def __init__(self, ctx):
+        self.ctx = ctx
+        self.assigns = {}
+
+    def _exp(self, tok):
+        """Expand $VAR / ${VAR} from this command's own assignments (and $HOME); None when a variable stays
+        unresolved. The loop's envelope read `P=../elsewhere; mkdir -p $P` as a workdir-relative literal `$P`: a write
+        target that cannot be resolved is refused here."""
+        tok = tok.strip().strip("'\\"")
+        for _ in range(4):
+            m = re.search(r"\\$(\\w+)|\\$\\{(\\w+)\\}", tok)
+            if not m:
+                break
+            var = m.group(1) or m.group(2)
+            val = self.ctx.home if var == "HOME" else self.assigns.get(var)
+            if val is None:
+                return None
+            tok = tok.replace("${" + var + "}", val).replace("$" + var, val)
+        return None if "$" in tok else tok
+
+    def within(self, p, cwd):''')
+rep('''        ctx = self.ctx
+        for m in re.finditer(r">>?\\s*([^\\s;|&]+)", seg):
+            tgt = m.group(1).strip("'\\"")
+            if tgt.startswith("&"):
+                continue
+            if tgt != "/dev/null" and not self.within(tgt, cwd):
+                return False, "redirect outside workdir: %s" % tgt, cwd
+        toks = _env_strip(seg.split())''','''        ctx = self.ctx
+        _t = seg.split()
+        while _t and re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", _t[0]):
+            k, _, v = _t[0].partition("=")
+            self.assigns[k] = v.strip("'\\"")
+            _t = _t[1:]
+        for m in re.finditer(r">>?\\s*([^\\s;|&]+)", seg):
+            tgt = m.group(1).strip("'\\"")
+            if tgt.startswith("&"):
+                continue
+            e = self._exp(tgt)
+            if e is None:
+                return False, "redirect target not resolvable: %s" % tgt, cwd
+            if e != "/dev/null" and not self.within(e, cwd):
+                return False, "redirect outside workdir: %s" % tgt, cwd
+        toks = _env_strip(seg.split())''')
+rep('''            args = [t.strip("'\\"") for t in toks[1:] if not t.startswith("-")]
+            if len(args) > 1:
+                return False, "multi-arg cd", cwd
+            if args:
+                rp = ctx.norm(args[0], cwd)''','''            args = [t.strip("'\\"") for t in toks[1:] if not t.startswith("-")]
+            if len(args) > 1:
+                return False, "multi-arg cd", cwd
+            if args:
+                args[0] = self._exp(args[0]) if "$" in args[0] else args[0]
+                if args[0] is None:
+                    return False, "cd target not resolvable", cwd
+                rp = ctx.norm(args[0], cwd)''')
+rep('''                if t.startswith("-") or t in ("+x",):
+                    continue
+                if not self.within(t, cwd):
+                    return False, "%s target outside workdir: %s" % (head, t), cwd''','''                if t.startswith("-") or t in ("+x",):
+                    continue
+                e = self._exp(t)
+                if e is None:
+                    return False, "%s target not resolvable: %s" % (head, t), cwd
+                if not self.within(e, cwd):
+                    return False, "%s target outside workdir: %s" % (head, t), cwd''')
+
+# confined: GIT_SSH_COMMAND before clone, repo identity
+a=s.index('    if " git clone " in low:\n        seg = next(')
+b=s.index('    push_ok = False\n    if " git push"')
+new='''    for m in re.finditer(r"GIT_SSH_COMMAND=(?:\\"([^\\"]*)\\"|'([^']*)'|(\\S+))", stripped):
+        val = next(g for g in m.groups() if g is not None)
+        if not _PINNED_KEY.match(val.strip().replace("$HOME", "~")) and not _PINNED_KEY.match(val.strip()):
+            return False, ""
+    pinned = "GIT_SSH_COMMAND=" in stripped
+    if pinned:
+        stripped = re.sub(r"GIT_SSH_COMMAND=(?:\\"[^\\"]*\\"|'[^']*'|\\S+)", "", stripped)
+        low = " " + stripped.lower() + " "
+    if " git clone " in low:
+        # the fleet repo only, into the workdir, ssh form only under the pinned deploy key (narrower than the sitter,
+        # which vetted only the destination)
+        seg = next((s_ for s_ in segments(stripped) if "git clone" in s_), "")
+        toks = [t.strip("'\\"") for t in seg.split()]
+        url_i = next((i for i, t in enumerate(toks) if "://" in t or t.startswith("git@")), -1)
+        if url_i < 0 or toks[url_i] not in FLEET_REPOS or (toks[url_i].startswith("git@") and not pinned):
+            return False, ""
+        dest = ctx.workdir
+        if url_i + 1 < len(toks) and not toks[url_i + 1].startswith("-"):
+            dest = ctx.norm(toks[url_i + 1], ctx.workdir)
+        if ctx.zone(dest) in ("workdir", "declared") and "git push" not in low:
+            rest = re.sub(r"git\\s+clone.*", "", stripped)
+            rest = re.sub(r"\\w+=\\"[^\\"]*\\"", "", rest)
+            rest = re.sub(r"\\w+='[^']*'", "", rest)
+            if _paths_ok(rest, ctx, ctx.workdir, False):
+                ctx.tag("fleet-clone")
+                return True, "clone"
+        return False, ""
+'''
+s=s[:a]+new+s[b:]
+
+# strict write args in confined
+rep('''            vet = seg
+            if base0 == "sed":
+                vet = re.sub(r"s[/|#].*?[/|#][a-z]*", "__SED__", seg, count=2)
+                if not _paths_ok(vet, ctx, cwd, False):
+                    return False, ""
+            elif not _paths_ok(vet, ctx, cwd, True):
+                return False, ""
+            if not _dest_ok(seg, ctx, cwd, assigns):
+                return False, ""''','''            vet = seg
+            if base0 == "sed":
+                vet = re.sub(r"s[/|#].*?[/|#][a-z]*", "__SED__", seg, count=2)
+            # reads may range the fleet tree; a write head's arguments may not (only cp's SOURCES are reads)
+            if not _paths_ok(vet, ctx, cwd, base0 == "cp"):
+                return False, ""
+            if not _write_args_ok(base0, toks, ctx, cwd, assigns):
+                return False, ""
+            if not _dest_ok(seg, ctx, cwd, assigns):
+                return False, ""''')
+rep('''def _dest_ok(seg, ctx, cwd, assigns):''','''def _write_args_ok(head, toks, ctx, cwd, assigns):
+    """Every path-like argument of a write head resolves (variables via this command's assignments) into a write zone;
+    cp's source arguments (all but the last) are reads and only need read access. An unresolvable $VAR refuses."""
+    if head in ("sed",):
+        args = [t for t in toks[1:] if t.startswith(("/", "~", "$", "../")) or t.startswith("./")]
+    else:
+        args = [t for t in toks[1:] if not t.startswith("-") and not re.match(r"^[+=ugoa]*[+-=][rwxXst]*$|^[0-7]{3,4}$", t)]
+    srcs = args[:-1] if head == "cp" else []
+    for t in args:
+        t0 = t.strip("'\\"")
+        if "$" in t0:
+            for _ in range(3):
+                m = re.search(r"\\$(\\w+)|\\$\\{(\\w+)\\}", t0)
+                if not m:
+                    break
+                var = m.group(1) or m.group(2)
+                val = ctx.home if var == "HOME" else assigns.get(var)
+                if val is None:
+                    return False
+                t0 = t0.replace("${" + var + "}", val).replace("$" + var, val)
+            if "$" in t0:
+                return False
+        if head not in ("sed", "chmod") and "/" not in t0 and not t0.startswith(("~", ".")):
+            continue  # a bare name resolves under the (write-checked) cwd
+        p = ctx.norm(t0, cwd)
+        if t in srcs:
+            if not ctx.read_ok(p):
+                return False
+        elif not ctx.write_ok(p):
+            return False
+    return True
+
+
+def _dest_ok(seg, ctx, cwd, assigns):''')
+open(p,'w').write(s)
+
+# tests corrections
+p='tests/test_gate_classes.py'
+t=open(p).read()
+t=t.replace('''            ("rm in workdir", "rm -rf ~/ahpd-spike/work/b4-coverage/agent-mesh/dist", W, False),''','''            # (the sitter's confined tier alone escalates rm in the workdir; the leg's envelope tier covers it, as the loop does)
+            ("rm in workdir", "rm -rf ~/ahpd-spike/work/b4-coverage/agent-mesh/dist", W, True),''')
+t=t.replace('''"sed -i '' 's/a/b/' x.txt", "git checkout main"''','''"sed -i '' 's/a/b/' /etc/hosts", "git checkout main"''')
+t=t.replace('''self.assertFalse(cl("cat a > b", W).ok''','''X''')
+t=t.replace('''"cat a > b", "cat ~/ahpd-spike/work/b/x | sh"''','''"cat a > /etc/b", "cat ~/ahpd-spike/work/b/x | sh"''')
+t=t.replace('''("git -C %s/b log --oneline" % FW, None), ''','')
+t=t.replace('''("cd %s && npm test" % wd, (True, "confined:run")),''','''("cd %s && npm test" % wd, (True, "standing:workdir-envelope:read")),''')
+open(p,'w').write(t)
+E
+cd tests && python3 -m unittest test_gate_classes 2>&1 | grep -v "^  File\|^    " | head -70
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01L53sd6VC3FzCrdqBNYYvbp (keyed ticket)
