@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-4c2626b3744e",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01WmkYHTZnutizfiv39hVmvv",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/e64f5de5-2afa-4ca5-b9b0-05c996933cc5",
+    "target": "ws://100.68.246.116:9191/",
+    "turnId": "684be39a-33ed-403d-8e14-60263ed90605"
+  },
+  "target": "ws://100.68.246.116:9191/",
+  "why": "no registered workdir for the session (no-registered-workdir)",
+  "classification": "uncovered:no-workdir",
+  "gate_text": "cd /var/lib/ahpd/work; crontab -l 2>&1 | head -20; ls /etc/cron* 2>/dev/null | head -30; systemctl list-timers --all 2>/dev/null | grep -i -E 'build|bcw|watch' ; ps aux | grep -i -E 'build-completion|bcw|completion-watch' | grep -v grep; grep -rIl -i -E 'build-completion-watch|build_completion_watch|buildcompletionwatch' --exclude-dir=node_modules --exclude-dir=closure-evidence . /var/lib/ahpd/claude-config/*.json /etc/systemd 2>/dev/null | head -30",
+  "gate_text_truncated": false,
+  "command_shape": "cd /var/lib/ahpd/work; crontab -l 2>&1 | head -20; ls /etc/cron* 2>/dev/null | head -30; systemctl list-timers --all 2>/dev/null | grep -i -E 'build|bcw|watch' ; ps aux | grep -i -E 'build-completion|bcw|completion-watch' | grep -v grep; grep -rIl -i -E 'build-completion-watch|build_completion_watch|buildcompletionwatch' --exclude-dir=node_modules --exclude-dir=closure-evidence . /var/lib/ahpd/claude-config/*.json /etc/systemd 2>/dev/null | head -30",
+  "escalated_at": "2026-12-18T22:55:53.246Z",
+  "due": "2026-12-18T22:55:59.951Z",
+  "fired_at": "2026-12-18T22:55:59.953Z",
+  "age_s": 6,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/e64f5de5-2afa-4ca5-b9b0-05c996933cc5",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/e64f5de5-2afa-4ca5-b9b0-05c996933cc5 gate toolu_01WmkYHTZnutizfiv39hVmvv (tool-confirmation) turn 684be39a-33ed-403d-8e14-60263ed90605. opened 2026-12-18T22:55:53.246Z (6s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:\ncd /var/lib/ahpd/work; crontab -l 2>&1 | head -20; ls /etc/cron* 2>/dev/null | head -30; systemctl list-timers --all 2>/dev/null | grep -i -E 'build|bcw|watch' ; ps aux | grep -i -E 'build-completion|bcw|completion-watch' | grep -v grep; grep -rIl -i -E 'build-completion-watch|build_completion_watch|buildcompletionwatch' --exclude-dir=node_modules --exclude-dir=closure-evidence . /var/lib/ahpd/claude-config/*.json /etc/systemd 2>/dev/null | head -30\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e64f5de5-2afa-4ca5-b9b0-05c996933cc5 --gate toolu_01WmkYHTZnutizfiv39hVmvv (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
