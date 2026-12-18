@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/c86b8d7a-3fd8-408e-885c-0313627208fa",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/c86b8d7a-3fd8-408e-885c-0313627208fa gate toolu_012UiLpFts9YkvUpE6KxDZ2M (tool-confirmation) turn a6c6ba74-39c2-49b0-88ab-8f8cd30fece4. opened 2026-12-18T03:40:37.323Z (1s ago). why uncovered: git clone: not the fleet repo: git@github.com:GreenJeans/ahp-devtunnel-cli.git. exact gate text:\ncat KICKOFF.txt spec.json session.txt; export GIT_SSH_COMMAND=\"ssh -i /Users/tylermorita/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\"; git clone git@github.com:GreenJeans/ahp-devtunnel-cli.git repo 2>&1 | tail -3; cd repo && git log --oneline -1 && git ls-remote origin main build/cli-session-events\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/c86b8d7a-3fd8-408e-885c-0313627208fa --gate toolu_012UiLpFts9YkvUpE6KxDZ2M (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-b4a87689c90a",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-18T03:40:37.323Z",
+  "due": "2026-12-18T03:40:38.832Z",
+  "fired_at": "2026-12-18T03:40:38.833Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_012UiLpFts9YkvUpE6KxDZ2M",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/c86b8d7a-3fd8-408e-885c-0313627208fa",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "a6c6ba74-39c2-49b0-88ab-8f8cd30fece4"
+  },
+  "question": "Answer this uncovered gate? toolu_012UiLpFts9YkvUpE6KxDZ2M",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/c86b8d7a-3fd8-408e-885c-0313627208fa"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/c86b8d7a-3fd8-408e-885c-0313627208fa --gate toolu_012UiLpFts9YkvUpE6KxDZ2M"
+    }
+  ]
+}
