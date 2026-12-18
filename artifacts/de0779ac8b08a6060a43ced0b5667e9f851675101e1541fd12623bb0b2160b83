@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_012sFr9HhrbHGEYMGFejQ6Xd (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T20:23:27.274Z (2s ago). why uncovered: command not in envelope: data-gate-phase=. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/tv31-controls/agent-mesh/traceview && python3 - <<'EOF'\np='skin.py'; s=open(p).read()\nold='''                         'data-gate-phase=\"' + phase + '\" class=\"phase-' + phase + '\">%s%s\\''''\nnew='''                         'data-gate-phase=\"%s\" class=\"phase-%s\">%s%s\\''''\nassert old in s; s=s.replace(old,new)\nold='''                             _h(g.get(\"age_s\") if g.get(\"age_s\") is not None else \"\"),\n                             sig(\"gated\"), _ask_html(g, state),'''\nnew='''                             _h(g.get(\"age_s\") if g.get(\"age_s\") is not None else \"\"), phase, phase,\n                             sig(\"gated\"), _ask_html(g, state),'''\nassert old in s; s=s.replace(old,new)\nopen(p,'w').write(s)\nEOF\ncd .. && export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=. python3 -m unittest discover -s traceview/tests 2>&1 | grep -E \"^(FAIL|ERROR|Ran|OK|FAILED)\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_012sFr9HhrbHGEYMGFejQ6Xd (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-b978f6f374f9",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T20:23:27.274Z",
+  "due": "2026-12-17T20:23:29.505Z",
+  "fired_at": "2026-12-17T20:23:29.506Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_012sFr9HhrbHGEYMGFejQ6Xd",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "36c98097-6768-4388-abf8-6fca3028e2cd"
+  },
+  "question": "Answer this uncovered gate? toolu_012sFr9HhrbHGEYMGFejQ6Xd",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_012sFr9HhrbHGEYMGFejQ6Xd"
+    }
+  ]
+}
