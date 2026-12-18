@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-515170bc1848",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_0151GaxKmJXY9HfvDmUbnXnt",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "98d42f8f-23fb-4a91-bd0d-daa2a595d981"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: description\":",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "{\n  \"description\": \"full test suite completion\",\n  \"timeout_ms\": 900000,\n  \"command\": \"until grep -q \\\"^\u2139 fail\\\" /tmp/cu-full.log 2>/dev/null; do sleep 3; done; grep \\\"^\u2139 \\\\(tests\\\\|pass\\\\|fail\\\\|skipped\\\\)\\\" /tmp/cu-full.log; grep \\\"^\u2716\\\" /tmp/cu-full.log | head -20\"\n}",
+  "gate_text_truncated": false,
+  "command_shape": "{\n  \"description\": \"full test suite completion\",\n  \"timeout_ms\": 900000,\n  \"command\": \"until grep -q \\\"^\u2139 fail\\\" /tmp/cu-full.log 2>/dev/null; do sleep 3; done; grep \\\"^\u2139 \\\\(tests\\\\|pass\\\\|fail\\\\|skipped\\\\)\\\" /tmp/cu-full.log; grep \\\"^\u2716\\\" /tmp/cu-full.log | head -20\"\n}",
+  "escalated_at": "2026-12-17T19:04:56.266Z",
+  "due": "2026-12-17T19:04:57.653Z",
+  "fired_at": "2026-12-17T19:04:57.655Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 gate toolu_0151GaxKmJXY9HfvDmUbnXnt (tool-confirmation) turn 98d42f8f-23fb-4a91-bd0d-daa2a595d981. opened 2026-12-17T19:04:56.266Z (1s ago). why uncovered: command not in envelope: description\":. exact gate text:\n{\n  \"description\": \"full test suite completion\",\n  \"timeout_ms\": 900000,\n  \"command\": \"until grep -q \\\"^\u2139 fail\\\" /tmp/cu-full.log 2>/dev/null; do sleep 3; done; grep \\\"^\u2139 \\\\(tests\\\\|pass\\\\|fail\\\\|skipped\\\\)\\\" /tmp/cu-full.log; grep \\\"^\u2716\\\" /tmp/cu-full.log | head -20\"\n}\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_0151GaxKmJXY9HfvDmUbnXnt (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
