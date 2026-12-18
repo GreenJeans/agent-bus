@@ -1,0 +1,93 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 gate toolu_01HQoJzHKX8jtFatnzEbbEeg (tool-confirmation) turn a59126fa-5a38-4c86-90b1-7b65aad58378. opened 2026-12-17T21:54:11.126Z (1s ago). why uncovered: command not in envelope: def. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh/mcp-servers/agent-mesh; export PATH=/opt/homebrew/bin:$PATH; python3 - <<'EOF'
+def sub(p,pairs):
+    s=open(p).read()
+    for a,b in pairs:
+        assert a in s,a[:70]
+        s=s.replace(a,b)
+    open(p,'w').write(s)
+sub('src/seat-host-cli.ts',[("if (!v.trim()) throw","if (!(v as string).trim()) throw")])
+p='tests/seat-close-attested.test.mjs'
+sub(p,[
+("const BASIS = 'D0091-REREAD-REISSUE.md landed and read first-hand by the coordinator at 08:41; digest, outbox receipt, memory.json agree';",
+ "const EV = { verifiedBy: 'coordinator', surface: 'landing check of D0091-REREAD-REISSUE.md (first-hand read) + the seat workspace', at: '2026-12-17T08:41:00-08:00' };"),
+("{ basis: BASIS, by: 'coordinator' }","EV"),
+("{ basis: BASIS }","EV"),
+("{ basis: `${BASIS} (re-run)` }","{ ...EV, surface: `${EV.surface} (re-run)` }"),
+("assert.match(r2.attestation.basis, /\\(re-run\\)$/);","assert.match(r2.attestation.evidence.surface, /\\(re-run\\)$/);"),
+("receipt carries basis + failed-check values","receipt carries the evidence reference + overridden-check values"),
+("rec.lastReceiptRef.attested, rec.lastReceiptRef.digestHash], [false, true, digestHash]);","!!rec.lastReceiptRef.override, rec.lastReceiptRef.digestHash], [false, true, digestHash]);"),
+("assert.equal(r.attestation.basis, BASIS, 'verbatim');\n  assert.equal(r.attestation.closedBy.declared, 'coordinator');","assert.deepEqual(r.attestation.evidence, EV, 'who / surface / when, verbatim');\n  assert.deepEqual(rec.lastReceiptRef.override, { kind: 'out-of-band', evidence: EV, overriddenChecks: filed.checks.filter((c) => !c.ok).map((c) => c.id), runnerReceiptHash: filed.receiptHash }, 'the registry records the override itself, check ids named by the verb');"),
+("r.attestation.runnerReceipt.failedChecks","r.attestation.overriddenChecks"),
+("assert.equal(t[0].basis, BASIS);","assert.deepEqual(t[0].evidence, EV);\n  assert.deepEqual(t[0].overriddenChecks, r.attestation.overriddenChecks);"),
+("  assert.equal(r.attestation.closedBy.declared, null);\n","  assert.ok(r.attestation.closedBy.user);\n"),
+("e.basis === BASIS","JSON.stringify(e.evidence) === JSON.stringify(EV)"),
+("needs a non-empty basis; the wake path","needs all three evidence parts; the wake path"),
+("""  await assert.rejects(closeUnverified(w.env, p, 'keel', { basis: '   ' }), /needs a non-empty basis/);
+  await assert.rejects(closeUnverified(w.env, p, 'keel', { basis: '' }), /needs a non-empty basis/);""",
+"""  await assert.rejects(closeUnverified(w.env, p, 'keel', { ...EV, verifiedBy: '   ' }), /missing verifiedBy/);
+  await assert.rejects(closeUnverified(w.env, p, 'keel', { ...EV, surface: '' }), /missing surface/);
+  await assert.rejects(closeUnverified(w.env, p, 'keel', { verifiedBy: 'x' }), /missing surface, at/);
+  await assert.rejects(closeUnverified(w.env, p, 'keel', { ...EV, at: 'yesterday' }), /ISO-8601/);
+  await assert.rejects(closeUnverified(w.env, p, 'keel', { ...EV, at: '2999-01-01T00:00:00Z' }), /in the future/);"""),
+("assert.equal(seatOf(w).lastReceiptRef.attested, undefined);","assert.equal(seatOf(w).lastReceiptRef.override, undefined);"),
+("[rec.lastReceiptRef.verified, rec.lastReceiptRef.attested], [false, undefined]","[rec.lastReceiptRef.verified, rec.lastReceiptRef.override], [false, undefined]"),
+])
+s=open(p).read()
+a=s.index("test('CU-CLI")
+s=s[:a]+'''test('CU-X the override replaces the receipt\\'s arithmetic, not the requirement that the work happened: seat-side counter mismatch and no outbox receipt refuse', async () => {
+  const { w, p } = await instanceTwo();
+  const ws = seatOf(w).workspacePath;
+  const rf = path.join(ws, 'outbox', 'receipts', 'keel-w0001.json');
+  const saved = fs.readFileSync(rf, 'utf8');
+  fs.writeFileSync(rf, JSON.stringify({ ...JSON.parse(saved), wakeCount: 7 }));
+  await assert.rejects(closeUnverified(w.env, p, 'keel', EV), /counter \\(outbox receipt wakeCount 7, the wake is count 1\\)/);
+  fs.writeFileSync(rf, JSON.stringify({ ...JSON.parse(saved), prev: { wakeCount: 4, digestHash: JSON.parse(saved).prev.digestHash } }));
+  await assert.rejects(closeUnverified(w.env, p, 'keel', EV), /continuity/);
+  fs.rmSync(rf);
+  await assert.rejects(closeUnverified(w.env, p, 'keel', EV), /outbox-receipt \\(no receipt/);
+  assert.equal(seatOf(w).wakeCount, 0);
+  assert.equal(seatOf(w).pendingWake.wakeId, 'keel-w0001');
+});
+
+test('CU-CLI the evidence reference is three distinct flags: --attest-out-of-band (switch) + --attest-verified-by + --attest-surface + --attest-at, only on wake --close-unverified', async () => {
+  const { w, p } = await instanceTwo();
+  const chunks = [];
+  const orig = process.stdout.write.bind(process.stdout);
+  process.stdout.write = (c) => (chunks.push(String(c)), true);
+  const base = ['wake', '--registry', w.registry, '--seat', 'keel'];
+  const inj = { env: w.env };
+  const ev = ['--attest-verified-by', EV.verifiedBy, '--attest-surface', EV.surface, '--attest-at', EV.at];
+  const url = ['--url', 'ws://127.0.0.1:9191'];
+  const codes = [];
+  try {
+    codes.push(await main([...base, '--attest-out-of-band', ...ev, ...url], inj)); // no --close-unverified
+    codes.push(await main([...base, '--close-unverified', '--attest-out-of-band', '--attest-surface', EV.surface, '--attest-at', EV.at, ...url], inj)); // who missing
+    codes.push(await main([...base, '--close-unverified', '--attest-out-of-band', '--attest-verified-by', '  ', '--attest-surface', EV.surface, '--attest-at', EV.at, ...url], inj)); // blank
+    codes.push(await main([...base, '--close-unverified', ...ev, ...url], inj)); // evidence without the switch
+    codes.push(await main([...base, '--close-unverified', '--attest-out-of-band', ...ev, '--detached-child', 'x', ...url], inj)); // runner-shaped
+    codes.push(await main(['rotate', '--registry', w.registry, '--seat', 'keel', '--attest-out-of-band', ...ev], inj));
+    codes.push(await main([...base, '--close-unverified', '--attest-out-of-band', ...ev.slice(0, 4), '--attest-at', 'not-a-time', ...url], inj)); // verb refuses the time
+    assert.equal(seatOf(w).pendingWake.wakeId, 'keel-w0001', 'no refusal moved the seat');
+    codes.push(await main([...base, '--close-unverified', '--attest-out-of-band', ...ev, ...url], inj));
+  } finally {
+    process.stdout.write = orig;
+  }
+  assert.deepEqual(codes, [2, 2, 2, 2, 2, 2, 1, 0], chunks.join('').slice(-900));
+  const outs = chunks.join('').split(/\\n(?=\\{)/).map((s) => JSON.parse(s));
+  assert.match(outs[0].message, /only for wake --close-unverified/);
+  assert.match(outs[1].message, /missing --attest-verified-by/);
+  assert.match(outs[2].message, /--attest-verified-by must not be blank/);
+  assert.match(outs[3].message, /only with --attest-out-of-band/);
+  assert.match(outs[4].message, /does not combine with --detached-child/);
+  assert.match(outs[5].message, /not a rotate flag/);
+  assert.match(outs[6].message, /ISO-8601/);
+  assert.equal(outs[7].ok, true);
+  assert.deepEqual(outs[7].seat.lastReceiptRef.override.evidence, EV);
+  assert.deepEqual(receiptAt(p, 'keel-w0001').attestation.evidence, EV);
+});
+'''
+open(p,'w').write(s)
+EOF
+npx tsc -b 2>&1 | head; node --test tests/seat-close-attested.test.mjs 2>&1 | grep -v "^#\|duration_ms\|^ *\.\.\.\|^ *---\|    at " | head -50
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_01HQoJzHKX8jtFatnzEbbEeg (keyed ticket)
