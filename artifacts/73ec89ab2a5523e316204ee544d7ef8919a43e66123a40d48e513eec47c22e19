@@ -1,0 +1,93 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_01DMEZVbKWyU35ZAprNsKsC1 (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T17:45:43.454Z (1s ago). why uncovered: forbidden: ssh. exact gate text:
+python3 - <<'EOF'
+p='test_tv31_controls.py'
+s=open(p).read()
+s=s.replace('''import re
+import unittest
+
+import tv15_docs as D
+from traceview import cli, skin
+''','''import re
+import unittest
+
+import test_panel_control as T
+import tv15_docs as D
+from traceview import api, cli, gateclass as G, panelcontrol as P, skin
+''')
+s=s.replace('''
+
+if __name__ == "__main__":''','''
+
+class WidenedClass(unittest.TestCase):
+    """Decision #417: tool-confirmation substance joins the panel-answerable class set."""
+
+    def gate(self, kind="tool-confirmation", cmd="ssh mac 'ls ~'"):
+        return {"kind": kind, "id": "g1", "toolInput": cmd}
+
+    def test_W1_the_set_is_the_standing_classes_plus_tool_confirmation_and_nothing_else(self):
+        self.assertEqual(G.PANEL_ANSWERABLE_CLASSES, G.STANDING_CLASSES + (G.TOOL_CONFIRMATION,))
+        self.assertEqual(len(G.STANDING_CLASSES), 7)  # the standing set itself is unchanged
+
+    def test_W2_a_standing_class_is_never_relabelled(self):
+        c = G.classify_gate(self.gate(cmd="ls -la"), T.WD, T.HOME, "x")
+        self.assertEqual(c["class"], G.RECON)
+
+    def test_W3_an_excluded_command_is_answerable_as_tool_confirmation_with_the_envelopes_words_kept(self):
+        c = G.classify_gate(self.gate(), T.WD, T.HOME, "x")
+        self.assertEqual(c["class"], G.TOOL_CONFIRMATION)
+        self.assertIn("forbidden: ssh", c["reason"])
+        self.assertEqual(c["command_hash"], G.command_hash("ssh mac 'ls ~'"))
+
+    def test_W4_what_stays_out_of_class(self):
+        out = lambda g, wd=T.WD, home=T.HOME, src="x": G.classify_gate(g, wd, home, src)["class"]
+        self.assertIsNone(out(self.gate(kind="input", cmd=None)))            # not a tool-confirmation
+        self.assertIsNone(out(self.gate(cmd=None)))                          # no exact command on record
+        self.assertIsNone(out(self.gate(cmd="   ")))                         # blank is not a command
+        self.assertIsNone(out(self.gate(), home=None))                       # classification off
+        self.assertIsNone(out(self.gate(), wd=None, src="registry-terminal:done"))  # residue (OQ-5)
+        self.assertEqual(out(self.gate(), wd=None, src="no-registered-workdir"), G.TOOL_CONFIRMATION)
+
+    def test_W5_a_non_string_tool_input_binds_by_its_canonical_json(self):
+        g = self.gate(cmd={"command": "ls"})
+        c = G.classify_gate(g, T.WD, T.HOME, "x")
+        self.assertEqual((c["class"], c["command_hash"]), (G.TOOL_CONFIRMATION, G.command_hash({"command": "ls"})))
+
+    def test_W6_the_record_validator_and_collector_accept_the_widened_class(self):
+        rec = {"gate_id": "g", "session": "s", "command_hash": "h", "class": G.TOOL_CONFIRMATION,
+               "at": "2026-12-17T08:00:00Z", "actor": "panel",
+               "result": {"verb": P.ANSWER_INTENT, "status": "answered"}}
+        self.assertTrue(P.valid_record(rec))
+        self.assertFalse(P.valid_record(dict(rec, **{"class": "anything-else"})))
+
+
+class WidenedLeg(unittest.TestCase):
+    build = T.ExecutorLeg.build
+    submit = T.ExecutorLeg.submit
+
+    def test_W7_an_ssh_gate_is_answered_through_the_return_leg_under_the_widened_class(self):
+        self.build(["ssh"])
+        it = self.submit("ssh")
+        self.assertEqual(it["class"], G.TOOL_CONFIRMATION)
+        self.lane.calls.clear()
+        r = self.ex.cycle()
+        self.assertEqual((r["executed"], r["delivered"]), ([it["intent_id"]], 1))
+        rec = api.build_snapshot(self.c)["actions"][0]
+        self.assertEqual((rec["class"], rec["actor"], rec["result"]["status"]),
+                         (G.TOOL_CONFIRMATION, "panel", "answered"))
+        self.assertEqual(rec["command_hash"], G.command_hash(T.fx("ssh")["gate"]["toolInput"]))
+
+    def test_W8_the_executor_still_refuses_a_class_that_is_not_the_fresh_classification(self):
+        self.build(["ssh"])
+        it = self.submit("ssh")
+        it = dict(it)
+        # an intent that claims a standing class for a command the envelope refuses is refused at the executor
+        status, detail, _ = self.ex._answer(dict(it, **{"class": G.RECON}))
+        self.assertEqual(status, "refused")
+        self.assertIn("live classification", detail)
+
+
+if __name__ == "__main__":''')
+open(p,'w').write(s)
+EOF
+cd ../.. && PYTHONPATH=. python3 -m unittest traceview/tests/test_tv31_controls.py 2>&1 | grep -v Warn | tail -20
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01DMEZVbKWyU35ZAprNsKsC1 (keyed ticket)
