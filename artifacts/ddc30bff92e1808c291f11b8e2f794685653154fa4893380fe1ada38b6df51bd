@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-f081502d1bac",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07",
+    "turnId": "bc4553b2-4d31-41bf-a989-b0d5a38265ef",
+    "gateId": "toolu_011GcbU6cUQC5r315dLtEo3f",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/convening-w0290-02/inputs && for f in descriptors/*.json; do python3 -c \"import json;d=json.load(open('$f'))['axes'];print('$f',d['model-family-tier'],d.get('persistence'),d.get('cost-class'))\"; done; python3 -c \"import json;d=json.load(open('room-spec.json'));print(d['seating'],d['note_taker'])\"; ls ../sets; ls ../sets/*",
+  "escalated_at": "2026-12-17T18:49:52.350Z",
+  "due": "2026-12-17T18:54:52.350Z",
+  "fired_at": "2026-12-17T18:54:52.352Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_011GcbU6cUQC5r315dLtEo3f (tool-confirmation) on ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 turn bc4553b2-4d31-41bf-a989-b0d5a38265ef. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-f081502d1bac --by <hand>. command: cd ~/ahpd-spike/work/convening-w0290-02/inputs && for f in descriptors/*.json; do python3 -c \"import json;d=json.load(open('$f'))['axes'];print('$f',d['model-family-tier'],d.get('persistence'),d.get('",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
