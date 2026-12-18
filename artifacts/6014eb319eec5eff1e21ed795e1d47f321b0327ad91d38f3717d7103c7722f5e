@@ -1,0 +1,54 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gx-61fde46e5558",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af",
+    "turnId": "8f364ee0-2a82-48de-ae4f-7570309ac2c0",
+    "gateId": "toolu_015tAryW4afP6q7eNV6Aw5CM",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 -I - <<'E'\np='pilot/reconcile.mjs'\ns=open(p).read()\ns=s.replace(\"import { deriveLane } from './lane.mjs';\",\"import { deriveLane } from './lane.mjs';\\nimport { canonical } from '../derive.mjs';\")\nold=\"  for (const e of feedEvents) if (!nativeIds.has(e.event_id)) note(\"\nnew=\"\"\"  for (const e of feedEvents) {\n    const n = nativeIds.get(e.event_id);\n    if (n && (canonical(n.payload) !== canonical(e.payload) || n.at !== e.at || n.kind !== e.kind || n.causal !== e.causal)) note('R2-wire-cont",
+  "escalated_at": "2026-12-17T18:03:03.159Z",
+  "due": "2026-12-17T18:33:03.159Z",
+  "fired_at": "2026-12-17T18:33:03.553Z",
+  "age_s": 1800,
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_015tAryW4afP6q7eNV6Aw5CM (tool-confirmation) on ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af turn 8f364ee0-2a82-48de-ae4f-7570309ac2c0. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-61fde46e5558 --by <hand>. command: python3 -I - <<'E'\np='pilot/reconcile.mjs'\ns=open(p).read()\ns=s.replace(\"import { deriveLane } from './lane.mjs';\",\"import { deriveLane } from './lane.mjs';\\nimport { canonical } from '../derive.mjs';",
+  "ack": null,
+  "surface": "MAIN CHAT",
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-61fde46e5558 --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af"
+    }
+  ]
+}
