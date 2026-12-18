@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-621acc277d4a",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de",
+    "gateId": "toolu_011FfZcF19hgK9Rcf825JRnQ",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "mkdir -p /tmp/seats395/acc && cat > /tmp/seats395/render_seats.py <<'EOF'\n\"\"\"SEATS-395 acceptance: render the Seats widget through the board's own\nregistry path (sec_seats -> assess -> render_widget), plus the watcher-rail\nconvenings line. Paths come from the env (CONVENINGS_STATE etc.).\"\"\"\nimport importlib.util, os, sys\nwt = sys.argv[1]\nsys.path.insert(0, wt)\nspec = importlib.util.spec_from_file_location(\"cb\", os.path.join(wt, \"coordinator-board.py\"))\nb = importlib.util.module_from_spec(spec); ",
+  "escalated_at": "2026-12-17T18:53:19.901Z",
+  "due": "2026-12-17T18:53:19.901Z",
+  "fired_at": "2026-12-17T18:53:20.117Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_011FfZcF19hgK9Rcf825JRnQ (tool-confirmation) on ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-621acc277d4a --by <hand>. command: mkdir -p /tmp/seats395/acc && cat > /tmp/seats395/render_seats.py <<'EOF'\n\"\"\"SEATS-395 acceptance: render the Seats widget through the board's own\nregistry path (sec_seats -> assess -> render_widget),",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
