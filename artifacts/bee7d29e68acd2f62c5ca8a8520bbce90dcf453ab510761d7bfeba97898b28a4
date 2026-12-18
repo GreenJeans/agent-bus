@@ -1,0 +1,20 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01CNqZdnv2ZS5fsqjMsqc4JG (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T22:31:19.362Z (1s ago). why uncovered: command substitution. exact gate text:
+cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'
+p='README.md'
+s=open(p).read()
+s=s.replace('''- **Covered gate.** It answers every gate inside the standing answers (`gate-answer.py`'s envelope and caps,
+  executed by `answer_gate.sh`), then writes `gate_standing_answered`.
+- **Everything else.** It writes `gate_uncovered` with the gate's exact text.''','''- **Covered gate.** It answers every gate inside its own class set (`gate_classes.py`: the workdir envelope with the
+  tier-1 shapes, declared `also_write` coverage, `fleet:read`, the confined reversible classes; caps from
+  `gate-answer.py`; executed by `answer_gate.sh`), then writes `gate_standing_answered` and one row to the single
+  answer ledger (`gate_ledger.py`).
+- **Root-sweep search** (`~`, `/Users/<u>`, `/`). It denies the gate and steers the session (`gate_refused`).
+- **Everything else.** It writes `gate_uncovered` with the gate's exact text, and keeps re-evaluating it while the
+  session is live and the gate is still open (no clock bound). A stood-down session is never answered.''')
+s=s.replace('''- For a `gate_uncovered` line, it surfaces''','''- For a `gate_refused` line, it logs a `refusal-receipt`. A later `gate_resolved` is attributed to the leg
+  (`how: standing-answered` / `refused-steered`); attend's own claim stays as `feed_answerer` / `feed_how`.
+- For a `gate_uncovered` line, it surfaces''')
+open(p,'w').write(s)
+E
+cd tests && python3 -W ignore -m unittest discover -p "test_*.py" 2>&1 | tail -3; /usr/bin/python3 -W ignore -m unittest discover -p "test_*.py" 2>&1 | tail -3
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01CNqZdnv2ZS5fsqjMsqc4JG (keyed ticket)

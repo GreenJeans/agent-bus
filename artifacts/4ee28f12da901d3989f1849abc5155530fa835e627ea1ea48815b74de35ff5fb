@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-a133ffadd51f",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01CNqZdnv2ZS5fsqjMsqc4JG",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='README.md'\ns=open(p).read()\ns=s.replace('''- **Covered gate.** It answers every gate inside the standing answers (`gate-answer.py`'s envelope and caps,\n  executed by `answer_gate.sh`), then writes `gate_standing_answered`.\n- **Everything else.** It writes `gate_uncovered` with the gate's exact text.''','''- **Covered gate.** It answers every gate inside its own class set (`gate_classes.py`: the workdir envelope with the\n  tier-1 shapes, declared `also_write` coverage, `fleet:read`, the confined reversible classes; caps from\n  `gate-answer.py`; executed by `answer_gate.sh`), then writes `gate_standing_answered` and one row to the single\n  answer ledger (`gate_ledger.py`).\n- **Root-sweep search** (`~`, `/Users/<u>`, `/`). It denies the gate and steers the session (`gate_refused`).\n- **Everything else.** It writes `gate_uncovered` with the gate's exact text, and keeps re-evaluating it while the\n  session is live and the gate is still open (no clock bound). A stood-down session is never answered.''')\ns=s.replace('''- For a `gate_uncovered` line, it surfaces''','''- For a `gate_refused` line, it logs a `refusal-receipt`. A later `gate_resolved` is attributed to the leg\n  (`how: standing-answered` / `refused-steered`); attend's own claim stays as `feed_answerer` / `feed_how`.\n- For a `gate_uncovered` line, it surfaces''')\nopen(p,'w').write(s)\nE\ncd tests && python3 -W ignore -m unittest discover -p \"test_*.py\" 2>&1 | tail -3; /usr/bin/python3 -W ignore -m unittest discover -p \"test_*.py\" 2>&1 | tail -3",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='README.md'\ns=open(p).read()\ns=s.replace('''- **Covered gate.** It answers every gate inside the standing answers (`gate-answer.py`'s envelope and caps,\n  executed by `answer_gate.sh`), then writes `gate_standing_answered`.\n- **Everything else.** It writes `gate_uncovered` with the gate's exact text.''','''- **Covered gate.** It answers every gate inside its own class set (`gate_classes.py`: the workdir envelope with the\n  tier-1 shapes, declared `also_write` coverage, `fleet:read`, the confined reversible classes; caps from\n  `gate-answer.py`; executed by `answer_gate.sh`), then writes `gate_standing_answered` and one row to the single\n  answer ledger (`gate_ledger.py`).\n- **Root-sweep search** (`~`, `/Users/<u>`, `/`). It denies the gate and steers the session (`gate_refused`).\n- **Everything else.** It writes `gate_uncovered` with the gate's exact text, and keeps re-evaluating it while the\n  session is live and the gate is still open (no clock bound). A stood-down session is never answered.''')\ns=s.replace('''- For a `gate_uncovered` line, it surfaces''','''- For a `gate_refused` line, it logs a `refusal-receipt`. A later `gate_resolved` is attributed to the leg\n  (`how: standing-answered` / `refused-steered`); attend's own claim stays as `feed_answerer` / `feed_how`.\n- For a `gate_uncovered` line, it surfaces''')\nopen(p,'w').write(s)\nE\ncd tests && python3 -W ignore -m unittest discover -p \"test_*.py\" 2>&1 | tail -3; /usr/bin/python3 -W ignore -m unittest discover -p \"test_*.py\" 2>&1 | tail -3",
+  "escalated_at": "2026-12-17T22:31:19.362Z",
+  "due": "2026-12-17T22:31:21.324Z",
+  "fired_at": "2026-12-17T22:31:21.326Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01CNqZdnv2ZS5fsqjMsqc4JG (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T22:31:19.362Z (1s ago). why uncovered: command substitution. exact gate text:\ncd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='README.md'\ns=open(p).read()\ns=s.replace('''- **Covered gate.** It answers every gate inside the standing answers (`gate-answer.py`'s envelope and caps,\n  executed by `answer_gate.sh`), then writes `gate_standing_answered`.\n- **Everything else.** It writes `gate_uncovered` with the gate's exact text.''','''- **Covered gate.** It answers every gate inside its own class set (`gate_classes.py`: the workdir envelope with the\n  tier-1 shapes, declared `also_write` coverage, `fleet:read`, the confined reversible classes; caps from\n  `gate-answer.py`; executed by `answer_gate.sh`), then writes `gate_standing_answered` and one row to the single\n  answer ledger (`gate_ledger.py`).\n- **Root-sweep search** (`~`, `/Users/<u>`, `/`). It denies the gate and steers the session (`gate_refused`).\n- **Everything else.** It writes `gate_uncovered` with the gate's exact text, and keeps re-evaluating it while the\n  session is live and the gate is still open (no clock bound). A stood-down session is never answered.''')\ns=s.replace('''- For a `gate_uncovered` line, it surfaces''','''- For a `gate_refused` line, it logs a `refusal-receipt`. A later `gate_resolved` is attributed to the leg\n  (`how: standing-answered` / `refused-steered`); attend's own claim stays as `feed_answerer` / `feed_how`.\n- For a `gate_uncovered` line, it surfaces''')\nopen(p,'w').write(s)\nE\ncd tests && python3 -W ignore -m unittest discover -p \"test_*.py\" 2>&1 | tail -3; /usr/bin/python3 -W ignore -m unittest discover -p \"test_*.py\" 2>&1 | tail -3\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01CNqZdnv2ZS5fsqjMsqc4JG (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
