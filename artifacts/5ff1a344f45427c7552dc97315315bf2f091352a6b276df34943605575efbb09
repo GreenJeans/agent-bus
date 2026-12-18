@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-8fcee7275eb6",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01197qrVUGJsgpnw84TMHVME",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/0f5bcf53-bc54-4759-bcda-80ff1fe4e672",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "690e1d9b-8528-4575-bcea-3493dca07e08"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "no registered workdir for the session (no-registered-workdir)",
+  "classification": "uncovered:no-workdir",
+  "gate_text": "cd ~/ahpd-spike/work && for d in mcp-loadouts merge-d0221-main skill-children-axis agentsmd-synthesis knowledge-sets-axis axis-registry-review hooks-spike; do echo \"=== $d\"; ls -la $d | head -30; done; ls -d *publish* 2>/dev/null",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work && for d in mcp-loadouts merge-d0221-main skill-children-axis agentsmd-synthesis knowledge-sets-axis axis-registry-review hooks-spike; do echo \"=== $d\"; ls -la $d | head -30; done; ls -d *publish* 2>/dev/null",
+  "escalated_at": "2026-12-18T18:51:35.330Z",
+  "due": "2026-12-18T18:51:37.139Z",
+  "fired_at": "2026-12-18T18:51:37.142Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/0f5bcf53-bc54-4759-bcda-80ff1fe4e672",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/0f5bcf53-bc54-4759-bcda-80ff1fe4e672 gate toolu_01197qrVUGJsgpnw84TMHVME (tool-confirmation) turn 690e1d9b-8528-4575-bcea-3493dca07e08. opened 2026-12-18T18:51:35.330Z (1s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:\ncd ~/ahpd-spike/work && for d in mcp-loadouts merge-d0221-main skill-children-axis agentsmd-synthesis knowledge-sets-axis axis-registry-review hooks-spike; do echo \"=== $d\"; ls -la $d | head -30; done; ls -d *publish* 2>/dev/null\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/0f5bcf53-bc54-4759-bcda-80ff1fe4e672 --gate toolu_01197qrVUGJsgpnw84TMHVME (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
