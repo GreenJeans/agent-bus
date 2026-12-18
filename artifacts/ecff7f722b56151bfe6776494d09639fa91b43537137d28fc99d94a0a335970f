@@ -1,0 +1,69 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 gate toolu_01QH6So2YurWno5qaxd5NC5n (tool-confirmation) turn 66546774-3447-444a-a2e1-4e7b93ae43ce. opened 2026-12-17T19:47:09.766Z (1s ago). why uncovered: command substitution. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/tv27-fix && cat > DONE-FTV27.md <<'EOF'
+COMPLETE
+
+# DONE — F-TV-27: dwell state-label conflict (WAITING-GATE vs stood-down disposition)
+
+Branch `build/tv27-dwell-labels`, head `38b70ed695996db7736c2054d0bf00fc879cbec9` (base origin/main 3e3e475, one commit).
+Pushed with the deploy key (`git -c core.sshCommand= push origin`, key ~/.ssh/id_ed25519_agentmesh_deploy). `ls-remote origin build/tv27-dwell-labels` returns the same sha. This supersedes the earlier BLOCKED note.
+
+## Disposition source
+The collector reads the census's stood-down registry: `~/workspace/agent-platforms/stood-down-sessions.json` on the coordinator VM (kind `stood-down-sessions/1`). That is the registry of record, and the census reads the same file. I added no second disposition surface.
+- It is a new optional config source `stood_down` with a `path`. If the source isn't configured, there is no disposition check and behaviour is unchanged. The source report for it only appears when it is configured.
+- It is read fresh on every `collect_all` pass and never cached or copied into the app tree. A test asserts no `stood-down-sessions.json` exists under `traceview/`.
+- Membership means the gate's session URI equals an entry's `session` field. Presence is the disposition.
+- Tests pin the registry's shape (`kind` + `sessions[].session`), not the contents of the VM snapshot. Their fixtures are written to a temp dir per test.
+- The evidence render below reads the staged snapshot `inputs/stood-down-sessions.json` in place. That file is a dev fixture only, a byte copy of the VM file.
+- If the registry is unreadable or has the wrong kind, the WAITING-GATE claim stands, the rows say `stood_down` degraded, and the source reports degraded. It does not silently drop the claim.
+
+## What changed (derivation/render only)
+No census, registry or run-state changes.
+- `collectors.py`: `load_stood_down()` reads the registry first in `collect_all` and passes it to the `ahp` and `sessions` collectors.
+  - **ahp:** for a stood-down session, `panel.open_gates` is emptied. The gate observations stay on `panel.stood_down.parked_gates`, and the activity events are relabelled `gate-parked`. An unowned session row gets a CLOSED claim with basis `stood-down` and `since=stood_down_at`, and no WAITING-GATE claim. An owned row (agent, build or room) just doesn't take the WAITING-GATE claim from that session.
+  - **sessions:** the census sessions source applies the same check to its `input_needed`/`gate_id` claim.
+- `skin.py`:
+  - **Dwell section:** the actionable list drops history-state rows. Closed rows with a dwell go to a `History (closed, not actionable)` fold, `data-dwell-history`.
+  - **Session panel:** it shows a `stood down at … (build) · reason · parked gate(s) (designed park, not waiting)` line.
+- `config.example.json` and `README.md` document the new source.
+
+## Pins
+- **TV27-1** (`test_tv27_dwell_labels.TV27_1`, 4 tests).
+  - The three originals (39029510, 756027d6, 01df893f) with a gate event plus stood-down disposition render CLOSED with detail "stood down…". They carry no WAITING-GATE, even in `also`. `open_gates` is empty, the parked gate is kept and labelled, and the rollup counts 0 open.
+  - The same fixture with an empty registry, or with no `stood_down` source, renders WAITING-GATE.
+  - A non-listed live session in the same snapshot still renders WAITING-GATE.
+  - The census-sessions path is gated the same way.
+  - An unreadable registry leaves the claim and flags `stood_down` degraded.
+- **TV27-2** (`TV27_2`, 2 tests).
+  - Closed rows with 21h53m, 12h54m and 1m dwell, and the three stood-down sessions, are in the Dwell History fold and absent from the actionable list.
+  - Open rows are unchanged: 4 actionable entries.
+- **TV27-3** (`TV27_3`, 3 tests).
+  - Removing a session from the registry file and re-running the same config returns that session to WAITING-GATE on the next pass, while the other entries stay CLOSED.
+  - A wrong `kind`, a bare uuid and a non-matching URI each leave WAITING-GATE.
+  - No registry copy exists under the app tree.
+
+## Render evidence (fixture render, in `evidence/`)
+The fixture is a synthetic feed (`evidence/gate-events.jsonl`) with one open gate each on the three originals plus one live session. The registry is the staged `inputs/stood-down-sessions.json`, read in place. The live panel cache for the originals is VM-only, so this is a fixture render, not the hosted page.
+- `dwell-after.png` and `page-after.png`:
+  - Dwell lists only the live gate as actionable.
+  - The History fold holds 01df893f, 39029510 and 756027d6 as CLOSED, with "stood down at 2026-12-16T22:05:00-08:00 (t-c-harness / t-a-tailer / t-b-receiver…)".
+  - The Sessions section shows them under "Closed sessions (history) 3".
+  - The `stood_down` source shows ok: "6 sessions; designed parks".
+- `dwell-before-no-disposition.png`: the same fixture without the registry shows all four as WAITING-GATE dwell rows. This is the pre-fix behaviour and the pin-1 control.
+- `render-*.html` are the page sources.
+
+## Floors (against the 3e3e475 baseline, run sequentially)
+| Floor | Baseline 3e3e475 | Branch 38b70ed |
+|---|---|---|
+| Python (`unittest discover traceview/tests`) | 330 OK | 339 OK (+9 new TV27) |
+| Playwright (`tools/traceview-e2e`, `npx playwright test`) | 91 passed | 91 passed |
+| Server (`mcp-servers/agent-mesh` `npm test`, `COPYFILE_DISABLE=1`) | 2589 tests, 2586 pass, 3 skipped, 0 fail | 2589 tests, 2586 pass, 3 skipped, 0 fail |
+
+The traceview e2e `evidence/` files were restored after each Playwright run, so the branch has no evidence churn. Both server runs were sequential, with no TS-2 flake.
+
+## Notes
+- No existing tests changed. I first put `stood_down` in `api.CONTENT_EXPECTATION_S`, but a test pins that table to the enumerating plus overlay sources. I reverted that and report the source with a `definitions`-role content stamp, the newest `stood_down_at`, so it is never aged to stale.
+- The deploy remote in this clone is `origin`, not `github`.
+- On the hosted deploy, the VM-side config needs `sources.stood_down.path` pointing at `~/workspace/agent-platforms/stood-down-sessions.json`. The Mac has no such file.
+EOF
+head -1 DONE-FTV27.md
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 --gate toolu_01QH6So2YurWno5qaxd5NC5n (keyed ticket)
