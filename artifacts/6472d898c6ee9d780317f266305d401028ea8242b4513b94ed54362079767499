@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-dc8ea3253ebb",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+    "turnId": "36c98097-6768-4388-abf8-6fca3028e2cd",
+    "gateId": "toolu_01J9kmPcJN9mhtFwjAxLkKVF",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='tests/tv31.spec.ts'; s=open(p).read()\ns=s.replace(\"\"\"    const closed = page.locator('details:not([open])').first();\n    await closed.locator('> summary').first().click();\n    await expect(closed).toHaveAttribute('open', '');\"\"\",\"\"\"    const closed = page.locator('details[data-ahp]').first();\n    await expect(closed).not.toHaveAttribute('open', '');\n    await closed.locator('> summary').first().click();\n    await expect(closed).toHaveAttribute('open', '');\"\"\")\nopen(p,'w').wr",
+  "escalated_at": "2026-12-17T22:15:04.403Z",
+  "due": "2026-12-17T22:20:04.403Z",
+  "fired_at": "2026-12-17T22:20:04.405Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01J9kmPcJN9mhtFwjAxLkKVF (tool-confirmation) on ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 turn 36c98097-6768-4388-abf8-6fca3028e2cd. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-dc8ea3253ebb --by <hand>. command: python3 - <<'EOF'\np='tests/tv31.spec.ts'; s=open(p).read()\ns=s.replace(\"\"\"    const closed = page.locator('details:not([open])').first();\n    await closed.locator('> summary').first().click();\n    awa",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
