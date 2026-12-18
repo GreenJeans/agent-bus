@@ -1,0 +1,199 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/75f5faeb-8457-4872-a027-9b3b6b20d120 gate toolu_012QLEo2Fk5SpaL72diFvspL (tool-confirmation) turn c16840c1-9b33-4263-aace-6d85537332c6. opened 2026-12-18T03:36:29.482Z (1s ago). why uncovered: heredoc body fails body vetting (subprocess/network/spawn token). exact gate text:
+mkdir -p ~/ahpd-spike/work/approval-verification/build && cd ~/ahpd-spike/work/approval-verification/build && cat > approval_store.py <<'EOF'
+"""Append-only approval store (D-0242 / M-028, Option A).
+
+Layout under STORE_DIR:
+  ledger.jsonl        approval records, hash-chained, written ONLY by ApprovalRecorder.record_approval
+  consumed/<nonce>    one file per consumed nonce, created O_EXCL by ConsumptionMarker (the executing connector)
+No update or delete code path exists anywhere in this module.
+Read-only access for agents/lanes: ApprovalReader / the CLI (lookup, list, verify-chain only).
+"""
+import hashlib, json, os, sys, time, secrets, fcntl
+
+def sha256(b):
+    if isinstance(b, str): b = b.encode()
+    return hashlib.sha256(b).hexdigest()
+
+def envelope_digest(env):
+    """Deterministic digest of the execution envelope. Inputs only; no judgment."""
+    canon = {
+        "recipients": sorted(a.strip().lower() for k in ("to", "cc", "bcc") for a in env.get(k, [])),
+        "subject": env["subject"],
+        "body_sha256": sha256(env["body"]),
+        "attachment_sha256": sorted(env.get("attachment_sha256", [])),
+        "referents": {k: env["referents"][k] for k in sorted(env.get("referents", {}))},
+        "actor": env.get("actor", ""),
+        "operation": env.get("operation", "mail.send"),
+    }
+    return sha256(json.dumps(canon, sort_keys=True, separators=(",", ":")))
+
+class ApprovalReader:
+    """Read-only surface handed to agents and lanes."""
+    def __init__(self, store_dir):
+        self.dir = store_dir
+        self.ledger = os.path.join(store_dir, "ledger.jsonl")
+    def records(self):
+        if not os.path.exists(self.ledger): return []
+        with open(self.ledger) as f:
+            return [json.loads(l) for l in f if l.strip()]
+    def lookup(self, nonce):
+        for r in self.records():
+            if r["nonce"] == nonce: return r
+        return None
+    def is_consumed(self, nonce):
+        return os.path.exists(os.path.join(self.dir, "consumed", nonce))
+    def verify_chain(self):
+        prev = "0" * 64
+        for r in self.records():
+            body = {k: v for k, v in r.items() if k != "record_hash"}
+            if r["prev"] != prev or sha256(json.dumps(body, sort_keys=True)) != r["record_hash"]:
+                return False
+            prev = r["record_hash"]
+        return True
+
+class ApprovalRecorder(ApprovalReader):
+    """Held ONLY by the approval-presenting surface; called on the recorded tap event."""
+    def record_approval(self, envelope, approval_id, approver):
+        os.makedirs(os.path.join(self.dir, "consumed"), exist_ok=True)
+        fd = os.open(self.ledger, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX)
+            recs = self.records()
+            body = {"approval_id": approval_id, "approver": approver, "approved_at": time.time(),
+                    "nonce": secrets.token_hex(16), "digest": envelope_digest(envelope),
+                    "prev": recs[-1]["record_hash"] if recs else "0" * 64}
+            body["record_hash"] = sha256(json.dumps(body, sort_keys=True))
+            os.write(fd, (json.dumps(body) + "\n").encode())
+            return body
+        finally:
+            os.close(fd)
+
+class ConsumptionMarker(ApprovalReader):
+    """Held by the executing connector. Atomic single-use: O_EXCL create; cannot be undone here."""
+    def consume(self, nonce):
+        os.makedirs(os.path.join(self.dir, "consumed"), exist_ok=True)
+        try:
+            os.close(os.open(os.path.join(self.dir, "consumed", nonce), os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o444))
+            return True
+        except FileExistsError:
+            return False
+
+if __name__ == "__main__":  # agent-facing CLI: read-only commands only
+    cmds = {"lookup", "list", "verify-chain"}
+    if len(sys.argv) < 3 or sys.argv[2] not in cmds:
+        print("refused: store is append-only; agent surface offers only " + ", ".join(sorted(cmds)), file=sys.stderr); sys.exit(2)
+    r = ApprovalReader(sys.argv[1]); c = sys.argv[2]
+    if c == "list": print(json.dumps(r.records(), indent=1))
+    elif c == "lookup": print(json.dumps(r.lookup(sys.argv[3]), indent=1))
+    else: print(r.verify_chain())
+EOF
+cat > musemail_verifier.py <<'EOF'
+"""Connector-layer verifier wrapped around the Muse Mail send entry point.
+Deterministic: digest vs digest, nonce unconsumed. No model, regex or policy inference."""
+import json, os, time
+from approval_store import ApprovalReader, ConsumptionMarker, envelope_digest
+
+WINDOW = 30 * 86400
+
+class CheckLog:
+    def __init__(self, path): self.path = path
+    def append(self, e):
+        e["ts"] = time.time()
+        with open(self.path, "a") as f: f.write(json.dumps(e) + "\n")
+    def rows(self):
+        if not os.path.exists(self.path): return []
+        with open(self.path) as f: return [json.loads(l) for l in f if l.strip()]
+
+class Degradation:
+    """enforce -> warn-only on budget breach; returns to enforce only via reset() after a verified fix."""
+    def __init__(self, path): self.path = path
+    def mode(self):
+        return json.load(open(self.path))["mode"] if os.path.exists(self.path) else "enforce"
+    def _set(self, mode, why):
+        json.dump({"mode": mode, "why": why, "ts": time.time()}, open(self.path, "w"))
+    def evaluate(self, log, now=None):
+        now = now or time.time()
+        rows = [r for r in log.rows() if r.get("ts", 0) > now - WINDOW and r["kind"] == "check"]
+        ex = sum(1 for r in rows if r["result"] in ("match", "block"))
+        fb = sum(1 for r in rows if r.get("false_block"))
+        # evaluation: <=1 false block per 50 executions; two in a rolling 30 days breach
+        if self.mode() == "enforce" and (fb >= 2 or (ex >= 50 and fb > ex / 50)):
+            self._set("warn-only", f"false_blocks={fb} executions={ex}")
+        return fb, ex
+    def reset(self, verified_fix_note): self._set("enforce", "reset: " + verified_fix_note)
+
+class MuseMailConnector:
+    def __init__(self, store_dir, log_path, mode_path, transport, no_record="block"):
+        self.reader = ApprovalReader(store_dir); self.marker = ConsumptionMarker(store_dir)
+        self.log = CheckLog(log_path); self.deg = Degradation(mode_path)
+        self.transport = transport; self.no_record = no_record  # class config: 'block' | 'warn'
+
+    def send(self, args, token):
+        env = {k: args[k] for k in ("to", "cc", "bcc", "subject", "body", "attachment_sha256", "referents", "actor", "operation") if k in args}
+        presented = envelope_digest(env)               # re-resolved from the actual send arguments
+        rec = self.reader.lookup(token) if token else None
+        reason = None
+        try:
+            if rec is None: reason = "no_approval_record"
+            elif presented != rec["digest"]: reason = "digest_mismatch"
+            elif self.reader.is_consumed(token): reason = "replay"
+        except Exception as e:                          # checker fault -> counted as potential false block below
+            reason = "checker_error:" + type(e).__name__
+        mode = self.deg.mode()
+        entry = {"kind": "check", "class": "mail.send", "mode": mode, "nonce": token,
+                 "presented_digest": presented, "record_digest": rec and rec["digest"],
+                 "presented_to": sorted(env.get("to", []) + env.get("cc", []) + env.get("bcc", []))}
+        warn_only = mode == "warn-only" or (reason == "no_approval_record" and self.no_record == "warn")
+        if reason is None:
+            if not self.marker.consume(token):          # lost the atomic race
+                reason = "replay"
+        if reason is None:
+            entry.update(result="match"); self.log.append(entry)
+            self.transport(args); self.deg.evaluate(self.log); return {"sent": True}
+        # false block = envelope matched the record yet checker blocked anyway (checker error / consume fault)
+        fb = bool(rec and presented == rec["digest"] and reason not in ("replay", "no_approval_record"))
+        if warn_only:
+            entry.update(result="warn", reason=reason); self.log.append(entry)
+            self.log.append({"kind": "card", "class": "mail.send", "reason": reason, "presented": presented, "record": entry["record_digest"]})
+            self.transport(args); return {"sent": True, "warned": reason}
+        entry.update(result="block", reason=reason, false_block=fb); self.log.append(entry)
+        self.deg.evaluate(self.log)
+        return {"sent": False, "refused": reason}
+EOF
+cat > proofs.py <<'EOF'
+import json, os, shutil, stat, subprocess, sys, tempfile
+sys.path.insert(0, os.path.dirname(__file__))
+from approval_store import ApprovalRecorder, ApprovalReader
+from musemail_verifier import MuseMailConnector, CheckLog
+
+d = tempfile.mkdtemp(); sink = []
+store = os.path.join(d, "store")
+rec = ApprovalRecorder(store)
+mk = lambda **kw: MuseMailConnector(store, os.path.join(d, "check.jsonl"), os.path.join(d, "mode.json"), sink.append, **kw)
+base = {"to": ["fleet-test@example.invalid"], "cc": [], "bcc": [], "subject": "s", "body": "hello", "attachment_sha256": [], "referents": {"invoice": "42"}, "actor": "milton"}
+out = {}
+c = mk()
+a = rec.record_approval(base, "card-1", "tyler")
+out["a_approved_send"] = (c.send(base, a["nonce"]), "consumed=%s" % c.reader.is_consumed(a["nonce"]), "sink=%d" % len(sink))
+b = rec.record_approval(base, "card-2", "tyler")
+chg = dict(base, to=["other@example.invalid"])
+out["b_recipient_changed"] = (c.send(chg, b["nonce"]), "sink=%d" % len(sink))
+out["c_replay"] = (c.send(base, a["nonce"]), "sink=%d" % len(sink))
+out["d_no_record"] = (c.send(base, None), c.send(base, "deadbeef"), "sink=%d" % len(sink))
+# e: mutation attempts through the agent-facing surface
+cli = lambda *a_: subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "approval_store.py"), store, *a_], capture_output=True, text=True)
+e = [cli(x) for x in (["update", a["nonce"]], ["delete", a["nonce"]], ["append", "{}"])]
+r = ApprovalReader(store)
+out["e_mutation"] = ([(p.returncode, p.stderr.strip()) for p in e], "has_write_methods=%s" % [m for m in ("record_approval", "consume", "update", "delete") if hasattr(r, m)], "chain_ok=%s" % r.verify_chain(), "records=%d" % len(r.records()))
+# f: false-block degradation switch (simulated checker faults: matching envelope, blocked anyway)
+log = CheckLog(os.path.join(d, "check.jsonl"))
+for _ in range(2): log.append({"kind": "check", "result": "block", "false_block": True})
+c.deg.evaluate(log)
+f_mode = c.deg.mode()
+g = rec.record_approval(chg, "card-3", "tyler")
+out["f_degradation"] = (f_mode, c.send(dict(chg, to=["x@example.invalid"]), g["nonce"]))
+for k, v in out.items(): print(k, json.dumps(v))
+print("--- check log"); print(open(os.path.join(d, "check.jsonl")).read())
+EOF
+python3 proofs.py 2>&1 | tee ../proofs-run.log
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/75f5faeb-8457-4872-a027-9b3b6b20d120 --gate toolu_012QLEo2Fk5SpaL72diFvspL (keyed ticket)
