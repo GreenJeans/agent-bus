@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-56863c6c3a48",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_011xzoE7Vc9ckvCP47syeppq",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/52824c22-b694-4f48-8c67-0218e93bc30d",
+    "target": "ws://100.68.246.116:9191/",
+    "turnId": "b0313768-51b9-42e8-af1c-a95d0e1ec675"
+  },
+  "target": "ws://100.68.246.116:9191/",
+  "why": "no registered workdir for the session (no-registered-workdir)",
+  "classification": "uncovered:no-workdir",
+  "gate_text": "cd /var/lib/ahpd/work; for f in tyler-specialist-v0/REGISTRY.json l2-dispatch/REGISTRY.json knowledge-sets-axis/REGISTRY.json axis-registry-review/REGISTRY.json tools-axis/REGISTRY.json b4-fail-closed/REGISTRY.json l2-langgraph-shape/REGISTRY.json tyler-specialist-v0/registry/REGISTRY.v0.5-proposed.json knowledge-sets-axis/proposal/REGISTRY.v0.6.json; do echo \"$f $(sha256sum $f|cut -c1-12) $(python3 -c \"import json,sys;d=json.load(open('$f'));print(d.get('version'),d.get('kind'),list(d.keys()))\")\"; done; ls l2-langgraph-shape s15-seed6 2>/dev/null",
+  "gate_text_truncated": false,
+  "command_shape": "cd /var/lib/ahpd/work; for f in tyler-specialist-v0/REGISTRY.json l2-dispatch/REGISTRY.json knowledge-sets-axis/REGISTRY.json axis-registry-review/REGISTRY.json tools-axis/REGISTRY.json b4-fail-closed/REGISTRY.json l2-langgraph-shape/REGISTRY.json tyler-specialist-v0/registry/REGISTRY.v0.5-proposed.json knowledge-sets-axis/proposal/REGISTRY.v0.6.json; do echo \"$f $(sha256sum $f|cut -c1-12) $(python3 -c \"import json,sys;d=json.load(open('$f'));print(d.get('version'),d.get('kind'),list(d.keys()))\")\"; done; ls l2-langgraph-shape s15-seed6 2>/dev/null",
+  "escalated_at": "2026-12-18T23:40:50.316Z",
+  "due": "2026-12-18T23:40:53.940Z",
+  "fired_at": "2026-12-18T23:40:53.952Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/52824c22-b694-4f48-8c67-0218e93bc30d",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/52824c22-b694-4f48-8c67-0218e93bc30d gate toolu_011xzoE7Vc9ckvCP47syeppq (tool-confirmation) turn b0313768-51b9-42e8-af1c-a95d0e1ec675. opened 2026-12-18T23:40:50.316Z (3s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:\ncd /var/lib/ahpd/work; for f in tyler-specialist-v0/REGISTRY.json l2-dispatch/REGISTRY.json knowledge-sets-axis/REGISTRY.json axis-registry-review/REGISTRY.json tools-axis/REGISTRY.json b4-fail-closed/REGISTRY.json l2-langgraph-shape/REGISTRY.json tyler-specialist-v0/registry/REGISTRY.v0.5-proposed.json knowledge-sets-axis/proposal/REGISTRY.v0.6.json; do echo \"$f $(sha256sum $f|cut -c1-12) $(python3 -c \"import json,sys;d=json.load(open('$f'));print(d.get('version'),d.get('kind'),list(d.keys()))\")\"; done; ls l2-langgraph-shape s15-seed6 2>/dev/null\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/52824c22-b694-4f48-8c67-0218e93bc30d --gate toolu_011xzoE7Vc9ckvCP47syeppq (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
