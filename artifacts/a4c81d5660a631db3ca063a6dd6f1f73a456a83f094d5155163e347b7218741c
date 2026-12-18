@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-6197682ce999",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/cf4a4344-0504-453d-bfc1-3f24fa82a81b",
+    "turnId": "04d74411-68c0-4433-9794-88e6976ad520",
+    "gateId": "toolu_01Lr5gbBWfjCVfRbhHQhshti",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/convene-records; for c in room-*; do node -e 'const r=JSON.parse(require(\"fs\").readFileSync(process.argv[1]+\"/convene-record.json\",\"utf8\"));const o=r.outcome;console.log(process.argv[1],r.state,o?JSON.stringify({s:o.summary,sha:o.sha256&&o.sha256.slice(0,8),rat:o.ratification,ref:o.ref}):\"-\")' $c; done; cd ~/ahpd-spike/work/auditlog-emission/wt/mcp-servers/agent-mesh; grep -rn \"outcome-summary\\|closeRoom\\|room-cli.js close\" src --include=*.ts | grep -v \"^src/room-instantiate",
+  "escalated_at": "2026-12-18T16:05:12.594Z",
+  "due": "2026-12-18T16:05:12.594Z",
+  "fired_at": "2026-12-18T16:05:12.824Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Lr5gbBWfjCVfRbhHQhshti (tool-confirmation) on ahp-session:/cf4a4344-0504-453d-bfc1-3f24fa82a81b turn 04d74411-68c0-4433-9794-88e6976ad520. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-6197682ce999 --by <hand>. command: cd ~/ahpd-spike/work/convene-records; for c in room-*; do node -e 'const r=JSON.parse(require(\"fs\").readFileSync(process.argv[1]+\"/convene-record.json\",\"utf8\"));const o=r.outcome;console.log(process.a",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
