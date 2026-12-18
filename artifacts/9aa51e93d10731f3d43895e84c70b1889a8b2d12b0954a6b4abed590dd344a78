@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-e5b7ef5e6407",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01KDJ7ymbYft2HiiDgRQtBeW",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/b8111866-b5b4-4762-b97e-2f5c36989efe",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e950ab59-1df1-482e-af31-dc9cc6fedfb5"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "mkdir target not resolvable: $S/bin",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/meta-adapter; S=$PWD/scratch; mkdir -p $S/bin $S/xdg $S/home; MUSE_INSTALL_DIR=$S/bin MUSE_NO_MODIFY_PATH=1 MUSE_LOGIN=0 MUSE_NO_AUTO_UPDATE=1 XDG_CONFIG_HOME=$S/xdg bash $S/install.sh </dev/null 2>&1 | tail -30; ls -la $S/bin",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/meta-adapter; S=$PWD/scratch; mkdir -p $S/bin $S/xdg $S/home; MUSE_INSTALL_DIR=$S/bin MUSE_NO_MODIFY_PATH=1 MUSE_LOGIN=0 MUSE_NO_AUTO_UPDATE=1 XDG_CONFIG_HOME=$S/xdg bash $S/install.sh </dev/null 2>&1 | tail -30; ls -la $S/bin",
+  "escalated_at": "2026-12-18T03:59:39.162Z",
+  "due": "2026-12-18T03:59:40.570Z",
+  "fired_at": "2026-12-18T03:59:40.571Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/b8111866-b5b4-4762-b97e-2f5c36989efe",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/b8111866-b5b4-4762-b97e-2f5c36989efe gate toolu_01KDJ7ymbYft2HiiDgRQtBeW (tool-confirmation) turn e950ab59-1df1-482e-af31-dc9cc6fedfb5. opened 2026-12-18T03:59:39.162Z (1s ago). why uncovered: mkdir target not resolvable: $S/bin. exact gate text:\ncd ~/ahpd-spike/work/meta-adapter; S=$PWD/scratch; mkdir -p $S/bin $S/xdg $S/home; MUSE_INSTALL_DIR=$S/bin MUSE_NO_MODIFY_PATH=1 MUSE_LOGIN=0 MUSE_NO_AUTO_UPDATE=1 XDG_CONFIG_HOME=$S/xdg bash $S/install.sh </dev/null 2>&1 | tail -30; ls -la $S/bin\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b8111866-b5b4-4762-b97e-2f5c36989efe --gate toolu_01KDJ7ymbYft2HiiDgRQtBeW (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01KDJ7ymbYft2HiiDgRQtBeW",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/b8111866-b5b4-4762-b97e-2f5c36989efe"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/b8111866-b5b4-4762-b97e-2f5c36989efe --gate toolu_01KDJ7ymbYft2HiiDgRQtBeW"
+    }
+  ]
+}
