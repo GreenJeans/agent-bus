@@ -1,0 +1,7 @@
+escalated gate toolu_01Hat2p3mMmJttYyDXkCxhfz (tool-confirmation) on ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 turn 36c98097-6768-4388-abf8-6fca3028e2cd. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-c88345be65d3 --by <hand>. command: python3 - <<'EOF'
+p='skin.py'; s=open(p).read()
+
+a=s.index("def gate_census(rows, ctx):")
+b=s.index("def leg_claim(claim):")
+new='''def gate_census(rows, ctx):
+    """Every open gate in the live strat
