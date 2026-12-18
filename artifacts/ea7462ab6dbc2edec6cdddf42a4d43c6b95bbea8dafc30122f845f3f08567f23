@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-f451647dcec4",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01FLSdiVY5mvY2q4pwSHzjKG",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f93dc1f3-0fc5-40ff-b567-5179026d1dd4",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "219983b1-2bf5-4200-8b68-0307ef03e716"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution: path outside workdir: ~/workspace/gate-answer-leg/",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/workspace/gate-router; F=$(ls ~/workspace/gate-answer-leg/ 2>&1|head -20); echo $F; python3 - <<'E'\nimport json,glob,os\nfor p in glob.glob(os.path.expanduser('~/workspace/gate-answer-leg/**/leg-events.jsonl'),recursive=True)+glob.glob(os.path.expanduser('~/workspace/gate-router/**/leg-events.jsonl'),recursive=True):\n    print(p)\n    for l in open(p):\n        if 'toolu_01WUGqYgtuwmYUGiTNToBRkG' in l or 'toolu_01KeBmzWKVAM36w8Jnha4Ynp' in l: print(l[:3000])\nE",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/workspace/gate-router; F=$(ls ~/workspace/gate-answer-leg/ 2>&1|head -20); echo $F; python3 - <<'E'\nimport json,glob,os\nfor p in glob.glob(os.path.expanduser('~/workspace/gate-answer-leg/**/leg-events.jsonl'),recursive=True)+glob.glob(os.path.expanduser('~/workspace/gate-router/**/leg-events.jsonl'),recursive=True):\n    print(p)\n    for l in open(p):\n        if 'toolu_01WUGqYgtuwmYUGiTNToBRkG' in l or 'toolu_01KeBmzWKVAM36w8Jnha4Ynp' in l: print(l[:3000])\nE",
+  "escalated_at": "2026-12-18T14:01:08.920Z",
+  "due": "2026-12-18T14:01:11.125Z",
+  "fired_at": "2026-12-18T14:01:11.126Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f93dc1f3-0fc5-40ff-b567-5179026d1dd4",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f93dc1f3-0fc5-40ff-b567-5179026d1dd4 gate toolu_01FLSdiVY5mvY2q4pwSHzjKG (tool-confirmation) turn 219983b1-2bf5-4200-8b68-0307ef03e716. opened 2026-12-18T14:01:08.920Z (2s ago). why uncovered: command substitution: path outside workdir: ~/workspace/gate-answer-leg/. exact gate text:\ncd ~/workspace/gate-router; F=$(ls ~/workspace/gate-answer-leg/ 2>&1|head -20); echo $F; python3 - <<'E'\nimport json,glob,os\nfor p in glob.glob(os.path.expanduser('~/workspace/gate-answer-leg/**/leg-events.jsonl'),recursive=True)+glob.glob(os.path.expanduser('~/workspace/gate-router/**/leg-events.jsonl'),recursive=True):\n    print(p)\n    for l in open(p):\n        if 'toolu_01WUGqYgtuwmYUGiTNToBRkG' in l or 'toolu_01KeBmzWKVAM36w8Jnha4Ynp' in l: print(l[:3000])\nE\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f93dc1f3-0fc5-40ff-b567-5179026d1dd4 --gate toolu_01FLSdiVY5mvY2q4pwSHzjKG (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01FLSdiVY5mvY2q4pwSHzjKG",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/f93dc1f3-0fc5-40ff-b567-5179026d1dd4"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/f93dc1f3-0fc5-40ff-b567-5179026d1dd4 --gate toolu_01FLSdiVY5mvY2q4pwSHzjKG"
+    }
+  ]
+}
