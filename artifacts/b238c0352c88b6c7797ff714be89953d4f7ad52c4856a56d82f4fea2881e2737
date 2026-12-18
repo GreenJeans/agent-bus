@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-aaaa4057abf6",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/f3484666-ccf7-46bd-ba81-386fcd34744f",
+    "turnId": "02360c83-3cf2-4ffe-9b27-ec2e57791320",
+    "gateId": "toolu_01TNeEfGJA9jTb53ScaL9x7J",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/workspace/harvester-daemon/build && git fetch origin 2>&1 | tail -2; git log --oneline -3 origin/main; git rev-parse origin/main main; git cat-file -t c76bfec 2>&1; git ls-remote https://github.com/GreenJeans/ahp-devtunnel-cli.git 2>&1 | head -5; ls ~/workspace/builds | head -3; export PATH=/opt/homebrew/bin:$PATH; node -v",
+  "escalated_at": "2026-12-18T16:39:17.629Z",
+  "due": "2026-12-18T16:39:17.629Z",
+  "fired_at": "2026-12-18T16:39:18.110Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01TNeEfGJA9jTb53ScaL9x7J (tool-confirmation) on ahp-session:/f3484666-ccf7-46bd-ba81-386fcd34744f turn 02360c83-3cf2-4ffe-9b27-ec2e57791320. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-aaaa4057abf6 --by <hand>. command: cd ~/workspace/harvester-daemon/build && git fetch origin 2>&1 | tail -2; git log --oneline -3 origin/main; git rev-parse origin/main main; git cat-file -t c76bfec 2>&1; git ls-remote https://github.c",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
