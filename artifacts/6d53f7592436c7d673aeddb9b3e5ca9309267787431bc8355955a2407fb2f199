@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-9fe7918e93dc",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01JxK1NUcEniFHWbVEWnXHea",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7a5d369e-d2e4-4645-9524-2e41f51f403a",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "68167042-99cb-4c19-a40b-df0f209d34e1"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "for-loop: non-literal item: com.greenjeans.*.plist",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/Library/LaunchAgents; ls | grep -i greenjeans; echo; for f in com.greenjeans.*.plist; do echo \"=== $f\"; plutil -p $f 2>&1 | head -60; done 2>&1 | head -700",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/Library/LaunchAgents; ls | grep -i greenjeans; echo; for f in com.greenjeans.*.plist; do echo \"=== $f\"; plutil -p $f 2>&1 | head -60; done 2>&1 | head -700",
+  "escalated_at": "2026-12-18T20:49:06.336Z",
+  "due": "2026-12-18T20:49:08.013Z",
+  "fired_at": "2026-12-18T20:49:08.014Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/7a5d369e-d2e4-4645-9524-2e41f51f403a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7a5d369e-d2e4-4645-9524-2e41f51f403a gate toolu_01JxK1NUcEniFHWbVEWnXHea (tool-confirmation) turn 68167042-99cb-4c19-a40b-df0f209d34e1. opened 2026-12-18T20:49:06.336Z (1s ago). why uncovered: for-loop: non-literal item: com.greenjeans.*.plist. exact gate text:\ncd ~/Library/LaunchAgents; ls | grep -i greenjeans; echo; for f in com.greenjeans.*.plist; do echo \"=== $f\"; plutil -p $f 2>&1 | head -60; done 2>&1 | head -700\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7a5d369e-d2e4-4645-9524-2e41f51f403a --gate toolu_01JxK1NUcEniFHWbVEWnXHea (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
