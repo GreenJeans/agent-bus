@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 gate toolu_01H8XM4wMZiPqQNAzdDzgijt (tool-confirmation) turn a59126fa-5a38-4c86-90b1-7b65aad58378. opened 2026-12-17T21:06:04.754Z (1s ago). why uncovered: forbidden: sed -i. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh/mcp-servers/agent-mesh; export PATH=/opt/homebrew/bin:$PATH; sed -i \"s/if (!v.trim()) throw new UsageError(\\`\\${f} must not be blank\\`)/if (!(v as string).trim()) throw new UsageError(\\`\\${f} must not be blank\\`)/\" src/seat-host-cli.ts; npx tsc -b 2>&1 | head; grep -n \"attest-by\\|basis\\|BASIS\\|failedChecks\\|attested\\|declared\" tests/seat-close-attested.test.mjs\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_01H8XM4wMZiPqQNAzdDzgijt (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-7b5df94ec39d",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T21:06:04.754Z",
+  "due": "2026-12-17T21:06:06.317Z",
+  "fired_at": "2026-12-17T21:06:06.319Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01H8XM4wMZiPqQNAzdDzgijt",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "a59126fa-5a38-4c86-90b1-7b65aad58378"
+  },
+  "question": "Answer this uncovered gate? toolu_01H8XM4wMZiPqQNAzdDzgijt",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_01H8XM4wMZiPqQNAzdDzgijt"
+    }
+  ]
+}
