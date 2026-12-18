@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-57de3890bd1d",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/f8e79539-79da-463f-847b-1af4003975f2",
+    "turnId": "a175ab16-6568-46d6-a9ec-5fae13889a04",
+    "gateId": "toolu_01JfTZYJ8cupgnxfpyqf4Ew7",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/convene-records; python3 -c \"\nimport json;d=json.load(open('room-20261217-r32-01/convene-record.json'));print({k:(v if len(str(v))<120 else str(v)[:120]) for k,v in d.items()})\"; find room-20261217-r32-01/packets/council room-20261217-r32-01/inputs -not -path '*/.git/*' | head -20; find . -iname 'compile*.md' -not -path '*/.git/*' | head; ls room-20261217-r32-01/seat-data/receipts/*| head; ls refusals | head -3",
+  "escalated_at": "2026-12-18T02:18:43.468Z",
+  "due": "2026-12-18T02:18:43.468Z",
+  "fired_at": "2026-12-18T02:18:43.665Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01JfTZYJ8cupgnxfpyqf4Ew7 (tool-confirmation) on ahp-session:/f8e79539-79da-463f-847b-1af4003975f2 turn a175ab16-6568-46d6-a9ec-5fae13889a04. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-57de3890bd1d --by <hand>. command: cd ~/ahpd-spike/work/convene-records; python3 -c \"\nimport json;d=json.load(open('room-20261217-r32-01/convene-record.json'));print({k:(v if len(str(v))<120 else str(v)[:120]) for k,v in d.items()})\"; ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
