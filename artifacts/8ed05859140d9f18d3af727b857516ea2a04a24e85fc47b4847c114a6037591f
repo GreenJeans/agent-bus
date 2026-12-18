@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-407e7c85d888",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "call-df128573-b5e5-4400-9238-36542360b69e-1",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/b3ef9475-6fcf-4e4a-bb54-804b1e8946fe",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "4bfe84e1-1019-47df-a898-0078013986fd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "no registered workdir for the session (no-registered-workdir)",
+  "classification": "uncovered:no-workdir",
+  "gate_text": "{\"variant\":\"Write\",\"file_path\":\"/Users/tylermorita/ahpd-spike/work/grok-adapter/proof/OUTPUT.md\",\"content\":\"Q1: acp\\nQ2: 2026-12-15\\nQ3: The room instantiator v1 accepts Claude families only and refuses other families with the gap named.\\nQ4: 42\\n\"}",
+  "gate_text_truncated": false,
+  "command_shape": "{\"variant\":\"Write\",\"file_path\":\"/Users/tylermorita/ahpd-spike/work/grok-adapter/proof/OUTPUT.md\",\"content\":\"Q1: acp\\nQ2: 2026-12-15\\nQ3: The room instantiator v1 accepts Claude families only and refuses other families with the gap named.\\nQ4: 42\\n\"}",
+  "escalated_at": "2026-12-18T05:45:59.770Z",
+  "due": "2026-12-18T05:46:01.967Z",
+  "fired_at": "2026-12-18T05:46:01.969Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/b3ef9475-6fcf-4e4a-bb54-804b1e8946fe",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/b3ef9475-6fcf-4e4a-bb54-804b1e8946fe gate call-df128573-b5e5-4400-9238-36542360b69e-1 (tool-confirmation) turn 4bfe84e1-1019-47df-a898-0078013986fd. opened 2026-12-18T05:45:59.770Z (2s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:\n{\"variant\":\"Write\",\"file_path\":\"/Users/tylermorita/ahpd-spike/work/grok-adapter/proof/OUTPUT.md\",\"content\":\"Q1: acp\\nQ2: 2026-12-15\\nQ3: The room instantiator v1 accepts Claude families only and refuses other families with the gap named.\\nQ4: 42\\n\"}\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b3ef9475-6fcf-4e4a-bb54-804b1e8946fe --gate call-df128573-b5e5-4400-9238-36542360b69e-1 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? call-df128573-b5e5-4400-9238-36542360b69e-1",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/b3ef9475-6fcf-4e4a-bb54-804b1e8946fe"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/b3ef9475-6fcf-4e4a-bb54-804b1e8946fe --gate call-df128573-b5e5-4400-9238-36542360b69e-1"
+    }
+  ]
+}
