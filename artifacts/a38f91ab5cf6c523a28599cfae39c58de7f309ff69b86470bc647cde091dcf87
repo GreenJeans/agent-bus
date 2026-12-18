@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-faf618582b82",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_017jHJawX8gDXMGEWaqghD59",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f8e79539-79da-463f-847b-1af4003975f2",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "a175ab16-6568-46d6-a9ec-5fae13889a04"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "for-loop expansion refused: command not in envelope: find",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work; head -c 900 seat-host-spike/seat-data/receipts/reed-keel/reed-keel-w0011.json; echo; for r in convene-records/room-20261217-r32-01; do head -c 700 $r/convene-record.json; echo; find $r -maxdepth 2 | head -30; done; ls convene-records/room-20261217-r32-01/seat-data/receipts 2>/dev/null; find convene-records -maxdepth 2 -name 'compile*' | head; find convene-records -iname '*compile*' | head -5",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work; head -c 900 seat-host-spike/seat-data/receipts/reed-keel/reed-keel-w0011.json; echo; for r in convene-records/room-20261217-r32-01; do head -c 700 $r/convene-record.json; echo; find $r -maxdepth 2 | head -30; done; ls convene-records/room-20261217-r32-01/seat-data/receipts 2>/dev/null; find convene-records -maxdepth 2 -name 'compile*' | head; find convene-records -iname '*compile*' | head -5",
+  "escalated_at": "2026-12-18T01:44:05.229Z",
+  "due": "2026-12-18T01:44:06.711Z",
+  "fired_at": "2026-12-18T01:44:06.711Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f8e79539-79da-463f-847b-1af4003975f2",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f8e79539-79da-463f-847b-1af4003975f2 gate toolu_017jHJawX8gDXMGEWaqghD59 (tool-confirmation) turn a175ab16-6568-46d6-a9ec-5fae13889a04. opened 2026-12-18T01:44:05.229Z (1s ago). why uncovered: for-loop expansion refused: command not in envelope: find. exact gate text:\ncd ~/ahpd-spike/work; head -c 900 seat-host-spike/seat-data/receipts/reed-keel/reed-keel-w0011.json; echo; for r in convene-records/room-20261217-r32-01; do head -c 700 $r/convene-record.json; echo; find $r -maxdepth 2 | head -30; done; ls convene-records/room-20261217-r32-01/seat-data/receipts 2>/dev/null; find convene-records -maxdepth 2 -name 'compile*' | head; find convene-records -iname '*compile*' | head -5\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f8e79539-79da-463f-847b-1af4003975f2 --gate toolu_017jHJawX8gDXMGEWaqghD59 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_017jHJawX8gDXMGEWaqghD59",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/f8e79539-79da-463f-847b-1af4003975f2"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/f8e79539-79da-463f-847b-1af4003975f2 --gate toolu_017jHJawX8gDXMGEWaqghD59"
+    }
+  ]
+}
