@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-2110ce966057",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+    "turnId": "98d42f8f-23fb-4a91-bd0d-daa2a595d981",
+    "gateId": "toolu_01REsjcGQrTiNcfvTYY5w5Lw",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh/mcp-servers/agent-mesh; python3 - <<'EOF'\np='tests/seat-close-attested.test.mjs'\ns=open(p).read()\ns=s.replace(\"assert.deepEqual(codes, [2, 2, 2, 2, 2, 2, 0]);\",\"assert.deepEqual(codes, [2, 2, 2, 2, 2, 2, 0], chunks.join('').slice(-700));\")\nopen(p,'w').write(s)\nEOF\nexport PATH=/opt/homebrew/bin:$PATH; node --test tests/seat-close-attested.test.mjs 2>&1 | grep -B2 -A8 \"message\" | head -30",
+  "escalated_at": "2026-12-17T18:15:07.192Z",
+  "due": "2026-12-17T18:15:07.192Z",
+  "fired_at": "2026-12-17T18:15:07.489Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01REsjcGQrTiNcfvTYY5w5Lw (tool-confirmation) on ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 turn 98d42f8f-23fb-4a91-bd0d-daa2a595d981. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-2110ce966057 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh/mcp-servers/agent-mesh; python3 - <<'EOF'\np='tests/seat-close-attested.test.mjs'\ns=open(p).read()\ns=s.replace(\"assert.deepEqual(c",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
