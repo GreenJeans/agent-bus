@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-b79aa8eaff88",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01KXowLeqpSytmQN8GYYTCAe",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/d7a67f07-5c30-456a-9cd2-1807d5ee6913",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "08e330ae-f717-4316-a043-855c01c35b15"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work; cat census-pass2/spec.json | head -30; ls census-pass2; ls gate-answer | grep -i -E \"census|archive|sessions\"; ls convene-records/room-20261217-r33-01; ls seat-host-spike/seat-data/seats | head -50; python3 -c \"\nimport json;r=json.load(open('seat-host-spike/seat-data/registry.json'));print(len(r['seats']),[ (s['id'],s['state'],s.get('pendingWake') is not None) for s in r['seats']])\"",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work; cat census-pass2/spec.json | head -30; ls census-pass2; ls gate-answer | grep -i -E \"census|archive|sessions\"; ls convene-records/room-20261217-r33-01; ls seat-host-spike/seat-data/seats | head -50; python3 -c \"\nimport json;r=json.load(open('seat-host-spike/seat-data/registry.json'));print(len(r['seats']),[ (s['id'],s['state'],s.get('pendingWake') is not None) for s in r['seats']])\"",
+  "escalated_at": "2026-12-18T02:55:35.354Z",
+  "due": "2026-12-18T02:55:36.872Z",
+  "fired_at": "2026-12-18T02:55:36.874Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/d7a67f07-5c30-456a-9cd2-1807d5ee6913",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/d7a67f07-5c30-456a-9cd2-1807d5ee6913 gate toolu_01KXowLeqpSytmQN8GYYTCAe (tool-confirmation) turn 08e330ae-f717-4316-a043-855c01c35b15. opened 2026-12-18T02:55:35.354Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work; cat census-pass2/spec.json | head -30; ls census-pass2; ls gate-answer | grep -i -E \"census|archive|sessions\"; ls convene-records/room-20261217-r33-01; ls seat-host-spike/seat-data/seats | head -50; python3 -c \"\nimport json;r=json.load(open('seat-host-spike/seat-data/registry.json'));print(len(r['seats']),[ (s['id'],s['state'],s.get('pendingWake') is not None) for s in r['seats']])\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/d7a67f07-5c30-456a-9cd2-1807d5ee6913 --gate toolu_01KXowLeqpSytmQN8GYYTCAe (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
