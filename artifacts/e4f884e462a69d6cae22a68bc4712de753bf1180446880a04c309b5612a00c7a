@@ -1,0 +1,9 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 gate toolu_01U5Hd9an99noYoHbMsjeMQe (tool-confirmation) turn bc4553b2-4d31-41bf-a989-b0d5a38265ef. opened 2026-12-17T18:49:00.375Z (1s ago). why uncovered: command not in envelope: {. exact gate text:
+export PATH=/opt/homebrew/bin:$PATH && python3 - <<'EOF'
+p='tests/planner-pass-s15.test.mjs'
+s=open(p).read()
+s=s.replace("chair: { ...D.chair, persistence: 'on-demend', 'model-family-tier': 'claude-sonnet@ultra' } })));","chair: { ...D.chair, persistence: 'on-demend' }, verifier: { ...D.verifier, 'model-family-tier': 'claude-sonnet@ultra' } })));")
+open(p,'w').write(s)
+EOF
+node --test tests/planner-pass-s15.test.mjs 2>&1 | grep -E "^✖|^ℹ (pass|fail)|Error"
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 --gate toolu_01U5Hd9an99noYoHbMsjeMQe (keyed ticket)
