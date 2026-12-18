@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-93a235dc69c4",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+    "turnId": "d93b8fd5-ed81-45c9-9da9-159c4022c0d5",
+    "gateId": "toolu_01PcdftDfoLAbioYNQQxkAYj",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/s1-skin/agent-mesh && git status --short && ls traceview/tests/fixtures | head -3 && cat > traceview/tests/fixtures/make_s1_case4.py <<'EOF'\n\"\"\"Construct the S1 case-4 feed from ONE real answered-gate row.\n\nUsage: python3 make_s1_case4.py <answers.jsonl> <out.feed.jsonl>\n\nSource of the row: ~/ahpd-spike/work/gate-answer/answers.jsonl (the gate\nloop's ledger of gates actually answered), the first row with a non-null\n`resolution`. The feed is CONSTRUCTED (no f",
+  "escalated_at": "2026-12-17T21:17:24.489Z",
+  "due": "2026-12-17T21:17:24.489Z",
+  "fired_at": "2026-12-17T21:17:24.681Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01PcdftDfoLAbioYNQQxkAYj (tool-confirmation) on ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 turn d93b8fd5-ed81-45c9-9da9-159c4022c0d5. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-93a235dc69c4 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/s1-skin/agent-mesh && git status --short && ls traceview/tests/fixtures | head -3 && cat > traceview/tests/fixtures/make_s1_case4.py <<'EOF'\n\"\"\"Construct the S1 c",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
