@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-87a53758df37",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/58abfa94-8c4f-4d2a-8d9a-42ac5b0fba82",
+    "turnId": "222bc4c6-0f3c-4f69-922a-66f3cc38636c",
+    "gateId": "toolu_01ArDduDTLLCpCVY1632oTQD",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git fetch github 2>&1 | tail -2; git branch -a | grep -i \"r26\\|intake\" ; grep -rIl \"attested_sender\\|attested-sender\" . --exclude-dir=node_modules --exclude-dir=.git | head; echo ---; grep -rIl \"event_id\" . --exclude-dir=node_modules --exclude-dir=.git | head -40; cat ~/.claude/../claude-config/projects/-Users-tylermorita-ahpd-spike-work/memory/inherit-allowlist-validator-d0292.md 2>/dev/null | head -5",
+  "escalated_at": "2026-12-18T19:45:01.269Z",
+  "due": "2026-12-18T19:45:01.269Z",
+  "fired_at": "2026-12-18T19:45:01.272Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01ArDduDTLLCpCVY1632oTQD (tool-confirmation) on ahp-session:/58abfa94-8c4f-4d2a-8d9a-42ac5b0fba82 turn 222bc4c6-0f3c-4f69-922a-66f3cc38636c. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-87a53758df37 --by <hand>. command: git fetch github 2>&1 | tail -2; git branch -a | grep -i \"r26\\|intake\" ; grep -rIl \"attested_sender\\|attested-sender\" . --exclude-dir=node_modules --exclude-dir=.git | head; echo ---; grep -rIl \"event",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
