@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-fcdc9c282b9f",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_011LFstjhuPDB4bpri4vzLte",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: import",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\nimport json,collections\nFEED='/Users/tylermorita/Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl'\nev=[json.loads(l) for l in open('/Users/tylermorita/workspace/gate-answer-leg/out/leg-events.jsonl')]\nfirst=ev[:932]\nans=[e for e in first if e['type']=='gate_standing_answered']\nids={e['gate']['gateId'] for e in ans}\nprint('leg answered',len(ans),len(ids))\nfeed=collections.defaultdict(list)\nfor l in open(FEED):\n    try:e=json.loads(l)\n    except: continue\n    if e['gate'].get('gateId') in ids: feed[e['gate']['gateId']].append(e)\nc=collections.Counter(); cl=collections.Counter(); nores=0\nlat=[]\nfor gid in ids:\n    r=[e for e in feed[gid] if e['type']=='gate_resolved']\n    o=[e for e in feed[gid] if e['type']=='gate_opened']\n    if not r: nores+=1; continue\n    c[(r[0]['answerer'],r[0]['how'])]+=1\n    cl[o[0]['classification'] if o else None]+=1\nprint('feed resolutions for the 68:',c,'no resolve line',nores)\nprint('attend classification at open:',cl)\n# loop answers.jsonl rows for same gates\nloop=[json.loads(l) for l in open('/Users/tylermorita/ahpd-spike/work/gate-answer/answers.jsonl')]\nprint('loop answers rows',len(loop),'overlap with leg-answered gates',len({r['gate'] for r in loop}&ids))\n# receipts: leg receipt says resolution\nrc=collections.Counter()\nfor e in ans:\n    import re\n    m=re.search(r\"'resolution': '([^']+)'\",e['receipt']); rc[m.group(1) if m else e['receipt'][:30]]+=1\nprint('leg receipts resolution:',rc)\n# feed totals\ntot=collections.Counter(); \nfor l in open(FEED):\n    try:e=json.loads(l)\n    except: continue\n    if e['type']=='gate_resolved': tot[(e['answerer'],e['how'])]+=1\nprint('feed-wide resolutions',tot)\n# time between leg answer and feed resolved\nimport datetime\ndef p(s): return datetime.datetime.strptime(s,'%Y-%m-%dT%H:%M:%S.%fZ')\nd=[]\nfor e in ans:\n    r=[x for x in feed[e['gate']['gateId']] if x['type']=='gate_resolved']\n    if r: d.append((p(r[0]['ts'])-p(e['ts'])).total_seconds())\nd.sort(); print('feed resolved minus leg answered (s): min %.1f median %.1f max %.1f'%(d[0],d[len(d)//2],d[-1]), 'negative:',sum(1 for x in d if x<0))\nE",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\nimport json,collections\nFEED='/Users/tylermorita/Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl'\nev=[json.loads(l) for l in open('/Users/tylermorita/workspace/gate-answer-leg/out/leg-events.jsonl')]\nfirst=ev[:932]\nans=[e for e in first if e['type']=='gate_standing_answered']\nids={e['gate']['gateId'] for e in ans}\nprint('leg answered',len(ans),len(ids))\nfeed=collections.defaultdict(list)\nfor l in open(FEED):\n    try:e=json.loads(l)\n    except: continue\n    if e['gate'].get('gateId') in ids: feed[e['gate']['gateId']].append(e)\nc=collections.Counter(); cl=collections.Counter(); nores=0\nlat=[]\nfor gid in ids:\n    r=[e for e in feed[gid] if e['type']=='gate_resolved']\n    o=[e for e in feed[gid] if e['type']=='gate_opened']\n    if not r: nores+=1; continue\n    c[(r[0]['answerer'],r[0]['how'])]+=1\n    cl[o[0]['classification'] if o else None]+=1\nprint('feed resolutions for the 68:',c,'no resolve line',nores)\nprint('attend classification at open:',cl)\n# loop answers.jsonl rows for same gates\nloop=[json.loads(l) for l in open('/Users/tylermorita/ahpd-spike/work/gate-answer/answers.jsonl')]\nprint('loop answers rows',len(loop),'overlap with leg-answered gates',len({r['gate'] for r in loop}&ids))\n# receipts: leg receipt says resolution\nrc=collections.Counter()\nfor e in ans:\n    import re\n    m=re.search(r\"'resolution': '([^']+)'\",e['receipt']); rc[m.group(1) if m else e['receipt'][:30]]+=1\nprint('leg receipts resolution:',rc)\n# feed totals\ntot=collections.Counter(); \nfor l in open(FEED):\n    try:e=json.loads(l)\n    except: continue\n    if e['type']=='gate_resolved': tot[(e['answerer'],e['how'])]+=1\nprint('feed-wide resolutions',tot)\n# time between leg answer and feed resolved\nimport datetime\ndef p(s): return datetime.datetime.strptime(s,'%Y-%m-%dT%H:%M:%S.%fZ')\nd=[]\nfor e in ans:\n    r=[x for x in feed[e['gate']['gateId']] if x['type']=='gate_resolved']\n    if r: d.append((p(r[0]['ts'])-p(e['ts'])).total_seconds())\nd.sort(); print('feed resolved minus leg answered (s): min %.1f median %.1f max %.1f'%(d[0],d[len(d)//2],d[-1]), 'negative:',sum(1 for x in d if x<0))\nE",
+  "escalated_at": "2026-12-17T22:30:24.863Z",
+  "due": "2026-12-17T22:30:26.723Z",
+  "fired_at": "2026-12-17T22:30:26.724Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_011LFstjhuPDB4bpri4vzLte (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T22:30:24.863Z (1s ago). why uncovered: command not in envelope: import. exact gate text:\ncd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\nimport json,collections\nFEED='/Users/tylermorita/Library/Application Support/ahp-devtunnel-cli/gate-events.jsonl'\nev=[json.loads(l) for l in open('/Users/tylermorita/workspace/gate-answer-leg/out/leg-events.jsonl')]\nfirst=ev[:932]\nans=[e for e in first if e['type']=='gate_standing_answered']\nids={e['gate']['gateId'] for e in ans}\nprint('leg answered',len(ans),len(ids))\nfeed=collections.defaultdict(list)\nfor l in open(FEED):\n    try:e=json.loads(l)\n    except: continue\n    if e['gate'].get('gateId') in ids: feed[e['gate']['gateId']].append(e)\nc=collections.Counter(); cl=collections.Counter(); nores=0\nlat=[]\nfor gid in ids:\n    r=[e for e in feed[gid] if e['type']=='gate_resolved']\n    o=[e for e in feed[gid] if e['type']=='gate_opened']\n    if not r: nores+=1; continue\n    c[(r[0]['answerer'],r[0]['how'])]+=1\n    cl[o[0]['classification'] if o else None]+=1\nprint('feed resolutions for the 68:',c,'no resolve line',nores)\nprint('attend classification at open:',cl)\n# loop answers.jsonl rows for same gates\nloop=[json.loads(l) for l in open('/Users/tylermorita/ahpd-spike/work/gate-answer/answers.jsonl')]\nprint('loop answers rows',len(loop),'overlap with leg-answered gates',len({r['gate'] for r in loop}&ids))\n# receipts: leg receipt says resolution\nrc=collections.Counter()\nfor e in ans:\n    import re\n    m=re.search(r\"'resolution': '([^']+)'\",e['receipt']); rc[m.group(1) if m else e['receipt'][:30]]+=1\nprint('leg receipts resolution:',rc)\n# feed totals\ntot=collections.Counter(); \nfor l in open(FEED):\n    try:e=json.loads(l)\n    except: continue\n    if e['type']=='gate_resolved': tot[(e['answerer'],e['how'])]+=1\nprint('feed-wide resolutions',tot)\n# time between leg answer and feed resolved\nimport datetime\ndef p(s): return datetime.datetime.strptime(s,'%Y-%m-%dT%H:%M:%S.%fZ')\nd=[]\nfor e in ans:\n    r=[x for x in feed[e['gate']['gateId']] if x['type']=='gate_resolved']\n    if r: d.append((p(r[0]['ts'])-p(e['ts'])).total_seconds())\nd.sort(); print('feed resolved minus leg answered (s): min %.1f median %.1f max %.1f'%(d[0],d[len(d)//2],d[-1]), 'negative:',sum(1 for x in d if x<0))\nE\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_011LFstjhuPDB4bpri4vzLte (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_011LFstjhuPDB4bpri4vzLte",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_011LFstjhuPDB4bpri4vzLte"
+    }
+  ]
+}
