@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-e258321aac4f",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01URgzNoJ5Uf5ff7546CL6Bo",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bc4553b2-4d31-41bf-a989-b0d5a38265ef"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: kind\":",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cat > rooms/registry/alias-table.json <<'EOF'\n{\n  \"kind\": \"alias-table/0\",\n  \"version\": \"1\",\n  \"scheme\": \"descriptor-scheme/0.2\",\n  \"about\": \"Sheet vocabulary -> scheme vocabulary (S15 C1-a, decision #418). Applied by the planner before an axis is checked; every application is recorded in the manifest as mapped_from with this table's version and hash. A value that is neither in the axis vocabulary nor a row here refuses (axis/value/allowed/fix). Rows come from the room records: w0290-02 deviations 4 and 5 (tier, persistence) and the obsleg-01 spike names; the spike-name rows follow the S15 compile's statement of the mapping, and the VM-side descriptors they came from (DESCRIPTORS.md) are not on this host.\",\n  \"rows\": [\n    { \"id\": \"tier-standard\", \"axis\": \"model-family-tier\", \"part\": \"tier\", \"from\": \"standard\", \"to\": \"medium\", \"note\": \"w0290-02 deviation 4: the sheet wrote tier 'standard' (a cost-class word, RS section 1) where the host serves 'medium'.\" },\n    { \"id\": \"persistence-session\", \"axis\": \"persistence\", \"from\": \"session\", \"to\": \"convened-per-question\", \"note\": \"w0290-02 deviation 5 records session -> on-demand; the scheme's own word for a seat that lives for one sitting is convened-per-question, but the deviation as recorded and replayed is on-demand, so the row keeps the recorded mapping.\", \"to_override\": \"on-demand\" },\n    { \"id\": \"function-research\", \"axis\": \"function\", \"from\": \"research\", \"to\": \"gather\", \"provenance\": true, \"note\": \"obsleg-01 spike name.\" },\n    { \"id\": \"function-counter-case\", \"axis\": \"function\", \"from\": \"counter-case\", \"to\": \"deliberate\", \"provenance\": true, \"note\": \"obsleg-01 spike name.\" },\n    { \"id\": \"function-domain-answer\", \"axis\": \"function\", \"from\": \"domain-answer\", \"to\": \"deliberate\", \"provenance\": true, \"note\": \"obsleg-01 spike name.\" },\n    { \"id\": \"function-failure-hunt\", \"axis\": \"function\", \"from\": \"failure-hunt\", \"to\": \"deliberate\", \"provenance\": true, \"note\": \"obsleg-01 spike name.\" }\n  ]\n}\nEOF",
+  "gate_text_truncated": false,
+  "command_shape": "cat > rooms/registry/alias-table.json <<'EOF'\n{\n  \"kind\": \"alias-table/0\",\n  \"version\": \"1\",\n  \"scheme\": \"descriptor-scheme/0.2\",\n  \"about\": \"Sheet vocabulary -> scheme vocabulary (S15 C1-a, decision #418). Applied by the planner before an axis is checked; every application is recorded in the manifest as mapped_from with this table's version and hash. A value that is neither in the axis vocabulary nor a row here refuses (axis/value/allowed/fix). Rows come from the room records: w0290-02 deviations 4 and 5 (tier, persistence) and the obsleg-01 spike names; the spike-name rows follow the S15 compile's statement of the mapping, and the VM-side descriptors they came from (DESCRIPTORS.md) are not on this host.\",\n  \"rows\": [\n    { \"id\": \"tier-standard\", \"axis\": \"model-family-tier\", \"part\": \"tier\", \"from\": \"standard\", \"to\": \"medium\", \"note\": \"w0290-02 deviation 4: the sheet wrote tier 'standard' (a cost-class word, RS section 1) where the host serves 'medium'.\" },\n    { \"id\": \"persistence-session\", \"axis\": \"persistence\", \"from\": \"session\", \"to\": \"convened-per-question\", \"note\": \"w0290-02 deviation 5 records session -> on-demand; the scheme's own word for a seat that lives for one sitting is convened-per-question, but the deviation as recorded and replayed is on-demand, so the row keeps the recorded mapping.\", \"to_override\": \"on-demand\" },\n    { \"id\": \"function-research\", \"axis\": \"function\", \"from\": \"research\", \"to\": \"gather\", \"provenance\": true, \"note\": \"obsleg-01 spike name.\" },\n    { \"id\": \"function-counter-case\", \"axis\": \"function\", \"from\": \"counter-case\", \"to\": \"deliberate\", \"provenance\": true, \"note\": \"obsleg-01 spike name.\" },\n    { \"id\": \"function-domain-answer\", \"axis\": \"function\", \"from\": \"domain-answer\", \"to\": \"deliberate\", \"provenance\": true, \"note\": \"obsleg-01 spike name.\" },\n    { \"id\": \"function-failure-hunt\", \"axis\": \"function\", \"from\": \"failure-hunt\", \"to\": \"deliberate\", \"provenance\": true, \"note\": \"obsleg-01 spike name.\" }\n  ]\n}\nEOF",
+  "escalated_at": "2026-12-17T17:17:42.332Z",
+  "due": "2026-12-17T17:17:44.832Z",
+  "fired_at": "2026-12-17T17:17:44.834Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 gate toolu_01URgzNoJ5Uf5ff7546CL6Bo (tool-confirmation) turn bc4553b2-4d31-41bf-a989-b0d5a38265ef. opened 2026-12-17T17:17:42.332Z (2s ago). why uncovered: command not in envelope: kind\":. exact gate text:\ncat > rooms/registry/alias-table.json <<'EOF'\n{\n  \"kind\": \"alias-table/0\",\n  \"version\": \"1\",\n  \"scheme\": \"descriptor-scheme/0.2\",\n  \"about\": \"Sheet vocabulary -> scheme vocabulary (S15 C1-a, decision #418). Applied by the planner before an axis is checked; every application is recorded in the manifest as mapped_from with this table's version and hash. A value that is neither in the axis vocabulary nor a row here refuses (axis/value/allowed/fix). Rows come from the room records: w0290-02 deviations 4 and 5 (tier, persistence) and the obsleg-01 spike names; the spike-name rows follow the S15 compile's statement of the mapping, and the VM-side descriptors they came from (DESCRIPTORS.md) are not on this host.\",\n  \"rows\": [\n    { \"id\": \"tier-standard\", \"axis\": \"model-family-tier\", \"part\": \"tier\", \"from\": \"standard\", \"to\": \"medium\", \"note\": \"w0290-02 deviation 4: the sheet wrote tier 'standard' (a cost-class word, RS section 1) where the host serves 'medium'.\" },\n    { \"id\": \"persistence-session\", \"axis\": \"persistence\", \"from\": \"session\", \"to\": \"convened-per-question\", \"note\": \"w0290-02 deviation 5 records session -> on-demand; the scheme's own word for a seat that lives for one sitting is convened-per-question, but the deviation as recorded and replayed is on-demand, so the row keeps the recorded mapping.\", \"to_override\": \"on-demand\" },\n    { \"id\": \"function-research\", \"axis\": \"function\", \"from\": \"research\", \"to\": \"gather\", \"provenance\": true, \"note\": \"obsleg-01 spike name.\" },\n    { \"id\": \"function-counter-case\", \"axis\": \"function\", \"from\": \"counter-case\", \"to\": \"deliberate\", \"provenance\": true, \"note\": \"obsleg-01 spike name.\" },\n    { \"id\": \"function-domain-answer\", \"axis\": \"function\", \"from\": \"domain-answer\", \"to\": \"deliberate\", \"provenance\": true, \"note\": \"obsleg-01 spike name.\" },\n    { \"id\": \"function-failure-hunt\", \"axis\": \"function\", \"from\": \"failure-hunt\", \"to\": \"deliberate\", \"provenance\": true, \"note\": \"obsleg-01 spike name.\" }\n  ]\n}\nEOF\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 --gate toolu_01URgzNoJ5Uf5ff7546CL6Bo (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
