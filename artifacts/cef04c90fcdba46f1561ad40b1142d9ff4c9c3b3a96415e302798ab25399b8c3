@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-eaae7ec2bb08",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Xw5JfShSPsqpAyxWvLZEyG",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5c788538-5c9b-4dbc-a1a5-9e9228ed8cb4",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "044dcf24-bcc6-4bf3-8be5-e5075b4cdc4a"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "for-loop: non-literal item: */",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work; ls | grep -i -E \"ftv|trace|tv\" ; for d in */; do [ -d \"$d/.git\" ] && b=$(git -C \"$d\" branch --list 'build/ftv3*' 2>/dev/null) && [ -n \"$b\" ] && echo \"$d: $b\"; done; ls ~/workspace 2>/dev/null | head -50",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work; ls | grep -i -E \"ftv|trace|tv\" ; for d in */; do [ -d \"$d/.git\" ] && b=$(git -C \"$d\" branch --list 'build/ftv3*' 2>/dev/null) && [ -n \"$b\" ] && echo \"$d: $b\"; done; ls ~/workspace 2>/dev/null | head -50",
+  "escalated_at": "2026-12-18T16:04:55.292Z",
+  "due": "2026-12-18T16:04:57.189Z",
+  "fired_at": "2026-12-18T16:04:57.607Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/5c788538-5c9b-4dbc-a1a5-9e9228ed8cb4",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5c788538-5c9b-4dbc-a1a5-9e9228ed8cb4 gate toolu_01Xw5JfShSPsqpAyxWvLZEyG (tool-confirmation) turn 044dcf24-bcc6-4bf3-8be5-e5075b4cdc4a. opened 2026-12-18T16:04:55.292Z (2s ago). why uncovered: for-loop: non-literal item: */. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work; ls | grep -i -E \"ftv|trace|tv\" ; for d in */; do [ -d \"$d/.git\" ] && b=$(git -C \"$d\" branch --list 'build/ftv3*' 2>/dev/null) && [ -n \"$b\" ] && echo \"$d: $b\"; done; ls ~/workspace 2>/dev/null | head -50\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5c788538-5c9b-4dbc-a1a5-9e9228ed8cb4 --gate toolu_01Xw5JfShSPsqpAyxWvLZEyG (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01Xw5JfShSPsqpAyxWvLZEyG",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/5c788538-5c9b-4dbc-a1a5-9e9228ed8cb4"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/5c788538-5c9b-4dbc-a1a5-9e9228ed8cb4 --gate toolu_01Xw5JfShSPsqpAyxWvLZEyG"
+    }
+  ]
+}
