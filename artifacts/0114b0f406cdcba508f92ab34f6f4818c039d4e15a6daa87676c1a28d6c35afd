@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01SNDqB969WAdgnWPhytUamk (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T20:17:59.375Z (1s ago). why uncovered: forbidden: git reset. exact gate text:\ncd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='gate_classes.py'\ns=open(p).read()\ndef rep(a,b):\n    global s\n    assert a in s,a[:70]\n    s=s.replace(a,b,1)\nrep('''        toks = inner.strip().split()\n        head = toks[0] if toks else \"\"\n        if head in (\"pwd\", \"mktemp\", \"date\", \"which\", \"ls\", \"cat\", \"echo\", \"basename\", \"dirname\", \"pgrep\", \"id\", \"uname\"):\n            continue\n        if head == \"git\" and len(toks) > 1 and toks[1] in GIT_READ_SUB:\n            continue\n        return False''','''        toks = inner.strip().split()\n        head = toks[0] if toks else \"\"\n        if head in (\"pwd\", \"mktemp\", \"date\", \"which\", \"ls\", \"cat\", \"echo\", \"basename\", \"dirname\", \"pgrep\", \"id\", \"uname\"):\n            if _paths_ok(inner, ctx, ctx.workdir, False) and not re.search(r\"(?:^|\\\\s)(/|~)(?=\\\\s|$)\", inner):\n                continue\n            return False\n        if head == \"git\" and len(toks) > 1 and toks[1] in GIT_READ_SUB and _paths_ok(inner, ctx, ctx.workdir, False):\n            continue\n        return False''')\nrep('''        if t0 == \"for\":\n            if saw_for or not _paths_ok(seg, ctx, cwd, True):\n                return False, \"\"''','''        if t0 == \"for\":\n            # a loop over a substitution iterates over output the vetter never saw: only literal item lists\n            if saw_for or \"$(\" in seg or \"`\" in seg or not _paths_ok(seg, ctx, cwd, True):\n                return False, \"\"''')\nopen(p,'w').write(s)\np='tests/test_gate_classes.py'\nt=open(p).read()\nt=t.replace('''\"python3 -c 'print(1)'\", \"node -e 'console.log(1)'\", ''','')\nt=t.replace('''    def test_bare_push_and_unpinned_keys(self):''','''    def test_inline_interpreter_body_vetting(self):\n        # Tyler's 23:50 ruling widened inline interpreter code whose body passes body-vetting (confined:run)\n        self.assertEqual(cl(\"python3 -c 'print(1)'\", W).cls, \"confined:run\")\n        for cmd in (\"python3 -c 'import subprocess'\", \"node -e 'require(\\\\\"child_process\\\\\")'\", \"python3 -c 'import socket'\",\n                    \"python3 -c \\\\\"print(1)\\\\\"\", \"python3 - <<'EOF'\\\\nimport urllib.request\\\\nEOF\"):\n            self.assertFalse(cl(cmd, W).ok, cmd)\n\n    def test_state_changing_git_inside_the_clone_is_the_widened_scope(self):\n        # superseded wording: checkout/switch/restore/stash in the session clone are reversible local work (sitter parity)\n        self.assertEqual(cl(\"git checkout -b build/x\", W).cls, \"confined:run\")\n        self.assertFalse(cl(\"git reset --hard origin/main\", W).ok)\n        self.assertFalse(cl(\"git clean -fdx\", W).ok)\n\n    def test_bare_push_and_unpinned_keys(self):''')\nt=t.replace('''self.assertFalse(cl(\"for f in $(ls); do cat $f; done\", W).ok)''','''self.assertFalse(cl(\"for f in $(ls); do cat $f; done\", W).ok)\n        self.assertFalse(cl(\"for f in $(ls -d /etc/*); do cat $f; done\", W).ok)''')\nopen(p,'w').write(t)\nE\ncd tests && python3 -m unittest test_gate_classes 2>&1 | grep -v \"^  File\\|^    \" | head -30\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01SNDqB969WAdgnWPhytUamk (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-b08da3bf5944",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T20:17:59.375Z",
+  "due": "2026-12-17T20:18:01.236Z",
+  "fired_at": "2026-12-17T20:18:01.237Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01SNDqB969WAdgnWPhytUamk",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b"
+  },
+  "question": "Answer this uncovered gate? toolu_01SNDqB969WAdgnWPhytUamk",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01SNDqB969WAdgnWPhytUamk"
+    }
+  ]
+}
