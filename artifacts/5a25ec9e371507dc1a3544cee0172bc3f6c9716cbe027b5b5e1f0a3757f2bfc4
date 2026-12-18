@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 gate toolu_01SfWEkL4Cu4ed69g7vRAFPH (tool-confirmation) turn d93b8fd5-ed81-45c9-9da9-159c4022c0d5. opened 2026-12-17T21:18:36.168Z (1s ago). why uncovered: path outside workdir: /li. exact gate text:\npython3 - <<'EOF'\np=\"traceview/feedskin.py\"\ns=open(p).read()\ns=s.replace(\"%s/%s %s %s</li>\\\" % (\",\"%s/%s %s %s\\\" % (\",1)\ns=s.replace(\"for g in x[\\\"gates\\\"]))\\n            parts.append(\\\"</ol>\\\")\",\"for g in x[\\\"gates\\\"]) + \\\"</li>\\\")\\n            parts.append(\\\"</ol>\\\")\",1)\nopen(p,\"w\").write(s)\np=\"traceview/tests/test_s1_feed_intake.py\"\ns=open(p).read()\ns=s.replace('''    # Case 5 + S1-4''','''    # Case 4: an answered gate. CONSTRUCTED feed carrying ONE real answered-gate row\n    # (gate-answer/answers.jsonl, first row with a non-null resolution); see fixtures/make_s1_case4.py.\n    def test_case4_answered_gate_constructed_feed(self):\n        import json\n        fx = os.path.join(os.path.dirname(os.path.abspath(__file__)), \"fixtures\", \"s1-case4-answered-gate.feed.jsonl\")\n        ev = fs.parse_jsonl(open(fx, encoding=\"utf-8\").read())\n        self.assertEqual(len(ev), 1)\n        g = ev[0][\"payload\"][\"gates\"][0]\n        self.assertEqual((g[\"gate\"], g[\"resolution\"], g[\"at\"]), (\"toolu_013bLd47wurztNLUzuZvr5bi\", \"running\", \"2026-12-13T22:26:27-0800\"))\n        ledger = os.path.expanduser(\"~/ahpd-spike/work/gate-answer/answers.jsonl\")\n        if os.path.exists(ledger):                        # the row is verbatim from the ledger\n            rows = [json.loads(l) for l in open(ledger) if l.strip()]\n            self.assertIn(g, rows)\n        d = self.doc(ev, fs.parse_at(\"2026-12-17T12:00:00Z\"))\n        x = d[\"rooms\"][0][\"timeline\"][0]\n        self.assertEqual((x[\"at\"], x[\"gates\"]), (\"2026-12-14T06:26:27.000Z\", [g]))\n        html = fs.render_feed_html(d)\n        self.assertIn(\"data-gate='toolu_013bLd47wurztNLUzuZvr5bi' data-resolution='running'\", html)\n        self.assertIn(\"answered at 2026-12-13T22:26:27-0800 \\\\u2192 running\", html.replace(\"&rarr;\", \"\\\\u2192\"))\n        self.assertEqual(d[\"holes\"], [])\n        self.assertIn(\"answered at 2026-12-13T22:26:27-0800\", fs.render_feed_text(d))\n\n    # Case 5 + S1-4''',1)\na=s.index(\"    # Case 4: an answered gate. The feeds\")\nb=s.index(\"    # Case 4: an answered gate. CONSTRUCTED\")\ns=s[:a].rstrip()+\"\\n\\n\"+'''    def test_feeds_of_record_carry_no_gate(self):\n        for n in SHA:\n            for e in feed(n):\n                self.assertNotIn(\"gate\", e[\"kind\"].lower())\n                self.assertEqual((e.get(\"payload\") or {}).get(\"gates\", []), [], n)\n\n'''+s[b:]\nopen(p,\"w\").write(s)\nEOF\npython3 -m unittest traceview.tests.test_s1_feed_intake 2>&1 | tail -12; python3 -m traceview.cli feed --feed traceview/tests/fixtures/s1-case4-answered-gate.feed.jsonl --now 2026-12-17T12:00:00Z\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 --gate toolu_01SfWEkL4Cu4ed69g7vRAFPH (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-2b62cd5ac243",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T21:18:36.168Z",
+  "due": "2026-12-17T21:18:37.824Z",
+  "fired_at": "2026-12-17T21:18:37.825Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01SfWEkL4Cu4ed69g7vRAFPH",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "d93b8fd5-ed81-45c9-9da9-159c4022c0d5"
+  },
+  "question": "Answer this uncovered gate? toolu_01SfWEkL4Cu4ed69g7vRAFPH",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 --gate toolu_01SfWEkL4Cu4ed69g7vRAFPH"
+    }
+  ]
+}
