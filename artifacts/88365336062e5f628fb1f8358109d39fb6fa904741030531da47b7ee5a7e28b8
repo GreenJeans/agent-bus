@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-8e018667f3f1",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/56b532aa-d214-4155-99b2-7561d033f415",
+    "turnId": "6dba546e-c12c-47ce-b035-afd3deee4e10",
+    "gateId": "toolu_01HgRMgazCafGFpeFaTAVUbw",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/.config/ahpd; cat config.json | head -60; ls agents sessions | head -30; ls ~/.vscode/extensions 2>/dev/null | head -50; ls ~/ahpd-spike/node_modules | head; ps aux | grep -i ahpd | grep -v grep | head",
+  "escalated_at": "2026-12-18T15:45:56.265Z",
+  "due": "2026-12-18T15:50:56.265Z",
+  "fired_at": "2026-12-18T15:50:56.948Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01HgRMgazCafGFpeFaTAVUbw (tool-confirmation) on ahp-session:/56b532aa-d214-4155-99b2-7561d033f415 turn 6dba546e-c12c-47ce-b035-afd3deee4e10. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-8e018667f3f1 --by <hand>. command: cd ~/.config/ahpd; cat config.json | head -60; ls agents sessions | head -30; ls ~/.vscode/extensions 2>/dev/null | head -50; ls ~/ahpd-spike/node_modules | head; ps aux | grep -i ahpd | grep -v grep ",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
