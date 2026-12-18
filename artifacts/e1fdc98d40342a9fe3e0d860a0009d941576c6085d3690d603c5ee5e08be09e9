@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-1c5289eba873",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01CJkRXSBtankFrG8vFsTvZR",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f93dc1f3-0fc5-40ff-b567-5179026d1dd4",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "219983b1-2bf5-4200-8b68-0307ef03e716"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/workspace/gate-router",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/workspace/gate-router; grep -A12 ProgramArguments ~/Library/LaunchAgents/com.greenjeans.gate-answer-leg.plist; sed -n 30,70p gate_classes.py; sed -n 740,860p gate_classes.py; sed -n 910,930p gate_classes.py; diff gate_classes.py ~/workspace/pve2-gate-leg/bin/gate_classes.py | head -5",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/workspace/gate-router; grep -A12 ProgramArguments ~/Library/LaunchAgents/com.greenjeans.gate-answer-leg.plist; sed -n 30,70p gate_classes.py; sed -n 740,860p gate_classes.py; sed -n 910,930p gate_classes.py; diff gate_classes.py ~/workspace/pve2-gate-leg/bin/gate_classes.py | head -5",
+  "escalated_at": "2026-12-18T13:54:52.598Z",
+  "due": "2026-12-18T13:54:54.206Z",
+  "fired_at": "2026-12-18T13:54:54.207Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f93dc1f3-0fc5-40ff-b567-5179026d1dd4",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f93dc1f3-0fc5-40ff-b567-5179026d1dd4 gate toolu_01CJkRXSBtankFrG8vFsTvZR (tool-confirmation) turn 219983b1-2bf5-4200-8b68-0307ef03e716. opened 2026-12-18T13:54:52.598Z (1s ago). why uncovered: path outside workdir: ~/workspace/gate-router. exact gate text:\ncd ~/workspace/gate-router; grep -A12 ProgramArguments ~/Library/LaunchAgents/com.greenjeans.gate-answer-leg.plist; sed -n 30,70p gate_classes.py; sed -n 740,860p gate_classes.py; sed -n 910,930p gate_classes.py; diff gate_classes.py ~/workspace/pve2-gate-leg/bin/gate_classes.py | head -5\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f93dc1f3-0fc5-40ff-b567-5179026d1dd4 --gate toolu_01CJkRXSBtankFrG8vFsTvZR (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
