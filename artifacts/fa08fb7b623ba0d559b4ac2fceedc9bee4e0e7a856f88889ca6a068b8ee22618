@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-85f217ce2f0f",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01RhGvKDHJvEkcLSJeeKynDb",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7b1d92cd-7ccd-4cfa-8420-8dd192f9bd2f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "65d66e07-2d75-4885-ba8c-697b8d85dec0"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: lsof",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "lsof -nP -iTCP -sTCP:LISTEN 2>/dev/null | grep -E ':(9193|31546|9191)\\b'; ls ~/Library/LaunchAgents",
+  "gate_text_truncated": false,
+  "command_shape": "lsof -nP -iTCP -sTCP:LISTEN 2>/dev/null | grep -E ':(9193|31546|9191)\\b'; ls ~/Library/LaunchAgents",
+  "escalated_at": "2026-12-18T13:00:01.387Z",
+  "due": "2026-12-18T13:00:05.386Z",
+  "fired_at": "2026-12-18T13:00:05.387Z",
+  "age_s": 4,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/7b1d92cd-7ccd-4cfa-8420-8dd192f9bd2f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7b1d92cd-7ccd-4cfa-8420-8dd192f9bd2f gate toolu_01RhGvKDHJvEkcLSJeeKynDb (tool-confirmation) turn 65d66e07-2d75-4885-ba8c-697b8d85dec0. opened 2026-12-18T13:00:01.387Z (4s ago). why uncovered: command not in envelope: lsof. exact gate text:\nlsof -nP -iTCP -sTCP:LISTEN 2>/dev/null | grep -E ':(9193|31546|9191)\\b'; ls ~/Library/LaunchAgents\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7b1d92cd-7ccd-4cfa-8420-8dd192f9bd2f --gate toolu_01RhGvKDHJvEkcLSJeeKynDb (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
