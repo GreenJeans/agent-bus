@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-3b29dc70c9e9",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/58abfa94-8c4f-4d2a-8d9a-42ac5b0fba82",
+    "turnId": "43d9b32c-e3c1-47d1-bfe2-d3c56a437cd7",
+    "gateId": "toolu_01Nd8TKCTnESjLDVnmFTH9ev",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/fold-f1/agent-mesh/tools/event-feed/receiver && cat > intake.mjs <<'EOF'\n// Substrate intake checks for the ahp-event/0 feed (R26 F-4, D-0316; compile L3, RT-3/14/16/17/18).\n// Pure functions, Node built-ins only (the receiver stays decoupled: receiver.test.mjs TB-5).\nimport { createHash } from \"node:crypto\";\n\nexport const ATTESTOR = \"path-confinement/one-host-v1\"; // recorded as what it is: NOT cryptographic identity (L3)\nexport const STAMP_FIELDS = [\"attested_sender\", \"att",
+  "escalated_at": "2026-12-18T20:45:52.473Z",
+  "due": "2026-12-18T20:50:52.473Z",
+  "fired_at": "2026-12-18T20:50:52.475Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01Nd8TKCTnESjLDVnmFTH9ev (tool-confirmation) on ahp-session:/58abfa94-8c4f-4d2a-8d9a-42ac5b0fba82 turn 43d9b32c-e3c1-47d1-bfe2-d3c56a437cd7. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-3b29dc70c9e9 --by <hand>. command: cd ~/ahpd-spike/work/fold-f1/agent-mesh/tools/event-feed/receiver && cat > intake.mjs <<'EOF'\n// Substrate intake checks for the ahp-event/0 feed (R26 F-4, D-0316; compile L3, RT-3/14/16/17/18).\n// Pu",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
