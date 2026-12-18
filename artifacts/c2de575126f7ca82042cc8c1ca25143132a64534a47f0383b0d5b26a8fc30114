@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-1c8c481b8d9e",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01S6LJRHEzKRN1c4uhrAaYps",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/359f2272-6700-45c7-bcae-5f841ede2e9a",
+    "target": "ws://100.68.246.116:9191/",
+    "turnId": "cf848c04-f63b-436f-80b9-03f146163929"
+  },
+  "target": "ws://100.68.246.116:9191/",
+  "why": "no registered workdir for the session (no-registered-workdir)",
+  "classification": "uncovered:no-workdir",
+  "gate_text": "cd /var/lib/ahpd/work/l2-langgraph-shape; which python3 uv pip3; python3 --version; env | grep -iE 'api_key|anthropic|openai|proxy|base_url' | sed -E 's/(=.{6}).*/\\1.../'; ls ~ 2>/dev/null | head; which claude; timeout 8 curl -sS -o /dev/null -w '%{http_code}\\n' https://pypi.org/simple/langgraph/; timeout 8 curl -sS -o /dev/null -w '%{http_code}\\n' https://api.anthropic.com/v1/messages",
+  "gate_text_truncated": false,
+  "command_shape": "cd /var/lib/ahpd/work/l2-langgraph-shape; which python3 uv pip3; python3 --version; env | grep -iE 'api_key|anthropic|openai|proxy|base_url' | sed -E 's/(=.{6}).*/\\1.../'; ls ~ 2>/dev/null | head; which claude; timeout 8 curl -sS -o /dev/null -w '%{http_code}\\n' https://pypi.org/simple/langgraph/; timeout 8 curl -sS -o /dev/null -w '%{http_code}\\n' https://api.anthropic.com/v1/messages",
+  "escalated_at": "2026-12-18T23:40:31.579Z",
+  "due": "2026-12-18T23:40:33.782Z",
+  "fired_at": "2026-12-18T23:40:33.784Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/359f2272-6700-45c7-bcae-5f841ede2e9a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/359f2272-6700-45c7-bcae-5f841ede2e9a gate toolu_01S6LJRHEzKRN1c4uhrAaYps (tool-confirmation) turn cf848c04-f63b-436f-80b9-03f146163929. opened 2026-12-18T23:40:31.579Z (2s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:\ncd /var/lib/ahpd/work/l2-langgraph-shape; which python3 uv pip3; python3 --version; env | grep -iE 'api_key|anthropic|openai|proxy|base_url' | sed -E 's/(=.{6}).*/\\1.../'; ls ~ 2>/dev/null | head; which claude; timeout 8 curl -sS -o /dev/null -w '%{http_code}\\n' https://pypi.org/simple/langgraph/; timeout 8 curl -sS -o /dev/null -w '%{http_code}\\n' https://api.anthropic.com/v1/messages\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/359f2272-6700-45c7-bcae-5f841ede2e9a --gate toolu_01S6LJRHEzKRN1c4uhrAaYps (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
