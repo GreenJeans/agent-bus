@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-6375a9f87ab9",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01PBcLPPvFTLk8ujDb58Rgxs",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/33a8ec83-ee8a-4227-bc2f-7f7956a0a161",
+    "target": "ws://100.68.246.116:9191/",
+    "turnId": "80ed3186-6fe1-474a-8f6a-5986a7867712"
+  },
+  "target": "ws://100.68.246.116:9191/",
+  "why": "no registered workdir for the session (no-registered-workdir)",
+  "classification": "uncovered:no-workdir",
+  "gate_text": "mkdir -p /var/lib/ahpd/work/idle-harvester/live/succ && printf 'COMPLETE\\nsuccessor D-9002 of test row D-9001, fired by idle-harvester\\n' > /var/lib/ahpd/work/idle-harvester/live/succ/DONE-D-9002.md && cat /var/lib/ahpd/work/idle-harvester/live/succ/DONE-D-9002.md",
+  "gate_text_truncated": false,
+  "command_shape": "mkdir -p /var/lib/ahpd/work/idle-harvester/live/succ && printf 'COMPLETE\\nsuccessor D-9002 of test row D-9001, fired by idle-harvester\\n' > /var/lib/ahpd/work/idle-harvester/live/succ/DONE-D-9002.md && cat /var/lib/ahpd/work/idle-harvester/live/succ/DONE-D-9002.md",
+  "escalated_at": "2026-12-18T23:02:29.899Z",
+  "due": "2026-12-18T23:02:31.513Z",
+  "fired_at": "2026-12-18T23:02:31.514Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/33a8ec83-ee8a-4227-bc2f-7f7956a0a161",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/33a8ec83-ee8a-4227-bc2f-7f7956a0a161 gate toolu_01PBcLPPvFTLk8ujDb58Rgxs (tool-confirmation) turn 80ed3186-6fe1-474a-8f6a-5986a7867712. opened 2026-12-18T23:02:29.899Z (1s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:\nmkdir -p /var/lib/ahpd/work/idle-harvester/live/succ && printf 'COMPLETE\\nsuccessor D-9002 of test row D-9001, fired by idle-harvester\\n' > /var/lib/ahpd/work/idle-harvester/live/succ/DONE-D-9002.md && cat /var/lib/ahpd/work/idle-harvester/live/succ/DONE-D-9002.md\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/33a8ec83-ee8a-4227-bc2f-7f7956a0a161 --gate toolu_01PBcLPPvFTLk8ujDb58Rgxs (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01PBcLPPvFTLk8ujDb58Rgxs",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/33a8ec83-ee8a-4227-bc2f-7f7956a0a161"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/33a8ec83-ee8a-4227-bc2f-7f7956a0a161 --gate toolu_01PBcLPPvFTLk8ujDb58Rgxs"
+    }
+  ]
+}
