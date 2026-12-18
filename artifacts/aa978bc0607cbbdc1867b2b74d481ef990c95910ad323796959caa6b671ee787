@@ -1,0 +1,109 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_015TGPGqwJX9c9kPz9R8JmuP (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T22:04:47.450Z (5s ago). why uncovered: command not in envelope: import. exact gate text:
+python3 - <<'EOF'
+import re
+# ahp.spec AHP3
+p='tests/ahp.spec.ts'; s=open(p).read()
+old="""    await expect(page.locator('script')).toHaveCount(0);
+  });
+
+  test('AHP4"""
+new="""    await expect(page.locator('script')).toHaveCount(1); // F-TV-31 item 5: only the pausable refresh
+  });
+
+  test('AHP4"""
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+
+# skin.spec T9
+p='tests/skin.spec.ts'; s=open(p).read()
+old="""  test('T9 dashboard carries a 60s meta refresh and no script', async ({ page }) => {
+    await openDashboard(page, SURFACES.primary.url);
+    await expect(page.locator('head meta[http-equiv="refresh"]')).toHaveAttribute('content', '60');
+    await expect(page.locator('script')).toHaveCount(0);"""
+new="""  test('T9 dashboard refreshes every 60s by one inline script (meta refresh kept for no-script)', async ({ page }) => {
+    await openDashboard(page, SURFACES.primary.url);
+    await expect(page.locator('head noscript').first()).toHaveCount(1);
+    expect(await page.content()).toContain('<noscript><meta http-equiv="refresh" content="60"></noscript>');
+    await expect(page.locator('script')).toHaveCount(1);
+    await expect(page.locator('script[src]')).toHaveCount(0);"""
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+
+# render.spec V6
+p='tests/render.spec.ts'; s=open(p).read()
+a=s.index("  test('V6 the conjunctive rule")
+b=s.index("  test('V7 the action log")
+new_v6="""  test('V6 the conjunctive rule: a control only for class != null AND capabilities.gate_answer', async ({ page }) => {
+    const base = loadContract();
+    const inClass = base.entities.find((r) => r.entity === IN_CLASS)!;
+    const g = gatesOf(inClass)[0];
+    expect(g.class).toBeTruthy();
+    await renderDoc(page, base);
+    // F-TV-31: the one control is on the Now row (primary) and mirrored on the session block
+    await expect(page.locator('[data-gate-answer-for]')).toHaveCount(2);
+    const ctl = page.locator(`tr[data-ahp-for="${IN_CLASS}"] [data-gate-answer-for="${g.gate_id}"]`);
+    await expect(ctl.locator('summary')).toHaveText('Review and answer\\u2026');
+    const button = ctl.locator('button');
+    await expect(button).toBeHidden(); // a disclosure first: one stray click cannot answer
+    await ctl.locator('summary').click();
+    await expect(button).toBeVisible();
+    await expect(button).toHaveText('Allow this exact command once');
+    await expect(ctl.locator('[data-gate-command]')).toHaveText(g.question!);
+    await expect(ctl.locator('input[name="command_hash"]')).toHaveValue(g.command_hash!);
+    await expect(ctl.locator('input[name="gate_id"]')).toHaveValue(g.gate_id);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.locator(`tr[data-ahp-for="${IN_CLASS}"] [data-open-gates]`).screenshot({ path: path.join(EVIDENCE_DIR, 'render-gate-control-1280.png') });
+
+    // without the control the slot says why in words: never a button, form or disabled stub
+    const worded = async (doc: Doc, state: string) => {
+      await renderDoc(page, doc);
+      await expect(page.locator('[data-gate-answer-for], form, button')).toHaveCount(0);
+      const slot = page.locator(`[data-gate="${g.gate_id}"] [data-gate-slot]`);
+      await expect(slot).toHaveAttribute('data-slot-state', state);
+      await expect(slot.locator('[data-slot-words]')).not.toBeEmpty();
+      expect(await page.locator(`[data-gate="${g.gate_id}"]`).innerHTML()).not.toMatch(/disabled|<button|<form/);
+    };
+    const noFlag = structuredClone(base);
+    delete noFlag.capabilities;
+    const nullClass = structuredClone(base);
+    for (const gate of gatesOf(nullClass.entities.find((r) => r.entity === IN_CLASS)!)) gate.class = null;
+    const flagFalse = structuredClone(base);
+    flagFalse.capabilities = {};
+    await worded(noFlag, 'C');
+    await worded(nullClass, 'B');
+    await worded(flagFalse, 'C');
+  });
+
+"""
+s=s[:a]+new_v6+s[b:]
+open(p,'w').write(s)
+
+# tv22 X3
+p='tests/tv22.spec.ts'; s=open(p).read()
+a=s.index("  test('X3 item 3: every Waiting row leads with the answerer class or the gap'")
+b=s.index("    // no class the API does not carry: classed headlines == gates the API classes")
+new="""  test('X3 item 3 (F-TV-31 item 1): every Waiting row leads with the ask; the answerer class or the gap follows', async ({ page, request }) => {
+    const doc = await apiDoc(request, A);
+    const gates = doc.entities.flatMap((r: Row) => ((r.ahp as { sessions: Panel[] } | null)?.sessions ?? []).flatMap((p) => p.open_gates));
+    expect(gates.length).toBeGreaterThan(0);
+    await openDashboard(page, A);
+    const items = page.locator('section[data-section="now"] [data-now-item="gated"]');
+    await expect(items).toHaveCount(gates.length);
+    for (let i = 0; i < gates.length; i++) {
+      // the first element after the signifier is the ask (command/question); the meta line then carries
+      // the session link, the age and the answerer headline; the slot closes the row
+      const first = await items.nth(i).evaluate((li) => {
+        const kids = [...li.children].filter((k) => !k.classList.contains('sig'));
+        const meta = kids.find((k) => k.hasAttribute('data-gate-meta'))!;
+        return { ask: kids[0].hasAttribute('data-gate-ask'), meta: [...meta.children].map((c) => c.tagName + ':' + c.getAttributeNames().join(',')),
+                 slot: kids[kids.length - 1].hasAttribute('data-gate-slot') };
+      });
+      expect(first.ask).toBe(true);
+      expect(first.slot).toBe(true);
+      expect(first.meta.some((m) => m.startsWith('A:'))).toBe(true);
+      expect(first.meta.some((m) => m.startsWith('B:') && /data-answerer-(class|missing)/.test(m))).toBe(true);
+    }
+"""
+s=s[:a]+new+s[b:]
+open(p,'w').write(s)
+EOF
+export PATH=/opt/homebrew/bin:$PATH && timeout 570 npx playwright test 2>&1 | tail -30
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_015TGPGqwJX9c9kPz9R8JmuP (keyed ticket)
