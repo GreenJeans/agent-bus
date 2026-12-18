@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-93a235dc69c4",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01PcdftDfoLAbioYNQQxkAYj",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "d93b8fd5-ed81-45c9-9da9-159c4022c0d5"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/ahpd-spike/work/gate-answer/answers.jsonl",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/s1-skin/agent-mesh && git status --short && ls traceview/tests/fixtures | head -3 && cat > traceview/tests/fixtures/make_s1_case4.py <<'EOF'\n\"\"\"Construct the S1 case-4 feed from ONE real answered-gate row.\n\nUsage: python3 make_s1_case4.py <answers.jsonl> <out.feed.jsonl>\n\nSource of the row: ~/ahpd-spike/work/gate-answer/answers.jsonl (the gate\nloop's ledger of gates actually answered), the first row with a non-null\n`resolution`. The feed is CONSTRUCTED (no feed of record carries a gate): one\n`timeline/landed` envelope whose `payload.gates` carries that row verbatim. `at`\nis the row's own stamp converted to UTC. Nothing else in the row is altered.\n\"\"\"\nimport hashlib\nimport json\nimport sys\nfrom datetime import datetime, timezone\n\nrows = [json.loads(l) for l in open(sys.argv[1], encoding=\"utf-8\") if l.strip()]\nrow = next(r for r in rows if r.get(\"resolution\"))\nat = datetime.strptime(row[\"at\"], \"%Y-%m-%dT%H:%M:%S%z\").astimezone(timezone.utc).strftime(\"%Y-%m-%dT%H:%M:%S.000Z\")\nev = {\"corr\": \"case4-\" + row[\"gate\"], \"group\": \"timeline\", \"kind\": \"landed\", \"at\": at,\n      \"source\": {\"path\": sys.argv[1], \"format\": \"gate-answer-ledger (constructed envelope)\"},\n      \"payload\": {\"turn_id\": \"gate-\" + row[\"gate\"], \"gates\": [row]}}\nev[\"event_id\"] = \"ae0-\" + hashlib.sha256(json.dumps(ev, sort_keys=True).encode()).hexdigest()[:40]\nev = {\"event_id\": ev.pop(\"event_id\"), **ev}\nopen(sys.argv[2], \"w\", encoding=\"utf-8\").write(json.dumps(ev, separators=(\",\", \":\")) + \"\\n\")\nprint(json.dumps(row), \"->\", at)\nEOF\npython3 traceview/tests/fixtures/make_s1_case4.py ~/ahpd-spike/work/gate-answer/answers.jsonl traceview/tests/fixtures/s1-case4-answered-gate.feed.jsonl; cat traceview/tests/fixtures/s1-case4-answered-gate.feed.jsonl",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/s1-skin/agent-mesh && git status --short && ls traceview/tests/fixtures | head -3 && cat > traceview/tests/fixtures/make_s1_case4.py <<'EOF'\n\"\"\"Construct the S1 case-4 feed from ONE real answered-gate row.\n\nUsage: python3 make_s1_case4.py <answers.jsonl> <out.feed.jsonl>\n\nSource of the row: ~/ahpd-spike/work/gate-answer/answers.jsonl (the gate\nloop's ledger of gates actually answered), the first row with a non-null\n`resolution`. The feed is CONSTRUCTED (no feed of record carries a gate): one\n`timeline/landed` envelope whose `payload.gates` carries that row verbatim. `at`\nis the row's own stamp converted to UTC. Nothing else in the row is altered.\n\"\"\"\nimport hashlib\nimport json\nimport sys\nfrom datetime import datetime, timezone\n\nrows = [json.loads(l) for l in open(sys.argv[1], encoding=\"utf-8\") if l.strip()]\nrow = next(r for r in rows if r.get(\"resolution\"))\nat = datetime.strptime(row[\"at\"], \"%Y-%m-%dT%H:%M:%S%z\").astimezone(timezone.utc).strftime(\"%Y-%m-%dT%H:%M:%S.000Z\")\nev = {\"corr\": \"case4-\" + row[\"gate\"], \"group\": \"timeline\", \"kind\": \"landed\", \"at\": at,\n      \"source\": {\"path\": sys.argv[1], \"format\": \"gate-answer-ledger (constructed envelope)\"},\n      \"payload\": {\"turn_id\": \"gate-\" + row[\"gate\"], \"gates\": [row]}}\nev[\"event_id\"] = \"ae0-\" + hashlib.sha256(json.dumps(ev, sort_keys=True).encode()).hexdigest()[:40]\nev = {\"event_id\": ev.pop(\"event_id\"), **ev}\nopen(sys.argv[2], \"w\", encoding=\"utf-8\").write(json.dumps(ev, separators=(\",\", \":\")) + \"\\n\")\nprint(json.dumps(row), \"->\", at)\nEOF\npython3 traceview/tests/fixtures/make_s1_case4.py ~/ahpd-spike/work/gate-answer/answers.jsonl traceview/tests/fixtures/s1-case4-answered-gate.feed.jsonl; cat traceview/tests/fixtures/s1-case4-answered-gate.feed.jsonl",
+  "escalated_at": "2026-12-17T21:17:24.489Z",
+  "due": "2026-12-17T21:17:26.233Z",
+  "fired_at": "2026-12-17T21:17:26.235Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 gate toolu_01PcdftDfoLAbioYNQQxkAYj (tool-confirmation) turn d93b8fd5-ed81-45c9-9da9-159c4022c0d5. opened 2026-12-17T21:17:24.489Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/work/gate-answer/answers.jsonl. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/s1-skin/agent-mesh && git status --short && ls traceview/tests/fixtures | head -3 && cat > traceview/tests/fixtures/make_s1_case4.py <<'EOF'\n\"\"\"Construct the S1 case-4 feed from ONE real answered-gate row.\n\nUsage: python3 make_s1_case4.py <answers.jsonl> <out.feed.jsonl>\n\nSource of the row: ~/ahpd-spike/work/gate-answer/answers.jsonl (the gate\nloop's ledger of gates actually answered), the first row with a non-null\n`resolution`. The feed is CONSTRUCTED (no feed of record carries a gate): one\n`timeline/landed` envelope whose `payload.gates` carries that row verbatim. `at`\nis the row's own stamp converted to UTC. Nothing else in the row is altered.\n\"\"\"\nimport hashlib\nimport json\nimport sys\nfrom datetime import datetime, timezone\n\nrows = [json.loads(l) for l in open(sys.argv[1], encoding=\"utf-8\") if l.strip()]\nrow = next(r for r in rows if r.get(\"resolution\"))\nat = datetime.strptime(row[\"at\"], \"%Y-%m-%dT%H:%M:%S%z\").astimezone(timezone.utc).strftime(\"%Y-%m-%dT%H:%M:%S.000Z\")\nev = {\"corr\": \"case4-\" + row[\"gate\"], \"group\": \"timeline\", \"kind\": \"landed\", \"at\": at,\n      \"source\": {\"path\": sys.argv[1], \"format\": \"gate-answer-ledger (constructed envelope)\"},\n      \"payload\": {\"turn_id\": \"gate-\" + row[\"gate\"], \"gates\": [row]}}\nev[\"event_id\"] = \"ae0-\" + hashlib.sha256(json.dumps(ev, sort_keys=True).encode()).hexdigest()[:40]\nev = {\"event_id\": ev.pop(\"event_id\"), **ev}\nopen(sys.argv[2], \"w\", encoding=\"utf-8\").write(json.dumps(ev, separators=(\",\", \":\")) + \"\\n\")\nprint(json.dumps(row), \"->\", at)\nEOF\npython3 traceview/tests/fixtures/make_s1_case4.py ~/ahpd-spike/work/gate-answer/answers.jsonl traceview/tests/fixtures/s1-case4-answered-gate.feed.jsonl; cat traceview/tests/fixtures/s1-case4-answered-gate.feed.jsonl\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 --gate toolu_01PcdftDfoLAbioYNQQxkAYj (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
