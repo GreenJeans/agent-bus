@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/2ae8c3ed-a912-44c4-a7ee-ef384291e538",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/2ae8c3ed-a912-44c4-a7ee-ef384291e538 gate toolu_012JPZhPECrCjwNmJ7JdKhKj (tool-confirmation) turn 781d55b0-9190-48d5-b0e8-2ebe860a438a. opened 2026-12-18T17:41:01.436Z (1s ago). why uncovered: multi-arg cd. exact gate text:\ncd ~/ahpd-spike/work/harvester-race-fix/pub 2>/dev/null || cd ~/workspace/harvester-race-fix/pub; pwd; git status -sb | head; git log --oneline -3; git branch -a; git config core.sshCommand; git config user.email; git remote -v; git fetch origin 2>&1 | tail -2; git log --oneline origin/main -5; git diff --stat origin/main...fix/registry-advance-landing-race\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/2ae8c3ed-a912-44c4-a7ee-ef384291e538 --gate toolu_012JPZhPECrCjwNmJ7JdKhKj (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-9b656130d32d",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-18T17:41:01.436Z",
+  "due": "2026-12-18T17:41:03.122Z",
+  "fired_at": "2026-12-18T17:41:03.125Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_012JPZhPECrCjwNmJ7JdKhKj",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/2ae8c3ed-a912-44c4-a7ee-ef384291e538",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "781d55b0-9190-48d5-b0e8-2ebe860a438a"
+  },
+  "question": "Answer this uncovered gate? toolu_012JPZhPECrCjwNmJ7JdKhKj",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/2ae8c3ed-a912-44c4-a7ee-ef384291e538"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/2ae8c3ed-a912-44c4-a7ee-ef384291e538 --gate toolu_012JPZhPECrCjwNmJ7JdKhKj"
+    }
+  ]
+}
