@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-5c138a0c1760",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_015jYf62PPxbACgTLWpxkUcZ",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2c976643-cd82-4d30-b817-7e055127f866"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: function\":",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "{\n  \"function\": \"() => { const q=s=>document.querySelectorAll(s); const tl=[...q('ol[data-timeline] li')].map(l=>l.dataset.at); const sorted=[...tl].sort(); return {room:q('[data-room]')[0].dataset.state, timelineN:tl.length, inOrder:JSON.stringify(tl)===JSON.stringify(sorted), holes:q('[data-hole-event]').length, afterClose:q('[data-after-close]').length, holesInTimeline:q('ol[data-timeline] [data-hole-event]').length, turnFileInTimeline:[...q('ol[data-timeline] li')].filter(l=>l.dataset.kind==='turn-file').length, liveness:[...q('[data-producer]')].map(l=>l.dataset.status+': '+l.textContent), summary:document.querySelector('[data-feed-summary]').textContent, holesAfterTimeline: !!(document.querySelector('ol[data-timeline]').compareDocumentPosition(document.querySelector('[data-section=holes]')) & 4)} }\"\n}",
+  "gate_text_truncated": false,
+  "command_shape": "{\n  \"function\": \"() => { const q=s=>document.querySelectorAll(s); const tl=[...q('ol[data-timeline] li')].map(l=>l.dataset.at); const sorted=[...tl].sort(); return {room:q('[data-room]')[0].dataset.state, timelineN:tl.length, inOrder:JSON.stringify(tl)===JSON.stringify(sorted), holes:q('[data-hole-event]').length, afterClose:q('[data-after-close]').length, holesInTimeline:q('ol[data-timeline] [data-hole-event]').length, turnFileInTimeline:[...q('ol[data-timeline] li')].filter(l=>l.dataset.kind==='turn-file').length, liveness:[...q('[data-producer]')].map(l=>l.dataset.status+': '+l.textContent), summary:document.querySelector('[data-feed-summary]').textContent, holesAfterTimeline: !!(document.querySelector('ol[data-timeline]').compareDocumentPosition(document.querySelector('[data-section=holes]')) & 4)} }\"\n}",
+  "escalated_at": "2026-12-17T17:38:03.405Z",
+  "due": "2026-12-17T17:38:05.098Z",
+  "fired_at": "2026-12-17T17:38:05.103Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 gate toolu_015jYf62PPxbACgTLWpxkUcZ (tool-confirmation) turn 2c976643-cd82-4d30-b817-7e055127f866. opened 2026-12-17T17:38:03.405Z (1s ago). why uncovered: command not in envelope: function\":. exact gate text:\n{\n  \"function\": \"() => { const q=s=>document.querySelectorAll(s); const tl=[...q('ol[data-timeline] li')].map(l=>l.dataset.at); const sorted=[...tl].sort(); return {room:q('[data-room]')[0].dataset.state, timelineN:tl.length, inOrder:JSON.stringify(tl)===JSON.stringify(sorted), holes:q('[data-hole-event]').length, afterClose:q('[data-after-close]').length, holesInTimeline:q('ol[data-timeline] [data-hole-event]').length, turnFileInTimeline:[...q('ol[data-timeline] li')].filter(l=>l.dataset.kind==='turn-file').length, liveness:[...q('[data-producer]')].map(l=>l.dataset.status+': '+l.textContent), summary:document.querySelector('[data-feed-summary]').textContent, holesAfterTimeline: !!(document.querySelector('ol[data-timeline]').compareDocumentPosition(document.querySelector('[data-section=holes]')) & 4)} }\"\n}\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 --gate toolu_015jYf62PPxbACgTLWpxkUcZ (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_015jYf62PPxbACgTLWpxkUcZ",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 --gate toolu_015jYf62PPxbACgTLWpxkUcZ"
+    }
+  ]
+}
