@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-ba4af867ab39",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01AKNDQM8HvssJv6rBxx2Bf5",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: open",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'\np=\"coordinator-board.py\"\ns=open(p).read()\nfor a,b in [('''blocked-on-input census (blocked-census.py), live convenings + function\nstates (the convenings collector's cache; #395 no standing seats), open dispatches\n(dispatch ledger, D-0002), and the waiting-on-Tyler registry.''','''blocked-on-input census (blocked-census.py), live convenings + function\nstates (the convenings collector's cache; #395 no standing seats), open\ndispatches (dispatch ledger, D-0002), and the waiting-on-Tyler registry.'''),\n('def _convening_line(c, t):','def _convening_line(c):'),\n('            lines.append(_convening_line(c, t))','            lines.append(_convening_line(c))')]:\n    assert a in s, a[:40]; s=s.replace(a,b)\nopen(p,\"w\").write(s)\nEOF\ngit diff coordinator-board.py | sed -n '/^@@ .*sec_watchers\\|convenings\", CONVENINGS_CACHE/,+12p' | head -30; awk 'length > 100 {print FILENAME\": \"FNR\": \"length}' coordinator-board.py convenings-collector.py provenance_alias.py | head",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'\np=\"coordinator-board.py\"\ns=open(p).read()\nfor a,b in [('''blocked-on-input census (blocked-census.py), live convenings + function\nstates (the convenings collector's cache; #395 no standing seats), open dispatches\n(dispatch ledger, D-0002), and the waiting-on-Tyler registry.''','''blocked-on-input census (blocked-census.py), live convenings + function\nstates (the convenings collector's cache; #395 no standing seats), open\ndispatches (dispatch ledger, D-0002), and the waiting-on-Tyler registry.'''),\n('def _convening_line(c, t):','def _convening_line(c):'),\n('            lines.append(_convening_line(c, t))','            lines.append(_convening_line(c))')]:\n    assert a in s, a[:40]; s=s.replace(a,b)\nopen(p,\"w\").write(s)\nEOF\ngit diff coordinator-board.py | sed -n '/^@@ .*sec_watchers\\|convenings\", CONVENINGS_CACHE/,+12p' | head -30; awk 'length > 100 {print FILENAME\": \"FNR\": \"length}' coordinator-board.py convenings-collector.py provenance_alias.py | head",
+  "escalated_at": "2026-12-17T18:34:02.939Z",
+  "due": "2026-12-17T18:34:06.640Z",
+  "fired_at": "2026-12-17T18:34:06.642Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01AKNDQM8HvssJv6rBxx2Bf5 (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T18:34:02.939Z (3s ago). why uncovered: forbidden: open. exact gate text:\ncd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'\np=\"coordinator-board.py\"\ns=open(p).read()\nfor a,b in [('''blocked-on-input census (blocked-census.py), live convenings + function\nstates (the convenings collector's cache; #395 no standing seats), open dispatches\n(dispatch ledger, D-0002), and the waiting-on-Tyler registry.''','''blocked-on-input census (blocked-census.py), live convenings + function\nstates (the convenings collector's cache; #395 no standing seats), open\ndispatches (dispatch ledger, D-0002), and the waiting-on-Tyler registry.'''),\n('def _convening_line(c, t):','def _convening_line(c):'),\n('            lines.append(_convening_line(c, t))','            lines.append(_convening_line(c))')]:\n    assert a in s, a[:40]; s=s.replace(a,b)\nopen(p,\"w\").write(s)\nEOF\ngit diff coordinator-board.py | sed -n '/^@@ .*sec_watchers\\|convenings\", CONVENINGS_CACHE/,+12p' | head -30; awk 'length > 100 {print FILENAME\": \"FNR\": \"length}' coordinator-board.py convenings-collector.py provenance_alias.py | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01AKNDQM8HvssJv6rBxx2Bf5 (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
