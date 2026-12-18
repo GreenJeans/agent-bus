@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-3f6431deb386",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01FrNoLZsJ3KoRFkAQWZFL2A",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/12215013-002c-4e69-8ec5-18d571ee7a8b",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "4a6d1654-6812-4c08-8313-332600511259"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: psql",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/lifecycle-close-stage/harvester-branch; python3 - <<'E'\np=\"close_stage.py\"; s=open(p).read()\ns=s.replace('''def harvest_decisions(item, texts):\n    cs = _cands(_lines(item[\"artifact\"]), DEC_RE)\n    for c in cs: c[\"src\"] = \"DONE\"''','''HEAD_DEC = re.compile(r\"^#{1,4}\\\\s*.*(verdict|decision|ruling|recommend|conclusion|outcome)\", re.I)\n\n\ndef _under_headings(lines, head_rx, cap=6):\n    out, on, k = [], False, 0\n    for i, s in lines:\n        if s.startswith(\"#\"): on = bool(head_rx.search(s)); k = 0; continue\n        if on and len(s) >= 30 and k < 2:      # first two substantive lines under the heading\n            out.append({\"quote\": _clean(s)[:400], \"src_line\": i, \"via\": \"heading\"}); k += 1\n        if len(out) >= cap: break\n    return out\n\n\ndef harvest_decisions(item, texts):\n    ls = _lines(item[\"artifact\"])\n    cs = _under_headings(ls, HEAD_DEC)\n    have = {c[\"quote\"] for c in cs}\n    cs += [c for c in _cands(ls, DEC_RE) if c[\"quote\"] not in have]\n    cs = cs[:12]\n    for c in cs: c[\"src\"] = \"DONE\"''')\ns=s.replace('''        out.append({\"kind\": \"tool-error\", \"tool\": tool, \"quote\": body[:300], \"src_line\": n})''','''        q = re.sub(r\"\\\\s+\", \" \", body)[:220]\n        kind = \"decline\" if re.search(r\"blocked|denied|declin|not allowed|permission|requires approval\", body, re.I) else \"tool-error\"\n        out.append({\"kind\": kind, \"tool\": tool, \"quote\": q, \"src_line\": n})''')\nopen(p,\"w\").write(s)\nE\nexport PATH=/opt/homebrew/opt/postgresql@16/bin:$PATH\npsql -h 127.0.0.1 -p 5433 -U dbos -d harvest -c \"drop database harvest_closestage_d0341\" -c \"create database harvest_closestage_d0341\"; rm -rf ../cycle\nexport LC_ALL=en_US.UTF-8 DBOS_DB_URL=postgresql://dbos@127.0.0.1:5433/harvest_closestage_d0341 DBOS_APP_NAME=close-stage-d0341 STAGE_OUT=~/ahpd-spike/work/lifecycle-close-stage/cycle; PY=~/ahpd-spike/work/dbos-harvester-proof/scratch/venv/bin/python\ntimeout 900 $PY runner.py closestage deaqua-investigation 2>&1 | tail -1; head -30 ../cycle/candidates/deaqua-investigation/decisions.json",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/lifecycle-close-stage/harvester-branch; python3 - <<'E'\np=\"close_stage.py\"; s=open(p).read()\ns=s.replace('''def harvest_decisions(item, texts):\n    cs = _cands(_lines(item[\"artifact\"]), DEC_RE)\n    for c in cs: c[\"src\"] = \"DONE\"''','''HEAD_DEC = re.compile(r\"^#{1,4}\\\\s*.*(verdict|decision|ruling|recommend|conclusion|outcome)\", re.I)\n\n\ndef _under_headings(lines, head_rx, cap=6):\n    out, on, k = [], False, 0\n    for i, s in lines:\n        if s.startswith(\"#\"): on = bool(head_rx.search(s)); k = 0; continue\n        if on and len(s) >= 30 and k < 2:      # first two substantive lines under the heading\n            out.append({\"quote\": _clean(s)[:400], \"src_line\": i, \"via\": \"heading\"}); k += 1\n        if len(out) >= cap: break\n    return out\n\n\ndef harvest_decisions(item, texts):\n    ls = _lines(item[\"artifact\"])\n    cs = _under_headings(ls, HEAD_DEC)\n    have = {c[\"quote\"] for c in cs}\n    cs += [c for c in _cands(ls, DEC_RE) if c[\"quote\"] not in have]\n    cs = cs[:12]\n    for c in cs: c[\"src\"] = \"DONE\"''')\ns=s.replace('''        out.append({\"kind\": \"tool-error\", \"tool\": tool, \"quote\": body[:300], \"src_line\": n})''','''        q = re.sub(r\"\\\\s+\", \" \", body)[:220]\n        kind = \"decline\" if re.search(r\"blocked|denied|declin|not allowed|permission|requires approval\", body, re.I) else \"tool-error\"\n        out.append({\"kind\": kind, \"tool\": tool, \"quote\": q, \"src_line\": n})''')\nopen(p,\"w\").write(s)\nE\nexport PATH=/opt/homebrew/opt/postgresql@16/bin:$PATH\npsql -h 127.0.0.1 -p 5433 -U dbos -d harvest -c \"drop database harvest_closestage_d0341\" -c \"create database harvest_closestage_d0341\"; rm -rf ../cycle\nexport LC_ALL=en_US.UTF-8 DBOS_DB_URL=postgresql://dbos@127.0.0.1:5433/harvest_closestage_d0341 DBOS_APP_NAME=close-stage-d0341 STAGE_OUT=~/ahpd-spike/work/lifecycle-close-stage/cycle; PY=~/ahpd-spike/work/dbos-harvester-proof/scratch/venv/bin/python\ntimeout 900 $PY runner.py closestage deaqua-investigation 2>&1 | tail -1; head -30 ../cycle/candidates/deaqua-investigation/decisions.json",
+  "escalated_at": "2026-12-18T22:05:59.425Z",
+  "due": "2026-12-18T22:06:01.395Z",
+  "fired_at": "2026-12-18T22:06:01.396Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/12215013-002c-4e69-8ec5-18d571ee7a8b",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/12215013-002c-4e69-8ec5-18d571ee7a8b gate toolu_01FrNoLZsJ3KoRFkAQWZFL2A (tool-confirmation) turn 4a6d1654-6812-4c08-8313-332600511259. opened 2026-12-18T22:05:59.425Z (1s ago). why uncovered: command not in envelope: psql. exact gate text:\ncd ~/ahpd-spike/work/lifecycle-close-stage/harvester-branch; python3 - <<'E'\np=\"close_stage.py\"; s=open(p).read()\ns=s.replace('''def harvest_decisions(item, texts):\n    cs = _cands(_lines(item[\"artifact\"]), DEC_RE)\n    for c in cs: c[\"src\"] = \"DONE\"''','''HEAD_DEC = re.compile(r\"^#{1,4}\\\\s*.*(verdict|decision|ruling|recommend|conclusion|outcome)\", re.I)\n\n\ndef _under_headings(lines, head_rx, cap=6):\n    out, on, k = [], False, 0\n    for i, s in lines:\n        if s.startswith(\"#\"): on = bool(head_rx.search(s)); k = 0; continue\n        if on and len(s) >= 30 and k < 2:      # first two substantive lines under the heading\n            out.append({\"quote\": _clean(s)[:400], \"src_line\": i, \"via\": \"heading\"}); k += 1\n        if len(out) >= cap: break\n    return out\n\n\ndef harvest_decisions(item, texts):\n    ls = _lines(item[\"artifact\"])\n    cs = _under_headings(ls, HEAD_DEC)\n    have = {c[\"quote\"] for c in cs}\n    cs += [c for c in _cands(ls, DEC_RE) if c[\"quote\"] not in have]\n    cs = cs[:12]\n    for c in cs: c[\"src\"] = \"DONE\"''')\ns=s.replace('''        out.append({\"kind\": \"tool-error\", \"tool\": tool, \"quote\": body[:300], \"src_line\": n})''','''        q = re.sub(r\"\\\\s+\", \" \", body)[:220]\n        kind = \"decline\" if re.search(r\"blocked|denied|declin|not allowed|permission|requires approval\", body, re.I) else \"tool-error\"\n        out.append({\"kind\": kind, \"tool\": tool, \"quote\": q, \"src_line\": n})''')\nopen(p,\"w\").write(s)\nE\nexport PATH=/opt/homebrew/opt/postgresql@16/bin:$PATH\npsql -h 127.0.0.1 -p 5433 -U dbos -d harvest -c \"drop database harvest_closestage_d0341\" -c \"create database harvest_closestage_d0341\"; rm -rf ../cycle\nexport LC_ALL=en_US.UTF-8 DBOS_DB_URL=postgresql://dbos@127.0.0.1:5433/harvest_closestage_d0341 DBOS_APP_NAME=close-stage-d0341 STAGE_OUT=~/ahpd-spike/work/lifecycle-close-stage/cycle; PY=~/ahpd-spike/work/dbos-harvester-proof/scratch/venv/bin/python\ntimeout 900 $PY runner.py closestage deaqua-investigation 2>&1 | tail -1; head -30 ../cycle/candidates/deaqua-investigation/decisions.json\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/12215013-002c-4e69-8ec5-18d571ee7a8b --gate toolu_01FrNoLZsJ3KoRFkAQWZFL2A (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01FrNoLZsJ3KoRFkAQWZFL2A",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/12215013-002c-4e69-8ec5-18d571ee7a8b"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/12215013-002c-4e69-8ec5-18d571ee7a8b --gate toolu_01FrNoLZsJ3KoRFkAQWZFL2A"
+    }
+  ]
+}
