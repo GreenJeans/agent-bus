@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-da44450c4901",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_014LGaiZtrCwMHddmcFjsQxi",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/0bad4016-045f-4117-9ba8-a95da1dea5e5",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bc3ecc04-5fe7-4753-99dc-a6c4985a3a69"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "grep -rn \"task-inputs\\|task_inputs\\|taskInputs\" src rooms --include=* -l; grep -rn \"task-inputs\" src | head -30; cat ../../../../../convening-w0290-02/instantiate.log | head -40; echo ----; cat ../../../../../convening-w0290-02/instantiate2.log | head -40; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('/Users/tylermorita/ahpd-spike/work/convening-w0290-02/inputs/descriptors/*')):\n  print(f.split('/')[-1], json.load(open(f))['axes'].get('task-inputs'))\"",
+  "gate_text_truncated": false,
+  "command_shape": "grep -rn \"task-inputs\\|task_inputs\\|taskInputs\" src rooms --include=* -l; grep -rn \"task-inputs\" src | head -30; cat ../../../../../convening-w0290-02/instantiate.log | head -40; echo ----; cat ../../../../../convening-w0290-02/instantiate2.log | head -40; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('/Users/tylermorita/ahpd-spike/work/convening-w0290-02/inputs/descriptors/*')):\n  print(f.split('/')[-1], json.load(open(f))['axes'].get('task-inputs'))\"",
+  "escalated_at": "2026-12-17T23:22:09.411Z",
+  "due": "2026-12-17T23:22:12.473Z",
+  "fired_at": "2026-12-17T23:22:12.475Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/0bad4016-045f-4117-9ba8-a95da1dea5e5",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/0bad4016-045f-4117-9ba8-a95da1dea5e5 gate toolu_014LGaiZtrCwMHddmcFjsQxi (tool-confirmation) turn bc3ecc04-5fe7-4753-99dc-a6c4985a3a69. opened 2026-12-17T23:22:09.411Z (3s ago). why uncovered: forbidden: python3 -c. exact gate text:\ngrep -rn \"task-inputs\\|task_inputs\\|taskInputs\" src rooms --include=* -l; grep -rn \"task-inputs\" src | head -30; cat ../../../../../convening-w0290-02/instantiate.log | head -40; echo ----; cat ../../../../../convening-w0290-02/instantiate2.log | head -40; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('/Users/tylermorita/ahpd-spike/work/convening-w0290-02/inputs/descriptors/*')):\n  print(f.split('/')[-1], json.load(open(f))['axes'].get('task-inputs'))\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/0bad4016-045f-4117-9ba8-a95da1dea5e5 --gate toolu_014LGaiZtrCwMHddmcFjsQxi (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
