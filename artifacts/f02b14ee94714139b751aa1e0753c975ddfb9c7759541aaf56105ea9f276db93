@@ -1,0 +1,31 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 gate toolu_01Dt3PBHVmxN6Sfitd6BM49u (tool-confirmation) turn bc4553b2-4d31-41bf-a989-b0d5a38265ef. opened 2026-12-17T19:01:16.611Z (1s ago). why uncovered: command not in envelope: ##. exact gate text:
+python3 - <<'EOF'
+s=open('replay-acceptance.sh').read()
+s=s[:s.index('echo "## the same sheet on the PRE-pass')]
+s+='''
+# --- 2. C2-a: B2-C3 refuses at plan (the V-mu cell's own inputs: gather seat granted web, on host keel).
+V2=$W/convening-vmu2/c3-web-a
+echo; echo "## B2-C3a: plan the V-mu cell's granted seat (looker-web-a) on keel:"
+node dist/room-cli.js plan --spec $V2/inputs/room-spec.json --descriptor $V2/inputs/descriptors/looker-web-a.json \\
+  --sets-root $V2/sets --host-profile rooms/hosts/keel.json > $E/b2-c3.plan.json; echo "exit $?"
+python3 - <<PY
+import json
+o=json.load(open("$E/b2-c3.plan.json")); print(o["error"]); 
+for r in o["refusals"]: print(json.dumps({k:r[k] for k in ("axis","value","allowed","rule","fix")},indent=1)); print("TEXT:",r["text"])
+PY
+
+# --- 3. C3-a: B1-C7 refuses self at plan (the V-mu cell's own inputs).
+V1=$W/convening-vmu1/c7-selfverify
+echo; echo "## B1-C7: plan the V-mu cell's self-verifying seat (verifier-self) on keel:"
+node dist/room-cli.js plan --spec $V1/inputs/room-spec.json --descriptor $V1/inputs/descriptors/verifier-self.json \\
+  --sets-root $V1/sets --host-profile rooms/hosts/keel.json > $E/b1-c7.plan.json; echo "exit $?"
+python3 - <<PY
+import json
+o=json.load(open("$E/b1-c7.plan.json")); print(o["error"])
+for r in o["refusals"]: print(json.dumps({k:r[k] for k in ("axis","value","allowed","rule","fix")},indent=1)); print("TEXT:",r["text"])
+PY
+'''
+open('replay-acceptance.sh','w').write(s)
+EOF
+chmod +x replay-acceptance.sh && ./replay-acceptance.sh 2>&1 | tee replay-acceptance.out
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 --gate toolu_01Dt3PBHVmxN6Sfitd6BM49u (keyed ticket)
