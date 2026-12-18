@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-feaaa4a14a01",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/f0841622-c743-450b-b3a9-1049973e544f",
+    "turnId": "24c45bfc-b96a-4caa-af94-b8969352e634",
+    "gateId": "toolu_01LS7RmxeM5hwPiEzHQhET1J",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "mkdir -p spike fixtures state && cat > spike/verify_binding_hook.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"D-0223 spike hook: VERIFY-BINDING AT DISPATCH.\nContract mirrors Claude Code PreToolUse: JSON on stdin, exit 0 = allow,\nexit 2 + stderr reason = block. Fails CLOSED on any parse/shape error.\nReceipt (one JSON line per firing, allowed or refused) appended to\n$HOOK_RECEIPTS (default state/receipts.jsonl) - the evidence-channel stand-in.\"\"\"\nimport json, sys, os, time, hashlib, uuid\n\nRECEIPTS = os.en",
+  "escalated_at": "2026-12-17T22:51:17.382Z",
+  "due": "2026-12-17T22:51:17.382Z",
+  "fired_at": "2026-12-17T22:51:17.581Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01LS7RmxeM5hwPiEzHQhET1J (tool-confirmation) on ahp-session:/f0841622-c743-450b-b3a9-1049973e544f turn 24c45bfc-b96a-4caa-af94-b8969352e634. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-feaaa4a14a01 --by <hand>. command: mkdir -p spike fixtures state && cat > spike/verify_binding_hook.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"D-0223 spike hook: VERIFY-BINDING AT DISPATCH.\nContract mirrors Claude Code PreToolUse: JSON on st",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
