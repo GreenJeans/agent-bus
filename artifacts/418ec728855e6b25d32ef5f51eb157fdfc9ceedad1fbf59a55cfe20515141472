@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-f17dd29fe97f",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+    "turnId": "36c98097-6768-4388-abf8-6fca3028e2cd",
+    "gateId": "toolu_01WEqaEQS1BBPiEZgt15vEMA",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='cli.py'; s=open(p).read()\ns=s.replace(\"skin.render_answer_result(code,\",\"render_answer_result(code,\")\ns=s.replace(\"from .skin import REFRESH_S, _clip, fmt_age, render_add_creator_page, render_html, why_line  # noqa: E402,F401\",\"from .skin import REFRESH_S, _clip, fmt_age, render_add_creator_page, render_answer_result, render_html, why_line  # noqa: E402,F401\")\nopen(p,'w').write(s)\n\np='skin.py'; s=open(p).read()\na=s.index(\"def _gate_answer_control(g, uri, row):\")\nb=s.index(\"d",
+  "escalated_at": "2026-12-17T20:14:36.213Z",
+  "due": "2026-12-17T20:14:36.213Z",
+  "fired_at": "2026-12-17T20:14:36.412Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01WEqaEQS1BBPiEZgt15vEMA (tool-confirmation) on ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 turn 36c98097-6768-4388-abf8-6fca3028e2cd. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-f17dd29fe97f --by <hand>. command: python3 - <<'EOF'\np='cli.py'; s=open(p).read()\ns=s.replace(\"skin.render_answer_result(code,\",\"render_answer_result(code,\")\ns=s.replace(\"from .skin import REFRESH_S, _clip, fmt_age, render_add_creator_",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
