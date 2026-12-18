@@ -1,0 +1,16 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01AKNDQM8HvssJv6rBxx2Bf5 (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T18:34:02.939Z (3s ago). why uncovered: forbidden: open. exact gate text:
+cd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'
+p="coordinator-board.py"
+s=open(p).read()
+for a,b in [('''blocked-on-input census (blocked-census.py), live convenings + function
+states (the convenings collector's cache; #395 no standing seats), open dispatches
+(dispatch ledger, D-0002), and the waiting-on-Tyler registry.''','''blocked-on-input census (blocked-census.py), live convenings + function
+states (the convenings collector's cache; #395 no standing seats), open
+dispatches (dispatch ledger, D-0002), and the waiting-on-Tyler registry.'''),
+('def _convening_line(c, t):','def _convening_line(c):'),
+('            lines.append(_convening_line(c, t))','            lines.append(_convening_line(c))')]:
+    assert a in s, a[:40]; s=s.replace(a,b)
+open(p,"w").write(s)
+EOF
+git diff coordinator-board.py | sed -n '/^@@ .*sec_watchers\|convenings", CONVENINGS_CACHE/,+12p' | head -30; awk 'length > 100 {print FILENAME": "FNR": "length}' coordinator-board.py convenings-collector.py provenance_alias.py | head
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01AKNDQM8HvssJv6rBxx2Bf5 (keyed ticket)
