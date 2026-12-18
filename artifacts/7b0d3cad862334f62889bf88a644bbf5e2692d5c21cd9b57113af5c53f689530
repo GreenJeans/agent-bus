@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-199c72bb8a81",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de",
+    "gateId": "toolu_01VQFhw8f5yXZy9ZLxcbd7rt",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'\np=\"tests/test_seats_live_convenings.py\"\ns=open(p).read()\n# pieces\nhead_end = s.index(\"# ------------------------------------------------------------- the collector\")\nalias_start = s.index(\"# ------------------------------------------------------ the alias map (read-side)\")\nblock1_start = s.index(\"# ------------------------------------------------- Block 1: live convenings\")\nreg_start = s.index(\"    def test_registration_va",
+  "escalated_at": "2026-12-17T17:59:31.602Z",
+  "due": "2026-12-17T17:59:31.602Z",
+  "fired_at": "2026-12-17T17:59:31.849Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01VQFhw8f5yXZy9ZLxcbd7rt (tool-confirmation) on ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-199c72bb8a81 --by <hand>. command: cd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'\np=\"tests/test_seats_live_convenings.py\"\ns=open(p).read()\n# pieces\nhead_end = s.index(\"# --------------------------------------",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
