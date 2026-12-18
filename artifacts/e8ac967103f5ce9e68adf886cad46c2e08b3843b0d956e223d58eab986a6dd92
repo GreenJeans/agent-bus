@@ -1,0 +1,19 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_016nELVbEkuviWRKwVudVGHT (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T19:42:53.377Z (2s ago). why uncovered: forbidden: open. exact gate text:
+cd /Users/tylermorita/repos/cb-seats-live-convenings && git add convenings-collector.py collectors/convenings.json tests/test_convenings_collector.py tests/test_seats_live_convenings.py && git commit -q -F - <<'EOF'
+convenings collector: judge session currency on the Mac reader's clock (#395, F-SEATS-WIDGET-LIVE-RENDER)
+
+Checkpoint 4 of SEATS-395 (found on the live --local read during
+acceptance). attend refreshes tracker lastSeen on its sweep, not every
+20-s cycle (heartbeat via=stream; lastSeen spread of 2+ min observed live
+2026-12-17), so "within 60 s of the tracker's newest lastSeen" marked an
+open room's five live sessions "0 current". The Mac reader now stamps its
+own clock (read_at) and an entry is CURRENT when its lastSeen is within
+session_current_s = 900 s (the collector cadence) of that clock — one
+host, no VM/Mac skew; the days-old frozen entries still never read as
+live. Snapshots without the reader clock fall back to the newest lastSeen;
+the cache names which reference was used.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+EOF
+git log --oneline -1 && /tmp/seats395/acceptance.sh > /Users/tylermorita/ahpd-spike/work/seats-live-convenings/evidence/acceptance-a-c.txt 2>&1; sed -n '/===== extra: LIVE/,$p' /Users/tylermorita/ahpd-spike/work/seats-live-convenings/evidence/acceptance-a-c.txt | cut -c1-330
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_016nELVbEkuviWRKwVudVGHT (keyed ticket)
