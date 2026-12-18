@@ -1,0 +1,36 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_01WrVz2Tm6jEWjB6QERihmBa (tool-confirmation) on ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 turn 21ee2449-7660-41b1-8df6-c564f818b0c7. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-b4a9fd1ad495 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh/tools/traceview-e2e && export PATH=/opt/homebrew/bin:$PATH && npx playwright test 2>&1 | tail -2; cd ../.. && git checkout -- tools/traceview-",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gx-b4a9fd1ad495",
+  "effect": "card",
+  "exception_type": "gate",
+  "escalated_at": "2026-12-17T19:49:05.511Z",
+  "due": "2026-12-17T20:19:05.511Z",
+  "fired_at": "2026-12-17T20:19:05.513Z",
+  "ack": null,
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+    "turnId": "21ee2449-7660-41b1-8df6-c564f818b0c7",
+    "gateId": "toolu_01WrVz2Tm6jEWjB6QERihmBa",
+    "kind": "tool-confirmation"
+  },
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-b4a9fd1ad495 --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96"
+    }
+  ]
+}
