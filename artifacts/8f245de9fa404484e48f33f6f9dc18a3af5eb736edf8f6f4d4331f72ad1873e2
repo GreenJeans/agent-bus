@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-ad46b242e679",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01TRvFEyKzpe7NmwnepjjKJd",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/repos/cb-seats-live-convenings && git config user.name; git config user.email; python3 - <<'EOF'\nimport subprocess\nhead=subprocess.run([\"git\",\"show\",\"HEAD:tests/test_followon_a.py\"],capture_output=True,text=True).stdout\na='''            \"queue-block\": 900, \"attend-gates\": 120})'''\nassert a in head\nmid=head.replace(a,'''            \"queue-block\": 900, \"attend-gates\": 120, \"convenings\": 900})''')\nopen(\"/tmp/seats395/followon_a_mid.py\",\"w\").write(mid)\nEOF\nH=$(git hash-object -w /tmp/seats395/followon_a_mid.py) && git update-index --cacheinfo 100644,$H,tests/test_followon_a.py && git add provenance_alias.py convenings-collector.py collectors/convenings.json tests/fixtures/convenings tests/test_convenings_collector.py && git reset -q seat_roster.py tests/test_seat_roster.py tests/fixtures/seat-roster 2>/dev/null; git status --short",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/repos/cb-seats-live-convenings && git config user.name; git config user.email; python3 - <<'EOF'\nimport subprocess\nhead=subprocess.run([\"git\",\"show\",\"HEAD:tests/test_followon_a.py\"],capture_output=True,text=True).stdout\na='''            \"queue-block\": 900, \"attend-gates\": 120})'''\nassert a in head\nmid=head.replace(a,'''            \"queue-block\": 900, \"attend-gates\": 120, \"convenings\": 900})''')\nopen(\"/tmp/seats395/followon_a_mid.py\",\"w\").write(mid)\nEOF\nH=$(git hash-object -w /tmp/seats395/followon_a_mid.py) && git update-index --cacheinfo 100644,$H,tests/test_followon_a.py && git add provenance_alias.py convenings-collector.py collectors/convenings.json tests/fixtures/convenings tests/test_convenings_collector.py && git reset -q seat_roster.py tests/test_seat_roster.py tests/fixtures/seat-roster 2>/dev/null; git status --short",
+  "escalated_at": "2026-12-17T18:14:18.662Z",
+  "due": "2026-12-17T18:14:21.564Z",
+  "fired_at": "2026-12-17T18:14:21.614Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01TRvFEyKzpe7NmwnepjjKJd (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T18:14:18.662Z (2s ago). why uncovered: command substitution. exact gate text:\ncd /Users/tylermorita/repos/cb-seats-live-convenings && git config user.name; git config user.email; python3 - <<'EOF'\nimport subprocess\nhead=subprocess.run([\"git\",\"show\",\"HEAD:tests/test_followon_a.py\"],capture_output=True,text=True).stdout\na='''            \"queue-block\": 900, \"attend-gates\": 120})'''\nassert a in head\nmid=head.replace(a,'''            \"queue-block\": 900, \"attend-gates\": 120, \"convenings\": 900})''')\nopen(\"/tmp/seats395/followon_a_mid.py\",\"w\").write(mid)\nEOF\nH=$(git hash-object -w /tmp/seats395/followon_a_mid.py) && git update-index --cacheinfo 100644,$H,tests/test_followon_a.py && git add provenance_alias.py convenings-collector.py collectors/convenings.json tests/fixtures/convenings tests/test_convenings_collector.py && git reset -q seat_roster.py tests/test_seat_roster.py tests/fixtures/seat-roster 2>/dev/null; git status --short\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01TRvFEyKzpe7NmwnepjjKJd (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}

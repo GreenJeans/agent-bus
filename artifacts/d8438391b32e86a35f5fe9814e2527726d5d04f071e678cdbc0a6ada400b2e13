@@ -1,0 +1,11 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01TRvFEyKzpe7NmwnepjjKJd (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T18:14:18.662Z (2s ago). why uncovered: command substitution. exact gate text:
+cd /Users/tylermorita/repos/cb-seats-live-convenings && git config user.name; git config user.email; python3 - <<'EOF'
+import subprocess
+head=subprocess.run(["git","show","HEAD:tests/test_followon_a.py"],capture_output=True,text=True).stdout
+a='''            "queue-block": 900, "attend-gates": 120})'''
+assert a in head
+mid=head.replace(a,'''            "queue-block": 900, "attend-gates": 120, "convenings": 900})''')
+open("/tmp/seats395/followon_a_mid.py","w").write(mid)
+EOF
+H=$(git hash-object -w /tmp/seats395/followon_a_mid.py) && git update-index --cacheinfo 100644,$H,tests/test_followon_a.py && git add provenance_alias.py convenings-collector.py collectors/convenings.json tests/fixtures/convenings tests/test_convenings_collector.py && git reset -q seat_roster.py tests/test_seat_roster.py tests/fixtures/seat-roster 2>/dev/null; git status --short
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01TRvFEyKzpe7NmwnepjjKJd (keyed ticket)
