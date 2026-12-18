@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-1b54abf883fc",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01L9P36Z8m8kC9F6Gwqjt85E",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8f364ee0-2a82-48de-ae4f-7570309ac2c0"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /ahpd-spike/work/seat-host-spike/seat-data",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/keel-pilot && export PATH=/opt/homebrew/bin:$PATH && E=$PWD/evidence && mkdir -p $E/live/recv $E/live/state $E/hist/recv $E/hist/state && SD=~/ahpd-spike/work/seat-host-spike/seat-data && TF=agent-mesh/tools/event-feed\nAHP_EVENT_FEED_PORT=8820 AHP_EVENT_FEED_DIR=$E/live/recv nohup node $TF/receiver/server.mjs > $E/live/recv.log 2>&1 &\nAHP_EVENT_FEED_PORT=8821 AHP_EVENT_FEED_DIR=$E/hist/recv nohup node $TF/receiver/server.mjs > $E/hist/recv.log 2>&1 &\nsleep 1; cat $E/live/recv.log $E/hist/recv.log\nT0=$(date -u +%FT%T.000Z); echo $T0 > $E/live/T0\nnohup node $TF/pilot/tail.mjs --seat-data $SD --seat reed-keel --state-dir $E/live/state --since-at $T0 --receiver http://127.0.0.1:8820 > $E/live/tail.log 2>&1 &\nnode $TF/pilot/tail.mjs --seat-data $SD --seat reed-keel --state-dir $E/hist/state --since-at 2026-12-16T00:00:00.000Z --receiver http://127.0.0.1:8821 --once; echo hist rc=$?; wc -l $E/hist/recv/feed.jsonl; cat $E/live/T0",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/keel-pilot && export PATH=/opt/homebrew/bin:$PATH && E=$PWD/evidence && mkdir -p $E/live/recv $E/live/state $E/hist/recv $E/hist/state && SD=~/ahpd-spike/work/seat-host-spike/seat-data && TF=agent-mesh/tools/event-feed\nAHP_EVENT_FEED_PORT=8820 AHP_EVENT_FEED_DIR=$E/live/recv nohup node $TF/receiver/server.mjs > $E/live/recv.log 2>&1 &\nAHP_EVENT_FEED_PORT=8821 AHP_EVENT_FEED_DIR=$E/hist/recv nohup node $TF/receiver/server.mjs > $E/hist/recv.log 2>&1 &\nsleep 1; cat $E/live/recv.log $E/hist/recv.log\nT0=$(date -u +%FT%T.000Z); echo $T0 > $E/live/T0\nnohup node $TF/pilot/tail.mjs --seat-data $SD --seat reed-keel --state-dir $E/live/state --since-at $T0 --receiver http://127.0.0.1:8820 > $E/live/tail.log 2>&1 &\nnode $TF/pilot/tail.mjs --seat-data $SD --seat reed-keel --state-dir $E/hist/state --since-at 2026-12-16T00:00:00.000Z --receiver http://127.0.0.1:8821 --once; echo hist rc=$?; wc -l $E/hist/recv/feed.jsonl; cat $E/live/T0",
+  "escalated_at": "2026-12-17T19:02:00.292Z",
+  "due": "2026-12-17T19:02:03.600Z",
+  "fired_at": "2026-12-17T19:02:03.601Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af gate toolu_01L9P36Z8m8kC9F6Gwqjt85E (tool-confirmation) turn 8f364ee0-2a82-48de-ae4f-7570309ac2c0. opened 2026-12-17T19:02:00.292Z (3s ago). why uncovered: path outside workdir: /ahpd-spike/work/seat-host-spike/seat-data. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/keel-pilot && export PATH=/opt/homebrew/bin:$PATH && E=$PWD/evidence && mkdir -p $E/live/recv $E/live/state $E/hist/recv $E/hist/state && SD=~/ahpd-spike/work/seat-host-spike/seat-data && TF=agent-mesh/tools/event-feed\nAHP_EVENT_FEED_PORT=8820 AHP_EVENT_FEED_DIR=$E/live/recv nohup node $TF/receiver/server.mjs > $E/live/recv.log 2>&1 &\nAHP_EVENT_FEED_PORT=8821 AHP_EVENT_FEED_DIR=$E/hist/recv nohup node $TF/receiver/server.mjs > $E/hist/recv.log 2>&1 &\nsleep 1; cat $E/live/recv.log $E/hist/recv.log\nT0=$(date -u +%FT%T.000Z); echo $T0 > $E/live/T0\nnohup node $TF/pilot/tail.mjs --seat-data $SD --seat reed-keel --state-dir $E/live/state --since-at $T0 --receiver http://127.0.0.1:8820 > $E/live/tail.log 2>&1 &\nnode $TF/pilot/tail.mjs --seat-data $SD --seat reed-keel --state-dir $E/hist/state --since-at 2026-12-16T00:00:00.000Z --receiver http://127.0.0.1:8821 --once; echo hist rc=$?; wc -l $E/hist/recv/feed.jsonl; cat $E/live/T0\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af --gate toolu_01L9P36Z8m8kC9F6Gwqjt85E (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
