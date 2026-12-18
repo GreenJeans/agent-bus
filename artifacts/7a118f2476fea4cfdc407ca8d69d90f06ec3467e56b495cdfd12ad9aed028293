@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-4408ef6c9087",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+    "turnId": "d93b8fd5-ed81-45c9-9da9-159c4022c0d5",
+    "gateId": "toolu_01EyC4CDYj3wzxk4dfPXovGG",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "(nohup python3 -m traceview.cli feed --feed traceview/tests/fixtures/s1-case4-answered-gate.feed.jsonl --serve 8797 --now 2026-12-17T12:00:00Z >/tmp/s1-c4.log 2>&1 &); sleep 1; curl -s localhost:8797/ | grep -c data-gate",
+  "escalated_at": "2026-12-17T21:18:59.562Z",
+  "due": "2026-12-17T21:23:59.562Z",
+  "fired_at": "2026-12-17T21:24:00.193Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01EyC4CDYj3wzxk4dfPXovGG (tool-confirmation) on ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 turn d93b8fd5-ed81-45c9-9da9-159c4022c0d5. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-4408ef6c9087 --by <hand>. command: (nohup python3 -m traceview.cli feed --feed traceview/tests/fixtures/s1-case4-answered-gate.feed.jsonl --serve 8797 --now 2026-12-17T12:00:00Z >/tmp/s1-c4.log 2>&1 &); sleep 1; curl -s localhost:8797/",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
