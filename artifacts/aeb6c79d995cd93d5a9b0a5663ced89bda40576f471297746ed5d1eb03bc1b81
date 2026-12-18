@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-8fb76c00d611",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01HwVf7RSpRuAQa9LJNgAHa1",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/16f184a1-f610-461f-af03-930b2abd30d0",
+    "target": "ws://100.68.246.116:9191/",
+    "turnId": "609e62d8-43de-42b1-84fb-ec64f807dc97"
+  },
+  "target": "ws://100.68.246.116:9191/",
+  "why": "no registered workdir for the session (no-registered-workdir)",
+  "classification": "uncovered:no-workdir",
+  "gate_text": "cd /var/lib/ahpd/work/idle-harvester; cat spec.json; ls scratch agent-mesh; cd agent-mesh; git log --oneline | head -5; git remote -v; ls tools tools/event-feed; grep -ril harvester . --include=* -l 2>/dev/null | grep -v node_modules | head -30",
+  "gate_text_truncated": false,
+  "command_shape": "cd /var/lib/ahpd/work/idle-harvester; cat spec.json; ls scratch agent-mesh; cd agent-mesh; git log --oneline | head -5; git remote -v; ls tools tools/event-feed; grep -ril harvester . --include=* -l 2>/dev/null | grep -v node_modules | head -30",
+  "escalated_at": "2026-12-18T22:55:34.722Z",
+  "due": "2026-12-18T22:55:38.452Z",
+  "fired_at": "2026-12-18T22:55:39.730Z",
+  "age_s": 5,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/16f184a1-f610-461f-af03-930b2abd30d0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/16f184a1-f610-461f-af03-930b2abd30d0 gate toolu_01HwVf7RSpRuAQa9LJNgAHa1 (tool-confirmation) turn 609e62d8-43de-42b1-84fb-ec64f807dc97. opened 2026-12-18T22:55:34.722Z (5s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:\ncd /var/lib/ahpd/work/idle-harvester; cat spec.json; ls scratch agent-mesh; cd agent-mesh; git log --oneline | head -5; git remote -v; ls tools tools/event-feed; grep -ril harvester . --include=* -l 2>/dev/null | grep -v node_modules | head -30\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/16f184a1-f610-461f-af03-930b2abd30d0 --gate toolu_01HwVf7RSpRuAQa9LJNgAHa1 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01HwVf7RSpRuAQa9LJNgAHa1",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/16f184a1-f610-461f-af03-930b2abd30d0"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/16f184a1-f610-461f-af03-930b2abd30d0 --gate toolu_01HwVf7RSpRuAQa9LJNgAHa1"
+    }
+  ]
+}
