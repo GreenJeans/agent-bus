@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_014sZeLaZUWq8pcyFWcCh3Yt (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T20:29:01.639Z (2s ago). why uncovered: command not in envelope: stripped). exact gate text:\ncd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='gate_classes.py'\ns=open(p).read()\na='''re.search(r\"(?:python3?|node)\\\\s+[^&;|]*?\\\\s-(?:e|c)\\\\s+\\\\\"\", stripped)'''\nassert a in s\ns=s.replace(a,'''re.search(r\"(?:python3?|node)\\\\s+(?:[^&;|]*?\\\\s)?-(?:e|c)\\\\s+[\\\\\"$]\", stripped)''')\nopen(p,'w').write(s)\nE\ncd tests && python3 -m unittest test_gate_classes 2>&1 | tail -3\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_014sZeLaZUWq8pcyFWcCh3Yt (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-e115cc52f755",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T20:29:01.639Z",
+  "due": "2026-12-17T20:29:03.920Z",
+  "fired_at": "2026-12-17T20:29:03.921Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_014sZeLaZUWq8pcyFWcCh3Yt",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b"
+  },
+  "question": "Answer this uncovered gate? toolu_014sZeLaZUWq8pcyFWcCh3Yt",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_014sZeLaZUWq8pcyFWcCh3Yt"
+    }
+  ]
+}
