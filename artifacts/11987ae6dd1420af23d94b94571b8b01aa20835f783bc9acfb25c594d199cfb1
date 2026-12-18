@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/fe2690d0-ecff-4277-a732-dc275e1a23ac",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/fe2690d0-ecff-4277-a732-dc275e1a23ac gate toolu_01ThNPmvuDzVbcuwtV1sjS3C (tool-confirmation) turn 91a5d886-5b1f-4191-9926-360574216785. opened 2026-12-18T23:00:57.939Z (1s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:\nmkdir -p /var/lib/ahpd/work/idle-harvester/live/test && printf 'COMPLETE\\ntest row D-9001 session work done\\n' > /var/lib/ahpd/work/idle-harvester/live/test/DONE-D-9001.md && cat /var/lib/ahpd/work/idle-harvester/live/test/DONE-D-9001.md\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/fe2690d0-ecff-4277-a732-dc275e1a23ac --gate toolu_01ThNPmvuDzVbcuwtV1sjS3C (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-515479d1d89f",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-18T23:00:57.939Z",
+  "due": "2026-12-18T23:00:59.929Z",
+  "fired_at": "2026-12-18T23:00:59.931Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01ThNPmvuDzVbcuwtV1sjS3C",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/fe2690d0-ecff-4277-a732-dc275e1a23ac",
+    "target": "ws://100.68.246.116:9191/",
+    "turnId": "91a5d886-5b1f-4191-9926-360574216785"
+  },
+  "question": "Answer this uncovered gate? toolu_01ThNPmvuDzVbcuwtV1sjS3C",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/fe2690d0-ecff-4277-a732-dc275e1a23ac"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/fe2690d0-ecff-4277-a732-dc275e1a23ac --gate toolu_01ThNPmvuDzVbcuwtV1sjS3C"
+    }
+  ]
+}
