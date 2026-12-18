@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-fa598aa66495",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Hqy5rxz9DxP1A9FRFqo8CR",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router/tests && grep -n \"^def leg_event\\|^T0\\|T0 =\" test_gate_event_leg.py gr_fixtures.py | head; python3 -m unittest test_gate_leg_port 2>&1 | grep -v \"^  File\\|^    ~\\|^    \\^\" | head -80",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router/tests && grep -n \"^def leg_event\\|^T0\\|T0 =\" test_gate_event_leg.py gr_fixtures.py | head; python3 -m unittest test_gate_leg_port 2>&1 | grep -v \"^  File\\|^    ~\\|^    \\^\" | head -80",
+  "escalated_at": "2026-12-17T20:31:24.366Z",
+  "due": "2026-12-17T20:31:26.424Z",
+  "fired_at": "2026-12-17T20:31:26.427Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01Hqy5rxz9DxP1A9FRFqo8CR (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T20:31:24.366Z (2s ago). why uncovered: path outside workdir: ~. exact gate text:\ncd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router/tests && grep -n \"^def leg_event\\|^T0\\|T0 =\" test_gate_event_leg.py gr_fixtures.py | head; python3 -m unittest test_gate_leg_port 2>&1 | grep -v \"^  File\\|^    ~\\|^    \\^\" | head -80\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01Hqy5rxz9DxP1A9FRFqo8CR (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
