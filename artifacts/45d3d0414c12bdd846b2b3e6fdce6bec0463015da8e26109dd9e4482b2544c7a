@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-b3afc99e862f",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/cf4a4344-0504-453d-bfc1-3f24fa82a81b",
+    "turnId": "04d74411-68c0-4433-9794-88e6976ad520",
+    "gateId": "toolu_01HLfpQUYNwPKLcuU8F98Wya",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/auditlog-emission/wt/mcp-servers/agent-mesh; git diff --stat; grep -n \"summary\" tests/room-instantiator.test.mjs | head -30; grep -n \"SUMMARY\\|summary\" src/room-cli.ts | head; grep -rn \"ratification\" src tests --include=* -l; ls ~/ahpd-spike/work/auditlog-emission/inputs; for c in ~/ahpd-spike/work/convene-records/room-*; do node -e 'const r=JSON.parse(require(\"fs\").readFileSync(process.argv[1]+\"/convene-record.json\"));console.log(r.corr||process.argv[1].spl",
+  "escalated_at": "2026-12-18T16:04:55.294Z",
+  "due": "2026-12-18T16:04:55.294Z",
+  "fired_at": "2026-12-18T16:04:55.501Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01HLfpQUYNwPKLcuU8F98Wya (tool-confirmation) on ahp-session:/cf4a4344-0504-453d-bfc1-3f24fa82a81b turn 04d74411-68c0-4433-9794-88e6976ad520. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-b3afc99e862f --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/auditlog-emission/wt/mcp-servers/agent-mesh; git diff --stat; grep -n \"summary\" tests/room-instantiator.test.mjs | head -30; grep -n \"SUMMARY\\|summary\" src/room-c",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
