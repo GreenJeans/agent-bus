@@ -1,0 +1,100 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01H5cyKdGY3fqCCtDqQKrJZv (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T22:14:06.077Z (1s ago). why uncovered: command substitution. exact gate text:
+cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'
+p='gate_classes.py'
+s=open(p).read()
+def rep(a,b):
+    global s
+    assert a in s,a[:70]
+    s=s.replace(a,b,1)
+
+# envelope: refuse groups (handled by _group_split with tracked cwd)
+a=s.index('        if spans:\n            out, last = [], 0')
+b=s.index('        low = " " + cmd.lower() + " "\n        for bad in FORBIDDEN_SUBSTR:')
+new='''        if spans:
+            out, last = [], 0
+            for (a, b, inner, kind) in spans:
+                if any(x[0] <= a and b <= x[1] and (a, b) != (x[0], x[1]) for x in spans):
+                    continue  # nested span: the outer span's recursive vet covers it
+                if kind == "group":
+                    return False, "subshell group"  # vetted with its tracked cwd by _group_split, never here
+                inner = inner.strip()
+                if not inner:
+                    return False, "command substitution: empty"
+                t = _env_strip(inner.split())
+                if t and os.path.basename(t[0].strip("'\\"")) in SUBST_INTERPRETERS:
+                    return False, "command substitution: interpreter"
+                ok_i, why_i = self.classify(inner, cwd, depth + 1)
+                if not ok_i:
+                    return False, "command substitution: " + why_i
+                ctx.tag("substitution")
+                out.append(cmd[last:a])
+                out.append("__SUBST__")
+                last = b
+            out.append(cmd[last:])
+            cmd = "".join(out)
+'''
+s=s[:a]+new+s[b:]
+
+# classify_gate: arithmetic + heredoc strip
+rep('''    cmd = tool_input
+    cmd, tw = strip_timeout_text(cmd)''','''    cmd = re.sub(r"\\$\\(\\([^()]*\\)\\)", "0", tool_input)  # arithmetic expansion is inert
+    cmd, bodies_ok = _strip_heredocs(cmd)
+    if not bodies_ok:
+        return _no("heredoc body fails body vetting (subprocess/network/spawn token)")
+    cmd, tw = strip_timeout_text(cmd)''')
+
+# group split with tracked cwd
+a=s.index('def _group_split(')
+new='''def _group_split(tool_name, cmd, ctx, workdir, also_write, home, fleet_work, venv, env_why):
+    """Subshell groups `( ... )` (Amendment 2, 11 events): the vetted-span treatment extends cleanly. Each group body
+    is classified as its OWN command with the cwd the outer chain has reached at that point (literal cd targets are
+    tracked; the group's own cd does not leak out), and the remainder is classified with the groups replaced by `true`.
+    The compound takes the widest class among its members; any member that escalates keeps the whole gate escalated."""
+    spans = _spans(cmd)
+    if not spans:
+        return Verdict(False, reason=env_why, shape=shape_of(cmd))
+    groups = [s_ for s_ in spans if s_[3] == "group" and not any(x[0] <= s_[0] and s_[1] <= x[1] and x != s_ for x in spans)]
+    if not groups or any(k == "subst" for (_a, _b, _i, k) in spans):
+        return Verdict(False, reason=env_why, shape=shape_of(cmd))
+    marked, last, bodies = [], 0, []
+    for n, (a, b, inner, _k) in enumerate(groups):
+        marked.append(cmd[last:a])
+        marked.append(" __GRP%d__ " % n)
+        bodies.append(inner)
+        last = b
+    marked.append(cmd[last:])
+    outer_marked = "".join(marked)
+    cwd, parts = ctx.workdir, []
+    for seg in segments(outer_marked):
+        toks = _env_strip(seg.split())
+        m = re.search(r"__GRP(\\d+)__", seg)
+        if m:
+            inner = bodies[int(m.group(1))]
+            parts.append(inner if cwd == ctx.workdir else "cd '%s' && %s" % (cwd, inner))
+            continue
+        if toks and toks[0] == "cd" and len(toks) > 1 and "$" not in toks[1] and "`" not in toks[1]:
+            cwd = ctx.norm(toks[1], cwd)
+    outer = re.sub(r"__GRP\\d+__", "true", outer_marked)
+    vs = []
+    for part in parts + [outer]:
+        v = classify_gate(tool_name, part, workdir, also_write, home, fleet_work, venv)
+        if not v.ok:
+            return Verdict(False, reason="subshell group member: %s" % (v.reason or v.cls), shape=shape_of(cmd))
+        vs.append(v)
+    widest = max(vs, key=lambda v: max([i for i, p in enumerate(_RANK) if v.cls.startswith(p)] or [0]))
+    return Verdict(True, widest.cls, "subshell-group", bucket="write" if any(v.bucket == "write" for v in vs) else "read",
+                   shape=shape_of(cmd), tags=["subshell"] + [t for v in vs for t in v.tags])
+'''
+s=s[:a]+new
+open(p,'w').write(s)
+E
+python3 - <<'E'
+import sys
+sys.path.insert(0,'/Users/tylermorita/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router/tests')
+import test_gate_classes as t
+W=t.W
+for c in ["(cd %s/a && ls) && (cd %s/b && ls)"%(W,W),"cd %s/x && (ls)"%W,"cd %s/x && (rm -rf /)"%W, "ls; (cd /etc && ls)", "echo $((1+2))", "(npx tsc -b; echo tsc $?)"]:
+    v=t.cl(c,W); print(repr(c),v.ok,v.cls,v.reason)
+E
+cd tests && python3 -W ignore -m unittest test_gate_classes test_gate_leg_port test_gate_event_leg 2>&1 | tail -8
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01H5cyKdGY3fqCCtDqQKrJZv (keyed ticket)
