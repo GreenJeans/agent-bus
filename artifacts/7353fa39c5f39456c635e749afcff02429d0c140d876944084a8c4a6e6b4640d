@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-db7c52f7b14b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01EpScMRqZYRJW6Y4Hh6g2wW",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "exec path outside workdir: /usr/bin/python3",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router/tests && python3 -W ignore -m unittest discover -p \"test_*.py\" 2>&1 | tail -6; ls /usr/bin/python3 && /usr/bin/python3 --version && /usr/bin/python3 -W ignore -m unittest discover -p \"test_*.py\" 2>&1 | tail -5; cd ../../.. && git -C agent-mesh status --short; ls agent-mesh/tests/gate-router.test.mjs && head -20 agent-mesh/tests/gate-router.test.mjs",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router/tests && python3 -W ignore -m unittest discover -p \"test_*.py\" 2>&1 | tail -6; ls /usr/bin/python3 && /usr/bin/python3 --version && /usr/bin/python3 -W ignore -m unittest discover -p \"test_*.py\" 2>&1 | tail -5; cd ../../.. && git -C agent-mesh status --short; ls agent-mesh/tests/gate-router.test.mjs && head -20 agent-mesh/tests/gate-router.test.mjs",
+  "escalated_at": "2026-12-17T21:05:51.753Z",
+  "due": "2026-12-17T21:05:53.355Z",
+  "fired_at": "2026-12-17T21:05:53.357Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01EpScMRqZYRJW6Y4Hh6g2wW (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T21:05:51.753Z (1s ago). why uncovered: exec path outside workdir: /usr/bin/python3. exact gate text:\ncd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router/tests && python3 -W ignore -m unittest discover -p \"test_*.py\" 2>&1 | tail -6; ls /usr/bin/python3 && /usr/bin/python3 --version && /usr/bin/python3 -W ignore -m unittest discover -p \"test_*.py\" 2>&1 | tail -5; cd ../../.. && git -C agent-mesh status --short; ls agent-mesh/tests/gate-router.test.mjs && head -20 agent-mesh/tests/gate-router.test.mjs\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01EpScMRqZYRJW6Y4Hh6g2wW (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
