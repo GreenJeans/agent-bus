@@ -1,0 +1,109 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/36c87f9d-1085-4712-80f0-625d7de118e6 gate toolu_01HKesrgPA8kqi2Xh93kaDG7 (tool-confirmation) turn 3534ac31-f840-4576-a36c-65c14e318a42. opened 2026-12-18T22:26:29.180Z (1s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:
+cd /var/lib/ahpd/work/wipzero-census && python3 - <<'EOF'
+p='blocked-census.py'
+s=open(p).read()
+fn='''
+HOST_SYNCS_FILE = os.path.expanduser(
+    "~/workspace/agent-platforms/host-syncs.json")
+DISPATCH_REGISTER_FILE = os.path.expanduser(
+    "~/workspace/agent-platforms/dispatch-register.json")
+IN_PROGRESS_STATES = ("in-progress", "in_progress", "running", "working")
+
+
+def _load_json(path):
+    try:
+        return json.load(open(path)), None
+    except Exception as e:
+        return None, str(e)
+
+
+def census_wipzero(items, surfaces, syncs_path=None, register_path=None):
+    """WIP-zero exception (D-0348, CL-0016 item 2). Fleet WIP-zero (0
+    in-progress sessions across all host syncs) WHILE any open dispatch
+    register row carries an unfired successor -> one EXCEPTION item naming
+    the rows. WIP-zero with no unfired successors is a rest state: silent.
+
+    Input shapes (assumed; coordinator confirms at deploy):
+      host syncs: {"hosts": {"mac": {"sessions": [{"id","state"}]},
+                             "pve2": {...}}}
+      register:   {"rows": [{"id","status": "open"|..., "successors":
+                   [{"name","fired": bool, "evidence": <row/session/
+                   landing ref or null>}]}]}
+    A successor counts as fired only if fired is true OR evidence is set.
+    Unreadable/missing inputs degrade loudly (surface line), never silent
+    and never a false WIP-zero."""
+    syncs, e1 = _load_json(syncs_path or HOST_SYNCS_FILE)
+    reg, e2 = _load_json(register_path or DISPATCH_REGISTER_FILE)
+    if syncs is None or reg is None or not isinstance(syncs.get("hosts"), dict):
+        surfaces["wip-zero"] = "UNREADABLE (host syncs: %s; register: %s)" % (
+            e1 or "ok" if syncs is not None else e1, e2 or "ok")
+        return None
+    wip = 0
+    for h in syncs["hosts"].values():
+        for ss in (h or {}).get("sessions") or []:
+            if str(ss.get("state", "")).lower() in IN_PROGRESS_STATES:
+                wip += 1
+    unfired = []
+    for row in reg.get("rows") or []:
+        if str(row.get("status", "open")).lower() != "open":
+            continue
+        miss = [su.get("name", "?") for su in row.get("successors") or []
+                if not (su.get("fired") or su.get("evidence"))]
+        if miss:
+            unfired.append((row.get("id", "?"), miss))
+    surfaces["wip-zero"] = "ok: %d in-progress session(s) across %d host(s), " \\
+        "%d open row(s) with unfired successors" % (
+            wip, len(syncs["hosts"]), len(unfired))
+    if wip == 0 and unfired:
+        names = "; ".join("%s -> %s" % (r, ",".join(m)) for r, m in unfired)
+        items.append({
+            "surface": "wip-zero", "item": ",".join(r for r, _ in unfired),
+            "state": "fleet-wip-zero-unfired-successors",
+            "owner": "coordinator", "age_min": None, "class": "EXCEPTION",
+            "detail": ("fleet WIP-zero with %d open row(s) carrying unfired "
+                       "successors: %s" % (len(unfired), names))[:300]})
+    return wip
+
+'''
+s=s.replace("\n\nBOARD_EVENTS = os.path.expanduser(", fn+"\nBOARD_EVENTS = os.path.expanduser(",1)
+s=s.replace('''    census_extra(items, surfaces, extra)
+    n_sd''','''    census_extra(items, surfaces, extra)
+    census_wipzero(items, surfaces,
+                   _arg("--host-syncs"), _arg("--register"))
+    n_sd''',1)
+s=s.replace('''def main():
+''','''def _arg(flag):
+    return sys.argv[sys.argv.index(flag) + 1] if flag in sys.argv else None
+
+
+def main():
+''',1)
+s=s.replace("Usage: blocked-census.py [--extra /tmp/blocked-extra.json]","Usage: blocked-census.py [--extra /tmp/blocked-extra.json]\n[--host-syncs F] [--register F]",1)
+open(p,'w').write(s)
+EOF
+sed -i 's/(e1 or "ok" if syncs is not None else e1, e2 or "ok")/XX/' blocked-census.py
+python3 - <<'EOF'
+p='/var/lib/ahpd/work/wipzero-census/blocked-census.py'
+s=open(p).read()
+s=s.replace('''e1 or "ok" if syncs is not None else e1, e2 or "ok")''','''e1 or "ok", e2 or "ok")''')
+open(p,'w').write(s)
+EOF
+mkdir -p fx && cd fx
+cat > syncs-zero.json <<'E'
+{"hosts":{"mac":{"sessions":[{"id":"m1","state":"done"}]},"pve2":{"sessions":[{"id":"p1","state":"idle"}]}}}
+E
+cat > reg-unfired.json <<'E'
+{"rows":[{"id":"D-0999","status":"open","successors":[{"name":"D-1000","fired":false,"evidence":null}]},{"id":"D-0001","status":"open","successors":[{"name":"D-0002","fired":true}]},{"id":"D-0003","status":"closed","successors":[{"name":"x"}]}]}
+E
+cat > reg-clean.json <<'E'
+{"rows":[{"id":"D-0001","status":"open","successors":[{"name":"D-0002","evidence":"session:abc"}]},{"id":"D-0003","status":"closed","successors":[{"name":"x"}]}]}
+E
+cd ..; export HOME=$(mktemp -d)
+for r in unfired clean; do echo "== $r"; python3 blocked-census.py --dry --host-syncs fx/syncs-zero.json --register fx/reg-$r.json > fx/out-$r.txt 2>fx/err-$r.txt; python3 -c "
+import json,sys
+d=json.loads(open('fx/out-$r.txt').read().split('HOOK_DECISION:',1)[1])
+print(d['decision'],'|',d['reason']);print(json.dumps(d['payload']['exceptions'],indent=1));print(d['payload']['surfaces'].get('wip-zero'))"; tail -3 fx/err-$r.txt; done
+# also negative: WIP>0 with unfired
+echo '{"hosts":{"mac":{"sessions":[{"id":"m1","state":"in-progress"}]}}}' > fx/syncs-busy.json
+python3 blocked-census.py --dry --host-syncs fx/syncs-busy.json --register fx/reg-unfired.json | grep -o '"wip-zero": "[^"]*"'
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/36c87f9d-1085-4712-80f0-625d7de118e6 --gate toolu_01HKesrgPA8kqi2Xh93kaDG7 (keyed ticket)
