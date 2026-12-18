@@ -1,0 +1,4 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 gate toolu_01WoYkRfhBAqKLCaH2EiXcdG (tool-confirmation) turn cbd38a1d-442c-4fb5-a3b8-835fd141af03. opened 2026-12-17T19:45:11.423Z (2s ago). why uncovered: forbidden: curl. exact gate text:
+cd ~/ahpd-spike/g0 && nohup ./run-daemon-g0.sh > /tmp/g0-daemon.log 2>&1 &
+sleep 6; tail -5 /tmp/g0-daemon.log; curl -s -m 3 -o /dev/null -w "%{http_code}\n" http://127.0.0.1:9192/; ls ~/ahpd-spike/g0/xdg/ahpd/agents
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 --gate toolu_01WoYkRfhBAqKLCaH2EiXcdG (keyed ticket)
