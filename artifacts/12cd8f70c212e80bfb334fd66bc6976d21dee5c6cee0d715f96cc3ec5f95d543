@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-756cb89b353c",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/222ee8b3-ca6a-4dae-9273-52af90bc1a41",
+    "turnId": "18c8a017-c382-426f-a69f-774e9aba6add",
+    "gateId": "toolu_01Ng5Wu3N2YuGgdAqfqJWhe7",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/workspace/gate-router; grep -n \"executor\\|subprocess\\|gate_resolved\\|env=\" gate_answer_leg.py | head -40; grep -n \"answer_gate\\|subprocess\\|ANSWERS\" ~/ahpd-spike/work/gate-answer/gate-answer.py | head -20; F=~/Library/Application\\ Support/ahp-devtunnel-cli/gate-events.jsonl; ls -la \"$F\"; python3 -c \"\nimport json,collections,sys,os\nc=collections.Counter()\nfor l in open(os.path.expanduser('$F')):\n    try:r=json.loads(l)\n    except:continue\n    c[r.get('type') or r.get('event')]+=1\nprint(c)\"; ",
+  "escalated_at": "2026-12-18T13:29:46.325Z",
+  "due": "2026-12-18T13:34:46.325Z",
+  "fired_at": "2026-12-18T13:34:46.327Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01Ng5Wu3N2YuGgdAqfqJWhe7 (tool-confirmation) on ahp-session:/222ee8b3-ca6a-4dae-9273-52af90bc1a41 turn 18c8a017-c382-426f-a69f-774e9aba6add. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-756cb89b353c --by <hand>. command: cd ~/workspace/gate-router; grep -n \"executor\\|subprocess\\|gate_resolved\\|env=\" gate_answer_leg.py | head -40; grep -n \"answer_gate\\|subprocess\\|ANSWERS\" ~/ahpd-spike/work/gate-answer/gate-answer.py |",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
