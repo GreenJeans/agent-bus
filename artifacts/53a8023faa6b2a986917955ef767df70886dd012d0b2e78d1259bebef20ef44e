@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-8481c83e2190",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+    "turnId": "36c98097-6768-4388-abf8-6fca3028e2cd",
+    "gateId": "toolu_01CG4juUsG3rNvjwS1t2J9Nu",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/tv31-controls/agent-mesh/traceview/tests && python3 - <<'EOF'\np='test_tv31_controls.py'; s=open(p).read()\ns=s.replace('''\n\nclass WidenedClass(unittest.TestCase):''','''\n\ndef slots(page):\n    \"\"\"[(where, gate_id, state)] for every slot on the page.\"\"\"\n    return re.findall(r'data-gate-slot=\"([^\"]+)\" data-slot-state=\"([A-Za-z]+)\" data-slot-where=\"([a-z]+)\"', page)\n\n\ndef now_section(page):\n    return re.search(r'<section data-section=\"now\".*?(?=<section data-se",
+  "escalated_at": "2026-12-17T19:31:03.006Z",
+  "due": "2026-12-17T19:36:03.006Z",
+  "fired_at": "2026-12-17T19:36:03.008Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01CG4juUsG3rNvjwS1t2J9Nu (tool-confirmation) on ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 turn 36c98097-6768-4388-abf8-6fca3028e2cd. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-8481c83e2190 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/tv31-controls/agent-mesh/traceview/tests && python3 - <<'EOF'\np='test_tv31_controls.py'; s=open(p).read()\ns=s.replace('''\n\nclass WidenedClass(unittest.TestCase):'",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
