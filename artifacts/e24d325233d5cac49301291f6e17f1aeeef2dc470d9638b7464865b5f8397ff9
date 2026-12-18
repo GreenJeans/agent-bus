@@ -1,0 +1,64 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 gate toolu_01PUfXJXWNu6QGHPJzSVAtek (tool-confirmation) turn bc4553b2-4d31-41bf-a989-b0d5a38265ef. opened 2026-12-17T17:35:44.819Z (1s ago). why uncovered: path outside workdir: //. exact gate text:
+cat > src/host-grants.ts <<'EOF'
+// Host × grant binding (S15 C2-a, decision #418). A descriptor's tool-grants and credential-scope are values on axes; whether the host
+// can honour them is a property of the host profile. The planner reads the binding at plan: a grant with no seat grant behind it on the
+// serving host, or a host table whose seat grants the seat host cannot enforce, refuses at plan (never found at runtime); and the
+// grants the seat will actually run with are recorded in the manifest, so it no longer reads "none (default)" over a seat that runs
+// read-only in its own workspace.
+import { SEAT_BASE_TOOLS, seatTools } from './seat-confine.js';
+
+/** What a host profile contributes to the binding. */
+export interface GrantTable {
+  host: string;
+  /** tool-grants axis value -> the seat grants (seat-confine built-in network/messaging tools) it maps to. */
+  toolGrants: Record<string, string[]>;
+}
+
+/** The effective grants one seat runs with, as the manifest records them. */
+export interface EffectiveGrants {
+  host: string;
+  /** The tool-grants the descriptor stated ("none" -> empty). */
+  tool_grants_stated: string[];
+  /** Each stated grant and the seat grants the host binds it to. */
+  bound: { grant: string; seat_grants: string[] }[];
+  /** The seat grants after binding (what seat.json carries). */
+  seat_grants: string[];
+  /** The tool allowlist the seat is confined to: the base tools plus the bound seat grants (seat-confine.ts seatTools). */
+  seat_tools: string[];
+  /** What the seat can do beyond its grants: its base tools only touch its own workspace and the input gate; no network, no messaging. */
+  baseline: string;
+  credential_scope: { stated: string; effective: 'none' };
+}
+
+export const BASELINE = 'read-only (own workspace)';
+
+/** The seat grants of a host table entry that the seat host cannot enforce (it names a tool that is not grantable), or null when it holds. */
+export function unenforceable(seatGrants: string[]): string | null {
+  try {
+    seatTools(seatGrants);
+    return null;
+  } catch (e) {
+    return (e as Error).message;
+  }
+}
+
+/** The binding of one descriptor's stated grants against the host's table. Unbacked grants are returned, not thrown: the planner refuses each. */
+export function bindGrants(table: GrantTable, stated: string[], credentialStated: string): { effective: EffectiveGrants; unbacked: string[] } {
+  const bound: EffectiveGrants['bound'] = [];
+  const unbacked: string[] = [];
+  for (const g of stated) {
+    const m = Object.prototype.hasOwnProperty.call(table.toolGrants ?? {}, g) ? (table.toolGrants[g] as string[]) : undefined;
+    if (!m) unbacked.push(g);
+    else bound.push({ grant: g, seat_grants: [...m] });
+  }
+  const seatGrants = [...new Set(bound.flatMap((b) => b.seat_grants))];
+  let tools: string[];
+  try {
+    tools = seatTools(seatGrants);
+  } catch {
+    tools = [...SEAT_BASE_TOOLS]; // an unenforceable table is refused once, at the host profile; this row stays a base-tools record
+  }
+  return { effective: { host: table.host, tool_grants_stated: [...stated], bound, seat_grants: seatGrants, seat_tools: tools, baseline: BASELINE, credential_scope: { stated: credentialStated, effective: 'none' } }, unbacked };
+}
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 --gate toolu_01PUfXJXWNu6QGHPJzSVAtek (keyed ticket)
