@@ -1,0 +1,15 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_012DCMoiAdjr7EdbiCvbfo5W (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T19:33:56.269Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:
+python3 -c '
+import json,os
+h=json.load(open(os.path.expanduser("~/ahpd-spike/work/attend-heartbeat.json")))
+print({k:h.get(k) for k in ("cadenceS","lastBeat","state","startedAt")}); lc=h.get("lastCycle") or {}; print({k:lc.get(k) for k in list(lc)[:12]})
+'; cd /tmp && for i in 1 2 3 4 5 6 7 8; do python3 -c '
+import json,os,datetime
+s=json.load(open(os.path.expanduser("~/Library/Application Support/ahp-devtunnel-cli/.session-status.json")))["sessions"]
+P=lambda x: datetime.datetime.fromisoformat(x.replace("Z","+00:00"))
+now=datetime.datetime.now(datetime.timezone.utc)
+ages=sorted((now-P(v["lastSeen"])).total_seconds() for v in s.values() if v.get("lastSeen"))
+live=[a for a in ages if a<600]
+print(now.strftime("%H:%M:%S"), "n<10min", len(live), "max age among them %.0fs" % max(live), "min %.0fs" % min(live))
+'; sleep 15; done
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_012DCMoiAdjr7EdbiCvbfo5W (keyed ticket)
