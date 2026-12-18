@@ -1,0 +1,67 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 gate toolu_01F5JdXYvMa4TTTcEpHYX1F2 (tool-confirmation) turn 21ee2449-7660-41b1-8df6-c564f818b0c7. opened 2026-12-17T19:47:45.085Z (1s ago). why uncovered: command substitution: empty. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh && python3 - <<'EOF'
+p='traceview/collectors.py'
+s=open(p).read()
+a=s.index('def load_stood_down')
+b=s.index('def _stood_down_detail')
+new='''def _session_suffix(session):
+    """The census's membership key (blocked-census.py _session_suffix): the last segment of the URI."""
+    return re.split(r"[/:]", str(session))[-1]
+
+
+def stood_down_entry(stood_down, session):
+    """The registry entry for a session URI, or None (membership by session suffix, as the census does)."""
+    return stood_down.get(_session_suffix(session)) if session else None
+
+
+def load_stood_down(cfg, base_dir, report):
+    """F-TV-27: the census's stood-down registry, READ (never copied, never cached).
+
+    Read semantics match the census loader (coordinator-board/blocked-census.py
+    load_stood_down): a fresh read per pass; the envelope {"kind": "stood-down-sessions/1",
+    "sessions": [...]} or a bare list; an entry is a dict with a ``session``; membership is by
+    session suffix (``_session_suffix``); an entry with no ``source`` inherits the envelope's
+    ``written_by`` plus its ``stood_down_at``; an unreadable file is no parks. Presence is the
+    disposition. Returns ({suffix: entry}, ok); ok is False only when the file could not be read,
+    so the caller can mark rows whose gate claims it could not check (the claim stands, as in the census).
+    """
+    path = _resolve(cfg, base_dir, "path")
+    if not path:
+        report.error("stood_down: no 'path' configured")
+        return {}, False
+    report.path(path)
+    try:
+        doc = _read_json(path)
+    except SourceError as e:
+        report.error(str(e))
+        return {}, False
+    if isinstance(doc, dict):
+        entries, written_by = doc.get("sessions") or [], doc.get("written_by")
+    else:
+        entries, written_by = doc, None
+    out = {}
+    for e in entries if isinstance(entries, list) else []:
+        if isinstance(e, dict) and e.get("session"):
+            if not e.get("source"):
+                src = written_by or "registry"
+                if e.get("stood_down_at"):
+                    src = "%s, stood down %s" % (src, e["stood_down_at"])
+                e = dict(e, source=src)
+            out[_session_suffix(e["session"])] = e
+    stamps = [str(e["stood_down_at"]) for e in out.values() if e.get("stood_down_at")]
+    newest = max(stamps, key=lambda t: parse_ts(t).timestamp() if parse_ts(t) else 0) if stamps else None
+    # Written on a coordinator ruling: its newest entry stamp is shown, never aged to stale.
+    report.content(path, newest, "newest stood_down_at" if newest else "no content timestamp", role="definitions")
+    report.note("stood-down registry: %d sessions; their gates are designed parks (history), not WAITING-GATE"
+                % len(out))
+    return out, True
+
+
+'''
+s=s[:a]+new+s[b:]
+s=s.replace('sd_entry = stood_down.get(uri)','sd_entry = stood_down_entry(stood_down, uri)')
+s=s.replace('sd_entry = (cfg.get("_stood_down") or {}).get(str(s["id"]))','sd_entry = stood_down_entry(cfg.get("_stood_down") or {}, s["id"])')
+open(p,'w').write(s)
+EOF
+grep -n "^import re\|^import" traceview/collectors.py | head; grep -n "stood_down_entry\|_stood_down\b" traceview/collectors.py
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 --gate toolu_01F5JdXYvMa4TTTcEpHYX1F2 (keyed ticket)
