@@ -1,0 +1,33 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Driver-mode FALLBACK: ws://100.68.246.116:9191/",
+  "text": "DRIVER-MODE FALLBACK - attend lost its follow stream and is polling (slower gate pickup) until it recovers. target ws://100.68.246.116:9191/, follow -> fallback, alarm DRIVER-MODE-FALLBACK, reason: heartbeat driverMode=fallback. raised 2026-12-18T04:52:48.583Z (4095s ago).",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "dm-61796cbf2e45",
+  "effect": "card",
+  "exception_type": "driver_mode_alarm",
+  "escalated_at": "2026-12-18T04:52:48.583Z",
+  "due": "2026-12-18T04:52:48.583Z",
+  "fired_at": "2026-12-18T06:01:04.173Z",
+  "ack": null,
+  "gate": {
+    "gateId": null,
+    "kind": null,
+    "sessionUri": null,
+    "target": "ws://100.68.246.116:9191/",
+    "turnId": null
+  },
+  "question": "attend is in FALLBACK (polling). Acknowledge?",
+  "options": [
+    {
+      "label": "Check attend / the host stream",
+      "do": "tail attend log; heartbeat driverAlarm"
+    }
+  ]
+}
