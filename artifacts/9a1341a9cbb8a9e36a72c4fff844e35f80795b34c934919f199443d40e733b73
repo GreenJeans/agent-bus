@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-cc3c84e3a8e3",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+    "turnId": "a59126fa-5a38-4c86-90b1-7b65aad58378",
+    "gateId": "toolu_01HQoJzHKX8jtFatnzEbbEeg",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh/mcp-servers/agent-mesh; export PATH=/opt/homebrew/bin:$PATH; python3 - <<'EOF'\ndef sub(p,pairs):\n    s=open(p).read()\n    for a,b in pairs:\n        assert a in s,a[:70]\n        s=s.replace(a,b)\n    open(p,'w').write(s)\nsub('src/seat-host-cli.ts',[(\"if (!v.trim()) throw\",\"if (!(v as string).trim()) throw\")])\np='tests/seat-close-attested.test.mjs'\nsub(p,[\n(\"const BASIS = 'D0091-REREAD-REISSUE.md landed and read first-hand by th",
+  "escalated_at": "2026-12-17T21:54:11.126Z",
+  "due": "2026-12-17T21:54:11.126Z",
+  "fired_at": "2026-12-17T21:54:11.353Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01HQoJzHKX8jtFatnzEbbEeg (tool-confirmation) on ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 turn a59126fa-5a38-4c86-90b1-7b65aad58378. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-cc3c84e3a8e3 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh/mcp-servers/agent-mesh; export PATH=/opt/homebrew/bin:$PATH; python3 - <<'EOF'\ndef sub(p,pairs):\n    s=open(p).read()\n    for a,b",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
