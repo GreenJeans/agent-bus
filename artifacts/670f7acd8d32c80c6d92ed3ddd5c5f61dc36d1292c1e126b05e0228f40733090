@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-4c78e7173b2f",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_017ssNhyp1A8W9CVPuqGxD4F",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/c86b8d7a-3fd8-408e-885c-0313627208fa",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "a6c6ba74-39c2-49b0-88ab-8f8cd30fece4"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "redirect outside workdir: ../test.out",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH && npx tsc --noEmit; echo tsc_exit=$?; npm test > ../test.out 2>&1; echo test_exit=$?; grep -E '^# (tests|suites|pass|fail|cancelled|skipped|todo)' ../test.out; grep -E '^not ok|^\\s+not ok' ../test.out | sort | uniq -c | head -30",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && npx tsc --noEmit; echo tsc_exit=$?; npm test > ../test.out 2>&1; echo test_exit=$?; grep -E '^# (tests|suites|pass|fail|cancelled|skipped|todo)' ../test.out; grep -E '^not ok|^\\s+not ok' ../test.out | sort | uniq -c | head -30",
+  "escalated_at": "2026-12-18T04:14:48.018Z",
+  "due": "2026-12-18T04:14:51.140Z",
+  "fired_at": "2026-12-18T04:14:51.141Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/c86b8d7a-3fd8-408e-885c-0313627208fa",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/c86b8d7a-3fd8-408e-885c-0313627208fa gate toolu_017ssNhyp1A8W9CVPuqGxD4F (tool-confirmation) turn a6c6ba74-39c2-49b0-88ab-8f8cd30fece4. opened 2026-12-18T04:14:48.018Z (3s ago). why uncovered: redirect outside workdir: ../test.out. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH && npx tsc --noEmit; echo tsc_exit=$?; npm test > ../test.out 2>&1; echo test_exit=$?; grep -E '^# (tests|suites|pass|fail|cancelled|skipped|todo)' ../test.out; grep -E '^not ok|^\\s+not ok' ../test.out | sort | uniq -c | head -30\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/c86b8d7a-3fd8-408e-885c-0313627208fa --gate toolu_017ssNhyp1A8W9CVPuqGxD4F (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
