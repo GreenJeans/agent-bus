@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-97efcd3f6bde",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01H6ZSCpogWiGmdQneq1itzt",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "36c98097-6768-4388-abf8-6fca3028e2cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: pending\":",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\np='panelcontrol.py'; s=open(p).read()\n\nold='''                \"pending\": len([i for i in self._intents()[\"intents\"].values() if i[\"state\"] == \"pending\"])}'''\nnew='''                \"pending\": len([i for i in self._intents()[\"intents\"].values() if i[\"state\"] == \"pending\"]),\n                # F-TV-31 item 4: which answers are in flight, so the page can say \"Sending...\" for them\n                \"pending_gates\": sorted(\n                    ({\"gate_id\": i[\"gate_id\"], \"session\": i[\"session\"], \"command_hash\": i[\"command_hash\"],\n                      \"submitted_at\": i[\"submitted_at\"]}\n                     for i in self._intents()[\"intents\"].values()\n                     if i[\"state\"] == \"pending\" and i.get(\"verb\") == ANSWER_INTENT),\n                    key=lambda x: (x[\"submitted_at\"], x[\"gate_id\"]))}'''\nassert old in s; s=s.replace(old,new)\n\nold='''        key = \"gate:%s\" % body[\"gate_id\"]\n        with _LOCK:\n            d = self._intents()\n            if key in d[\"intents\"]:\n                return 200, {\"intent\": d[\"intents\"][key], \"duplicate\": True}\n            it = {\"intent_id\": key, \"verb\": ANSWER_INTENT,'''\nnew='''        base = \"gate:%s\" % body[\"gate_id\"]\n        with _LOCK:\n            d = self._intents()\n            # One intent per gate id -- except that a click after an attempt that provably sent\n            # nothing (the executor refused it, or the call failed) is a RETRY: a fresh intent.\n            # An answered, unknown or still-pending attempt is never repeated.\n            key, n = base, 0\n            while key in d[\"intents\"]:\n                prev = d[\"intents\"][key]\n                status = ((prev.get(\"record\") or {}).get(\"result\") or {}).get(\"status\")\n                if prev.get(\"state\") == \"done\" and status in RETRIABLE_STATUSES:\n                    n += 1\n                    key = \"%s#%d\" % (base, n)\n                    continue\n                return 200, {\"intent\": prev, \"duplicate\": True}\n            it = {\"intent_id\": key, \"verb\": ANSWER_INTENT,'''\nassert old in s; s=s.replace(old,new)\n\nold='''ACTOR = \"panel\"'''\nnew='''ACTOR = \"panel\"\n# Action-record result statuses after which nothing reached the session, so a fresh click\n# retries (F-TV-31 item 4). \"answered\" and \"unknown\" (outcome not on record) never repeat.\nRETRIABLE_STATUSES = frozenset({\"failed\", \"refused\"})'''\nassert old in s; s=s.replace(old,new,1)\nopen(p,'w').write(s)\nEOF\ngrep -n \"intent_id\\b.*gate:\" panelcontrol.py | head",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\np='panelcontrol.py'; s=open(p).read()\n\nold='''                \"pending\": len([i for i in self._intents()[\"intents\"].values() if i[\"state\"] == \"pending\"])}'''\nnew='''                \"pending\": len([i for i in self._intents()[\"intents\"].values() if i[\"state\"] == \"pending\"]),\n                # F-TV-31 item 4: which answers are in flight, so the page can say \"Sending...\" for them\n                \"pending_gates\": sorted(\n                    ({\"gate_id\": i[\"gate_id\"], \"session\": i[\"session\"], \"command_hash\": i[\"command_hash\"],\n                      \"submitted_at\": i[\"submitted_at\"]}\n                     for i in self._intents()[\"intents\"].values()\n                     if i[\"state\"] == \"pending\" and i.get(\"verb\") == ANSWER_INTENT),\n                    key=lambda x: (x[\"submitted_at\"], x[\"gate_id\"]))}'''\nassert old in s; s=s.replace(old,new)\n\nold='''        key = \"gate:%s\" % body[\"gate_id\"]\n        with _LOCK:\n            d = self._intents()\n            if key in d[\"intents\"]:\n                return 200, {\"intent\": d[\"intents\"][key], \"duplicate\": True}\n            it = {\"intent_id\": key, \"verb\": ANSWER_INTENT,'''\nnew='''        base = \"gate:%s\" % body[\"gate_id\"]\n        with _LOCK:\n            d = self._intents()\n            # One intent per gate id -- except that a click after an attempt that provably sent\n            # nothing (the executor refused it, or the call failed) is a RETRY: a fresh intent.\n            # An answered, unknown or still-pending attempt is never repeated.\n            key, n = base, 0\n            while key in d[\"intents\"]:\n                prev = d[\"intents\"][key]\n                status = ((prev.get(\"record\") or {}).get(\"result\") or {}).get(\"status\")\n                if prev.get(\"state\") == \"done\" and status in RETRIABLE_STATUSES:\n                    n += 1\n                    key = \"%s#%d\" % (base, n)\n                    continue\n                return 200, {\"intent\": prev, \"duplicate\": True}\n            it = {\"intent_id\": key, \"verb\": ANSWER_INTENT,'''\nassert old in s; s=s.replace(old,new)\n\nold='''ACTOR = \"panel\"'''\nnew='''ACTOR = \"panel\"\n# Action-record result statuses after which nothing reached the session, so a fresh click\n# retries (F-TV-31 item 4). \"answered\" and \"unknown\" (outcome not on record) never repeat.\nRETRIABLE_STATUSES = frozenset({\"failed\", \"refused\"})'''\nassert old in s; s=s.replace(old,new,1)\nopen(p,'w').write(s)\nEOF\ngrep -n \"intent_id\\b.*gate:\" panelcontrol.py | head",
+  "escalated_at": "2026-12-17T20:20:38.267Z",
+  "due": "2026-12-17T20:20:40.639Z",
+  "fired_at": "2026-12-17T20:20:40.644Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_01H6ZSCpogWiGmdQneq1itzt (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T20:20:38.267Z (2s ago). why uncovered: command not in envelope: pending\":. exact gate text:\npython3 - <<'EOF'\np='panelcontrol.py'; s=open(p).read()\n\nold='''                \"pending\": len([i for i in self._intents()[\"intents\"].values() if i[\"state\"] == \"pending\"])}'''\nnew='''                \"pending\": len([i for i in self._intents()[\"intents\"].values() if i[\"state\"] == \"pending\"]),\n                # F-TV-31 item 4: which answers are in flight, so the page can say \"Sending...\" for them\n                \"pending_gates\": sorted(\n                    ({\"gate_id\": i[\"gate_id\"], \"session\": i[\"session\"], \"command_hash\": i[\"command_hash\"],\n                      \"submitted_at\": i[\"submitted_at\"]}\n                     for i in self._intents()[\"intents\"].values()\n                     if i[\"state\"] == \"pending\" and i.get(\"verb\") == ANSWER_INTENT),\n                    key=lambda x: (x[\"submitted_at\"], x[\"gate_id\"]))}'''\nassert old in s; s=s.replace(old,new)\n\nold='''        key = \"gate:%s\" % body[\"gate_id\"]\n        with _LOCK:\n            d = self._intents()\n            if key in d[\"intents\"]:\n                return 200, {\"intent\": d[\"intents\"][key], \"duplicate\": True}\n            it = {\"intent_id\": key, \"verb\": ANSWER_INTENT,'''\nnew='''        base = \"gate:%s\" % body[\"gate_id\"]\n        with _LOCK:\n            d = self._intents()\n            # One intent per gate id -- except that a click after an attempt that provably sent\n            # nothing (the executor refused it, or the call failed) is a RETRY: a fresh intent.\n            # An answered, unknown or still-pending attempt is never repeated.\n            key, n = base, 0\n            while key in d[\"intents\"]:\n                prev = d[\"intents\"][key]\n                status = ((prev.get(\"record\") or {}).get(\"result\") or {}).get(\"status\")\n                if prev.get(\"state\") == \"done\" and status in RETRIABLE_STATUSES:\n                    n += 1\n                    key = \"%s#%d\" % (base, n)\n                    continue\n                return 200, {\"intent\": prev, \"duplicate\": True}\n            it = {\"intent_id\": key, \"verb\": ANSWER_INTENT,'''\nassert old in s; s=s.replace(old,new)\n\nold='''ACTOR = \"panel\"'''\nnew='''ACTOR = \"panel\"\n# Action-record result statuses after which nothing reached the session, so a fresh click\n# retries (F-TV-31 item 4). \"answered\" and \"unknown\" (outcome not on record) never repeat.\nRETRIABLE_STATUSES = frozenset({\"failed\", \"refused\"})'''\nassert old in s; s=s.replace(old,new,1)\nopen(p,'w').write(s)\nEOF\ngrep -n \"intent_id\\b.*gate:\" panelcontrol.py | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01H6ZSCpogWiGmdQneq1itzt (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}

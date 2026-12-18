@@ -1,0 +1,49 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_01H6ZSCpogWiGmdQneq1itzt (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T20:20:38.267Z (2s ago). why uncovered: command not in envelope: pending":. exact gate text:
+python3 - <<'EOF'
+p='panelcontrol.py'; s=open(p).read()
+
+old='''                "pending": len([i for i in self._intents()["intents"].values() if i["state"] == "pending"])}'''
+new='''                "pending": len([i for i in self._intents()["intents"].values() if i["state"] == "pending"]),
+                # F-TV-31 item 4: which answers are in flight, so the page can say "Sending..." for them
+                "pending_gates": sorted(
+                    ({"gate_id": i["gate_id"], "session": i["session"], "command_hash": i["command_hash"],
+                      "submitted_at": i["submitted_at"]}
+                     for i in self._intents()["intents"].values()
+                     if i["state"] == "pending" and i.get("verb") == ANSWER_INTENT),
+                    key=lambda x: (x["submitted_at"], x["gate_id"]))}'''
+assert old in s; s=s.replace(old,new)
+
+old='''        key = "gate:%s" % body["gate_id"]
+        with _LOCK:
+            d = self._intents()
+            if key in d["intents"]:
+                return 200, {"intent": d["intents"][key], "duplicate": True}
+            it = {"intent_id": key, "verb": ANSWER_INTENT,'''
+new='''        base = "gate:%s" % body["gate_id"]
+        with _LOCK:
+            d = self._intents()
+            # One intent per gate id -- except that a click after an attempt that provably sent
+            # nothing (the executor refused it, or the call failed) is a RETRY: a fresh intent.
+            # An answered, unknown or still-pending attempt is never repeated.
+            key, n = base, 0
+            while key in d["intents"]:
+                prev = d["intents"][key]
+                status = ((prev.get("record") or {}).get("result") or {}).get("status")
+                if prev.get("state") == "done" and status in RETRIABLE_STATUSES:
+                    n += 1
+                    key = "%s#%d" % (base, n)
+                    continue
+                return 200, {"intent": prev, "duplicate": True}
+            it = {"intent_id": key, "verb": ANSWER_INTENT,'''
+assert old in s; s=s.replace(old,new)
+
+old='''ACTOR = "panel"'''
+new='''ACTOR = "panel"
+# Action-record result statuses after which nothing reached the session, so a fresh click
+# retries (F-TV-31 item 4). "answered" and "unknown" (outcome not on record) never repeat.
+RETRIABLE_STATUSES = frozenset({"failed", "refused"})'''
+assert old in s; s=s.replace(old,new,1)
+open(p,'w').write(s)
+EOF
+grep -n "intent_id\b.*gate:" panelcontrol.py | head
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01H6ZSCpogWiGmdQneq1itzt (keyed ticket)
