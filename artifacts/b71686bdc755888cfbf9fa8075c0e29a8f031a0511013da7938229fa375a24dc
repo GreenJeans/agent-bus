@@ -1,0 +1,26 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b gate toolu_01Ca4SJgNboE3irGmrQDnty3 (tool-confirmation) turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. opened 2026-12-17T19:00:03.935Z (1s ago). why uncovered: command substitution. exact gate text:
+find traceview/tests/fixtures/tv28 -name ".DS_Store" | wc -l && git add traceview/README.md traceview/ahpclient.py traceview/cli.py traceview/eventfeed.py traceview/sitting.py traceview/tests/test_tv28_live_sitting.py traceview/tests/fixtures/tv28 && git -c user.name="$(git log -1 --format=%an fdb539b)" -c user.email="$(git log -1 --format=%ae fdb539b)" commit -q -F - <<'EOF'
+F-TV-28: live-sitting rendering from an ahp-event/0 feed (events intake + one-sitting view)
+
+traceview/eventfeed.py: the skin's events intake (feed file / receiver cursor
+pull / idempotent Intake) and the records derivation: a byte-parity port of the
+Stage T piece-A connector (rooms + timeline, same event_ids) plus a records
+stand-in for the groups the connector does not emit yet (entities, actions,
+configurations, seat turn files, room-budget/0, tripwire log); the freeze's
+completeness check.
+
+traceview/sitting.py: one sitting built only from intake events -- panel
+(descriptor tuples, knowledge set as its own axis), turns (timing stamps, rounds,
+gap share by the convene-timing-summary/0 rule, room wall segmented, holes),
+gates (answerer class named), owed vs budget (F-TV-26 shape), liveness,
+silences, findings. Text + HTML renders; `traceview.cli sitting`.
+
+ahpclient.ANSWERER_CLASSES: room-synthetic-adapter -> automation.
+
+Tests run only against the connector's own output on room-20261216-w0290-02
+and feed derived from verbatim copies of that sitting's records.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+EOF
+git log --oneline -2 && git rev-parse HEAD && git status --short | wc -l
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01Ca4SJgNboE3irGmrQDnty3 (keyed ticket)
