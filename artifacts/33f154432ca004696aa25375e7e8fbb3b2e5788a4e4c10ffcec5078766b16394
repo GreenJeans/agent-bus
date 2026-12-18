@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-111bdce21010",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01F1xSWzF549Eyap7VYNxfij",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /Users/tylermorita/repos/cb-seats-live-convenings",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/repos/cb-seats-live-convenings && git add coordinator-board.py tests/test_seats_live_convenings.py tests/test_contracts_v01.py && git commit -q -F - <<'EOF'\nSeats as-of: a failed collector read is undated, not fresh (#395, F-SEATS-WIDGET-LIVE-RENDER)\n\nCheckpoint 3 of SEATS-395 (found in acceptance exercise (c)). asof_seats\ndated the cache's read_at even when that read FAILED (ok=false), so the\nregistry's STALE self-flag stayed quiet beside the BLIND line. A BLIND\ncache now reports no datable source; only a good read dates the widget.\nFunction-state qualifier reworded: \"convening activity BLIND/STALE \u2014\nunknown, not 'not convened'\".\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -1",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/repos/cb-seats-live-convenings && git add coordinator-board.py tests/test_seats_live_convenings.py tests/test_contracts_v01.py && git commit -q -F - <<'EOF'\nSeats as-of: a failed collector read is undated, not fresh (#395, F-SEATS-WIDGET-LIVE-RENDER)\n\nCheckpoint 3 of SEATS-395 (found in acceptance exercise (c)). asof_seats\ndated the cache's read_at even when that read FAILED (ok=false), so the\nregistry's STALE self-flag stayed quiet beside the BLIND line. A BLIND\ncache now reports no datable source; only a good read dates the widget.\nFunction-state qualifier reworded: \"convening activity BLIND/STALE \u2014\nunknown, not 'not convened'\".\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -1",
+  "escalated_at": "2026-12-17T19:13:11.780Z",
+  "due": "2026-12-17T19:13:13.711Z",
+  "fired_at": "2026-12-17T19:13:13.720Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01F1xSWzF549Eyap7VYNxfij (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T19:13:11.780Z (1s ago). why uncovered: path outside workdir: /Users/tylermorita/repos/cb-seats-live-convenings. exact gate text:\ncd /Users/tylermorita/repos/cb-seats-live-convenings && git add coordinator-board.py tests/test_seats_live_convenings.py tests/test_contracts_v01.py && git commit -q -F - <<'EOF'\nSeats as-of: a failed collector read is undated, not fresh (#395, F-SEATS-WIDGET-LIVE-RENDER)\n\nCheckpoint 3 of SEATS-395 (found in acceptance exercise (c)). asof_seats\ndated the cache's read_at even when that read FAILED (ok=false), so the\nregistry's STALE self-flag stayed quiet beside the BLIND line. A BLIND\ncache now reports no datable source; only a good read dates the widget.\nFunction-state qualifier reworded: \"convening activity BLIND/STALE \u2014\nunknown, not 'not convened'\".\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -1\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01F1xSWzF549Eyap7VYNxfij (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
