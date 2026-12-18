@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-ea45c41d5cf2",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01QTmDSE6omBaTKpVRFtR43L",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/1f5e3cc9-989b-4944-b1ed-ad610494eb7d",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "df2126c4-c9c6-40f1-874d-9a50d31ff8b7"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "for-loop: non-literal item: com.greenjeans.*.plist",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/Library/LaunchAgents; cat com.greenjeans.gate-answer-leg.plist; grep -l -i LimitLoadToSessionType com.greenjeans.*.plist; for f in com.greenjeans.*.plist; do echo \"$f: $(grep -A1 LimitLoadToSessionType $f | tr -d '\\n' )\"; done; cat ~/workspace/gate-answer-leg/leg.json; cat ~/workspace/gate-router/INSTALLED-FROM.txt; ls ~/workspace/gate-router/launchd",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/Library/LaunchAgents; cat com.greenjeans.gate-answer-leg.plist; grep -l -i LimitLoadToSessionType com.greenjeans.*.plist; for f in com.greenjeans.*.plist; do echo \"$f: $(grep -A1 LimitLoadToSessionType $f | tr -d '\\n' )\"; done; cat ~/workspace/gate-answer-leg/leg.json; cat ~/workspace/gate-router/INSTALLED-FROM.txt; ls ~/workspace/gate-router/launchd",
+  "escalated_at": "2026-12-18T19:29:35.780Z",
+  "due": "2026-12-18T19:29:38.692Z",
+  "fired_at": "2026-12-18T19:29:38.693Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/1f5e3cc9-989b-4944-b1ed-ad610494eb7d",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/1f5e3cc9-989b-4944-b1ed-ad610494eb7d gate toolu_01QTmDSE6omBaTKpVRFtR43L (tool-confirmation) turn df2126c4-c9c6-40f1-874d-9a50d31ff8b7. opened 2026-12-18T19:29:35.780Z (2s ago). why uncovered: for-loop: non-literal item: com.greenjeans.*.plist. exact gate text:\ncd ~/Library/LaunchAgents; cat com.greenjeans.gate-answer-leg.plist; grep -l -i LimitLoadToSessionType com.greenjeans.*.plist; for f in com.greenjeans.*.plist; do echo \"$f: $(grep -A1 LimitLoadToSessionType $f | tr -d '\\n' )\"; done; cat ~/workspace/gate-answer-leg/leg.json; cat ~/workspace/gate-router/INSTALLED-FROM.txt; ls ~/workspace/gate-router/launchd\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/1f5e3cc9-989b-4944-b1ed-ad610494eb7d --gate toolu_01QTmDSE6omBaTKpVRFtR43L (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01QTmDSE6omBaTKpVRFtR43L",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/1f5e3cc9-989b-4944-b1ed-ad610494eb7d"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/1f5e3cc9-989b-4944-b1ed-ad610494eb7d --gate toolu_01QTmDSE6omBaTKpVRFtR43L"
+    }
+  ]
+}
