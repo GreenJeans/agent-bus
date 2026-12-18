@@ -1,0 +1,45 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_01Fsdp8mrxxBYY8eJcTPy5PY (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T19:16:44.484Z (2s ago). why uncovered: command substitution: empty. exact gate text:
+python3 - <<'EOF'
+p='skin.py'; s=open(p).read()
+s=s.replace('''def gate_census(rows, ctx):''','''def row_gate_tier(r):
+    """The stratum a row's gates sit in: ``history`` when the row's ahp block says so."""
+    return "history" if (r.get("ahp") or {}).get("history") else "live"
+
+
+def gate_census(rows, ctx):''',1)
+s=s.replace('''                     if g is not None and gate_slot_state(g, r, ctx, "live")[0] == "A")''','''                     if g is not None and gate_slot_state(g, r, ctx, row_gate_tier(r))[0] == "A")''')
+s=s.replace('''            state, _w = gate_slot_state(g, r, ctx, "live")''','''            state, _w = gate_slot_state(g, r, ctx, row_gate_tier(r))''')
+s=s.replace('''gate_slot_html(g, r, p.get("session"), ctx, "live", "now")))''','''gate_slot_html(g, r, p.get("session"), ctx, row_gate_tier(r), "now")))''')
+open(p,'w').write(s)
+
+p='tests/tv15_docs.py'; s=open(p).read()
+old='''        else:
+            for a in row["activity"]:'''
+new='''        else:
+            g["command"] = g.get("question")  # the event carries class + hash; the gate entry carries the command
+            for a in row["activity"]:'''
+assert old in s; s=s.replace(old,new); open(p,'w').write(s)
+
+p='tests/test_tv15_render.py'; s=open(p).read()
+old='''        self.assertNotIn("answer", gate_div(page, oid).replace("answerer", ""))'''
+new='''        out = gate_div(page, oid)
+        self.assertIn('data-slot-state="B"', out)  # F-TV-31: a worded slot, never a control
+        for word in ("<form", "<button", "data-gate-answer"):
+            self.assertNotIn(word, out)'''
+assert old in s; s=s.replace(old,new)
+old='''        for slug in ("shapes", "hosts", "dwell", "sources", "now", "actions"):
+            sec = section(page, slug)
+            if sec:
+                self.assertNotIn("<form", sec, slug)
+                self.assertNotIn("<button", sec, slug)'''
+new='''        self.assertEqual(len(re.findall("<form", section(page, "now"))), 1)  # F-TV-31: the primary control is on Now
+        for slug in ("shapes", "hosts", "dwell", "sources", "actions"):
+            sec = section(page, slug)
+            if sec:
+                self.assertNotIn("<form", sec, slug)
+                self.assertNotIn("<button", sec, slug)'''
+assert old in s; s=s.replace(old,new)
+open(p,'w').write(s)
+EOF
+cd tests && export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=../.. python3 -c 'import tv15_docs; tv15_docs.write_fixture()' && cd ../.. && PYTHONPATH=. python3 -m unittest discover -s traceview/tests 2>&1 | grep -E "^(FAIL|ERROR|Ran|OK|FAILED)"
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01Fsdp8mrxxBYY8eJcTPy5PY (keyed ticket)
