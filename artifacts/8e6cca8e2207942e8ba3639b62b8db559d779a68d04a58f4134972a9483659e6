@@ -1,0 +1,45 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 gate toolu_01SfWEkL4Cu4ed69g7vRAFPH (tool-confirmation) turn d93b8fd5-ed81-45c9-9da9-159c4022c0d5. opened 2026-12-17T21:18:36.168Z (1s ago). why uncovered: path outside workdir: /li. exact gate text:
+python3 - <<'EOF'
+p="traceview/feedskin.py"
+s=open(p).read()
+s=s.replace("%s/%s %s %s</li>\" % (","%s/%s %s %s\" % (",1)
+s=s.replace("for g in x[\"gates\"]))\n            parts.append(\"</ol>\")","for g in x[\"gates\"]) + \"</li>\")\n            parts.append(\"</ol>\")",1)
+open(p,"w").write(s)
+p="traceview/tests/test_s1_feed_intake.py"
+s=open(p).read()
+s=s.replace('''    # Case 5 + S1-4''','''    # Case 4: an answered gate. CONSTRUCTED feed carrying ONE real answered-gate row
+    # (gate-answer/answers.jsonl, first row with a non-null resolution); see fixtures/make_s1_case4.py.
+    def test_case4_answered_gate_constructed_feed(self):
+        import json
+        fx = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "s1-case4-answered-gate.feed.jsonl")
+        ev = fs.parse_jsonl(open(fx, encoding="utf-8").read())
+        self.assertEqual(len(ev), 1)
+        g = ev[0]["payload"]["gates"][0]
+        self.assertEqual((g["gate"], g["resolution"], g["at"]), ("toolu_013bLd47wurztNLUzuZvr5bi", "running", "2026-12-13T22:26:27-0800"))
+        ledger = os.path.expanduser("~/ahpd-spike/work/gate-answer/answers.jsonl")
+        if os.path.exists(ledger):                        # the row is verbatim from the ledger
+            rows = [json.loads(l) for l in open(ledger) if l.strip()]
+            self.assertIn(g, rows)
+        d = self.doc(ev, fs.parse_at("2026-12-17T12:00:00Z"))
+        x = d["rooms"][0]["timeline"][0]
+        self.assertEqual((x["at"], x["gates"]), ("2026-12-14T06:26:27.000Z", [g]))
+        html = fs.render_feed_html(d)
+        self.assertIn("data-gate='toolu_013bLd47wurztNLUzuZvr5bi' data-resolution='running'", html)
+        self.assertIn("answered at 2026-12-13T22:26:27-0800 \\u2192 running", html.replace("&rarr;", "\\u2192"))
+        self.assertEqual(d["holes"], [])
+        self.assertIn("answered at 2026-12-13T22:26:27-0800", fs.render_feed_text(d))
+
+    # Case 5 + S1-4''',1)
+a=s.index("    # Case 4: an answered gate. The feeds")
+b=s.index("    # Case 4: an answered gate. CONSTRUCTED")
+s=s[:a].rstrip()+"\n\n"+'''    def test_feeds_of_record_carry_no_gate(self):
+        for n in SHA:
+            for e in feed(n):
+                self.assertNotIn("gate", e["kind"].lower())
+                self.assertEqual((e.get("payload") or {}).get("gates", []), [], n)
+
+'''+s[b:]
+open(p,"w").write(s)
+EOF
+python3 -m unittest traceview.tests.test_s1_feed_intake 2>&1 | tail -12; python3 -m traceview.cli feed --feed traceview/tests/fixtures/s1-case4-answered-gate.feed.jsonl --now 2026-12-17T12:00:00Z
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 --gate toolu_01SfWEkL4Cu4ed69g7vRAFPH (keyed ticket)
