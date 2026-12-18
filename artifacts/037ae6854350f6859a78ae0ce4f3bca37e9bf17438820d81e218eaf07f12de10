@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/d7a67f07-5c30-456a-9cd2-1807d5ee6913",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/d7a67f07-5c30-456a-9cd2-1807d5ee6913 gate toolu_01KXowLeqpSytmQN8GYYTCAe (tool-confirmation) turn 08e330ae-f717-4316-a043-855c01c35b15. opened 2026-12-18T02:55:35.354Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work; cat census-pass2/spec.json | head -30; ls census-pass2; ls gate-answer | grep -i -E \"census|archive|sessions\"; ls convene-records/room-20261217-r33-01; ls seat-host-spike/seat-data/seats | head -50; python3 -c \"\nimport json;r=json.load(open('seat-host-spike/seat-data/registry.json'));print(len(r['seats']),[ (s['id'],s['state'],s.get('pendingWake') is not None) for s in r['seats']])\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/d7a67f07-5c30-456a-9cd2-1807d5ee6913 --gate toolu_01KXowLeqpSytmQN8GYYTCAe (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-b79aa8eaff88",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-18T02:55:35.354Z",
+  "due": "2026-12-18T02:55:36.872Z",
+  "fired_at": "2026-12-18T02:55:36.874Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01KXowLeqpSytmQN8GYYTCAe",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/d7a67f07-5c30-456a-9cd2-1807d5ee6913",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "08e330ae-f717-4316-a043-855c01c35b15"
+  },
+  "question": "Answer this uncovered gate? toolu_01KXowLeqpSytmQN8GYYTCAe",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/d7a67f07-5c30-456a-9cd2-1807d5ee6913"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/d7a67f07-5c30-456a-9cd2-1807d5ee6913 --gate toolu_01KXowLeqpSytmQN8GYYTCAe"
+    }
+  ]
+}
