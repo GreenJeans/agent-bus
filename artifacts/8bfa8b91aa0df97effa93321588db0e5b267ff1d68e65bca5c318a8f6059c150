@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-bff2ffdac410",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+    "turnId": "36c98097-6768-4388-abf8-6fca3028e2cd",
+    "gateId": "toolu_01Fsdp8mrxxBYY8eJcTPy5PY",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='skin.py'; s=open(p).read()\ns=s.replace('''def gate_census(rows, ctx):''','''def row_gate_tier(r):\n    \"\"\"The stratum a row's gates sit in: ``history`` when the row's ahp block says so.\"\"\"\n    return \"history\" if (r.get(\"ahp\") or {}).get(\"history\") else \"live\"\n\n\ndef gate_census(rows, ctx):''',1)\ns=s.replace('''                     if g is not None and gate_slot_state(g, r, ctx, \"live\")[0] == \"A\")''','''                     if g is not None and gate_slot_state(g, r, ctx, row_g",
+  "escalated_at": "2026-12-17T19:16:44.484Z",
+  "due": "2026-12-17T19:21:44.484Z",
+  "fired_at": "2026-12-17T19:21:44.486Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01Fsdp8mrxxBYY8eJcTPy5PY (tool-confirmation) on ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 turn 36c98097-6768-4388-abf8-6fca3028e2cd. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-bff2ffdac410 --by <hand>. command: python3 - <<'EOF'\np='skin.py'; s=open(p).read()\ns=s.replace('''def gate_census(rows, ctx):''','''def row_gate_tier(r):\n    \"\"\"The stratum a row's gates sit in: ``history`` when the row's ahp block say",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
