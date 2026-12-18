@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-37b164df036f",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01SgpNcBkUPt3mopR1EqKCmz",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/35b33b2f-3763-48c5-97b4-9ea269521379",
+    "target": "ws://100.68.246.116:9191/",
+    "turnId": "60d5211f-3205-405d-949f-29ec192c9a2b"
+  },
+  "target": "ws://100.68.246.116:9191/",
+  "why": "no registered workdir for the session (no-registered-workdir)",
+  "classification": "uncovered:no-workdir",
+  "gate_text": "cd /var/lib/ahpd/repos/agent-mesh && git status | head; git fetch --all 2>&1 | tail; git branch -a",
+  "gate_text_truncated": false,
+  "command_shape": "cd /var/lib/ahpd/repos/agent-mesh && git status | head; git fetch --all 2>&1 | tail; git branch -a",
+  "escalated_at": "2026-12-18T22:01:21.064Z",
+  "due": "2026-12-18T22:01:22.915Z",
+  "fired_at": "2026-12-18T22:01:22.917Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/35b33b2f-3763-48c5-97b4-9ea269521379",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/35b33b2f-3763-48c5-97b4-9ea269521379 gate toolu_01SgpNcBkUPt3mopR1EqKCmz (tool-confirmation) turn 60d5211f-3205-405d-949f-29ec192c9a2b. opened 2026-12-18T22:01:21.064Z (1s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:\ncd /var/lib/ahpd/repos/agent-mesh && git status | head; git fetch --all 2>&1 | tail; git branch -a\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/35b33b2f-3763-48c5-97b4-9ea269521379 --gate toolu_01SgpNcBkUPt3mopR1EqKCmz (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01SgpNcBkUPt3mopR1EqKCmz",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/35b33b2f-3763-48c5-97b4-9ea269521379"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/35b33b2f-3763-48c5-97b4-9ea269521379 --gate toolu_01SgpNcBkUPt3mopR1EqKCmz"
+    }
+  ]
+}
