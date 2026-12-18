@@ -1,0 +1,115 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_01WEqaEQS1BBPiEZgt15vEMA (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T20:14:36.213Z (1s ago). why uncovered: forbidden: open. exact gate text:
+python3 - <<'EOF'
+p='cli.py'; s=open(p).read()
+s=s.replace("skin.render_answer_result(code,","render_answer_result(code,")
+s=s.replace("from .skin import REFRESH_S, _clip, fmt_age, render_add_creator_page, render_html, why_line  # noqa: E402,F401","from .skin import REFRESH_S, _clip, fmt_age, render_add_creator_page, render_answer_result, render_html, why_line  # noqa: E402,F401")
+open(p,'w').write(s)
+
+p='skin.py'; s=open(p).read()
+a=s.index("def _gate_answer_control(g, uri, row):")
+b=s.index("def _gate_line(g, uri, row, ctx, tier=\"live\"):")
+card='''# F-TV-31 item 3 -- HELD SLIVER (F-TV-33): the confirmation WEIGHT (one tap vs two steps).
+# Trigger for building it: the seat4 operator delta + Tyler's ratification. Until then the
+# card ships the weight the F-TV-15 control already had (open the card = the deliberate act;
+# the card's one button commits), and this is the ONLY place the commit flow branches.
+COMMIT_WEIGHT = None  # None = today's flow; "one-tap" / "two-step" belong to F-TV-33
+
+
+def commit_controls(verb_label, hidden, weight=COMMIT_WEIGHT):
+    """The card's commit control(s) -- the single, isolated decision point for the held
+    sliver. ``weight`` is the only branch in the commit flow; nothing else in the card
+    knows whether Allow is one tap or two steps."""
+    if weight is not None:
+        raise NotImplementedError("confirmation weight %r is F-TV-33 (held); not in this build" % (weight,))
+    return ('<form method="post" action="%s" data-gate-answer>%s'
+            '<button type="submit" class="allow" data-verb="allow">%s</button></form>' % (
+                _h(GATE_ANSWER_ROUTE), hidden, _h(verb_label)))
+
+
+def class_words(cls):
+    if cls == gateclass.TOOL_CONFIRMATION:
+        return ("class <b>tool-confirmation</b> (any human-confirmed tool call; panel-answerable under decision #417)")
+    return "standing class <b>%s</b> (decision #387)" % _h(cls)
+
+
+def _gate_answer_control(g, uri, row, ctx=None):
+    """The confirmation card (state A). Slips-vs-mistakes (Norman) review, in the markup:
+    - mistake guard: the WHOLE command, never clipped, in a scrollable block, before the
+      commit; the facts that identify the gate (session, gate id, age, answerer, class,
+      full sha256) beside it; the commit's label restates the action;
+    - capture/description slip guard: every control carries its own gate id, session and
+      command hash, sits on its own gate line, and the card names them in words;
+    - stray-click guard: a native disclosure, so one click cannot answer -- opening it
+      reveals the commit (no script, no default focus);
+    - stale-page guard: compare-and-set. The answer binds {gate_id, command_hash}; a gate
+      whose command changed, or that was resolved underneath, refuses in words (OQ-3);
+    - no look-alike pair: this panel has ONE answer (allow-once), so there is no Deny
+      beside Allow to confuse it with; the card says where to deny."""
+    cls, digest = gate_classifier(g, row)
+    cmd = gate_command(g)
+    hidden = "".join('<input type="hidden" name="%s" value="%s">' % (k, _h(v)) for k, v in (
+        ("gate_id", g.get("gate_id")), ("session", uri), ("command_hash", digest), ("class", cls)))
+    age = ("open %s (since %s)" % (fmt_age(g["age_s"]), g.get("opened_at") or "?")) if g.get("age_s") is not None \\
+        else "age not on record"
+    asof = (ctx or {}).get("generated_at")
+    facts = "".join('<dt>%s</dt><dd%s>%s</dd>' % (k, attr, v) for k, attr, v in (
+        ("Session", " data-card-session", _h(uri)),
+        ("Gate id", " data-card-gate", _h(g.get("gate_id"))),
+        ("Age", " data-card-age", _h(age) + (" as of the page, generated %s" % _h(asof) if asof else "")),
+        ("Answerer on record", " data-card-answerer", _h(g.get("answerer") or "UNOWNED \\u2014 no answerer on record")),
+        ("Class", "", class_words(cls)),
+        ("Command sha256", "", '<code data-command-hash>%s</code>' % _h(digest))))
+    return ('<details class="answer" data-gate-answer-for="%s"><summary>Review and answer\\u2026</summary>'
+            '<div class="confirm" data-confirm-card data-gate-id="%s">'
+            '<p class="ask">Allow this command to run <b>once</b>? The panel binds your answer to the gate id and to the '
+            'sha256 below. If the gate changed or was resolved since this page was generated, nothing is sent and '
+            'you are told so.</p>'
+            '<pre data-gate-command>%s</pre>'
+            '<dl class="cardfacts">%s</dl>%s'
+            '<p class="kind" data-deny-note>Deny is not an action this panel has: it allows once or does nothing. '
+            'To deny, answer on the Mac seat-host surface.</p></div></details>' % (
+                _h(g.get("gate_id")), _h(g.get("gate_id")), _h(cmd), facts,
+                commit_controls("Allow this exact command once", hidden)))
+
+
+def render_answer_result(code, words):
+    """The page a browser form post gets back: the outcome in words (F-TV-31 item 3)."""
+    ok = code in (200, 202) and not words.startswith("Already")
+    return ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Trace view \\u00b7 gate answer</title>'
+            '<style>%s</style></head><body><main data-trace-view data-answer-result><h1>Gate answer</h1>'
+            '<p class="result %s" data-answer-words>%s</p><p><a href="/">Back to the board</a></p></main></body></html>' % (
+                _CSS, "ok" if ok else "refused", _h(words)))
+
+
+'''
+s=s[:a]+card+s[b:]
+s=s.replace("body = _gate_answer_control(g, uri, row)","body = _gate_answer_control(g, uri, row, ctx)")
+# mirror line: whole command
+old='''    if g.get("question"):
+        out.append('<div class="detail" data-gate-question>%s</div>' % _h(_clip(g["question"], 500)))'''
+new='''    if gate_command(g) is not None:
+        out.append('<div class="detail" data-gate-question>%s</div>' % _h(gate_command(g)))  # whole, never clipped
+    elif g.get("question"):
+        out.append('<div class="detail" data-gate-question>%s</div>' % _h(_clip(g["question"], 500)))'''
+assert old in s; s=s.replace(old,new)
+# ctx generated_at
+old='''    ctx["leg"] = doc.get("control")'''
+new='''    ctx["generated_at"] = doc.get("generated_at")
+    ctx["leg"] = doc.get("control")'''
+assert old in s; s=s.replace(old,new)
+# css
+old='''.copyable{'''
+new='''.answer>summary{cursor:pointer}
+.cardfacts{display:grid;grid-template-columns:max-content 1fr;gap:2px var(--s3);margin:var(--s2) 0;font-size:var(--t-sm)}
+.cardfacts dt{color:var(--grey-700)}.cardfacts dd{margin:0;overflow-wrap:anywhere}
+.answer .ask{font:inherit}
+.result{padding:var(--s2) var(--s3);border-left:3px solid var(--grey-500);background:var(--grey-50)}
+.result.refused{border-left-color:var(--bad-600);background:var(--bad-50);color:var(--bad-800)}
+.result.ok{border-left-color:var(--ok-600);background:var(--ok-50);color:var(--ok-800)}
+.copyable{'''
+assert old in s; s=s.replace(old,new,1)
+open(p,'w').write(s)
+EOF
+cd .. && export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=. python3 -m unittest discover -s traceview/tests 2>&1 | grep -E "^(FAIL|ERROR|Ran|OK|FAILED)"
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01WEqaEQS1BBPiEZgt15vEMA (keyed ticket)
