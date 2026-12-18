@@ -1,0 +1,169 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_017HFyJyaZcQWVhhA78BufEX (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T20:21:25.652Z (1s ago). why uncovered: command substitution: empty. exact gate text:
+python3 - <<'EOF'
+p='skin.py'; s=open(p).read()
+
+# ---- replace gate_slot_state .. gate_slot_html
+a=s.index("def gate_slot_state(g, row, ctx, tier=\"live\"):")
+b=s.index("# F-TV-31 item 3 -- HELD SLIVER")
+new='''FAILED_STATUSES = ("failed", "refused")  # nothing reached the session: Retry is offered
+RESOLVED_STATUSES = ("answered", "not-pending")
+
+
+def _gate_actions(g, ctx):
+    """This gate's panel action records for the command the page binds, newest first."""
+    digest = (g or {}).get("command_hash") or gate_classifier(g, None)[1]
+    out = [a for a in ctx.get("actions") or [] if a.get("gate_id") == (g or {}).get("gate_id")
+           and (digest is None or a.get("command_hash") == digest)]
+    return sorted(out, key=lambda a: str(a.get("at") or ""), reverse=True)
+
+
+def gate_phase(g, ctx):
+    """Where one gate is in its feedback lifecycle (F-TV-31 item 4) -- the ONE derivation
+    the row, the slot, the Now group, the chip, the header and the panel line all read:
+
+      open       no panel attempt on record: it waits on a person
+      sending    an intent is with the executor (``control.pending_gates``)
+      answered   the panel answered; the session has not moved on yet (the row stays)
+      failed     the last attempt provably sent nothing (refused / failed): Retry
+      unknown    the last attempt's outcome is not on record: never repeated
+
+    Returns ``(phase, record | None)``; the record is the newest action for the gate."""
+    if g is None:
+        return "open", None
+    digest = gate_classifier(g, None)[1]
+    for p in (ctx.get("pending") or {}).get(g.get("gate_id")) or []:
+        if digest is None or p.get("command_hash") == digest:
+            return "sending", p
+    acts = _gate_actions(g, ctx)
+    if not acts:
+        return "open", None
+    rec = acts[0]
+    status = (rec.get("result") or {}).get("status") if isinstance(rec.get("result"), dict) else None
+    if status in RESOLVED_STATUSES or (status is None and isinstance(rec.get("result"), str)
+                                       and rec["result"].startswith("answered")):
+        return "answered", rec
+    if status in FAILED_STATUSES or (status is None and isinstance(rec.get("result"), str)
+                                     and rec["result"].startswith(("refused", "failed"))):
+        return "failed", rec
+    if status == "unknown":
+        return "unknown", rec
+    return "answered", rec  # a record with an outcome this page does not name: the safe reading is "acted on"
+
+
+def result_words(rec):
+    """An action record's result as one human sentence (the JSON stays behind a disclosure)."""
+    res = rec.get("result")
+    if isinstance(res, str):
+        return res
+    if not isinstance(res, dict):
+        return NR
+    status, detail, verb = res.get("status"), res.get("detail"), res.get("verb")
+    head = {"answered": "Answered", "rung": "Rung", "refused": "Refused", "failed": "Failed",
+            "not-pending": "Gate no longer open", "unknown": "Outcome not on record"}.get(status, status or "no status")
+    rc = res.get("receipt") if isinstance(res.get("receipt"), dict) else {}
+    bits = [head + ((": %s" % detail) if detail else "")]
+    if verb == "answer-gate" and status == "answered" and rc.get("ticketSha256"):
+        bits.append("receipt: ticket %s" % str(rc["ticketSha256"])[:12])
+    return " \\u00b7 ".join(bits)
+
+
+def gate_slot_state(g, row, ctx, tier="live"):
+    """``(state, words)`` for one gate's action slot (F-TV-31 item 1/4; compile 2.2, 2.4).
+
+    A  answerable here   return leg live AND the gate's class is panel-answerable
+                         (the standing classes + tool-confirmation, decision #417)
+    B  not answerable    the gate itself is outside the panel-answerable set -- worded,
+                         with the named surface
+    C  return leg down   capabilities.gate_answer off (the gate would be answerable)
+    D  no gate record    a WAITING-GATE row with no structured gate: nothing to answer
+    S  sending           an answer is with the executor
+    R  answered          the panel answered; awaiting the session (receipt shown)
+    F  failed            the last attempt sent nothing: reason in words, Retry
+    U  unknown           an attempt's outcome is not on record: not repeated
+
+    ONE function: the Now row, the Sessions/Builds mirror, the header claim and
+    the panel line all read it, so they cannot disagree."""
+    if g is None:
+        return "D", ("No answerer on record \\u2014 routed to no one. The row is waiting on a gate but no gate "
+                     "record (command, answerer) is on record, so there is nothing to answer from here.")
+    if tier != "live":
+        return "B", ("Not answerable here: this gate belongs to a closed or history object (residue, never "
+                     "terminally closed) \\u2014 no action is offered on history.")
+    phase, rec = gate_phase(g, ctx)
+    if phase == "sending":
+        return "S", "Sending\\u2026 submitted %s; the executor takes it within about a second." % (
+            rec.get("submitted_at") or "time not on record")
+    if phase == "answered":
+        at = rec.get("at") or "time not on record"
+        rc = (rec.get("result") or {}).get("receipt") if isinstance(rec.get("result"), dict) else None
+        rc = rc if isinstance(rc, dict) else {}
+        receipt = ("receipt verified: %s" % rc.get("resolution")) if rc.get("resolution") else "receipt not on record"
+        return "R", "Answered: awaiting the session. Allowed by you (%s) \\u00b7 %s \\u00b7 %s." % (
+            rec.get("actor") or NR, at, receipt)
+    if phase == "unknown":
+        return "U", ("Outcome not on record (%s). The panel will not repeat an answer whose outcome it cannot "
+                     "see; check the session on %s." % (result_words(rec), SEAT_HOST))
+    cls, digest = gate_classifier(g, row)
+    kind = g.get("kind")
+    if cls is None or digest is None or not command_verified(g, digest):
+        if kind and kind != "tool-confirmation":
+            why = ("gate kind %s is not a tool confirmation; only tool-confirmation gates are panel-answerable "
+                   "(ruling #392 tier B, widened by decision #417)" % kind)
+        elif digest is None or gate_command(g) is None:
+            why = "the exact command is not on record, so there is nothing to show and nothing to bind an answer to"
+        elif not command_verified(g, digest):
+            why = "the command on record does not hash to the bound command_hash, so it is not offered"
+        else:
+            why = ("it was not classified answerable (a finished build's residue, no registered workdir "
+                   "or lane home, or classification off)")
+        return "B", "Not answerable here: %s. Answer on %s." % (why, SEAT_HOST)
+    if not ctx["capable"]:
+        leg = ctx.get("leg") or {}
+        since = leg.get("last_poll_at")
+        return "C", ("Answering unavailable \\u2014 the return leg is not live (%s). It would be answerable here "
+                     "(class %s); answer on %s until the leg returns." % (
+                         ("last executor poll %s" % since) if since else "no executor poll on record", cls, SEAT_HOST))
+    if phase == "failed":
+        return "F", "Failed: %s. Nothing reached the session." % result_words(rec)
+    return "A", "Answerable here"
+
+
+def gate_slot_html(g, row, uri, ctx, tier="live", where="now"):
+    """The control slot, always present: a working control or a worded reason."""
+    state, words = gate_slot_state(g, row, ctx, tier)
+    gid = (g or {}).get("gate_id")
+    if state == "A":
+        body = _gate_answer_control(g, uri, row, ctx)
+    elif state == "F":
+        body = ('<div class="slot-words" data-slot-words>%s</div>%s' % (
+            _h(words), _gate_answer_control(g, uri, row, ctx, retry=True)))
+    else:
+        ref = "session %s%s" % (uri, (" \\u00b7 gate %s" % gid) if gid else "")
+        body = ('<div class="slot-words" data-slot-words>%s</div>'
+                '<div class="kind">copy session and gate id: <code class="copyable" data-slot-copy>%s</code></div>' % (
+                    _h(words), _h(ref)))
+    return '<div class="slot slot-%s" data-gate-slot="%s" data-slot-state="%s" data-slot-where="%s">%s</div>' % (
+        state.lower(), _h(gid or "none"), state, where, body)
+
+
+'''
+s=s[:a]+new+s[b:]
+
+# ---- card: retry label
+old='''def _gate_answer_control(g, uri, row, ctx=None):'''
+new='''def _gate_answer_control(g, uri, row, ctx=None, retry=False):'''
+assert old in s; s=s.replace(old,new)
+old='''    return ('<details class="answer" data-gate-answer-for="%s"><summary>Review and answer\\u2026</summary>\''''
+new='''    return ('<details class="answer" data-gate-answer-for="%s"><summary>%s</summary>\''''
+assert old in s; s=s.replace(old,new)
+old='''                _h(g.get("gate_id")), _h(g.get("gate_id")), _h(cmd), facts,
+                commit_controls("Allow this exact command once", hidden)))'''
+new='''                _h(g.get("gate_id")), "Review and retry\\u2026" if retry else "Review and answer\\u2026",
+                _h(g.get("gate_id")), _h(cmd), facts,
+                commit_controls("Retry: allow this exact command once" if retry else "Allow this exact command once",
+                                hidden)))'''
+assert old in s; s=s.replace(old,new)
+open(p,'w').write(s)
+EOF
+sed -n '/^def gate_census/,/^def leg_claim/p' skin.py | head -60
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_017HFyJyaZcQWVhhA78BufEX (keyed ticket)
