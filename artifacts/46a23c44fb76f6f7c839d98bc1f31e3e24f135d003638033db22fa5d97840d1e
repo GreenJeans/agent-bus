@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-d3e4a6248b1c",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b",
+    "gateId": "toolu_01W6faP8fPt76YT2LbfHPUxR",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='tests/test_gate_event_leg.py'\ns=open(p).read()\ns=s.replace('''        self.cfg_path = os.path.join(self.dir, \"leg.json\")''','''        self.ledger = os.path.join(self.dir, \"answers.jsonl\")\n        self.stood_down = os.path.join(self.dir, \"stood-down.json\")\n        with open(self.stood_down, \"w\") as f:\n            json.dump({\"sessions\": []}, f)\n        cfg[\"ledger\"] = self.ledger\n        cfg[\"stood_down_home\"] = self.",
+  "escalated_at": "2026-12-17T19:01:55.068Z",
+  "due": "2026-12-17T19:01:55.068Z",
+  "fired_at": "2026-12-17T19:01:55.255Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01W6faP8fPt76YT2LbfHPUxR (tool-confirmation) on ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-d3e4a6248b1c --by <hand>. command: cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='tests/test_gate_event_leg.py'\ns=open(p).read()\ns=s.replace('''        self.cfg_path = os.path.join(self.dir, \"leg.json\")",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
