@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-7398eab8ef4b",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+    "turnId": "66546774-3447-444a-a2e1-4e7b93ae43ce",
+    "gateId": "toolu_01STwu4QKJSi79Zd1tT9Z5pL",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh && python3 - <<'EOF'\nimport re\np='traceview/config.example.json'\ns=open(p).read()\ns=s.replace(''' \"sources\": {\n  \"seats\": {''',''' \"sources\": {\n  \"stood_down\": {\n   \"enabled\": false,\n   \"path\": \"/path/to/stood-down-sessions.json\",\n   \"_note\": \"F-TV-27: the census's stood-down registry (stood-down-sessions/1), READ in place each pass, never copied. A session listed here renders its gates as history (CLOSED, basis stood-down), never WAITING",
+  "escalated_at": "2026-12-17T17:52:59.344Z",
+  "due": "2026-12-17T17:52:59.344Z",
+  "fired_at": "2026-12-17T17:52:59.550Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01STwu4QKJSi79Zd1tT9Z5pL (tool-confirmation) on ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 turn 66546774-3447-444a-a2e1-4e7b93ae43ce. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-7398eab8ef4b --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh && python3 - <<'EOF'\nimport re\np='traceview/config.example.json'\ns=open(p).read()\ns=s.replace(''' \"sources\": {\n  \"seats\": {''',''' \"sources\": ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
