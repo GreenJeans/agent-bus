@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-7b59e64704eb",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_0188Y2WXNbP4eTJiXeQYZFDD",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "d93b8fd5-ed81-45c9-9da9-159c4022c0d5"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /Users/tylermorita/ahpd-spike/work/gate-answer",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/gate-answer && wc -l answers.jsonl && head -c 1500 answers.jsonl; echo; python3 -I -c '\nimport json\nrows=[json.loads(l) for l in open(\"answers.jsonl\") if l.strip()]\nprint(set(k for r in rows for k in r))\nnn=[r for r in rows if r.get(\"resolution\")]\nprint(len(nn)); print(json.dumps(nn[0])[:800]); print(json.dumps(nn[-1])[:800])'",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/gate-answer && wc -l answers.jsonl && head -c 1500 answers.jsonl; echo; python3 -I -c '\nimport json\nrows=[json.loads(l) for l in open(\"answers.jsonl\") if l.strip()]\nprint(set(k for r in rows for k in r))\nnn=[r for r in rows if r.get(\"resolution\")]\nprint(len(nn)); print(json.dumps(nn[0])[:800]); print(json.dumps(nn[-1])[:800])'",
+  "escalated_at": "2026-12-17T21:15:45.556Z",
+  "due": "2026-12-17T21:15:48.677Z",
+  "fired_at": "2026-12-17T21:15:48.679Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 gate toolu_0188Y2WXNbP4eTJiXeQYZFDD (tool-confirmation) turn d93b8fd5-ed81-45c9-9da9-159c4022c0d5. opened 2026-12-17T21:15:45.556Z (3s ago). why uncovered: path outside workdir: /Users/tylermorita/ahpd-spike/work/gate-answer. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/gate-answer && wc -l answers.jsonl && head -c 1500 answers.jsonl; echo; python3 -I -c '\nimport json\nrows=[json.loads(l) for l in open(\"answers.jsonl\") if l.strip()]\nprint(set(k for r in rows for k in r))\nnn=[r for r in rows if r.get(\"resolution\")]\nprint(len(nn)); print(json.dumps(nn[0])[:800]); print(json.dumps(nn[-1])[:800])'\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 --gate toolu_0188Y2WXNbP4eTJiXeQYZFDD (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_0188Y2WXNbP4eTJiXeQYZFDD",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 --gate toolu_0188Y2WXNbP4eTJiXeQYZFDD"
+    }
+  ]
+}
