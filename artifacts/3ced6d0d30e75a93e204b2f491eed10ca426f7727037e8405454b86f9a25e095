@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-faf618582b82",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/f8e79539-79da-463f-847b-1af4003975f2",
+    "turnId": "a175ab16-6568-46d6-a9ec-5fae13889a04",
+    "gateId": "toolu_017jHJawX8gDXMGEWaqghD59",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work; head -c 900 seat-host-spike/seat-data/receipts/reed-keel/reed-keel-w0011.json; echo; for r in convene-records/room-20261217-r32-01; do head -c 700 $r/convene-record.json; echo; find $r -maxdepth 2 | head -30; done; ls convene-records/room-20261217-r32-01/seat-data/receipts 2>/dev/null; find convene-records -maxdepth 2 -name 'compile*' | head; find convene-records -iname '*compile*' | head -5",
+  "escalated_at": "2026-12-18T01:44:05.229Z",
+  "due": "2026-12-18T01:49:05.229Z",
+  "fired_at": "2026-12-18T01:49:05.231Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_017jHJawX8gDXMGEWaqghD59 (tool-confirmation) on ahp-session:/f8e79539-79da-463f-847b-1af4003975f2 turn a175ab16-6568-46d6-a9ec-5fae13889a04. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-faf618582b82 --by <hand>. command: cd ~/ahpd-spike/work; head -c 900 seat-host-spike/seat-data/receipts/reed-keel/reed-keel-w0011.json; echo; for r in convene-records/room-20261217-r32-01; do head -c 700 $r/convene-record.json; echo; f",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
