@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-cb1bfe7704ca",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/1a4c90be-70ea-484e-8bc6-64d2b157e2d9",
+    "turnId": "77ee221e-f177-439e-aac8-8705f3068bba",
+    "gateId": "toolu_01BdKxLrdPWDUw9iqg1UjMUb",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/fold-f1/agent-mesh; git fetch github 2>&1 | tail -3; git log --oneline github/main -5; git log --oneline main -3; git branch -r --contains 158d6fe | head -3; R=~/ahpd-spike/work/seat-host-spike/seat-data; ls $R; python3 -c \"\nimport json;d=json.load(open('$R/registry.json'));print(list(d.keys()) if isinstance(d,dict) else 0)\nfor s in d['seats']:print(s.get('id'),s.get('state'),{k:(v if k!='lastReceiptRef' else v) for k,v in s.items() if k in('lastReceiptRef','host','status')}",
+  "escalated_at": "2026-12-18T17:16:44.093Z",
+  "due": "2026-12-18T17:16:44.093Z",
+  "fired_at": "2026-12-18T17:16:44.319Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01BdKxLrdPWDUw9iqg1UjMUb (tool-confirmation) on ahp-session:/1a4c90be-70ea-484e-8bc6-64d2b157e2d9 turn 77ee221e-f177-439e-aac8-8705f3068bba. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-cb1bfe7704ca --by <hand>. command: cd ~/ahpd-spike/work/fold-f1/agent-mesh; git fetch github 2>&1 | tail -3; git log --oneline github/main -5; git log --oneline main -3; git branch -r --contains 158d6fe | head -3; R=~/ahpd-spike/work/s",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
