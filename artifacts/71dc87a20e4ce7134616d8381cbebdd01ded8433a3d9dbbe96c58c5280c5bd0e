@@ -1,0 +1,107 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_0141ocjJSRWPuX3RMfY9czKD (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T18:34:25.667Z (1s ago). why uncovered: forbidden: sed -i. exact gate text:
+python3 - <<'EOF'
+p='skin.py'
+s=open(p).read()
+
+# answered-by-panel state inside slot state (kept minimal; item 4 builds the lifecycle on it)
+old='''    cls, digest = gate_classifier(g, row)
+    kind = g.get("kind")
+    if cls is None or digest is None or not command_verified(g, digest):'''
+new='''    cls, digest = gate_classifier(g, row)
+    kind = g.get("kind")
+    if digest is not None and any(a.get("gate_id") == g.get("gate_id") and a.get("command_hash") == digest
+                                  for a in ctx.get("actions") or []):
+        return "done", "Answered from this panel \\u2014 the action record is on the gate (one answer per classified command)."
+    if cls is None or digest is None or not command_verified(g, digest):'''
+assert old in s; s=s.replace(old,new)
+
+# gate line: slot always
+old='''    # One answer per classified command: once the log holds an action against
+    # this gate's command hash, the record shows instead of a second control.
+    answered = {a.get("command_hash") for a in acted}
+    if gate_answer_offered(g, row, ctx["capable"], tier) and gate_classifier(g, row)[1] not in answered:
+        out.append(_gate_answer_control(g, uri, row))
+    out.append("</div>")'''
+new='''    # The slot is always present (a working control or a worded reason). One
+    # answer per classified command: once the log holds an action against this
+    # gate's command hash, the record shows instead of a second control.
+    out.append(gate_slot_html(g, row, uri, ctx, tier, "mirror"))
+    out.append("</div>")'''
+assert old in s; s=s.replace(old,new)
+
+# the card shows the exact command
+old='''                _h(g.get("question") or "command not on record"), _h(GATE_ANSWER_ROUTE), hidden, _h(cls)))'''
+new='''                _h(gate_command(g)), _h(GATE_ANSWER_ROUTE), hidden, _h(cls)))'''
+assert old in s; s=s.replace(old,new)
+
+# Now items: lead with the ask
+a=s.index("def _gate_items(rows, ctx):")
+b=s.index("def _now_section(doc, rows, ctx):")
+new_items='''def _ask_html(g, state):
+    """The ask, first: the exact command (else the shape attend recorded), clipped
+    on the Now line; the whole command is in the card (state A) or the session
+    block's gate line."""
+    text = gate_command(g) or g.get("question")
+    if not text:
+        return '<span class="ask" data-gate-ask>command or question not on record</span>'
+    clipped = len(text) > 140
+    return '<span class="ask" data-gate-ask>%s</span>%s' % (
+        _h(_clip(text, 140)),
+        (' <span class="kind">(clipped here; the whole command is in the %s)</span>' % (
+            "confirmation card" if state == "A" else "session block's gate line")) if clipped else "")
+
+
+def _gate_items(rows, ctx):
+    items = []
+    for r in rows:
+        if r["state"] in HISTORY_STATES:
+            continue
+        gates = [(p, g) for p in (r.get("ahp") or {}).get("sessions") or [] for g in p.get("open_gates") or []]
+        # F-TV-31 item 1: the row leads with the ask (command/question), then the
+        # session title and the age; the answerer follows (it led before F-TV-22
+        # item 3 was superseded by the controls bundle). The slot closes the row.
+        for p, g in gates:
+            state, _w = gate_slot_state(g, r, ctx, "live")
+            age = fmt_age(g.get("age_s")) if g.get("age_s") is not None else "(age not on record)"
+            items.append('<li data-now-item="gated" data-now-for="%s" data-gate-id="%s" data-age-s="%s">%s%s'
+                         '<div class="kind" data-gate-meta>%s · open %s · %s · answerer %s %s%s</div>%s</li>' % (
+                             _h(r["entity"]), _h(g.get("gate_id")),
+                             _h(g.get("age_s") if g.get("age_s") is not None else ""),
+                             sig("gated"), _ask_html(g, state), _link(r), _h(age),
+                             _h(g.get("kind") or "kind not on record"), _answerer_html(g),
+                             _h(g.get("answerer_basis") or NR), _reg_mark(r),
+                             gate_slot_html(g, r, p.get("session"), ctx, "live", "now")))
+        if not gates and r["state"] == "WAITING-GATE":
+            # No structured gate on the row: the answerer is not on record here.
+            items.append('<li data-now-item="gated" data-now-for="%s">%s%s<div class="kind">%s · %s%s%s</div>%s</li>' % (
+                _h(r["entity"]), sig("gated"),
+                '<span class="ask" data-gate-ask>%s</span>' % _h(r.get("state_detail") or "gate on record"),
+                _link(r), _answerer_html(fallback_gate(r)),
+                (" · open %s" % _h(fmt_age(r["dwell_s"]))) if r.get("dwell_s") is not None else "", _reg_mark(r),
+                gate_slot_html(None, r, r["entity"], ctx, "live", "now")))
+    return items
+
+
+'''
+s=s[:a]+new_items+s[b:]
+
+# ctx leg
+old='''    ctx["claim"] = gate_claim(rows, ctx)'''
+new='''    ctx["leg"] = doc.get("control") if isinstance(doc.get("control"), dict) else None
+    ctx["claim"] = gate_claim(rows, ctx)'''
+assert old in s; s=s.replace(old,new)
+
+# css
+old='''.acted{margin:var(--s1) 0 0;color:var(--grey-800)}'''
+new='''.acted{margin:var(--s1) 0 0;color:var(--grey-800)}
+/* F-TV-31: the gate-action slot -- always present: a control or a worded reason */
+.slot{margin:var(--s2) 0 var(--s1)}
+.slot-b .slot-words,.slot-d .slot-words,.slot-done .slot-words{color:var(--grey-700);font-size:var(--t-sm)}
+.slot-c .slot-words{color:var(--warn-800);background:var(--warn-50);border-left:3px solid var(--warn-500);padding:var(--s1) var(--s2);font-size:var(--t-sm)}
+.copyable{user-select:all;-webkit-user-select:all;font:var(--t-sm)/1.4 var(--mono);background:var(--grey-50);padding:1px var(--s1);overflow-wrap:anywhere}
+.ask{font:600 var(--t-sm)/1.4 var(--mono);overflow-wrap:anywhere;color:var(--grey-900)}'''
+assert old in s; s=s.replace(old,new,1)
+open(p,'w').write(s)
+EOF
+grep -n "slot-done\|done" skin.py | head -5; sed -i '' 's/state.lower()/state.lower()/' skin.py; cd .. && export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=. python3 -m unittest discover -s traceview/tests 2>&1 | grep -E "^(FAIL|ERROR|Ran|OK|FAILED)"
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_0141ocjJSRWPuX3RMfY9czKD (keyed ticket)
