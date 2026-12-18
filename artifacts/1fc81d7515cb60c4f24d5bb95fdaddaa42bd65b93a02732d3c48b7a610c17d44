@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-fb98d81b09fd",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Cix5GggADDGPUrxhxcCoaT",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: sed -i",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && sed -i 's/v = gc.classify_gate(tool, ti, workdir, also_write=ws\\[\"also_write\"\\])/v = gc.classify_gate(tool, ti, workdir, also_write=ws[\"also_write\"], fleet_work=self.cfg[\"work_root\"])/' gate_answer_leg.py && grep -n \"fleet_work=self\" gate_answer_leg.py; sed -n 259,300p tests/test_gate_event_leg.py; sed -n 20,141p tests/gr_fixtures.py",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && sed -i 's/v = gc.classify_gate(tool, ti, workdir, also_write=ws\\[\"also_write\"\\])/v = gc.classify_gate(tool, ti, workdir, also_write=ws[\"also_write\"], fleet_work=self.cfg[\"work_root\"])/' gate_answer_leg.py && grep -n \"fleet_work=self\" gate_answer_leg.py; sed -n 259,300p tests/test_gate_event_leg.py; sed -n 20,141p tests/gr_fixtures.py",
+  "escalated_at": "2026-12-17T20:29:29.602Z",
+  "due": "2026-12-17T20:29:31.291Z",
+  "fired_at": "2026-12-17T20:29:31.292Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01Cix5GggADDGPUrxhxcCoaT (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T20:29:29.602Z (1s ago). why uncovered: forbidden: sed -i. exact gate text:\ncd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && sed -i 's/v = gc.classify_gate(tool, ti, workdir, also_write=ws\\[\"also_write\"\\])/v = gc.classify_gate(tool, ti, workdir, also_write=ws[\"also_write\"], fleet_work=self.cfg[\"work_root\"])/' gate_answer_leg.py && grep -n \"fleet_work=self\" gate_answer_leg.py; sed -n 259,300p tests/test_gate_event_leg.py; sed -n 20,141p tests/gr_fixtures.py\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01Cix5GggADDGPUrxhxcCoaT (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
