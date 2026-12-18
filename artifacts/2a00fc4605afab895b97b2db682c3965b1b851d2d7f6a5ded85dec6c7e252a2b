@@ -1,0 +1,28 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 gate toolu_01Xf3vAxi4nnTM2Aog4khezx (tool-confirmation) turn d93b8fd5-ed81-45c9-9da9-159c4022c0d5. opened 2026-12-17T21:17:59.161Z (1s ago). why uncovered: command not in envelope: _base((e.get("source"). exact gate text:
+python3 - <<'EOF'
+p="traceview/feedskin.py"
+s=open(p).read()
+s=s.replace('''"path": _base((e.get("source") or {}).get("path")), "causal": e.get("causal")}''','''"path": _base((e.get("source") or {}).get("path")), "causal": e.get("causal"),
+                "gates": [g for g in ((e.get("payload") or {}).get("gates") or []) if isinstance(g, dict)]}''',1)
+s=s.replace('''def liveness_line(p):''','''def gate_line(g):
+    """An answered gate, from the record's own fields only."""
+    return "gate %s answered at %s \\u2192 %s (session %s, tool %s\\u2026, answer %s\\u2026)" % (
+        g.get("gate"), g.get("at") or "time not on record", g.get("resolution") or "resolution not on record",
+        g.get("session"), (g.get("tool_sha256") or "")[:12], (g.get("answer_sha256") or "")[:12])
+
+
+def liveness_line(p):''',1)
+s=s.replace('''                    h(x["seat"] or ""), h(x["label"] or "")))
+''','''                    h(x["seat"] or ""), h(x["label"] or "")) + "".join(
+                    "<div data-gate='%s' data-resolution='%s' class=mono>%s</div>" % (h(g.get("gate")), h(g.get("resolution")), h(gate_line(g)))
+                    for g in x["gates"]))
+''',1)
+s=s.replace('''-> out  ''','')
+s=s.replace('''" " + str(x["label"]) if x["label"] else "")
+                for x in r["timeline"]]''','''" " + str(x["label"]) if x["label"] else "")
+                for x in r["timeline"]]
+        out += ["    " + gate_line(g) for x in r["timeline"] for g in x["gates"]]''',1)
+open(p,"w").write(s)
+EOF
+grep -n 'for g in x\["gates"\]' traceview/feedskin.py | head; sed -n '/<li data-event/,/+4p' traceview/feedskin.py | head -8
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 --gate toolu_01Xf3vAxi4nnTM2Aog4khezx (keyed ticket)
