@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-5f916c154f92",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+    "turnId": "d93b8fd5-ed81-45c9-9da9-159c4022c0d5",
+    "gateId": "toolu_01BJ255LzrKHkLZTcwT45ZU6",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "{\n  \"function\": \"() => { const g=document.querySelector('ol[data-timeline] li[data-event] [data-gate]'); return {gate:g&&g.dataset.gate, res:g&&g.dataset.resolution, text:g&&g.textContent, insideTimelineLi:!!g, holes:document.querySelectorAll('[data-hole-event]').length} }\"\n}",
+  "escalated_at": "2026-12-17T22:30:35.272Z",
+  "due": "2026-12-17T22:30:35.272Z",
+  "fired_at": "2026-12-17T22:30:35.505Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01BJ255LzrKHkLZTcwT45ZU6 (tool-confirmation) on ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 turn d93b8fd5-ed81-45c9-9da9-159c4022c0d5. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-5f916c154f92 --by <hand>. command: {\n  \"function\": \"() => { const g=document.querySelector('ol[data-timeline] li[data-event] [data-gate]'); return {gate:g&&g.dataset.gate, res:g&&g.dataset.resolution, text:g&&g.textContent, insideTimel",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
