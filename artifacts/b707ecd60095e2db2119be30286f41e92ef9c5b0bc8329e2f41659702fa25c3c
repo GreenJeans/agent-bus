@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-7e892430b102",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/a1fcbc8b-5b9a-4435-93a1-5bbf1405ed56",
+    "turnId": "eaf03ae9-b4f7-4561-ae5f-5f24922c1c68",
+    "gateId": "toolu_01WaP96m9DV1bX2xcPt5ZBdD",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "echo $(date -u +%FT%TZ) > proof-marker.txt && cat proof-marker.txt",
+  "escalated_at": "2026-12-18T02:13:22.684Z",
+  "due": "2026-12-18T02:13:22.684Z",
+  "fired_at": "2026-12-18T02:13:23.045Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01WaP96m9DV1bX2xcPt5ZBdD (tool-confirmation) on ahp-session:/a1fcbc8b-5b9a-4435-93a1-5bbf1405ed56 turn eaf03ae9-b4f7-4561-ae5f-5f24922c1c68. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-7e892430b102 --by <hand>. command: echo $(date -u +%FT%TZ) > proof-marker.txt && cat proof-marker.txt",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
