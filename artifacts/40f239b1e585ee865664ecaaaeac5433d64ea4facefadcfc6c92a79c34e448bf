@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-61fde46e5558",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_015tAryW4afP6q7eNV6Aw5CM",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8f364ee0-2a82-48de-ae4f-7570309ac2c0"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /lane.mjs",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 -I - <<'E'\np='pilot/reconcile.mjs'\ns=open(p).read()\ns=s.replace(\"import { deriveLane } from './lane.mjs';\",\"import { deriveLane } from './lane.mjs';\\nimport { canonical } from '../derive.mjs';\")\nold=\"  for (const e of feedEvents) if (!nativeIds.has(e.event_id)) note(\"\nnew=\"\"\"  for (const e of feedEvents) {\n    const n = nativeIds.get(e.event_id);\n    if (n && (canonical(n.payload) !== canonical(e.payload) || n.at !== e.at || n.kind !== e.kind || n.causal !== e.causal)) note('R2-wire-content-differs-from-native', { event_id: e.event_id, kind: e.kind, wakeId: e.payload?.wakeId });\n  }\n  for (const e of feedEvents) if (!nativeIds.has(e.event_id)) note(\"\"\"\nassert old in s\ns=s.replace(old,new,1)\ns=s.replace(\"//  R2 every wire event re-derives from the CURRENT native files with the same event_id (no orphan,\\n//     no mutated fact; event_id is content-addressed, so a changed source fact = a new id)\",\"//  R2 every wire event re-derives from the CURRENT native files with the same event_id AND the same\\n//     content (payload/at/kind/causal) \u2014 no orphan, no mutated fact, no stored-vs-id mismatch\")\nopen(p,'w').write(s)\nt=open('pilot/pilot.test.mjs').read().replace(\"x.rule === 'R2-wire-not-rederivable'\",\"x.rule === 'R2-wire-content-differs-from-native'\")\nopen('pilot/pilot.test.mjs','w').write(t)\nE\nexport PATH=/opt/homebrew/bin:$PATH && node --test pilot/pilot.test.mjs 2>&1 | grep -E \"^\u2139 (pass|fail)\"; node --test test/event-feed.test.mjs receiver/receiver.test.mjs 2>&1 | grep -E \"^\u2139 (pass|fail)\"",
+  "gate_text_truncated": false,
+  "command_shape": "python3 -I - <<'E'\np='pilot/reconcile.mjs'\ns=open(p).read()\ns=s.replace(\"import { deriveLane } from './lane.mjs';\",\"import { deriveLane } from './lane.mjs';\\nimport { canonical } from '../derive.mjs';\")\nold=\"  for (const e of feedEvents) if (!nativeIds.has(e.event_id)) note(\"\nnew=\"\"\"  for (const e of feedEvents) {\n    const n = nativeIds.get(e.event_id);\n    if (n && (canonical(n.payload) !== canonical(e.payload) || n.at !== e.at || n.kind !== e.kind || n.causal !== e.causal)) note('R2-wire-content-differs-from-native', { event_id: e.event_id, kind: e.kind, wakeId: e.payload?.wakeId });\n  }\n  for (const e of feedEvents) if (!nativeIds.has(e.event_id)) note(\"\"\"\nassert old in s\ns=s.replace(old,new,1)\ns=s.replace(\"//  R2 every wire event re-derives from the CURRENT native files with the same event_id (no orphan,\\n//     no mutated fact; event_id is content-addressed, so a changed source fact = a new id)\",\"//  R2 every wire event re-derives from the CURRENT native files with the same event_id AND the same\\n//     content (payload/at/kind/causal) \u2014 no orphan, no mutated fact, no stored-vs-id mismatch\")\nopen(p,'w').write(s)\nt=open('pilot/pilot.test.mjs').read().replace(\"x.rule === 'R2-wire-not-rederivable'\",\"x.rule === 'R2-wire-content-differs-from-native'\")\nopen('pilot/pilot.test.mjs','w').write(t)\nE\nexport PATH=/opt/homebrew/bin:$PATH && node --test pilot/pilot.test.mjs 2>&1 | grep -E \"^\u2139 (pass|fail)\"; node --test test/event-feed.test.mjs receiver/receiver.test.mjs 2>&1 | grep -E \"^\u2139 (pass|fail)\"",
+  "escalated_at": "2026-12-17T18:03:03.159Z",
+  "due": "2026-12-17T18:03:06.272Z",
+  "fired_at": "2026-12-17T18:03:06.961Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af gate toolu_015tAryW4afP6q7eNV6Aw5CM (tool-confirmation) turn 8f364ee0-2a82-48de-ae4f-7570309ac2c0. opened 2026-12-17T18:03:03.159Z (3s ago). why uncovered: path outside workdir: /lane.mjs. exact gate text:\npython3 -I - <<'E'\np='pilot/reconcile.mjs'\ns=open(p).read()\ns=s.replace(\"import { deriveLane } from './lane.mjs';\",\"import { deriveLane } from './lane.mjs';\\nimport { canonical } from '../derive.mjs';\")\nold=\"  for (const e of feedEvents) if (!nativeIds.has(e.event_id)) note(\"\nnew=\"\"\"  for (const e of feedEvents) {\n    const n = nativeIds.get(e.event_id);\n    if (n && (canonical(n.payload) !== canonical(e.payload) || n.at !== e.at || n.kind !== e.kind || n.causal !== e.causal)) note('R2-wire-content-differs-from-native', { event_id: e.event_id, kind: e.kind, wakeId: e.payload?.wakeId });\n  }\n  for (const e of feedEvents) if (!nativeIds.has(e.event_id)) note(\"\"\"\nassert old in s\ns=s.replace(old,new,1)\ns=s.replace(\"//  R2 every wire event re-derives from the CURRENT native files with the same event_id (no orphan,\\n//     no mutated fact; event_id is content-addressed, so a changed source fact = a new id)\",\"//  R2 every wire event re-derives from the CURRENT native files with the same event_id AND the same\\n//     content (payload/at/kind/causal) \u2014 no orphan, no mutated fact, no stored-vs-id mismatch\")\nopen(p,'w').write(s)\nt=open('pilot/pilot.test.mjs').read().replace(\"x.rule === 'R2-wire-not-rederivable'\",\"x.rule === 'R2-wire-content-differs-from-native'\")\nopen('pilot/pilot.test.mjs','w').write(t)\nE\nexport PATH=/opt/homebrew/bin:$PATH && node --test pilot/pilot.test.mjs 2>&1 | grep -E \"^\u2139 (pass|fail)\"; node --test test/event-feed.test.mjs receiver/receiver.test.mjs 2>&1 | grep -E \"^\u2139 (pass|fail)\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af --gate toolu_015tAryW4afP6q7eNV6Aw5CM (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}

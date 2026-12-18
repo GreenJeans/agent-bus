@@ -1,0 +1,20 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af gate toolu_015tAryW4afP6q7eNV6Aw5CM (tool-confirmation) turn 8f364ee0-2a82-48de-ae4f-7570309ac2c0. opened 2026-12-17T18:03:03.159Z (3s ago). why uncovered: path outside workdir: /lane.mjs. exact gate text:
+python3 -I - <<'E'
+p='pilot/reconcile.mjs'
+s=open(p).read()
+s=s.replace("import { deriveLane } from './lane.mjs';","import { deriveLane } from './lane.mjs';\nimport { canonical } from '../derive.mjs';")
+old="  for (const e of feedEvents) if (!nativeIds.has(e.event_id)) note("
+new="""  for (const e of feedEvents) {
+    const n = nativeIds.get(e.event_id);
+    if (n && (canonical(n.payload) !== canonical(e.payload) || n.at !== e.at || n.kind !== e.kind || n.causal !== e.causal)) note('R2-wire-content-differs-from-native', { event_id: e.event_id, kind: e.kind, wakeId: e.payload?.wakeId });
+  }
+  for (const e of feedEvents) if (!nativeIds.has(e.event_id)) note("""
+assert old in s
+s=s.replace(old,new,1)
+s=s.replace("//  R2 every wire event re-derives from the CURRENT native files with the same event_id (no orphan,\n//     no mutated fact; event_id is content-addressed, so a changed source fact = a new id)","//  R2 every wire event re-derives from the CURRENT native files with the same event_id AND the same\n//     content (payload/at/kind/causal) — no orphan, no mutated fact, no stored-vs-id mismatch")
+open(p,'w').write(s)
+t=open('pilot/pilot.test.mjs').read().replace("x.rule === 'R2-wire-not-rederivable'","x.rule === 'R2-wire-content-differs-from-native'")
+open('pilot/pilot.test.mjs','w').write(t)
+E
+export PATH=/opt/homebrew/bin:$PATH && node --test pilot/pilot.test.mjs 2>&1 | grep -E "^ℹ (pass|fail)"; node --test test/event-feed.test.mjs receiver/receiver.test.mjs 2>&1 | grep -E "^ℹ (pass|fail)"
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af --gate toolu_015tAryW4afP6q7eNV6Aw5CM (keyed ticket)
