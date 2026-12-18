@@ -1,0 +1,54 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gx-1a14d9687e4d",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+    "turnId": "a59126fa-5a38-4c86-90b1-7b65aad58378",
+    "gateId": "toolu_01LqhPZTqaqEH2M5hfqopTXr",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "{\n  \"description\": \"full suite re-run\",\n  \"timeout_ms\": 900000,\n  \"command\": \"until grep -q \\\"^\u2139 fail\\\" /tmp/cu-full2.log 2>/dev/null; do sleep 3; done; grep \\\"^\u2139 \\\\(tests\\\\|pass\\\\|fail\\\\|skipped\\\\)\\\" /tmp/cu-full2.log; grep \\\"^\u2716\\\" /tmp/cu-full2.log | head\"\n}",
+  "escalated_at": "2026-12-17T22:02:17.181Z",
+  "due": "2026-12-17T22:32:17.181Z",
+  "fired_at": "2026-12-17T22:32:17.183Z",
+  "age_s": 1800,
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_01LqhPZTqaqEH2M5hfqopTXr (tool-confirmation) on ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 turn a59126fa-5a38-4c86-90b1-7b65aad58378. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-1a14d9687e4d --by <hand>. command: {\n  \"description\": \"full suite re-run\",\n  \"timeout_ms\": 900000,\n  \"command\": \"until grep -q \\\"^\u2139 fail\\\" /tmp/cu-full2.log 2>/dev/null; do sleep 3; done; grep \\\"^\u2139 \\\\(tests\\\\|pass\\\\|fail\\\\|skipped\\\\)\\\"",
+  "ack": null,
+  "surface": "MAIN CHAT",
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-1a14d9687e4d --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7"
+    }
+  ]
+}
