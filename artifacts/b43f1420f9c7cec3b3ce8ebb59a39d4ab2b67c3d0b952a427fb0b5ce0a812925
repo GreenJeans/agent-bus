@@ -1,0 +1,58 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_01Cp7dpgTiGAhetfCk6kEC79 (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T17:19:15.427Z (2s ago). why uncovered: forbidden: sed -i. exact gate text:
+export PATH=/opt/homebrew/bin:$PATH && cat > test_tv31_controls.py <<'EOF'
+"""F-TV-31: the controls bundle (computed claims, gate-action slot, confirmation
+card, feedback lifecycle, reload fix). Built under BRIEF.md's ratified order;
+ruling #417 widens tier B to tool-confirmation gates."""
+
+import re
+import unittest
+
+import tv15_docs as D
+from traceview import cli, skin
+
+
+def header(page):
+    m = re.search(r'<p class="meta" data-claim-header>(.*?)</p>', page, re.S)
+    return m.group(1) if m else None
+
+
+class ComputedClaims(unittest.TestCase):
+    """Item 2: the header/panel claim is computed at render, never boilerplate."""
+
+    def test_C1_no_answerable_gate_says_the_interim_truth(self):
+        page = cli.render_html(D.contract_doc(capable=False))
+        self.assertIn("read-only — gates cannot be answered from this page (F-TV-31)", header(page))
+        self.assertNotIn("except the gate answer", page)
+
+    def test_C2_capable_but_zero_in_class_is_still_the_interim_truth(self):
+        doc = D.contract_doc(capable=True)
+        D.classify(doc, D.IN_CLASS_ROW, None)
+        self.assertIn("gates cannot be answered from this page", header(cli.render_html(doc)))
+
+    def test_C3_answerable_count_is_computed_from_the_rows_that_render_a_control(self):
+        doc = D.contract_doc(capable=True)
+        page = cli.render_html(doc)
+        claim = skin.gate_claim(doc["entities"], {"capable": True})
+        n_controls = len(re.findall(r'data-gate-answer-for=', page))
+        self.assertGreater(claim["answerable"], 0)
+        self.assertLess(claim["answerable"], claim["total"])
+        self.assertIn("%d of %d open gate" % (claim["answerable"], claim["total"]), header(page))
+        # one derivation: every counted gate renders its control (+ the mirror of none: live tier only)
+        self.assertEqual(n_controls, claim["answerable"])
+
+    def test_C4_panel_actions_line_carries_the_same_count(self):
+        doc = D.contract_doc(capable=True)
+        claim = skin.gate_claim(doc["entities"], {"capable": True})
+        m = re.search(r'data-section="actions".*?return leg: ([^<]*)\.</p>', cli.render_html(doc), re.S)
+        self.assertIn("%d of %d open gate" % (claim["answerable"], claim["total"]), m.group(1))
+        doc = D.contract_doc(capable=False)
+        self.assertIn("not live", re.search(r'data-section="actions".*?return leg: ([^<]*)\.</p>',
+                                            cli.render_html(doc), re.S).group(1))
+
+
+if __name__ == "__main__":
+    unittest.main()
+EOF
+sed -i 's/self.assertIn("not live — no answer control renders", sec)/self.assertIn("not live \\u2014 no answer control renders", sec)/' test_tv15_render.py
+cd ../.. && PYTHONPATH=. python3 -m unittest discover -s traceview/tests 2>&1 | grep -v Warning | tail -25
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01Cp7dpgTiGAhetfCk6kEC79 (keyed ticket)
