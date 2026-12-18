@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-c729f357bf1f",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+    "turnId": "cbd38a1d-442c-4fb5-a3b8-835fd141af03",
+    "gateId": "toolu_01481kbNer3ejcMNb1p3GnZe",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; A=/Users/tylermorita/ahpd-spike/work/q4e-bump; M=$A/agent-mesh/mcp-servers/agent-mesh; S=$A/acceptance; rm -rf $S; mkdir -p $S/state $S/data; cp -R $M/seats/keel $S/keel-def; python3 - <<EOF\nimport json\np='$S/keel-def/seat.json'; d=json.load(open(p)); d['lane']['host']='ws://127.0.0.1:9192'; json.dump(d,open(p,'w'),indent=2)\nEOF\ncd $S && export AHP_DEVTUNNEL_HOME=$S/state SEAT_HOST_AHPD_AGENTS=/Users/tylermorita/ahpd-spike/g0/xdg/ahpd/agents; node $M/dist/sea",
+  "escalated_at": "2026-12-17T20:17:18.294Z",
+  "due": "2026-12-17T20:22:18.294Z",
+  "fired_at": "2026-12-17T20:22:18.296Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01481kbNer3ejcMNb1p3GnZe (tool-confirmation) on ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 turn cbd38a1d-442c-4fb5-a3b8-835fd141af03. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-c729f357bf1f --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH; A=/Users/tylermorita/ahpd-spike/work/q4e-bump; M=$A/agent-mesh/mcp-servers/agent-mesh; S=$A/acceptance; rm -rf $S; mkdir -p $S/state $S/data; cp -R $M/seats/keel $",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
