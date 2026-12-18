@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-f7c940708b14",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01NUvoQ8NcyFfLDrFG2VW5rD",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "21ee2449-7660-41b1-8df6-c564f818b0c7"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: def",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh/traceview/tests && python3 - <<'EOF'\np='test_tv27_dwell_labels.py'\ns=open(p).read()\na=s.index('    def test_membership_is_the_session_field')\nb=s.index('    def test_nothing_is_copied')\nnew='''    def test_read_semantics_match_the_census_loader(self):\n        # blocked-census.py load_stood_down: envelope or bare list, no kind check, membership by\n        # session suffix, malformed entries skipped, unreadable = no parks (the claim stands).\n        ents = registry(ORIGINALS)[\"sessions\"]\n        for doc in ({\"sessions\": ents}, ents, {\"kind\": \"anything/9\", \"sessions\": ents}):\n            self.write_reg(None, doc=doc)\n            self.assertEqual(self.row(self.snap(), ORIGINALS[0])[\"state\"], \"CLOSED\")\n        self.write_reg(None, doc=[ents[0], \"junk\", {\"build\": \"no session\"}, 7])\n        doc = self.snap()\n        self.assertEqual((self.row(doc, ORIGINALS[0])[\"state\"], self.row(doc, ORIGINALS[1])[\"state\"]),\n                         (\"CLOSED\", \"WAITING-GATE\"))\n        # suffix membership: the bare uuid (or any prefix form) names the same session\n        self.write_reg([ORIGINALS[0].rsplit(\"/\", 1)[-1], \"ahp:/\" + ORIGINALS[1].rsplit(\"/\", 1)[-1]])\n        doc = self.snap()\n        self.assertEqual((self.row(doc, ORIGINALS[0])[\"state\"], self.row(doc, ORIGINALS[1])[\"state\"],\n                          self.row(doc, ORIGINALS[2])[\"state\"]), (\"CLOSED\", \"CLOSED\", \"WAITING-GATE\"))\n        # a different session's entry changes nothing\n        self.write_reg([\"ahp-session:/zzzz\"])\n        self.assertEqual(self.row(self.snap(), ORIGINALS[0])[\"state\"], \"WAITING-GATE\")\n\n    def test_entry_without_source_inherits_written_by_and_stood_down_at(self):\n        ents = registry(ORIGINALS[:1])[\"sessions\"]\n        entry = collectors.load_stood_down(\n            {\"path\": self.write_reg(None, doc={\"written_by\": \"milton\", \"sessions\": ents}) or self.reg}, self.d,\n            collectors.Report(\"stood_down\", True))[0]\n        self.assertEqual(entry[ORIGINALS[0].rsplit(\"/\", 1)[-1]][\"source\"], \"milton, stood down 2026-12-16T22:05:00-08:00\")\n\n'''\ns=s[:a]+new+s[b:]\nopen(p,'w').write(s)\nEOF\ncd ../.. && export PATH=/opt/homebrew/bin:$PATH && python3 -m unittest discover -s traceview/tests 2>&1 | tail -12",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh/traceview/tests && python3 - <<'EOF'\np='test_tv27_dwell_labels.py'\ns=open(p).read()\na=s.index('    def test_membership_is_the_session_field')\nb=s.index('    def test_nothing_is_copied')\nnew='''    def test_read_semantics_match_the_census_loader(self):\n        # blocked-census.py load_stood_down: envelope or bare list, no kind check, membership by\n        # session suffix, malformed entries skipped, unreadable = no parks (the claim stands).\n        ents = registry(ORIGINALS)[\"sessions\"]\n        for doc in ({\"sessions\": ents}, ents, {\"kind\": \"anything/9\", \"sessions\": ents}):\n            self.write_reg(None, doc=doc)\n            self.assertEqual(self.row(self.snap(), ORIGINALS[0])[\"state\"], \"CLOSED\")\n        self.write_reg(None, doc=[ents[0], \"junk\", {\"build\": \"no session\"}, 7])\n        doc = self.snap()\n        self.assertEqual((self.row(doc, ORIGINALS[0])[\"state\"], self.row(doc, ORIGINALS[1])[\"state\"]),\n                         (\"CLOSED\", \"WAITING-GATE\"))\n        # suffix membership: the bare uuid (or any prefix form) names the same session\n        self.write_reg([ORIGINALS[0].rsplit(\"/\", 1)[-1], \"ahp:/\" + ORIGINALS[1].rsplit(\"/\", 1)[-1]])\n        doc = self.snap()\n        self.assertEqual((self.row(doc, ORIGINALS[0])[\"state\"], self.row(doc, ORIGINALS[1])[\"state\"],\n                          self.row(doc, ORIGINALS[2])[\"state\"]), (\"CLOSED\", \"CLOSED\", \"WAITING-GATE\"))\n        # a different session's entry changes nothing\n        self.write_reg([\"ahp-session:/zzzz\"])\n        self.assertEqual(self.row(self.snap(), ORIGINALS[0])[\"state\"], \"WAITING-GATE\")\n\n    def test_entry_without_source_inherits_written_by_and_stood_down_at(self):\n        ents = registry(ORIGINALS[:1])[\"sessions\"]\n        entry = collectors.load_stood_down(\n            {\"path\": self.write_reg(None, doc={\"written_by\": \"milton\", \"sessions\": ents}) or self.reg}, self.d,\n            collectors.Report(\"stood_down\", True))[0]\n        self.assertEqual(entry[ORIGINALS[0].rsplit(\"/\", 1)[-1]][\"source\"], \"milton, stood down 2026-12-16T22:05:00-08:00\")\n\n'''\ns=s[:a]+new+s[b:]\nopen(p,'w').write(s)\nEOF\ncd ../.. && export PATH=/opt/homebrew/bin:$PATH && python3 -m unittest discover -s traceview/tests 2>&1 | tail -12",
+  "escalated_at": "2026-12-17T19:48:04.541Z",
+  "due": "2026-12-17T19:48:06.545Z",
+  "fired_at": "2026-12-17T19:48:06.546Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 gate toolu_01NUvoQ8NcyFfLDrFG2VW5rD (tool-confirmation) turn 21ee2449-7660-41b1-8df6-c564f818b0c7. opened 2026-12-17T19:48:04.541Z (2s ago). why uncovered: command not in envelope: def. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh/traceview/tests && python3 - <<'EOF'\np='test_tv27_dwell_labels.py'\ns=open(p).read()\na=s.index('    def test_membership_is_the_session_field')\nb=s.index('    def test_nothing_is_copied')\nnew='''    def test_read_semantics_match_the_census_loader(self):\n        # blocked-census.py load_stood_down: envelope or bare list, no kind check, membership by\n        # session suffix, malformed entries skipped, unreadable = no parks (the claim stands).\n        ents = registry(ORIGINALS)[\"sessions\"]\n        for doc in ({\"sessions\": ents}, ents, {\"kind\": \"anything/9\", \"sessions\": ents}):\n            self.write_reg(None, doc=doc)\n            self.assertEqual(self.row(self.snap(), ORIGINALS[0])[\"state\"], \"CLOSED\")\n        self.write_reg(None, doc=[ents[0], \"junk\", {\"build\": \"no session\"}, 7])\n        doc = self.snap()\n        self.assertEqual((self.row(doc, ORIGINALS[0])[\"state\"], self.row(doc, ORIGINALS[1])[\"state\"]),\n                         (\"CLOSED\", \"WAITING-GATE\"))\n        # suffix membership: the bare uuid (or any prefix form) names the same session\n        self.write_reg([ORIGINALS[0].rsplit(\"/\", 1)[-1], \"ahp:/\" + ORIGINALS[1].rsplit(\"/\", 1)[-1]])\n        doc = self.snap()\n        self.assertEqual((self.row(doc, ORIGINALS[0])[\"state\"], self.row(doc, ORIGINALS[1])[\"state\"],\n                          self.row(doc, ORIGINALS[2])[\"state\"]), (\"CLOSED\", \"CLOSED\", \"WAITING-GATE\"))\n        # a different session's entry changes nothing\n        self.write_reg([\"ahp-session:/zzzz\"])\n        self.assertEqual(self.row(self.snap(), ORIGINALS[0])[\"state\"], \"WAITING-GATE\")\n\n    def test_entry_without_source_inherits_written_by_and_stood_down_at(self):\n        ents = registry(ORIGINALS[:1])[\"sessions\"]\n        entry = collectors.load_stood_down(\n            {\"path\": self.write_reg(None, doc={\"written_by\": \"milton\", \"sessions\": ents}) or self.reg}, self.d,\n            collectors.Report(\"stood_down\", True))[0]\n        self.assertEqual(entry[ORIGINALS[0].rsplit(\"/\", 1)[-1]][\"source\"], \"milton, stood down 2026-12-16T22:05:00-08:00\")\n\n'''\ns=s[:a]+new+s[b:]\nopen(p,'w').write(s)\nEOF\ncd ../.. && export PATH=/opt/homebrew/bin:$PATH && python3 -m unittest discover -s traceview/tests 2>&1 | tail -12\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 --gate toolu_01NUvoQ8NcyFfLDrFG2VW5rD (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01NUvoQ8NcyFfLDrFG2VW5rD",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 --gate toolu_01NUvoQ8NcyFfLDrFG2VW5rD"
+    }
+  ]
+}
