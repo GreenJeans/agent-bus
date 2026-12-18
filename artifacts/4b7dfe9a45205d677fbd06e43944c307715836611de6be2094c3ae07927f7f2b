@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-53b419c1f38e",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01WLe6TSF4ERJi4MpYvaRArj",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "redirect outside workdir: ../scratch/floors-repo-server3.log",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH && npm --prefix mcp-servers/agent-mesh test > ../scratch/floors-repo-server3.log 2>&1; echo \"rc=$?\" >> ../scratch/floors-repo-server3.log; grep -E \"^rc=|^\u2139 (tests|pass|fail|skipped)|^\u2716\" ../scratch/floors-repo-server3.log",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && npm --prefix mcp-servers/agent-mesh test > ../scratch/floors-repo-server3.log 2>&1; echo \"rc=$?\" >> ../scratch/floors-repo-server3.log; grep -E \"^rc=|^\u2139 (tests|pass|fail|skipped)|^\u2716\" ../scratch/floors-repo-server3.log",
+  "escalated_at": "2026-12-17T18:03:53.179Z",
+  "due": "2026-12-17T18:03:59.415Z",
+  "fired_at": "2026-12-17T18:03:59.416Z",
+  "age_s": 6,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b gate toolu_01WLe6TSF4ERJi4MpYvaRArj (tool-confirmation) turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. opened 2026-12-17T18:03:53.179Z (6s ago). why uncovered: redirect outside workdir: ../scratch/floors-repo-server3.log. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH && npm --prefix mcp-servers/agent-mesh test > ../scratch/floors-repo-server3.log 2>&1; echo \"rc=$?\" >> ../scratch/floors-repo-server3.log; grep -E \"^rc=|^\u2139 (tests|pass|fail|skipped)|^\u2716\" ../scratch/floors-repo-server3.log\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01WLe6TSF4ERJi4MpYvaRArj (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
