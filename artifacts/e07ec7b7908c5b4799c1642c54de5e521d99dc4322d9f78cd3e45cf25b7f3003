@@ -1,0 +1,36 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_01EDDE6ZbwpKVXNJk78DnB9K (tool-confirmation) on ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 turn cdae2e90-e3e6-4a13-9ab9-2017e36544d2. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-2fa3ba38e65d --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/tv27-fix && python3 - <<'EOF'\np='DONE-FTV27.md'\ns=open(p).read()\nhead,rest=s.split('\\n',1)\nblk='''\n\n## SUPERSEDES the earlier DONE (which described the 38b70ed pu",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gx-2fa3ba38e65d",
+  "effect": "card",
+  "exception_type": "gate",
+  "escalated_at": "2026-12-17T20:43:35.121Z",
+  "due": "2026-12-17T21:13:35.121Z",
+  "fired_at": "2026-12-17T21:13:35.122Z",
+  "ack": null,
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+    "turnId": "cdae2e90-e3e6-4a13-9ab9-2017e36544d2",
+    "gateId": "toolu_01EDDE6ZbwpKVXNJk78DnB9K",
+    "kind": "tool-confirmation"
+  },
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-2fa3ba38e65d --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96"
+    }
+  ]
+}
