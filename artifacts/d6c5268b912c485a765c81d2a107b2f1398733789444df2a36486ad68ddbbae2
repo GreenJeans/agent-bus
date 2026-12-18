@@ -1,0 +1,38 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/d99df175-c283-44b7-93f5-ac1f8c6e7e6e gate toolu_01LP3K69Xxp5EjGgHwHjRsq9 (tool-confirmation) turn 8c962c74-6ac3-49c1-a7f4-9714c0369934. opened 2026-12-18T05:30:46.144Z (2s ago). why uncovered: heredoc body fails body vetting (subprocess/network/spawn token). exact gate text:
+cd ~/ahpd-spike/work/grok-adapter && cat > tools/trust-merge.mjs <<'EOF'
+// Merge-only add of the proof folder to root workspaceTrust (read-modify-write, codex-proof recipe).
+import { readFileSync, appendFileSync } from 'node:fs';
+import { randomUUID, createHash } from 'node:crypto';
+const URI = 'file:///Users/tylermorita/ahpd-spike/work/grok-adapter/proof';
+const LOG = '/Users/tylermorita/ahpd-spike/work/grok-adapter/tools/trust-merge.log';
+const log = (s) => { const l = `[${new Date().toISOString()}] ${s}`; console.log(l); appendFileSync(LOG, l + '\n'); };
+const sha = (s) => createHash('sha256').update(s).digest('hex');
+const token = readFileSync('/Users/tylermorita/ahpd-spike/token.txt', 'utf8').trim();
+const connect = async () => {
+  const ws = new WebSocket(`ws://127.0.0.1:9191/?tkn=${encodeURIComponent(token)}`);
+  let id = 1; const pending = new Map();
+  ws.addEventListener('message', (ev) => { const m = JSON.parse(ev.data); if (m.id !== undefined && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } });
+  await new Promise((r, j) => { ws.addEventListener('open', r); ws.addEventListener('error', j); });
+  const req = (method, params) => new Promise((r) => { const i = id++; pending.set(i, r); ws.send(JSON.stringify({ jsonrpc: '2.0', id: i, method, params })); });
+  const init = await req('initialize', { channel: 'ahp-root://', clientId: `grok-trust-${randomUUID()}`, protocolVersions: ['1.1.0', '1.0.0'], clientInfo: { name: 'grok-trust', version: '0.1.0', title: 'D-0244' }, initialSubscriptions: [] });
+  if (init.error) throw new Error(JSON.stringify(init.error));
+  const root = async () => { const r = await req('subscribe', { channel: 'ahp-root://' }); const st = r.result.snapshot.state; return st.config?.values ?? st.config ?? {}; };
+  return { ws, root };
+};
+const keyH = (v) => Object.fromEntries(Object.keys(v).sort().map((k) => [k, sha(JSON.stringify(v[k]) ?? 'u')]));
+const c = await connect();
+const before = await c.root();
+const wt = before.workspaceTrust ?? null;
+log(`workspaceTrust before=${JSON.stringify(wt)}`);
+const uris = Array.isArray(wt?.trustedUris) ? wt.trustedUris : [];
+const merged = { ...(wt ?? {}), enabled: wt?.enabled ?? true, trustedUris: uris.includes(URI) ? uris : [...uris, URI] };
+if (uris.includes(URI)) { log('already trusted; no write'); process.exit(0); }
+c.ws.send(JSON.stringify({ jsonrpc: '2.0', method: 'dispatchAction', params: { channel: 'ahp-root://', clientSeq: 0, action: { type: 'root/configChanged', config: { workspaceTrust: merged } } } }));
+await new Promise((r) => setTimeout(r, 2000)); c.ws.close();
+const c2 = await connect(); const after = await c2.root(); c2.ws.close();
+const hb = keyH(before), ha = keyH(after);
+const changed = [...new Set([...Object.keys(hb), ...Object.keys(ha)])].filter((k) => hb[k] !== ha[k]);
+log(`after=${JSON.stringify(after.workspaceTrust)} changedKeys=${JSON.stringify(changed)} priorUrisPreserved=${uris.every((u) => after.workspaceTrust?.trustedUris?.includes(u))}`);
+EOF
+export PATH=/opt/homebrew/bin:$PATH; node tools/trust-merge.mjs
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/d99df175-c283-44b7-93f5-ac1f8c6e7e6e --gate toolu_01LP3K69Xxp5EjGgHwHjRsq9 (keyed ticket)
