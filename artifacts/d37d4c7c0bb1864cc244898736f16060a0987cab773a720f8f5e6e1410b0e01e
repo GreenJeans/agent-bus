@@ -1,0 +1,12 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/7b1d92cd-7ccd-4cfa-8420-8dd192f9bd2f gate toolu_01DMdshZgW1N9SaSWVoTsDBu (tool-confirmation) turn 65d66e07-2d75-4885-ba8c-697b8d85dec0. opened 2026-12-18T13:41:44.397Z (1s ago). why uncovered: for-loop expansion refused: forbidden: curl. exact gate text:
+B=http://127.0.0.1:9193; S=http://127.0.0.1:31546
+for p in /fleet/v1/rooms /fleet/v1/config /fleet/v1/session-labels /fleet/v1/rooms/nonexistent/panel /fleet/v1/rooms/ /fleet/v1/ /health /; do printf "GET %s -> " $p; curl -s -o /dev/null -m 10 -w '%{http_code} %{size_download}B\n' $B$p; done
+R=$(curl -s -m 10 $B/fleet/v1/rooms | /usr/bin/python3 -I -c 'import sys,json;r=json.load(sys.stdin)["rooms"];print(len(r), r[0]["id"] if r else "")'); echo "rooms: $R"
+ID=${R#* }; [ -n "$ID" ] && curl -s -o /dev/null -m 10 -w "GET panel(real id) -> %{http_code}\n" $B/fleet/v1/rooms/$ID/panel
+for m in POST PUT DELETE; do printf "$m rooms -> "; curl -s -m 10 -X $m -o /dev/null -w '%{http_code}\n' $B/fleet/v1/rooms; done
+echo --- shim; printf "shim fleet no tkn -> "; curl -s -m 10 -o /dev/null -w '%{http_code}\n' $S/fleet/v1/rooms
+printf "shim fleet bad tkn -> "; curl -s -m 10 -o /dev/null -w '%{http_code}\n' "$S/fleet/v1/rooms?tkn=bad"
+printf "shim root no tkn -> "; curl -s -m 10 -o /dev/null -w '%{http_code}\n' $S/
+printf "shim ::1 no tkn -> "; curl -s -g -m 10 -o /dev/null -w '%{http_code}\n' "http://[::1]:31546/fleet/v1/rooms"
+tail -n 5 ~/ahpd-spike/work/fleet-data/fleet-data.log | cut -c1-200
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7b1d92cd-7ccd-4cfa-8420-8dd192f9bd2f --gate toolu_01DMdshZgW1N9SaSWVoTsDBu (keyed ticket)
