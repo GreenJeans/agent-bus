@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-3f6431deb386",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/12215013-002c-4e69-8ec5-18d571ee7a8b",
+    "turnId": "4a6d1654-6812-4c08-8313-332600511259",
+    "gateId": "toolu_01FrNoLZsJ3KoRFkAQWZFL2A",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/lifecycle-close-stage/harvester-branch; python3 - <<'E'\np=\"close_stage.py\"; s=open(p).read()\ns=s.replace('''def harvest_decisions(item, texts):\n    cs = _cands(_lines(item[\"artifact\"]), DEC_RE)\n    for c in cs: c[\"src\"] = \"DONE\"''','''HEAD_DEC = re.compile(r\"^#{1,4}\\\\s*.*(verdict|decision|ruling|recommend|conclusion|outcome)\", re.I)\n\n\ndef _under_headings(lines, head_rx, cap=6):\n    out, on, k = [], False, 0\n    for i, s in lines:\n        if s.startswith(\"#\"): on = bool(head_",
+  "escalated_at": "2026-12-18T22:05:59.425Z",
+  "due": "2026-12-18T22:10:59.425Z",
+  "fired_at": "2026-12-18T22:10:59.427Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01FrNoLZsJ3KoRFkAQWZFL2A (tool-confirmation) on ahp-session:/12215013-002c-4e69-8ec5-18d571ee7a8b turn 4a6d1654-6812-4c08-8313-332600511259. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-3f6431deb386 --by <hand>. command: cd ~/ahpd-spike/work/lifecycle-close-stage/harvester-branch; python3 - <<'E'\np=\"close_stage.py\"; s=open(p).read()\ns=s.replace('''def harvest_decisions(item, texts):\n    cs = _cands(_lines(item[\"artifa",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
