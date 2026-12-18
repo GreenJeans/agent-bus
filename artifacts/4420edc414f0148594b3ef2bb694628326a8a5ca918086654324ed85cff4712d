@@ -1,0 +1,9 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 gate toolu_01SHSSK1K82WuNVyzvcd2QVk (tool-confirmation) turn 98d42f8f-23fb-4a91-bd0d-daa2a595d981. opened 2026-12-17T18:47:56.235Z (2s ago). why uncovered: path outside workdir: //127.0.0.1. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh/mcp-servers/agent-mesh; python3 - <<'EOF'
+p='tests/seat-close-attested.test.mjs'
+s=open(p).read()
+s=s.replace("'--attest-by', 'coordinator', '--url', 'ws://127.0.0.1:9']","'--attest-by', 'coordinator', '--url', 'ws://127.0.0.1:9191']")
+open(p,'w').write(s)
+EOF
+export PATH=/opt/homebrew/bin:$PATH; node --test tests/seat-close-attested.test.mjs 2>&1 | grep "^ℹ \(pass\|fail\)"; (node --test "tests/*.test.mjs" > /tmp/cu-full.log 2>&1; grep "^ℹ \(tests\|pass\|fail\)" /tmp/cu-full.log; grep "^✖" /tmp/cu-full.log | head -20)
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_01SHSSK1K82WuNVyzvcd2QVk (keyed ticket)
