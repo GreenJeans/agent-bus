@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-5e9efd6dac9a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01DMdshZgW1N9SaSWVoTsDBu",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/7b1d92cd-7ccd-4cfa-8420-8dd192f9bd2f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "65d66e07-2d75-4885-ba8c-697b8d85dec0"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "for-loop expansion refused: forbidden: curl",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "B=http://127.0.0.1:9193; S=http://127.0.0.1:31546\nfor p in /fleet/v1/rooms /fleet/v1/config /fleet/v1/session-labels /fleet/v1/rooms/nonexistent/panel /fleet/v1/rooms/ /fleet/v1/ /health /; do printf \"GET %s -> \" $p; curl -s -o /dev/null -m 10 -w '%{http_code} %{size_download}B\\n' $B$p; done\nR=$(curl -s -m 10 $B/fleet/v1/rooms | /usr/bin/python3 -I -c 'import sys,json;r=json.load(sys.stdin)[\"rooms\"];print(len(r), r[0][\"id\"] if r else \"\")'); echo \"rooms: $R\"\nID=${R#* }; [ -n \"$ID\" ] && curl -s -o /dev/null -m 10 -w \"GET panel(real id) -> %{http_code}\\n\" $B/fleet/v1/rooms/$ID/panel\nfor m in POST PUT DELETE; do printf \"$m rooms -> \"; curl -s -m 10 -X $m -o /dev/null -w '%{http_code}\\n' $B/fleet/v1/rooms; done\necho --- shim; printf \"shim fleet no tkn -> \"; curl -s -m 10 -o /dev/null -w '%{http_code}\\n' $S/fleet/v1/rooms\nprintf \"shim fleet bad tkn -> \"; curl -s -m 10 -o /dev/null -w '%{http_code}\\n' \"$S/fleet/v1/rooms?tkn=bad\"\nprintf \"shim root no tkn -> \"; curl -s -m 10 -o /dev/null -w '%{http_code}\\n' $S/\nprintf \"shim ::1 no tkn -> \"; curl -s -g -m 10 -o /dev/null -w '%{http_code}\\n' \"http://[::1]:31546/fleet/v1/rooms\"\ntail -n 5 ~/ahpd-spike/work/fleet-data/fleet-data.log | cut -c1-200",
+  "gate_text_truncated": false,
+  "command_shape": "B=http://127.0.0.1:9193; S=http://127.0.0.1:31546\nfor p in /fleet/v1/rooms /fleet/v1/config /fleet/v1/session-labels /fleet/v1/rooms/nonexistent/panel /fleet/v1/rooms/ /fleet/v1/ /health /; do printf \"GET %s -> \" $p; curl -s -o /dev/null -m 10 -w '%{http_code} %{size_download}B\\n' $B$p; done\nR=$(curl -s -m 10 $B/fleet/v1/rooms | /usr/bin/python3 -I -c 'import sys,json;r=json.load(sys.stdin)[\"rooms\"];print(len(r), r[0][\"id\"] if r else \"\")'); echo \"rooms: $R\"\nID=${R#* }; [ -n \"$ID\" ] && curl -s -o /dev/null -m 10 -w \"GET panel(real id) -> %{http_code}\\n\" $B/fleet/v1/rooms/$ID/panel\nfor m in POST PUT DELETE; do printf \"$m rooms -> \"; curl -s -m 10 -X $m -o /dev/null -w '%{http_code}\\n' $B/fleet/v1/rooms; done\necho --- shim; printf \"shim fleet no tkn -> \"; curl -s -m 10 -o /dev/null -w '%{http_code}\\n' $S/fleet/v1/rooms\nprintf \"shim fleet bad tkn -> \"; curl -s -m 10 -o /dev/null -w '%{http_code}\\n' \"$S/fleet/v1/rooms?tkn=bad\"\nprintf \"shim root no tkn -> \"; curl -s -m 10 -o /dev/null -w '%{http_code}\\n' $S/\nprintf \"shim ::1 no tkn -> \"; curl -s -g -m 10 -o /dev/null -w '%{http_code}\\n' \"http://[::1]:31546/fleet/v1/rooms\"\ntail -n 5 ~/ahpd-spike/work/fleet-data/fleet-data.log | cut -c1-200",
+  "escalated_at": "2026-12-18T13:41:44.397Z",
+  "due": "2026-12-18T13:41:45.975Z",
+  "fired_at": "2026-12-18T13:41:45.976Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/7b1d92cd-7ccd-4cfa-8420-8dd192f9bd2f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/7b1d92cd-7ccd-4cfa-8420-8dd192f9bd2f gate toolu_01DMdshZgW1N9SaSWVoTsDBu (tool-confirmation) turn 65d66e07-2d75-4885-ba8c-697b8d85dec0. opened 2026-12-18T13:41:44.397Z (1s ago). why uncovered: for-loop expansion refused: forbidden: curl. exact gate text:\nB=http://127.0.0.1:9193; S=http://127.0.0.1:31546\nfor p in /fleet/v1/rooms /fleet/v1/config /fleet/v1/session-labels /fleet/v1/rooms/nonexistent/panel /fleet/v1/rooms/ /fleet/v1/ /health /; do printf \"GET %s -> \" $p; curl -s -o /dev/null -m 10 -w '%{http_code} %{size_download}B\\n' $B$p; done\nR=$(curl -s -m 10 $B/fleet/v1/rooms | /usr/bin/python3 -I -c 'import sys,json;r=json.load(sys.stdin)[\"rooms\"];print(len(r), r[0][\"id\"] if r else \"\")'); echo \"rooms: $R\"\nID=${R#* }; [ -n \"$ID\" ] && curl -s -o /dev/null -m 10 -w \"GET panel(real id) -> %{http_code}\\n\" $B/fleet/v1/rooms/$ID/panel\nfor m in POST PUT DELETE; do printf \"$m rooms -> \"; curl -s -m 10 -X $m -o /dev/null -w '%{http_code}\\n' $B/fleet/v1/rooms; done\necho --- shim; printf \"shim fleet no tkn -> \"; curl -s -m 10 -o /dev/null -w '%{http_code}\\n' $S/fleet/v1/rooms\nprintf \"shim fleet bad tkn -> \"; curl -s -m 10 -o /dev/null -w '%{http_code}\\n' \"$S/fleet/v1/rooms?tkn=bad\"\nprintf \"shim root no tkn -> \"; curl -s -m 10 -o /dev/null -w '%{http_code}\\n' $S/\nprintf \"shim ::1 no tkn -> \"; curl -s -g -m 10 -o /dev/null -w '%{http_code}\\n' \"http://[::1]:31546/fleet/v1/rooms\"\ntail -n 5 ~/ahpd-spike/work/fleet-data/fleet-data.log | cut -c1-200\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/7b1d92cd-7ccd-4cfa-8420-8dd192f9bd2f --gate toolu_01DMdshZgW1N9SaSWVoTsDBu (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01DMdshZgW1N9SaSWVoTsDBu",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/7b1d92cd-7ccd-4cfa-8420-8dd192f9bd2f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/7b1d92cd-7ccd-4cfa-8420-8dd192f9bd2f --gate toolu_01DMdshZgW1N9SaSWVoTsDBu"
+    }
+  ]
+}
