@@ -1,0 +1,237 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 gate toolu_012fL6ycYD4k5gPwUBwZznud (tool-confirmation) turn 98d42f8f-23fb-4a91-bd0d-daa2a595d981. opened 2026-12-17T17:17:42.334Z (3s ago). why uncovered: command substitution. exact gate text [TRUNCATED by the answer leg]:
+cd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh/mcp-servers/agent-mesh; cat > tests/seat-close-attested.test.mjs <<'EOF'
+// wake --close-unverified --attest-out-of-band: the out-of-band completion path (build/close-unverified-path).
+// Fixture A = verify-counting-d0082-f1v (send timed out, the coordinator hand-sent the wake, the seat completed), fixture B = reed-keel w0007
+// (a multi-item receipt whose items / digest-lines checks fail), C = attested close with a digest line missing, D = regression of the
+// un-flagged path and of normally verified wakes.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { closeUnverified, pathsFor, provision, readTrace, status, wake } from '../dist/seat-host.js';
+import { journalFile, mutateSeat, readRegistry } from '../dist/seat-registry.js';
+import { receiptHashOk } from '../dist/seat-receipt.js';
+import { main } from '../dist/seat-host-cli.js';
+import { KEEL_DEF, fakeHost, keelSeat, seatWorld, sha } from './fixtures/seat-host-fakes.mjs';
+
+const seatOf = (w) => readRegistry(w.registry).seats[0];
+const receiptAt = (p, wakeId) => JSON.parse(fs.readFileSync(path.join(p.receipts('keel'), `${wakeId}.json`), 'utf8'));
+const failedIds = (r) => r.checks.filter((c) => !c.ok).map((c) => c.id);
+const BASIS = 'D0091-REREAD-REISSUE.md landed and read first-hand by the coordinator at 08:41; digest, outbox receipt, memory.json agree';
+
+/** A keel seat that, on top of the routine, works one more item than the runner dropped (instance 2: items [w01, w04] for a trace of [w01]). */
+const multiItemSeat = (extra = 'w04') => (ws, text, raise) => {
+  keelSeat()(ws, text, raise);
+  const wakeId = /^Wake (\S+) /.exec(text)[1];
+  const digestFile = path.join(ws, 'digest.md');
+  fs.appendFileSync(digestFile, `${wakeId} | ${extra} | coordinator: carried in the same pass\n`);
+  const h = sha(fs.readFileSync(digestFile));
+  const mem = JSON.parse(fs.readFileSync(path.join(ws, 'memory.json'), 'utf8'));
+  fs.writeFileSync(path.join(ws, 'memory.json'), JSON.stringify({ ...mem, lastDigestHash: h }));
+  const rf = path.join(ws, 'outbox', 'receipts', `${wakeId}.json`);
+  const r = JSON.parse(fs.readFileSync(rf, 'utf8'));
+  fs.writeFileSync(rf, JSON.stringify({ ...r, itemsProcessed: [...r.itemsProcessed, extra], digestLinesAdded: r.digestLinesAdded + 1, digestHash: h }));
+};
+
+/** A keel seat that claims every item but never writes the digest line for the last one (records MISSING), receipt and memory otherwise consistent. */
+const missingLineSeat = (ws, text, raise) => {
+  keelSeat()(ws, text, raise);
+  const wakeId = /^Wake (\S+) /.exec(text)[1];
+  const digestFile = path.join(ws, 'digest.md');
+  const ls = fs.readFileSync(digestFile, 'utf8').split('\n').filter((l) => l !== '');
+  fs.writeFileSync(digestFile, `${ls.slice(0, -1).join('\n')}\n`);
+  const h = sha(fs.readFileSync(digestFile));
+  const mem = JSON.parse(fs.readFileSync(path.join(ws, 'memory.json'), 'utf8'));
+  fs.writeFileSync(path.join(ws, 'memory.json'), JSON.stringify({ ...mem, lastDigestHash: h }));
+  const rf = path.join(ws, 'outbox', 'receipts', `${wakeId}.json`);
+  fs.writeFileSync(rf, JSON.stringify({ ...JSON.parse(fs.readFileSync(rf, 'utf8')), digestHash: h }));
+};
+
+/** The next runner invocation, after the seat's good state: same host sessions, the stock keel seat. */
+const goodEnv = (w) => {
+  const good = fakeHost({ stateDir: w.stateDir });
+  for (const [k, v] of w.host.sessions) good.sessions.set(k, v);
+  return { ...w.env, cli: good.cli };
+};
+
+/** Fixture A's setup: the runner's send times out; the coordinator then sends the same wake text by hand and the seat completes it. */
+async function instanceOne() {
+  const w = seatWorld({ failNext: [{ verb: 'send', error: 'timeout' }] });
+  const p = pathsFor(w.registry);
+  await provision(w.env, p, KEEL_DEF);
+  await assert.rejects(wake(w.env, p, 'keel', 'routine'), /send failed .*timeout/);
+  const failedSend = w.host.calls.find((c) => c[0] === 'send');
+  const r = await w.host.cli.run(failedSend);
+  assert.equal(r.code, 0, 'the hand-sent wake dispatched');
+  return { w, p };
+}
+
+async function instanceTwo(seat = multiItemSeat()) {
+  const w = seatWorld({ seat });
+  const p = pathsFor(w.registry);
+  await provision(w.env, p, KEEL_DEF);
+  await assert.rejects(wake(w.env, p, 'keel', 'routine'), /did NOT verify \(items, digest-lines\)/);
+  return { w, p };
+}
+
+test('CU-A fixture A (instance 1): unverified runner receipt + complete seat records -> attested close; receipt carries basis + failed-check values; a later wake fires', async () => {
+  const { w, p } = await instanceOne();
+  const filed = receiptAt(p, 'keel-w0001');
+  assert.equal(filed.verified, false);
+  assert.ok(failedIds(filed).includes('runner-observed'));
+  // The un-flagged path cannot take it (its checks run against the runner's receipt).
+  await assert.rejects(closeUnverified(w.env, p, 'keel'), /cannot be closed forward: seat-state checks failed/);
+  const digestHash = sha(fs.readFileSync(path.join(seatOf(w).workspacePath, 'digest.md')));
+  const rec = await closeUnverified(w.env, p, 'keel', { basis: BASIS, by: 'coordinator' });
+  assert.deepEqual([rec.wakeCount, rec.pendingWake, rec.state], [1, null, 'active']);
+  assert.deepEqual([rec.lastReceiptRef.verified, rec.lastReceiptRef.attested, rec.lastReceiptRef.digestHash], [false, true, digestHash]);
+  const r = receiptAt(p, 'keel-w0001');
+  assert.equal(r.verified, false, 'never a verified wake');
+  assert.ok(receiptHashOk(r));
+  assert.equal(r.receiptHash, rec.lastReceiptRef.receiptHash);
+  assert.equal(r.attestation.kind, 'out-of-band-close/0');
+  assert.equal(r.attestation.basis, BASIS, 'verbatim');
+  assert.equal(r.attestation.closedBy.declared, 'coordinator');
+  assert.ok(r.attestation.closedBy.user && r.attestation.closedBy.host);
+  assert.deepEqual(r.attestation.runnerReceipt.failedChecks, filed.checks.filter((c) => !c.ok).map((c) => ({ id: c.id, detail: c.detail })), 'the runner receipt\'s failed checks, values intact');
+  assert.equal(r.attestation.runnerReceipt.receiptHash, filed.receiptHash);
+  assert.deepEqual(JSON.parse(fs.readFileSync(r.attestation.runnerReceipt.supersededTo, 'utf8')), filed, 'the runner\'s own receipt is kept byte-for-byte as filed');
+  assert.ok(r.attestation.seatRecords.checks.every((c) => c.ok));
+  assert.equal(r.runner.digestHash, digestHash);
+  assert.equal(r.seatReceipt.body.wakeId, 'keel-w0001');
+  const j = fs.readFileSync(journalFile(w.registry), 'utf8').trim().split('\n').map((l) => JSON.parse(l)).pop();
+  assert.equal(j.op, 'wake-closed-attested');
+  const t = readTrace(p, 'keel').filter((e) => e.op === 'wake-closed-attested');
+  assert.equal(t.length, 1);
+  assert.equal(t[0].basis, BASIS);
+  // A subsequent wake fires and verifies against the closed wake's digest and counter.
+  const next = await wake(goodEnv(w), p, 'keel', 'routine');
+  assert.equal(next.receipt.verified, true);
+  assert.equal(next.receipt.wakeId, 'keel-w0002');
+  assert.deepEqual(next.receipt.seatReceipt.body.prev, { wakeCount: 1, digestHash });
+  // Readers can tell: status history marks the attested close, the verified one is not.
+  const st = await status(null, p, 'keel');
+  assert.deepEqual(st.seats[0].history.map((h) => [h.wakeId, h.verified, h.attested, h.hashOk]), [['keel-w0001', false, true, true], ['keel-w0002', true, false, true]]);
+  assert.deepEqual(fs.readdirSync(path.join(p.receipts('keel'), 'superseded')).length, 1);
+});
+
+test('CU-B fixture B (instance 2): multi-item receipt failing items/digest-lines -> attested close records the mismatch; a later wake fires', async () => {
+  const { w, p } = await instanceTwo();
+  const filed = receiptAt(p, 'keel-w0001');
+  assert.deepEqual(failedIds(filed), ['items', 'digest-lines']);
+  assert.match(filed.checks.find((c) => c.id === 'digest-lines').detail, /^3 line\(s\) added for 2 item\(s\) \[k01, k10\]$/);
+  await assert.rejects(closeUnverified(w.env, p, 'keel'), /cannot be closed forward: seat-state checks failed \(items, digest-lines\); needs a person/);
+  assert.equal(seatOf(w).wakeCount, 0);
+  const rec = await closeUnverified(w.env, p, 'keel', { basis: BASIS });
+  assert.equal(rec.wakeCount, 1);
+  assert.equal(rec.pendingWake, null);
+  const r = receiptAt(p, 'keel-w0001');
+  assert.equal(r.verified, false);
+  assert.equal(r.attestation.closedBy.declared, null);
+  assert.deepEqual(r.attestation.runnerReceipt.failedChecks.map((c) => c.id), ['items', 'digest-lines']);
+  assert.deepEqual(r.attestation.runnerReceipt.failedChecks.find((c) => c.id === 'digest-lines'), { id: 'digest-lines', detail: '3 line(s) added for 2 item(s) [k01, k10]' });
+  const f = r.attestation.seatRecords.findings;
+  assert.ok(f.some((x) => /^items: the seat's receipt names \[k01, k10, w04\], the runner's trace \[k01, k10\]/.test(x)), f.join(' | '));
+  assert.ok(f.some((x) => /^digest-lines: 3 line\(s\) added for 2 item\(s\)/.test(x)), f.join(' | '));
+  assert.deepEqual(r.attestation.seatRecords.items.digestLines, [{ item: 'k01', lines: 1 }, { item: 'k10', lines: 1 }, { item: 'w04', lines: 1 }]);
+  assert.ok(r.attestation.seatRecords.checks.every((c) => c.ok), 'the required checks all held');
+  const next = await wake(goodEnv(w), p, 'keel', 'routine');
+  assert.equal(next.receipt.verified, true);
+  assert.equal(next.receipt.wakeId, 'keel-w0002');
+});
+
+test('CU-C fixture C (negative): attested close with a digest line MISSING for an item refuses and names it; nothing moves', async () => {
+  const { w, p } = await instanceTwo(missingLineSeat);
+  const before = fs.readFileSync(w.registry, 'utf8');
+  const filedBytes = fs.readFileSync(path.join(p.receipts('keel'), 'keel-w0001.json'), 'utf8');
+  await assert.rejects(closeUnverified(w.env, p, 'keel', { basis: BASIS }), /cannot be closed out of band: .*digest-lines-for-items \(no digest line for item\(s\) k10 of keel-w0001 \(items named: k01, k10\)\)/);
+  assert.equal(fs.readFileSync(w.registry, 'utf8'), before, 'registry untouched');
+  assert.equal(fs.readFileSync(path.join(p.receipts('keel'), 'keel-w0001.json'), 'utf8'), filedBytes, 'the runner\'s receipt untouched');
+  assert.equal(fs.existsSync(path.join(p.receipts('keel'), 'superseded')), false);
+  assert.ok(readTrace(p, 'keel').some((e) => e.op === 'wake-close-attest-refused' && e.basis === BASIS));
+  assert.equal(seatOf(w).pendingWake.wakeId, 'keel-w0001');
+});
+
+test('CU-C2 negative: missing outbox receipt, wrong memory count, and a rewritten digest each refuse on their own record', async () => {
+  const { w, p } = await instanceTwo();
+  const ws = seatOf(w).workspacePath;
+  const rf = path.join(ws, 'outbox', 'receipts', 'keel-w0001.json');
+  const saved = fs.readFileSync(rf, 'utf8');
+  fs.rmSync(rf);
+  await assert.rejects(closeUnverified(w.env, p, 'keel', { basis: BASIS }), /outbox-receipt \(no receipt at outbox\/receipts\/keel-w0001\.json\)/);
+  fs.writeFileSync(rf, saved);
+  const memFile = path.join(ws, 'memory.json');
+  const mem = fs.readFileSync(memFile, 'utf8');
+  fs.writeFileSync(memFile, JSON.stringify({ ...JSON.parse(mem), wakeCount: 0 }));
+  await assert.rejects(closeUnverified(w.env, p, 'keel', { basis: BASIS }), /memory-wakecount \(memory\.json is .*"wakeCount":0/);
+  fs.writeFileSync(memFile, mem);
+  const digestFile = path.join(ws, 'digest.md');
+  const d = fs.readFileSync(digestFile, 'utf8');
+  fs.writeFileSync(digestFile, d.replace(/^/, 'REWRITTEN '));
+  await assert.rejects(closeUnverified(w.env, p, 'keel', { basis: BASIS }), /digest-append-only/);
+  fs.writeFileSync(digestFile, d);
+  assert.equal(seatOf(w).wakeCount, 0);
+  const rec = await closeUnverified(w.env, p, 'keel', { basis: BASIS });
+  assert.equal(rec.wakeCount, 1, 'with the records restored the same call closes');
+});
+
+test('CU-S safety shape: needs a non-empty basis; the wake path never attests; not on a verified wake; a second close has nothing to close', async () => {
+  const { w, p } = await instanceTwo();
+  await assert.rejects(closeUnverified(w.env, p, 'keel', { basis: '   ' }), /needs a non-empty basis/);
+  await assert.rejects(closeUnverified(w.env, p, 'keel', { basis: '' }), /needs a non-empty basis/);
+  assert.equal(seatOf(w).pendingWake.wakeId, 'keel-w0001');
+  // wake on a pending seat never closes anything by itself.
+  await assert.rejects(wake(goodEnv(w), p, 'keel', 'routine'), /pending wake keel-w0001, filed unverified/);
+  assert.equal(seatOf(w).wakeCount, 0);
+  await closeUnverified(w.env, p, 'keel', { basis: BASIS });
+  await assert.rejects(closeUnverified(w.env, p, 'keel', { basis: BASIS }), /no pending wake/);
+  // Not on a verified wake: a clean wake leaves no pending wake to attest.
+  const w2 = seatWorld();
+  const p2 = pathsFor(w2.registry);
+  await provision(w2.env, p2, KEEL_DEF);
+  await wake(w2.env, p2, 'keel', 'routine');
+  await assert.rejects(closeUnverified(w2.env, p2, 'keel', { basis: BASIS }), /no pending wake/);
+});
+
+test('CU-R a close that died after writing the attested receipt but before the registry moved is finished by re-running it (the runner\'s receipt is read from superseded/)', async () => {
+  const { w, p } = await instanceTwo();
+  const first = await closeUnverified(w.env, p, 'keel', { basis: BASIS });
+  const r1 = receiptAt(p, 'keel-w0001');
+  // Put the registry back to the moment before it moved: pending, count 0, no receipt ref.
+  mutateSeat(w.registry, 'keel', 'test-rewind', (s) => ({ ...s, state: 'provisioned', wakeCount: 0, lastReceiptRef: null, pendingWake: { wakeId: 'keel-w0001', mode: 'routine', startedAt: first.updatedAt, gateId: null } }));
+  const rec = await closeUnverified(w.env, p, 'keel', { basis: `${BASIS} (re-run)` });
+  assert.equal(rec.wakeCount, 1);
+  const r2 = receiptAt(p, 'keel-w0001');
+  assert.equal(r2.attestation.runnerReceipt.receiptHash, r1.attestation.runnerReceipt.receiptHash, 'still names the runner\'s own receipt, not the first attested one');
+  assert.match(r2.attestation.basis, /\(re-run\)$/);
+  assert.equal(fs.readdirSync(path.join(p.receipts('keel'), 'superseded')).length, 1);
+});
+
+test('CU-D fixture D (regression): the un-flagged path refuses both instances\' shapes exactly as before; verified wakes and verified-less closes are untouched', async () => {
+  const one = await instanceOne();
+  await assert.rejects(closeUnverified(one.w.env, one.p, 'keel'), /^SeatHostError: wake keel-w0001 cannot be closed forward: seat-state checks failed \(.*\); needs a person$|cannot be closed forward: seat-state checks failed \(.*\); needs a person/);
+  assert.equal(seatOf(one.w).wakeCount, 0);
+  assert.equal(receiptAt(one.p, 'keel-w0001').attestation, undefined);
+  const two = await instanceTwo();
+  await assert.rejects(closeUnverified(two.w.env, two.p, 'keel'), /wake keel-w0001 cannot be closed forward: seat-state checks failed \(items, digest-lines\); needs a person/);
+  assert.equal(seatOf(two.w).wakeCount, 0);
+  assert.equal(fs.existsSync(path.join(two.p.receipts('keel'), 'superseded')), false);
+  // A normally verified wake carries no attestation field at all and its hash is unchanged by this build's receipt shape.
+  const w = seatWorld();
+  const p = pathsFor(w.registry);
+  await provision(w.env, p, KEEL_DEF);
+  const r = await wake(w.env, p, 'keel', 'routine');
+  assert.equal(r.receipt.verified, true);
+  assert.equal('attestation' in r.receipt, false);
+  assert.equal(seatOf(w).lastReceiptRef.attested, undefined);
+  assert.ok(receiptHashOk(r.receipt));
+  // An un-flagged close-forward of an effect-only failure still lands verified:false, NOT attested.
+  const w3 = seatWorld({ seat: keelSeat('publish-fails') });
+  const p3 = pathsFor(w3.registry);
+  await provision(w3.env, p3, KEEL_DEF);
+  await wake(w3.env, p3, 'keel', 'gated');
+  const { resumeWake } = await import('../dist/seat-host.js');
+  await assert.rejects(resumeWake(w3.env, p3, 'keel', 'approve'), /did NOT verify/);
+  const rec = await closeUnverified(w3.env, p3, 'keel');
+  assert.deepEqual([rec.lastReceip
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_012fL6ycYD4k5gPwUBwZznud (keyed ticket)
