@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-acda5b8d6a09",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_011ver4kEBTsBvXb55N17b28",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/edb14624-24d0-43e8-a201-1d52ed530a73",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "223afa70-5287-4c12-8b96-28f3b462edb4"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "subshell group member: cd outside workdir: /Users/tylermorita",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~; echo \"--- ssh config pve entries\"; grep -n -i -B1 -A8 'pve' ~/.ssh/config 2>/dev/null | sed 's/\\(IdentityFile\\).*/\\1 <path elided>/' | head -60; echo \"--- ssh dir names\"; ls ~/.ssh | head -30; echo \"--- tailscale\"; (which tailscale; ls /Applications | grep -i tailscale; /Applications/Tailscale.app/Contents/MacOS/Tailscale status 2>&1 | head -30) 2>&1; echo \"--- env var names\"; env | grep -i -E 'pve|proxmox' | sed 's/=.*/=<elided>/'",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~; echo \"--- ssh config pve entries\"; grep -n -i -B1 -A8 'pve' ~/.ssh/config 2>/dev/null | sed 's/\\(IdentityFile\\).*/\\1 <path elided>/' | head -60; echo \"--- ssh dir names\"; ls ~/.ssh | head -30; echo \"--- tailscale\"; (which tailscale; ls /Applications | grep -i tailscale; /Applications/Tailscale.app/Contents/MacOS/Tailscale status 2>&1 | head -30) 2>&1; echo \"--- env var names\"; env | grep -i -E 'pve|proxmox' | sed 's/=.*/=<elided>/'",
+  "escalated_at": "2026-12-18T01:39:28.442Z",
+  "due": "2026-12-18T01:39:30.086Z",
+  "fired_at": "2026-12-18T01:39:30.088Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/edb14624-24d0-43e8-a201-1d52ed530a73",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/edb14624-24d0-43e8-a201-1d52ed530a73 gate toolu_011ver4kEBTsBvXb55N17b28 (tool-confirmation) turn 223afa70-5287-4c12-8b96-28f3b462edb4. opened 2026-12-18T01:39:28.442Z (1s ago). why uncovered: subshell group member: cd outside workdir: /Users/tylermorita. exact gate text:\ncd ~; echo \"--- ssh config pve entries\"; grep -n -i -B1 -A8 'pve' ~/.ssh/config 2>/dev/null | sed 's/\\(IdentityFile\\).*/\\1 <path elided>/' | head -60; echo \"--- ssh dir names\"; ls ~/.ssh | head -30; echo \"--- tailscale\"; (which tailscale; ls /Applications | grep -i tailscale; /Applications/Tailscale.app/Contents/MacOS/Tailscale status 2>&1 | head -30) 2>&1; echo \"--- env var names\"; env | grep -i -E 'pve|proxmox' | sed 's/=.*/=<elided>/'\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/edb14624-24d0-43e8-a201-1d52ed530a73 --gate toolu_011ver4kEBTsBvXb55N17b28 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_011ver4kEBTsBvXb55N17b28",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/edb14624-24d0-43e8-a201-1d52ed530a73"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/edb14624-24d0-43e8-a201-1d52ed530a73 --gate toolu_011ver4kEBTsBvXb55N17b28"
+    }
+  ]
+}
