@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-4144f50bf1f4",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de",
+    "gateId": "toolu_01QreAV5uZU2aN4aquztoGA8",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cat > /tmp/seats395/acceptance.sh <<'SH'\n#!/usr/bin/env bash\n# SEATS-395 acceptance (a)-(c) at the branch head; fixture paths via env.\nset -u\nWT=/Users/tylermorita/repos/cb-seats-live-convenings; A=/tmp/seats395/acc; FX=$WT/tests/fixtures/convenings\nrm -rf $A; mkdir -p $A\nexport CONVENINGS_STATE=$A/convenings-state.json SEATS_KEEL_INVENTORY=$FX/KEEL-SEAT-INVENTORY-2026-12-16.md SEATS_FUNCTION_DEFS=$FX/function-defs HUB_DISPATCH_LEDGER=$FX/hub-ledger.json RELAY_STATUS=$A/relay.json\nR=\"python3 /tm",
+  "escalated_at": "2026-12-17T19:18:13.584Z",
+  "due": "2026-12-17T19:18:13.584Z",
+  "fired_at": "2026-12-17T19:18:13.836Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01QreAV5uZU2aN4aquztoGA8 (tool-confirmation) on ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-4144f50bf1f4 --by <hand>. command: cat > /tmp/seats395/acceptance.sh <<'SH'\n#!/usr/bin/env bash\n# SEATS-395 acceptance (a)-(c) at the branch head; fixture paths via env.\nset -u\nWT=/Users/tylermorita/repos/cb-seats-live-convenings; A=/t",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
