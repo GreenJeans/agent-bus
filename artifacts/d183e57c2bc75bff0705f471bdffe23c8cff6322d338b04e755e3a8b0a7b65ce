@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01VZGMHDktCZHbgjkGLnb2wD (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T21:05:31.637Z (1s ago). why uncovered: command not in envelope: if. exact gate text:\ncd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='gate_answer_leg.py'\ns=open(p).read()\na='''        if workdir is None and not first and wsrc.startswith(\"registry-terminal\"):'''\nassert a in s\ns=s.replace(a,'''        if not first and (registry_state(sess, self.cfg[\"registry_dir\"]) in TERMINAL):\n            # liveness: the build registry says the session's build ended (an explicit sessions.json workdir does not\n            # keep a dead session answerable)\n            workdir, wsrc = None, \"registry-terminal\"\n        if workdir is None and not first and wsrc.startswith(\"registry-terminal\"):''')\ns=s.replace('''def resolve_session(session,''','''def registry_state(session, registry_dir):\n    \"\"\"The newest registry record's state for this session ('' when unregistered).\"\"\"\n    best = None\n    try:\n        names = sorted(os.listdir(registry_dir))\n    except OSError:\n        return \"\"\n    for n in names:\n        if not n.endswith(\".json\"):\n            continue\n        try:\n            with open(os.path.join(registry_dir, n)) as f:\n                d = json.load(f)\n        except (OSError, ValueError):\n            continue\n        if isinstance(d, dict) and d.get(\"ahpd_session\") == session:\n            if best is None or str(d.get(\"started_at\") or \"\") > str(best.get(\"started_at\") or \"\"):\n                best = d\n    return str((best or {}).get(\"state\") or \"\")\n\n\ndef resolve_session(session,''',1)\nopen(p,'w').write(s)\nE\ncd tests && python3 -W ignore -m unittest test_gate_leg_port test_gate_event_leg test_gate_classes 2>&1 | tail -4; cd .. && ls tests; \nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01VZGMHDktCZHbgjkGLnb2wD (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-74aa850be6f8",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T21:05:31.637Z",
+  "due": "2026-12-17T21:05:33.424Z",
+  "fired_at": "2026-12-17T21:05:33.426Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01VZGMHDktCZHbgjkGLnb2wD",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b"
+  },
+  "question": "Answer this uncovered gate? toolu_01VZGMHDktCZHbgjkGLnb2wD",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01VZGMHDktCZHbgjkGLnb2wD"
+    }
+  ]
+}
