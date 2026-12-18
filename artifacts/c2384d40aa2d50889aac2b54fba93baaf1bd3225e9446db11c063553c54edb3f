@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-05a227ff1f0a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01GDKk421guWouG2xYKTfvkC",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/5bf8f175-2400-495e-ac6c-0d8405fc15b4",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c8b9f45c-c372-4713-aa06-fdd17c252024"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ~/workspace/tools",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/workspace/tools; cat build-register.sh | head -80; export PATH=/opt/homebrew/bin:$PATH; npm ls -g 2>/dev/null | grep -i ahp; ls ~/.npm/_npx 2>/dev/null | head; grep -rl \"registered_by\" ~/.npm/_npx --include=*.js 2>/dev/null | head; grep -rl \"registered_by\" ~/ahpd-spike --include=*.js --include=*.mjs --include=*.ts -s 2>/dev/null | grep -v node_modules/.cache | head",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/workspace/tools; cat build-register.sh | head -80; export PATH=/opt/homebrew/bin:$PATH; npm ls -g 2>/dev/null | grep -i ahp; ls ~/.npm/_npx 2>/dev/null | head; grep -rl \"registered_by\" ~/.npm/_npx --include=*.js 2>/dev/null | head; grep -rl \"registered_by\" ~/ahpd-spike --include=*.js --include=*.mjs --include=*.ts -s 2>/dev/null | grep -v node_modules/.cache | head",
+  "escalated_at": "2026-12-18T14:38:16.646Z",
+  "due": "2026-12-18T14:38:19.197Z",
+  "fired_at": "2026-12-18T14:38:19.198Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/5bf8f175-2400-495e-ac6c-0d8405fc15b4",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/5bf8f175-2400-495e-ac6c-0d8405fc15b4 gate toolu_01GDKk421guWouG2xYKTfvkC (tool-confirmation) turn c8b9f45c-c372-4713-aa06-fdd17c252024. opened 2026-12-18T14:38:16.646Z (2s ago). why uncovered: path outside workdir: ~/workspace/tools. exact gate text:\ncd ~/workspace/tools; cat build-register.sh | head -80; export PATH=/opt/homebrew/bin:$PATH; npm ls -g 2>/dev/null | grep -i ahp; ls ~/.npm/_npx 2>/dev/null | head; grep -rl \"registered_by\" ~/.npm/_npx --include=*.js 2>/dev/null | head; grep -rl \"registered_by\" ~/ahpd-spike --include=*.js --include=*.mjs --include=*.ts -s 2>/dev/null | grep -v node_modules/.cache | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/5bf8f175-2400-495e-ac6c-0d8405fc15b4 --gate toolu_01GDKk421guWouG2xYKTfvkC (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
