@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/faadc26d-42bc-4c02-8fab-3ff325ce5af2",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/faadc26d-42bc-4c02-8fab-3ff325ce5af2 gate toolu_01R6dnG9RzEKBcrSM2wtdKiU (tool-confirmation) turn 946c4da1-1a0e-49b4-a409-89c3c5f9c946. opened 2026-12-18T15:34:04.459Z (3s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:\nsed -n '1060p' ~/MiltonMemory/memory/2026-11-23.md | cut -c1-1500; python3 --version; grep -c . ~/MiltonMemory/memory/people/INDEX.md; ls ~/MiltonMemory/memory/people | wc -l\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/faadc26d-42bc-4c02-8fab-3ff325ce5af2 --gate toolu_01R6dnG9RzEKBcrSM2wtdKiU (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-da47cd9998f8",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-18T15:34:04.459Z",
+  "due": "2026-12-18T15:34:07.701Z",
+  "fired_at": "2026-12-18T15:34:07.705Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01R6dnG9RzEKBcrSM2wtdKiU",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/faadc26d-42bc-4c02-8fab-3ff325ce5af2",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "946c4da1-1a0e-49b4-a409-89c3c5f9c946"
+  },
+  "question": "Answer this uncovered gate? toolu_01R6dnG9RzEKBcrSM2wtdKiU",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/faadc26d-42bc-4c02-8fab-3ff325ce5af2"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/faadc26d-42bc-4c02-8fab-3ff325ce5af2 --gate toolu_01R6dnG9RzEKBcrSM2wtdKiU"
+    }
+  ]
+}
