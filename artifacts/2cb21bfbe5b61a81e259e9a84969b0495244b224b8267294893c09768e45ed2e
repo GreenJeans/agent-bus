@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/99a28580-40c6-4d44-9009-a0b83fcbf029",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/99a28580-40c6-4d44-9009-a0b83fcbf029 gate toolu_01WQcsD2L2NC2me2mvNMoHar (tool-confirmation) turn 1cd21d16-0b76-4f01-a874-38f35e8ecfcf. opened 2026-12-17T23:22:08.210Z (2s ago). why uncovered: path outside workdir: ~/ahpd-spike/work/merge-lane-tadv. exact gate text:\ncd ~/ahpd-spike/work/merge-lane-tadv && ls; git log --oneline | head -3; git remote -v; git status | head -5; ls rooms 2>/dev/null; find . -path ./node_modules -prune -o -type d -name registry -print | head; grep -rln \"mcpServers\\|allowedMcpServers\" --include=*.ts --include=*.py --include=*.js --include=*.mjs . 2>/dev/null | grep -v node_modules | head -30\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/99a28580-40c6-4d44-9009-a0b83fcbf029 --gate toolu_01WQcsD2L2NC2me2mvNMoHar (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-6f7be6ee558e",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T23:22:08.210Z",
+  "due": "2026-12-17T23:22:10.526Z",
+  "fired_at": "2026-12-17T23:22:10.528Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01WQcsD2L2NC2me2mvNMoHar",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/99a28580-40c6-4d44-9009-a0b83fcbf029",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "1cd21d16-0b76-4f01-a874-38f35e8ecfcf"
+  },
+  "question": "Answer this uncovered gate? toolu_01WQcsD2L2NC2me2mvNMoHar",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/99a28580-40c6-4d44-9009-a0b83fcbf029"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/99a28580-40c6-4d44-9009-a0b83fcbf029 --gate toolu_01WQcsD2L2NC2me2mvNMoHar"
+    }
+  ]
+}
