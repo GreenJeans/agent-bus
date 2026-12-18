@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b gate toolu_01BMB5ogHg2sV8YhZfdQrXZ1 (tool-confirmation) turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. opened 2026-12-17T20:15:02.190Z (2s ago). why uncovered: path outside workdir: ../merged-check. exact gate text:\ngit worktree add -q --detach ../merged-check origin/main && cd ../merged-check && git cherry-pick --no-commit 1368bfe >/dev/null && /usr/bin/python3 -m unittest discover -s traceview/tests 2>&1 | tail -3; git -C /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/merged-check rev-parse HEAD\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01BMB5ogHg2sV8YhZfdQrXZ1 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-96f22164530f",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T20:15:02.190Z",
+  "due": "2026-12-17T20:15:04.596Z",
+  "fired_at": "2026-12-17T20:15:04.597Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01BMB5ogHg2sV8YhZfdQrXZ1",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d"
+  },
+  "question": "Answer this uncovered gate? toolu_01BMB5ogHg2sV8YhZfdQrXZ1",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01BMB5ogHg2sV8YhZfdQrXZ1"
+    }
+  ]
+}

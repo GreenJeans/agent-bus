@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-96f22164530f",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01BMB5ogHg2sV8YhZfdQrXZ1",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: ../merged-check",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "git worktree add -q --detach ../merged-check origin/main && cd ../merged-check && git cherry-pick --no-commit 1368bfe >/dev/null && /usr/bin/python3 -m unittest discover -s traceview/tests 2>&1 | tail -3; git -C /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/merged-check rev-parse HEAD",
+  "gate_text_truncated": false,
+  "command_shape": "git worktree add -q --detach ../merged-check origin/main && cd ../merged-check && git cherry-pick --no-commit 1368bfe >/dev/null && /usr/bin/python3 -m unittest discover -s traceview/tests 2>&1 | tail -3; git -C /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/merged-check rev-parse HEAD",
+  "escalated_at": "2026-12-17T20:15:02.190Z",
+  "due": "2026-12-17T20:15:04.596Z",
+  "fired_at": "2026-12-17T20:15:04.597Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b gate toolu_01BMB5ogHg2sV8YhZfdQrXZ1 (tool-confirmation) turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. opened 2026-12-17T20:15:02.190Z (2s ago). why uncovered: path outside workdir: ../merged-check. exact gate text:\ngit worktree add -q --detach ../merged-check origin/main && cd ../merged-check && git cherry-pick --no-commit 1368bfe >/dev/null && /usr/bin/python3 -m unittest discover -s traceview/tests 2>&1 | tail -3; git -C /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/merged-check rev-parse HEAD\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01BMB5ogHg2sV8YhZfdQrXZ1 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01BMB5ogHg2sV8YhZfdQrXZ1",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01BMB5ogHg2sV8YhZfdQrXZ1"
+    }
+  ]
+}
