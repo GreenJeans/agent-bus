@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-e2f0efaaebe5",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01T4jEiSEQfu7dzk7XqCBpFH",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: sh -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "bash -c '\nFX=$PWD/traceview/tests/fixtures/tv28; O=/Users/tylermorita/ahpd-spike/work/convene-records/room-20261216-w0290-02\nPM=(--path-map \"$O=$FX/records/room-20261216-w0290-02\" --path-map \"/Users/tylermorita/ahpd-spike/work/convening-w0290-02/sets=$FX/sets\")\nset -e\n/usr/bin/python3 -m traceview.cli sitting --records $O \"${PM[@]}\" > ../evidence/w0290-02-render.txt\n/usr/bin/python3 -m traceview.cli sitting --records $O \"${PM[@]}\" --html > ../evidence/w0290-02-render.html\n/usr/bin/python3 -m traceview.cli sitting --records $O \"${PM[@]}\" --emit-feed > ../evidence/w0290-02-feed.jsonl\n/usr/bin/python3 -m traceview.cli sitting --records $O > ../evidence/w0290-02-render-live-tree.txt\ndiff ../evidence/w0290-02-render.txt ../evidence/w0290-02-render-live-tree.txt && echo LIVE-TREE-IDENTICAL\n/usr/bin/python3 -m traceview.cli sitting --feed ../evidence/w0290-02-feed.jsonl | diff - ../evidence/w0290-02-render.txt && echo FEED-ROUNDTRIP-IDENTICAL\n/usr/bin/python3 -m traceview.cli sitting --feed $FX/connector-feed-w0290-02.json > ../evidence/w0290-02-render-connector-only.txt\n/usr/bin/python3 -m traceview.cli sitting --records ~/ahpd-spike/work/convene-records/room-20261217-tvdesign-01 --now 2026-12-17T16:08:06Z > ../evidence/tvdesign-live-render.txt\n'; wc -l ../evidence/*; git status --short",
+  "gate_text_truncated": false,
+  "command_shape": "bash -c '\nFX=$PWD/traceview/tests/fixtures/tv28; O=/Users/tylermorita/ahpd-spike/work/convene-records/room-20261216-w0290-02\nPM=(--path-map \"$O=$FX/records/room-20261216-w0290-02\" --path-map \"/Users/tylermorita/ahpd-spike/work/convening-w0290-02/sets=$FX/sets\")\nset -e\n/usr/bin/python3 -m traceview.cli sitting --records $O \"${PM[@]}\" > ../evidence/w0290-02-render.txt\n/usr/bin/python3 -m traceview.cli sitting --records $O \"${PM[@]}\" --html > ../evidence/w0290-02-render.html\n/usr/bin/python3 -m traceview.cli sitting --records $O \"${PM[@]}\" --emit-feed > ../evidence/w0290-02-feed.jsonl\n/usr/bin/python3 -m traceview.cli sitting --records $O > ../evidence/w0290-02-render-live-tree.txt\ndiff ../evidence/w0290-02-render.txt ../evidence/w0290-02-render-live-tree.txt && echo LIVE-TREE-IDENTICAL\n/usr/bin/python3 -m traceview.cli sitting --feed ../evidence/w0290-02-feed.jsonl | diff - ../evidence/w0290-02-render.txt && echo FEED-ROUNDTRIP-IDENTICAL\n/usr/bin/python3 -m traceview.cli sitting --feed $FX/connector-feed-w0290-02.json > ../evidence/w0290-02-render-connector-only.txt\n/usr/bin/python3 -m traceview.cli sitting --records ~/ahpd-spike/work/convene-records/room-20261217-tvdesign-01 --now 2026-12-17T16:08:06Z > ../evidence/tvdesign-live-render.txt\n'; wc -l ../evidence/*; git status --short",
+  "escalated_at": "2026-12-17T18:30:45.671Z",
+  "due": "2026-12-17T18:30:53.508Z",
+  "fired_at": "2026-12-17T18:30:53.521Z",
+  "age_s": 7,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b gate toolu_01T4jEiSEQfu7dzk7XqCBpFH (tool-confirmation) turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. opened 2026-12-17T18:30:45.671Z (7s ago). why uncovered: forbidden: sh -c. exact gate text:\nbash -c '\nFX=$PWD/traceview/tests/fixtures/tv28; O=/Users/tylermorita/ahpd-spike/work/convene-records/room-20261216-w0290-02\nPM=(--path-map \"$O=$FX/records/room-20261216-w0290-02\" --path-map \"/Users/tylermorita/ahpd-spike/work/convening-w0290-02/sets=$FX/sets\")\nset -e\n/usr/bin/python3 -m traceview.cli sitting --records $O \"${PM[@]}\" > ../evidence/w0290-02-render.txt\n/usr/bin/python3 -m traceview.cli sitting --records $O \"${PM[@]}\" --html > ../evidence/w0290-02-render.html\n/usr/bin/python3 -m traceview.cli sitting --records $O \"${PM[@]}\" --emit-feed > ../evidence/w0290-02-feed.jsonl\n/usr/bin/python3 -m traceview.cli sitting --records $O > ../evidence/w0290-02-render-live-tree.txt\ndiff ../evidence/w0290-02-render.txt ../evidence/w0290-02-render-live-tree.txt && echo LIVE-TREE-IDENTICAL\n/usr/bin/python3 -m traceview.cli sitting --feed ../evidence/w0290-02-feed.jsonl | diff - ../evidence/w0290-02-render.txt && echo FEED-ROUNDTRIP-IDENTICAL\n/usr/bin/python3 -m traceview.cli sitting --feed $FX/connector-feed-w0290-02.json > ../evidence/w0290-02-render-connector-only.txt\n/usr/bin/python3 -m traceview.cli sitting --records ~/ahpd-spike/work/convene-records/room-20261217-tvdesign-01 --now 2026-12-17T16:08:06Z > ../evidence/tvdesign-live-render.txt\n'; wc -l ../evidence/*; git status --short\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01T4jEiSEQfu7dzk7XqCBpFH (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01T4jEiSEQfu7dzk7XqCBpFH",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01T4jEiSEQfu7dzk7XqCBpFH"
+    }
+  ]
+}
