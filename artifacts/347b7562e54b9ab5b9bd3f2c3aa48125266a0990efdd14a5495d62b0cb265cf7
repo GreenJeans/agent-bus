@@ -1,0 +1,30 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 gate toolu_01PcdftDfoLAbioYNQQxkAYj (tool-confirmation) turn d93b8fd5-ed81-45c9-9da9-159c4022c0d5. opened 2026-12-17T21:17:24.489Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/work/gate-answer/answers.jsonl. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/s1-skin/agent-mesh && git status --short && ls traceview/tests/fixtures | head -3 && cat > traceview/tests/fixtures/make_s1_case4.py <<'EOF'
+"""Construct the S1 case-4 feed from ONE real answered-gate row.
+
+Usage: python3 make_s1_case4.py <answers.jsonl> <out.feed.jsonl>
+
+Source of the row: ~/ahpd-spike/work/gate-answer/answers.jsonl (the gate
+loop's ledger of gates actually answered), the first row with a non-null
+`resolution`. The feed is CONSTRUCTED (no feed of record carries a gate): one
+`timeline/landed` envelope whose `payload.gates` carries that row verbatim. `at`
+is the row's own stamp converted to UTC. Nothing else in the row is altered.
+"""
+import hashlib
+import json
+import sys
+from datetime import datetime, timezone
+
+rows = [json.loads(l) for l in open(sys.argv[1], encoding="utf-8") if l.strip()]
+row = next(r for r in rows if r.get("resolution"))
+at = datetime.strptime(row["at"], "%Y-%m-%dT%H:%M:%S%z").astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+ev = {"corr": "case4-" + row["gate"], "group": "timeline", "kind": "landed", "at": at,
+      "source": {"path": sys.argv[1], "format": "gate-answer-ledger (constructed envelope)"},
+      "payload": {"turn_id": "gate-" + row["gate"], "gates": [row]}}
+ev["event_id"] = "ae0-" + hashlib.sha256(json.dumps(ev, sort_keys=True).encode()).hexdigest()[:40]
+ev = {"event_id": ev.pop("event_id"), **ev}
+open(sys.argv[2], "w", encoding="utf-8").write(json.dumps(ev, separators=(",", ":")) + "\n")
+print(json.dumps(row), "->", at)
+EOF
+python3 traceview/tests/fixtures/make_s1_case4.py ~/ahpd-spike/work/gate-answer/answers.jsonl traceview/tests/fixtures/s1-case4-answered-gate.feed.jsonl; cat traceview/tests/fixtures/s1-case4-answered-gate.feed.jsonl
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 --gate toolu_01PcdftDfoLAbioYNQQxkAYj (keyed ticket)
