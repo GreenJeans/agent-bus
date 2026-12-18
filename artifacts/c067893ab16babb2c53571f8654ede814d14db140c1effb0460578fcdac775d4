@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-cdff46e30a24",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/b4ebf406-08fb-4b5e-9831-33af4c029f29",
+    "turnId": "9303a59c-279b-4057-8a8c-99a81d8c2fe5",
+    "gateId": "toolu_01TefR1CmvCBbiZcAVs3hCWP",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "mkdir -p /Users/tylermorita/ahpd-spike/work/register-mcp/{regmcp,tests,fleet/mcp-servers,snapshot} && cd /Users/tylermorita/ahpd-spike/work/register-mcp && cat > regmcp/__init__.py <<'EOF'\nEOF\ncat > regmcp/reader.py <<'EOF'\n\"\"\"Read-only register reader. Every file access goes through ro_read(),\nwhich opens O_RDONLY. Nothing in this package opens a path for writing.\"\"\"\nimport hashlib\nimport json\nimport os\nimport re\nfrom datetime import datetime, timezone\n\nKEY_RE = re.compile(r\"^(\\d+)([a-z])?\\.\\s\"",
+  "escalated_at": "2026-12-18T00:28:03.425Z",
+  "due": "2026-12-18T00:28:03.425Z",
+  "fired_at": "2026-12-18T00:28:03.429Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01TefR1CmvCBbiZcAVs3hCWP (tool-confirmation) on ahp-session:/b4ebf406-08fb-4b5e-9831-33af4c029f29 turn 9303a59c-279b-4057-8a8c-99a81d8c2fe5. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-cdff46e30a24 --by <hand>. command: mkdir -p /Users/tylermorita/ahpd-spike/work/register-mcp/{regmcp,tests,fleet/mcp-servers,snapshot} && cd /Users/tylermorita/ahpd-spike/work/register-mcp && cat > regmcp/__init__.py <<'EOF'\nEOF\ncat > r",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
