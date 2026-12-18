@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-1b00a2c09cc8",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/f3484666-ccf7-46bd-ba81-386fcd34744f",
+    "turnId": "02360c83-3cf2-4ffe-9b27-ec2e57791320",
+    "gateId": "toolu_015sWxPP2KEJq2FUGhwDLAMi",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/workspace/harvester-daemon && head -c 3000 registry-advance.out.log; echo; wc -l registry-advance.*.log; cd build; grep -n \"RegistryAdvancer\\|harvest\\|reconcile\\|sweepLate\" src/cli.ts | head -40; ls test* 2>/dev/null | head -40; git remote -v; git branch -a",
+  "escalated_at": "2026-12-18T16:39:01.717Z",
+  "due": "2026-12-18T16:39:01.717Z",
+  "fired_at": "2026-12-18T16:39:02.108Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_015sWxPP2KEJq2FUGhwDLAMi (tool-confirmation) on ahp-session:/f3484666-ccf7-46bd-ba81-386fcd34744f turn 02360c83-3cf2-4ffe-9b27-ec2e57791320. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-1b00a2c09cc8 --by <hand>. command: cd ~/workspace/harvester-daemon && head -c 3000 registry-advance.out.log; echo; wc -l registry-advance.*.log; cd build; grep -n \"RegistryAdvancer\\|harvest\\|reconcile\\|sweepLate\" src/cli.ts | head -40;",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
