@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-b925bb30a799",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01JkwFwgkTtpKEx6ygQavoYw",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: import",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\nimport json,collections\nev=[json.loads(l) for l in open('/Users/tylermorita/workspace/gate-answer-leg/out/leg-events.jsonl')]\ndef cnt(key,lo,hi):\n    r=[e for e in ev if lo<=e[key]<=hi]\n    c=collections.Counter(e['type'] for e in r)\n    o=sum(1 for e in r if e.get('classification')=='uncovered:outside-standing-answers')\n    return len(r),c['gate_standing_answered'],c['gate_uncovered'],o\nfor key in ('ts','opened_ts'):\n    for hi in ('2026-12-17T06:30:00Z','2026-12-17T06:36:00Z','2026-12-17T06:37:00Z'):\n        print(key,hi,cnt(key,'2026-12-16T16:45:00Z',hi))\n# PT calendar day Dec 16: 08:00Z Dec16 .. 08:00Z Dec17\nfor key in ('ts','opened_ts'):\n    print('PT-day',key,cnt(key,'2026-12-16T08:00:00Z','2026-12-17T06:36:59Z'))\n# find the cut with 932 events\nn=0\nfor i,e in enumerate(ev):\n    n+=1\n    if n==932: print('932nd event ts',e['ts'],e['opened_ts'], collections.Counter(x['type'] for x in ev[:i+1]), sum(1 for x in ev[:i+1] if x.get('classification')=='uncovered:outside-standing-answers'))\nE",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\nimport json,collections\nev=[json.loads(l) for l in open('/Users/tylermorita/workspace/gate-answer-leg/out/leg-events.jsonl')]\ndef cnt(key,lo,hi):\n    r=[e for e in ev if lo<=e[key]<=hi]\n    c=collections.Counter(e['type'] for e in r)\n    o=sum(1 for e in r if e.get('classification')=='uncovered:outside-standing-answers')\n    return len(r),c['gate_standing_answered'],c['gate_uncovered'],o\nfor key in ('ts','opened_ts'):\n    for hi in ('2026-12-17T06:30:00Z','2026-12-17T06:36:00Z','2026-12-17T06:37:00Z'):\n        print(key,hi,cnt(key,'2026-12-16T16:45:00Z',hi))\n# PT calendar day Dec 16: 08:00Z Dec16 .. 08:00Z Dec17\nfor key in ('ts','opened_ts'):\n    print('PT-day',key,cnt(key,'2026-12-16T08:00:00Z','2026-12-17T06:36:59Z'))\n# find the cut with 932 events\nn=0\nfor i,e in enumerate(ev):\n    n+=1\n    if n==932: print('932nd event ts',e['ts'],e['opened_ts'], collections.Counter(x['type'] for x in ev[:i+1]), sum(1 for x in ev[:i+1] if x.get('classification')=='uncovered:outside-standing-answers'))\nE",
+  "escalated_at": "2026-12-17T22:17:19.265Z",
+  "due": "2026-12-17T22:17:20.880Z",
+  "fired_at": "2026-12-17T22:17:20.883Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01JkwFwgkTtpKEx6ygQavoYw (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T22:17:19.265Z (1s ago). why uncovered: command not in envelope: import. exact gate text:\ncd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\nimport json,collections\nev=[json.loads(l) for l in open('/Users/tylermorita/workspace/gate-answer-leg/out/leg-events.jsonl')]\ndef cnt(key,lo,hi):\n    r=[e for e in ev if lo<=e[key]<=hi]\n    c=collections.Counter(e['type'] for e in r)\n    o=sum(1 for e in r if e.get('classification')=='uncovered:outside-standing-answers')\n    return len(r),c['gate_standing_answered'],c['gate_uncovered'],o\nfor key in ('ts','opened_ts'):\n    for hi in ('2026-12-17T06:30:00Z','2026-12-17T06:36:00Z','2026-12-17T06:37:00Z'):\n        print(key,hi,cnt(key,'2026-12-16T16:45:00Z',hi))\n# PT calendar day Dec 16: 08:00Z Dec16 .. 08:00Z Dec17\nfor key in ('ts','opened_ts'):\n    print('PT-day',key,cnt(key,'2026-12-16T08:00:00Z','2026-12-17T06:36:59Z'))\n# find the cut with 932 events\nn=0\nfor i,e in enumerate(ev):\n    n+=1\n    if n==932: print('932nd event ts',e['ts'],e['opened_ts'], collections.Counter(x['type'] for x in ev[:i+1]), sum(1 for x in ev[:i+1] if x.get('classification')=='uncovered:outside-standing-answers'))\nE\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01JkwFwgkTtpKEx6ygQavoYw (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01JkwFwgkTtpKEx6ygQavoYw",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01JkwFwgkTtpKEx6ygQavoYw"
+    }
+  ]
+}
