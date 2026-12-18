@@ -1,0 +1,54 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_01YKT5nYz9nNWmyFnounBFDP (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T21:00:59.805Z (1s ago). why uncovered: forbidden: open. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/tv31-controls/agent-mesh/traceview && python3 - <<'EOF'
+p='skin.py'; s=open(p).read()
+
+old='''# The dashboard re-reads itself this often (meta refresh: no script).
+REFRESH_S = 60'''
+new='''# The dashboard re-reads itself this often. F-TV-31 item 5: a bare <meta refresh> reloads the page
+# under the operator (it closes every opened disclosure and destroys an open confirmation card), so
+# the refresh is driven by a tiny inline script that PAUSES while the operator has anything open
+# (see ``_REFRESH_JS``); without script the meta refresh stays as the <noscript> fallback.
+REFRESH_S = 60'''
+assert old in s; s=s.replace(old,new)
+
+old='''def render_html(doc):'''
+new='''# The page's only script. Pauses the reload while the operator's state would be lost: any
+# disclosure whose open/closed state differs from the render's, text selected (the copy action),
+# or focus inside a form/card. Says so in [data-refresh-state]; resumes a full interval after.
+_REFRESH_JS = """(function(){
+var MS=%d000,started=Date.now(),ds=[].slice.call(document.querySelectorAll('details')),
+init=ds.map(function(d){return d.open}),st=document.querySelector('[data-refresh-state]');
+function why(){var n=0;ds.forEach(function(d,i){if(d.open!==init[i])n++});
+if(n)return n+' disclosure'+(n>1?'s':'')+' changed';
+if(window.getSelection&&String(window.getSelection()).length)return 'text selected';
+var a=document.activeElement;if(a&&a.closest&&a.closest('form,[data-confirm-card]'))return 'a control has focus';
+return ''}
+function tick(){var w=why();if(w){started=Date.now();st.textContent=' \\\\u00b7 auto-refresh PAUSED ('+w+'): it resumes '+(MS/1000)+'s after you close it';}
+else{st.textContent='';if(Date.now()-started>=MS)location.reload()}}
+setInterval(tick,1000)})();"""
+
+
+def render_html(doc):'''
+assert old in s; s=s.replace(old,new,1)
+
+old='''        # The page re-reads itself; the API stays request-driven.
+        '<meta http-equiv="refresh" content="%d">' % REFRESH_S,'''
+new='''        # The page re-reads itself; the API stays request-driven. With script the reload is the
+        # pausable timer at the end of the body (F-TV-31 item 5); without, this meta is the refresh.
+        '<noscript><meta http-equiv="refresh" content="%d"></noscript>' % REFRESH_S,'''
+assert old in s; s=s.replace(old,new)
+
+old='''        '<p class="meta" data-claim-header>page generated %s · %d entities · %s · refreshes every %ds</p>' % (
+            _h(doc.get("generated_at")), len(rows), _h(header_claim(ctx["claim"])), REFRESH_S),'''
+new='''        '<p class="meta" data-claim-header>page generated %s · %d entities · %s · refreshes every %ds unless '
+        'something is open<span data-refresh-state></span></p>' % (
+            _h(doc.get("generated_at")), len(rows), _h(header_claim(ctx["claim"])), REFRESH_S),'''
+assert old in s; s=s.replace(old,new)
+
+old='''    out.append("</main></body></html>")'''
+new='''    out.append("</main><script>%s</script></body></html>" % (_REFRESH_JS % REFRESH_S))'''
+assert old in s; s=s.replace(old,new)
+open(p,'w').write(s)
+EOF
+grep -n "_REFRESH_JS" skin.py | head; sed -n 240,252p tests/test_skin_v11.py; sed -n 92,106p ../tools/traceview-e2e/tests/skin.spec.ts
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01YKT5nYz9nNWmyFnounBFDP (keyed ticket)
