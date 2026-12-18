@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-3e02fac53faf",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_018cVDHhUxsMwMV7w5vzUX1M",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f0922eff-7c2a-4ab1-ab72-7622188ae954",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c3ece2de-5d06-49c2-a28b-81c81f099198"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: curl",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/fleet-data; cat fleet-data.log; grep -n -i -E \"needs|stuck|attention|blocked\" DONE-FLEET-DATA.md BRIEF.md | head -30; curl -s -m5 127.0.0.1:9193/health | head -c 500",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/fleet-data; cat fleet-data.log; grep -n -i -E \"needs|stuck|attention|blocked\" DONE-FLEET-DATA.md BRIEF.md | head -30; curl -s -m5 127.0.0.1:9193/health | head -c 500",
+  "escalated_at": "2026-12-18T13:30:57.598Z",
+  "due": "2026-12-18T13:31:00.073Z",
+  "fired_at": "2026-12-18T13:31:00.077Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f0922eff-7c2a-4ab1-ab72-7622188ae954",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f0922eff-7c2a-4ab1-ab72-7622188ae954 gate toolu_018cVDHhUxsMwMV7w5vzUX1M (tool-confirmation) turn c3ece2de-5d06-49c2-a28b-81c81f099198. opened 2026-12-18T13:30:57.598Z (2s ago). why uncovered: forbidden: curl. exact gate text:\ncd ~/ahpd-spike/work/fleet-data; cat fleet-data.log; grep -n -i -E \"needs|stuck|attention|blocked\" DONE-FLEET-DATA.md BRIEF.md | head -30; curl -s -m5 127.0.0.1:9193/health | head -c 500\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f0922eff-7c2a-4ab1-ab72-7622188ae954 --gate toolu_018cVDHhUxsMwMV7w5vzUX1M (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_018cVDHhUxsMwMV7w5vzUX1M",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/f0922eff-7c2a-4ab1-ab72-7622188ae954"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/f0922eff-7c2a-4ab1-ab72-7622188ae954 --gate toolu_018cVDHhUxsMwMV7w5vzUX1M"
+    }
+  ]
+}
