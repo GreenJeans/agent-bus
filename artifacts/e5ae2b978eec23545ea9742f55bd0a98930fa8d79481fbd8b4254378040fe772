@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/2c4751e8-c33c-491c-a545-8950b98485f8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/2c4751e8-c33c-491c-a545-8950b98485f8 gate toolu_01Fn7bvHwUQtJBTYUUKXtxL8 (tool-confirmation) turn 4e6fd06e-8aff-406f-be3a-6945338e8f07. opened 2026-12-18T01:54:56.134Z (1s ago). why uncovered: command not in envelope: ps. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/antigravity-adapter; cat KICKOFF.txt session.txt spec.json; echo; ps aux | grep -i -E \"language_server|antigravity\" | grep -v grep | cut -c1-250; ls ~/ahpd-spike | head -50; find ~/ahpd-spike -maxdepth 4 -name codex.json -not -path \"*/node_modules/*\" 2>/dev/null\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/2c4751e8-c33c-491c-a545-8950b98485f8 --gate toolu_01Fn7bvHwUQtJBTYUUKXtxL8 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-3740b7b0fbd0",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-18T01:54:56.134Z",
+  "due": "2026-12-18T01:54:57.911Z",
+  "fired_at": "2026-12-18T01:54:57.912Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01Fn7bvHwUQtJBTYUUKXtxL8",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/2c4751e8-c33c-491c-a545-8950b98485f8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "4e6fd06e-8aff-406f-be3a-6945338e8f07"
+  },
+  "question": "Answer this uncovered gate? toolu_01Fn7bvHwUQtJBTYUUKXtxL8",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/2c4751e8-c33c-491c-a545-8950b98485f8"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/2c4751e8-c33c-491c-a545-8950b98485f8 --gate toolu_01Fn7bvHwUQtJBTYUUKXtxL8"
+    }
+  ]
+}
