@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-ab33cae67c85",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/3f19b611-ac0f-46f5-9adf-f048c86470fa",
+    "turnId": "4b88e6f4-6a0f-429f-a947-a754d9b5753c",
+    "gateId": "toolu_01VnVs9kFXC1GaPTRthLQwFT",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work && find . -name '*.json' -not -path '*/node_modules/*' | wc -l; find . -name '*.json' -not -path '*/node_modules/*' | awk -F/ '{print NF}' | sort | uniq -c; find . -name '*.json' -not -path '*/node_modules/*' | sed 's|.*/||' | sort | uniq -c | sort -rn | head -30",
+  "escalated_at": "2026-12-18T18:43:57.182Z",
+  "due": "2026-12-18T18:43:57.182Z",
+  "fired_at": "2026-12-18T18:43:57.539Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01VnVs9kFXC1GaPTRthLQwFT (tool-confirmation) on ahp-session:/3f19b611-ac0f-46f5-9adf-f048c86470fa turn 4b88e6f4-6a0f-429f-a947-a754d9b5753c. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-ab33cae67c85 --by <hand>. command: cd ~/ahpd-spike/work && find . -name '*.json' -not -path '*/node_modules/*' | wc -l; find . -name '*.json' -not -path '*/node_modules/*' | awk -F/ '{print NF}' | sort | uniq -c; find . -name '*.json' ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
