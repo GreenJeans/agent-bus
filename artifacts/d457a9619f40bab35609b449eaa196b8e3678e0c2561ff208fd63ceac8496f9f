@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-540fbe6c08cb",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01LWr2zKU1ddQUsbXbrsUPRM",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cbd38a1d-442c-4fb5-a3b8-835fd141af03"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: const",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH COPYFILE_DISABLE=1; python3 - <<'EOF'\np='tests/fixtures/seat-host-fakes.mjs'\ns=open(p).read()\ns=s.replace(\"  const secret = crypto.randomBytes(32);\",\"  const secret = restore?.secret ? Buffer.from(restore.secret, 'hex') : crypto.randomBytes(32);\")\ns=s.replace(\"snapshot: () => ({ n, sessions:\",\"snapshot: () => ({ n, secret: secret.toString('hex'), sessions:\")\nopen(p,'w').write(s)\np='tests/seat-confine.test.mjs'\ns=open(p).read()\ns=s.replace(\"(args[0] === 'archive' ? { code: 1\",\"(args[0] === 'archive' && !args.includes('--dry-run') ? { code: 1\")\nopen(p,'w').write(s)\nEOF\nnode --test tests/seat-confine.test.mjs tests/seat-wakeowed.test.mjs 2>&1 | grep -E \"^\u2716|^\u2139 (pass|fail)\"",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH COPYFILE_DISABLE=1; python3 - <<'EOF'\np='tests/fixtures/seat-host-fakes.mjs'\ns=open(p).read()\ns=s.replace(\"  const secret = crypto.randomBytes(32);\",\"  const secret = restore?.secret ? Buffer.from(restore.secret, 'hex') : crypto.randomBytes(32);\")\ns=s.replace(\"snapshot: () => ({ n, sessions:\",\"snapshot: () => ({ n, secret: secret.toString('hex'), sessions:\")\nopen(p,'w').write(s)\np='tests/seat-confine.test.mjs'\ns=open(p).read()\ns=s.replace(\"(args[0] === 'archive' ? { code: 1\",\"(args[0] === 'archive' && !args.includes('--dry-run') ? { code: 1\")\nopen(p,'w').write(s)\nEOF\nnode --test tests/seat-confine.test.mjs tests/seat-wakeowed.test.mjs 2>&1 | grep -E \"^\u2716|^\u2139 (pass|fail)\"",
+  "escalated_at": "2026-12-17T19:02:05.060Z",
+  "due": "2026-12-17T19:02:06.775Z",
+  "fired_at": "2026-12-17T19:02:06.777Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 gate toolu_01LWr2zKU1ddQUsbXbrsUPRM (tool-confirmation) turn cbd38a1d-442c-4fb5-a3b8-835fd141af03. opened 2026-12-17T19:02:05.060Z (1s ago). why uncovered: command not in envelope: const. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH COPYFILE_DISABLE=1; python3 - <<'EOF'\np='tests/fixtures/seat-host-fakes.mjs'\ns=open(p).read()\ns=s.replace(\"  const secret = crypto.randomBytes(32);\",\"  const secret = restore?.secret ? Buffer.from(restore.secret, 'hex') : crypto.randomBytes(32);\")\ns=s.replace(\"snapshot: () => ({ n, sessions:\",\"snapshot: () => ({ n, secret: secret.toString('hex'), sessions:\")\nopen(p,'w').write(s)\np='tests/seat-confine.test.mjs'\ns=open(p).read()\ns=s.replace(\"(args[0] === 'archive' ? { code: 1\",\"(args[0] === 'archive' && !args.includes('--dry-run') ? { code: 1\")\nopen(p,'w').write(s)\nEOF\nnode --test tests/seat-confine.test.mjs tests/seat-wakeowed.test.mjs 2>&1 | grep -E \"^\u2716|^\u2139 (pass|fail)\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 --gate toolu_01LWr2zKU1ddQUsbXbrsUPRM (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
