@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-e2caa41f0bdb",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_0142U551c8iE83ETmD7MHLP5",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/b8111866-b5b4-4762-b97e-2f5c36989efe",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "e950ab59-1df1-482e-af31-dc9cc6fedfb5"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "redirect target not resolvable: $S/schema.json",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/meta-adapter; S=$PWD/scratch; export MUSE_LOGIN=0 MUSE_NO_AUTO_UPDATE=1 XDG_CONFIG_HOME=$S/xdg; cat $S/bin/.muse-version; $S/bin/muse --help 2>&1 | head -40; echo ---SCHEMA; $S/bin/muse schema > $S/schema.json 2>$S/schema.err; echo rc=$?; wc -c $S/schema.json $S/schema.err; head -c 1500 $S/schema.json; cat $S/schema.err | head",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/meta-adapter; S=$PWD/scratch; export MUSE_LOGIN=0 MUSE_NO_AUTO_UPDATE=1 XDG_CONFIG_HOME=$S/xdg; cat $S/bin/.muse-version; $S/bin/muse --help 2>&1 | head -40; echo ---SCHEMA; $S/bin/muse schema > $S/schema.json 2>$S/schema.err; echo rc=$?; wc -c $S/schema.json $S/schema.err; head -c 1500 $S/schema.json; cat $S/schema.err | head",
+  "escalated_at": "2026-12-18T04:12:41.188Z",
+  "due": "2026-12-18T04:12:42.632Z",
+  "fired_at": "2026-12-18T04:12:42.633Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/b8111866-b5b4-4762-b97e-2f5c36989efe",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/b8111866-b5b4-4762-b97e-2f5c36989efe gate toolu_0142U551c8iE83ETmD7MHLP5 (tool-confirmation) turn e950ab59-1df1-482e-af31-dc9cc6fedfb5. opened 2026-12-18T04:12:41.188Z (1s ago). why uncovered: redirect target not resolvable: $S/schema.json. exact gate text:\ncd ~/ahpd-spike/work/meta-adapter; S=$PWD/scratch; export MUSE_LOGIN=0 MUSE_NO_AUTO_UPDATE=1 XDG_CONFIG_HOME=$S/xdg; cat $S/bin/.muse-version; $S/bin/muse --help 2>&1 | head -40; echo ---SCHEMA; $S/bin/muse schema > $S/schema.json 2>$S/schema.err; echo rc=$?; wc -c $S/schema.json $S/schema.err; head -c 1500 $S/schema.json; cat $S/schema.err | head\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/b8111866-b5b4-4762-b97e-2f5c36989efe --gate toolu_0142U551c8iE83ETmD7MHLP5 (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
