@@ -1,0 +1,6 @@
+escalated gate toolu_01JS5kCMkrnBdevUVzyEXh6e (tool-confirmation) on ahp-session:/aafaa10d-d8e6-4227-879c-03294e6e73f3 turn c2b380db-a829-4ae5-9e9c-9d6afb9930b4. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-a17bada02787 --by <hand>. command: cd ~/ahpd-spike/work; python3 -I -c "
+import json
+d=json.load(open('register-mcp/snapshot-live/dispatch-ledger.json'))
+r=d['dispatches']
+l=[x for x in r if x.get('landing')][:2]
+for x in l: print(x['d

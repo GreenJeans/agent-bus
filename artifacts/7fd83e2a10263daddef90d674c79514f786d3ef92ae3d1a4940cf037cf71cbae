@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-a17bada02787",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/aafaa10d-d8e6-4227-879c-03294e6e73f3",
+    "turnId": "c2b380db-a829-4ae5-9e9c-9d6afb9930b4",
+    "gateId": "toolu_01JS5kCMkrnBdevUVzyEXh6e",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work; python3 -I -c \"\nimport json\nd=json.load(open('register-mcp/snapshot-live/dispatch-ledger.json'))\nr=d['dispatches']\nl=[x for x in r if x.get('landing')][:2]\nfor x in l: print(x['dispatch_id'],json.dumps(x['landing'])[:400])\nv=[x for x in r if x.get('verify_receipt')][:1]\nfor x in v: print(json.dumps(x['verify_receipt'])[:500])\nprint(json.dumps(d.get('schema') or [k for k in d if k!='dispatches']))\nprint(sorted(set(x.get('verify_disposition') for x in r if x.get('verify_dispo",
+  "escalated_at": "2026-12-18T13:30:51.767Z",
+  "due": "2026-12-18T13:30:51.767Z",
+  "fired_at": "2026-12-18T13:30:51.953Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01JS5kCMkrnBdevUVzyEXh6e (tool-confirmation) on ahp-session:/aafaa10d-d8e6-4227-879c-03294e6e73f3 turn c2b380db-a829-4ae5-9e9c-9d6afb9930b4. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-a17bada02787 --by <hand>. command: cd ~/ahpd-spike/work; python3 -I -c \"\nimport json\nd=json.load(open('register-mcp/snapshot-live/dispatch-ledger.json'))\nr=d['dispatches']\nl=[x for x in r if x.get('landing')][:2]\nfor x in l: print(x['d",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
