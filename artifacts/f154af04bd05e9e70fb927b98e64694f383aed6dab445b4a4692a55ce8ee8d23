@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-514a61ab2896",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01WxhfRtw4YC7G8DWCNao74h",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: open",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'\np=\"coordinator-board.py\"\ns=open(p).read()\nold='''    title = inv[\"title\"] or \"\"\n    if len(title) > 90:'''\nnew='''    # The function half of the heading only: the residue half after \" \u2014 \"\n    # names the legacy instantiation, which this widget never renders.\n    title = (inv[\"title\"] or \"\").split(\" \u2014 \")[0].strip()\n    if len(title) > 90:'''\nassert old in s; s=s.replace(old,new); open(p,\"w\").write(s)\np=\"tests/test_seats_live_convenings.py\"\ns=open(p).read()\nfor a,b in [('''        self.assertIn(\"labels via provenance_alias (read-side): 4 resolved, 1 shape, \"\n                      \"2 unknown\", self.text)''','''        # 5 open rows: Reed, \"Vera (Deputy Compiler)\", \"verification (Reed)\"\n        # resolve; \"sage\" is a shape; Thistle + two room names are unknown\n        self.assertIn(\"5 open row(s); labels via provenance_alias (read-side): 3 resolved, \"\n                      \"1 shape, 3 unknown\", self.text)'''),\n ('''\"hub dispatch ledger \", \"4 open row(s)\"):''','''\"hub dispatch ledger \", \"5 open row(s)\"):'''),\n ('''        self.assertIn(\"D-0125 i-4 \u201cCoordination function \u2014 the null case\", self.text)''',\n  '''        self.assertIn(\"D-0125 i-4 \u201cCoordination function\u201d\", self.text)\n        self.assertIn(\"D-0125 i-1 \u201cVerification function, counting half\u201d\", self.text)''')]:\n    assert a in s, a[:50]; s=s.replace(a,b)\nopen(p,\"w\").write(s)\nEOF\npython3 -m unittest tests.test_seats_live_convenings 2>&1 | tail -3",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'\np=\"coordinator-board.py\"\ns=open(p).read()\nold='''    title = inv[\"title\"] or \"\"\n    if len(title) > 90:'''\nnew='''    # The function half of the heading only: the residue half after \" \u2014 \"\n    # names the legacy instantiation, which this widget never renders.\n    title = (inv[\"title\"] or \"\").split(\" \u2014 \")[0].strip()\n    if len(title) > 90:'''\nassert old in s; s=s.replace(old,new); open(p,\"w\").write(s)\np=\"tests/test_seats_live_convenings.py\"\ns=open(p).read()\nfor a,b in [('''        self.assertIn(\"labels via provenance_alias (read-side): 4 resolved, 1 shape, \"\n                      \"2 unknown\", self.text)''','''        # 5 open rows: Reed, \"Vera (Deputy Compiler)\", \"verification (Reed)\"\n        # resolve; \"sage\" is a shape; Thistle + two room names are unknown\n        self.assertIn(\"5 open row(s); labels via provenance_alias (read-side): 3 resolved, \"\n                      \"1 shape, 3 unknown\", self.text)'''),\n ('''\"hub dispatch ledger \", \"4 open row(s)\"):''','''\"hub dispatch ledger \", \"5 open row(s)\"):'''),\n ('''        self.assertIn(\"D-0125 i-4 \u201cCoordination function \u2014 the null case\", self.text)''',\n  '''        self.assertIn(\"D-0125 i-4 \u201cCoordination function\u201d\", self.text)\n        self.assertIn(\"D-0125 i-1 \u201cVerification function, counting half\u201d\", self.text)''')]:\n    assert a in s, a[:50]; s=s.replace(a,b)\nopen(p,\"w\").write(s)\nEOF\npython3 -m unittest tests.test_seats_live_convenings 2>&1 | tail -3",
+  "escalated_at": "2026-12-17T17:44:57.757Z",
+  "due": "2026-12-17T17:44:59.392Z",
+  "fired_at": "2026-12-17T17:44:59.394Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01WxhfRtw4YC7G8DWCNao74h (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T17:44:57.757Z (1s ago). why uncovered: forbidden: open. exact gate text:\ncd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'\np=\"coordinator-board.py\"\ns=open(p).read()\nold='''    title = inv[\"title\"] or \"\"\n    if len(title) > 90:'''\nnew='''    # The function half of the heading only: the residue half after \" \u2014 \"\n    # names the legacy instantiation, which this widget never renders.\n    title = (inv[\"title\"] or \"\").split(\" \u2014 \")[0].strip()\n    if len(title) > 90:'''\nassert old in s; s=s.replace(old,new); open(p,\"w\").write(s)\np=\"tests/test_seats_live_convenings.py\"\ns=open(p).read()\nfor a,b in [('''        self.assertIn(\"labels via provenance_alias (read-side): 4 resolved, 1 shape, \"\n                      \"2 unknown\", self.text)''','''        # 5 open rows: Reed, \"Vera (Deputy Compiler)\", \"verification (Reed)\"\n        # resolve; \"sage\" is a shape; Thistle + two room names are unknown\n        self.assertIn(\"5 open row(s); labels via provenance_alias (read-side): 3 resolved, \"\n                      \"1 shape, 3 unknown\", self.text)'''),\n ('''\"hub dispatch ledger \", \"4 open row(s)\"):''','''\"hub dispatch ledger \", \"5 open row(s)\"):'''),\n ('''        self.assertIn(\"D-0125 i-4 \u201cCoordination function \u2014 the null case\", self.text)''',\n  '''        self.assertIn(\"D-0125 i-4 \u201cCoordination function\u201d\", self.text)\n        self.assertIn(\"D-0125 i-1 \u201cVerification function, counting half\u201d\", self.text)''')]:\n    assert a in s, a[:50]; s=s.replace(a,b)\nopen(p,\"w\").write(s)\nEOF\npython3 -m unittest tests.test_seats_live_convenings 2>&1 | tail -3\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01WxhfRtw4YC7G8DWCNao74h (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01WxhfRtw4YC7G8DWCNao74h",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01WxhfRtw4YC7G8DWCNao74h"
+    }
+  ]
+}
