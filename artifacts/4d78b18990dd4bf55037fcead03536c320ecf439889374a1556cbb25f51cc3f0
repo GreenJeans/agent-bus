@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-e454defc34e1",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01YDLYNuAeKUeBS4jJJHXTwr",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "98d42f8f-23fb-4a91-bd0d-daa2a595d981"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: const",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh/mcp-servers/agent-mesh; export PATH=/opt/homebrew/bin:$PATH; python3 - <<'EOF'\np='src/seat-host.ts'\ns=open(p).read()\ns=s.replace(\"  const { receiptHash: _old, ...body } = runnerReceipt;\\n\",\"  const body: Omit<MergedReceipt, 'receiptHash'> = { ...runnerReceipt };\\n  delete (body as { receiptHash?: string }).receiptHash;\\n\",1)\nopen(p,'w').write(s)\nEOF\nnpx tsc -b && npx eslint src/seat-host.ts src/seat-receipt.ts src/seat-host-cli.ts tests/seat-close-attested.test.mjs 2>&1 | tail -5; node --test tests/seat-close-attested.test.mjs tests/seat-host.test.mjs 2>&1 | grep \"^\u2139 \\(tests\\|pass\\|fail\\)\"",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh/mcp-servers/agent-mesh; export PATH=/opt/homebrew/bin:$PATH; python3 - <<'EOF'\np='src/seat-host.ts'\ns=open(p).read()\ns=s.replace(\"  const { receiptHash: _old, ...body } = runnerReceipt;\\n\",\"  const body: Omit<MergedReceipt, 'receiptHash'> = { ...runnerReceipt };\\n  delete (body as { receiptHash?: string }).receiptHash;\\n\",1)\nopen(p,'w').write(s)\nEOF\nnpx tsc -b && npx eslint src/seat-host.ts src/seat-receipt.ts src/seat-host-cli.ts tests/seat-close-attested.test.mjs 2>&1 | tail -5; node --test tests/seat-close-attested.test.mjs tests/seat-host.test.mjs 2>&1 | grep \"^\u2139 \\(tests\\|pass\\|fail\\)\"",
+  "escalated_at": "2026-12-17T19:40:35.164Z",
+  "due": "2026-12-17T19:40:42.832Z",
+  "fired_at": "2026-12-17T19:40:42.834Z",
+  "age_s": 7,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 gate toolu_01YDLYNuAeKUeBS4jJJHXTwr (tool-confirmation) turn 98d42f8f-23fb-4a91-bd0d-daa2a595d981. opened 2026-12-17T19:40:35.164Z (7s ago). why uncovered: command not in envelope: const. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh/mcp-servers/agent-mesh; export PATH=/opt/homebrew/bin:$PATH; python3 - <<'EOF'\np='src/seat-host.ts'\ns=open(p).read()\ns=s.replace(\"  const { receiptHash: _old, ...body } = runnerReceipt;\\n\",\"  const body: Omit<MergedReceipt, 'receiptHash'> = { ...runnerReceipt };\\n  delete (body as { receiptHash?: string }).receiptHash;\\n\",1)\nopen(p,'w').write(s)\nEOF\nnpx tsc -b && npx eslint src/seat-host.ts src/seat-receipt.ts src/seat-host-cli.ts tests/seat-close-attested.test.mjs 2>&1 | tail -5; node --test tests/seat-close-attested.test.mjs tests/seat-host.test.mjs 2>&1 | grep \"^\u2139 \\(tests\\|pass\\|fail\\)\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_01YDLYNuAeKUeBS4jJJHXTwr (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}

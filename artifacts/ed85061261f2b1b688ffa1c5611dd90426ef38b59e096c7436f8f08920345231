@@ -1,0 +1,9 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 gate toolu_01YDLYNuAeKUeBS4jJJHXTwr (tool-confirmation) turn 98d42f8f-23fb-4a91-bd0d-daa2a595d981. opened 2026-12-17T19:40:35.164Z (7s ago). why uncovered: command not in envelope: const. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh/mcp-servers/agent-mesh; export PATH=/opt/homebrew/bin:$PATH; python3 - <<'EOF'
+p='src/seat-host.ts'
+s=open(p).read()
+s=s.replace("  const { receiptHash: _old, ...body } = runnerReceipt;\n","  const body: Omit<MergedReceipt, 'receiptHash'> = { ...runnerReceipt };\n  delete (body as { receiptHash?: string }).receiptHash;\n",1)
+open(p,'w').write(s)
+EOF
+npx tsc -b && npx eslint src/seat-host.ts src/seat-receipt.ts src/seat-host-cli.ts tests/seat-close-attested.test.mjs 2>&1 | tail -5; node --test tests/seat-close-attested.test.mjs tests/seat-host.test.mjs 2>&1 | grep "^ℹ \(tests\|pass\|fail\)"
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_01YDLYNuAeKUeBS4jJJHXTwr (keyed ticket)
