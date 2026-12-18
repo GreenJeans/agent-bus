@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-1daa3d4d322b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_011PB7tSSuGg52UCaCgNNsd4",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/589092ca-12dc-46ff-9d01-6853e47c59b1",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "6bea5053-a1e6-4e9e-bb3f-d75237ae0799"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "no registered workdir for the session (no-registered-workdir)",
+  "classification": "uncovered:no-workdir",
+  "gate_text": "cat README.md DONE-TYLER-SPECIALIST-V0.md && find bin build recipe registry src tests library-parts -type f | xargs ls -la && cat spec.json KICKOFF-REM.txt",
+  "gate_text_truncated": false,
+  "command_shape": "cat README.md DONE-TYLER-SPECIALIST-V0.md && find bin build recipe registry src tests library-parts -type f | xargs ls -la && cat spec.json KICKOFF-REM.txt",
+  "escalated_at": "2026-12-18T19:04:21.796Z",
+  "due": "2026-12-18T19:04:23.331Z",
+  "fired_at": "2026-12-18T19:04:23.332Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/589092ca-12dc-46ff-9d01-6853e47c59b1",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/589092ca-12dc-46ff-9d01-6853e47c59b1 gate toolu_011PB7tSSuGg52UCaCgNNsd4 (tool-confirmation) turn 6bea5053-a1e6-4e9e-bb3f-d75237ae0799. opened 2026-12-18T19:04:21.796Z (1s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:\ncat README.md DONE-TYLER-SPECIALIST-V0.md && find bin build recipe registry src tests library-parts -type f | xargs ls -la && cat spec.json KICKOFF-REM.txt\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/589092ca-12dc-46ff-9d01-6853e47c59b1 --gate toolu_011PB7tSSuGg52UCaCgNNsd4 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_011PB7tSSuGg52UCaCgNNsd4",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/589092ca-12dc-46ff-9d01-6853e47c59b1"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/589092ca-12dc-46ff-9d01-6853e47c59b1 --gate toolu_011PB7tSSuGg52UCaCgNNsd4"
+    }
+  ]
+}
