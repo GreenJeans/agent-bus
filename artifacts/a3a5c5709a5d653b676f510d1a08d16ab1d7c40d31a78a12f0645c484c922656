@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-1ab328c98eeb",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01C5NepMM6bcx3ttjoRoV2vK",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/205a4a69-620a-46d9-8e5a-d87fbc0115f1",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "7531be97-be31-4fb0-865a-18a6291d400a"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/amend-close/agent-mesh && git remote -v | head -2; git config core.sshCommand; ls ~/.ssh; export GIT_SSH_COMMAND=\"ssh -o BatchMode=yes\"; git ls-remote origin 'refs/heads/build/ftv3*' 'refs/heads/*audit*' 2>&1 | head; ls ~/ahpd-spike/work/convene-records | head; ls -d ~/ahpd-spike/work/ftv34* ~/ahpd-spike/work/*ftv34* 2>/dev/null",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/amend-close/agent-mesh && git remote -v | head -2; git config core.sshCommand; ls ~/.ssh; export GIT_SSH_COMMAND=\"ssh -o BatchMode=yes\"; git ls-remote origin 'refs/heads/build/ftv3*' 'refs/heads/*audit*' 2>&1 | head; ls ~/ahpd-spike/work/convene-records | head; ls -d ~/ahpd-spike/work/ftv34* ~/ahpd-spike/work/*ftv34* 2>/dev/null",
+  "escalated_at": "2026-12-18T14:52:47.451Z",
+  "due": "2026-12-18T14:52:53.155Z",
+  "fired_at": "2026-12-18T14:52:53.156Z",
+  "age_s": 5,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/205a4a69-620a-46d9-8e5a-d87fbc0115f1",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/205a4a69-620a-46d9-8e5a-d87fbc0115f1 gate toolu_01C5NepMM6bcx3ttjoRoV2vK (tool-confirmation) turn 7531be97-be31-4fb0-865a-18a6291d400a. opened 2026-12-18T14:52:47.451Z (5s ago). why uncovered: forbidden: ssh. exact gate text:\ncd ~/ahpd-spike/work/amend-close/agent-mesh && git remote -v | head -2; git config core.sshCommand; ls ~/.ssh; export GIT_SSH_COMMAND=\"ssh -o BatchMode=yes\"; git ls-remote origin 'refs/heads/build/ftv3*' 'refs/heads/*audit*' 2>&1 | head; ls ~/ahpd-spike/work/convene-records | head; ls -d ~/ahpd-spike/work/ftv34* ~/ahpd-spike/work/*ftv34* 2>/dev/null\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/205a4a69-620a-46d9-8e5a-d87fbc0115f1 --gate toolu_01C5NepMM6bcx3ttjoRoV2vK (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01C5NepMM6bcx3ttjoRoV2vK",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/205a4a69-620a-46d9-8e5a-d87fbc0115f1"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/205a4a69-620a-46d9-8e5a-d87fbc0115f1 --gate toolu_01C5NepMM6bcx3ttjoRoV2vK"
+    }
+  ]
+}
