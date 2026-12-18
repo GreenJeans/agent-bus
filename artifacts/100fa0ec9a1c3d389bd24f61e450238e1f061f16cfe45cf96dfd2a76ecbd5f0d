@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-c9a339958641",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01JhujT2HmqRysA7si6zRxmH",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f0922eff-7c2a-4ab1-ab72-7622188ae954",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "c3ece2de-5d06-49c2-a28b-81c81f099198"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: curl",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "lsof -nP -iTCP:9193 -sTCP:LISTEN; launchctl list | grep -i -E \"fleet|bridge\"; ls ~/Library/LaunchAgents | grep -i -E \"fleet|bridge\"; curl -s -m5 127.0.0.1:9193/ | head -c 600",
+  "gate_text_truncated": false,
+  "command_shape": "lsof -nP -iTCP:9193 -sTCP:LISTEN; launchctl list | grep -i -E \"fleet|bridge\"; ls ~/Library/LaunchAgents | grep -i -E \"fleet|bridge\"; curl -s -m5 127.0.0.1:9193/ | head -c 600",
+  "escalated_at": "2026-12-18T12:59:45.307Z",
+  "due": "2026-12-18T12:59:46.969Z",
+  "fired_at": "2026-12-18T12:59:46.971Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f0922eff-7c2a-4ab1-ab72-7622188ae954",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f0922eff-7c2a-4ab1-ab72-7622188ae954 gate toolu_01JhujT2HmqRysA7si6zRxmH (tool-confirmation) turn c3ece2de-5d06-49c2-a28b-81c81f099198. opened 2026-12-18T12:59:45.307Z (1s ago). why uncovered: forbidden: curl. exact gate text:\nlsof -nP -iTCP:9193 -sTCP:LISTEN; launchctl list | grep -i -E \"fleet|bridge\"; ls ~/Library/LaunchAgents | grep -i -E \"fleet|bridge\"; curl -s -m5 127.0.0.1:9193/ | head -c 600\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f0922eff-7c2a-4ab1-ab72-7622188ae954 --gate toolu_01JhujT2HmqRysA7si6zRxmH (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
