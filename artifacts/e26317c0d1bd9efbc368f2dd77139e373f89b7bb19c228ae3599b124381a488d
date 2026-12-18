@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-1e3760335ab9",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07",
+    "turnId": "bc4553b2-4d31-41bf-a989-b0d5a38265ef",
+    "gateId": "toolu_01PUfXJXWNu6QGHPJzSVAtek",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cat > src/host-grants.ts <<'EOF'\n// Host \u00d7 grant binding (S15 C2-a, decision #418). A descriptor's tool-grants and credential-scope are values on axes; whether the host\n// can honour them is a property of the host profile. The planner reads the binding at plan: a grant with no seat grant behind it on the\n// serving host, or a host table whose seat grants the seat host cannot enforce, refuses at plan (never found at runtime); and the\n// grants the seat will actually run with are recorded in the m",
+  "escalated_at": "2026-12-17T17:35:44.819Z",
+  "due": "2026-12-17T17:35:44.819Z",
+  "fired_at": "2026-12-17T17:35:45.030Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01PUfXJXWNu6QGHPJzSVAtek (tool-confirmation) on ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 turn bc4553b2-4d31-41bf-a989-b0d5a38265ef. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-1e3760335ab9 --by <hand>. command: cat > src/host-grants.ts <<'EOF'\n// Host \u00d7 grant binding (S15 C2-a, decision #418). A descriptor's tool-grants and credential-scope are values on axes; whether the host\n// can honour them is a propert",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
