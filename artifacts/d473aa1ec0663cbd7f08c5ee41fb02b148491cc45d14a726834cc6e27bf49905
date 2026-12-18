@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-3e90a9df6ae6",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_015tUmUVxBhAr8eoGrxN1Xx3",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/49e462ce-602a-4739-8726-ff7cb5ff84dd",
+    "target": "ws://100.68.246.116:9191/",
+    "turnId": "77af1b3c-c093-45d6-8b87-5325b1a9198d"
+  },
+  "target": "ws://100.68.246.116:9191/",
+  "why": "no registered workdir for the session (no-registered-workdir)",
+  "classification": "uncovered:no-workdir",
+  "gate_text": "cd /var/lib/ahpd/work/r26-wave-merge; cat spec.json; cd /var/lib/ahpd/repos/agent-mesh && git status | head; git remote -v; git fetch --all 2>&1 | tail -20; git log --oneline -3 origin/main",
+  "gate_text_truncated": false,
+  "command_shape": "cd /var/lib/ahpd/work/r26-wave-merge; cat spec.json; cd /var/lib/ahpd/repos/agent-mesh && git status | head; git remote -v; git fetch --all 2>&1 | tail -20; git log --oneline -3 origin/main",
+  "escalated_at": "2026-12-18T23:28:59.203Z",
+  "due": "2026-12-18T23:29:01.302Z",
+  "fired_at": "2026-12-18T23:29:01.306Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/49e462ce-602a-4739-8726-ff7cb5ff84dd",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/49e462ce-602a-4739-8726-ff7cb5ff84dd gate toolu_015tUmUVxBhAr8eoGrxN1Xx3 (tool-confirmation) turn 77af1b3c-c093-45d6-8b87-5325b1a9198d. opened 2026-12-18T23:28:59.203Z (2s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:\ncd /var/lib/ahpd/work/r26-wave-merge; cat spec.json; cd /var/lib/ahpd/repos/agent-mesh && git status | head; git remote -v; git fetch --all 2>&1 | tail -20; git log --oneline -3 origin/main\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/49e462ce-602a-4739-8726-ff7cb5ff84dd --gate toolu_015tUmUVxBhAr8eoGrxN1Xx3 (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
