@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-989a6f4dfc1a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01RuMGjhphzFmXW8Tno4cnYb",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "36c98097-6768-4388-abf8-6fca3028e2cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: self.assertNotIn(\"<script\",",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/tv31-controls/agent-mesh/traceview/tests && python3 - <<'EOF'\np='test_skin.py'; s=open(p).read()\nold='''        self.assertNotIn(\"<script\", page)  # no client code: text-first, no build step'''\nnew='''        # text-first, no build step: the page's one script is the pausable refresh (F-TV-31 item 5);\n        # it has no src and nothing else in the page carries client code\n        self.assertEqual(page.count(\"<script\"), 1)\n        self.assertNotIn(\"<script src\", page)'''\nassert old in s; s=s.replace(old,new); open(p,'w').write(s)\np='test_ahp_client.py'; s=open(p).read()\nold='''        self.assertNotIn(\"<script\", self.page)\n\n    def test_AH20'''\nnew='''        self.assertEqual(self.page.count(\"<script\"), 1)  # only the pausable refresh (F-TV-31 item 5)\n\n    def test_AH20'''\nassert old in s; s=s.replace(old,new); open(p,'w').write(s)\np='test_skin_v11.py'; s=open(p).read()\na=s.index(\"    def test_RF1_dashboard_auto_refreshes_without_script(self):\")\nb=s.index('        self.assertIn(\"page generated 2026-12-15T02:30:00Z\", page)  # render stamp kept')\ns=s[:a]+'''    def test_RF1_dashboard_auto_refreshes_and_pauses_while_the_operator_has_something_open(self):\n        \"\"\"F-TV-31 item 5: a bare meta refresh reloads under the operator; the refresh is a script\n        timer that pauses, with the meta refresh kept as the <noscript> fallback.\"\"\"\n        page = cli.render_html(api.build_snapshot(F.fixture_config(), now=F.NOW))\n        self.assertEqual(page.count('<meta http-equiv=\"refresh\" content=\"60\">'), 1)\n        self.assertIn('<noscript><meta http-equiv=\"refresh\" content=\"60\"></noscript>', page)\n        self.assertLess(page.index('http-equiv=\"refresh\"'), page.index(\"</head>\"))\n        self.assertEqual(page.count(\"<script\"), 1)\n        self.assertNotIn(\"<script src\", page)\n        self.assertNotRegex(page, r\"\\\\son[a-z]+=\")  # no inline handlers\n        js = page[page.index(\"<script>\"):page.index(\"</script>\")]\n        self.assertIn(\"MS=60000\", js)\n        for needle in (\"details\", \"getSelection\", \"closest('form,[data-confirm-card]')\", \"location.reload()\",\n                       \"auto-refresh PAUSED\", \"data-refresh-state\"):\n            self.assertIn(needle, js)\n        self.assertNotIn(\"fetch(\", js)\n        self.assertNotIn(\"XMLHttpRequest\", js)\n        self.assertIn(\"<span data-refresh-state></span>\", page)  # where the page says it is paused\n        self.assertIn(\"refreshes every 60s unless something is open\", page)\n'''+s[b:]\nopen(p,'w').write(s)\nEOF\ncd ../.. && export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=. python3 -m unittest discover -s traceview/tests 2>&1 | grep -E \"^(FAIL|ERROR|Ran|OK|FAILED)\"",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/tv31-controls/agent-mesh/traceview/tests && python3 - <<'EOF'\np='test_skin.py'; s=open(p).read()\nold='''        self.assertNotIn(\"<script\", page)  # no client code: text-first, no build step'''\nnew='''        # text-first, no build step: the page's one script is the pausable refresh (F-TV-31 item 5);\n        # it has no src and nothing else in the page carries client code\n        self.assertEqual(page.count(\"<script\"), 1)\n        self.assertNotIn(\"<script src\", page)'''\nassert old in s; s=s.replace(old,new); open(p,'w').write(s)\np='test_ahp_client.py'; s=open(p).read()\nold='''        self.assertNotIn(\"<script\", self.page)\n\n    def test_AH20'''\nnew='''        self.assertEqual(self.page.count(\"<script\"), 1)  # only the pausable refresh (F-TV-31 item 5)\n\n    def test_AH20'''\nassert old in s; s=s.replace(old,new); open(p,'w').write(s)\np='test_skin_v11.py'; s=open(p).read()\na=s.index(\"    def test_RF1_dashboard_auto_refreshes_without_script(self):\")\nb=s.index('        self.assertIn(\"page generated 2026-12-15T02:30:00Z\", page)  # render stamp kept')\ns=s[:a]+'''    def test_RF1_dashboard_auto_refreshes_and_pauses_while_the_operator_has_something_open(self):\n        \"\"\"F-TV-31 item 5: a bare meta refresh reloads under the operator; the refresh is a script\n        timer that pauses, with the meta refresh kept as the <noscript> fallback.\"\"\"\n        page = cli.render_html(api.build_snapshot(F.fixture_config(), now=F.NOW))\n        self.assertEqual(page.count('<meta http-equiv=\"refresh\" content=\"60\">'), 1)\n        self.assertIn('<noscript><meta http-equiv=\"refresh\" content=\"60\"></noscript>', page)\n        self.assertLess(page.index('http-equiv=\"refresh\"'), page.index(\"</head>\"))\n        self.assertEqual(page.count(\"<script\"), 1)\n        self.assertNotIn(\"<script src\", page)\n        self.assertNotRegex(page, r\"\\\\son[a-z]+=\")  # no inline handlers\n        js = page[page.index(\"<script>\"):page.index(\"</script>\")]\n        self.assertIn(\"MS=60000\", js)\n        for needle in (\"details\", \"getSelection\", \"closest('form,[data-confirm-card]')\", \"location.reload()\",\n                       \"auto-refresh PAUSED\", \"data-refresh-state\"):\n            self.assertIn(needle, js)\n        self.assertNotIn(\"fetch(\", js)\n        self.assertNotIn(\"XMLHttpRequest\", js)\n        self.assertIn(\"<span data-refresh-state></span>\", page)  # where the page says it is paused\n        self.assertIn(\"refreshes every 60s unless something is open\", page)\n'''+s[b:]\nopen(p,'w').write(s)\nEOF\ncd ../.. && export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=. python3 -m unittest discover -s traceview/tests 2>&1 | grep -E \"^(FAIL|ERROR|Ran|OK|FAILED)\"",
+  "escalated_at": "2026-12-17T21:12:43.018Z",
+  "due": "2026-12-17T21:12:44.583Z",
+  "fired_at": "2026-12-17T21:12:44.585Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_01RuMGjhphzFmXW8Tno4cnYb (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T21:12:43.018Z (1s ago). why uncovered: command not in envelope: self.assertNotIn(\"<script\",. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/tv31-controls/agent-mesh/traceview/tests && python3 - <<'EOF'\np='test_skin.py'; s=open(p).read()\nold='''        self.assertNotIn(\"<script\", page)  # no client code: text-first, no build step'''\nnew='''        # text-first, no build step: the page's one script is the pausable refresh (F-TV-31 item 5);\n        # it has no src and nothing else in the page carries client code\n        self.assertEqual(page.count(\"<script\"), 1)\n        self.assertNotIn(\"<script src\", page)'''\nassert old in s; s=s.replace(old,new); open(p,'w').write(s)\np='test_ahp_client.py'; s=open(p).read()\nold='''        self.assertNotIn(\"<script\", self.page)\n\n    def test_AH20'''\nnew='''        self.assertEqual(self.page.count(\"<script\"), 1)  # only the pausable refresh (F-TV-31 item 5)\n\n    def test_AH20'''\nassert old in s; s=s.replace(old,new); open(p,'w').write(s)\np='test_skin_v11.py'; s=open(p).read()\na=s.index(\"    def test_RF1_dashboard_auto_refreshes_without_script(self):\")\nb=s.index('        self.assertIn(\"page generated 2026-12-15T02:30:00Z\", page)  # render stamp kept')\ns=s[:a]+'''    def test_RF1_dashboard_auto_refreshes_and_pauses_while_the_operator_has_something_open(self):\n        \"\"\"F-TV-31 item 5: a bare meta refresh reloads under the operator; the refresh is a script\n        timer that pauses, with the meta refresh kept as the <noscript> fallback.\"\"\"\n        page = cli.render_html(api.build_snapshot(F.fixture_config(), now=F.NOW))\n        self.assertEqual(page.count('<meta http-equiv=\"refresh\" content=\"60\">'), 1)\n        self.assertIn('<noscript><meta http-equiv=\"refresh\" content=\"60\"></noscript>', page)\n        self.assertLess(page.index('http-equiv=\"refresh\"'), page.index(\"</head>\"))\n        self.assertEqual(page.count(\"<script\"), 1)\n        self.assertNotIn(\"<script src\", page)\n        self.assertNotRegex(page, r\"\\\\son[a-z]+=\")  # no inline handlers\n        js = page[page.index(\"<script>\"):page.index(\"</script>\")]\n        self.assertIn(\"MS=60000\", js)\n        for needle in (\"details\", \"getSelection\", \"closest('form,[data-confirm-card]')\", \"location.reload()\",\n                       \"auto-refresh PAUSED\", \"data-refresh-state\"):\n            self.assertIn(needle, js)\n        self.assertNotIn(\"fetch(\", js)\n        self.assertNotIn(\"XMLHttpRequest\", js)\n        self.assertIn(\"<span data-refresh-state></span>\", page)  # where the page says it is paused\n        self.assertIn(\"refreshes every 60s unless something is open\", page)\n'''+s[b:]\nopen(p,'w').write(s)\nEOF\ncd ../.. && export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=. python3 -m unittest discover -s traceview/tests 2>&1 | grep -E \"^(FAIL|ERROR|Ran|OK|FAILED)\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01RuMGjhphzFmXW8Tno4cnYb (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01RuMGjhphzFmXW8Tno4cnYb",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01RuMGjhphzFmXW8Tno4cnYb"
+    }
+  ]
+}
