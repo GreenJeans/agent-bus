@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-fb98d81b09fd",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b",
+    "gateId": "toolu_01Cix5GggADDGPUrxhxcCoaT",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && sed -i 's/v = gc.classify_gate(tool, ti, workdir, also_write=ws\\[\"also_write\"\\])/v = gc.classify_gate(tool, ti, workdir, also_write=ws[\"also_write\"], fleet_work=self.cfg[\"work_root\"])/' gate_answer_leg.py && grep -n \"fleet_work=self\" gate_answer_leg.py; sed -n 259,300p tests/test_gate_event_leg.py; sed -n 20,141p tests/gr_fixtures.py",
+  "escalated_at": "2026-12-17T20:29:29.602Z",
+  "due": "2026-12-17T20:29:29.602Z",
+  "fired_at": "2026-12-17T20:29:29.799Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Cix5GggADDGPUrxhxcCoaT (tool-confirmation) on ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-fb98d81b09fd --by <hand>. command: cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && sed -i 's/v = gc.classify_gate(tool, ti, workdir, also_write=ws\\[\"also_write\"\\])/v = gc.classify_gate(tool, ti, workdir, also_write=ws[\"als",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
