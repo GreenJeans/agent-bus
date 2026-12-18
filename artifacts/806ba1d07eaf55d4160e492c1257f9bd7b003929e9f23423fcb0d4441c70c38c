@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-734fb53da542",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01EyVgPYVosmwMCiKAFJ8k8C",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "36c98097-6768-4388-abf8-6fca3028e2cd"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: import",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=.:traceview/tests python3 - <<'EOF'\nimport test_tv31_controls as T, re\nfrom traceview import cli\ndoc,g=T.widened_doc()\npage=cli.render_html(doc)\nnow=T.now_section(page)\nfor li in re.findall(r'<li data-now-item=\"gated\".*?</li>', now, re.S)[:2]: print(li[:1800]); print('-----')\nprint(T.header(page))\nEOF",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=.:traceview/tests python3 - <<'EOF'\nimport test_tv31_controls as T, re\nfrom traceview import cli\ndoc,g=T.widened_doc()\npage=cli.render_html(doc)\nnow=T.now_section(page)\nfor li in re.findall(r'<li data-now-item=\"gated\".*?</li>', now, re.S)[:2]: print(li[:1800]); print('-----')\nprint(T.header(page))\nEOF",
+  "escalated_at": "2026-12-17T20:09:19.999Z",
+  "due": "2026-12-17T20:09:21.638Z",
+  "fired_at": "2026-12-17T20:09:21.640Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_01EyVgPYVosmwMCiKAFJ8k8C (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T20:09:19.999Z (1s ago). why uncovered: command not in envelope: import. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=.:traceview/tests python3 - <<'EOF'\nimport test_tv31_controls as T, re\nfrom traceview import cli\ndoc,g=T.widened_doc()\npage=cli.render_html(doc)\nnow=T.now_section(page)\nfor li in re.findall(r'<li data-now-item=\"gated\".*?</li>', now, re.S)[:2]: print(li[:1800]); print('-----')\nprint(T.header(page))\nEOF\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01EyVgPYVosmwMCiKAFJ8k8C (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01EyVgPYVosmwMCiKAFJ8k8C",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01EyVgPYVosmwMCiKAFJ8k8C"
+    }
+  ]
+}
