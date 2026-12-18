@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-cd428323183b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01AwTqeuwgxx4RZ1nHzatZ9L",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: ws",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='tools/leg_census.py'\ns=open(p).read()\ns=s.replace('''        ws = leg.resolve_session(sess, os.path.expanduser(ns.sessions_file), os.path.expanduser(ns.registry_dir), work_root)''','''        if sess not in ws_cache:\n            ws_cache[sess] = leg.resolve_session(sess, os.path.expanduser(ns.sessions_file),\n                                                 os.path.expanduser(ns.registry_dir), work_root)\n        ws = ws_cache[sess]''')\ns=s.replace('''    inferred = 0\n''','''    inferred = 0\n    ws_cache = {}\n''',1)\nopen(p,'w').write(s)\nE\ntime python3 tools/leg_census.py --events ~/workspace/gate-answer-leg/out/leg-events.jsonl --since 2026-12-16T16:45:00Z --until 2026-12-17T06:36:59Z --sessions-file ~/ahpd-spike/work/gate-answer/sessions.json --registry-dir ~/workspace/builds --work-root ~/ahpd-spike/work --classifier ~/ahpd-spike/work/gate-answer/gate-answer.py --json ../../census-raw.json | head -120",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='tools/leg_census.py'\ns=open(p).read()\ns=s.replace('''        ws = leg.resolve_session(sess, os.path.expanduser(ns.sessions_file), os.path.expanduser(ns.registry_dir), work_root)''','''        if sess not in ws_cache:\n            ws_cache[sess] = leg.resolve_session(sess, os.path.expanduser(ns.sessions_file),\n                                                 os.path.expanduser(ns.registry_dir), work_root)\n        ws = ws_cache[sess]''')\ns=s.replace('''    inferred = 0\n''','''    inferred = 0\n    ws_cache = {}\n''',1)\nopen(p,'w').write(s)\nE\ntime python3 tools/leg_census.py --events ~/workspace/gate-answer-leg/out/leg-events.jsonl --since 2026-12-16T16:45:00Z --until 2026-12-17T06:36:59Z --sessions-file ~/ahpd-spike/work/gate-answer/sessions.json --registry-dir ~/workspace/builds --work-root ~/ahpd-spike/work --classifier ~/ahpd-spike/work/gate-answer/gate-answer.py --json ../../census-raw.json | head -120",
+  "escalated_at": "2026-12-17T22:05:18.248Z",
+  "due": "2026-12-17T22:05:19.998Z",
+  "fired_at": "2026-12-17T22:05:19.999Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01AwTqeuwgxx4RZ1nHzatZ9L (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T22:05:18.248Z (1s ago). why uncovered: command not in envelope: ws. exact gate text:\ncd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='tools/leg_census.py'\ns=open(p).read()\ns=s.replace('''        ws = leg.resolve_session(sess, os.path.expanduser(ns.sessions_file), os.path.expanduser(ns.registry_dir), work_root)''','''        if sess not in ws_cache:\n            ws_cache[sess] = leg.resolve_session(sess, os.path.expanduser(ns.sessions_file),\n                                                 os.path.expanduser(ns.registry_dir), work_root)\n        ws = ws_cache[sess]''')\ns=s.replace('''    inferred = 0\n''','''    inferred = 0\n    ws_cache = {}\n''',1)\nopen(p,'w').write(s)\nE\ntime python3 tools/leg_census.py --events ~/workspace/gate-answer-leg/out/leg-events.jsonl --since 2026-12-16T16:45:00Z --until 2026-12-17T06:36:59Z --sessions-file ~/ahpd-spike/work/gate-answer/sessions.json --registry-dir ~/workspace/builds --work-root ~/ahpd-spike/work --classifier ~/ahpd-spike/work/gate-answer/gate-answer.py --json ../../census-raw.json | head -120\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01AwTqeuwgxx4RZ1nHzatZ9L (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
