@@ -1,0 +1,11 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01Gu4HY8LcVq6TcxNaHyQ8Ny (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T20:29:54.794Z (2s ago). why uncovered: command not in envelope: =. exact gate text:
+cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'
+p='gate_answer_leg.py'
+s=open(p).read()
+a='v = gc.classify_gate(tool, ti, workdir, also_write=ws["also_write"])'
+assert a in s
+s=s.replace(a,'v = gc.classify_gate(tool, ti, workdir, also_write=ws["also_write"], fleet_work=self.cfg["work_root"])')
+open(p,'w').write(s)
+E
+grep -n "fleet_work=self" gate_answer_leg.py
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01Gu4HY8LcVq6TcxNaHyQ8Ny (keyed ticket)
