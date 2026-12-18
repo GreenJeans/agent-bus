@@ -1,0 +1,54 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gx-d20b323ffb93",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362",
+    "turnId": "36c98097-6768-4388-abf8-6fca3028e2cd",
+    "gateId": "toolu_017pDXTasEUySXiffWKTdKED",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=. python3 -m unittest discover -s traceview/tests 2>&1 | tail -8; python3.13 -c 1 && PYTHONPATH=. python3.13 -m unittest discover -s traceview/tests 2>&1 | tail -4",
+  "escalated_at": "2026-12-17T16:45:56.384Z",
+  "due": "2026-12-17T17:15:56.384Z",
+  "fired_at": "2026-12-17T17:15:56.386Z",
+  "age_s": 1800,
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_017pDXTasEUySXiffWKTdKED (tool-confirmation) on ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 turn 36c98097-6768-4388-abf8-6fca3028e2cd. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-d20b323ffb93 --by <hand>. command: export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=. python3 -m unittest discover -s traceview/tests 2>&1 | tail -8; python3.13 -c 1 && PYTHONPATH=. python3.13 -m unittest discover -s traceview/tests 2",
+  "ack": null,
+  "surface": "MAIN CHAT",
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-d20b323ffb93 --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362"
+    }
+  ]
+}
