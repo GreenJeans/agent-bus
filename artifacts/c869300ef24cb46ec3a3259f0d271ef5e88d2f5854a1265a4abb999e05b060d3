@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-3bed927cc583",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01JNn2kMu4S1JNWPqyTkv9r4",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/535be5f5-7983-4602-b27d-77a03e1c372b",
+    "target": "ws://100.68.246.116:9191/",
+    "turnId": "597eca4f-b15b-409e-8470-558bb44c6038"
+  },
+  "target": "ws://100.68.246.116:9191/",
+  "why": "no registered workdir for the session (no-registered-workdir)",
+  "classification": "uncovered:no-workdir",
+  "gate_text": "cd /var/lib/ahpd/repos/agent-mesh; grep -rIn -i -E 'mutation|mutant' mcp-servers/agent-mesh/tests/xdev-invariant-census.mjs mcp-servers/agent-mesh/tests/xdev-invariant-support.mjs gate-router/tests/test_gr3_hardening.py lanes/langgraph/tests/test_replay.py mcp-servers/agent-mesh/tests/xdev-single-emission-check.mjs DONE-GR3.md | cut -c1-260 | head -30\necho ---; ls mcp-servers/agent-mesh mcp-servers/agent-mesh/src mcp-servers/agent-mesh/tests | head -90; ls tools/event-feed gate-router; ls /var/lib/ahpd/work/r26-f5 /var/lib/ahpd/work/r26-f1\nwhich node python3 stryker mutmut npx; node -v; python3 -V; nproc; free -m | head -2; git branch -r; git ls-remote origin 2>&1 | grep -i r26",
+  "gate_text_truncated": false,
+  "command_shape": "cd /var/lib/ahpd/repos/agent-mesh; grep -rIn -i -E 'mutation|mutant' mcp-servers/agent-mesh/tests/xdev-invariant-census.mjs mcp-servers/agent-mesh/tests/xdev-invariant-support.mjs gate-router/tests/test_gr3_hardening.py lanes/langgraph/tests/test_replay.py mcp-servers/agent-mesh/tests/xdev-single-emission-check.mjs DONE-GR3.md | cut -c1-260 | head -30\necho ---; ls mcp-servers/agent-mesh mcp-servers/agent-mesh/src mcp-servers/agent-mesh/tests | head -90; ls tools/event-feed gate-router; ls /var/lib/ahpd/work/r26-f5 /var/lib/ahpd/work/r26-f1\nwhich node python3 stryker mutmut npx; node -v; python3 -V; nproc; free -m | head -2; git branch -r; git ls-remote origin 2>&1 | grep -i r26",
+  "escalated_at": "2026-12-18T19:54:22.355Z",
+  "due": "2026-12-18T19:54:45.366Z",
+  "fired_at": "2026-12-18T19:54:45.377Z",
+  "age_s": 23,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/535be5f5-7983-4602-b27d-77a03e1c372b",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/535be5f5-7983-4602-b27d-77a03e1c372b gate toolu_01JNn2kMu4S1JNWPqyTkv9r4 (tool-confirmation) turn 597eca4f-b15b-409e-8470-558bb44c6038. opened 2026-12-18T19:54:22.355Z (23s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:\ncd /var/lib/ahpd/repos/agent-mesh; grep -rIn -i -E 'mutation|mutant' mcp-servers/agent-mesh/tests/xdev-invariant-census.mjs mcp-servers/agent-mesh/tests/xdev-invariant-support.mjs gate-router/tests/test_gr3_hardening.py lanes/langgraph/tests/test_replay.py mcp-servers/agent-mesh/tests/xdev-single-emission-check.mjs DONE-GR3.md | cut -c1-260 | head -30\necho ---; ls mcp-servers/agent-mesh mcp-servers/agent-mesh/src mcp-servers/agent-mesh/tests | head -90; ls tools/event-feed gate-router; ls /var/lib/ahpd/work/r26-f5 /var/lib/ahpd/work/r26-f1\nwhich node python3 stryker mutmut npx; node -v; python3 -V; nproc; free -m | head -2; git branch -r; git ls-remote origin 2>&1 | grep -i r26\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/535be5f5-7983-4602-b27d-77a03e1c372b --gate toolu_01JNn2kMu4S1JNWPqyTkv9r4 (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
