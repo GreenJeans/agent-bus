@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-73108c3380a7",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Dt3PBHVmxN6Sfitd6BM49u",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bc4553b2-4d31-41bf-a989-b0d5a38265ef"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: ##",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 - <<'EOF'\ns=open('replay-acceptance.sh').read()\ns=s[:s.index('echo \"## the same sheet on the PRE-pass')]\ns+='''\n# --- 2. C2-a: B2-C3 refuses at plan (the V-mu cell's own inputs: gather seat granted web, on host keel).\nV2=$W/convening-vmu2/c3-web-a\necho; echo \"## B2-C3a: plan the V-mu cell's granted seat (looker-web-a) on keel:\"\nnode dist/room-cli.js plan --spec $V2/inputs/room-spec.json --descriptor $V2/inputs/descriptors/looker-web-a.json \\\\\n  --sets-root $V2/sets --host-profile rooms/hosts/keel.json > $E/b2-c3.plan.json; echo \"exit $?\"\npython3 - <<PY\nimport json\no=json.load(open(\"$E/b2-c3.plan.json\")); print(o[\"error\"]); \nfor r in o[\"refusals\"]: print(json.dumps({k:r[k] for k in (\"axis\",\"value\",\"allowed\",\"rule\",\"fix\")},indent=1)); print(\"TEXT:\",r[\"text\"])\nPY\n\n# --- 3. C3-a: B1-C7 refuses self at plan (the V-mu cell's own inputs).\nV1=$W/convening-vmu1/c7-selfverify\necho; echo \"## B1-C7: plan the V-mu cell's self-verifying seat (verifier-self) on keel:\"\nnode dist/room-cli.js plan --spec $V1/inputs/room-spec.json --descriptor $V1/inputs/descriptors/verifier-self.json \\\\\n  --sets-root $V1/sets --host-profile rooms/hosts/keel.json > $E/b1-c7.plan.json; echo \"exit $?\"\npython3 - <<PY\nimport json\no=json.load(open(\"$E/b1-c7.plan.json\")); print(o[\"error\"])\nfor r in o[\"refusals\"]: print(json.dumps({k:r[k] for k in (\"axis\",\"value\",\"allowed\",\"rule\",\"fix\")},indent=1)); print(\"TEXT:\",r[\"text\"])\nPY\n'''\nopen('replay-acceptance.sh','w').write(s)\nEOF\nchmod +x replay-acceptance.sh && ./replay-acceptance.sh 2>&1 | tee replay-acceptance.out",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\ns=open('replay-acceptance.sh').read()\ns=s[:s.index('echo \"## the same sheet on the PRE-pass')]\ns+='''\n# --- 2. C2-a: B2-C3 refuses at plan (the V-mu cell's own inputs: gather seat granted web, on host keel).\nV2=$W/convening-vmu2/c3-web-a\necho; echo \"## B2-C3a: plan the V-mu cell's granted seat (looker-web-a) on keel:\"\nnode dist/room-cli.js plan --spec $V2/inputs/room-spec.json --descriptor $V2/inputs/descriptors/looker-web-a.json \\\\\n  --sets-root $V2/sets --host-profile rooms/hosts/keel.json > $E/b2-c3.plan.json; echo \"exit $?\"\npython3 - <<PY\nimport json\no=json.load(open(\"$E/b2-c3.plan.json\")); print(o[\"error\"]); \nfor r in o[\"refusals\"]: print(json.dumps({k:r[k] for k in (\"axis\",\"value\",\"allowed\",\"rule\",\"fix\")},indent=1)); print(\"TEXT:\",r[\"text\"])\nPY\n\n# --- 3. C3-a: B1-C7 refuses self at plan (the V-mu cell's own inputs).\nV1=$W/convening-vmu1/c7-selfverify\necho; echo \"## B1-C7: plan the V-mu cell's self-verifying seat (verifier-self) on keel:\"\nnode dist/room-cli.js plan --spec $V1/inputs/room-spec.json --descriptor $V1/inputs/descriptors/verifier-self.json \\\\\n  --sets-root $V1/sets --host-profile rooms/hosts/keel.json > $E/b1-c7.plan.json; echo \"exit $?\"\npython3 - <<PY\nimport json\no=json.load(open(\"$E/b1-c7.plan.json\")); print(o[\"error\"])\nfor r in o[\"refusals\"]: print(json.dumps({k:r[k] for k in (\"axis\",\"value\",\"allowed\",\"rule\",\"fix\")},indent=1)); print(\"TEXT:\",r[\"text\"])\nPY\n'''\nopen('replay-acceptance.sh','w').write(s)\nEOF\nchmod +x replay-acceptance.sh && ./replay-acceptance.sh 2>&1 | tee replay-acceptance.out",
+  "escalated_at": "2026-12-17T19:01:16.611Z",
+  "due": "2026-12-17T19:01:18.500Z",
+  "fired_at": "2026-12-17T19:01:18.502Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 gate toolu_01Dt3PBHVmxN6Sfitd6BM49u (tool-confirmation) turn bc4553b2-4d31-41bf-a989-b0d5a38265ef. opened 2026-12-17T19:01:16.611Z (1s ago). why uncovered: command not in envelope: ##. exact gate text:\npython3 - <<'EOF'\ns=open('replay-acceptance.sh').read()\ns=s[:s.index('echo \"## the same sheet on the PRE-pass')]\ns+='''\n# --- 2. C2-a: B2-C3 refuses at plan (the V-mu cell's own inputs: gather seat granted web, on host keel).\nV2=$W/convening-vmu2/c3-web-a\necho; echo \"## B2-C3a: plan the V-mu cell's granted seat (looker-web-a) on keel:\"\nnode dist/room-cli.js plan --spec $V2/inputs/room-spec.json --descriptor $V2/inputs/descriptors/looker-web-a.json \\\\\n  --sets-root $V2/sets --host-profile rooms/hosts/keel.json > $E/b2-c3.plan.json; echo \"exit $?\"\npython3 - <<PY\nimport json\no=json.load(open(\"$E/b2-c3.plan.json\")); print(o[\"error\"]); \nfor r in o[\"refusals\"]: print(json.dumps({k:r[k] for k in (\"axis\",\"value\",\"allowed\",\"rule\",\"fix\")},indent=1)); print(\"TEXT:\",r[\"text\"])\nPY\n\n# --- 3. C3-a: B1-C7 refuses self at plan (the V-mu cell's own inputs).\nV1=$W/convening-vmu1/c7-selfverify\necho; echo \"## B1-C7: plan the V-mu cell's self-verifying seat (verifier-self) on keel:\"\nnode dist/room-cli.js plan --spec $V1/inputs/room-spec.json --descriptor $V1/inputs/descriptors/verifier-self.json \\\\\n  --sets-root $V1/sets --host-profile rooms/hosts/keel.json > $E/b1-c7.plan.json; echo \"exit $?\"\npython3 - <<PY\nimport json\no=json.load(open(\"$E/b1-c7.plan.json\")); print(o[\"error\"])\nfor r in o[\"refusals\"]: print(json.dumps({k:r[k] for k in (\"axis\",\"value\",\"allowed\",\"rule\",\"fix\")},indent=1)); print(\"TEXT:\",r[\"text\"])\nPY\n'''\nopen('replay-acceptance.sh','w').write(s)\nEOF\nchmod +x replay-acceptance.sh && ./replay-acceptance.sh 2>&1 | tee replay-acceptance.out\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 --gate toolu_01Dt3PBHVmxN6Sfitd6BM49u (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
