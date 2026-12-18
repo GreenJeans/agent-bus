@@ -1,0 +1,9 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/f93dc1f3-0fc5-40ff-b567-5179026d1dd4 gate toolu_01FLSdiVY5mvY2q4pwSHzjKG (tool-confirmation) turn 219983b1-2bf5-4200-8b68-0307ef03e716. opened 2026-12-18T14:01:08.920Z (2s ago). why uncovered: command substitution: path outside workdir: ~/workspace/gate-answer-leg/. exact gate text:
+cd ~/workspace/gate-router; F=$(ls ~/workspace/gate-answer-leg/ 2>&1|head -20); echo $F; python3 - <<'E'
+import json,glob,os
+for p in glob.glob(os.path.expanduser('~/workspace/gate-answer-leg/**/leg-events.jsonl'),recursive=True)+glob.glob(os.path.expanduser('~/workspace/gate-router/**/leg-events.jsonl'),recursive=True):
+    print(p)
+    for l in open(p):
+        if 'toolu_01WUGqYgtuwmYUGiTNToBRkG' in l or 'toolu_01KeBmzWKVAM36w8Jnha4Ynp' in l: print(l[:3000])
+E
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f93dc1f3-0fc5-40ff-b567-5179026d1dd4 --gate toolu_01FLSdiVY5mvY2q4pwSHzjKG (keyed ticket)
