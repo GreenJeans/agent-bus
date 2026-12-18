@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-3102159df0e3",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01AuaBduJEx2fGjsvtPA5kQw",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ee57eb88-5935-4293-acc5-36d238f2ecb3",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cfd24cff-2d14-4110-a159-1e1963b87d2e"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: find",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work; ls -d seat-host-spike* 2>&1 | head -3; find seat-host-spike -maxdepth 4 -name .git 2>/dev/null | head; ls ~/repos/agent-mesh.worktrees | head -20; git -C ~/repos/agent-mesh worktree list 2>&1 | head -5; git -C ~/repos/agent-mesh worktree list | wc -l",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work; ls -d seat-host-spike* 2>&1 | head -3; find seat-host-spike -maxdepth 4 -name .git 2>/dev/null | head; ls ~/repos/agent-mesh.worktrees | head -20; git -C ~/repos/agent-mesh worktree list 2>&1 | head -5; git -C ~/repos/agent-mesh worktree list | wc -l",
+  "escalated_at": "2026-12-18T21:14:55.387Z",
+  "due": "2026-12-18T21:14:56.989Z",
+  "fired_at": "2026-12-18T21:14:56.989Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/ee57eb88-5935-4293-acc5-36d238f2ecb3",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ee57eb88-5935-4293-acc5-36d238f2ecb3 gate toolu_01AuaBduJEx2fGjsvtPA5kQw (tool-confirmation) turn cfd24cff-2d14-4110-a159-1e1963b87d2e. opened 2026-12-18T21:14:55.387Z (1s ago). why uncovered: command not in envelope: find. exact gate text:\ncd ~/ahpd-spike/work; ls -d seat-host-spike* 2>&1 | head -3; find seat-host-spike -maxdepth 4 -name .git 2>/dev/null | head; ls ~/repos/agent-mesh.worktrees | head -20; git -C ~/repos/agent-mesh worktree list 2>&1 | head -5; git -C ~/repos/agent-mesh worktree list | wc -l\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ee57eb88-5935-4293-acc5-36d238f2ecb3 --gate toolu_01AuaBduJEx2fGjsvtPA5kQw (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
