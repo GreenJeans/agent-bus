@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-1cff8bb236ed",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01KyLYiorEPjLsDm4pUfiL8P",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f8e79539-79da-463f-847b-1af4003975f2",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "a175ab16-6568-46d6-a9ec-5fae13889a04"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "for-loop expansion refused: command not in envelope: jq",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/convene-records; for r in room-20261217-r32-01 room-20261217-s15-01 room-20261217-r26-01; do echo == $r; jq -c '.outcome' $r/convene-record.json | cut -c1-300; find $r -path '*/.git' -prune -o -name 'compile.md' -print; done; ls ../ | grep -c .; ls ../*/DONE*.md | head -3; ls ../*/DONE*.md ../*/*/DONE*.md 2>/dev/null| wc -l; ls ../seat-host-spike/seat-data/receipts/reed-keel | head -3; jq -r '.seatReceipt.body|keys|join(\",\")' ../seat-host-spike/seat-data/receipts/reed-keel/reed-keel-w0011.json",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/convene-records; for r in room-20261217-r32-01 room-20261217-s15-01 room-20261217-r26-01; do echo == $r; jq -c '.outcome' $r/convene-record.json | cut -c1-300; find $r -path '*/.git' -prune -o -name 'compile.md' -print; done; ls ../ | grep -c .; ls ../*/DONE*.md | head -3; ls ../*/DONE*.md ../*/*/DONE*.md 2>/dev/null| wc -l; ls ../seat-host-spike/seat-data/receipts/reed-keel | head -3; jq -r '.seatReceipt.body|keys|join(\",\")' ../seat-host-spike/seat-data/receipts/reed-keel/reed-keel-w0011.json",
+  "escalated_at": "2026-12-18T02:18:53.608Z",
+  "due": "2026-12-18T02:18:56.985Z",
+  "fired_at": "2026-12-18T02:18:56.986Z",
+  "age_s": 3,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f8e79539-79da-463f-847b-1af4003975f2",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f8e79539-79da-463f-847b-1af4003975f2 gate toolu_01KyLYiorEPjLsDm4pUfiL8P (tool-confirmation) turn a175ab16-6568-46d6-a9ec-5fae13889a04. opened 2026-12-18T02:18:53.608Z (3s ago). why uncovered: for-loop expansion refused: command not in envelope: jq. exact gate text:\ncd ~/ahpd-spike/work/convene-records; for r in room-20261217-r32-01 room-20261217-s15-01 room-20261217-r26-01; do echo == $r; jq -c '.outcome' $r/convene-record.json | cut -c1-300; find $r -path '*/.git' -prune -o -name 'compile.md' -print; done; ls ../ | grep -c .; ls ../*/DONE*.md | head -3; ls ../*/DONE*.md ../*/*/DONE*.md 2>/dev/null| wc -l; ls ../seat-host-spike/seat-data/receipts/reed-keel | head -3; jq -r '.seatReceipt.body|keys|join(\",\")' ../seat-host-spike/seat-data/receipts/reed-keel/reed-keel-w0011.json\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f8e79539-79da-463f-847b-1af4003975f2 --gate toolu_01KyLYiorEPjLsDm4pUfiL8P (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
