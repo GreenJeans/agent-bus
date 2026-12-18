@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-7b2862a51fd1",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_012DCMoiAdjr7EdbiCvbfo5W",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "python3 -c '\nimport json,os\nh=json.load(open(os.path.expanduser(\"~/ahpd-spike/work/attend-heartbeat.json\")))\nprint({k:h.get(k) for k in (\"cadenceS\",\"lastBeat\",\"state\",\"startedAt\")}); lc=h.get(\"lastCycle\") or {}; print({k:lc.get(k) for k in list(lc)[:12]})\n'; cd /tmp && for i in 1 2 3 4 5 6 7 8; do python3 -c '\nimport json,os,datetime\ns=json.load(open(os.path.expanduser(\"~/Library/Application Support/ahp-devtunnel-cli/.session-status.json\")))[\"sessions\"]\nP=lambda x: datetime.datetime.fromisoformat(x.replace(\"Z\",\"+00:00\"))\nnow=datetime.datetime.now(datetime.timezone.utc)\nages=sorted((now-P(v[\"lastSeen\"])).total_seconds() for v in s.values() if v.get(\"lastSeen\"))\nlive=[a for a in ages if a<600]\nprint(now.strftime(\"%H:%M:%S\"), \"n<10min\", len(live), \"max age among them %.0fs\" % max(live), \"min %.0fs\" % min(live))\n'; sleep 15; done",
+  "gate_text_truncated": false,
+  "command_shape": "python3 -c '\nimport json,os\nh=json.load(open(os.path.expanduser(\"~/ahpd-spike/work/attend-heartbeat.json\")))\nprint({k:h.get(k) for k in (\"cadenceS\",\"lastBeat\",\"state\",\"startedAt\")}); lc=h.get(\"lastCycle\") or {}; print({k:lc.get(k) for k in list(lc)[:12]})\n'; cd /tmp && for i in 1 2 3 4 5 6 7 8; do python3 -c '\nimport json,os,datetime\ns=json.load(open(os.path.expanduser(\"~/Library/Application Support/ahp-devtunnel-cli/.session-status.json\")))[\"sessions\"]\nP=lambda x: datetime.datetime.fromisoformat(x.replace(\"Z\",\"+00:00\"))\nnow=datetime.datetime.now(datetime.timezone.utc)\nages=sorted((now-P(v[\"lastSeen\"])).total_seconds() for v in s.values() if v.get(\"lastSeen\"))\nlive=[a for a in ages if a<600]\nprint(now.strftime(\"%H:%M:%S\"), \"n<10min\", len(live), \"max age among them %.0fs\" % max(live), \"min %.0fs\" % min(live))\n'; sleep 15; done",
+  "escalated_at": "2026-12-17T19:33:56.269Z",
+  "due": "2026-12-17T19:33:57.735Z",
+  "fired_at": "2026-12-17T19:33:57.738Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_012DCMoiAdjr7EdbiCvbfo5W (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T19:33:56.269Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\npython3 -c '\nimport json,os\nh=json.load(open(os.path.expanduser(\"~/ahpd-spike/work/attend-heartbeat.json\")))\nprint({k:h.get(k) for k in (\"cadenceS\",\"lastBeat\",\"state\",\"startedAt\")}); lc=h.get(\"lastCycle\") or {}; print({k:lc.get(k) for k in list(lc)[:12]})\n'; cd /tmp && for i in 1 2 3 4 5 6 7 8; do python3 -c '\nimport json,os,datetime\ns=json.load(open(os.path.expanduser(\"~/Library/Application Support/ahp-devtunnel-cli/.session-status.json\")))[\"sessions\"]\nP=lambda x: datetime.datetime.fromisoformat(x.replace(\"Z\",\"+00:00\"))\nnow=datetime.datetime.now(datetime.timezone.utc)\nages=sorted((now-P(v[\"lastSeen\"])).total_seconds() for v in s.values() if v.get(\"lastSeen\"))\nlive=[a for a in ages if a<600]\nprint(now.strftime(\"%H:%M:%S\"), \"n<10min\", len(live), \"max age among them %.0fs\" % max(live), \"min %.0fs\" % min(live))\n'; sleep 15; done\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_012DCMoiAdjr7EdbiCvbfo5W (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_012DCMoiAdjr7EdbiCvbfo5W",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_012DCMoiAdjr7EdbiCvbfo5W"
+    }
+  ]
+}
