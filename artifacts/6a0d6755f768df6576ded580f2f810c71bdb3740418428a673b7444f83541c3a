@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-2fa3ba38e65d",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01EDDE6ZbwpKVXNJk78DnB9K",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cdae2e90-e3e6-4a13-9ab9-2017e36544d2"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: head,rest=s.split('\\n',1)",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/tv27-fix && python3 - <<'EOF'\np='DONE-FTV27.md'\ns=open(p).read()\nhead,rest=s.split('\\n',1)\nblk='''\n\n## SUPERSEDES the earlier DONE (which described the 38b70ed push)\n1. **Head commit:** `build/tv27-dwell-labels` head is now `2269a56c31816a76b078239c999aa7aa29f0b8ce`, superseding `38b70ed` (`ls-remote origin` confirms). 2269a56 sits on 38b70ed on base 3e3e475.\n2. **Corrected stood-down read semantics, matching the census loader (`blocked-census.py` `load_stood_down`):**\n   - Membership is by session suffix via `_session_suffix`, the last segment of `re.split(r\"[/:]\", s)`. It is not URI equality, which is what the 38b70ed commit did.\n   - A bare list is accepted as well as the envelope.\n   - There is no `kind` check.\n   - An entry without a `source` inherits `written_by` plus `stood_down_at`.\n   - The registry is read fresh each pass, and an unreadable file means no parks.\n   - Parity check: the census loader and mine return identical results on the staged registry.\n3. **F-TV-26 remainder:** F-TV-26 closes only PARTIALLY on this landing family. This build is the F-TV-27 dwell/label work only, and it does not close F-TV-26. The budget leg is a HOLE. The W-0290-02 record carries no room-budget/0 block, so the budget verdict is not computable. F-TV-26 is not fully closed. I didn't verify the W-0290-02 record myself, because it isn't in my lane. This is the coordinator's statement, carried here as the remainder to name.\n'''\nopen(p,'w').write(head+blk+rest)\nEOF\nhead -16 DONE-FTV27.md | cut -c1-160; cd agent-mesh && git status --short | head -2",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/tv27-fix && python3 - <<'EOF'\np='DONE-FTV27.md'\ns=open(p).read()\nhead,rest=s.split('\\n',1)\nblk='''\n\n## SUPERSEDES the earlier DONE (which described the 38b70ed push)\n1. **Head commit:** `build/tv27-dwell-labels` head is now `2269a56c31816a76b078239c999aa7aa29f0b8ce`, superseding `38b70ed` (`ls-remote origin` confirms). 2269a56 sits on 38b70ed on base 3e3e475.\n2. **Corrected stood-down read semantics, matching the census loader (`blocked-census.py` `load_stood_down`):**\n   - Membership is by session suffix via `_session_suffix`, the last segment of `re.split(r\"[/:]\", s)`. It is not URI equality, which is what the 38b70ed commit did.\n   - A bare list is accepted as well as the envelope.\n   - There is no `kind` check.\n   - An entry without a `source` inherits `written_by` plus `stood_down_at`.\n   - The registry is read fresh each pass, and an unreadable file means no parks.\n   - Parity check: the census loader and mine return identical results on the staged registry.\n3. **F-TV-26 remainder:** F-TV-26 closes only PARTIALLY on this landing family. This build is the F-TV-27 dwell/label work only, and it does not close F-TV-26. The budget leg is a HOLE. The W-0290-02 record carries no room-budget/0 block, so the budget verdict is not computable. F-TV-26 is not fully closed. I didn't verify the W-0290-02 record myself, because it isn't in my lane. This is the coordinator's statement, carried here as the remainder to name.\n'''\nopen(p,'w').write(head+blk+rest)\nEOF\nhead -16 DONE-FTV27.md | cut -c1-160; cd agent-mesh && git status --short | head -2",
+  "escalated_at": "2026-12-17T20:43:35.121Z",
+  "due": "2026-12-17T20:43:37.042Z",
+  "fired_at": "2026-12-17T20:43:37.043Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 gate toolu_01EDDE6ZbwpKVXNJk78DnB9K (tool-confirmation) turn cdae2e90-e3e6-4a13-9ab9-2017e36544d2. opened 2026-12-17T20:43:35.121Z (1s ago). why uncovered: command not in envelope: head,rest=s.split('\\n',1). exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/tv27-fix && python3 - <<'EOF'\np='DONE-FTV27.md'\ns=open(p).read()\nhead,rest=s.split('\\n',1)\nblk='''\n\n## SUPERSEDES the earlier DONE (which described the 38b70ed push)\n1. **Head commit:** `build/tv27-dwell-labels` head is now `2269a56c31816a76b078239c999aa7aa29f0b8ce`, superseding `38b70ed` (`ls-remote origin` confirms). 2269a56 sits on 38b70ed on base 3e3e475.\n2. **Corrected stood-down read semantics, matching the census loader (`blocked-census.py` `load_stood_down`):**\n   - Membership is by session suffix via `_session_suffix`, the last segment of `re.split(r\"[/:]\", s)`. It is not URI equality, which is what the 38b70ed commit did.\n   - A bare list is accepted as well as the envelope.\n   - There is no `kind` check.\n   - An entry without a `source` inherits `written_by` plus `stood_down_at`.\n   - The registry is read fresh each pass, and an unreadable file means no parks.\n   - Parity check: the census loader and mine return identical results on the staged registry.\n3. **F-TV-26 remainder:** F-TV-26 closes only PARTIALLY on this landing family. This build is the F-TV-27 dwell/label work only, and it does not close F-TV-26. The budget leg is a HOLE. The W-0290-02 record carries no room-budget/0 block, so the budget verdict is not computable. F-TV-26 is not fully closed. I didn't verify the W-0290-02 record myself, because it isn't in my lane. This is the coordinator's statement, carried here as the remainder to name.\n'''\nopen(p,'w').write(head+blk+rest)\nEOF\nhead -16 DONE-FTV27.md | cut -c1-160; cd agent-mesh && git status --short | head -2\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 --gate toolu_01EDDE6ZbwpKVXNJk78DnB9K (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
