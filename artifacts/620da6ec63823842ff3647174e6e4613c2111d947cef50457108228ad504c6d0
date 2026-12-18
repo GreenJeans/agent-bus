@@ -1,0 +1,11 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01TVi13NLpY9iNc6wMexoBmf (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T19:23:03.137Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:
+sed -n 82,94p /Users/tylermorita/ahpd-spike/work/seats-live-convenings/evidence/acceptance-a-c.txt | cut -c1-400; python3 -c '
+import json,os
+s=json.load(open(os.path.expanduser("~/Library/Application Support/ahp-devtunnel-cli/.session-status.json")))["sessions"]
+r=json.load(open(os.path.expanduser("~/ahpd-spike/work/convene-records/room-20261217-s3-01/convene-record.json")))
+by={k.split("|",1)[1]:v for k,v in s.items()}
+ls=sorted((v.get("lastSeen") or "") for v in s.values()); print("newest", ls[-3:])
+import collections; print(collections.Counter(x[:16] for x in ls[-60:]))
+for x in r["roster_as_opened"]: print(x["seat"], by.get(x["session_uri"]))
+'
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01TVi13NLpY9iNc6wMexoBmf (keyed ticket)
