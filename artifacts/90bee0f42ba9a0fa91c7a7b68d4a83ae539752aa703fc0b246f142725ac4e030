@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01VBrSjBmowX4owK8ENxf6aJ (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T18:29:23.888Z (1s ago). why uncovered: command substitution. exact gate text:\ncd /Users/tylermorita/repos/cb-seats-live-convenings && git commit -q -F - <<'EOF'\nconvenings collector + read-side provenance-alias map (#395, F-SEATS-WIDGET-LIVE-RENDER)\n\nDecision #395 (no standing seats; tasking #393), register home D-0120,\nbrief-seats-live-convenings.md. Checkpoint 1 of SEATS-395.\n\n- convenings-collector.py + collectors/convenings.json: one mac-ssh read\n  per tick (attend-gates pattern) of mac-spike's convene-records listing\n  and the daemon .session-status.json, projected on the Mac (no question /\n  why / charter text). Joins each record's participant sessions to tracker\n  entries (CURRENT = lastSeen within 60 s of the tracker's newest \u2014 attend's\n  currency rule). Writes ~/workspace/agent-platforms/convenings-state.json\n  with a read_status block (ok / error + reason, read_at, last_ok_at) so\n  the board can tell empty-by-fact from blind. A failed read serves NO\n  convenings; two straight failures emit one `note` blind fact + wake.\n  Paths overridable (CONVENINGS_STATE, --records-dir/--state-dir,\n  --fixture, --local).\n- provenance_alias.py: legacy ledger label -> working function, READ-SIDE\n  ONLY (no ledger rewritten); every entry traces to a D-0125 inventory\n  item. Also the participant -> function resolution (descriptor function\n  axis + family@tier against the function-def registry's modes) and the\n  inventory heading parser.\n- tests/test_convenings_collector.py + fixtures (Mac-reader snapshot, hub\n  ledger sample, verification function-def copy, D-0125 inventory excerpt);\n  test_followon_a pins the new registration's 900 s cadence.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -1\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01VBrSjBmowX4owK8ENxf6aJ (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-10c498eb3f52",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T18:29:23.888Z",
+  "due": "2026-12-17T18:29:25.644Z",
+  "fired_at": "2026-12-17T18:29:25.645Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01VBrSjBmowX4owK8ENxf6aJ",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "question": "Answer this uncovered gate? toolu_01VBrSjBmowX4owK8ENxf6aJ",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01VBrSjBmowX4owK8ENxf6aJ"
+    }
+  ]
+}
