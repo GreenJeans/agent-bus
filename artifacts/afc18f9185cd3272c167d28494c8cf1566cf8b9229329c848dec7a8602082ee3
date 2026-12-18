@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-ada3a864be29",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Fhk8NknxSra2UR735qY2Zr",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/faadc26d-42bc-4c02-8fab-3ff325ce5af2",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "946c4da1-1a0e-49b4-a409-89c3c5f9c946"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "no registered workdir for the session (no-registered-workdir)",
+  "classification": "uncovered:no-workdir",
+  "gate_text": "python3 - <<'EOF'\nimport re\np='src/curate.py'; s=open(p).read()\ns=s.replace('''            if hit and sel[\"source\"] == \"memory_md\":\n                owned_lines.append(sha256_text(raw))\n''','')\ns=s.replace('''                hit = True\n''','''                hit = True\n                if sel[\"source\"] == \"memory_md\":\n                    owned_lines.append(sha256_text(txt))\n''')\ns=s.replace('\"owned_memory_md_line_sha256\"','\"owned_memory_md_sentence_sha256\"')\nopen(p,'w').write(s)\np='src/extract.py'; s=open(p).read()\ns=s.replace('''def redact(raw, excluder):\n    kept, dropped = [], []\n    for s in split_sentences(raw):\n        r = excluder.reason(s)''','''def redact(raw, excluder, owned=()):\n    kept, dropped = [], []\n    for s in split_sentences(raw):\n        if owned and sha256_text(normalize(s)) in owned:\n            dropped.append(\"owned-by-curated-artifact\")\n            continue\n        r = excluder.reason(s)''')\ns=s.replace('def extract_memory_md(recipe, skip_line_hashes=()):','def extract_memory_md(recipe, owned_sentence_hashes=()):')\ns=s.replace('''            line_hash = sha256_text(raw)\n            if line_hash in skip_line_hashes:\n                audit[\"skipped_curated_lines\"] += 1\n                audit[\"traces\"].append({\"line\": ln, \"line_sha256\": line_hash, \"disposition\": \"owned-by-curated-artifact\"})\n                continue\n            text, dropped = redact(raw, excluder)''','''            line_hash = sha256_text(raw)\n            text, dropped = redact(raw, excluder, set(owned_sentence_hashes))''')\ns=s.replace('\"skipped_curated_lines\": 0, ','')\nopen(p,'w').write(s)\nEOF\ngrep -n 'owned\\|skip' src/extract.py src/curate.py",
+  "gate_text_truncated": false,
+  "command_shape": "python3 - <<'EOF'\nimport re\np='src/curate.py'; s=open(p).read()\ns=s.replace('''            if hit and sel[\"source\"] == \"memory_md\":\n                owned_lines.append(sha256_text(raw))\n''','')\ns=s.replace('''                hit = True\n''','''                hit = True\n                if sel[\"source\"] == \"memory_md\":\n                    owned_lines.append(sha256_text(txt))\n''')\ns=s.replace('\"owned_memory_md_line_sha256\"','\"owned_memory_md_sentence_sha256\"')\nopen(p,'w').write(s)\np='src/extract.py'; s=open(p).read()\ns=s.replace('''def redact(raw, excluder):\n    kept, dropped = [], []\n    for s in split_sentences(raw):\n        r = excluder.reason(s)''','''def redact(raw, excluder, owned=()):\n    kept, dropped = [], []\n    for s in split_sentences(raw):\n        if owned and sha256_text(normalize(s)) in owned:\n            dropped.append(\"owned-by-curated-artifact\")\n            continue\n        r = excluder.reason(s)''')\ns=s.replace('def extract_memory_md(recipe, skip_line_hashes=()):','def extract_memory_md(recipe, owned_sentence_hashes=()):')\ns=s.replace('''            line_hash = sha256_text(raw)\n            if line_hash in skip_line_hashes:\n                audit[\"skipped_curated_lines\"] += 1\n                audit[\"traces\"].append({\"line\": ln, \"line_sha256\": line_hash, \"disposition\": \"owned-by-curated-artifact\"})\n                continue\n            text, dropped = redact(raw, excluder)''','''            line_hash = sha256_text(raw)\n            text, dropped = redact(raw, excluder, set(owned_sentence_hashes))''')\ns=s.replace('\"skipped_curated_lines\": 0, ','')\nopen(p,'w').write(s)\nEOF\ngrep -n 'owned\\|skip' src/extract.py src/curate.py",
+  "escalated_at": "2026-12-18T15:38:11.255Z",
+  "due": "2026-12-18T15:38:13.891Z",
+  "fired_at": "2026-12-18T15:38:13.893Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/faadc26d-42bc-4c02-8fab-3ff325ce5af2",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/faadc26d-42bc-4c02-8fab-3ff325ce5af2 gate toolu_01Fhk8NknxSra2UR735qY2Zr (tool-confirmation) turn 946c4da1-1a0e-49b4-a409-89c3c5f9c946. opened 2026-12-18T15:38:11.255Z (2s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:\npython3 - <<'EOF'\nimport re\np='src/curate.py'; s=open(p).read()\ns=s.replace('''            if hit and sel[\"source\"] == \"memory_md\":\n                owned_lines.append(sha256_text(raw))\n''','')\ns=s.replace('''                hit = True\n''','''                hit = True\n                if sel[\"source\"] == \"memory_md\":\n                    owned_lines.append(sha256_text(txt))\n''')\ns=s.replace('\"owned_memory_md_line_sha256\"','\"owned_memory_md_sentence_sha256\"')\nopen(p,'w').write(s)\np='src/extract.py'; s=open(p).read()\ns=s.replace('''def redact(raw, excluder):\n    kept, dropped = [], []\n    for s in split_sentences(raw):\n        r = excluder.reason(s)''','''def redact(raw, excluder, owned=()):\n    kept, dropped = [], []\n    for s in split_sentences(raw):\n        if owned and sha256_text(normalize(s)) in owned:\n            dropped.append(\"owned-by-curated-artifact\")\n            continue\n        r = excluder.reason(s)''')\ns=s.replace('def extract_memory_md(recipe, skip_line_hashes=()):','def extract_memory_md(recipe, owned_sentence_hashes=()):')\ns=s.replace('''            line_hash = sha256_text(raw)\n            if line_hash in skip_line_hashes:\n                audit[\"skipped_curated_lines\"] += 1\n                audit[\"traces\"].append({\"line\": ln, \"line_sha256\": line_hash, \"disposition\": \"owned-by-curated-artifact\"})\n                continue\n            text, dropped = redact(raw, excluder)''','''            line_hash = sha256_text(raw)\n            text, dropped = redact(raw, excluder, set(owned_sentence_hashes))''')\ns=s.replace('\"skipped_curated_lines\": 0, ','')\nopen(p,'w').write(s)\nEOF\ngrep -n 'owned\\|skip' src/extract.py src/curate.py\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/faadc26d-42bc-4c02-8fab-3ff325ce5af2 --gate toolu_01Fhk8NknxSra2UR735qY2Zr (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
