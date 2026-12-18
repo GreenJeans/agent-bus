@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-46f10d8e281a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Ww84yTyevyHx1MTqfLc5wX",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bc4553b2-4d31-41bf-a989-b0d5a38265ef"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /discovery.js",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH && python3 - <<'EOF'\np='src/room-cli.ts'\ns=open(p).read()\ns=s.replace(\"import { redact } from './discovery.js';\\n\",\"import { redact } from './discovery.js';\\nimport type { RenderedRefusal } from './planner-refusal.js';\\n\",1)\nopen(p,'w').write(s)\np='tests/room-instantiator.test.mjs'\ns=open(p).read()\ns=s.replace(\"std: { function: 'gather', 'model-family-tier': 'claude-sonnet@standard'\",\"std: { function: 'gather', 'model-family-tier': 'claude-sonnet@ultra'\")\ns=s.replace(\"/std: tier standard has no effort on host keel/\",\"/std: tier ultra has no effort on host keel/\")\nopen(p,'w').write(s)\nEOF\nnpx tsc -b 2>&1 | head; node --test tests/room-*.test.mjs 2>&1 | grep -E \"^\u2716|^\u2139 (tests|pass|fail)\"",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && python3 - <<'EOF'\np='src/room-cli.ts'\ns=open(p).read()\ns=s.replace(\"import { redact } from './discovery.js';\\n\",\"import { redact } from './discovery.js';\\nimport type { RenderedRefusal } from './planner-refusal.js';\\n\",1)\nopen(p,'w').write(s)\np='tests/room-instantiator.test.mjs'\ns=open(p).read()\ns=s.replace(\"std: { function: 'gather', 'model-family-tier': 'claude-sonnet@standard'\",\"std: { function: 'gather', 'model-family-tier': 'claude-sonnet@ultra'\")\ns=s.replace(\"/std: tier standard has no effort on host keel/\",\"/std: tier ultra has no effort on host keel/\")\nopen(p,'w').write(s)\nEOF\nnpx tsc -b 2>&1 | head; node --test tests/room-*.test.mjs 2>&1 | grep -E \"^\u2716|^\u2139 (tests|pass|fail)\"",
+  "escalated_at": "2026-12-17T18:14:18.658Z",
+  "due": "2026-12-17T18:14:20.108Z",
+  "fired_at": "2026-12-17T18:14:20.110Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 gate toolu_01Ww84yTyevyHx1MTqfLc5wX (tool-confirmation) turn bc4553b2-4d31-41bf-a989-b0d5a38265ef. opened 2026-12-17T18:14:18.658Z (1s ago). why uncovered: path outside workdir: /discovery.js. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH && python3 - <<'EOF'\np='src/room-cli.ts'\ns=open(p).read()\ns=s.replace(\"import { redact } from './discovery.js';\\n\",\"import { redact } from './discovery.js';\\nimport type { RenderedRefusal } from './planner-refusal.js';\\n\",1)\nopen(p,'w').write(s)\np='tests/room-instantiator.test.mjs'\ns=open(p).read()\ns=s.replace(\"std: { function: 'gather', 'model-family-tier': 'claude-sonnet@standard'\",\"std: { function: 'gather', 'model-family-tier': 'claude-sonnet@ultra'\")\ns=s.replace(\"/std: tier standard has no effort on host keel/\",\"/std: tier ultra has no effort on host keel/\")\nopen(p,'w').write(s)\nEOF\nnpx tsc -b 2>&1 | head; node --test tests/room-*.test.mjs 2>&1 | grep -E \"^\u2716|^\u2139 (tests|pass|fail)\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 --gate toolu_01Ww84yTyevyHx1MTqfLc5wX (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
