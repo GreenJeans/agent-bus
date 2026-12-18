@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-d4b2886f0ce6",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de",
+    "gateId": "toolu_01M2bTVvRW7bpiPJdkEB2SY9",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'\np=\"coordinator-board.py\"\ns=open(p).read()\nold='''             (\"trigger-layer-v2\", \"~/workspace/triggers-v2/layer-state.json\", 35)]'''\nnew='''             (\"trigger-layer-v2\", \"~/workspace/triggers-v2/layer-state.json\", 35),\n             # #395: the convenings collector's cache (the Seats widget's only\n             # convening source), born with the brief's 35-min budget.\n             (\"convenings\", CONVENINGS_CACHE, CONVE",
+  "escalated_at": "2026-12-17T17:08:50.583Z",
+  "due": "2026-12-17T17:13:50.583Z",
+  "fired_at": "2026-12-17T17:13:50.585Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01M2bTVvRW7bpiPJdkEB2SY9 (tool-confirmation) on ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-d4b2886f0ce6 --by <hand>. command: cd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'\np=\"coordinator-board.py\"\ns=open(p).read()\nold='''             (\"trigger-layer-v2\", \"~/workspace/triggers-v2/layer-state.json\",",
+  "ack": null,
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
