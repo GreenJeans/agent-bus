@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01TRvFEyKzpe7NmwnepjjKJd (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T18:14:18.662Z (2s ago). why uncovered: command substitution. exact gate text:\ncd /Users/tylermorita/repos/cb-seats-live-convenings && git config user.name; git config user.email; python3 - <<'EOF'\nimport subprocess\nhead=subprocess.run([\"git\",\"show\",\"HEAD:tests/test_followon_a.py\"],capture_output=True,text=True).stdout\na='''            \"queue-block\": 900, \"attend-gates\": 120})'''\nassert a in head\nmid=head.replace(a,'''            \"queue-block\": 900, \"attend-gates\": 120, \"convenings\": 900})''')\nopen(\"/tmp/seats395/followon_a_mid.py\",\"w\").write(mid)\nEOF\nH=$(git hash-object -w /tmp/seats395/followon_a_mid.py) && git update-index --cacheinfo 100644,$H,tests/test_followon_a.py && git add provenance_alias.py convenings-collector.py collectors/convenings.json tests/fixtures/convenings tests/test_convenings_collector.py && git reset -q seat_roster.py tests/test_seat_roster.py tests/fixtures/seat-roster 2>/dev/null; git status --short\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01TRvFEyKzpe7NmwnepjjKJd (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-ad46b242e679",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T18:14:18.662Z",
+  "due": "2026-12-17T18:14:21.564Z",
+  "fired_at": "2026-12-17T18:14:21.614Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01TRvFEyKzpe7NmwnepjjKJd",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "question": "Answer this uncovered gate? toolu_01TRvFEyKzpe7NmwnepjjKJd",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01TRvFEyKzpe7NmwnepjjKJd"
+    }
+  ]
+}
