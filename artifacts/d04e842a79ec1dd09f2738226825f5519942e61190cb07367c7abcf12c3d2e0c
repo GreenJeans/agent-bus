@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-46d524a94159",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/01e817c4-1f95-4c91-b168-338da987b8e4",
+    "turnId": "77d8a943-d1cb-479e-8225-7eb75e4bd45d",
+    "gateId": "toolu_01NLjAoRMVzPPaKLCiW16nwc",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "{\n  \"url\": \"https://openrouter.ai/api/v1/models\",\n  \"prompt\": \"List all model ids starting with meta-llama/ with their prompt and completion pricing per token, context length, and supported_parameters containing tools. Be exhaustive and concise.\"\n}",
+  "escalated_at": "2026-12-18T01:54:12.475Z",
+  "due": "2026-12-18T01:59:12.475Z",
+  "fired_at": "2026-12-18T01:59:12.483Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01NLjAoRMVzPPaKLCiW16nwc (tool-confirmation) on ahp-session:/01e817c4-1f95-4c91-b168-338da987b8e4 turn 77d8a943-d1cb-479e-8225-7eb75e4bd45d. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-46d524a94159 --by <hand>. command: {\n  \"url\": \"https://openrouter.ai/api/v1/models\",\n  \"prompt\": \"List all model ids starting with meta-llama/ with their prompt and completion pricing per token, context length, and supported_parameters",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
