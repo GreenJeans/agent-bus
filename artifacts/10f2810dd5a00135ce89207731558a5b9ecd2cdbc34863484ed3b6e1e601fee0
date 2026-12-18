@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-e9fc120db32c",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_019mTcw2GUexKq6CrBP2eBp6",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/edb14624-24d0-43e8-a201-1d52ed530a73",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "223afa70-5287-4c12-8b96-28f3b462edb4"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "ssh-add -l 2>&1 | awk '{print $2,$4}' | head; echo \"--- ssh attempt (single, BatchMode)\"; ssh -o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=yes root@100.98.120.68 'hostname' 2>&1 | head -5; echo \"--- API 8006 reachability\"; curl -sk -m 8 -o /dev/null -w '%{http_code}\\n' https://100.98.120.68:8006/api2/json/version 2>&1",
+  "gate_text_truncated": false,
+  "command_shape": "ssh-add -l 2>&1 | awk '{print $2,$4}' | head; echo \"--- ssh attempt (single, BatchMode)\"; ssh -o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=yes root@100.98.120.68 'hostname' 2>&1 | head -5; echo \"--- API 8006 reachability\"; curl -sk -m 8 -o /dev/null -w '%{http_code}\\n' https://100.98.120.68:8006/api2/json/version 2>&1",
+  "escalated_at": "2026-12-18T01:49:14.546Z",
+  "due": "2026-12-18T01:49:17.031Z",
+  "fired_at": "2026-12-18T01:49:17.032Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/edb14624-24d0-43e8-a201-1d52ed530a73",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/edb14624-24d0-43e8-a201-1d52ed530a73 gate toolu_019mTcw2GUexKq6CrBP2eBp6 (tool-confirmation) turn 223afa70-5287-4c12-8b96-28f3b462edb4. opened 2026-12-18T01:49:14.546Z (2s ago). why uncovered: forbidden: ssh. exact gate text:\nssh-add -l 2>&1 | awk '{print $2,$4}' | head; echo \"--- ssh attempt (single, BatchMode)\"; ssh -o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=yes root@100.98.120.68 'hostname' 2>&1 | head -5; echo \"--- API 8006 reachability\"; curl -sk -m 8 -o /dev/null -w '%{http_code}\\n' https://100.98.120.68:8006/api2/json/version 2>&1\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/edb14624-24d0-43e8-a201-1d52ed530a73 --gate toolu_019mTcw2GUexKq6CrBP2eBp6 (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_019mTcw2GUexKq6CrBP2eBp6",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/edb14624-24d0-43e8-a201-1d52ed530a73"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/edb14624-24d0-43e8-a201-1d52ed530a73 --gate toolu_019mTcw2GUexKq6CrBP2eBp6"
+    }
+  ]
+}
