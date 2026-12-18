@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-ca10aa8ff50b",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_012Eps7FDHNMbM9F2urYWfQs",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/603f0d3e-d0e4-4dcb-8708-f0382312c29d",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "537c0d51-1626-446d-8a07-5aa083611a74"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "git subcommand not in envelope: bundle",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/d1-cutover; mkdir -p r9-bundle; export PATH=/opt/homebrew/bin:$PATH\nR=~/workspace/registry-advance-main; git -C $R log -1 --format='%H %s' 4bf11bd3; git -C $R remote -v | head -2; git -C $R branch -a --contains 4bf11bd3 | head\ngit -C $R bundle create $PWD/r9-bundle/registry-advance-4bf11bd.bundle 4bf11bd3 --all 2>&1 | tail -2\nM=~/ahpd-spike/work/merge-lane-tadv/agent-mesh; git -C $M log -3 --format='%h %d %s'; git -C $M rev-parse HEAD; git -C $M branch --show-current; git -C $M status --short | head -5\ngit -C $M rev-list --count github/main..HEAD 2>&1\ngit -C $M bundle create $PWD/r9-bundle/agent-mesh-room-advance-78a8b686.bundle 78a8b686 2>&1 | tail -2\nls -la r9-bundle; date",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/d1-cutover; mkdir -p r9-bundle; export PATH=/opt/homebrew/bin:$PATH\nR=~/workspace/registry-advance-main; git -C $R log -1 --format='%H %s' 4bf11bd3; git -C $R remote -v | head -2; git -C $R branch -a --contains 4bf11bd3 | head\ngit -C $R bundle create $PWD/r9-bundle/registry-advance-4bf11bd.bundle 4bf11bd3 --all 2>&1 | tail -2\nM=~/ahpd-spike/work/merge-lane-tadv/agent-mesh; git -C $M log -3 --format='%h %d %s'; git -C $M rev-parse HEAD; git -C $M branch --show-current; git -C $M status --short | head -5\ngit -C $M rev-list --count github/main..HEAD 2>&1\ngit -C $M bundle create $PWD/r9-bundle/agent-mesh-room-advance-78a8b686.bundle 78a8b686 2>&1 | tail -2\nls -la r9-bundle; date",
+  "escalated_at": "2026-12-18T22:04:11.134Z",
+  "due": "2026-12-18T22:04:13.110Z",
+  "fired_at": "2026-12-18T22:04:13.112Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/603f0d3e-d0e4-4dcb-8708-f0382312c29d",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/603f0d3e-d0e4-4dcb-8708-f0382312c29d gate toolu_012Eps7FDHNMbM9F2urYWfQs (tool-confirmation) turn 537c0d51-1626-446d-8a07-5aa083611a74. opened 2026-12-18T22:04:11.134Z (1s ago). why uncovered: git subcommand not in envelope: bundle. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/d1-cutover; mkdir -p r9-bundle; export PATH=/opt/homebrew/bin:$PATH\nR=~/workspace/registry-advance-main; git -C $R log -1 --format='%H %s' 4bf11bd3; git -C $R remote -v | head -2; git -C $R branch -a --contains 4bf11bd3 | head\ngit -C $R bundle create $PWD/r9-bundle/registry-advance-4bf11bd.bundle 4bf11bd3 --all 2>&1 | tail -2\nM=~/ahpd-spike/work/merge-lane-tadv/agent-mesh; git -C $M log -3 --format='%h %d %s'; git -C $M rev-parse HEAD; git -C $M branch --show-current; git -C $M status --short | head -5\ngit -C $M rev-list --count github/main..HEAD 2>&1\ngit -C $M bundle create $PWD/r9-bundle/agent-mesh-room-advance-78a8b686.bundle 78a8b686 2>&1 | tail -2\nls -la r9-bundle; date\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/603f0d3e-d0e4-4dcb-8708-f0382312c29d --gate toolu_012Eps7FDHNMbM9F2urYWfQs (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_012Eps7FDHNMbM9F2urYWfQs",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/603f0d3e-d0e4-4dcb-8708-f0382312c29d"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/603f0d3e-d0e4-4dcb-8708-f0382312c29d --gate toolu_012Eps7FDHNMbM9F2urYWfQs"
+    }
+  ]
+}
