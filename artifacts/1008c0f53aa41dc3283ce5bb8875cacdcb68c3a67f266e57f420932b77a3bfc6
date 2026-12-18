@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-ecdb5a7dd9a2",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01JpYQbwesucFUvTXrnyEPAh",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: if",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='gate_classes.py'\ns=open(p).read()\na='''                if seg_head in READ_HEADS and ctx.read_ok(rp) and not ctx.is_root_path(tok):\n                    if not (ctx.under(rp, ctx.workdir) or ctx.under(rp, os.path.dirname(ctx.workdir))):\n                        ctx.tag(\"fleet-tree-read\")\n                    continue'''\nb='''                if seg_head in READ_HEADS and ctx.env_read_ok(rp) and not ctx.is_root_path(tok):\n                    ctx.tag(\"fleet-tree-read\")\n                    continue'''\nassert a in s\ns=s.replace(a,b)\ns=s.replace('''    def is_root_path(self, p):''','''    def env_read_ok(self, p):\n        \"\"\"The loop's #387 class-2 read reach, exactly: the fleet work tree or the workdir's parent (no credentials).\n        The wider fleet:read reach (~/workspace, the CLI log dir) belongs to the fleet:read class, not the envelope.\"\"\"\n        if SECRET_RE.search(p):\n            return False\n        return self.under(p, self.fleet_work) or self.under(p, os.path.dirname(self.workdir))\n\n    def is_root_path(self, p):''')\nopen(p,'w').write(s)\np='tests/test_gate_event_leg.py'\ns=open(p).read()\ns=s.replace('''text = \"ls ~/workspace/gate-router/state; echo 'a|b'\"''','''text = \"ls /etc/hosts.d; echo 'a|b'\"''')\ns=s.replace('''        h = LegHarness(max_age=60)\n        h.open_gate(0, gate(gid=\"g-stale\"), \"ls\")\n        h.poll(61)\n        self.assertEqual(self._one(h)[\"classification\"], \"uncovered:stale-open\")\n        self.assertEqual(h.executed, [])''','''        # D-0177 item 2: seen past the fast window is NOT refused any more (liveness, not a clock): answered, labelled late\n        h = LegHarness(max_age=60)\n        h.open_gate(0, gate(gid=\"g-stale\"), \"ls\")\n        h.poll(61)\n        [ev] = h.events()\n        self.assertEqual(ev[\"type\"], \"gate_standing_answered\")\n        self.assertTrue(ev[\"late\"])\n        self.assertEqual(h.executed, [(\"ahp://s/build-a\", \"g-stale\")])''')\nopen(p,'w').write(s)\nE\ncd tests && python3 -m unittest test_gate_event_leg 2>&1 | tail -5",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='gate_classes.py'\ns=open(p).read()\na='''                if seg_head in READ_HEADS and ctx.read_ok(rp) and not ctx.is_root_path(tok):\n                    if not (ctx.under(rp, ctx.workdir) or ctx.under(rp, os.path.dirname(ctx.workdir))):\n                        ctx.tag(\"fleet-tree-read\")\n                    continue'''\nb='''                if seg_head in READ_HEADS and ctx.env_read_ok(rp) and not ctx.is_root_path(tok):\n                    ctx.tag(\"fleet-tree-read\")\n                    continue'''\nassert a in s\ns=s.replace(a,b)\ns=s.replace('''    def is_root_path(self, p):''','''    def env_read_ok(self, p):\n        \"\"\"The loop's #387 class-2 read reach, exactly: the fleet work tree or the workdir's parent (no credentials).\n        The wider fleet:read reach (~/workspace, the CLI log dir) belongs to the fleet:read class, not the envelope.\"\"\"\n        if SECRET_RE.search(p):\n            return False\n        return self.under(p, self.fleet_work) or self.under(p, os.path.dirname(self.workdir))\n\n    def is_root_path(self, p):''')\nopen(p,'w').write(s)\np='tests/test_gate_event_leg.py'\ns=open(p).read()\ns=s.replace('''text = \"ls ~/workspace/gate-router/state; echo 'a|b'\"''','''text = \"ls /etc/hosts.d; echo 'a|b'\"''')\ns=s.replace('''        h = LegHarness(max_age=60)\n        h.open_gate(0, gate(gid=\"g-stale\"), \"ls\")\n        h.poll(61)\n        self.assertEqual(self._one(h)[\"classification\"], \"uncovered:stale-open\")\n        self.assertEqual(h.executed, [])''','''        # D-0177 item 2: seen past the fast window is NOT refused any more (liveness, not a clock): answered, labelled late\n        h = LegHarness(max_age=60)\n        h.open_gate(0, gate(gid=\"g-stale\"), \"ls\")\n        h.poll(61)\n        [ev] = h.events()\n        self.assertEqual(ev[\"type\"], \"gate_standing_answered\")\n        self.assertTrue(ev[\"late\"])\n        self.assertEqual(h.executed, [(\"ahp://s/build-a\", \"g-stale\")])''')\nopen(p,'w').write(s)\nE\ncd tests && python3 -m unittest test_gate_event_leg 2>&1 | tail -5",
+  "escalated_at": "2026-12-17T19:02:20.403Z",
+  "due": "2026-12-17T19:02:22.229Z",
+  "fired_at": "2026-12-17T19:02:22.232Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01JpYQbwesucFUvTXrnyEPAh (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T19:02:20.403Z (1s ago). why uncovered: command not in envelope: if. exact gate text:\ncd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='gate_classes.py'\ns=open(p).read()\na='''                if seg_head in READ_HEADS and ctx.read_ok(rp) and not ctx.is_root_path(tok):\n                    if not (ctx.under(rp, ctx.workdir) or ctx.under(rp, os.path.dirname(ctx.workdir))):\n                        ctx.tag(\"fleet-tree-read\")\n                    continue'''\nb='''                if seg_head in READ_HEADS and ctx.env_read_ok(rp) and not ctx.is_root_path(tok):\n                    ctx.tag(\"fleet-tree-read\")\n                    continue'''\nassert a in s\ns=s.replace(a,b)\ns=s.replace('''    def is_root_path(self, p):''','''    def env_read_ok(self, p):\n        \"\"\"The loop's #387 class-2 read reach, exactly: the fleet work tree or the workdir's parent (no credentials).\n        The wider fleet:read reach (~/workspace, the CLI log dir) belongs to the fleet:read class, not the envelope.\"\"\"\n        if SECRET_RE.search(p):\n            return False\n        return self.under(p, self.fleet_work) or self.under(p, os.path.dirname(self.workdir))\n\n    def is_root_path(self, p):''')\nopen(p,'w').write(s)\np='tests/test_gate_event_leg.py'\ns=open(p).read()\ns=s.replace('''text = \"ls ~/workspace/gate-router/state; echo 'a|b'\"''','''text = \"ls /etc/hosts.d; echo 'a|b'\"''')\ns=s.replace('''        h = LegHarness(max_age=60)\n        h.open_gate(0, gate(gid=\"g-stale\"), \"ls\")\n        h.poll(61)\n        self.assertEqual(self._one(h)[\"classification\"], \"uncovered:stale-open\")\n        self.assertEqual(h.executed, [])''','''        # D-0177 item 2: seen past the fast window is NOT refused any more (liveness, not a clock): answered, labelled late\n        h = LegHarness(max_age=60)\n        h.open_gate(0, gate(gid=\"g-stale\"), \"ls\")\n        h.poll(61)\n        [ev] = h.events()\n        self.assertEqual(ev[\"type\"], \"gate_standing_answered\")\n        self.assertTrue(ev[\"late\"])\n        self.assertEqual(h.executed, [(\"ahp://s/build-a\", \"g-stale\")])''')\nopen(p,'w').write(s)\nE\ncd tests && python3 -m unittest test_gate_event_leg 2>&1 | tail -5\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01JpYQbwesucFUvTXrnyEPAh (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01JpYQbwesucFUvTXrnyEPAh",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01JpYQbwesucFUvTXrnyEPAh"
+    }
+  ]
+}
