@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-f6c765ce70ce",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01DnCoK7gEuPKQuPqy8G12Na",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "21ee2449-7660-41b1-8df6-c564f818b0c7"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: import",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && python3 - <<'EOF'\nimport importlib.util,sys\nsys.path.insert(0,'.')\nW='/Users/tylermorita/ahpd-spike/work/tv27-fix'\nspec=importlib.util.spec_from_file_location('census',W+'/inputs/blocked-census.py')\ntry:\n    m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)\nexcept BaseException as e: print('census import failed',repr(e)); raise\nfrom traceview import collectors as C\nref=m.load_stood_down(W+'/inputs/stood-down-sessions.json')\nmine,ok=C.load_stood_down({\"path\":W+'/inputs/stood-down-sessions.json'},W,C.Report('stood_down',True))\nprint(ok, sorted(ref)==sorted(mine), {k:v['source'] for k,v in ref.items()}=={k:v['source'] for k,v in mine.items()}, ref==mine, len(ref))\nEOF",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && python3 - <<'EOF'\nimport importlib.util,sys\nsys.path.insert(0,'.')\nW='/Users/tylermorita/ahpd-spike/work/tv27-fix'\nspec=importlib.util.spec_from_file_location('census',W+'/inputs/blocked-census.py')\ntry:\n    m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)\nexcept BaseException as e: print('census import failed',repr(e)); raise\nfrom traceview import collectors as C\nref=m.load_stood_down(W+'/inputs/stood-down-sessions.json')\nmine,ok=C.load_stood_down({\"path\":W+'/inputs/stood-down-sessions.json'},W,C.Report('stood_down',True))\nprint(ok, sorted(ref)==sorted(mine), {k:v['source'] for k,v in ref.items()}=={k:v['source'] for k,v in mine.items()}, ref==mine, len(ref))\nEOF",
+  "escalated_at": "2026-12-17T19:48:49.825Z",
+  "due": "2026-12-17T19:48:51.451Z",
+  "fired_at": "2026-12-17T19:48:51.452Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 gate toolu_01DnCoK7gEuPKQuPqy8G12Na (tool-confirmation) turn 21ee2449-7660-41b1-8df6-c564f818b0c7. opened 2026-12-17T19:48:49.825Z (1s ago). why uncovered: command not in envelope: import. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && python3 - <<'EOF'\nimport importlib.util,sys\nsys.path.insert(0,'.')\nW='/Users/tylermorita/ahpd-spike/work/tv27-fix'\nspec=importlib.util.spec_from_file_location('census',W+'/inputs/blocked-census.py')\ntry:\n    m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)\nexcept BaseException as e: print('census import failed',repr(e)); raise\nfrom traceview import collectors as C\nref=m.load_stood_down(W+'/inputs/stood-down-sessions.json')\nmine,ok=C.load_stood_down({\"path\":W+'/inputs/stood-down-sessions.json'},W,C.Report('stood_down',True))\nprint(ok, sorted(ref)==sorted(mine), {k:v['source'] for k,v in ref.items()}=={k:v['source'] for k,v in mine.items()}, ref==mine, len(ref))\nEOF\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 --gate toolu_01DnCoK7gEuPKQuPqy8G12Na (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01DnCoK7gEuPKQuPqy8G12Na",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 --gate toolu_01DnCoK7gEuPKQuPqy8G12Na"
+    }
+  ]
+}
