@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-ed0c79295f0b",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de",
+    "gateId": "toolu_01QYHgPePe8Gs7BpqiFrgy6p",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /tmp && for i in 1 2 3 4 5 6; do python3 -c '\nimport json,os,datetime\ns=json.load(open(os.path.expanduser(\"~/Library/Application Support/ahp-devtunnel-cli/.session-status.json\")))[\"sessions\"]\nr=json.load(open(os.path.expanduser(\"~/ahpd-spike/work/convene-records/room-20261217-s3-01/convene-record.json\")))\nby={k.split(\"|\",1)[1]:v for k,v in s.items()}\nP=lambda x: datetime.datetime.fromisoformat(x.replace(\"Z\",\"+00:00\"))\nnewest=max(P(v[\"lastSeen\"]) for v in s.values() if v.get(\"lastSeen\"))\nnow=d",
+  "escalated_at": "2026-12-17T19:27:57.835Z",
+  "due": "2026-12-17T19:27:57.835Z",
+  "fired_at": "2026-12-17T19:27:58.075Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01QYHgPePe8Gs7BpqiFrgy6p (tool-confirmation) on ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-ed0c79295f0b --by <hand>. command: cd /tmp && for i in 1 2 3 4 5 6; do python3 -c '\nimport json,os,datetime\ns=json.load(open(os.path.expanduser(\"~/Library/Application Support/ahp-devtunnel-cli/.session-status.json\")))[\"sessions\"]\nr=jso",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
