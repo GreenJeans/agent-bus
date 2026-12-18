@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-eeba5111681a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_011mYmrp9NWVxaVdq9hz6hBh",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='gate_answer_leg.py'\ns=open(p).read()\na=s.index('        sd, sd_err = self.stood_down()\\n        if sd_err or sess in sd:')\nb=s.index('        if g[\"kind\"] not in self.cfg[\"kinds\"]:')\nnew='''        sd, sd_err = self.stood_down()\n        if sd_err or sess in sd:\n            code = \"do-not-serve-unreadable\" if sd_err else \"do-not-serve\"\n            rec = self.state[\"open\"].get(key) or {}\n            if first or (not sd_err and not rec.get(\"dns\")):\n                self._ledger_mark(ev, sess, \"do-not-serve\", \"do-not-serve:%s\" % (\"unreadable\" if sd_err else \"stood-down\"),\n                                  \"escalated\", reason=sd_err or \"session is in the stood-down home\")\n            if first:\n                self._uncovered(ev, code, sd_err or \"session is stood down (do-not-serve): escalates to the coordinator\",\n                                shape, \"command_shape\")\n            self.log(\"do-not-serve\", gate=g, error=sd_err)\n            if sd_err:  # transient: look again when the home is readable (never answered meanwhile)\n                self._track_open(key, ev, \"leg-error\")\n                self.state[\"open\"][key][\"dns\"] = True\n                return False\n            self._untrack(key)\n            return True\n'''\ns=s[:a]+new+s[b:]\nopen(p,'w').write(s)\nE\npython3 -c \"import ast;ast.parse(open('gate_answer_leg.py').read())\" && echo ok",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='gate_answer_leg.py'\ns=open(p).read()\na=s.index('        sd, sd_err = self.stood_down()\\n        if sd_err or sess in sd:')\nb=s.index('        if g[\"kind\"] not in self.cfg[\"kinds\"]:')\nnew='''        sd, sd_err = self.stood_down()\n        if sd_err or sess in sd:\n            code = \"do-not-serve-unreadable\" if sd_err else \"do-not-serve\"\n            rec = self.state[\"open\"].get(key) or {}\n            if first or (not sd_err and not rec.get(\"dns\")):\n                self._ledger_mark(ev, sess, \"do-not-serve\", \"do-not-serve:%s\" % (\"unreadable\" if sd_err else \"stood-down\"),\n                                  \"escalated\", reason=sd_err or \"session is in the stood-down home\")\n            if first:\n                self._uncovered(ev, code, sd_err or \"session is stood down (do-not-serve): escalates to the coordinator\",\n                                shape, \"command_shape\")\n            self.log(\"do-not-serve\", gate=g, error=sd_err)\n            if sd_err:  # transient: look again when the home is readable (never answered meanwhile)\n                self._track_open(key, ev, \"leg-error\")\n                self.state[\"open\"][key][\"dns\"] = True\n                return False\n            self._untrack(key)\n            return True\n'''\ns=s[:a]+new+s[b:]\nopen(p,'w').write(s)\nE\npython3 -c \"import ast;ast.parse(open('gate_answer_leg.py').read())\" && echo ok",
+  "escalated_at": "2026-12-17T18:03:03.160Z",
+  "due": "2026-12-17T18:03:07.783Z",
+  "fired_at": "2026-12-17T18:03:09.123Z",
+  "age_s": 5,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_011mYmrp9NWVxaVdq9hz6hBh (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T18:03:03.160Z (5s ago). why uncovered: forbidden: python3 -c. exact gate text:\ncd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='gate_answer_leg.py'\ns=open(p).read()\na=s.index('        sd, sd_err = self.stood_down()\\n        if sd_err or sess in sd:')\nb=s.index('        if g[\"kind\"] not in self.cfg[\"kinds\"]:')\nnew='''        sd, sd_err = self.stood_down()\n        if sd_err or sess in sd:\n            code = \"do-not-serve-unreadable\" if sd_err else \"do-not-serve\"\n            rec = self.state[\"open\"].get(key) or {}\n            if first or (not sd_err and not rec.get(\"dns\")):\n                self._ledger_mark(ev, sess, \"do-not-serve\", \"do-not-serve:%s\" % (\"unreadable\" if sd_err else \"stood-down\"),\n                                  \"escalated\", reason=sd_err or \"session is in the stood-down home\")\n            if first:\n                self._uncovered(ev, code, sd_err or \"session is stood down (do-not-serve): escalates to the coordinator\",\n                                shape, \"command_shape\")\n            self.log(\"do-not-serve\", gate=g, error=sd_err)\n            if sd_err:  # transient: look again when the home is readable (never answered meanwhile)\n                self._track_open(key, ev, \"leg-error\")\n                self.state[\"open\"][key][\"dns\"] = True\n                return False\n            self._untrack(key)\n            return True\n'''\ns=s[:a]+new+s[b:]\nopen(p,'w').write(s)\nE\npython3 -c \"import ast;ast.parse(open('gate_answer_leg.py').read())\" && echo ok\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_011mYmrp9NWVxaVdq9hz6hBh (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}

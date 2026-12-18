@@ -1,0 +1,29 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_011mYmrp9NWVxaVdq9hz6hBh (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T18:03:03.160Z (5s ago). why uncovered: forbidden: python3 -c. exact gate text:
+cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'
+p='gate_answer_leg.py'
+s=open(p).read()
+a=s.index('        sd, sd_err = self.stood_down()\n        if sd_err or sess in sd:')
+b=s.index('        if g["kind"] not in self.cfg["kinds"]:')
+new='''        sd, sd_err = self.stood_down()
+        if sd_err or sess in sd:
+            code = "do-not-serve-unreadable" if sd_err else "do-not-serve"
+            rec = self.state["open"].get(key) or {}
+            if first or (not sd_err and not rec.get("dns")):
+                self._ledger_mark(ev, sess, "do-not-serve", "do-not-serve:%s" % ("unreadable" if sd_err else "stood-down"),
+                                  "escalated", reason=sd_err or "session is in the stood-down home")
+            if first:
+                self._uncovered(ev, code, sd_err or "session is stood down (do-not-serve): escalates to the coordinator",
+                                shape, "command_shape")
+            self.log("do-not-serve", gate=g, error=sd_err)
+            if sd_err:  # transient: look again when the home is readable (never answered meanwhile)
+                self._track_open(key, ev, "leg-error")
+                self.state["open"][key]["dns"] = True
+                return False
+            self._untrack(key)
+            return True
+'''
+s=s[:a]+new+s[b:]
+open(p,'w').write(s)
+E
+python3 -c "import ast;ast.parse(open('gate_answer_leg.py').read())" && echo ok
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_011mYmrp9NWVxaVdq9hz6hBh (keyed ticket)
