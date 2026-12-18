@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-c3532f9c8d34",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/f0841622-c743-450b-b3a9-1049973e544f",
+    "turnId": "24c45bfc-b96a-4caa-af94-b8969352e634",
+    "gateId": "toolu_0163Q9xKV1hmrSoAKrC9QMwY",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cat > DONE-HOOKS-SPIKE.md <<'EOF'\nCOMPLETE\n# D-0223 Hooks Enforcement Spike \u2014 verify-binding at dispatch\n\n## Surface chosen + why\n**A PreToolUse-style hook in front of the dispatch-register write** (spike-local `spike/dispatch_register.py`, a stand-in for the dispatch-register CLI, with the hook `spike/verify_binding_hook.py` run via `spike/hooks.json`). Contract is the Claude Code PreToolUse one: JSON on stdin, exit 0 = allow, exit 2 + stderr = block.\nWhy this surface: the hook runs *before* th",
+  "escalated_at": "2026-12-17T22:52:17.857Z",
+  "due": "2026-12-17T22:52:17.857Z",
+  "fired_at": "2026-12-17T22:52:18.081Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_0163Q9xKV1hmrSoAKrC9QMwY (tool-confirmation) on ahp-session:/f0841622-c743-450b-b3a9-1049973e544f turn 24c45bfc-b96a-4caa-af94-b8969352e634. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-c3532f9c8d34 --by <hand>. command: cat > DONE-HOOKS-SPIKE.md <<'EOF'\nCOMPLETE\n# D-0223 Hooks Enforcement Spike \u2014 verify-binding at dispatch\n\n## Surface chosen + why\n**A PreToolUse-style hook in front of the dispatch-register write** (s",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
