@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/f3484666-ccf7-46bd-ba81-386fcd34744f",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f3484666-ccf7-46bd-ba81-386fcd34744f gate toolu_01TNeEfGJA9jTb53ScaL9x7J (tool-confirmation) turn 02360c83-3cf2-4ffe-9b27-ec2e57791320. opened 2026-12-18T16:39:17.629Z (4s ago). why uncovered: path outside workdir: ~/workspace/harvester-daemon/build. exact gate text:\ncd ~/workspace/harvester-daemon/build && git fetch origin 2>&1 | tail -2; git log --oneline -3 origin/main; git rev-parse origin/main main; git cat-file -t c76bfec 2>&1; git ls-remote https://github.com/GreenJeans/ahp-devtunnel-cli.git 2>&1 | head -5; ls ~/workspace/builds | head -3; export PATH=/opt/homebrew/bin:$PATH; node -v\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f3484666-ccf7-46bd-ba81-386fcd34744f --gate toolu_01TNeEfGJA9jTb53ScaL9x7J (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-aaaa4057abf6",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-18T16:39:17.629Z",
+  "due": "2026-12-18T16:39:22.402Z",
+  "fired_at": "2026-12-18T16:39:22.407Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01TNeEfGJA9jTb53ScaL9x7J",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f3484666-ccf7-46bd-ba81-386fcd34744f",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "02360c83-3cf2-4ffe-9b27-ec2e57791320"
+  },
+  "question": "Answer this uncovered gate? toolu_01TNeEfGJA9jTb53ScaL9x7J",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/f3484666-ccf7-46bd-ba81-386fcd34744f"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/f3484666-ccf7-46bd-ba81-386fcd34744f --gate toolu_01TNeEfGJA9jTb53ScaL9x7J"
+    }
+  ]
+}
