@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-e26dfe985ec4",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01BLgYJTwFDtivfHzzHeYyH4",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "git subcommand not in envelope: merge-tree",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "git show origin/main:mcp-servers/agent-mesh/src/room-budget.ts | grep -n \"stamp_filter\\|budget_s\\|kind:\\|BUDGET_KIND\\|'room-budget/0'\\|computed_at\\|mark\" | head -20; git diff --stat fdb539b origin/main -- traceview; git merge-tree --write-tree --name-only HEAD origin/main | head -20",
+  "gate_text_truncated": false,
+  "command_shape": "git show origin/main:mcp-servers/agent-mesh/src/room-budget.ts | grep -n \"stamp_filter\\|budget_s\\|kind:\\|BUDGET_KIND\\|'room-budget/0'\\|computed_at\\|mark\" | head -20; git diff --stat fdb539b origin/main -- traceview; git merge-tree --write-tree --name-only HEAD origin/main | head -20",
+  "escalated_at": "2026-12-17T19:48:44.265Z",
+  "due": "2026-12-17T19:48:46.128Z",
+  "fired_at": "2026-12-17T19:48:46.130Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b gate toolu_01BLgYJTwFDtivfHzzHeYyH4 (tool-confirmation) turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. opened 2026-12-17T19:48:44.265Z (1s ago). why uncovered: git subcommand not in envelope: merge-tree. exact gate text:\ngit show origin/main:mcp-servers/agent-mesh/src/room-budget.ts | grep -n \"stamp_filter\\|budget_s\\|kind:\\|BUDGET_KIND\\|'room-budget/0'\\|computed_at\\|mark\" | head -20; git diff --stat fdb539b origin/main -- traceview; git merge-tree --write-tree --name-only HEAD origin/main | head -20\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01BLgYJTwFDtivfHzzHeYyH4 (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
