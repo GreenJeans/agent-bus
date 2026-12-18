@@ -1,0 +1,106 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_01VkhqMXdfLfrhJuP1XzMLXC (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T22:07:44.763Z (2s ago). why uncovered: forbidden: ssh. exact gate text:
+sed -n 36,42p test_panel_control.py; sed -n 146,150p test_panel_control.py; sed -n 243,250p test_panel_control.py; mkdir -p ../../tools/traceview-e2e/scenarios && cat > ../../tools/traceview-e2e/scenarios/ftv31_live.py <<'EOF'
+"""F-TV-31 live capture: a real traceview server over a control deployment (the panel-control test
+fixture: a build registry, an ahp snapshot written by the real producer over a fake lane, a gate-event
+feed, both control blocks), with the return leg live and one gate whose command is long.
+
+Writes into the directory given as argv[1] the bytes the server actually answered:
+
+  page.html            GET /                                  the board, state A on the real gate
+  refusal-changed.html POST gate-answer, a stale command_hash  409, the words
+  refusal-gone.html    POST gate-answer, a gate not open       409, the words
+  sent.html            POST gate-answer, the matching hash     202
+  command.txt          the exact command the card must show
+
+Run from the repo root:  python3 tools/traceview-e2e/scenarios/ftv31_live.py <outdir>
+"""
+import copy
+import json
+import os
+import shutil
+import sys
+import threading
+import urllib.error
+import urllib.parse
+import urllib.request
+
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+sys.path[:0] = [REPO, os.path.join(REPO, "traceview", "tests")]
+
+import test_panel_control as T  # noqa: E402
+from traceview import api, cli, gateclass as G, panelcontrol as P  # noqa: E402
+
+LONG = ("cd ~/ahpd-spike/work/ftv31 && " + " && ".join(
+    "echo 'step %02d: collecting evidence for the gate under review'" % i for i in range(1, 15))
+    + " && ssh mac 'tail -n 20 ~/ahpd-spike/work/ftv31/DONE-FTV31.md'")
+
+
+class Shim(object):
+    def __init__(self):
+        self.cleanups = []
+
+    def addCleanup(self, fn, *a):
+        self.cleanups.append((fn, a))
+
+
+def post(base, fields, accept="text/html"):
+    r = urllib.request.Request(base + P.GATE_ANSWER_ROUTE, data=urllib.parse.urlencode(fields).encode(), method="POST")
+    r.add_header("Content-Type", P.FORM_CTYPE)
+    r.add_header("Origin", base)
+    r.add_header("Accept", accept)
+    try:
+        with urllib.request.urlopen(r) as resp:
+            return resp.status, resp.read().decode()
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode()
+
+
+def main(out):
+    os.makedirs(out, exist_ok=True)
+    shim = Shim()
+    gate = copy.deepcopy(T.fx("ssh")["gate"])
+    gate["toolInput"] = LONG
+    real = T.cli_gate_rows
+    T.cli_gate_rows = lambda names: [gate]
+    try:
+        tmp, c, lane = T.deployment(shim, ["LONG"])
+    finally:
+        T.cli_gate_rows = real
+    guest = P.guest_for(c)
+    T.beat(guest)
+    srv = cli.make_server(c, 0)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    base = "http://127.0.0.1:%d" % srv.server_address[1]
+    try:
+        with urllib.request.urlopen(base + "/") as resp:
+            page = resp.read().decode()
+        with open(os.path.join(out, "page.html"), "w") as fh:
+            fh.write(page)
+        with open(os.path.join(out, "command.txt"), "w") as fh:
+            fh.write(LONG)
+        doc = api.build_snapshot(c)
+        g = T.open_gates(doc)[0][gate["id"]]
+        assert g["class"] == G.TOOL_CONFIRMATION, g["class"]
+        fields = {"gate_id": g["gate_id"], "session": T.SESSION, "command_hash": g["command_hash"], "class": g["class"]}
+        results = {}
+        results["refusal-changed"] = post(base, dict(fields, command_hash=G.command_hash("the command before it changed")))
+        results["refusal-gone"] = post(base, dict(fields, gate_id="toolu_already_gone"))
+        results["sent"] = post(base, fields)
+        for name, (code, body) in results.items():
+            with open(os.path.join(out, name + ".html"), "w") as fh:
+                fh.write(body)
+        json.dump({k: v[0] for k, v in results.items()}, sys.stdout)
+        print()
+        assert guest._intents()["intents"].keys() == {"gate:" + g["gate_id"]}, "only the matching post stored an intent"
+    finally:
+        srv.shutdown()
+        srv.server_close()
+        for fn, a in shim.cleanups:
+            fn(*a)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])
+EOF
+cd ../.. && export PATH=/opt/homebrew/bin:$PATH && python3 tools/traceview-e2e/scenarios/ftv31_live.py /tmp/ftv31-live && ls -la /tmp/ftv31-live && grep -o 'data-slot-state="[A-Z]"' /tmp/ftv31-live/page.html | sort | uniq -c; grep -o 'data-answer-words>[^<]*' /tmp/ftv31-live/refusal-*.html
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01VkhqMXdfLfrhJuP1XzMLXC (keyed ticket)
