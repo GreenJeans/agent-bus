@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-beb3f11d7ed2",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_012s21PdwZBcG5JmPKaVmsqr",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/19174e4a-4187-4417-b36b-5b45be2ce65d",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "a7eb8465-d4c5-4d53-981e-77f4922dd8ec"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "git config: only --get/--get-all/--list/--get-regexp are read-only",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd ~/ahpd-spike/work/tools-axis && git status -sb | head; git log --oneline -3; git remote -v; git config core.sshCommand; ls ~/.ssh; cat /Users/tylermorita/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work/memory/staged-repo-push-key.md",
+  "gate_text_truncated": false,
+  "command_shape": "cd ~/ahpd-spike/work/tools-axis && git status -sb | head; git log --oneline -3; git remote -v; git config core.sshCommand; ls ~/.ssh; cat /Users/tylermorita/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work/memory/staged-repo-push-key.md",
+  "escalated_at": "2026-12-18T23:34:05.005Z",
+  "due": "2026-12-18T23:34:06.873Z",
+  "fired_at": "2026-12-18T23:34:06.873Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/19174e4a-4187-4417-b36b-5b45be2ce65d",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/19174e4a-4187-4417-b36b-5b45be2ce65d gate toolu_012s21PdwZBcG5JmPKaVmsqr (tool-confirmation) turn a7eb8465-d4c5-4d53-981e-77f4922dd8ec. opened 2026-12-18T23:34:05.005Z (1s ago). why uncovered: git config: only --get/--get-all/--list/--get-regexp are read-only. exact gate text:\ncd ~/ahpd-spike/work/tools-axis && git status -sb | head; git log --oneline -3; git remote -v; git config core.sshCommand; ls ~/.ssh; cat /Users/tylermorita/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work/memory/staged-repo-push-key.md\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/19174e4a-4187-4417-b36b-5b45be2ce65d --gate toolu_012s21PdwZBcG5JmPKaVmsqr (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_012s21PdwZBcG5JmPKaVmsqr",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/19174e4a-4187-4417-b36b-5b45be2ce65d"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/19174e4a-4187-4417-b36b-5b45be2ce65d --gate toolu_012s21PdwZBcG5JmPKaVmsqr"
+    }
+  ]
+}
