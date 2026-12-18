@@ -1,0 +1,14 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 gate toolu_01Ww84yTyevyHx1MTqfLc5wX (tool-confirmation) turn bc4553b2-4d31-41bf-a989-b0d5a38265ef. opened 2026-12-17T18:14:18.658Z (1s ago). why uncovered: path outside workdir: /discovery.js. exact gate text:
+export PATH=/opt/homebrew/bin:$PATH && python3 - <<'EOF'
+p='src/room-cli.ts'
+s=open(p).read()
+s=s.replace("import { redact } from './discovery.js';\n","import { redact } from './discovery.js';\nimport type { RenderedRefusal } from './planner-refusal.js';\n",1)
+open(p,'w').write(s)
+p='tests/room-instantiator.test.mjs'
+s=open(p).read()
+s=s.replace("std: { function: 'gather', 'model-family-tier': 'claude-sonnet@standard'","std: { function: 'gather', 'model-family-tier': 'claude-sonnet@ultra'")
+s=s.replace("/std: tier standard has no effort on host keel/","/std: tier ultra has no effort on host keel/")
+open(p,'w').write(s)
+EOF
+npx tsc -b 2>&1 | head; node --test tests/room-*.test.mjs 2>&1 | grep -E "^✖|^ℹ (tests|pass|fail)"
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 --gate toolu_01Ww84yTyevyHx1MTqfLc5wX (keyed ticket)
