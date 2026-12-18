@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-d57fdbd79f05",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07",
+    "turnId": "bc4553b2-4d31-41bf-a989-b0d5a38265ef",
+    "gateId": "toolu_01Xf8TsxjiXqTeZKaZY7f9eW",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "python3 - <<'EOF'\np='src/room-descriptor.ts'\ns=open(p).read()\n\ns=s.replace(\"\"\"import type { Axis, AxisRegistry } from './room-registry.js';\n\nexport class DescriptorError extends Error {}\n\"\"\",\"\"\"import type { Axis, AxisRegistry } from './room-registry.js';\nimport { refusal, rendered, type RenderedRefusal } from './planner-refusal.js';\nimport { applyAliases, type AliasTable, type Mapping } from './room-alias.js';\n\n/** A descriptor refused. `refusals` carries each problem in the planner's refusal c",
+  "escalated_at": "2026-12-17T17:18:52.034Z",
+  "due": "2026-12-17T17:18:52.034Z",
+  "fired_at": "2026-12-17T17:18:52.285Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01Xf8TsxjiXqTeZKaZY7f9eW (tool-confirmation) on ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 turn bc4553b2-4d31-41bf-a989-b0d5a38265ef. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-d57fdbd79f05 --by <hand>. command: python3 - <<'EOF'\np='src/room-descriptor.ts'\ns=open(p).read()\n\ns=s.replace(\"\"\"import type { Axis, AxisRegistry } from './room-registry.js';\n\nexport class DescriptorError extends Error {}\n\"\"\",\"\"\"import",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
