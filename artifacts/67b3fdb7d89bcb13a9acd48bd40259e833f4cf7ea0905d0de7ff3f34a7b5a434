@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-facda26bc790",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/299b959f-a15e-48c7-b9be-dff77d4af546",
+    "turnId": "3b965c8b-53b2-4c45-9a38-e0de49ba06f6",
+    "gateId": "toolu_0154SaMMqVX3rfJn6bqy8gjm",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/auditlog-emission; ls wt; cd wt; for d in */; do echo $d; (cd $d && git status -sb 2>&1 | head -8; git log --oneline -3); done; cd ~/ahpd-spike/work/merge-lane-tadv && ls && git -C agent-mesh status -sb | head; git -C agent-mesh worktree list; ls agent-mesh/mcp-servers/agent-mesh/src | grep -i room",
+  "escalated_at": "2026-12-18T15:01:53.381Z",
+  "due": "2026-12-18T15:01:53.381Z",
+  "fired_at": "2026-12-18T15:01:53.613Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_0154SaMMqVX3rfJn6bqy8gjm (tool-confirmation) on ahp-session:/299b959f-a15e-48c7-b9be-dff77d4af546 turn 3b965c8b-53b2-4c45-9a38-e0de49ba06f6. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-facda26bc790 --by <hand>. command: cd ~/ahpd-spike/work/auditlog-emission; ls wt; cd wt; for d in */; do echo $d; (cd $d && git status -sb 2>&1 | head -8; git log --oneline -3); done; cd ~/ahpd-spike/work/merge-lane-tadv && ls && git -",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
