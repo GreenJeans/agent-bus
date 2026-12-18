@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-b45b41a8e9cd",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Ki19fbsthYhCnoM1QPRsxy",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "WT=/Users/tylermorita/repos/cb-seats-live-convenings; A=/tmp/seats395/acc; FX=$WT/tests/fixtures/convenings\nexport CONVENINGS_STATE=$A/convenings-state.json SEATS_KEEL_INVENTORY=$FX/KEEL-SEAT-INVENTORY-2026-12-16.md SEATS_FUNCTION_DEFS=$FX/function-defs HUB_DISPATCH_LEDGER=$FX/hub-ledger.json RELAY_STATUS=$A/relay.json\ncp $FX/snapshot-open.json $A/snapshot.json\necho '$ python3 convenings-collector.py --fixture $A/snapshot.json'\npython3 $WT/convenings-collector.py --fixture $A/snapshot.json\necho '$ python3 render_seats.py $WT'\npython3 /tmp/seats395/render_seats.py $WT\necho; echo '### flip room-20261217-fx-open-01 to CLOSED in the fixture record'\npython3 -c '\nimport json,sys; p=sys.argv[1]; s=json.load(open(p))\nfor r in s[\"records\"]:\n    if r[\"id\"]==\"room-20261217-fx-open-01\": r[\"state\"]=\"CLOSED\"; r[\"closed_at\"]=\"2026-12-17T15:58:00.000Z\"\njson.dump(s,open(p,\"w\"),indent=1)' $A/snapshot.json\npython3 $WT/convenings-collector.py --fixture $A/snapshot.json\npython3 /tmp/seats395/render_seats.py $WT; echo \"grep for the convening id in the re-render:\"; python3 /tmp/seats395/render_seats.py $WT | grep -c \"room-20261217-fx-open-01\"",
+  "gate_text_truncated": false,
+  "command_shape": "WT=/Users/tylermorita/repos/cb-seats-live-convenings; A=/tmp/seats395/acc; FX=$WT/tests/fixtures/convenings\nexport CONVENINGS_STATE=$A/convenings-state.json SEATS_KEEL_INVENTORY=$FX/KEEL-SEAT-INVENTORY-2026-12-16.md SEATS_FUNCTION_DEFS=$FX/function-defs HUB_DISPATCH_LEDGER=$FX/hub-ledger.json RELAY_STATUS=$A/relay.json\ncp $FX/snapshot-open.json $A/snapshot.json\necho '$ python3 convenings-collector.py --fixture $A/snapshot.json'\npython3 $WT/convenings-collector.py --fixture $A/snapshot.json\necho '$ python3 render_seats.py $WT'\npython3 /tmp/seats395/render_seats.py $WT\necho; echo '### flip room-20261217-fx-open-01 to CLOSED in the fixture record'\npython3 -c '\nimport json,sys; p=sys.argv[1]; s=json.load(open(p))\nfor r in s[\"records\"]:\n    if r[\"id\"]==\"room-20261217-fx-open-01\": r[\"state\"]=\"CLOSED\"; r[\"closed_at\"]=\"2026-12-17T15:58:00.000Z\"\njson.dump(s,open(p,\"w\"),indent=1)' $A/snapshot.json\npython3 $WT/convenings-collector.py --fixture $A/snapshot.json\npython3 /tmp/seats395/render_seats.py $WT; echo \"grep for the convening id in the re-render:\"; python3 /tmp/seats395/render_seats.py $WT | grep -c \"room-20261217-fx-open-01\"",
+  "escalated_at": "2026-12-17T18:58:13.781Z",
+  "due": "2026-12-17T18:58:16.679Z",
+  "fired_at": "2026-12-17T18:58:16.680Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01Ki19fbsthYhCnoM1QPRsxy (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T18:58:13.781Z (2s ago). why uncovered: forbidden: python3 -c. exact gate text:\nWT=/Users/tylermorita/repos/cb-seats-live-convenings; A=/tmp/seats395/acc; FX=$WT/tests/fixtures/convenings\nexport CONVENINGS_STATE=$A/convenings-state.json SEATS_KEEL_INVENTORY=$FX/KEEL-SEAT-INVENTORY-2026-12-16.md SEATS_FUNCTION_DEFS=$FX/function-defs HUB_DISPATCH_LEDGER=$FX/hub-ledger.json RELAY_STATUS=$A/relay.json\ncp $FX/snapshot-open.json $A/snapshot.json\necho '$ python3 convenings-collector.py --fixture $A/snapshot.json'\npython3 $WT/convenings-collector.py --fixture $A/snapshot.json\necho '$ python3 render_seats.py $WT'\npython3 /tmp/seats395/render_seats.py $WT\necho; echo '### flip room-20261217-fx-open-01 to CLOSED in the fixture record'\npython3 -c '\nimport json,sys; p=sys.argv[1]; s=json.load(open(p))\nfor r in s[\"records\"]:\n    if r[\"id\"]==\"room-20261217-fx-open-01\": r[\"state\"]=\"CLOSED\"; r[\"closed_at\"]=\"2026-12-17T15:58:00.000Z\"\njson.dump(s,open(p,\"w\"),indent=1)' $A/snapshot.json\npython3 $WT/convenings-collector.py --fixture $A/snapshot.json\npython3 /tmp/seats395/render_seats.py $WT; echo \"grep for the convening id in the re-render:\"; python3 /tmp/seats395/render_seats.py $WT | grep -c \"room-20261217-fx-open-01\"\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01Ki19fbsthYhCnoM1QPRsxy (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}

@@ -1,0 +1,17 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01Ki19fbsthYhCnoM1QPRsxy (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T18:58:13.781Z (2s ago). why uncovered: forbidden: python3 -c. exact gate text:
+WT=/Users/tylermorita/repos/cb-seats-live-convenings; A=/tmp/seats395/acc; FX=$WT/tests/fixtures/convenings
+export CONVENINGS_STATE=$A/convenings-state.json SEATS_KEEL_INVENTORY=$FX/KEEL-SEAT-INVENTORY-2026-12-16.md SEATS_FUNCTION_DEFS=$FX/function-defs HUB_DISPATCH_LEDGER=$FX/hub-ledger.json RELAY_STATUS=$A/relay.json
+cp $FX/snapshot-open.json $A/snapshot.json
+echo '$ python3 convenings-collector.py --fixture $A/snapshot.json'
+python3 $WT/convenings-collector.py --fixture $A/snapshot.json
+echo '$ python3 render_seats.py $WT'
+python3 /tmp/seats395/render_seats.py $WT
+echo; echo '### flip room-20261217-fx-open-01 to CLOSED in the fixture record'
+python3 -c '
+import json,sys; p=sys.argv[1]; s=json.load(open(p))
+for r in s["records"]:
+    if r["id"]=="room-20261217-fx-open-01": r["state"]="CLOSED"; r["closed_at"]="2026-12-17T15:58:00.000Z"
+json.dump(s,open(p,"w"),indent=1)' $A/snapshot.json
+python3 $WT/convenings-collector.py --fixture $A/snapshot.json
+python3 /tmp/seats395/render_seats.py $WT; echo "grep for the convening id in the re-render:"; python3 /tmp/seats395/render_seats.py $WT | grep -c "room-20261217-fx-open-01"
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01Ki19fbsthYhCnoM1QPRsxy (keyed ticket)
