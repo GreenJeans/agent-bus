@@ -1,0 +1,54 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gx-5c138a0c1760",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+    "turnId": "2c976643-cd82-4d30-b817-7e055127f866",
+    "gateId": "toolu_015jYf62PPxbACgTLWpxkUcZ",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "{\n  \"function\": \"() => { const q=s=>document.querySelectorAll(s); const tl=[...q('ol[data-timeline] li')].map(l=>l.dataset.at); const sorted=[...tl].sort(); return {room:q('[data-room]')[0].dataset.state, timelineN:tl.length, inOrder:JSON.stringify(tl)===JSON.stringify(sorted), holes:q('[data-hole-event]').length, afterClose:q('[data-after-close]').length, holesInTimeline:q('ol[data-timeline] [data-hole-event]').length, turnFileInTimeline:[...q('ol[data-timeline] li')].filter(l=>l.dataset.kind==",
+  "escalated_at": "2026-12-17T17:38:03.405Z",
+  "due": "2026-12-17T18:08:03.405Z",
+  "fired_at": "2026-12-17T18:08:04.322Z",
+  "age_s": 1800,
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_015jYf62PPxbACgTLWpxkUcZ (tool-confirmation) on ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 turn 2c976643-cd82-4d30-b817-7e055127f866. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-5c138a0c1760 --by <hand>. command: {\n  \"function\": \"() => { const q=s=>document.querySelectorAll(s); const tl=[...q('ol[data-timeline] li')].map(l=>l.dataset.at); const sorted=[...tl].sort(); return {room:q('[data-room]')[0].dataset.st",
+  "ack": null,
+  "surface": "MAIN CHAT",
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-5c138a0c1760 --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8"
+    }
+  ]
+}

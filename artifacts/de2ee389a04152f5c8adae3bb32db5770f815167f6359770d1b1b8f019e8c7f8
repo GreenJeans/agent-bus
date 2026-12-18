@@ -1,0 +1,36 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_015jYf62PPxbACgTLWpxkUcZ (tool-confirmation) on ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 turn 2c976643-cd82-4d30-b817-7e055127f866. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-5c138a0c1760 --by <hand>. command: {\n  \"function\": \"() => { const q=s=>document.querySelectorAll(s); const tl=[...q('ol[data-timeline] li')].map(l=>l.dataset.at); const sorted=[...tl].sort(); return {room:q('[data-room]')[0].dataset.st",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gx-5c138a0c1760",
+  "effect": "card",
+  "exception_type": "gate",
+  "escalated_at": "2026-12-17T17:38:03.405Z",
+  "due": "2026-12-17T18:08:03.405Z",
+  "fired_at": "2026-12-17T18:08:04.322Z",
+  "ack": null,
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+    "turnId": "2c976643-cd82-4d30-b817-7e055127f866",
+    "gateId": "toolu_015jYf62PPxbACgTLWpxkUcZ",
+    "kind": "tool-confirmation"
+  },
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-5c138a0c1760 --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8"
+    }
+  ]
+}
