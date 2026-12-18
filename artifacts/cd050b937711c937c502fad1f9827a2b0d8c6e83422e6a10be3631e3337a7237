@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-ad8491b5101e",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01AdrSfULxKak7zfGmJ4c4Mk",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cbd38a1d-442c-4fb5-a3b8-835fd141af03"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH COPYFILE_DISABLE=1; grep -ln \"seat-host\\|room-advance\\|room-cli\" tests/remote-*.mjs | head -3; ls tests/remote-*.test.mjs | grep -v remote-e2e > /tmp/q4e-remote.txt; (node --test --test-concurrency=1 $(cat /tmp/q4e-remote.txt) > /tmp/q4e-remote-out.txt 2>&1; echo done >> /tmp/q4e-remote-out.txt) >/dev/null 2>&1 &\necho ok",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH COPYFILE_DISABLE=1; grep -ln \"seat-host\\|room-advance\\|room-cli\" tests/remote-*.mjs | head -3; ls tests/remote-*.test.mjs | grep -v remote-e2e > /tmp/q4e-remote.txt; (node --test --test-concurrency=1 $(cat /tmp/q4e-remote.txt) > /tmp/q4e-remote-out.txt 2>&1; echo done >> /tmp/q4e-remote-out.txt) >/dev/null 2>&1 &\necho ok",
+  "escalated_at": "2026-12-17T19:02:50.452Z",
+  "due": "2026-12-17T19:02:52.476Z",
+  "fired_at": "2026-12-17T19:02:52.476Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 gate toolu_01AdrSfULxKak7zfGmJ4c4Mk (tool-confirmation) turn cbd38a1d-442c-4fb5-a3b8-835fd141af03. opened 2026-12-17T19:02:50.452Z (2s ago). why uncovered: command substitution. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH COPYFILE_DISABLE=1; grep -ln \"seat-host\\|room-advance\\|room-cli\" tests/remote-*.mjs | head -3; ls tests/remote-*.test.mjs | grep -v remote-e2e > /tmp/q4e-remote.txt; (node --test --test-concurrency=1 $(cat /tmp/q4e-remote.txt) > /tmp/q4e-remote-out.txt 2>&1; echo done >> /tmp/q4e-remote-out.txt) >/dev/null 2>&1 &\necho ok\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 --gate toolu_01AdrSfULxKak7zfGmJ4c4Mk (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
