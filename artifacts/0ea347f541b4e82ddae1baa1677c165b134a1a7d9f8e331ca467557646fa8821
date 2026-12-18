@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-c6f6aee55e88",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_012rcG3ee3WoASYu2QF9M2Yp",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/cb08c746-2994-41b1-9544-29e2c88daaf0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8487ee22-76a9-49e1-a6e8-4091288bc370"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /Users/tylermorita/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work/memory/",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work/memory/; cat g0-isolated-ahpd-017.md ahpd-smoke-gotchas.md; ls ~/ahpd-spike/g0/evidence | head; ps aux | grep -E \"ahpd\" | grep -v grep | grep -E \"9192|g0\" | head -3",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work/memory/; cat g0-isolated-ahpd-017.md ahpd-smoke-gotchas.md; ls ~/ahpd-spike/g0/evidence | head; ps aux | grep -E \"ahpd\" | grep -v grep | grep -E \"9192|g0\" | head -3",
+  "escalated_at": "2026-12-17T22:52:28.884Z",
+  "due": "2026-12-17T22:52:30.403Z",
+  "fired_at": "2026-12-17T22:52:30.404Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/cb08c746-2994-41b1-9544-29e2c88daaf0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/cb08c746-2994-41b1-9544-29e2c88daaf0 gate toolu_012rcG3ee3WoASYu2QF9M2Yp (tool-confirmation) turn 8487ee22-76a9-49e1-a6e8-4091288bc370. opened 2026-12-17T22:52:28.884Z (1s ago). why uncovered: path outside workdir: /Users/tylermorita/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work/memory/. exact gate text:\ncd /Users/tylermorita/ahpd-spike/claude-config/projects/-Users-tylermorita-ahpd-spike-work/memory/; cat g0-isolated-ahpd-017.md ahpd-smoke-gotchas.md; ls ~/ahpd-spike/g0/evidence | head; ps aux | grep -E \"ahpd\" | grep -v grep | grep -E \"9192|g0\" | head -3\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/cb08c746-2994-41b1-9544-29e2c88daaf0 --gate toolu_012rcG3ee3WoASYu2QF9M2Yp (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_012rcG3ee3WoASYu2QF9M2Yp",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/cb08c746-2994-41b1-9544-29e2c88daaf0"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/cb08c746-2994-41b1-9544-29e2c88daaf0 --gate toolu_012rcG3ee3WoASYu2QF9M2Yp"
+    }
+  ]
+}
