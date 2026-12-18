@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-c5e41d9102a8",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01VZDmBxTEFGizHs1tjsb6wm",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "98d42f8f-23fb-4a91-bd0d-daa2a595d981"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: (cd",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh; export PATH=/opt/homebrew/bin:$PATH; (cd mcp-servers/agent-mesh && npx eslint src/seat-host.ts src/seat-receipt.ts src/seat-host-cli.ts 2>&1 | tail -8); git status --short",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh; export PATH=/opt/homebrew/bin:$PATH; (cd mcp-servers/agent-mesh && npx eslint src/seat-host.ts src/seat-receipt.ts src/seat-host-cli.ts 2>&1 | tail -8); git status --short",
+  "escalated_at": "2026-12-17T19:32:17.031Z",
+  "due": "2026-12-17T19:32:18.453Z",
+  "fired_at": "2026-12-17T19:32:18.454Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 gate toolu_01VZDmBxTEFGizHs1tjsb6wm (tool-confirmation) turn 98d42f8f-23fb-4a91-bd0d-daa2a595d981. opened 2026-12-17T19:32:17.031Z (1s ago). why uncovered: command not in envelope: (cd. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh; export PATH=/opt/homebrew/bin:$PATH; (cd mcp-servers/agent-mesh && npx eslint src/seat-host.ts src/seat-receipt.ts src/seat-host-cli.ts 2>&1 | tail -8); git status --short\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_01VZDmBxTEFGizHs1tjsb6wm (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01VZDmBxTEFGizHs1tjsb6wm",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_01VZDmBxTEFGizHs1tjsb6wm"
+    }
+  ]
+}
