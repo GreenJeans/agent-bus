@@ -1,0 +1,16 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/d67d541a-2563-481e-ad89-3991be0fa0d3 gate toolu_01JTLD1LTzuUvrQ8RrCX6ASW (tool-confirmation) turn d4680a60-aead-4950-acd5-5575e813ade7. opened 2026-12-17T23:16:16.403Z (1s ago). why uncovered: path outside workdir: ~/ahpd-spike/work/convene-records/room-20261217-r33-01. exact gate text:
+cd ~/ahpd-spike/work/convene-records/room-20261217-r33-01 && python3 - <<'E'
+import json
+m=json.load(open('instantiation-manifest.json'))
+print(list(m.keys()))
+for k,v in m.items():
+    if k not in('registry','room'): print(k, json.dumps(v)[:700])
+c=json.load(open('convene-record.json')); print(list(c.keys()))
+for k,v in c.items():
+    if k not in('question','why'): print(k, json.dumps(v)[:500])
+s=json.load(open('convening-spec.json')); print(list(s.keys()))
+for k,v in s.items():
+    if k!='rounds': print(k,json.dumps(v)[:500])
+E
+cat inputs/descriptors/seat6-verify.json; ls seat-data/seats/*/turns seat-data/receipts | head -40; ls seat-defs
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/d67d541a-2563-481e-ad89-3991be0fa0d3 --gate toolu_01JTLD1LTzuUvrQ8RrCX6ASW (keyed ticket)
