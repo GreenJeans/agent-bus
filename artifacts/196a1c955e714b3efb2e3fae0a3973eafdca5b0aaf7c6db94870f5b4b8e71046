@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-2d6e5ba7d6d0",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+    "turnId": "a59126fa-5a38-4c86-90b1-7b65aad58378",
+    "gateId": "toolu_01W6kT68F4ztofYfmgkwrX6D",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh/mcp-servers/agent-mesh; python3 - <<'EOF'\nimport re\ndef sub(p, pairs):\n    s=open(p).read()\n    for a,b in pairs:\n        assert a in s,(p,a[:60])\n        s=s.replace(a,b)\n    open(p,'w').write(s)\n\nsub('src/seat-receipt.ts',[\n(\"\"\"  /** The coordinator's stated basis, verbatim. */\n  basis: string;\n\"\"\",\"\"\"  /** The evidence reference the coordinator gave, as three distinct parts: who verified, on what surface, when (ISO-8601, a",
+  "escalated_at": "2026-12-17T20:19:43.216Z",
+  "due": "2026-12-17T20:24:43.216Z",
+  "fired_at": "2026-12-17T20:24:43.218Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01W6kT68F4ztofYfmgkwrX6D (tool-confirmation) on ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 turn a59126fa-5a38-4c86-90b1-7b65aad58378. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-2d6e5ba7d6d0 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh/mcp-servers/agent-mesh; python3 - <<'EOF'\nimport re\ndef sub(p, pairs):\n    s=open(p).read()\n    for a,b in pairs:\n        assert ",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
