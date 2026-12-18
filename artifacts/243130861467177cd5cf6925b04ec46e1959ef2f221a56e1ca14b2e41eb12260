@@ -1,0 +1,117 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 gate toolu_019aJL2HwK5Ktj5MxVyoEFL2 (tool-confirmation) turn bc4553b2-4d31-41bf-a989-b0d5a38265ef. opened 2026-12-17T17:18:05.319Z (1s ago). why uncovered: command substitution. exact gate text:
+python3 - <<'EOF'
+import json
+p='rooms/registry/alias-table.json'
+d=json.load(open(p))
+for r in d['rows']:
+    if r['id']=='persistence-session':
+        r['to']='on-demand'; r.pop('to_override')
+        r['note']="w0290-02 deviation 5: the sheet wrote persistence 'session'; the scheme took on-demand (replayed as recorded)."
+json.dump(d,open(p,'w'),indent=2); open(p,'a').write('\n')
+EOF
+cat > src/room-alias.ts <<'EOF'
+// The versioned alias table (S15 C1-a): the sheet's vocabulary -> the scheme's, applied by the planner BEFORE an axis is checked and
+// recorded in the manifest as `mapped_from`. The table is data (rooms/registry/alias-table.json, kind alias-table/0); its version and
+// sha256 ride in every manifest, so "admitted under alias table vN" can be shown. A value with no row is not guessed: it reaches the
+// axis check and refuses with axis / value / allowed / fix.
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+
+export class AliasTableError extends Error {}
+
+export interface AliasRow {
+  id: string;
+  axis: string;
+  /** 'tier': the row maps the <tier> of a <family>@<tier> value. Absent: the whole axis value. */
+  part?: 'tier';
+  from: string;
+  to: string;
+  /** The from-word is a legacy name: keep it as the shape's provenance alias (metadata) when none is stated. */
+  provenance?: boolean;
+  note?: string;
+}
+
+export interface AliasTable {
+  source: string;
+  sha256: string;
+  version: string;
+  rows: AliasRow[];
+}
+
+/** One application of a row, as recorded in the manifest. */
+export interface Mapping {
+  axis: string;
+  /** The value as the descriptor stated it. */
+  from: string;
+  /** What the planner checked and recorded instead. */
+  to: string;
+  row: string;
+  alias_table: string;
+  /** Set when the mapping filled a second axis (the provenance alias) rather than replacing the stated one. */
+  derived_from?: string;
+}
+
+export const DEFAULT_ALIAS_TABLE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'rooms', 'registry', 'alias-table.json');
+
+export function loadAliasTable(file = DEFAULT_ALIAS_TABLE): AliasTable {
+  let text: string;
+  let v: { kind?: unknown; version?: unknown; rows?: unknown };
+  try {
+    text = fs.readFileSync(file, 'utf8');
+    v = JSON.parse(text);
+  } catch (e) {
+    throw new AliasTableError(`the alias table ${file} is unreadable: ${(e as Error).message}`);
+  }
+  if (v.kind !== 'alias-table/0') throw new AliasTableError(`${file}: kind is ${JSON.stringify(v.kind)}, not "alias-table/0"`);
+  if (typeof v.version !== 'string' || !v.version) throw new AliasTableError(`${file}: version must be a non-empty string`);
+  if (!Array.isArray(v.rows)) throw new AliasTableError(`${file}: rows must be an array`);
+  const ids = new Set<string>();
+  const seen = new Set<string>();
+  for (const r of v.rows as AliasRow[]) {
+    if (typeof r?.id !== 'string' || typeof r.axis !== 'string' || typeof r.from !== 'string' || typeof r.to !== 'string') throw new AliasTableError(`${file}: a row needs string id, axis, from and to (${JSON.stringify(r)})`);
+    if (ids.has(r.id)) throw new AliasTableError(`${file}: row id ${r.id} appears twice`);
+    ids.add(r.id);
+    const k = `${r.axis}|${r.part ?? ''}|${r.from}`;
+    if (seen.has(k)) throw new AliasTableError(`${file}: two rows map ${r.axis}${r.part ? `.${r.part}` : ''} ${r.from}`);
+    seen.add(k);
+    if (r.from === r.to) throw new AliasTableError(`${file}: row ${r.id} maps ${r.from} to itself`);
+  }
+  return { source: path.resolve(file), sha256: createHash('sha256').update(text).digest('hex'), version: v.version, rows: v.rows as AliasRow[] };
+}
+
+/** The table's identity as the manifest records it. */
+export const aliasIdent = (t: AliasTable): { source: string; sha256: string; version: string; rows: string[] } => ({ source: t.source, sha256: t.sha256, version: t.version, rows: t.rows.map((r) => r.id) });
+
+/**
+ * Applies the table to a descriptor's stated axes. Returns the stated axes as the planner will check them and every mapping made.
+ * Values already in the scheme's vocabulary are untouched (a row only fires on its from-word), the descriptor file is never rewritten
+ * (its sha256 stays the sheet's own), and an alias never overwrites an axis the descriptor states itself (the provenance alias).
+ */
+export function applyAliases(table: AliasTable, stated: Record<string, unknown>): { stated: Record<string, unknown>; mapped: Mapping[] } {
+  const out: Record<string, unknown> = { ...stated };
+  const mapped: Mapping[] = [];
+  const tag = `v${table.version}`;
+  for (const row of table.rows) {
+    const v = out[row.axis];
+    if (typeof v !== 'string') continue;
+    if (row.part === 'tier') {
+      const [fam, tier, ...rest] = v.split('@');
+      if (tier !== row.from || rest.length) continue;
+      out[row.axis] = `${fam}@${row.to}`;
+      mapped.push({ axis: row.axis, from: v, to: String(out[row.axis]), row: row.id, alias_table: tag });
+      continue;
+    }
+    if (v !== row.from) continue;
+    out[row.axis] = row.to;
+    mapped.push({ axis: row.axis, from: v, to: row.to, row: row.id, alias_table: tag });
+    if (row.provenance && !('provenance-alias' in stated)) {
+      out['provenance-alias'] = row.from;
+      mapped.push({ axis: 'provenance-alias', from: row.from, to: row.from, row: row.id, alias_table: tag, derived_from: row.axis });
+    }
+  }
+  return { stated: out, mapped };
+}
+EOF
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 --gate toolu_019aJL2HwK5Ktj5MxVyoEFL2 (keyed ticket)
