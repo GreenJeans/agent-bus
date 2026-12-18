@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_016nELVbEkuviWRKwVudVGHT (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T19:42:53.377Z (2s ago). why uncovered: forbidden: open. exact gate text:\ncd /Users/tylermorita/repos/cb-seats-live-convenings && git add convenings-collector.py collectors/convenings.json tests/test_convenings_collector.py tests/test_seats_live_convenings.py && git commit -q -F - <<'EOF'\nconvenings collector: judge session currency on the Mac reader's clock (#395, F-SEATS-WIDGET-LIVE-RENDER)\n\nCheckpoint 4 of SEATS-395 (found on the live --local read during\nacceptance). attend refreshes tracker lastSeen on its sweep, not every\n20-s cycle (heartbeat via=stream; lastSeen spread of 2+ min observed live\n2026-12-17), so \"within 60 s of the tracker's newest lastSeen\" marked an\nopen room's five live sessions \"0 current\". The Mac reader now stamps its\nown clock (read_at) and an entry is CURRENT when its lastSeen is within\nsession_current_s = 900 s (the collector cadence) of that clock \u2014 one\nhost, no VM/Mac skew; the days-old frozen entries still never read as\nlive. Snapshots without the reader clock fall back to the newest lastSeen;\nthe cache names which reference was used.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -1 && /tmp/seats395/acceptance.sh > /Users/tylermorita/ahpd-spike/work/seats-live-convenings/evidence/acceptance-a-c.txt 2>&1; sed -n '/===== extra: LIVE/,$p' /Users/tylermorita/ahpd-spike/work/seats-live-convenings/evidence/acceptance-a-c.txt | cut -c1-330\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_016nELVbEkuviWRKwVudVGHT (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-825f0bae5dec",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T19:42:53.377Z",
+  "due": "2026-12-17T19:42:55.748Z",
+  "fired_at": "2026-12-17T19:42:55.749Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_016nELVbEkuviWRKwVudVGHT",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "question": "Answer this uncovered gate? toolu_016nELVbEkuviWRKwVudVGHT",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_016nELVbEkuviWRKwVudVGHT"
+    }
+  ]
+}
