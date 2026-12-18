@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-621acc277d4a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_011FfZcF19hgK9Rcf825JRnQ",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: gh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "mkdir -p /tmp/seats395/acc && cat > /tmp/seats395/render_seats.py <<'EOF'\n\"\"\"SEATS-395 acceptance: render the Seats widget through the board's own\nregistry path (sec_seats -> assess -> render_widget), plus the watcher-rail\nconvenings line. Paths come from the env (CONVENINGS_STATE etc.).\"\"\"\nimport importlib.util, os, sys\nwt = sys.argv[1]\nsys.path.insert(0, wt)\nspec = importlib.util.spec_from_file_location(\"cb\", os.path.join(wt, \"coordinator-board.py\"))\nb = importlib.util.module_from_spec(spec); spec.loader.exec_module(b)\nimport widget_registry as wr\nw = b.REGISTRY.get(\"seats\")\nboard = {}\nlines = w.render(board)\nfr = wr.assess(w, board, b.now())\nprint(w.title)\nprint(\"\\n\".join(wr.render_widget(w, fr, lines)))\nif \"--watchers\" in sys.argv:\n    b._hook_last = lambda g: None\n    wl = b.sec_watchers({})\n    print(\"## Watchers (convenings line only)\")\n    print(\"\\n\".join(l for l in wl if \"convenings\" in l))\nEOF\necho ok",
+  "gate_text_truncated": false,
+  "command_shape": "mkdir -p /tmp/seats395/acc && cat > /tmp/seats395/render_seats.py <<'EOF'\n\"\"\"SEATS-395 acceptance: render the Seats widget through the board's own\nregistry path (sec_seats -> assess -> render_widget), plus the watcher-rail\nconvenings line. Paths come from the env (CONVENINGS_STATE etc.).\"\"\"\nimport importlib.util, os, sys\nwt = sys.argv[1]\nsys.path.insert(0, wt)\nspec = importlib.util.spec_from_file_location(\"cb\", os.path.join(wt, \"coordinator-board.py\"))\nb = importlib.util.module_from_spec(spec); spec.loader.exec_module(b)\nimport widget_registry as wr\nw = b.REGISTRY.get(\"seats\")\nboard = {}\nlines = w.render(board)\nfr = wr.assess(w, board, b.now())\nprint(w.title)\nprint(\"\\n\".join(wr.render_widget(w, fr, lines)))\nif \"--watchers\" in sys.argv:\n    b._hook_last = lambda g: None\n    wl = b.sec_watchers({})\n    print(\"## Watchers (convenings line only)\")\n    print(\"\\n\".join(l for l in wl if \"convenings\" in l))\nEOF\necho ok",
+  "escalated_at": "2026-12-17T18:53:19.901Z",
+  "due": "2026-12-17T18:53:21.522Z",
+  "fired_at": "2026-12-17T18:53:21.523Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_011FfZcF19hgK9Rcf825JRnQ (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T18:53:19.901Z (1s ago). why uncovered: forbidden: gh. exact gate text:\nmkdir -p /tmp/seats395/acc && cat > /tmp/seats395/render_seats.py <<'EOF'\n\"\"\"SEATS-395 acceptance: render the Seats widget through the board's own\nregistry path (sec_seats -> assess -> render_widget), plus the watcher-rail\nconvenings line. Paths come from the env (CONVENINGS_STATE etc.).\"\"\"\nimport importlib.util, os, sys\nwt = sys.argv[1]\nsys.path.insert(0, wt)\nspec = importlib.util.spec_from_file_location(\"cb\", os.path.join(wt, \"coordinator-board.py\"))\nb = importlib.util.module_from_spec(spec); spec.loader.exec_module(b)\nimport widget_registry as wr\nw = b.REGISTRY.get(\"seats\")\nboard = {}\nlines = w.render(board)\nfr = wr.assess(w, board, b.now())\nprint(w.title)\nprint(\"\\n\".join(wr.render_widget(w, fr, lines)))\nif \"--watchers\" in sys.argv:\n    b._hook_last = lambda g: None\n    wl = b.sec_watchers({})\n    print(\"## Watchers (convenings line only)\")\n    print(\"\\n\".join(l for l in wl if \"convenings\" in l))\nEOF\necho ok\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_011FfZcF19hgK9Rcf825JRnQ (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_011FfZcF19hgK9Rcf825JRnQ",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_011FfZcF19hgK9Rcf825JRnQ"
+    }
+  ]
+}
