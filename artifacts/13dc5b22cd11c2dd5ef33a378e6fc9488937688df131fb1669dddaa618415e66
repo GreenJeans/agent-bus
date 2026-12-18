@@ -1,0 +1,8 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 gate toolu_0188Y2WXNbP4eTJiXeQYZFDD (tool-confirmation) turn d93b8fd5-ed81-45c9-9da9-159c4022c0d5. opened 2026-12-17T21:15:45.556Z (3s ago). why uncovered: path outside workdir: /Users/tylermorita/ahpd-spike/work/gate-answer. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/gate-answer && wc -l answers.jsonl && head -c 1500 answers.jsonl; echo; python3 -I -c '
+import json
+rows=[json.loads(l) for l in open("answers.jsonl") if l.strip()]
+print(set(k for r in rows for k in r))
+nn=[r for r in rows if r.get("resolution")]
+print(len(nn)); print(json.dumps(nn[0])[:800]); print(json.dumps(nn[-1])[:800])'
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 --gate toolu_0188Y2WXNbP4eTJiXeQYZFDD (keyed ticket)
