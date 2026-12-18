@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 gate toolu_01XxXVCZNBLx4hMAV3iDakbb (tool-confirmation) turn a59126fa-5a38-4c86-90b1-7b65aad58378. opened 2026-12-17T21:54:20.541Z (1s ago). why uncovered: path outside workdir: /tmp/cu-full2.log. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/close-unverified-path/agent-mesh/mcp-servers/agent-mesh; export PATH=/opt/homebrew/bin:$PATH; npx eslint src/seat-host.ts src/seat-receipt.ts src/seat-host-cli.ts src/seat-registry.ts 2>&1 | tail -4; rm -f /tmp/cu-full2.log; nohup node --test \"tests/*.test.mjs\" > /tmp/cu-full2.log 2>&1 &\necho started\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_01XxXVCZNBLx4hMAV3iDakbb (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-dc2d999bd4c8",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T21:54:20.541Z",
+  "due": "2026-12-17T21:54:22.386Z",
+  "fired_at": "2026-12-17T21:54:22.388Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01XxXVCZNBLx4hMAV3iDakbb",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "a59126fa-5a38-4c86-90b1-7b65aad58378"
+  },
+  "question": "Answer this uncovered gate? toolu_01XxXVCZNBLx4hMAV3iDakbb",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/08fd05ff-4796-492d-8d69-e412e32405d7 --gate toolu_01XxXVCZNBLx4hMAV3iDakbb"
+    }
+  ]
+}
