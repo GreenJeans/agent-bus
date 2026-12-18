@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-6cfb9f622f0e",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/1fbb3855-4c01-4a29-9697-9b663cb37898",
+    "turnId": "faa5135b-a6de-479e-bd9f-47bce5accec7",
+    "gateId": "toolu_01BYuK3JkT3wVaXsfzfcn7eX",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/.ssh && cp -p config config.bak-pre-pve-ahpd && ssh-keygen -q -t ed25519 -N \"\" -C \"pve-fleet@mac-ahpd-standup 2026-12-18\" -f id_ed25519_pve_fleet && chmod 600 id_ed25519_pve_fleet && touch known_hosts_pve_fleet && chmod 600 known_hosts_pve_fleet\ncat >> config <<'EOF'\n\n# pve-ahpd stand-up route (M-064; dedicated key, pinned host key SHA256:K8EifbU96beNkU4Sac25+Ama4iS555SiHC6Cj28FbQk)\nHost pve-fleet\n  HostName 192.168.86.200\n  User root\n  IdentityFile ~/.ssh/id_ed25519_pve_fleet\n  IdentitiesO",
+  "escalated_at": "2026-12-18T15:11:58.929Z",
+  "due": "2026-12-18T15:16:58.929Z",
+  "fired_at": "2026-12-18T15:16:58.930Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01BYuK3JkT3wVaXsfzfcn7eX (tool-confirmation) on ahp-session:/1fbb3855-4c01-4a29-9697-9b663cb37898 turn faa5135b-a6de-479e-bd9f-47bce5accec7. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-6cfb9f622f0e --by <hand>. command: cd ~/.ssh && cp -p config config.bak-pre-pve-ahpd && ssh-keygen -q -t ed25519 -N \"\" -C \"pve-fleet@mac-ahpd-standup 2026-12-18\" -f id_ed25519_pve_fleet && chmod 600 id_ed25519_pve_fleet && touch known_",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
