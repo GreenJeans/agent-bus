@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-b1ed0e07d16a",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+    "turnId": "2c976643-cd82-4d30-b817-7e055127f866",
+    "gateId": "toolu_01WRY6FupJbDYwAwpTAoFV4F",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "pkill -f \"traceview.cli feed\" ; curl -s -X POST localhost:8791/append --data-binary @../inputs/stage-t-run.feed.jsonl | cut -c1-60; (nohup python3 -m traceview.cli feed --feed http://127.0.0.1:8791 --serve 8796 --now 2026-12-17T10:30:00Z >/tmp/s1-skin2.log 2>&1 &); sleep 1; curl -s localhost:8796/ | grep -c data-room=",
+  "escalated_at": "2026-12-17T19:01:59.963Z",
+  "due": "2026-12-17T19:01:59.963Z",
+  "fired_at": "2026-12-17T19:02:00.152Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01WRY6FupJbDYwAwpTAoFV4F (tool-confirmation) on ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 turn 2c976643-cd82-4d30-b817-7e055127f866. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-b1ed0e07d16a --by <hand>. command: pkill -f \"traceview.cli feed\" ; curl -s -X POST localhost:8791/append --data-binary @../inputs/stage-t-run.feed.jsonl | cut -c1-60; (nohup python3 -m traceview.cli feed --feed http://127.0.0.1:8791 --",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
