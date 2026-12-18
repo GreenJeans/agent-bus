@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-42de8b677c54",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/19174e4a-4187-4417-b36b-5b45be2ce65d",
+    "turnId": "a7eb8465-d4c5-4d53-981e-77f4922dd8ec",
+    "gateId": "toolu_01531umh4mJLDwdaQfvzscvg",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/tools-axis/repo && GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git -c core.sshCommand= push origin build/d0298-tools-axis 2>&1 | tail -5; GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git -c core.sshCommand= ls-remote origin build/d0298-tools-axis",
+  "escalated_at": "2026-12-18T23:35:57.396Z",
+  "due": "2026-12-18T23:35:57.396Z",
+  "fired_at": "2026-12-18T23:35:57.571Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01531umh4mJLDwdaQfvzscvg (tool-confirmation) on ahp-session:/19174e4a-4187-4417-b36b-5b45be2ce65d turn a7eb8465-d4c5-4d53-981e-77f4922dd8ec. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-42de8b677c54 --by <hand>. command: cd ~/ahpd-spike/work/tools-axis/repo && GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" git -c core.sshCommand= push origin build/d0298-tools-axis 2>&1 | tail -5;",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
