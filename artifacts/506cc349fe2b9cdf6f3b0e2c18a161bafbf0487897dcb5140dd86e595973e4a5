@@ -1,0 +1,22 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01JkwFwgkTtpKEx6ygQavoYw (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T22:17:19.265Z (1s ago). why uncovered: command not in envelope: import. exact gate text:
+cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'
+import json,collections
+ev=[json.loads(l) for l in open('/Users/tylermorita/workspace/gate-answer-leg/out/leg-events.jsonl')]
+def cnt(key,lo,hi):
+    r=[e for e in ev if lo<=e[key]<=hi]
+    c=collections.Counter(e['type'] for e in r)
+    o=sum(1 for e in r if e.get('classification')=='uncovered:outside-standing-answers')
+    return len(r),c['gate_standing_answered'],c['gate_uncovered'],o
+for key in ('ts','opened_ts'):
+    for hi in ('2026-12-17T06:30:00Z','2026-12-17T06:36:00Z','2026-12-17T06:37:00Z'):
+        print(key,hi,cnt(key,'2026-12-16T16:45:00Z',hi))
+# PT calendar day Dec 16: 08:00Z Dec16 .. 08:00Z Dec17
+for key in ('ts','opened_ts'):
+    print('PT-day',key,cnt(key,'2026-12-16T08:00:00Z','2026-12-17T06:36:59Z'))
+# find the cut with 932 events
+n=0
+for i,e in enumerate(ev):
+    n+=1
+    if n==932: print('932nd event ts',e['ts'],e['opened_ts'], collections.Counter(x['type'] for x in ev[:i+1]), sum(1 for x in ev[:i+1] if x.get('classification')=='uncovered:outside-standing-answers'))
+E
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01JkwFwgkTtpKEx6ygQavoYw (keyed ticket)
