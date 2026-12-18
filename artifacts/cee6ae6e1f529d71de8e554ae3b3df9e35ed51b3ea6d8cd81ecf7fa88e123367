@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01W6faP8fPt76YT2LbfHPUxR (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T19:01:55.068Z (1s ago). why uncovered: command not in envelope: self.cfg_path. exact gate text:\ncd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'\np='tests/test_gate_event_leg.py'\ns=open(p).read()\ns=s.replace('''        self.cfg_path = os.path.join(self.dir, \"leg.json\")''','''        self.ledger = os.path.join(self.dir, \"answers.jsonl\")\n        self.stood_down = os.path.join(self.dir, \"stood-down.json\")\n        with open(self.stood_down, \"w\") as f:\n            json.dump({\"sessions\": []}, f)\n        cfg[\"ledger\"] = self.ledger\n        cfg[\"stood_down_home\"] = self.stood_down\n        self.cfg_path = os.path.join(self.dir, \"leg.json\")''')\nopen(p,'w').write(s)\np='answer-leg.example.json'\ns=open(p).read()\ns=s.replace('''  \"max_open_age_s\": 120,''','''  \"max_open_age_s\": 120,\n  \"ledger\": \"~/ahpd-spike/work/gate-answer/answers.jsonl\",\n  \"stood_down_home\": \"~/workspace/builds/stood-down.json\",\n  \"recheck_s\": 20,\n  \"steer\": true,''')\nopen(p,'w').write(s)\nE\ncd tests && export PATH=/opt/homebrew/bin:$PATH; python3 -m unittest test_gate_event_leg 2>&1 | tail -40\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01W6faP8fPt76YT2LbfHPUxR (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-d3e4a6248b1c",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T19:01:55.068Z",
+  "due": "2026-12-17T19:01:56.795Z",
+  "fired_at": "2026-12-17T19:01:56.798Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01W6faP8fPt76YT2LbfHPUxR",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2ab4cbbf-aa03-4843-8b10-418fb0ec139b"
+  },
+  "question": "Answer this uncovered gate? toolu_01W6faP8fPt76YT2LbfHPUxR",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01W6faP8fPt76YT2LbfHPUxR"
+    }
+  ]
+}
