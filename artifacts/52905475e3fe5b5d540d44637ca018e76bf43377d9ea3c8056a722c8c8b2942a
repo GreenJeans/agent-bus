@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-ca10aa8ff50b",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/603f0d3e-d0e4-4dcb-8708-f0382312c29d",
+    "turnId": "537c0d51-1626-446d-8a07-5aa083611a74",
+    "gateId": "toolu_012Eps7FDHNMbM9F2urYWfQs",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/d1-cutover; mkdir -p r9-bundle; export PATH=/opt/homebrew/bin:$PATH\nR=~/workspace/registry-advance-main; git -C $R log -1 --format='%H %s' 4bf11bd3; git -C $R remote -v | head -2; git -C $R branch -a --contains 4bf11bd3 | head\ngit -C $R bundle create $PWD/r9-bundle/registry-advance-4bf11bd.bundle 4bf11bd3 --all 2>&1 | tail -2\nM=~/ahpd-spike/work/merge-lane-tadv/agent-mesh; git -C $M log -3 --format='%h %d %s'; git -C $M rev-parse HEAD; git -C $M branch --sho",
+  "escalated_at": "2026-12-18T22:04:11.134Z",
+  "due": "2026-12-18T22:09:11.134Z",
+  "fired_at": "2026-12-18T22:09:11.255Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_012Eps7FDHNMbM9F2urYWfQs (tool-confirmation) on ahp-session:/603f0d3e-d0e4-4dcb-8708-f0382312c29d turn 537c0d51-1626-446d-8a07-5aa083611a74. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-ca10aa8ff50b --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/d1-cutover; mkdir -p r9-bundle; export PATH=/opt/homebrew/bin:$PATH\nR=~/workspace/registry-advance-main; git -C $R log -1 --format='%H %s' 4bf11bd3; git -C $R rem",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
