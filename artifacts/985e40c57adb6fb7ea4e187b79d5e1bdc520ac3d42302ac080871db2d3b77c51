@@ -1,0 +1,54 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gx-281dd46a631e",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+    "turnId": "2c976643-cd82-4d30-b817-7e055127f866",
+    "gateId": "toolu_01MQKQBTsj744myCPZPoDdbp",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "{\n  \"function\": \"() => ({rooms:document.querySelectorAll('[data-room]').length, open:document.querySelectorAll('[data-room][data-state=OPEN]').length, closed:document.querySelectorAll('[data-room][data-state=CLOSED]').length, liveness:[...document.querySelectorAll('[data-producer]')].map(l=>l.dataset.status+(l.hasAttribute('data-hole')?' HOLE':'')+': '+l.textContent), holes:document.querySelectorAll('[data-hole-event]').length, summary:document.querySelector('[data-feed-summary]').textContent})\"",
+  "escalated_at": "2026-12-17T19:44:02.847Z",
+  "due": "2026-12-17T20:14:02.847Z",
+  "fired_at": "2026-12-17T20:14:03.844Z",
+  "age_s": 1800,
+  "title": "Gate unacked +30m",
+  "text": "escalated gate toolu_01MQKQBTsj744myCPZPoDdbp (tool-confirmation) on ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 turn 2c976643-cd82-4d30-b817-7e055127f866. why: escalated:kind-uncovered. 1800s since escalation. ack: gate-router ack --exception gx-281dd46a631e --by <hand>. command: {\n  \"function\": \"() => ({rooms:document.querySelectorAll('[data-room]').length, open:document.querySelectorAll('[data-room][data-state=OPEN]').length, closed:document.querySelectorAll('[data-room][dat",
+  "ack": null,
+  "surface": "MAIN CHAT",
+  "options": [
+    {
+      "label": "Ack (claim it)",
+      "do": "gate-router ack --exception gx-281dd46a631e --by <name>"
+    },
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8"
+    }
+  ]
+}
