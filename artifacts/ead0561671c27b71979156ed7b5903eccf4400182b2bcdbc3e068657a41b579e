@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01UVGkydXSfAoy9t8dvv29YB (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T17:14:14.254Z (1s ago). why uncovered: forbidden: gh. exact gate text:\ncd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'\np=\"tests/test_ghost_render.py\"\ns=open(p).read()\ndef cut(a,b):\n    global s\n    i=s.index(a); j=s.index(b,i); s=s[:i]+s[j:]\ndef rep(a,b):\n    global s\n    assert a in s, a[:60]; s=s.replace(a,b,1)\nrep('''Plus: grace source precedence (ring-declared > watcher CLASS_GRACE >\ndefault), provenance names a default, a running seat never ghosts.\n''','''Plus: grace source precedence (ring-declared > watcher CLASS_GRACE >\ndefault), provenance names a default, a running seat never ghosts.\n\n#395 (F-SEATS-WIDGET-LIVE-RENDER): seat_roster.py retired with the standing\nroster, so the fixtures that rendered the rule THROUGH the roster's seat rows\nare gone; the ring rule itself (ghost_render.assess_ring) keeps its coverage\ndirectly in RingRuleDirect, and the dispatch half is unchanged.\n''')\nrep(\"import seat_roster as sr  # noqa: E402\\n\",\"\")\nrep('ROSTER = [(\"flint\", \"council\"), (\"sage\", \"council\")]\\n',\"\")\ncut(\"def build(rings=(), hub=(), probe_rec=None, running=False, now=NOW):\", \"def dispatch(did, opened\")\ncut(\"class FlintShape(unittest.TestCase):\", \"class DispatchSilentSinceOpening\")\ncut(\"    def test_seat_panel_hub_assignment_same_rule(self):\", \"class WithinGraceUnchanged\")\ncut(\"    def test_ring_within_grace(self):\", \"    def test_dispatch_within_grace(self):\")\ncut(\"    def test_running_seat_never_ghosts(self):\", \"class TerminalUnchanged\")\ncut(\"    def test_landed_and_closed_rings_absent(self):\", \"class WindowRunsFromLastSignal\")\nrep('''class GraceSources(unittest.TestCase):''','''class RingRuleDirect(unittest.TestCase):\n    \"\"\"The ring half of the rule, asserted on ghost_render directly (it was\n    rendered through seat_roster's rows before #395 retired the roster).\"\"\"\n\n    def test_open_ring_past_grace_is_unreconciled_from_last_signal(self):\n        r = ring(\"ring-a\", started=ago(hours=9) + datetime.timedelta(minutes=3))\n        u = gr.assess_ring(r, probe(last_ok=ago(hours=7)), CLASS_GRACE, NOW)\n        self.assertEqual(u[\"last_signal\"], \"seat's last succeeded run\")\n        self.assertEqual(u[\"silent\"], \"7.0h\")\n        self.assertEqual(u[\"grace_src\"], \"ring-declared\")\n        self.assertTrue(gr.phrase(u).startswith(\"unreconciled \u2014 last signal \"\n                                                \"seat's last succeeded run\"))\n\n    def test_ring_within_grace_or_recent_signal_is_not_flipped(self):\n        fresh = ring(\"ring-fresh\", dispatched=ago(minutes=40), started=ago(minutes=38))\n        self.assertIsNone(gr.assess_ring(fresh, probe(last_ok=ago(hours=5)), CLASS_GRACE, NOW))\n        old = ring(\"ring-old\", started=ago(hours=9))\n        self.assertIsNone(gr.assess_ring(old, probe(last_ok=ago(minutes=20)), CLASS_GRACE, NOW))\n\n    def test_running_seat_never_ghosts(self):\n        self.assertIsNone(gr.assess_ring(ring(\"ring-a\"), probe(), CLASS_GRACE, NOW,\n                                         running=True))\n\n\nclass GraceSources(unittest.TestCase):''')\nopen(p,\"w\").write(s)\nEOF\ngit rm -q seat_roster.py tests/test_seat_roster.py && git rm -rq tests/fixtures/seat-roster && python3 -m unittest tests.test_ghost_render 2>&1 | tail -4\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01UVGkydXSfAoy9t8dvv29YB (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-c5070dcf6ea7",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T17:14:14.254Z",
+  "due": "2026-12-17T17:14:16.241Z",
+  "fired_at": "2026-12-17T17:14:16.242Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01UVGkydXSfAoy9t8dvv29YB",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "question": "Answer this uncovered gate? toolu_01UVGkydXSfAoy9t8dvv29YB",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01UVGkydXSfAoy9t8dvv29YB"
+    }
+  ]
+}
