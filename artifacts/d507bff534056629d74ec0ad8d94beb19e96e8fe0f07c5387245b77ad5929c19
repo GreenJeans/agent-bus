@@ -1,0 +1,165 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/58abfa94-8c4f-4d2a-8d9a-42ac5b0fba82 gate toolu_01Nd8TKCTnESjLDVnmFTH9ev (tool-confirmation) turn 43d9b32c-e3c1-47d1-bfe2-d3c56a437cd7. opened 2026-12-18T20:45:52.473Z (1s ago). why uncovered: no registered workdir for the session (registry-terminal:done). exact gate text:
+cd ~/ahpd-spike/work/fold-f1/agent-mesh/tools/event-feed/receiver && cat > intake.mjs <<'EOF'
+// Substrate intake checks for the ahp-event/0 feed (R26 F-4, D-0316; compile L3, RT-3/14/16/17/18).
+// Pure functions, Node built-ins only (the receiver stays decoupled: receiver.test.mjs TB-5).
+import { createHash } from "node:crypto";
+
+export const ATTESTOR = "path-confinement/one-host-v1"; // recorded as what it is: NOT cryptographic identity (L3)
+export const STAMP_FIELDS = ["attested_sender", "attested_by"];
+export const sha256hex = (data) => createHash("sha256").update(data).digest("hex");
+
+// RFC 8785 JCS. Strings/numbers as ECMAScript JSON.stringify writes them (RFC 8785 3.2.2); members sorted by UTF-16
+// code units (default Array sort). I-JSON only: non-finite numbers and non-JSON values throw.
+export function jcs(v) {
+  if (v === null || typeof v === "boolean" || typeof v === "string") return JSON.stringify(v);
+  if (typeof v === "number") {
+    if (!Number.isFinite(v)) throw new TypeError("jcs: non-finite number");
+    return JSON.stringify(v);
+  }
+  if (Array.isArray(v)) return "[" + v.map((x) => (x === undefined ? "null" : jcs(x))).join(",") + "]";
+  if (typeof v === "object" && Object.getPrototypeOf(v) === Object.prototype) {
+    return "{" + Object.keys(v).filter((k) => v[k] !== undefined).sort().map((k) => JSON.stringify(k) + ":" + jcs(v[k])).join(",") + "}";
+  }
+  throw new TypeError(`jcs: unsupported value (${typeof v})`);
+}
+
+// Identity hash (RT-3): sha256 over the JCS form of the decoded object, EXCLUDING the substrate's own stamp,
+// so the identity is the sender's content, identical before and after stamping.
+export function identityHash(envelope) {
+  const body = { ...envelope };
+  for (const f of STAMP_FIELDS) delete body[f];
+  return sha256hex(jcs(body));
+}
+
+// RT-14: a sender-supplied value in a stamp slot is refused, not overwritten. Returns a named reason or null.
+export function spoofReason(envelope) {
+  const hit = STAMP_FIELDS.filter((f) => Object.prototype.hasOwnProperty.call(envelope, f));
+  if (!hit.length) return null;
+  return `attested_sender spoof: sender supplied ${hit.join(", ")}=${JSON.stringify(envelope[hit[0]])}; the substrate stamps these, a sender may not`;
+}
+
+export function stamp(envelope, principal) {
+  return { ...envelope, attested_sender: principal, attested_by: ATTESTOR };
+}
+
+// RT-16: commitment-class records (gate answers etc.) are bound to audience, the hash of the record answered, and expiry.
+export function isCommitment(env) {
+  return env.group === "commitments" || /^(commitment|gate\.answer)/.test(env.kind);
+}
+const HEX64 = /^[0-9a-f]{64}$/;
+// ctx: { room: string|null, now: Date, resolve(hash) -> envelope|undefined }  (resolve = identity hash of an already-stored event)
+export function commitmentReason(env, ctx) {
+  const c = env.payload && typeof env.payload === "object" ? env.payload.commitment : undefined;
+  if (!c || typeof c !== "object") return "commitment: payload.commitment {aud, answered_sha256, exp} is missing";
+  const aud = c.aud;
+  if (!aud || typeof aud !== "object" || typeof aud.corr !== "string" || aud.corr === "") return "commitment: aud.corr is missing";
+  if (aud.corr !== env.corr) return `commitment: aud mismatch (aud.corr ${aud.corr} != envelope corr ${env.corr})`;
+  if (ctx.room && aud.room !== ctx.room) return `commitment: aud mismatch (aud.room ${JSON.stringify(aud.room)} != this room ${ctx.room})`;
+  if (typeof c.exp !== "string" || Number.isNaN(Date.parse(c.exp))) return "commitment: exp is missing or not a timestamp";
+  if (Date.parse(c.exp) <= ctx.now.getTime()) return `commitment: expired (exp ${c.exp} <= now ${ctx.now.toISOString()})`;
+  if (typeof c.answered_sha256 !== "string" || !HEX64.test(c.answered_sha256)) return "commitment: answered_sha256 is missing or not a sha256";
+  const answered = ctx.resolve(c.answered_sha256);
+  if (!answered) return `commitment: answered-hash ${c.answered_sha256.slice(0, 12)} names no record in this feed`;
+  if (answered.corr !== aud.corr) return `commitment: answered record is in corr ${answered.corr}, not aud.corr ${aud.corr}`;
+  return null;
+}
+EOF
+python3 - <<'EOF'
+import re
+p='feed.mjs'
+s=open(p).read()
+s=s.replace('import path from "node:path";\n','import path from "node:path";\nimport { identityHash, spoofReason, stamp, isCommitment, commitmentReason } from "./intake.mjs";\n',1)
+s=s.replace('export const FEED_FILE = "feed.jsonl";','export const FEED_FILE = "feed.jsonl";\nexport const GATE_EVENTS_FILE = "gate-events.jsonl";')
+s=s.replace('''  constructor(dir) {
+    this.dir = dir;''','''  // opts: { room, now } - room: the audience this feed serves (commitment aud.room must equal it); now: () => Date (tests).
+  constructor(dir, opts = {}) {
+    this.room = opts.room ?? null;
+    this.now = opts.now ?? (() => new Date());
+    this.gateFile = path.join(dir, GATE_EVENTS_FILE);
+    this.byIdentity = new Map(); // identity (JCS) hash -> event
+    this.dir = dir;''')
+s=s.replace('''      this.index.set(obj.event_id, this.events.length);
+      this.events.push(obj);
+    }
+  }
+''','''      this.index.set(obj.event_id, this.events.length);
+      this.events.push(obj);
+      this.#indexIdentity(obj);
+    }
+  }
+
+  #indexIdentity(obj) {
+    try {
+      this.byIdentity.set(identityHash(obj), obj);
+    } catch {
+      /* not I-JSON: stored, but has no identity hash */
+    }
+  }
+
+  // Intake refusals of the L3 class are logged as gate events (RT-14), beside the feed, never inside it.
+  #gateEvent(rec) {
+    fs.appendFileSync(this.gateFile, JSON.stringify({ kind: "gate/intake-refused", at: this.now().toISOString(), ...rec }) + "\\n");
+  }
+''',1)
+# append signature
+s=s.replace('''  append(body) {''','''  // principal: the substrate's attestation of the delivering channel (null = legacy unattested intake: no stamp, no L3 checks).
+  append(body, principal = null) {''')
+s=s.replace('''    const batchIds = new Set();''','''    const batchIds = new Set();
+    const receipts = [];
+    let conflicts = 0;''')
+s=s.replace('''      if (this.index.has(obj.event_id) || batchIds.has(obj.event_id)) {
+        duplicates++;
+        return;
+      }
+      batchIds.add(obj.event_id);
+      fresh.push(obj);
+      rawFresh.push(line.trim());''','''      if (principal !== null) {
+        const spoof = spoofReason(obj);
+        if (spoof) {
+          refusals.push({ line: i + 1, reason: spoof });
+          this.#gateEvent({ refusal: "attested_sender-spoof", event_id: obj.event_id, delivered_by: principal, reason: spoof });
+          return;
+        }
+      }
+      let ih = null;
+      try {
+        ih = identityHash(obj);
+      } catch {
+        refusals.push({ line: i + 1, reason: "not canonicalizable (I-JSON)" });
+        return;
+      }
+      if (this.index.has(obj.event_id) || batchIds.has(obj.event_id)) {
+        // Idempotence (RT-17): a replayed event_id is a no-op. Same id, different content is also a no-op, but is surfaced.
+        duplicates++;
+        const prior = this.events[this.index.get(obj.event_id)];
+        if (prior && identityHash(prior) !== ih) {
+          conflicts++;
+          this.#gateEvent({ refusal: "event_id-content-conflict", event_id: obj.event_id, delivered_by: principal });
+        }
+        return;
+      }
+      if (principal !== null && isCommitment(obj)) {
+        const why = commitmentReason(obj, { room: this.room, now: this.now(), resolve: (h) => this.byIdentity.get(h) });
+        if (why) {
+          refusals.push({ line: i + 1, reason: why });
+          this.#gateEvent({ refusal: "commitment", event_id: obj.event_id, delivered_by: principal, reason: why });
+          return;
+        }
+      }
+      batchIds.add(obj.event_id);
+      const out = principal === null ? obj : stamp(obj, principal);
+      fresh.push(out);
+      rawFresh.push(principal === null ? line.trim() : JSON.stringify(out));
+      receipts.push({ event_id: obj.event_id, identity_sha256: ih });''')
+s=s.replace('''        this.events.push(obj);
+      }
+    }
+    return { accepted: fresh.length, duplicates, refused: refusals.length, refusals, head: this.head };''','''        this.events.push(obj);
+        this.#indexIdentity(obj);
+      }
+    }
+    return { accepted: fresh.length, duplicates, refused: refusals.length, refusals, head: this.head, ...(principal === null ? {} : { receipts, conflicts }) };''')
+open(p,'w').write(s)
+EOF
+grep -n "identity\|principal" feed.mjs | head -30
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/58abfa94-8c4f-4d2a-8d9a-42ac5b0fba82 --gate toolu_01Nd8TKCTnESjLDVnmFTH9ev (keyed ticket)
