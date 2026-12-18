@@ -1,0 +1,9 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af gate toolu_01L9P36Z8m8kC9F6Gwqjt85E (tool-confirmation) turn 8f364ee0-2a82-48de-ae4f-7570309ac2c0. opened 2026-12-17T19:02:00.292Z (3s ago). why uncovered: path outside workdir: /ahpd-spike/work/seat-host-spike/seat-data. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/keel-pilot && export PATH=/opt/homebrew/bin:$PATH && E=$PWD/evidence && mkdir -p $E/live/recv $E/live/state $E/hist/recv $E/hist/state && SD=~/ahpd-spike/work/seat-host-spike/seat-data && TF=agent-mesh/tools/event-feed
+AHP_EVENT_FEED_PORT=8820 AHP_EVENT_FEED_DIR=$E/live/recv nohup node $TF/receiver/server.mjs > $E/live/recv.log 2>&1 &
+AHP_EVENT_FEED_PORT=8821 AHP_EVENT_FEED_DIR=$E/hist/recv nohup node $TF/receiver/server.mjs > $E/hist/recv.log 2>&1 &
+sleep 1; cat $E/live/recv.log $E/hist/recv.log
+T0=$(date -u +%FT%T.000Z); echo $T0 > $E/live/T0
+nohup node $TF/pilot/tail.mjs --seat-data $SD --seat reed-keel --state-dir $E/live/state --since-at $T0 --receiver http://127.0.0.1:8820 > $E/live/tail.log 2>&1 &
+node $TF/pilot/tail.mjs --seat-data $SD --seat reed-keel --state-dir $E/hist/state --since-at 2026-12-16T00:00:00.000Z --receiver http://127.0.0.1:8821 --once; echo hist rc=$?; wc -l $E/hist/recv/feed.jsonl; cat $E/live/T0
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e758da9b-5738-4a58-a7a2-4f16531454af --gate toolu_01L9P36Z8m8kC9F6Gwqjt85E (keyed ticket)
