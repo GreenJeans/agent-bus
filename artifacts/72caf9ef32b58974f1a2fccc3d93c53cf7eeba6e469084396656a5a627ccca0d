@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 gate toolu_01KjMqcsCQpUFa26c3HFyLP3 (tool-confirmation) turn cbd38a1d-442c-4fb5-a3b8-835fd141af03. opened 2026-12-17T20:27:42.162Z (2s ago). why uncovered: command not in envelope: sessions\":. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; S=/Users/tylermorita/ahpd-spike/work/q4e-bump/acceptance; cat > $S/state/attend-policy.json <<'EOF'\n{ \"sessions\": { \"*\": { \"answer\": [\"tool-confirmation\"], \"humanTicketed\": false } }, \"escalateDefault\": true, \"cadenceS\": 20, \"heartbeat\": \"attend-heartbeat.json\" }\nEOF\ncd $S && AHP_DEVTUNNEL_HOME=$S/state nohup npx -y ahp-devtunnel-cli@0.5.4 attend --url ws://127.0.0.1:9192 --token-file /Users/tylermorita/ahpd-spike/g0/token.txt > $S/attend.log 2>&1 &\nsleep 25; cat $S/attend.log | tail -5; ls $S/state\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 --gate toolu_01KjMqcsCQpUFa26c3HFyLP3 (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-caef7b20568f",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-17T20:27:42.162Z",
+  "due": "2026-12-17T20:27:44.248Z",
+  "fired_at": "2026-12-17T20:27:44.252Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01KjMqcsCQpUFa26c3HFyLP3",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cbd38a1d-442c-4fb5-a3b8-835fd141af03"
+  },
+  "question": "Answer this uncovered gate? toolu_01KjMqcsCQpUFa26c3HFyLP3",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 --gate toolu_01KjMqcsCQpUFa26c3HFyLP3"
+    }
+  ]
+}
