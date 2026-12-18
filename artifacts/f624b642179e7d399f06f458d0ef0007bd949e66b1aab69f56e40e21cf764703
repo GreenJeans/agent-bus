@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-1cff8bb236ed",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/f8e79539-79da-463f-847b-1af4003975f2",
+    "turnId": "a175ab16-6568-46d6-a9ec-5fae13889a04",
+    "gateId": "toolu_01KyLYiorEPjLsDm4pUfiL8P",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/convene-records; for r in room-20261217-r32-01 room-20261217-s15-01 room-20261217-r26-01; do echo == $r; jq -c '.outcome' $r/convene-record.json | cut -c1-300; find $r -path '*/.git' -prune -o -name 'compile.md' -print; done; ls ../ | grep -c .; ls ../*/DONE*.md | head -3; ls ../*/DONE*.md ../*/*/DONE*.md 2>/dev/null| wc -l; ls ../seat-host-spike/seat-data/receipts/reed-keel | head -3; jq -r '.seatReceipt.body|keys|join(\",\")' ../seat-host-spike/seat-data/receipts/reed-keel/r",
+  "escalated_at": "2026-12-18T02:18:53.608Z",
+  "due": "2026-12-18T02:18:53.608Z",
+  "fired_at": "2026-12-18T02:18:53.804Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01KyLYiorEPjLsDm4pUfiL8P (tool-confirmation) on ahp-session:/f8e79539-79da-463f-847b-1af4003975f2 turn a175ab16-6568-46d6-a9ec-5fae13889a04. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-1cff8bb236ed --by <hand>. command: cd ~/ahpd-spike/work/convene-records; for r in room-20261217-r32-01 room-20261217-s15-01 room-20261217-r26-01; do echo == $r; jq -c '.outcome' $r/convene-record.json | cut -c1-300; find $r -path '*/.g",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
