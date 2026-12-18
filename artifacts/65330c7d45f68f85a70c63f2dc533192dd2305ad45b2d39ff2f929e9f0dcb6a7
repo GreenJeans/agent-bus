@@ -1,0 +1,40 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_01EZjoFUQwgdPaQzpw98cMJ5 (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T20:24:03.661Z (2s ago). why uncovered: command not in envelope: rec. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/tv31-controls/agent-mesh/traceview && python3 - <<'EOF'
+p='skin.py'; s=open(p).read()
+old='''    rec = acts[0]
+    status = (rec.get("result") or {}).get("status") if isinstance(rec.get("result"), dict) else None
+    if status in RESOLVED_STATUSES or (status is None and isinstance(rec.get("result"), str)
+                                       and rec["result"].startswith("answered")):
+        return "answered", rec
+    if status in FAILED_STATUSES or (status is None and isinstance(rec.get("result"), str)
+                                     and rec["result"].startswith(("refused", "failed"))):
+        return "failed", rec
+    if status == "unknown":'''
+new='''    rec = acts[0]
+    status = result_status(rec)
+    if status in RESOLVED_STATUSES:
+        return "answered", rec
+    if status in FAILED_STATUSES:
+        return "failed", rec
+    if status == "unknown":'''
+assert old in s; s=s.replace(old,new)
+old='''def result_words(rec):'''
+new='''def result_status(rec):
+    """An action record's outcome status: the executor's ``result.status``; for a record whose
+    result is plain text (older logs), the leading word of the sentence; else None."""
+    res = rec.get("result")
+    if isinstance(res, dict):
+        return res.get("status")
+    if isinstance(res, str) and res.strip():
+        return res.split()[0].rstrip(":").lower()
+    return None
+
+
+def result_words(rec):'''
+assert old in s; s=s.replace(old,new,1)
+s=s.replace('''        if (a.get("result") or {}).get("status") != "answered" or not 0 <= (now - at).total_seconds() <= RECENT_S:''','''        if result_status(a) != "answered" or not 0 <= (now - at).total_seconds() <= RECENT_S:''')
+# slot R: rc/res handled; record may have string result
+open(p,'w').write(s)
+EOF
+cd .. && export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=. python3 -m unittest discover -s traceview/tests 2>&1 | grep -E "^(FAIL|ERROR|Ran|OK|FAILED)"
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_01EZjoFUQwgdPaQzpw98cMJ5 (keyed ticket)
