@@ -1,0 +1,35 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01UHK9vdANR5hyao87A5xetT (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T17:55:16.994Z (1s ago). why uncovered: path outside workdir: /Users/tylermorita/repos/cb-seats-live-convenings. exact gate text:
+cd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'
+import re
+p="tests/test_followon_a.py"
+s=open(p).read()
+a='''            "sessions": {"workshop-poll"},
+            "blocked": {"attend-gates"},'''
+b='''            "sessions": {"workshop-poll"},
+            "blocked": {"attend-gates"},
+            "seats": {"convenings"},          # #395 live convenings'''
+assert a in s; s=s.replace(a,b)
+a='''            "queue-block": 900, "attend-gates": 120})'''
+b='''            "queue-block": 900, "attend-gates": 120, "convenings": 900})'''
+assert a in s; s=s.replace(a,b)
+open(p,"w").write(s)
+p="tests/test_contracts_v01.py"
+s=open(p).read()
+a='''        s = board.REGISTRY.get("seats")
+        self.assertTrue(wr.assess(s, {"seats": {"error": "ssh"}}, NOW).stale)
+        self.assertFalse(wr.assess(s, {"seats": {"__running__": []}}, NOW).stale)'''
+b='''        # #395: Seats dates the convenings cache read; an undated (BLIND)
+        # cache or a derivation fault flags, a fresh read does not.
+        s = board.REGISTRY.get("seats")
+        self.assertTrue(wr.assess(s, {"seats": {"error": "derivation fault"}}, NOW).stale)
+        self.assertTrue(wr.assess(s, {"seats": {"convenings": {"read_at": None}}}, NOW).stale)
+        self.assertFalse(wr.assess(s, {"seats": {"convenings": {
+            "read_at": (NOW - datetime.timedelta(minutes=10)).isoformat()}}}, NOW).stale)'''
+assert a in s; s=s.replace(a,b)
+a='''            "seats": 900, "events": 1800,'''
+b='''            "seats": 2100, "events": 1800,'''
+assert a in s; s=s.replace(a,b)
+open(p,"w").write(s)
+EOF
+grep -n "^import datetime\|^NOW" tests/test_contracts_v01.py | head; python3 -m unittest tests.test_contracts_v01 tests.test_followon_a 2>&1 | tail -3
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01UHK9vdANR5hyao87A5xetT (keyed ticket)

@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-d1a00d8cbc17",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01UHK9vdANR5hyao87A5xetT",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /Users/tylermorita/repos/cb-seats-live-convenings",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'\nimport re\np=\"tests/test_followon_a.py\"\ns=open(p).read()\na='''            \"sessions\": {\"workshop-poll\"},\n            \"blocked\": {\"attend-gates\"},'''\nb='''            \"sessions\": {\"workshop-poll\"},\n            \"blocked\": {\"attend-gates\"},\n            \"seats\": {\"convenings\"},          # #395 live convenings'''\nassert a in s; s=s.replace(a,b)\na='''            \"queue-block\": 900, \"attend-gates\": 120})'''\nb='''            \"queue-block\": 900, \"attend-gates\": 120, \"convenings\": 900})'''\nassert a in s; s=s.replace(a,b)\nopen(p,\"w\").write(s)\np=\"tests/test_contracts_v01.py\"\ns=open(p).read()\na='''        s = board.REGISTRY.get(\"seats\")\n        self.assertTrue(wr.assess(s, {\"seats\": {\"error\": \"ssh\"}}, NOW).stale)\n        self.assertFalse(wr.assess(s, {\"seats\": {\"__running__\": []}}, NOW).stale)'''\nb='''        # #395: Seats dates the convenings cache read; an undated (BLIND)\n        # cache or a derivation fault flags, a fresh read does not.\n        s = board.REGISTRY.get(\"seats\")\n        self.assertTrue(wr.assess(s, {\"seats\": {\"error\": \"derivation fault\"}}, NOW).stale)\n        self.assertTrue(wr.assess(s, {\"seats\": {\"convenings\": {\"read_at\": None}}}, NOW).stale)\n        self.assertFalse(wr.assess(s, {\"seats\": {\"convenings\": {\n            \"read_at\": (NOW - datetime.timedelta(minutes=10)).isoformat()}}}, NOW).stale)'''\nassert a in s; s=s.replace(a,b)\na='''            \"seats\": 900, \"events\": 1800,'''\nb='''            \"seats\": 2100, \"events\": 1800,'''\nassert a in s; s=s.replace(a,b)\nopen(p,\"w\").write(s)\nEOF\ngrep -n \"^import datetime\\|^NOW\" tests/test_contracts_v01.py | head; python3 -m unittest tests.test_contracts_v01 tests.test_followon_a 2>&1 | tail -3",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'\nimport re\np=\"tests/test_followon_a.py\"\ns=open(p).read()\na='''            \"sessions\": {\"workshop-poll\"},\n            \"blocked\": {\"attend-gates\"},'''\nb='''            \"sessions\": {\"workshop-poll\"},\n            \"blocked\": {\"attend-gates\"},\n            \"seats\": {\"convenings\"},          # #395 live convenings'''\nassert a in s; s=s.replace(a,b)\na='''            \"queue-block\": 900, \"attend-gates\": 120})'''\nb='''            \"queue-block\": 900, \"attend-gates\": 120, \"convenings\": 900})'''\nassert a in s; s=s.replace(a,b)\nopen(p,\"w\").write(s)\np=\"tests/test_contracts_v01.py\"\ns=open(p).read()\na='''        s = board.REGISTRY.get(\"seats\")\n        self.assertTrue(wr.assess(s, {\"seats\": {\"error\": \"ssh\"}}, NOW).stale)\n        self.assertFalse(wr.assess(s, {\"seats\": {\"__running__\": []}}, NOW).stale)'''\nb='''        # #395: Seats dates the convenings cache read; an undated (BLIND)\n        # cache or a derivation fault flags, a fresh read does not.\n        s = board.REGISTRY.get(\"seats\")\n        self.assertTrue(wr.assess(s, {\"seats\": {\"error\": \"derivation fault\"}}, NOW).stale)\n        self.assertTrue(wr.assess(s, {\"seats\": {\"convenings\": {\"read_at\": None}}}, NOW).stale)\n        self.assertFalse(wr.assess(s, {\"seats\": {\"convenings\": {\n            \"read_at\": (NOW - datetime.timedelta(minutes=10)).isoformat()}}}, NOW).stale)'''\nassert a in s; s=s.replace(a,b)\na='''            \"seats\": 900, \"events\": 1800,'''\nb='''            \"seats\": 2100, \"events\": 1800,'''\nassert a in s; s=s.replace(a,b)\nopen(p,\"w\").write(s)\nEOF\ngrep -n \"^import datetime\\|^NOW\" tests/test_contracts_v01.py | head; python3 -m unittest tests.test_contracts_v01 tests.test_followon_a 2>&1 | tail -3",
+  "escalated_at": "2026-12-17T17:55:16.994Z",
+  "due": "2026-12-17T17:55:18.773Z",
+  "fired_at": "2026-12-17T17:55:18.774Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01UHK9vdANR5hyao87A5xetT (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T17:55:16.994Z (1s ago). why uncovered: path outside workdir: /Users/tylermorita/repos/cb-seats-live-convenings. exact gate text:\ncd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'\nimport re\np=\"tests/test_followon_a.py\"\ns=open(p).read()\na='''            \"sessions\": {\"workshop-poll\"},\n            \"blocked\": {\"attend-gates\"},'''\nb='''            \"sessions\": {\"workshop-poll\"},\n            \"blocked\": {\"attend-gates\"},\n            \"seats\": {\"convenings\"},          # #395 live convenings'''\nassert a in s; s=s.replace(a,b)\na='''            \"queue-block\": 900, \"attend-gates\": 120})'''\nb='''            \"queue-block\": 900, \"attend-gates\": 120, \"convenings\": 900})'''\nassert a in s; s=s.replace(a,b)\nopen(p,\"w\").write(s)\np=\"tests/test_contracts_v01.py\"\ns=open(p).read()\na='''        s = board.REGISTRY.get(\"seats\")\n        self.assertTrue(wr.assess(s, {\"seats\": {\"error\": \"ssh\"}}, NOW).stale)\n        self.assertFalse(wr.assess(s, {\"seats\": {\"__running__\": []}}, NOW).stale)'''\nb='''        # #395: Seats dates the convenings cache read; an undated (BLIND)\n        # cache or a derivation fault flags, a fresh read does not.\n        s = board.REGISTRY.get(\"seats\")\n        self.assertTrue(wr.assess(s, {\"seats\": {\"error\": \"derivation fault\"}}, NOW).stale)\n        self.assertTrue(wr.assess(s, {\"seats\": {\"convenings\": {\"read_at\": None}}}, NOW).stale)\n        self.assertFalse(wr.assess(s, {\"seats\": {\"convenings\": {\n            \"read_at\": (NOW - datetime.timedelta(minutes=10)).isoformat()}}}, NOW).stale)'''\nassert a in s; s=s.replace(a,b)\na='''            \"seats\": 900, \"events\": 1800,'''\nb='''            \"seats\": 2100, \"events\": 1800,'''\nassert a in s; s=s.replace(a,b)\nopen(p,\"w\").write(s)\nEOF\ngrep -n \"^import datetime\\|^NOW\" tests/test_contracts_v01.py | head; python3 -m unittest tests.test_contracts_v01 tests.test_followon_a 2>&1 | tail -3\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01UHK9vdANR5hyao87A5xetT (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
