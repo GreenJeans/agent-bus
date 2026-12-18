@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-f906500b2be2",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Pi6dv2uKbweNv37EKiyuYj",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "path outside workdir: /Users/tylermorita/repos/cb-seats-live-convenings",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/repos/cb-seats-live-convenings && python3 -m unittest discover -s tests > /tmp/seats395/after2.txt 2>&1; grep -E \"^(FAIL|ERROR):\" /tmp/seats395/after2.txt | sort > /tmp/seats395/after2.fails; grep -E \"^(FAIL|ERROR):\" /tmp/seats395-baseline-full.txt | sort > /tmp/seats395/base.fails; grep -E \"^(Ran|FAILED|OK)\" /tmp/seats395/after2.txt; echo \"--- in after not baseline:\"; comm -13 /tmp/seats395/base.fails /tmp/seats395/after2.fails; echo \"--- in baseline not after:\"; comm -23 /tmp/seats395/base.fails /tmp/seats395/after2.fails",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/repos/cb-seats-live-convenings && python3 -m unittest discover -s tests > /tmp/seats395/after2.txt 2>&1; grep -E \"^(FAIL|ERROR):\" /tmp/seats395/after2.txt | sort > /tmp/seats395/after2.fails; grep -E \"^(FAIL|ERROR):\" /tmp/seats395-baseline-full.txt | sort > /tmp/seats395/base.fails; grep -E \"^(Ran|FAILED|OK)\" /tmp/seats395/after2.txt; echo \"--- in after not baseline:\"; comm -13 /tmp/seats395/base.fails /tmp/seats395/after2.fails; echo \"--- in baseline not after:\"; comm -23 /tmp/seats395/base.fails /tmp/seats395/after2.fails",
+  "escalated_at": "2026-12-17T18:38:58.376Z",
+  "due": "2026-12-17T18:39:00.318Z",
+  "fired_at": "2026-12-17T18:39:00.319Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01Pi6dv2uKbweNv37EKiyuYj (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T18:38:58.376Z (1s ago). why uncovered: path outside workdir: /Users/tylermorita/repos/cb-seats-live-convenings. exact gate text:\ncd /Users/tylermorita/repos/cb-seats-live-convenings && python3 -m unittest discover -s tests > /tmp/seats395/after2.txt 2>&1; grep -E \"^(FAIL|ERROR):\" /tmp/seats395/after2.txt | sort > /tmp/seats395/after2.fails; grep -E \"^(FAIL|ERROR):\" /tmp/seats395-baseline-full.txt | sort > /tmp/seats395/base.fails; grep -E \"^(Ran|FAILED|OK)\" /tmp/seats395/after2.txt; echo \"--- in after not baseline:\"; comm -13 /tmp/seats395/base.fails /tmp/seats395/after2.fails; echo \"--- in baseline not after:\"; comm -23 /tmp/seats395/base.fails /tmp/seats395/after2.fails\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01Pi6dv2uKbweNv37EKiyuYj (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
