@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-caef7b20568f",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01KjMqcsCQpUFa26c3HFyLP3",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cbd38a1d-442c-4fb5-a3b8-835fd141af03"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command not in envelope: sessions\":",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH; S=/Users/tylermorita/ahpd-spike/work/q4e-bump/acceptance; cat > $S/state/attend-policy.json <<'EOF'\n{ \"sessions\": { \"*\": { \"answer\": [\"tool-confirmation\"], \"humanTicketed\": false } }, \"escalateDefault\": true, \"cadenceS\": 20, \"heartbeat\": \"attend-heartbeat.json\" }\nEOF\ncd $S && AHP_DEVTUNNEL_HOME=$S/state nohup npx -y ahp-devtunnel-cli@0.5.4 attend --url ws://127.0.0.1:9192 --token-file /Users/tylermorita/ahpd-spike/g0/token.txt > $S/attend.log 2>&1 &\nsleep 25; cat $S/attend.log | tail -5; ls $S/state",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH; S=/Users/tylermorita/ahpd-spike/work/q4e-bump/acceptance; cat > $S/state/attend-policy.json <<'EOF'\n{ \"sessions\": { \"*\": { \"answer\": [\"tool-confirmation\"], \"humanTicketed\": false } }, \"escalateDefault\": true, \"cadenceS\": 20, \"heartbeat\": \"attend-heartbeat.json\" }\nEOF\ncd $S && AHP_DEVTUNNEL_HOME=$S/state nohup npx -y ahp-devtunnel-cli@0.5.4 attend --url ws://127.0.0.1:9192 --token-file /Users/tylermorita/ahpd-spike/g0/token.txt > $S/attend.log 2>&1 &\nsleep 25; cat $S/attend.log | tail -5; ls $S/state",
+  "escalated_at": "2026-12-17T20:27:42.162Z",
+  "due": "2026-12-17T20:27:44.248Z",
+  "fired_at": "2026-12-17T20:27:44.252Z",
+  "age_s": 2,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 gate toolu_01KjMqcsCQpUFa26c3HFyLP3 (tool-confirmation) turn cbd38a1d-442c-4fb5-a3b8-835fd141af03. opened 2026-12-17T20:27:42.162Z (2s ago). why uncovered: command not in envelope: sessions\":. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH; S=/Users/tylermorita/ahpd-spike/work/q4e-bump/acceptance; cat > $S/state/attend-policy.json <<'EOF'\n{ \"sessions\": { \"*\": { \"answer\": [\"tool-confirmation\"], \"humanTicketed\": false } }, \"escalateDefault\": true, \"cadenceS\": 20, \"heartbeat\": \"attend-heartbeat.json\" }\nEOF\ncd $S && AHP_DEVTUNNEL_HOME=$S/state nohup npx -y ahp-devtunnel-cli@0.5.4 attend --url ws://127.0.0.1:9192 --token-file /Users/tylermorita/ahpd-spike/g0/token.txt > $S/attend.log 2>&1 &\nsleep 25; cat $S/attend.log | tail -5; ls $S/state\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 --gate toolu_01KjMqcsCQpUFa26c3HFyLP3 (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
