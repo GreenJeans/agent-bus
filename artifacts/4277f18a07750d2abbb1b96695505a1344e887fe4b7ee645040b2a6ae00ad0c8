@@ -1,0 +1,158 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 gate toolu_018Q18nPe7LPmxoCJnrhN9EU (tool-confirmation) turn 36c98097-6768-4388-abf8-6fca3028e2cd. opened 2026-12-17T20:24:49.368Z (2s ago). why uncovered: command substitution. exact gate text:
+cd /Users/tylermorita/ahpd-spike/work/tv31-controls/agent-mesh/traceview/tests && python3 - <<'EOF'
+p='test_tv31_controls.py'; s=open(p).read()
+s=s.replace('''
+
+if __name__ == "__main__":''','''
+
+def acted_doc(status, detail="x", at="2026-12-16T15:59:00Z", receipt=None, extra=None):
+    """A widened-class gate with one panel action record against its bound command."""
+    doc, g = widened_doc()
+    session = D._gates(doc, D.IN_CLASS_ROW)[1][0][0]["session"]
+    doc["actions"] = [{"gate_id": g["gate_id"], "session": session, "command_hash": g["command_hash"],
+                       "class": G.TOOL_CONFIRMATION, "at": at, "actor": "panel",
+                       "result": {"verb": "answer-gate", "status": status, "detail": detail,
+                                  "receipt": receipt, "intent_id": "gate:" + g["gate_id"]}}]
+    doc.update(extra or {})
+    return doc, g
+
+
+def phase_li(page, gid):
+    return re.search(r'<li data-now-item="gated"[^>]*data-gate-id="%s".*?</li>' % gid, now_section(page), re.S).group(0)
+
+
+class FeedbackLifecycle(unittest.TestCase):
+    """Item 4: Open (age) -> Sending... -> Answered: awaiting the session -> Resolved / Failed (Retry)."""
+
+    def test_L1_open_shows_its_age_and_the_control(self):
+        doc, g = widened_doc()
+        li = phase_li(cli.render_html(doc), g["gate_id"])
+        self.assertIn('data-gate-phase="open"', li)
+        self.assertIn("open 30m", li)
+        self.assertIn('data-slot-state="A"', li)
+
+    def test_L2_sending_while_an_intent_is_with_the_executor(self):
+        doc, g = widened_doc()
+        doc["control"] = {"last_poll_at": "2026-12-16T15:59:59Z", "pending": 1, "pending_gates": [
+            {"gate_id": g["gate_id"], "session": "s", "command_hash": g["command_hash"],
+             "submitted_at": "2026-12-16T15:59:58Z"}]}
+        li = phase_li(cli.render_html(doc), g["gate_id"])
+        self.assertIn('data-gate-phase="sending"', li)
+        self.assertIn("Sending\\u2026 submitted 2026-12-16T15:59:58Z", li)
+        self.assertNotIn("<form", li)
+
+    def test_L3_answered_keeps_the_row_deemphasized_with_the_receipt(self):
+        doc, g = acted_doc("answered", "allow-once dispatched (approved)",
+                           receipt={"resolution": "approved", "ticketSha256": "ab" * 32})
+        li = phase_li(cli.render_html(doc), g["gate_id"])
+        self.assertIn('data-gate-phase="answered"', li)
+        self.assertIn('class="phase-answered"', li)
+        self.assertIn("Answered: awaiting the session. Allowed by you (panel)", li)
+        self.assertIn("2026-12-16T15:59:00Z", li)
+        self.assertIn("receipt verified: approved", li)
+        self.assertNotIn("<form", li)  # one answer per classified command
+
+    def test_L4_failed_says_why_in_words_and_offers_retry(self):
+        doc, g = acted_doc("refused", "command changed since classification (live sha256 deadbeef)")
+        page = cli.render_html(doc)
+        li = phase_li(page, g["gate_id"])
+        self.assertIn('data-gate-phase="failed"', li)
+        self.assertIn("Failed: Refused: command changed since classification", li)
+        self.assertIn("Nothing reached the session.", li)
+        self.assertIn(">Retry: allow this exact command once</button>", li)
+        self.assertIn("Review and retry", li)
+
+    def test_L5_an_unknown_outcome_is_never_offered_again(self):
+        doc, g = acted_doc("unknown", "executor restarted while this intent was executing")
+        li = phase_li(cli.render_html(doc), g["gate_id"])
+        self.assertIn('data-slot-state="U"', li)
+        self.assertNotIn("<form", li)
+
+    def test_L6_resolved_leaves_the_open_set_and_sits_in_the_last_hour_strip(self):
+        doc, g = acted_doc("answered", "allow-once dispatched (approved)")
+        row, gates = D._gates(doc, D.IN_CLASS_ROW)
+        row["ahp"]["sessions"][0]["open_gates"] = []  # the session moved on: the gate left the model
+        page = cli.render_html(doc)
+        li = re.search(r'<li data-now-item="answered-recent" data-gate-id="%s".*?</li>' % g["gate_id"],
+                       now_section(page), re.S).group(0)
+        self.assertIn("Resolved", li)
+        self.assertIn("answered 1m ago by panel", li)
+        # ... and an hour later it is gone
+        doc["generated_at"] = "2026-12-16T17:30:00Z"
+        self.assertNotIn("answered-recent", cli.render_html(doc))
+
+    def test_L7_counts_decrement_from_the_same_derivation_the_rows_use(self):
+        base, g = widened_doc()
+        acted, _g = acted_doc("answered", "ok")
+        chip = lambda page: int(re.search(r'<li><span class="st[^"]*"[^>]*>WAITING-GATE</span> (\\d+)</li>', page).group(1)) \\
+            if re.search(r'<li><span class="st[^"]*"[^>]*>WAITING-GATE</span> (\\d+)</li>', page) else None
+        group_n = lambda page: int(re.search(r'data-now-group="gated"><h3>.*?<span class="n">(\\d+)</span>', page, re.S).group(1))
+        p0, p1 = cli.render_html(base), cli.render_html(acted)
+        c0, c1 = skin.gate_claim(base["entities"], {"capable": True}), None
+        self.assertEqual(group_n(p0), 2)
+        self.assertEqual(group_n(p1), 1)                       # the answered gate no longer counts ...
+        self.assertEqual(len(re.findall(r'<li data-now-item="gated"', now_section(p1))), 2)  # ... but its row stays
+        for page, expect_rows in ((p0, 2), (p1, 1)):
+            self.assertEqual(chip(page), expect_rows)           # the chip is the claim's `rows`, not a second rule
+        self.assertIn("1 gate waiting on a person on 1 row", p1)
+        self.assertIn("1 answered, awaiting the session", p1)
+        self.assertIn("(1 answered, awaiting the session)", header(p1))
+
+    def test_L8_the_actions_result_is_a_sentence_with_the_json_behind_a_disclosure(self):
+        doc, g = acted_doc("answered", "allow-once dispatched (approved)", receipt={"ticketSha256": "cd" * 32})
+        sec = re.search(r'<section data-section="actions".*?</section>', cli.render_html(doc), re.S).group(0)
+        cell = re.search(r'<td data-action-result>(.*?)</td>', sec, re.S).group(1)
+        self.assertIn("<b>Answered: allow-once dispatched (approved) \\u00b7 receipt: ticket cdcdcdcdcdcd</b>", cell)
+        self.assertIn('<details class="rawrec"><summary>record (JSON)</summary><pre data-record-json>', cell)
+        self.assertNotIn("{", re.sub(r"<details.*?</details>", "", cell, flags=re.S))  # no raw JSON outside it
+
+    def test_L9_no_truncated_not_on_record_cell(self):
+        doc, g = acted_doc("answered")
+        doc["actions"][0]["command_hash"] = None
+        page = cli.render_html(doc)
+        self.assertNotIn("not on recor<", page)
+        self.assertIn("not on record", re.search(r'<section data-section="actions".*?</section>', page, re.S).group(0))
+
+
+class RetryAtTheIntake(unittest.TestCase):
+    """A click after an attempt that sent nothing is a retry; an answered/unknown one never repeats."""
+
+    build = T.ExecutorLeg.build
+    submit = T.ExecutorLeg.submit
+
+    def resubmit(self, it):
+        return self.guest.submit({"verb": P.ANSWER_INTENT, "gate_id": it["gate_id"], "session": T.SESSION,
+                                  "command_hash": it["command_hash"], "class": it["class"]}, api.build_snapshot(self.c))
+
+    def test_L10_a_refused_attempt_can_be_retried_with_a_fresh_intent(self):
+        self.build(["ssh"])
+        it = self.submit("ssh")
+        self.ex.ledger["entries"].clear()
+        d = self.guest._intents()
+        d["intents"][it["intent_id"]].update(state="done", record={"result": {"status": "refused"}})
+        P._write_json(self.guest.intents_path, d)
+        code, resp = self.resubmit(it)
+        self.assertEqual((code, resp["duplicate"], resp["intent"]["intent_id"]), (202, False, it["intent_id"] + "#1"))
+        code, resp = self.resubmit(it)  # the double click on the retry is the same retry
+        self.assertEqual((code, resp["duplicate"], resp["intent"]["intent_id"]), (200, True, it["intent_id"] + "#1"))
+
+    def test_L11_an_answered_attempt_is_never_repeated(self):
+        self.build(["ssh"])
+        it = self.submit("ssh")
+        self.ex.cycle()
+        code, resp = self.resubmit(it)
+        self.assertEqual((code, resp["duplicate"], resp["intent"]["state"]), (200, True, "done"))
+        self.assertEqual(len(P.read_log(self.ex.log_path)), 1)
+
+    def test_L12_the_document_names_the_gates_in_flight(self):
+        self.build(["ssh"])
+        it = self.submit("ssh")
+        leg = api.build_snapshot(self.c)["control"]
+        self.assertEqual([p["gate_id"] for p in leg["pending_gates"]], [it["gate_id"]])
+
+
+if __name__ == "__main__":''')
+open(p,'w').write(s)
+EOF
+cd ../.. && export PATH=/opt/homebrew/bin:$PATH && PYTHONPATH=.:traceview/tests python3 -m unittest test_tv31_controls 2>&1 | grep -v Warn | tail -40
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 --gate toolu_018Q18nPe7LPmxoCJnrhN9EU (keyed ticket)
