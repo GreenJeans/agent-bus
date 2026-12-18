@@ -1,0 +1,31 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01VBrSjBmowX4owK8ENxf6aJ (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T18:29:23.888Z (1s ago). why uncovered: command substitution. exact gate text:
+cd /Users/tylermorita/repos/cb-seats-live-convenings && git commit -q -F - <<'EOF'
+convenings collector + read-side provenance-alias map (#395, F-SEATS-WIDGET-LIVE-RENDER)
+
+Decision #395 (no standing seats; tasking #393), register home D-0120,
+brief-seats-live-convenings.md. Checkpoint 1 of SEATS-395.
+
+- convenings-collector.py + collectors/convenings.json: one mac-ssh read
+  per tick (attend-gates pattern) of mac-spike's convene-records listing
+  and the daemon .session-status.json, projected on the Mac (no question /
+  why / charter text). Joins each record's participant sessions to tracker
+  entries (CURRENT = lastSeen within 60 s of the tracker's newest — attend's
+  currency rule). Writes ~/workspace/agent-platforms/convenings-state.json
+  with a read_status block (ok / error + reason, read_at, last_ok_at) so
+  the board can tell empty-by-fact from blind. A failed read serves NO
+  convenings; two straight failures emit one `note` blind fact + wake.
+  Paths overridable (CONVENINGS_STATE, --records-dir/--state-dir,
+  --fixture, --local).
+- provenance_alias.py: legacy ledger label -> working function, READ-SIDE
+  ONLY (no ledger rewritten); every entry traces to a D-0125 inventory
+  item. Also the participant -> function resolution (descriptor function
+  axis + family@tier against the function-def registry's modes) and the
+  inventory heading parser.
+- tests/test_convenings_collector.py + fixtures (Mac-reader snapshot, hub
+  ledger sample, verification function-def copy, D-0125 inventory excerpt);
+  test_followon_a pins the new registration's 900 s cadence.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+EOF
+git log --oneline -1
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01VBrSjBmowX4owK8ENxf6aJ (keyed ticket)
