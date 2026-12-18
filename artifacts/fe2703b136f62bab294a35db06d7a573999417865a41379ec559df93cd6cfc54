@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-7082739fea58",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01QzeanfF3b7GVeDdh1hzYdK",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "cbd38a1d-442c-4fb5-a3b8-835fd141af03"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: kill",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cat > /tmp/q4e-accept.sh <<'EOF'\n#!/bin/zsh\nexport PATH=/opt/homebrew/bin:$PATH\nA=/Users/tylermorita/ahpd-spike/work/q4e-bump; M=$A/agent-mesh/mcp-servers/agent-mesh; S=$A/acceptance\ncd $S; unset SEAT_HOST_AHP_CLI\nexport AHP_DEVTUNNEL_HOME=$S/state SEAT_HOST_AHPD_AGENTS=/Users/tylermorita/ahpd-spike/g0/xdg/ahpd/agents\nT=/Users/tylermorita/ahpd-spike/g0/token.txt; U=ws://127.0.0.1:9192\n# stop only my scratch attend (pids that hold my scratch lock)\npkill -f \"attend --url ws://127.0.0.1:9192\" ; sleep 2\nrm -rf $S/data; mkdir $S/data\nnode $M/dist/seat-host-cli.js provision --registry $S/data/registry.json --seat keel --seat-def $S/keel-def --url $U --token-file $T > $S/provision2.out 2> $S/provision2.err; echo \"provision exit=$?\"\nnohup npx -y ahp-devtunnel-cli@0.5.4 attend --url $U --token-file $T > $S/attend2.log 2>&1 &\nfor i in {1..30}; do sleep 2; [ -f $S/state/attend-heartbeat.json ] && python3 - <<PY && break\nimport json,sys,datetime\nh=json.load(open(\"$S/state/attend-heartbeat.json\"))\nsys.exit(0 if h.get(\"startedAt\",\"\")>\"$(date -u -v-60S +%FT%T)\" else 1)\nPY\ndone\nnode $M/dist/seat-host-cli.js wake --registry $S/data/registry.json --seat keel --gated --url $U --token-file $T > $S/wake2.out 2> $S/wake2.err; echo \"wake exit=$?\"\nEOF\nchmod +x /tmp/q4e-accept.sh; /tmp/q4e-accept.sh 2>&1 | tail -5; tail -c 1200 /Users/tylermorita/ahpd-spike/work/q4e-bump/acceptance/wake2.out",
+  "gate_text_truncated": false,
+  "command_shape": "cat > /tmp/q4e-accept.sh <<'EOF'\n#!/bin/zsh\nexport PATH=/opt/homebrew/bin:$PATH\nA=/Users/tylermorita/ahpd-spike/work/q4e-bump; M=$A/agent-mesh/mcp-servers/agent-mesh; S=$A/acceptance\ncd $S; unset SEAT_HOST_AHP_CLI\nexport AHP_DEVTUNNEL_HOME=$S/state SEAT_HOST_AHPD_AGENTS=/Users/tylermorita/ahpd-spike/g0/xdg/ahpd/agents\nT=/Users/tylermorita/ahpd-spike/g0/token.txt; U=ws://127.0.0.1:9192\n# stop only my scratch attend (pids that hold my scratch lock)\npkill -f \"attend --url ws://127.0.0.1:9192\" ; sleep 2\nrm -rf $S/data; mkdir $S/data\nnode $M/dist/seat-host-cli.js provision --registry $S/data/registry.json --seat keel --seat-def $S/keel-def --url $U --token-file $T > $S/provision2.out 2> $S/provision2.err; echo \"provision exit=$?\"\nnohup npx -y ahp-devtunnel-cli@0.5.4 attend --url $U --token-file $T > $S/attend2.log 2>&1 &\nfor i in {1..30}; do sleep 2; [ -f $S/state/attend-heartbeat.json ] && python3 - <<PY && break\nimport json,sys,datetime\nh=json.load(open(\"$S/state/attend-heartbeat.json\"))\nsys.exit(0 if h.get(\"startedAt\",\"\")>\"$(date -u -v-60S +%FT%T)\" else 1)\nPY\ndone\nnode $M/dist/seat-host-cli.js wake --registry $S/data/registry.json --seat keel --gated --url $U --token-file $T > $S/wake2.out 2> $S/wake2.err; echo \"wake exit=$?\"\nEOF\nchmod +x /tmp/q4e-accept.sh; /tmp/q4e-accept.sh 2>&1 | tail -5; tail -c 1200 /Users/tylermorita/ahpd-spike/work/q4e-bump/acceptance/wake2.out",
+  "escalated_at": "2026-12-17T22:29:31.325Z",
+  "due": "2026-12-17T22:29:32.669Z",
+  "fired_at": "2026-12-17T22:29:32.670Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 gate toolu_01QzeanfF3b7GVeDdh1hzYdK (tool-confirmation) turn cbd38a1d-442c-4fb5-a3b8-835fd141af03. opened 2026-12-17T22:29:31.325Z (1s ago). why uncovered: forbidden: kill. exact gate text:\ncat > /tmp/q4e-accept.sh <<'EOF'\n#!/bin/zsh\nexport PATH=/opt/homebrew/bin:$PATH\nA=/Users/tylermorita/ahpd-spike/work/q4e-bump; M=$A/agent-mesh/mcp-servers/agent-mesh; S=$A/acceptance\ncd $S; unset SEAT_HOST_AHP_CLI\nexport AHP_DEVTUNNEL_HOME=$S/state SEAT_HOST_AHPD_AGENTS=/Users/tylermorita/ahpd-spike/g0/xdg/ahpd/agents\nT=/Users/tylermorita/ahpd-spike/g0/token.txt; U=ws://127.0.0.1:9192\n# stop only my scratch attend (pids that hold my scratch lock)\npkill -f \"attend --url ws://127.0.0.1:9192\" ; sleep 2\nrm -rf $S/data; mkdir $S/data\nnode $M/dist/seat-host-cli.js provision --registry $S/data/registry.json --seat keel --seat-def $S/keel-def --url $U --token-file $T > $S/provision2.out 2> $S/provision2.err; echo \"provision exit=$?\"\nnohup npx -y ahp-devtunnel-cli@0.5.4 attend --url $U --token-file $T > $S/attend2.log 2>&1 &\nfor i in {1..30}; do sleep 2; [ -f $S/state/attend-heartbeat.json ] && python3 - <<PY && break\nimport json,sys,datetime\nh=json.load(open(\"$S/state/attend-heartbeat.json\"))\nsys.exit(0 if h.get(\"startedAt\",\"\")>\"$(date -u -v-60S +%FT%T)\" else 1)\nPY\ndone\nnode $M/dist/seat-host-cli.js wake --registry $S/data/registry.json --seat keel --gated --url $U --token-file $T > $S/wake2.out 2> $S/wake2.err; echo \"wake exit=$?\"\nEOF\nchmod +x /tmp/q4e-accept.sh; /tmp/q4e-accept.sh 2>&1 | tail -5; tail -c 1200 /Users/tylermorita/ahpd-spike/work/q4e-bump/acceptance/wake2.out\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 --gate toolu_01QzeanfF3b7GVeDdh1hzYdK (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01QzeanfF3b7GVeDdh1hzYdK",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/ce5a25f5-ecff-4ea9-990f-ed3bd8fa1fa0 --gate toolu_01QzeanfF3b7GVeDdh1hzYdK"
+    }
+  ]
+}
