@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-24e2bc97dac4",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/d74bf98d-c1c2-4af8-a37f-cae062f34f42",
+    "turnId": "170db8c5-743d-4705-9e5e-125fa9209564",
+    "gateId": "toolu_01J9WoVhJa4XSGHT13nhWBQu",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/merge-lane-tadv/agent-mesh/mcp-servers/agent-mesh && wc -l src/room-instantiate.ts src/room-descriptor.ts; grep -n \"closeRoom\\|roster_as_opened\\|outcome\\|sha256\\|question\\|why\" src/room-instantiate.ts | cut -c1-200; python3 -I - <<'E'\nimport json\nr=json.load(open('/Users/tylermorita/ahpd-spike/work/convene-records/room-20261217-r35-01/convene-record.json'))\nfor k,v in r.items():\n    s=json.dumps(v); print(k, s[:300])\nE",
+  "escalated_at": "2026-12-18T14:45:46.496Z",
+  "due": "2026-12-18T14:45:46.496Z",
+  "fired_at": "2026-12-18T14:45:46.624Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01J9WoVhJa4XSGHT13nhWBQu (tool-confirmation) on ahp-session:/d74bf98d-c1c2-4af8-a37f-cae062f34f42 turn 170db8c5-743d-4705-9e5e-125fa9209564. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-24e2bc97dac4 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/merge-lane-tadv/agent-mesh/mcp-servers/agent-mesh && wc -l src/room-instantiate.ts src/room-descriptor.ts; grep -n \"closeRoom\\|roster_as_opened\\|outcome\\|sha256\\|",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
