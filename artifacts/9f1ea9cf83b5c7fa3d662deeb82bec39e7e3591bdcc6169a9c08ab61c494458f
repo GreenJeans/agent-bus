@@ -1,0 +1,41 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 gate toolu_01JpYQbwesucFUvTXrnyEPAh (tool-confirmation) turn 2ab4cbbf-aa03-4843-8b10-418fb0ec139b. opened 2026-12-17T19:02:20.403Z (1s ago). why uncovered: command not in envelope: if. exact gate text:
+cd ~/ahpd-spike/work/gate-leg-port/agent-mesh/gate-router && python3 - <<'E'
+p='gate_classes.py'
+s=open(p).read()
+a='''                if seg_head in READ_HEADS and ctx.read_ok(rp) and not ctx.is_root_path(tok):
+                    if not (ctx.under(rp, ctx.workdir) or ctx.under(rp, os.path.dirname(ctx.workdir))):
+                        ctx.tag("fleet-tree-read")
+                    continue'''
+b='''                if seg_head in READ_HEADS and ctx.env_read_ok(rp) and not ctx.is_root_path(tok):
+                    ctx.tag("fleet-tree-read")
+                    continue'''
+assert a in s
+s=s.replace(a,b)
+s=s.replace('''    def is_root_path(self, p):''','''    def env_read_ok(self, p):
+        """The loop's #387 class-2 read reach, exactly: the fleet work tree or the workdir's parent (no credentials).
+        The wider fleet:read reach (~/workspace, the CLI log dir) belongs to the fleet:read class, not the envelope."""
+        if SECRET_RE.search(p):
+            return False
+        return self.under(p, self.fleet_work) or self.under(p, os.path.dirname(self.workdir))
+
+    def is_root_path(self, p):''')
+open(p,'w').write(s)
+p='tests/test_gate_event_leg.py'
+s=open(p).read()
+s=s.replace('''text = "ls ~/workspace/gate-router/state; echo 'a|b'"''','''text = "ls /etc/hosts.d; echo 'a|b'"''')
+s=s.replace('''        h = LegHarness(max_age=60)
+        h.open_gate(0, gate(gid="g-stale"), "ls")
+        h.poll(61)
+        self.assertEqual(self._one(h)["classification"], "uncovered:stale-open")
+        self.assertEqual(h.executed, [])''','''        # D-0177 item 2: seen past the fast window is NOT refused any more (liveness, not a clock): answered, labelled late
+        h = LegHarness(max_age=60)
+        h.open_gate(0, gate(gid="g-stale"), "ls")
+        h.poll(61)
+        [ev] = h.events()
+        self.assertEqual(ev["type"], "gate_standing_answered")
+        self.assertTrue(ev["late"])
+        self.assertEqual(h.executed, [("ahp://s/build-a", "g-stale")])''')
+open(p,'w').write(s)
+E
+cd tests && python3 -m unittest test_gate_event_leg 2>&1 | tail -5
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/9e032cb3-880c-40e6-9ef6-e05ed47b7582 --gate toolu_01JpYQbwesucFUvTXrnyEPAh (keyed ticket)
