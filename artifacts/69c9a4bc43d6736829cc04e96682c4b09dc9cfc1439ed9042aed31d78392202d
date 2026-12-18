@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-e9db2435eff6",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01GpTCLLTvwzQKVMUmsdBSHm",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "bc4553b2-4d31-41bf-a989-b0d5a38265ef"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: sed -i",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "export PATH=/opt/homebrew/bin:$PATH && sed -i \"s#^import { redact } from './discovery.js';#import { redact } from './discovery.js';\\nimport type { RenderedRefusal } from './planner-refusal.js';#\" src/room-cli.ts && npx tsc -b 2>&1 | head -20; node --test tests/room-*.test.mjs 2>&1 | grep -E \"^\u2716|^not ok|^\u2139 (tests|pass|fail)|Error|expected|missing gap\" | head -20",
+  "gate_text_truncated": false,
+  "command_shape": "export PATH=/opt/homebrew/bin:$PATH && sed -i \"s#^import { redact } from './discovery.js';#import { redact } from './discovery.js';\\nimport type { RenderedRefusal } from './planner-refusal.js';#\" src/room-cli.ts && npx tsc -b 2>&1 | head -20; node --test tests/room-*.test.mjs 2>&1 | grep -E \"^\u2716|^not ok|^\u2139 (tests|pass|fail)|Error|expected|missing gap\" | head -20",
+  "escalated_at": "2026-12-17T18:03:27.126Z",
+  "due": "2026-12-17T18:03:28.749Z",
+  "fired_at": "2026-12-17T18:03:28.749Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 gate toolu_01GpTCLLTvwzQKVMUmsdBSHm (tool-confirmation) turn bc4553b2-4d31-41bf-a989-b0d5a38265ef. opened 2026-12-17T18:03:27.126Z (1s ago). why uncovered: forbidden: sed -i. exact gate text:\nexport PATH=/opt/homebrew/bin:$PATH && sed -i \"s#^import { redact } from './discovery.js';#import { redact } from './discovery.js';\\nimport type { RenderedRefusal } from './planner-refusal.js';#\" src/room-cli.ts && npx tsc -b 2>&1 | head -20; node --test tests/room-*.test.mjs 2>&1 | grep -E \"^\u2716|^not ok|^\u2139 (tests|pass|fail)|Error|expected|missing gap\" | head -20\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 --gate toolu_01GpTCLLTvwzQKVMUmsdBSHm (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
