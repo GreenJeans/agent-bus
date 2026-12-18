@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-0c2b7c2ffc1d",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/d99df175-c283-44b7-93f5-ac1f8c6e7e6e",
+    "turnId": "8c962c74-6ac3-49c1-a7f4-9714c0369934",
+    "gateId": "toolu_01LP3K69Xxp5EjGgHwHjRsq9",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd ~/ahpd-spike/work/grok-adapter && cat > tools/trust-merge.mjs <<'EOF'\n// Merge-only add of the proof folder to root workspaceTrust (read-modify-write, codex-proof recipe).\nimport { readFileSync, appendFileSync } from 'node:fs';\nimport { randomUUID, createHash } from 'node:crypto';\nconst URI = 'file:///Users/tylermorita/ahpd-spike/work/grok-adapter/proof';\nconst LOG = '/Users/tylermorita/ahpd-spike/work/grok-adapter/tools/trust-merge.log';\nconst log = (s) => { const l = `[${new Date().toISOStr",
+  "escalated_at": "2026-12-18T05:30:46.145Z",
+  "due": "2026-12-18T05:35:46.145Z",
+  "fired_at": "2026-12-18T05:35:46.147Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01LP3K69Xxp5EjGgHwHjRsq9 (tool-confirmation) on ahp-session:/d99df175-c283-44b7-93f5-ac1f8c6e7e6e turn 8c962c74-6ac3-49c1-a7f4-9714c0369934. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-0c2b7c2ffc1d --by <hand>. command: cd ~/ahpd-spike/work/grok-adapter && cat > tools/trust-merge.mjs <<'EOF'\n// Merge-only add of the proof folder to root workspaceTrust (read-modify-write, codex-proof recipe).\nimport { readFileSync, ap",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
