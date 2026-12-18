@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-b4a9fd1ad495",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01WrVz2Tm6jEWjB6QERihmBa",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "21ee2449-7660-41b1-8df6-c564f818b0c7"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: ssh",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "cd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh/tools/traceview-e2e && export PATH=/opt/homebrew/bin:$PATH && npx playwright test 2>&1 | tail -2; cd ../.. && git checkout -- tools/traceview-e2e/evidence && git clean -fdq tools/traceview-e2e/evidence; python3 - <<'EOF'\nimport sys\nsys.path.insert(0,'traceview/tests'); sys.path.insert(0,'.')\nfrom datetime import datetime,timezone\nimport test_tv27_dwell_labels as T\nfrom traceview import api, skin\nW='/Users/tylermorita/ahpd-spike/work/tv27-fix'; ev=W+'/evidence'\nc=T.F.config(ahp={\"gate_events\":ev+'/gate-events.jsonl'}); c['sources']['stood_down']={\"enabled\":True,\"path\":W+'/inputs/stood-down-sessions.json'}; c['_base_dir']=ev\ndoc=api.build_snapshot(c,now=datetime(2026,12,17,15,53,0,tzinfo=timezone.utc))\nopen(ev+'/render-after.html','w').write(skin.render_html(doc))\nprint([(r['entity'][-8:],r['state']) for r in doc['entities'] if r['kind']=='session'])\nEOF\ncd tools/traceview-e2e && node ../../../shot27.mjs; cd ../.. && git add traceview && git commit -q -m \"F-TV-27: match the census loader's stood-down read semantics (suffix membership, bare list, no kind check)\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git -c core.sshCommand= push origin build/tv27-dwell-labels 2>&1 | tail -1; git -c core.sshCommand= ls-remote origin build/tv27-dwell-labels; git rev-parse HEAD",
+  "gate_text_truncated": false,
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh/tools/traceview-e2e && export PATH=/opt/homebrew/bin:$PATH && npx playwright test 2>&1 | tail -2; cd ../.. && git checkout -- tools/traceview-e2e/evidence && git clean -fdq tools/traceview-e2e/evidence; python3 - <<'EOF'\nimport sys\nsys.path.insert(0,'traceview/tests'); sys.path.insert(0,'.')\nfrom datetime import datetime,timezone\nimport test_tv27_dwell_labels as T\nfrom traceview import api, skin\nW='/Users/tylermorita/ahpd-spike/work/tv27-fix'; ev=W+'/evidence'\nc=T.F.config(ahp={\"gate_events\":ev+'/gate-events.jsonl'}); c['sources']['stood_down']={\"enabled\":True,\"path\":W+'/inputs/stood-down-sessions.json'}; c['_base_dir']=ev\ndoc=api.build_snapshot(c,now=datetime(2026,12,17,15,53,0,tzinfo=timezone.utc))\nopen(ev+'/render-after.html','w').write(skin.render_html(doc))\nprint([(r['entity'][-8:],r['state']) for r in doc['entities'] if r['kind']=='session'])\nEOF\ncd tools/traceview-e2e && node ../../../shot27.mjs; cd ../.. && git add traceview && git commit -q -m \"F-TV-27: match the census loader's stood-down read semantics (suffix membership, bare list, no kind check)\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git -c core.sshCommand= push origin build/tv27-dwell-labels 2>&1 | tail -1; git -c core.sshCommand= ls-remote origin build/tv27-dwell-labels; git rev-parse HEAD",
+  "escalated_at": "2026-12-17T19:49:05.511Z",
+  "due": "2026-12-17T19:49:07.183Z",
+  "fired_at": "2026-12-17T19:49:07.184Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 gate toolu_01WrVz2Tm6jEWjB6QERihmBa (tool-confirmation) turn 21ee2449-7660-41b1-8df6-c564f818b0c7. opened 2026-12-17T19:49:05.511Z (1s ago). why uncovered: forbidden: ssh. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/tv27-fix/agent-mesh/tools/traceview-e2e && export PATH=/opt/homebrew/bin:$PATH && npx playwright test 2>&1 | tail -2; cd ../.. && git checkout -- tools/traceview-e2e/evidence && git clean -fdq tools/traceview-e2e/evidence; python3 - <<'EOF'\nimport sys\nsys.path.insert(0,'traceview/tests'); sys.path.insert(0,'.')\nfrom datetime import datetime,timezone\nimport test_tv27_dwell_labels as T\nfrom traceview import api, skin\nW='/Users/tylermorita/ahpd-spike/work/tv27-fix'; ev=W+'/evidence'\nc=T.F.config(ahp={\"gate_events\":ev+'/gate-events.jsonl'}); c['sources']['stood_down']={\"enabled\":True,\"path\":W+'/inputs/stood-down-sessions.json'}; c['_base_dir']=ev\ndoc=api.build_snapshot(c,now=datetime(2026,12,17,15,53,0,tzinfo=timezone.utc))\nopen(ev+'/render-after.html','w').write(skin.render_html(doc))\nprint([(r['entity'][-8:],r['state']) for r in doc['entities'] if r['kind']=='session'])\nEOF\ncd tools/traceview-e2e && node ../../../shot27.mjs; cd ../.. && git add traceview && git commit -q -m \"F-TV-27: match the census loader's stood-down read semantics (suffix membership, bare list, no kind check)\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && export GIT_SSH_COMMAND=\"ssh -i $HOME/.ssh/id_ed25519_agentmesh_deploy -o IdentitiesOnly=yes\" && git -c core.sshCommand= push origin build/tv27-dwell-labels 2>&1 | tail -1; git -c core.sshCommand= ls-remote origin build/tv27-dwell-labels; git rev-parse HEAD\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/92854d4d-2ff6-4061-b0c2-336cba5d0c96 --gate toolu_01WrVz2Tm6jEWjB6QERihmBa (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
