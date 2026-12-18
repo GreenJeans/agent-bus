@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "card",
+  "xid": "gu-b1ed0e07d16a",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01WRY6FupJbDYwAwpTAoFV4F",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "2c976643-cd82-4d30-b817-7e055127f866"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: curl",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "pkill -f \"traceview.cli feed\" ; curl -s -X POST localhost:8791/append --data-binary @../inputs/stage-t-run.feed.jsonl | cut -c1-60; (nohup python3 -m traceview.cli feed --feed http://127.0.0.1:8791 --serve 8796 --now 2026-12-17T10:30:00Z >/tmp/s1-skin2.log 2>&1 &); sleep 1; curl -s localhost:8796/ | grep -c data-room=",
+  "gate_text_truncated": false,
+  "command_shape": "pkill -f \"traceview.cli feed\" ; curl -s -X POST localhost:8791/append --data-binary @../inputs/stage-t-run.feed.jsonl | cut -c1-60; (nohup python3 -m traceview.cli feed --feed http://127.0.0.1:8791 --serve 8796 --now 2026-12-17T10:30:00Z >/tmp/s1-skin2.log 2>&1 &); sleep 1; curl -s localhost:8796/ | grep -c data-room=",
+  "escalated_at": "2026-12-17T19:01:59.963Z",
+  "due": "2026-12-17T19:02:01.825Z",
+  "fired_at": "2026-12-17T19:02:01.833Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 gate toolu_01WRY6FupJbDYwAwpTAoFV4F (tool-confirmation) turn 2c976643-cd82-4d30-b817-7e055127f866. opened 2026-12-17T19:01:59.963Z (1s ago). why uncovered: forbidden: curl. exact gate text:\npkill -f \"traceview.cli feed\" ; curl -s -X POST localhost:8791/append --data-binary @../inputs/stage-t-run.feed.jsonl | cut -c1-60; (nohup python3 -m traceview.cli feed --feed http://127.0.0.1:8791 --serve 8796 --now 2026-12-17T10:30:00Z >/tmp/s1-skin2.log 2>&1 &); sleep 1; curl -s localhost:8796/ | grep -c data-room=\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 --gate toolu_01WRY6FupJbDYwAwpTAoFV4F (keyed ticket)",
+  "surface": "MAIN CHAT",
+  "question": "Answer this uncovered gate? toolu_01WRY6FupJbDYwAwpTAoFV4F",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/77be8260-1bff-4673-8d52-9cd8bd07a3b8 --gate toolu_01WRY6FupJbDYwAwpTAoFV4F"
+    }
+  ]
+}
