@@ -1,0 +1,4 @@
+escalated gate toolu_01Fsdp8mrxxBYY8eJcTPy5PY (tool-confirmation) on ahp-session:/277ea4b8-8114-4c83-a1cb-fa99f0209362 turn 36c98097-6768-4388-abf8-6fca3028e2cd. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-bff2ffdac410 --by <hand>. command: python3 - <<'EOF'
+p='skin.py'; s=open(p).read()
+s=s.replace('''def gate_census(rows, ctx):''','''def row_gate_tier(r):
+    """The stratum a row's gates sit in: ``history`` when the row's ahp block say
