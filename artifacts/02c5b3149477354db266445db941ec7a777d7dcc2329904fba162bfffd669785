@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-94c76508eec0",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01TVi13NLpY9iNc6wMexoBmf",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "8a2a6c3b-066a-49e7-bc57-8d8929e100de"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "forbidden: python3 -c",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "sed -n 82,94p /Users/tylermorita/ahpd-spike/work/seats-live-convenings/evidence/acceptance-a-c.txt | cut -c1-400; python3 -c '\nimport json,os\ns=json.load(open(os.path.expanduser(\"~/Library/Application Support/ahp-devtunnel-cli/.session-status.json\")))[\"sessions\"]\nr=json.load(open(os.path.expanduser(\"~/ahpd-spike/work/convene-records/room-20261217-s3-01/convene-record.json\")))\nby={k.split(\"|\",1)[1]:v for k,v in s.items()}\nls=sorted((v.get(\"lastSeen\") or \"\") for v in s.values()); print(\"newest\", ls[-3:])\nimport collections; print(collections.Counter(x[:16] for x in ls[-60:]))\nfor x in r[\"roster_as_opened\"]: print(x[\"seat\"], by.get(x[\"session_uri\"]))\n'",
+  "gate_text_truncated": false,
+  "command_shape": "sed -n 82,94p /Users/tylermorita/ahpd-spike/work/seats-live-convenings/evidence/acceptance-a-c.txt | cut -c1-400; python3 -c '\nimport json,os\ns=json.load(open(os.path.expanduser(\"~/Library/Application Support/ahp-devtunnel-cli/.session-status.json\")))[\"sessions\"]\nr=json.load(open(os.path.expanduser(\"~/ahpd-spike/work/convene-records/room-20261217-s3-01/convene-record.json\")))\nby={k.split(\"|\",1)[1]:v for k,v in s.items()}\nls=sorted((v.get(\"lastSeen\") or \"\") for v in s.values()); print(\"newest\", ls[-3:])\nimport collections; print(collections.Counter(x[:16] for x in ls[-60:]))\nfor x in r[\"roster_as_opened\"]: print(x[\"seat\"], by.get(x[\"session_uri\"]))\n'",
+  "escalated_at": "2026-12-17T19:23:03.137Z",
+  "due": "2026-12-17T19:23:05.049Z",
+  "fired_at": "2026-12-17T19:23:05.050Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01TVi13NLpY9iNc6wMexoBmf (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T19:23:03.137Z (1s ago). why uncovered: forbidden: python3 -c. exact gate text:\nsed -n 82,94p /Users/tylermorita/ahpd-spike/work/seats-live-convenings/evidence/acceptance-a-c.txt | cut -c1-400; python3 -c '\nimport json,os\ns=json.load(open(os.path.expanduser(\"~/Library/Application Support/ahp-devtunnel-cli/.session-status.json\")))[\"sessions\"]\nr=json.load(open(os.path.expanduser(\"~/ahpd-spike/work/convene-records/room-20261217-s3-01/convene-record.json\")))\nby={k.split(\"|\",1)[1]:v for k,v in s.items()}\nls=sorted((v.get(\"lastSeen\") or \"\") for v in s.values()); print(\"newest\", ls[-3:])\nimport collections; print(collections.Counter(x[:16] for x in ls[-60:]))\nfor x in r[\"roster_as_opened\"]: print(x[\"seat\"], by.get(x[\"session_uri\"]))\n'\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01TVi13NLpY9iNc6wMexoBmf (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
