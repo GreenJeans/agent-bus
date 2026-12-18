@@ -1,0 +1,57 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 gate toolu_01UVGkydXSfAoy9t8dvv29YB (tool-confirmation) turn 8a2a6c3b-066a-49e7-bc57-8d8929e100de. opened 2026-12-17T17:14:14.254Z (1s ago). why uncovered: forbidden: gh. exact gate text:
+cd /Users/tylermorita/repos/cb-seats-live-convenings && python3 - <<'EOF'
+p="tests/test_ghost_render.py"
+s=open(p).read()
+def cut(a,b):
+    global s
+    i=s.index(a); j=s.index(b,i); s=s[:i]+s[j:]
+def rep(a,b):
+    global s
+    assert a in s, a[:60]; s=s.replace(a,b,1)
+rep('''Plus: grace source precedence (ring-declared > watcher CLASS_GRACE >
+default), provenance names a default, a running seat never ghosts.
+''','''Plus: grace source precedence (ring-declared > watcher CLASS_GRACE >
+default), provenance names a default, a running seat never ghosts.
+
+#395 (F-SEATS-WIDGET-LIVE-RENDER): seat_roster.py retired with the standing
+roster, so the fixtures that rendered the rule THROUGH the roster's seat rows
+are gone; the ring rule itself (ghost_render.assess_ring) keeps its coverage
+directly in RingRuleDirect, and the dispatch half is unchanged.
+''')
+rep("import seat_roster as sr  # noqa: E402\n","")
+rep('ROSTER = [("flint", "council"), ("sage", "council")]\n',"")
+cut("def build(rings=(), hub=(), probe_rec=None, running=False, now=NOW):", "def dispatch(did, opened")
+cut("class FlintShape(unittest.TestCase):", "class DispatchSilentSinceOpening")
+cut("    def test_seat_panel_hub_assignment_same_rule(self):", "class WithinGraceUnchanged")
+cut("    def test_ring_within_grace(self):", "    def test_dispatch_within_grace(self):")
+cut("    def test_running_seat_never_ghosts(self):", "class TerminalUnchanged")
+cut("    def test_landed_and_closed_rings_absent(self):", "class WindowRunsFromLastSignal")
+rep('''class GraceSources(unittest.TestCase):''','''class RingRuleDirect(unittest.TestCase):
+    """The ring half of the rule, asserted on ghost_render directly (it was
+    rendered through seat_roster's rows before #395 retired the roster)."""
+
+    def test_open_ring_past_grace_is_unreconciled_from_last_signal(self):
+        r = ring("ring-a", started=ago(hours=9) + datetime.timedelta(minutes=3))
+        u = gr.assess_ring(r, probe(last_ok=ago(hours=7)), CLASS_GRACE, NOW)
+        self.assertEqual(u["last_signal"], "seat's last succeeded run")
+        self.assertEqual(u["silent"], "7.0h")
+        self.assertEqual(u["grace_src"], "ring-declared")
+        self.assertTrue(gr.phrase(u).startswith("unreconciled — last signal "
+                                                "seat's last succeeded run"))
+
+    def test_ring_within_grace_or_recent_signal_is_not_flipped(self):
+        fresh = ring("ring-fresh", dispatched=ago(minutes=40), started=ago(minutes=38))
+        self.assertIsNone(gr.assess_ring(fresh, probe(last_ok=ago(hours=5)), CLASS_GRACE, NOW))
+        old = ring("ring-old", started=ago(hours=9))
+        self.assertIsNone(gr.assess_ring(old, probe(last_ok=ago(minutes=20)), CLASS_GRACE, NOW))
+
+    def test_running_seat_never_ghosts(self):
+        self.assertIsNone(gr.assess_ring(ring("ring-a"), probe(), CLASS_GRACE, NOW,
+                                         running=True))
+
+
+class GraceSources(unittest.TestCase):''')
+open(p,"w").write(s)
+EOF
+git rm -q seat_roster.py tests/test_seat_roster.py && git rm -rq tests/fixtures/seat-roster && python3 -m unittest tests.test_ghost_render 2>&1 | tail -4
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/27ceaf8f-fb09-4888-bfa5-e483de6d7329 --gate toolu_01UVGkydXSfAoy9t8dvv29YB (keyed ticket)
