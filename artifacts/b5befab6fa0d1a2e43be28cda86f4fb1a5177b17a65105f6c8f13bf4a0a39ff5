@@ -1,0 +1,37 @@
+{
+  "kind": "gate-card-request/1",
+  "surface": "MAIN CHAT",
+  "room": "efb95be7-6246-46ff-878b-f899a396fd10",
+  "render": "tappable-card",
+  "title": "Uncovered gate at open: ahp-session:/a40756aa-5341-49f3-87bc-b34a2818783e",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/a40756aa-5341-49f3-87bc-b34a2818783e gate toolu_01Duwcm1L1cVC1nvXiGUtNym (tool-confirmation) turn a02bc193-a92b-438b-9d94-15e833b8d92c. opened 2026-12-18T13:30:48.209Z (1s ago). why uncovered: forbidden: launchctl. exact gate text:\ncd /Users/tylermorita/ahpd-spike/work/merge-cli-events/repo; launchctl list | grep -i -E \"advance|harvest|landing|gate|attend|room|driver\" ; ls ~/workspace/builds | head -3; ls -a ~/workspace/builds | grep -E \"^\\.\" ; ls ~/Library/LaunchAgents | head -30; export PATH=/opt/homebrew/bin:$PATH; ls node_modules/.bin | grep -E \"tsc|tsx|vitest\"; ls dist 2>&1|head -2; cat package.json | grep -A12 '\"scripts\"'\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/a40756aa-5341-49f3-87bc-b34a2818783e --gate toolu_01Duwcm1L1cVC1nvXiGUtNym (keyed ticket)",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "xid": "gu-eb93bf0b002b",
+  "effect": "card",
+  "exception_type": "uncovered-at-open",
+  "escalated_at": "2026-12-18T13:30:48.209Z",
+  "due": "2026-12-18T13:30:50.050Z",
+  "fired_at": "2026-12-18T13:30:50.054Z",
+  "ack": null,
+  "gate": {
+    "gateId": "toolu_01Duwcm1L1cVC1nvXiGUtNym",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/a40756aa-5341-49f3-87bc-b34a2818783e",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "a02bc193-a92b-438b-9d94-15e833b8d92c"
+  },
+  "question": "Answer this uncovered gate? toolu_01Duwcm1L1cVC1nvXiGUtNym",
+  "options": [
+    {
+      "label": "Answer on the session surface",
+      "do": "open ahp-session:/a40756aa-5341-49f3-87bc-b34a2818783e"
+    },
+    {
+      "label": "Answer via CLI",
+      "do": "npx -y ahp-devtunnel-cli answer --session ahp-session:/a40756aa-5341-49f3-87bc-b34a2818783e --gate toolu_01Duwcm1L1cVC1nvXiGUtNym"
+    }
+  ]
+}
