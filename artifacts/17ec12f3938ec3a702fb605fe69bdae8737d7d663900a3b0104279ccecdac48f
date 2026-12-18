@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gx-96f22164530f",
+  "exception_type": "gate",
+  "to": [
+    "milton"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh",
+      "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d",
+    "gateId": "toolu_01BMB5ogHg2sV8YhZfdQrXZ1",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "git worktree add -q --detach ../merged-check origin/main && cd ../merged-check && git cherry-pick --no-commit 1368bfe >/dev/null && /usr/bin/python3 -m unittest discover -s traceview/tests 2>&1 | tail -3; git -C /Users/tylermorita/ahpd-spike/work/tv28-live-sitting/merged-check rev-parse HEAD",
+  "escalated_at": "2026-12-17T20:15:02.190Z",
+  "due": "2026-12-17T20:15:02.190Z",
+  "fired_at": "2026-12-17T20:15:02.517Z",
+  "age_s": 0,
+  "title": "Gate escalated: answerer of record",
+  "text": "escalated gate toolu_01BMB5ogHg2sV8YhZfdQrXZ1 (tool-confirmation) on ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. why: escalated:kind-uncovered. 0s since escalation. ack: gate-router ack --exception gx-96f22164530f --by <hand>. command: git worktree add -q --detach ../merged-check origin/main && cd ../merged-check && git cherry-pick --no-commit 1368bfe >/dev/null && /usr/bin/python3 -m unittest discover -s traceview/tests 2>&1 | tail",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
