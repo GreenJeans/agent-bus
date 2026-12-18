@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-3ae7956125f5",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01Ca4SJgNboE3irGmrQDnty3",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+    "target": "ws://127.0.0.1:9191/",
+    "turnId": "d4a40969-4974-4a4c-8aba-fca82d6e5b4d"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "command substitution",
+  "classification": "uncovered:outside-standing-answers",
+  "gate_text": "find traceview/tests/fixtures/tv28 -name \".DS_Store\" | wc -l && git add traceview/README.md traceview/ahpclient.py traceview/cli.py traceview/eventfeed.py traceview/sitting.py traceview/tests/test_tv28_live_sitting.py traceview/tests/fixtures/tv28 && git -c user.name=\"$(git log -1 --format=%an fdb539b)\" -c user.email=\"$(git log -1 --format=%ae fdb539b)\" commit -q -F - <<'EOF'\nF-TV-28: live-sitting rendering from an ahp-event/0 feed (events intake + one-sitting view)\n\ntraceview/eventfeed.py: the skin's events intake (feed file / receiver cursor\npull / idempotent Intake) and the records derivation: a byte-parity port of the\nStage T piece-A connector (rooms + timeline, same event_ids) plus a records\nstand-in for the groups the connector does not emit yet (entities, actions,\nconfigurations, seat turn files, room-budget/0, tripwire log); the freeze's\ncompleteness check.\n\ntraceview/sitting.py: one sitting built only from intake events -- panel\n(descriptor tuples, knowledge set as its own axis), turns (timing stamps, rounds,\ngap share by the convene-timing-summary/0 rule, room wall segmented, holes),\ngates (answerer class named), owed vs budget (F-TV-26 shape), liveness,\nsilences, findings. Text + HTML renders; `traceview.cli sitting`.\n\nahpclient.ANSWERER_CLASSES: room-synthetic-adapter -> automation.\n\nTests run only against the connector's own output on room-20261216-w0290-02\nand feed derived from verbatim copies of that sitting's records.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2 && git rev-parse HEAD && git status --short | wc -l",
+  "gate_text_truncated": false,
+  "command_shape": "find traceview/tests/fixtures/tv28 -name \".DS_Store\" | wc -l && git add traceview/README.md traceview/ahpclient.py traceview/cli.py traceview/eventfeed.py traceview/sitting.py traceview/tests/test_tv28_live_sitting.py traceview/tests/fixtures/tv28 && git -c user.name=\"$(git log -1 --format=%an fdb539b)\" -c user.email=\"$(git log -1 --format=%ae fdb539b)\" commit -q -F - <<'EOF'\nF-TV-28: live-sitting rendering from an ahp-event/0 feed (events intake + one-sitting view)\n\ntraceview/eventfeed.py: the skin's events intake (feed file / receiver cursor\npull / idempotent Intake) and the records derivation: a byte-parity port of the\nStage T piece-A connector (rooms + timeline, same event_ids) plus a records\nstand-in for the groups the connector does not emit yet (entities, actions,\nconfigurations, seat turn files, room-budget/0, tripwire log); the freeze's\ncompleteness check.\n\ntraceview/sitting.py: one sitting built only from intake events -- panel\n(descriptor tuples, knowledge set as its own axis), turns (timing stamps, rounds,\ngap share by the convene-timing-summary/0 rule, room wall segmented, holes),\ngates (answerer class named), owed vs budget (F-TV-26 shape), liveness,\nsilences, findings. Text + HTML renders; `traceview.cli sitting`.\n\nahpclient.ANSWERER_CLASSES: room-synthetic-adapter -> automation.\n\nTests run only against the connector's own output on room-20261216-w0290-02\nand feed derived from verbatim copies of that sitting's records.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2 && git rev-parse HEAD && git status --short | wc -l",
+  "escalated_at": "2026-12-17T19:00:03.935Z",
+  "due": "2026-12-17T19:00:05.660Z",
+  "fired_at": "2026-12-17T19:00:05.661Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b gate toolu_01Ca4SJgNboE3irGmrQDnty3 (tool-confirmation) turn d4a40969-4974-4a4c-8aba-fca82d6e5b4d. opened 2026-12-17T19:00:03.935Z (1s ago). why uncovered: command substitution. exact gate text:\nfind traceview/tests/fixtures/tv28 -name \".DS_Store\" | wc -l && git add traceview/README.md traceview/ahpclient.py traceview/cli.py traceview/eventfeed.py traceview/sitting.py traceview/tests/test_tv28_live_sitting.py traceview/tests/fixtures/tv28 && git -c user.name=\"$(git log -1 --format=%an fdb539b)\" -c user.email=\"$(git log -1 --format=%ae fdb539b)\" commit -q -F - <<'EOF'\nF-TV-28: live-sitting rendering from an ahp-event/0 feed (events intake + one-sitting view)\n\ntraceview/eventfeed.py: the skin's events intake (feed file / receiver cursor\npull / idempotent Intake) and the records derivation: a byte-parity port of the\nStage T piece-A connector (rooms + timeline, same event_ids) plus a records\nstand-in for the groups the connector does not emit yet (entities, actions,\nconfigurations, seat turn files, room-budget/0, tripwire log); the freeze's\ncompleteness check.\n\ntraceview/sitting.py: one sitting built only from intake events -- panel\n(descriptor tuples, knowledge set as its own axis), turns (timing stamps, rounds,\ngap share by the convene-timing-summary/0 rule, room wall segmented, holes),\ngates (answerer class named), owed vs budget (F-TV-26 shape), liveness,\nsilences, findings. Text + HTML renders; `traceview.cli sitting`.\n\nahpclient.ANSWERER_CLASSES: room-synthetic-adapter -> automation.\n\nTests run only against the connector's own output on room-20261216-w0290-02\nand feed derived from verbatim copies of that sitting's records.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nEOF\ngit log --oneline -2 && git rev-parse HEAD && git status --short | wc -l\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/f1e0f7a3-938c-4a74-ac07-dd55562b0a3b --gate toolu_01Ca4SJgNboE3irGmrQDnty3 (keyed ticket)",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
