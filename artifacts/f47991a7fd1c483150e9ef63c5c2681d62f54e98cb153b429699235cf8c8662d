@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "nudge",
+  "xid": "gx-21b7440964e1",
+  "exception_type": "gate",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "answerer_of_record": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "note": "answerer of record when no session mapping matches (design Q2: Milton primary)",
+    "mapped": false
+  },
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": "ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07",
+    "turnId": "bc4553b2-4d31-41bf-a989-b0d5a38265ef",
+    "gateId": "toolu_01YE1jGPMXVTqDTwVjCynAzu",
+    "kind": "tool-confirmation"
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "escalated:kind-uncovered",
+  "command_shape": "cd /Users/tylermorita/ahpd-spike/work/s15-planner-pass/agent-mesh/mcp-servers/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && npx eslint src 2>&1 | tail -15; (node --test \"tests/*.test.mjs\" > /Users/tylermorita/ahpd-spike/work/s15-planner-pass/evidence/full-suite.out 2>&1; echo done >> /Users/tylermorita/ahpd-spike/work/s15-planner-pass/evidence/full-suite.done) &\nsleep 1; echo started",
+  "escalated_at": "2026-12-17T19:31:15.610Z",
+  "due": "2026-12-17T19:36:15.610Z",
+  "fired_at": "2026-12-17T19:36:15.612Z",
+  "age_s": 300,
+  "title": "Gate unacked +5m",
+  "text": "escalated gate toolu_01YE1jGPMXVTqDTwVjCynAzu (tool-confirmation) on ahp-session:/66b9eaab-6506-4cb0-bdd6-e1180eb3ad07 turn bc4553b2-4d31-41bf-a989-b0d5a38265ef. why: escalated:kind-uncovered. 300s since escalation. ack: gate-router ack --exception gx-21b7440964e1 --by <hand>. command: cd /Users/tylermorita/ahpd-spike/work/s15-planner-pass/agent-mesh/mcp-servers/agent-mesh && export PATH=/opt/homebrew/bin:$PATH && npx eslint src 2>&1 | tail -15; (node --test \"tests/*.test.mjs\" > /Us",
+  "ack": null,
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
