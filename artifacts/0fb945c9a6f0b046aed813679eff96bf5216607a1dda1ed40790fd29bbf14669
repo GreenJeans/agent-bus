@@ -1,0 +1,49 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "gu-1ba4026bb8bc",
+  "exception_type": "uncovered-at-open",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "gateId": "toolu_01FUyh9MRftG4LD9m7xsh5NZ",
+    "kind": "tool-confirmation",
+    "sessionUri": "ahp-session:/e4c50474-22da-4d56-99a9-4e8ff7a97e5a",
+    "target": "ws://100.68.246.116:9191/",
+    "turnId": "04243d85-4431-4203-a488-13407af5f32c"
+  },
+  "target": "ws://100.68.246.116:9191/",
+  "why": "no registered workdir for the session (no-registered-workdir)",
+  "classification": "uncovered:no-workdir",
+  "gate_text": "cd /var/lib/ahpd/work; ls | head -50; ls | grep -i -E 'mesh|harvest|event' ; cat ~/.gitconfig 2>/dev/null; ls ~/.ssh 2>/dev/null; cat ~/.ssh/config 2>/dev/null; env | grep -i -E 'git|ahp|mesh' | sed 's/=.*TOKEN.*/=<redacted>/'",
+  "gate_text_truncated": false,
+  "command_shape": "cd /var/lib/ahpd/work; ls | head -50; ls | grep -i -E 'mesh|harvest|event' ; cat ~/.gitconfig 2>/dev/null; ls ~/.ssh 2>/dev/null; cat ~/.ssh/config 2>/dev/null; env | grep -i -E 'git|ahp|mesh' | sed 's/=.*TOKEN.*/=<redacted>/'",
+  "escalated_at": "2026-12-18T22:47:31.894Z",
+  "due": "2026-12-18T22:47:33.386Z",
+  "fired_at": "2026-12-18T22:47:33.389Z",
+  "age_s": 1,
+  "ack": null,
+  "title": "Uncovered gate at open: ahp-session:/e4c50474-22da-4d56-99a9-4e8ff7a97e5a",
+  "text": "UNCOVERED GATE at open - needs a person. session ahp-session:/e4c50474-22da-4d56-99a9-4e8ff7a97e5a gate toolu_01FUyh9MRftG4LD9m7xsh5NZ (tool-confirmation) turn 04243d85-4431-4203-a488-13407af5f32c. opened 2026-12-18T22:47:31.894Z (1s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:\ncd /var/lib/ahpd/work; ls | head -50; ls | grep -i -E 'mesh|harvest|event' ; cat ~/.gitconfig 2>/dev/null; ls ~/.ssh 2>/dev/null; cat ~/.ssh/config 2>/dev/null; env | grep -i -E 'git|ahp|mesh' | sed 's/=.*TOKEN.*/=<redacted>/'\nanswer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/e4c50474-22da-4d56-99a9-4e8ff7a97e5a --gate toolu_01FUyh9MRftG4LD9m7xsh5NZ (keyed ticket)",
+  "recipient": {
+    "name": "milton",
+    "surface": "room:mesh"
+  },
+  "delivered_to": {
+    "name": "milton",
+    "surface": "room:mesh",
+    "room": "8e75dffe-2987-406d-99ae-201d97fee4bb"
+  }
+}
