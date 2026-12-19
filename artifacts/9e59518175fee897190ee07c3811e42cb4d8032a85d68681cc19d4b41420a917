@@ -1,0 +1,52 @@
+{
+  "kind": "gate-router-effect/1",
+  "effect": "route",
+  "xid": "dm-cb8682be01b6",
+  "exception_type": "driver_mode_alarm",
+  "to": [
+    "milton",
+    "mesh-coordinator"
+  ],
+  "recipients": [
+    {
+      "name": "milton",
+      "surface": "room:mesh"
+    },
+    {
+      "name": "mesh-coordinator",
+      "surface": "room:mesh-coordinator"
+    }
+  ],
+  "gate": {
+    "target": "ws://127.0.0.1:9191/",
+    "sessionUri": null,
+    "turnId": null,
+    "gateId": null,
+    "kind": null
+  },
+  "target": "ws://127.0.0.1:9191/",
+  "why": "connect failed: follow connect timed out after 10000ms",
+  "classification": "driver_mode_alarm",
+  "driver": {
+    "mode": "fallback",
+    "previous": "connecting",
+    "alarm": "DRIVER-MODE-FALLBACK",
+    "reason": "connect failed: follow connect timed out after 10000ms"
+  },
+  "escalated_at": "2026-12-19T00:33:31.442Z",
+  "due": "2026-12-19T00:33:31.442Z",
+  "fired_at": "2026-12-19T00:33:31.465Z",
+  "age_s": 0,
+  "ack": null,
+  "title": "Driver-mode FALLBACK: ws://127.0.0.1:9191/",
+  "text": "DRIVER-MODE FALLBACK - attend lost its follow stream and is polling (slower gate pickup) until it recovers. target ws://127.0.0.1:9191/, connecting -> fallback, alarm DRIVER-MODE-FALLBACK, reason: connect failed: follow connect timed out after 10000ms. raised 2026-12-19T00:33:31.442Z (0s ago).",
+  "recipient": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator"
+  },
+  "delivered_to": {
+    "name": "mesh-coordinator",
+    "surface": "room:mesh-coordinator",
+    "room": "02e802eb-5f29-4f16-a122-5e3f7d64fddc"
+  }
+}
