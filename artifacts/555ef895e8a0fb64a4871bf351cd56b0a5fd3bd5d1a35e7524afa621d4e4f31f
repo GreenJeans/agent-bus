@@ -1,0 +1,270 @@
+UNCOVERED GATE at open - needs a person. session ahp-session:/40508b19-8b2e-4486-8def-ddc36fc8166c gate toolu_01RxbGY8cwBDNdqjHH6SsWSX (tool-confirmation) turn 83bf91fc-c75d-45ab-b2aa-ce3b6d96ddfd. opened 2026-12-19T00:02:43.473Z (2s ago). why uncovered: no registered workdir for the session (no-registered-workdir). exact gate text:
+cd /var/lib/ahpd/work/preflight-gate; python3 - <<'EOF'
+s=open('dispatch-register.py').read()
+
+gate = r'''
+# --- D-0247 pre-flight gate (infrastructure builds) ---------------------
+# Born from the D-0232 retro: builds burned ~50 min on routes that did
+# not exist at dispatch time and on false brief premises. Before an
+# infra build's row opens, the dispatcher produces a pre-flight record:
+#   route    live probe of the route to the target host (not memory)
+#   pinned   spawn provider + model explicitly pinned
+#   paths    every absolute path the brief names is of the target
+#            host's CLASS and (where probeable) exists there
+#   premises every load-bearing premise carries SOURCE + VERIFIED stamp
+# Verdicts: PASS | FAIL | UNPROBED(reason). FAIL and an UNPROBED route
+# refuse the open. Brief premise syntax (one per line):
+#   PREMISE: <text> | SOURCE: <primary source> | VERIFIED: <ISO stamp>
+# Paths are the absolute paths in backticks in the brief.
+HOST_CLASS = {"pve2": "linux", "pve1": "linux", "hub": "linux",
+              "mac": "mac", "localhost": "local"}
+CLASS_PATH_PREFIXES = {
+    "linux": ("/var/", "/home/", "/root/", "/etc/", "/opt/", "/srv/",
+              "/usr/", "/tmp/", "/mnt/"),
+    "mac": ("/Users/", "/Volumes/", "/Applications/", "/Library/",
+            "/opt/homebrew/", "/private/", "/tmp/"),
+}
+UNPINNED_VALUES = ("", "default", "auto", "latest", "any", "none", "null")
+PREMISE_LINE = re.compile(
+    r"^\s*(?:[-*]\s*)?PREMISE:\s*(?P<p>.*?)\s*(?:\|\s*SOURCE:\s*(?P<s>.*?))?"
+    r"\s*(?:\|\s*VERIFIED:\s*(?P<v>.*?))?\s*$", re.M)
+
+
+def host_class(host, spec=None):
+    if spec and spec.get("host_class"):
+        return spec["host_class"]
+    return HOST_CLASS.get(host)
+
+
+def default_route_probe(host):
+    """Live probe from the dispatch host. Returns (verdict, detail)."""
+    import shutil
+    if host in ("localhost", "127.0.0.1"):
+        return "PASS", "local target"
+    if not shutil.which("ssh"):
+        return "UNPROBED", "no ssh client on the dispatch host"
+    try:
+        r = subprocess.run(
+            ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=5",
+             host, "true"], capture_output=True, text=True, timeout=15)
+    except subprocess.TimeoutExpired:
+        return "FAIL", "ssh to %s timed out (no route)" % host
+    except OSError as e:
+        return "UNPROBED", "ssh could not run: %s" % e
+    if r.returncode == 0:
+        return "PASS", "ssh %s true exit 0" % host
+    err = (r.stderr or "").strip().splitlines()
+    return "FAIL", "ssh %s exit %d: %s" % (host, r.returncode,
+                                           err[-1] if err else "")
+
+
+def default_path_probe(host, path):
+    """(verdict, detail) for existence on the target host."""
+    if host in ("localhost", "127.0.0.1"):
+        return ("PASS", "exists") if os.path.exists(path) else (
+            "FAIL", "does not exist")
+    try:
+        r = subprocess.run(
+            ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=5",
+             host, "test", "-e", path], capture_output=True, timeout=15)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return "UNPROBED", "cannot reach %s to test path: %s" % (host, e)
+    if r.returncode == 0:
+        return "PASS", "exists on %s" % host
+    if r.returncode == 1:
+        return "FAIL", "does not exist on %s" % host
+    return "UNPROBED", "ssh exit %d" % r.returncode
+
+
+def brief_paths(text):
+    out = []
+    for m in re.finditer(r"`((?:/|~/)[^`\s]*)`", text):
+        if m.group(1) not in out:
+            out.append(m.group(1))
+    return out
+
+
+def brief_premises(text):
+    return [(m.group("p"), m.group("s"), m.group("v"))
+            for m in PREMISE_LINE.finditer(text)]
+
+
+def preflight(spec, route_probe=None, path_probe=None):
+    """Run the four checks. Returns a record dict; record['ok'] is False
+    when any check FAILs or the route check is UNPROBED."""
+    route_probe = route_probe or default_route_probe
+    path_probe = path_probe or default_path_probe
+    host = (spec.get("host") or "").strip()
+    checks = {}
+    # 1. route
+    if not host:
+        checks["route"] = {"verdict": "FAIL", "detail": "no host in spec"}
+    else:
+        v, d = route_probe(host)
+        checks["route"] = {"verdict": v, "detail": d}
+    # 2. pinned provider/model
+    miss = [k for k in ("provider", "model")
+            if str(spec.get(k) or "").strip().lower() in UNPINNED_VALUES]
+    checks["pinned"] = ({"verdict": "FAIL",
+                         "detail": "unpinned: %s" % ", ".join(miss)}
+                        if miss else
+                        {"verdict": "PASS", "detail": "%s/%s" % (
+                            spec["provider"], spec["model"])})
+    # 3 + 4 need the brief
+    bp = spec.get("brief") or ""
+    try:
+        text = open(bp).read()
+    except OSError as e:
+        text = None
+        for k in ("paths", "premises"):
+            checks[k] = {"verdict": "FAIL",
+                         "detail": "brief unreadable: %s" % e}
+    if text is not None:
+        cls = host_class(host, spec)
+        bad, probs, unp = [], [], []
+        for pth in brief_paths(text):
+            pre = CLASS_PATH_PREFIXES.get(cls)
+            if pth.startswith("~/") or (pre and not pth.startswith(pre)):
+                bad.append("%s (not a %s-class path)" % (pth, cls))
+                continue
+            if cls is None:
+                unp.append("%s (host class unknown)" % pth)
+                continue
+            v, d = path_probe(host, pth)
+            if v == "FAIL":
+                probs.append("%s (%s)" % (pth, d))
+            elif v == "UNPROBED":
+                unp.append("%s (%s)" % (pth, d))
+        if bad or probs:
+            checks["paths"] = {"verdict": "FAIL", "detail":
+                               "; ".join(bad + probs)}
+        elif unp:
+            checks["paths"] = {"verdict": "UNPROBED",
+                               "detail": "; ".join(unp)}
+        else:
+            checks["paths"] = {"verdict": "PASS", "detail":
+                               "%d path(s)" % len(brief_paths(text))}
+        prem = brief_premises(text)
+        bad = []
+        for p, s, v in prem:
+            if not (s or "").strip() or not (v or "").strip():
+                bad.append("%r lacks %s" % (p, "SOURCE" if not (s or "").strip()
+                                           else "VERIFIED stamp"))
+            elif parse_iso(v.strip()) is None if False else False:
+                pass
+            else:
+                try:
+                    parse_iso(v.strip())
+                except Exception:
+                    bad.append("%r has unparseable VERIFIED %r" % (p, v))
+        if not prem:
+            checks["premises"] = {"verdict": "FAIL", "detail":
+                                  "brief names no PREMISE: lines"}
+        elif bad:
+            checks["premises"] = {"verdict": "FAIL",
+                                  "detail": "; ".join(bad)}
+        else:
+            checks["premises"] = {"verdict": "PASS",
+                                  "detail": "%d premise(s) stamped" % len(prem)}
+    failed = [k for k, c in checks.items() if c["verdict"] == "FAIL"]
+    if checks["route"]["verdict"] == "UNPROBED":
+        failed.append("route")
+    return {"at": now_iso(), "host": host, "brief": bp,
+            "provider": spec.get("provider"), "model": spec.get("model"),
+            "checks": checks, "failed": sorted(set(failed)),
+            "ok": not failed}
+
+
+def enforce_preflight(a, spec_path):
+    """Run the gate at open time; refuse (exit 2, logged) on failure.
+    Returns the record for stamping on the row."""
+    try:
+        spec = json.load(open(spec_path))
+        spec = spec.get("preflight", spec)
+    except Exception as e:
+        _msg = "PREFLIGHT REFUSED (D-0247): spec unreadable: %s" % e
+        print(_msg, file=sys.stderr)
+        log_refusal(a.ledger, "preflight-spec", _msg, verb="open")
+        sys.exit(2)
+    rec = preflight(spec)
+    if not rec["ok"]:
+        _msg = "PREFLIGHT REFUSED (D-0247): " + "; ".join(
+            "%s %s: %s" % (k, rec["checks"][k]["verdict"],
+                           rec["checks"][k]["detail"])
+            for k in rec["failed"])
+        print(_msg, file=sys.stderr)
+        log_refusal(a.ledger, "preflight-" + "+".join(rec["failed"]),
+                    _msg, verb="open")
+        sys.exit(2)
+    return rec
+
+
+def cmd_preflight(a):
+    try:
+        spec = {"host": a.host, "brief": a.brief,
+                "provider": a.provider, "model": a.model}
+        if a.spec:
+            spec.update(json.load(open(a.spec)))
+    except Exception as e:
+        sys.exit("preflight: bad spec: %s" % e)
+    rec = preflight(spec)
+    print(json.dumps(rec, indent=1))
+    if not rec["ok"]:
+        log_refusal(a.ledger, "preflight-" + "+".join(rec["failed"]),
+                    "preflight failed: %s" % ",".join(rec["failed"]),
+                    verb="preflight")
+        sys.exit(2)
+
+'''
+s=s.replace("\n\ndef cmd_open(a):", gate+"\ndef cmd_open(a):",1)
+
+# gate in open: right after premise birth check (before ledger lock)
+anchor="    if a.landing:\n        # The landing is a TYPED"
+hook='''    # D-0247: infra builds open only with a passing pre-flight record.
+    _pf = None
+    if a.preflight_spec:
+        _pf = enforce_preflight(a, a.preflight_spec)
+    elif a.infra:
+        _msg = ("PREFLIGHT REFUSED (D-0247): --infra build needs "
+                "--preflight-spec (route/pin/path/premise record)")
+        print(_msg, file=sys.stderr)
+        log_refusal(a.ledger, "preflight-missing", _msg, verb="open")
+        sys.exit(2)
+'''
+assert anchor in s
+s=s.replace(anchor,hook+anchor,1)
+s=s.replace('''            "landing": a.landing,
+        }
+        if a.note:''','''            "landing": a.landing,
+        }
+        if _pf:
+            row["preflight"] = _pf
+        if a.note:''',1)
+s=s.replace('''    po.set_defaults(fn=cmd_open)''','''    po.add_argument("--infra", action="store_true",
+                    help="infrastructure build: --preflight-spec required")
+    po.add_argument("--preflight-spec", metavar="JSON",
+                    help="D-0247 dispatch spec {host, brief, provider, "
+                         "model}; the open refuses if the gate fails")
+    po.set_defaults(fn=cmd_open)
+
+    ppf = sub.add_parser("preflight")
+    ppf.add_argument("--host")
+    ppf.add_argument("--brief")
+    ppf.add_argument("--provider")
+    ppf.add_argument("--model")
+    ppf.add_argument("--spec", help="JSON spec file (overrides flags)")
+    ppf.set_defaults(fn=cmd_preflight)''',1)
+s=s.replace("  dispatch-register.py census    ->","  dispatch-register.py preflight --host H --brief PATH --provider P --model M\n      -> D-0247 gate record; exit 2 on FAIL or UNPROBED route\n      (open --infra --preflight-spec JSON runs it at open)\n  dispatch-register.py census    ->",1)
+open('dispatch-register.py','w').write(s)
+EOF
+python3 - <<'EOF'
+# tidy the clumsy premise-stamp branch
+p='/var/lib/ahpd/work/preflight-gate/dispatch-register.py'
+s=open(p).read()
+s=s.replace('''            elif parse_iso(v.strip()) is None if False else False:
+                pass
+            else:''','''            else:''')
+open(p,'w').write(s)
+EOF
+sed -n 236,246p dispatch-register.py; python3 -c "import ast;ast.parse(open('dispatch-register.py').read())"
+answer: on the session surface, or npx -y ahp-devtunnel-cli answer --session ahp-session:/40508b19-8b2e-4486-8def-ddc36fc8166c --gate toolu_01RxbGY8cwBDNdqjHH6SsWSX (keyed ticket)
